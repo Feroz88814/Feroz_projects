@@ -1,0 +1,24 @@
+// import dynamic from "next/dynamic";
+import { useRouter } from "next/router";
+import React, { ReactNode, useState } from "react";
+import Header from "./Header";
+// const Header = dynamic(() => import("./Header"));
+// const NavBar = dynamic(() => import("./NavBar"));
+
+interface Props {
+  children?: ReactNode;
+  sessions?: any;
+}
+
+export const Layout = ({ children }: Props) => {
+  const router = useRouter();
+
+  const [isHover, setIsHover] = useState(false);
+  const path = router.pathname;
+  return (
+    <>
+      <Header />
+       <div className="main-wrapper">{children}</div>
+    </>
+  );
+};
