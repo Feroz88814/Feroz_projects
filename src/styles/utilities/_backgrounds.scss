@@ -1,0 +1,17 @@
+@mixin textGradient($color1, $color2) {
+    background: linear-gradient(90deg, $color1 1.5%, $color2 100%), -webkit-linear-gradient(90deg, $color1 1.5%, $color2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.act-textgradient {
+    &--pri {
+        @include textGradient(#5F94FB, #FF4847);
+    }
+    &--sec {
+        @include textGradient(#2968E4, #D74AFE);
+    }
+    &-banner {
+        @include textGradient(#FF4443, #A36BFF);
+    }
+}

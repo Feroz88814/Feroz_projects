@@ -1,0 +1,39 @@
+.fs-40 {
+    font-size  : rem(40px);
+    letter-spacing: -1px;
+}
+.fs-26 {
+    font-size  : rem(26px);
+    line-height: 146%;
+}
+.fs-24 {
+    font-size  : rem(24px);
+}
+.fs-20 {
+    font-size  : rem(20px);
+}
+.fs-18 {
+    font-size  : rem(18px);
+}
+.fs-16 {
+    font-size  : rem(16px);
+}
+
+:is(.fs-40, .fs-24, .fs-20, .fs-18, .fs-16) {
+    line-height: 140%;
+    letter-spacing: 0px;
+}
+
+// Font weights
+
+.fw-semibold {
+    font-weight: var(--fw-600);
+}
+
+.fw-medium {
+    font-weight: var(--fw-500);
+}
+
+.fw-reg {
+    font-weight: var(--fw-400);
+}

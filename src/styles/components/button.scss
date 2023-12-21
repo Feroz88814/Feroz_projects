@@ -1,36 +1,45 @@
-.sittr-btn {
-    border-radius   : 4px;
-    display         : inline-flex;
-    align-items     : center;
-    justify-content : center;
-    text-decoration : none;
-    padding         : 0.9rem 2rem;
-    font-size       : 14px;
-    line-height     : 22px;
-    border          : none;
-    max-width       : 100% !important;
-    background-color: #000000;
-    height          : 44px;
-    color           : #ffffff;
-    cursor          : pointer;
+.act-btn {
+    border-radius: var(--bs-brrd-12);
+    padding: rem(16px) rem(20px);
+    font-size: rem(18px);
+    line-height: 136%;
+    font-weight: var(--fw-600);
+    display: inline-block;
+    color: var(--global);
+    cursor: pointer;
+    border: none;
+    text-transform: capitalize;
 
-    span {
-        line-height: 16px;
+    &-auto {
+        width: auto !important;
+        max-width: max-content;
+        padding: rem(12px) rem(20px) !important; 
     }
 
-    &--scanner {
-        background-color: #d8d8d8;
-        padding         : 24px 10px;
-        display         : flex;
-        align-items     : center;
-        justify-content : center;
-
-        cursor: none;
+    &--lg {
+        width: rem(234px);
+        max-width: 100%;
     }
-}
 
-.sittr-how-to-play {
-    padding      : 2px 5px;
-    background   : #e0e0e0;
-    border-radius: 3px;
+    &--sm {
+        width: rem(144px);
+        max-width: 100%;
+    }
+
+    // Backgrounds
+
+    &-default {
+        background: var(--white);
+    }
+    &-grey {
+        background: var(--grey-200);
+    }
+    &-primary {
+        background: var(--bg-primary-600);
+        color: var(--white);
+    }
+    &-blue {
+        background: var(--primary-blue-400);
+        color: var(--white);
+    }
 }

@@ -1,0 +1,26 @@
+
+.h1 {
+    font-size  : rem(80px);
+    line-height: 120%;
+    letter-spacing: -4px;
+}
+
+.h2 {
+    font-size  : rem(56px);
+    line-height: 140%;
+    letter-spacing: -2px;
+}
+
+.h3 {
+    font-size  : rem(28px);
+    line-height: 140%;
+    letter-spacing: -1px;
+    font-weight: var(--fw-600);
+}
+
+
+// Common font-weights
+
+:is(h1, h2) {
+    font-weight: var(--fw-500);
+}
