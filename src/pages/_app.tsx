@@ -15,7 +15,7 @@ const epilogue = Epilogue({
 const MyApp: React.FC<AppProps> = ({ Component, pageProps }) => {
   const { pathname } = useRouter();
   return (
-    <main className={`${epilogue.className} sit-maincontainer`}>
+    <main className={`${epilogue.className}`}>
       <Layout>
         <Component {...pageProps} />
       </Layout>

@@ -1,0 +1,74 @@
+@import "../../../styles/0-base/functions";
+
+.act_footer {
+    padding: 100px 0 60px 0;
+    background: var(--global);
+    color: var(--white);
+    // main footer grid divide
+    &__grid {
+        display: grid;
+        gap: 70px;
+        border-bottom: 1px solid rgba($color: #fff, $alpha: .2);
+        padding-bottom: rem(28px);
+        margin-bottom: rem(28px);
+        grid-template-columns: minmax(0, 253px) 2fr;
+
+        @media (min-width: 1200px) {
+            gap: 130px;
+        }
+        @media (min-width: 1400px) {
+            grid-template-columns: .6fr 2fr;
+        }
+    }
+    // footer links
+    &_linklist {
+        column-count: 2;
+        @media (min-width: 1200px) {
+            column-gap: rem(70px);
+        }
+        & > li {
+            a {
+                margin-bottom: 10px !important;
+            }
+        }
+    }
+    &__rightwrap {
+        display: grid;
+        grid-template-columns: 1.8fr 1fr 1fr;
+        gap: 30px;
+        @media (min-width: 1200px) {
+            gap: 70px;
+        }
+    }
+}
+
+.act_footerlink {
+    font-size: rem(16px);
+    line-height: 120%;
+    text-decoration: none;
+    color: var(--white);
+    display: inline-block;
+}
+
+.act_logoinfo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    & > span {
+        font-size: rem(21px);
+        line-height: 125%;
+    }
+}
+
+// Socail list info
+
+.act_sociallist {
+    display: flex;
+    gap: 16px;
+    & > li {
+        &:first-child img {
+            height: rem(24px);
+        }
+    }
+}

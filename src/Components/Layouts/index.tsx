@@ -2,6 +2,7 @@
 import { useRouter } from "next/router";
 import React, { ReactNode, useState } from "react";
 import Header from "./Header";
+import Footer from "./Footer";
 // const Header = dynamic(() => import("./Header"));
 // const NavBar = dynamic(() => import("./NavBar"));
 
@@ -17,7 +18,9 @@ export const Layout = ({ children }: Props) => {
   const path = router.pathname;
   return (
     <>
+      <Header />
        <div className="main-wrapper">{children}</div>
+       <Footer />
     </>
   );
 };

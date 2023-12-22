@@ -3,12 +3,40 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   color: var(--global);
+  border: calc(var(--body-border-width, 18px) * 1 / 1) solid transparent;
+  background: var(--white);
+  position: relative;
+
+  &::before, &::after {
+    content: "";
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: 0;
+    border: inherit;
+    // border-bottom-width: 0;
+    border-color: var(--white);
+    will-change: border-color;
+    z-index: 100;
+    user-select: none;
+    pointer-events: none;
+  }
 }
 
 ul,
-li {
+li, p {
   padding      : 0 !important;
   margin       : 0 !important;
   // margin    : 0 !important;
   list-style   : none;
+}
+
+// Container 
+
+.container {
+  @media (min-width: 1400px) { 
+    max-width: 1280px;
+    width: 100%;
+  }
 }
