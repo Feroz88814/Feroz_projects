@@ -1,0 +1,140 @@
+@mixin respond($breakpoint) {
+    @if $breakpoint == medium {
+        @media (max-width: 1000px) {
+            @content;
+        }
+    }
+    @if $breakpoint == small {
+        @media (max-width: 700px) {
+            @content;
+        }
+    }
+}
+.container {
+    padding-top: 65px;
+    padding-bottom: 65px;
+    padding-left: 105px;
+    position: relative;
+    // background-color: #333;
+    @include respond(small) {
+        padding: 80px 0;
+    }
+    .bg_img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 0;
+        @include respond(small) {
+            display: none;
+        }
+    }
+
+    h2 {
+        position: relative;
+        z-index: 2;
+        color: var(--primary-blue-700, #04102b);
+        /* Header/H2 */
+        font-family: "Epilogue";
+        font-size: 56px;
+        font-style: normal;
+        font-weight: 500;
+        line-height: 140%;
+        /* 78.4px */
+        letter-spacing: -2px;
+        @include respond(small) {
+            font-size: 32px;
+            padding-left: 20px;
+        }
+    }
+    .mySwiper {
+        width: 100%;
+        height: 100%;
+        // background-color: #8fa6db;
+
+        .swiper_slide {
+            text-align: left;
+            font-size: 18px;
+            background: #fff;
+
+            /* Center slide text vertically */
+            display: flex;
+
+            // align-items: center;
+            flex-direction: column;
+            gap: 16px;
+            .date {
+                color: var(--grey-400, #717176);
+                font-family: "Epilogue";
+                font-size: 16px;
+                font-style: normal;
+                font-weight: 500;
+                line-height: 24px; /* 150% */
+                @include respond(small) {
+                    font-size: 14px;
+                }
+            }
+            .title {
+                overflow: hidden;
+                color: #04102b;
+                text-overflow: ellipsis;
+                font-family: Epilogue;
+                font-size: 24px;
+                font-style: normal;
+                font-weight: 500;
+                line-height: 140%; /* 33.6px */
+                letter-spacing: -0.24px;
+                @include respond(small) {
+                    font-size: 18px;
+                }
+            }
+            .desc {
+                color: var(--grey-600, #2e2e32);
+                font-family: Epilogue;
+                font-size: 16px;
+                font-style: normal;
+                font-weight: 400;
+                line-height: 26px; /* 162.5% */
+                margin-top: -8px;
+                @include respond(small) {
+                    font-size: 14px;
+                }
+            }
+        }
+
+        .swiper_slide img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+    .btn_container {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 40px;
+        margin-top: 40px;
+        @include respond(small) {
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+        .icon_btn {
+            border-radius: 50%;
+            // background-color: red;
+            padding: 12px;
+            border: 1px solid #323232;
+            width: 48px;
+            height: 48px;
+            margin-right: 14px;
+        }
+        .view_all {
+            color: var(--primary-blue-600, #112c61);
+            // font-family: General Sans;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 110%; /* 17.6px */
+        }
+    }
+}

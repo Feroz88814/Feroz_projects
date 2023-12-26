@@ -18,9 +18,9 @@ export const Layout = ({ children }: Props) => {
   const path = router.pathname;
   return (
     <>
-      <Header />
+      {/* <Header /> */}
        <div className="main-wrapper">{children}</div>
-       <Footer />
+       {/* <Footer /> */}
     </>
   );
 };

@@ -2,6 +2,8 @@ import Head from "next/head";
 import Banner from "../Components/Home/Banner"
 // import Header from "../components/global/Header";
 import BannerHome from "../../public/images/Banners/homebanner.webp"
+import Slider from "../Components/Slider";
+import SectionSix from "../Components/Home/Sections/SectionSix";
 
 export default function Home() {
   return (
@@ -17,13 +19,19 @@ export default function Home() {
         />
         {/* <link rel="manifest" href="/manifest.json"></link> */}
         <link rel="icon" href="/favicon.ico" />
-      </Head>
+        <style>
+@import url('https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+</style>
 
-      <Banner
+       </Head>
+
+      {/* <Banner
         imageUrl={BannerHome.src}
         altText="Banner Image Alt Text"
         bannerText="Welcome to Our Website"
-      />
+      /> */}
+      <SectionSix/>
+      <Slider/>
     </>
   );
 }

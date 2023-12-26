@@ -3,7 +3,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   color: var(--global);
-  border: calc(var(--body-border-width, 18px) * 1 / 1) solid transparent;
+  // border: calc(var(--body-border-width, 18px) * 1 / 1) solid transparent;
   background: var(--white);
   position: relative;
 
