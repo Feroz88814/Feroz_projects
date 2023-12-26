@@ -10,6 +10,8 @@
         }
     }
   }
+
+
 .section_six {
     padding: 100px 0;
     display: flex;
@@ -21,48 +23,5 @@
         // display: none;
         padding: 80px 20px;
         gap: 40px;
-    }
-    .head_text {
-        color: var(--primary-blue-700, #04102b);
-        text-align: center;
-
-        /* Header/H1 */
-        font-family: Epilogue;
-        font-size: 80px;
-        font-style: normal;
-        font-weight: 500;
-        line-height: 120%; /* 96px */
-        letter-spacing: -4px;
-        max-width: 850px;
-        @include respond(small) {
-            font-size: 40px;
-            letter-spacing: -2px;
-        }
-        span {
-            background: var(--Text-Gradient, linear-gradient(90deg, #5f94fb 1.55%, #ff4847 100%));
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-    }
-    .btn {
-        color: var(--grey-Natural-White, #fff);
-        font-family: Epilogue;
-        font-size: 18px;
-        font-style: normal;
-        font-weight: 600;
-        line-height: 136%; /* 24.48px */
-        border-radius: 12px;
-        background: var(--primary-blue-base, #112c61);
-        display: flex;
-        height: 64px;
-        padding: 0px 20px;
-        justify-content: center;
-        align-items: center;
-        gap: 10px;
-        @include respond(small) {
-            height: 48px;
-            font-size: 16px;
-        }
     }
 }

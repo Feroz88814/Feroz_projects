@@ -1,0 +1,21 @@
+
+.act_bannerwrapper {
+    position: relative;
+}
+
+.act_bannerFig {
+    height: calc(100vh - 16px);
+    width: 100%;
+}
+
+.act_bannerContent {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(0deg, rgba(6, 19, 44, 0.53) 0%, rgba(6, 19, 44, 0.53) 100%);
+    color: var(--white);
+}

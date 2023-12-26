@@ -19,21 +19,7 @@ export const Layout = ({ children }: Props) => {
   const path = router.pathname;
   return (
     <>
-      <div className={styles.head_component}>
-        <Header />
-        <div className={styles.main}>
-          <h1>
-            <span>Leadership.</span>
-          </h1>
-          <h1 className="txt-highlight">Delivered by data</h1>
-          <p>
-            An exclusive platform for CEOs, C-Suite Executives and C-Suite
-            Successors.
-          </p>
-          <Button className='act-btn act-btn--default act-btn--sm'>Check Membership</Button>
-
-        </div>
-      </div>
+      <Header />
       <div className="main-wrapper">{children}</div>
       <Footer />
     </>

@@ -62,7 +62,7 @@ const Slider = () => {
     const swiperRef = useRef<SwiperType>();
   return (
     <div className={styles.container}>
-      <h2>Leadership Hub</h2>
+      <h2 className="h2">Leadership Hub</h2>
       <Swiper
       breakpoints={{
         640: {
@@ -99,9 +99,9 @@ const Slider = () => {
               height={340}
               alt="Picture of the author"
             />
-            <div className={styles.date}>{item.date}</div>
-            <div className={styles.title}>{item.title}</div>
-            <div className={styles.desc}>{item.desc}</div>
+            <div className={`${styles.date} fs-16 fw-medium`}>{item.date}</div>
+            <div className={`${styles.title} fs-24 fw-medium`}>{item.title}</div>
+            <div className={`${styles.desc} fs-16`}>{item.desc}</div>
           </SwiperSlide>
         ))}
       </Swiper>
