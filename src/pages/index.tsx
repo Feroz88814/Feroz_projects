@@ -1,5 +1,5 @@
 import Head from "next/head";
-import Banner from "../Components/Home/Banner"
+import Banner from "../Components/Home/Banner";
 // import Header from "../components/global/Header";
 import BannerHome from "../../public/images/Banners/homebanner.webp"
 import Slider from "../Components/Slider";
@@ -32,6 +32,7 @@ export default function Home() {
       /> */}
       <SectionSix/>
       <Slider/>
+      
     </>
   );
 }
