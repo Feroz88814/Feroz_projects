@@ -1,8 +1,7 @@
 import Head from "next/head";
-import Banner from "../Components/Home/Banner"
+import Banner from "../Components/Home/Banner";
 // import Header from "../components/global/Header";
-import BannerHome from "../../public/images/Banners/homebanner.webp"
-
+import BannerHome from "../../public/images/Banners/homebanner.webp";
 export default function Home() {
   return (
     <>
@@ -18,12 +17,6 @@ export default function Home() {
         {/* <link rel="manifest" href="/manifest.json"></link> */}
         <link rel="icon" href="/favicon.ico" />
       </Head>
-
-      <Banner
-        imageUrl={BannerHome.src}
-        altText="Banner Image Alt Text"
-        bannerText="Welcome to Our Website"
-      />
     </>
   );
 }

@@ -1,36 +1,46 @@
 :root {
-    --max-width : 1280px;
-    --Epilogue-font: 'Epilogue' !important;
-    --global           : #04102B;
-    --primary-blue-600 : #112C61;
-    --primary-blue-400 : #336CDC;
-    --gray-400         : #717176;
-    --gray-600         : #2E2E32;
-    --grey-700         : #111113;
-    --grey-200         : #BCBCBE;
-    --white            : #ffffff !important;
+  --max-width: 1280px;
+  --Epilogue-font: "Epilogue" !important;
+  --global: #04102b;
+  --primary-blue-600: #112c61;
+  --primary-blue-400: #336cdc;
+  --gray-400: #717176;
+  --gray-600: #2e2e32;
+  --grey-700: #111113;
+  --grey-200: #bcbcbe;
+  --white: #ffffff !important;
+  --red: #ff5b5a;
+  --bg-primary: #04102b !important;
+  --bg-primary-600: #112c61 !important;
+--white:#FFFFFF;
+  --black: #1c1c1c !important;
+  --text-gradient: linear-gradient(
+    90deg,
+    #5f94fb 1.55%,
+    #ff4847 100%
+  ) !important;
+  --text-gradientsec: linear-gradient(
+    90deg,
+    #2968e4 0.17%,
+    #d74afe 100.17%
+  ) !important;
+  --text-gradient-page: linear-gradient(
+    90deg,
+    #ff4443 24.95%,
+    #a36bff 73.33%
+  ) !important;
 
-    --bg-primary       : #04102B !important;
-    --bg-primary-600  : #112C61 !important;
+  --fw-400: 400 !important;
+  --fw-500: 500 !important;
+  --fw-600: 600 !important;
 
-    --black               : #1C1C1C !important;
-    --text-gradient     : linear-gradient(90deg, #5F94FB 1.55%, #FF4847 100%) !important;
-    --text-gradientsec  : linear-gradient(90deg, #2968E4 0.17%, #D74AFE 100.17%) !important;
-    --text-gradient-page: linear-gradient(90deg, #FF4443 24.95%, #A36BFF 73.33%) !important;
+  --bg-gray100: #fafafa;
+  --btn-border: 1px solid #112c61;
 
-    --fw-400: 400 !important;
-    --fw-500  : 500 !important;
-    --fw-600 : 600 !important;
-
-    --bg-gray100: #FAFAFA;
-    --btn-border: 1px solid #112C61;
-
-    --bs-brrd-8    : 8px !important;
-    --bs-brrd-12    : 12px !important;
-    --bs-brrd-40    : 40px !important;
+  --bs-brrd-8: 8px !important;
+  --bs-brrd-12: 12px !important;
+  --bs-brrd-40: 40px !important;
 }
-
 
 // Transtion
 $transition: all 0.6s ease;
-
