@@ -1,5 +1,7 @@
 import Head from "next/head";
+import Banner from "../Components/Home/Banner"
 // import Header from "../components/global/Header";
+import BannerHome from "../../public/images/Banners/homebanner.webp"
 
 export default function Home() {
   return (
@@ -13,9 +15,15 @@ export default function Home() {
           name="apple-mobile-web-app-status-bar-style"
           content="black-translucent"
         />
-        <link rel="manifest" href="/manifest.json"></link>
+        {/* <link rel="manifest" href="/manifest.json"></link> */}
         <link rel="icon" href="/favicon.ico" />
       </Head>
+
+      <Banner
+        imageUrl={BannerHome.src}
+        altText="Banner Image Alt Text"
+        bannerText="Welcome to Our Website"
+      />
     </>
   );
 }

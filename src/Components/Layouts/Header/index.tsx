@@ -12,7 +12,7 @@ import logoImg from "../../../../public/images/svg/brandlogo.svg"
 const Header: React.FC = () => {
   return (
     <header>
-        <Navbar className="bg-body-tertiary mb-3">
+        <Navbar className="mb-3">
           <Container>
             <Navbar.Brand href="#">
             <Image
