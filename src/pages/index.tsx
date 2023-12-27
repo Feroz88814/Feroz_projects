@@ -4,6 +4,7 @@ import Banner from "../Components/Home/Banner";
 import BannerHome from "../../public/images/Banners/homebanner.webp"
 import Slider from "../Components/Slider";
 import SectionSix from "../Components/Home/Sections/SectionSix";
+import ActualizedDashboard from "../Components/Home/Dashboard";
 
 export default function Home() {
   return (
@@ -26,6 +27,7 @@ export default function Home() {
         bannerText="Leadership"
         bannerHighlight="Delivered by data."
       />
+      <ActualizedDashboard/>
       <SectionSix/>
       <Slider/>
 

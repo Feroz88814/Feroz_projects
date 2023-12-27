@@ -1,0 +1,32 @@
+@import "../../../styles/utilities/colors";
+// @import "../../../styles/utilities/text";
+.main {
+  text-align: center;
+  h1 {
+    font-size: 56px;
+    line-height: 140%;
+    padding-top: 100px;
+  }
+  .for-executives {
+    text-align: left;
+    ul {
+      li:before {
+        content: url(../../../../public/images/Home/listTick.svg);
+        position: absolute;
+        left: 0;
+      }
+      li {
+        position: relative;
+        padding-left: 30px !important;
+        padding-bottom: 14px !important;
+        font-weight: 500;
+        // @extend .fs-20;
+        font-size: 20px;
+        @extend .txt-gray;
+      }
+    }
+    button {
+      margin: 26px 26px 0 0;
+    }
+  }
+}
