@@ -15,7 +15,6 @@
     padding-bottom: 65px;
     padding-left: 105px;
     position: relative;
-    // background-color: #333;
     @include respond(small) {
         padding: 80px 0;
     }
@@ -54,17 +53,10 @@
             .title {
                 overflow: hidden;
                 text-overflow: ellipsis;
-                letter-spacing: -0.24px;
-                @include respond(small) {
-                    font-size: 18px;
-                }
             }
             .desc {
                 color: var(--grey-600, #2e2e32);
                 margin-top: -8px;
-                @include respond(small) {
-                    font-size: 14px;
-                }
             }
         }
 
@@ -87,7 +79,6 @@
             padding: 0 20px;
         }
         .icon_btn {
-            border-radius: 50%;
             // background-color: red;
             padding: 12px;
             border: 1px solid #323232;

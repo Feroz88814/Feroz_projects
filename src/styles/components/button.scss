@@ -1,7 +1,7 @@
 .act-btn {
     border-radius: var(--bs-brrd-12);
-    padding: rem(16px) rem(20px);
-    font-size: rem(18px);
+    padding: rem(14px) rem(20px);
+    font-size: rem(16px);
     line-height: 136%;
     font-weight: var(--fw-600);
     display: inline-block;
@@ -12,6 +12,10 @@
     background-color: var(--white);
     text-decoration: none;
     text-align: center;
+    @include respond(medium) {
+        font-size: rem(18px);
+        padding: rem(16px) rem(20px);
+    }
 
     &-auto {
         width: auto !important;
