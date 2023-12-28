@@ -61,8 +61,8 @@ const sliderData = [
 const Slider = () => {
     const swiperRef = useRef<SwiperType>();
   return (
-    <div className={styles.container}>
-      <h2 className="h2">Leadership Hub</h2>
+    <section className={styles.container}>
+      <h2 className="h2 mb-4">Leadership Hub</h2>
       <Swiper
       breakpoints={{
         640: {
@@ -109,11 +109,11 @@ const Slider = () => {
         <div >
         <button className={styles.icon_btn} onClick={() => swiperRef.current?.slidePrev()}>
         <Image
-                            src={PrevIcon}
-                            alt="My SVG Image"
-                            width={18}
-                            height={18}
-                          />
+            src={PrevIcon}
+            alt="My SVG Image"
+            width={18}
+            height={18}
+          />
         </button>
         <button className={styles.icon_btn} onClick={() => swiperRef.current?.slideNext()}>
         <Image
@@ -130,7 +130,7 @@ const Slider = () => {
       alt="line"
       className={styles.bg_img}
               src={Line4} />
-    </div>
+    </section>
   );
 };
 

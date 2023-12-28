@@ -9,21 +9,23 @@ import "swiper/css";
 
 const SectionSix = () => {
   return (
-    <section className="act-section100">
+    <section className="act-section100 act-overflow">
       <Container>
         <Row>
           <Col xl={9} lg={12} className="mx-auto text-center">
-            <div className="d-flex">
-              <h2 className="h1 px-xl-5">Actualized </h2>
-              <div className="text-swiper">
+              <h2 className={`${styles.act_slideheading} h1 px-xl-5`}>
+                Actualized 
+                <div className="text-swiper d-md-inline-flex">
                 <Swiper
                   direction="vertical"
                   autoplay={{
-                    delay: 500,
+                    delay: 1000,
                     disableOnInteraction: false,
                   }}
+                  speed={700}
                   modules={[Autoplay]}
                   loop={true}
+                  // fadeEffect={{ crossFade: true }}
                 >
                   <SwiperSlide>
                     <span className="act-textgradient--pri">is backed by</span>
@@ -35,10 +37,10 @@ const SectionSix = () => {
                     <span className="act-textgradient--pri">made for</span>
                   </SwiperSlide>
                 </Swiper>
-              </div>
-            </div>
-            <h2 className="h1 px-xl-5">C-Suite Leaders.</h2>
-            <button className="act-btn act-btn-primary">
+              </div>  
+                C-Suite Leaders.
+              </h2>
+            <button className="act-btn act-btn-primary mt-4 mt-md-5">
               Check Membership
             </button>
           </Col>

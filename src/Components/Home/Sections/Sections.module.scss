@@ -11,17 +11,10 @@
     }
   }
 
-
-.section_six {
-    padding: 100px 0;
+.act_slideheading {
     display: flex;
-    flex-direction: column;
-    gap: 60px;
     align-items: center;
     justify-content: center;
-    @include respond(small) {
-        // display: none;
-        padding: 80px 20px;
-        gap: 40px;
-    }
+    flex-wrap: wrap;
+    gap: 8px;
 }

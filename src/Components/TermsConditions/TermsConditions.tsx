@@ -8,8 +8,10 @@ function TermsConditions() {
       <Container>
         <div className="col-md-11 mx-auto">
           <Row>
-            <Col md={5} className="">
-              <h1 className="h2">Terms & Conditions</h1>
+            <Col md={5}>
+              <div className={styles.act_sidesticky}>
+                <h1 className="h2">Terms & Conditions</h1>
+              </div>
             </Col>
             <Col md={7} className="">
               <ul>

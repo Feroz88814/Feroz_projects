@@ -1,31 +1,44 @@
 @import "../../../styles/0-base/functions";
-@import "../../../styles/0-base/functions";
 @import "../../../styles/utilities/text";
 
 .header {
-  position: fixed !important;
-  left: 0;
-  right: 0;
-  top: 18px;
-  transition: all 0.6s ease-in-out;
-  padding: 1.5rem 0 !important;
-  //  transition: all 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-  z-index: 100;
-  &.scrolled {
-    // padding: 1rem 0 !important;
-    background: #112c61;
-  }
+    position: fixed !important;
+    left: 0;
+    right: 0;
+    top: 0px;
+    transition: all .6s ease-in-out;
+    padding: .6rem 0 !important;
+    z-index: 100;
+    @include respond(small) {
+        padding: 1.5rem 0 !important;
+        top: 18px;
+    }
+    &.scrolled {
+        padding: .4rem 0 !important;
+        background: #112C61;
+        @include respond(small) {
+            padding: 1rem 0 !important;
+        }
+    }
+}
+
+.act_brandlogo {
+    @include respond(mobile) {
+        width: rem(125px);
+    }
 }
 .act_navlist {
   gap: 12px;
 }
+
 .act_navlink {
   font-weight: var(--fw-500) !important;
   color: var(--white) !important;
+
   &::after {
+    content: "";
     transition: all ease-in-out 0.5s;
     background: none repeat scroll 0 0 #FF5B5A;
-    content: "";
     display: block;
     height: 1.5px;
     width: 0;
@@ -36,6 +49,7 @@
     }
   }
 }
+
 .act_navbtn {
   padding-block: 0.95rem !important;
   line-height: 110% !important;

@@ -27,6 +27,16 @@
 // break points
 
 @mixin respond($breakpoint) {
+    @if $breakpoint == mobile {
+        @media (max-width: 767px) {
+            @content;
+        }
+    }
+    @if $breakpoint == tablet {
+        @media (max-width: 991px) {
+            @content;
+        }
+    }
     @if $breakpoint == small {
         @media (min-width: 768px) {
             @content;

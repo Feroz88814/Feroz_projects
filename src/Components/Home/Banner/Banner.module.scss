@@ -1,11 +1,21 @@
+@import "../../../styles/0-base/functions";
 
 .act_bannerwrapper {
     position: relative;
+
+    p {
+        @include respond(mobile) {
+            font-size: rem(14px);
+        }
+    }
 }
 
 .act_bannerFig {
-    height: calc(100vh - 16px);
     width: 100%;
+    height: rem(508px);
+    @include respond(small) {
+        height: calc(100vh - 16px);
+    }
 }
 
 .act_bannerContent {
@@ -18,4 +28,10 @@
     width: 100%;
     background: linear-gradient(0deg, rgba(6, 19, 44, 0.53) 0%, rgba(6, 19, 44, 0.53) 100%);
     color: var(--white);
+}
+
+// Gsap interaactions
+
+.text-appear {
+    overflow: hidden;
 }

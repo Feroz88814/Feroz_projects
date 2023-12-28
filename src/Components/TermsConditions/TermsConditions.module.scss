@@ -9,16 +9,7 @@
     padding: 140px 0;
     background-image: none;
   }
-  h1 {
-    position: sticky ;
-    top: 150px;
-    left: 0;
-    right: 0;
-    @media only screen and (max-width: 767px) {
-      margin-bottom: 40px;
-      top: 100px ;
-    }
-  }
+
   ul {
     @media only screen and (max-width: 425px) {
       padding-left: 20px !important;
@@ -35,5 +26,17 @@
         padding-left: 4px !important;
       }
     }
+  }
+}
+
+.act_sidesticky {
+  position: sticky ;
+  top: 150px;
+  left: 0;
+  right: 0;
+
+  @media only screen and (max-width: 767px) {
+    margin-bottom: 40px;
+    top: 100px ;
   }
 }

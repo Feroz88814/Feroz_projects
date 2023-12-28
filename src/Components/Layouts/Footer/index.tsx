@@ -62,11 +62,12 @@ const Footer: React.FC = () => {
                     <span>Actualized</span>
                 </div>
                 <span>New York, NY</span>
-                <p className='mt-md-3 fs-16 fw-medium'><i>At the intersection of market economics and ambition</i></p>
+                <p className={`${styles.act_footer__leadtext} mt-3 fs-16 fw-medium`}><i>At the intersection of market economics and ambition</i></p>
               </div>
 
               <div className={styles.act_footer__rightwrap}>
                 <FooterList items={executives} />
+                
                 <div>
                   <h6>Contact us</h6>
                   <Link className={styles.act_footerlink} href="mailto:team@actualized.io">

@@ -9,13 +9,25 @@
   padding: 8px 12px !important;
   border-radius: 40px;
 
+  @include respond(mobile) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 305px;
+    margin: 35px auto 40px auto !important;
+  }
+  
   button {
     border-color: transparent;
     border-radius: 30px !important;
-    padding: 12px 38px;
+    padding: 10px 25px;
     letter-spacing: var(--spacing1);
-
-    @extend .txt-gray-40;
+    cursor: pointer;
+    
+    @include respond(small) {
+      padding: 12px 40px;
+    }
+    
+    @extend .txt-gray-40 ;
     @extend .fs-24;
     font-weight: 500;
 
@@ -29,16 +41,6 @@
       background-color: #fff !important;
       font-weight: 600;
       box-shadow: var(--boxshadow-wht);
-    }
-  }
-}
-.text-swiper {
-  .swiper {
-    width: 450px;
-    height: 100px;
-    .swiper-slide {
-      @extend .h1;
-      text-align: left;
     }
   }
 }

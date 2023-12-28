@@ -50,3 +50,9 @@
         color: var(--white);
     }
 }
+
+.act-btn-wauto {
+    @include respond(mobile) {
+        width: auto !important;
+    }
+}

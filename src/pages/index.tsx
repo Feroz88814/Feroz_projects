@@ -5,6 +5,8 @@ import BannerHome from "../../public/images/Banners/homebanner.webp"
 import Slider from "../Components/Slider";
 import SectionSix from "../Components/Home/Sections/SectionSix";
 import ActualizedDashboard from "../Components/Home/Dashboard";
+import LeadershipHub from "../Components/Home/LeadershipHub";
+import YourData from "../Components/Home/YourData";
 
 export default function Home() {
   return (
@@ -27,10 +29,11 @@ export default function Home() {
         bannerText="Leadership"
         bannerHighlight="Delivered by data."
       />
+      <LeadershipHub />
       <ActualizedDashboard/>
+      <YourData />
       <SectionSix/>
       <Slider/>
-
     </>
   );
 }
