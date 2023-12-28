@@ -5,19 +5,19 @@ import dashboardImg from "../../../../public/images/Home/dashboardImg.png";
 import Image from "next/image";
 const ActualizedDashboard = () => {
   return (
-    <div className={styles.main}>
-      <h1 className="fw-medium txt-primary">The Actualized Dashboard</h1>
-      <p className="fs-20 txt-primary">You won’t need a CV anymore.</p>
+    <div className={`${styles.main} text-center act-section100 `}>
+      <h2 className="h2 fw-medium txt-primary">The Actualized Dashboard</h2>
+      <p className="fs-20 txt-primary act-lettrspace1">You won’t need a CV anymore.</p>
       <Tabs className="actualize_tabs">
         <Tab eventKey="executive" title="Executive">
           <Container>
-            <Row className="gap-5">
+            <Row className="gap-5 align-items-md-center">
               <Col md={6}>
                 <Image className="w-100 h-auto" src={dashboardImg} alt="" />
               </Col>
               <Col md={5} className={styles['for-executives']}>
-                <h2 className="fs-40 act-textgradient--pri">For Executives</h2>
-                <ul>
+                <h3 className="fs-40 fw-semibold act-textgradient--sec d-inline-block mb-3">For Executives</h3>
+                <ul className={styles.act_blocklist}>
                   <li>Are you paid in line with the market?</li>
                   <li>Does your pay match your performance?</li>
                   <li>Can you earn more?</li>
