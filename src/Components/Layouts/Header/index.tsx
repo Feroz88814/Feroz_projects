@@ -5,23 +5,22 @@ import Container from "react-bootstrap/Container";
 import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
 import styles from "./header.module.scss";
-
 import Image from "next/image";
 import logoImg from "../../../../public/images/svg/brandlogo.svg";
+import { useRouter } from "next/router";
 
 const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
-
+  const router = useRouter();
+  const videoLessPages = ["/terms-conditions"];
   useEffect(() => {
     const handleScroll = () => {
       const scrollOffset = 10;
       const currentScrollPos = window.scrollY;
       setIsScrolled(currentScrollPos > scrollOffset);
     };
-
     // Attach the scroll event listener
     window.addEventListener("scroll", handleScroll);
-
     // Detach the scroll event listener on component unmount
     return () => {
       window.removeEventListener("scroll", handleScroll);
@@ -31,7 +30,11 @@ const Header: React.FC = () => {
     <header>
       <Navbar
         expand="md"
-        className={`${styles.header} ${isScrolled ? styles.scrolled : ""}`}
+        className={`${styles.header} ${
+          isScrolled || videoLessPages.includes(router.pathname)
+            ? styles.scrolled
+            : ""
+        }`}
       >
         <Container>
           <Navbar.Brand href="/">

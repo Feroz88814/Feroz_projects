@@ -1,70 +1,73 @@
 .fs-40 {
-    font-size  : rem(20px);
-    letter-spacing: -1px;
+  font-size: rem(20px);
+  letter-spacing: -1px;
 
-    @include respond(small) {
-        font-size  : rem(30px);
-    }
-    @include respond(medium) {
-        font-size  : rem(40px);
-    }
+  @include respond(small) {
+    font-size: rem(30px);
+  }
+  @include respond(medium) {
+    font-size: rem(40px);
+  }
 }
 .fs-26 {
-    font-size  : rem(20px);
-    line-height: 146%;
+  font-size: rem(20px);
+  line-height: 146%;
 
-    @include respond(small) {
-        font-size  : rem(30px);
-    }
-    @include respond(medium) {
-        font-size  : rem(26px);
-    }
+  @include respond(small) {
+    font-size: rem(30px);
+  }
+  @include respond(medium) {
+    font-size: rem(26px);
+  }
 }
 .fs-24 {
-    font-size  : rem(18px);
-    @include respond(medium) {
-        font-size  : rem(24px);
-    }
+  font-size: rem(18px);
+  @include respond(medium) {
+    font-size: rem(24px);
+  }
 }
 .fs-20 {
-    font-size  : rem(16px);
-    @include respond(small) {
-        font-size  : rem(18px);
-    }
-    @include respond(medium) {
-        font-size  : rem(20px);
-    }
+  font-size: rem(16px);
+  @include respond(small) {
+    font-size: rem(18px);
+  }
+  @include respond(medium) {
+    font-size: rem(20px);
+  }
 }
 .fs-18 {
-    font-size  : rem(18px);
+  font-size: rem(16px);
+  @include respond(medium) {
+    font-size: rem(18px);
+  }
 }
 
 .fs-16 {
-    font-size  : rem(14px);
-    @include respond(medium) {
-        font-size  : rem(16px);
-    }
+  font-size: rem(14px);
+  @include respond(medium) {
+    font-size: rem(16px);
+  }
 }
 
 :is(.fs-40, .fs-24, .fs-20, .fs-18, .fs-16) {
-    line-height: 140%;
-    letter-spacing: 0px;
+  line-height: 140%;
+  letter-spacing: 0px;
 }
 
 .act-lettrspace1 {
-    letter-spacing: --spacing1;
+  letter-spacing: --spacing1;
 }
 
 // Font weights
 
 .fw-semibold {
-    font-weight: var(--fw-600);
+  font-weight: var(--fw-600);
 }
 
 .fw-medium {
-    font-weight: var(--fw-500);
+  font-weight: var(--fw-500);
 }
 
 .fw-reg {
-    font-weight: var(--fw-400);
+  font-weight: var(--fw-400);
 }

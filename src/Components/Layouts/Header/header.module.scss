@@ -12,20 +12,17 @@
     //  transition: all 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
     z-index: 100;
     &.scrolled {
-        padding: 1rem 0 !important;
+        // padding: 1rem 0 !important;
         background: #112C61;
     }
 }
-
 .act_navlist {
     gap: 12px;
 }
-
 .act_navlink {
     font-weight: var(--fw-500) !important;
     color: var(--white) !important;
 }
-
 .act_navbtn {
     padding-block: .95rem !important;
     line-height: 110% !important;
