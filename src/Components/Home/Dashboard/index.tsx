@@ -1,0 +1,40 @@
+import React from "react";
+import styles from "./HomeDashboard.module.scss";
+import { Tabs, Tab, Row, Col, Container } from "react-bootstrap";
+import dashboardImg from "../../../../public/images/Home/dashboardImg.png";
+import Image from "next/image";
+const ActualizedDashboard = () => {
+  return (
+    <div className={styles.main}>
+      <h1 className="fw-medium txt-primary">The Actualized Dashboard</h1>
+      <p className="fs-20 txt-primary">You won’t need a CV anymore.</p>
+      <Tabs className="actualize_tabs">
+        <Tab eventKey="executive" title="Executive">
+          <Container>
+            <Row className="gap-5">
+              <Col md={6}>
+                <Image className="w-100 h-auto" src={dashboardImg} alt="" />
+              </Col>
+              <Col md={5} className={styles['for-executives']}>
+                <h2 className="fs-40 act-textgradient--pri">For Executives</h2>
+                <ul>
+                  <li>Are you paid in line with the market?</li>
+                  <li>Does your pay match your performance?</li>
+                  <li>Can you earn more?</li>
+                  <li>Do your know about better jobs in the market?</li>
+                </ul>
+                <button className='act-btn act-btn-primary act-btn--lg'>Build Your Dashboard</button>
+                <button className='act-btn act-border act-border-pri-info'>Learn More</button>
+              </Col>
+            </Row>
+          </Container>
+        </Tab>
+        <Tab eventKey="companies" title="Companies">
+          Tab content for Companies
+        </Tab>
+      </Tabs>
+    </div>
+  );
+};
+
+export default ActualizedDashboard;

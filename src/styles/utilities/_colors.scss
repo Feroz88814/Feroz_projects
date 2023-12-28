@@ -11,7 +11,7 @@
 }
 
 .txt-gray-40 {
-    color: var(--grey-400);
+    color: var(--gray-400) !important;
 }
 
 .txt-blue-60 {
@@ -28,4 +28,7 @@
 
 .txt-red{
     color: var(--red-300);
+}
+.txt-blue-40{
+    color: var(--primary-blue-400) !important;
 }

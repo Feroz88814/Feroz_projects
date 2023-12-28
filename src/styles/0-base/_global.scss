@@ -1,26 +1,30 @@
+@import "../0-base/functions";
+
 body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   color: var(--global);
-  border: calc(var(--body-border-width, 18px) * 1 / 1) solid transparent;
-  background: var(--white);
   position: relative;
-
-  &::before, &::after {
-    content: "";
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    top: 0;
-    border: inherit;
-    // border-bottom-width: 0;
-    border-color: var(--white);
-    will-change: border-color;
-    z-index: 100;
-    user-select: none;
-    pointer-events: none;
+  
+  @include respond(small) {
+    border: calc(var(--body-border-width, 18px) * 1 / 1) solid transparent;
+    background: var(--white);
+    &::before, &::after {
+      content: "";
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      top: 0;
+      border: inherit;
+      // border-bottom-width: 0;
+      border-color: var(--white);
+      will-change: border-color;
+      z-index: 100;
+      user-select: none;
+      pointer-events: none;
+    }
   }
 }
 

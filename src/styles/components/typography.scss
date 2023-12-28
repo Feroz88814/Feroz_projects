@@ -1,14 +1,26 @@
 
 .h1 {
-    font-size  : rem(80px);
+    font-size  : rem(40px);
     line-height: 120%;
     letter-spacing: -4px;
+    @include respond(small) {
+        font-size  : rem(60px);
+    }
+    @include respond(medium) {
+        font-size  : rem(80px);
+    }
 }
 
 .h2 {
-    font-size  : rem(56px);
+    font-size  : rem(32px);
     line-height: 140%;
     letter-spacing: -2px;
+    @include respond(small) {
+        font-size  : rem(46px);
+    }
+    @include respond(medium) {
+        font-size  : rem(56px);
+    }
 }
 
 .h3 {
