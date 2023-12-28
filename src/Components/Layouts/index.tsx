@@ -15,8 +15,8 @@ interface Props {
 export const Layout = ({ children }: Props) => {
   const router = useRouter();
 
-  const [isHover, setIsHover] = useState(false);
-  const path = router.pathname;
+  // const [isHover, setIsHover] = useState(false);
+  // const path = router.pathname;
   return (
     <>
       <Header />

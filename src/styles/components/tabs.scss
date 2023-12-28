@@ -16,7 +16,7 @@
     letter-spacing: var(--spacing1);
     
     @extend .txt-gray-40 ;
-    font-size: 24px;
+    @extend .fs-24;
     font-weight: 500;
     
     &:hover {
