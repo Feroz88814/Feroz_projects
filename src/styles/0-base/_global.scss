@@ -58,14 +58,16 @@ li, p {
 
 .text-swiper {
   .swiper {
-    height: 60px;
+    height: 50px;
     @include respond(small) {
       width: 450px;
       height: 100px;
     }
     .swiper-slide {
       @extend .h1;
-      text-align: left;
+      @include respond(small) {
+        text-align: left;
+      }
     }
   }
 }

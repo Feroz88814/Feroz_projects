@@ -6,7 +6,7 @@
     left: 0;
     right: 0;
     top: 0px;
-    transition: all .6s ease-in-out;
+    transition: all .4s ease-in-out;
     padding: .6rem 0 !important;
     z-index: 100;
     @include respond(small) {
@@ -16,9 +16,13 @@
     &.scrolled {
         padding: .4rem 0 !important;
         background: #112C61;
+        transform: translateY(-100%);
         @include respond(small) {
             padding: 1rem 0 !important;
         }
+    }
+    &.nav-up {
+      transform: translateY(0%);
     }
 }
 

@@ -62,7 +62,7 @@ const Slider = () => {
     const swiperRef = useRef<SwiperType>();
   return (
     <section className={styles.container}>
-      <h2 className="h2 mb-4">Leadership Hub</h2>
+      <h2 className="h2 mb-4 ms-3 ms-md-0">Leadership Hub</h2>
       <Swiper
       breakpoints={{
         640: {

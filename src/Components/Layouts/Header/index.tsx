@@ -11,13 +11,15 @@ import { useRouter } from "next/router";
 
 const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [prevScrollPos, setPrevScrollPos] = useState(0);
   const router = useRouter();
   const videoLessPages = ["/terms-conditions"];
   useEffect(() => {
     const handleScroll = () => {
-      const scrollOffset = 10;
+      // const scrollOffset = 10;
       const currentScrollPos = window.scrollY;
-      setIsScrolled(currentScrollPos > scrollOffset);
+      setIsScrolled(currentScrollPos > 0 && currentScrollPos > prevScrollPos);
+      setPrevScrollPos(currentScrollPos);
     };
     // Attach the scroll event listener
     window.addEventListener("scroll", handleScroll);
@@ -25,7 +27,7 @@ const Header: React.FC = () => {
     return () => {
       window.removeEventListener("scroll", handleScroll);
     };
-  }, []);
+  }, [prevScrollPos]);
   return (
     <header>
       <Navbar
@@ -33,7 +35,7 @@ const Header: React.FC = () => {
         className={`${styles.header} ${
           isScrolled || videoLessPages.includes(router.pathname)
             ? styles.scrolled
-            : ""
+            : "nav-up"
         }`}
       >
         <Container>

@@ -2,7 +2,9 @@
 
 .act_bannerwrapper {
     position: relative;
-
+    @include respond(mobile) {
+        height: rem(508px);
+    }
     p {
         @include respond(mobile) {
             font-size: rem(14px);

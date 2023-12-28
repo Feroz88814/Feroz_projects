@@ -5,7 +5,7 @@ export default function Styleguidelanding() {
     const router = useRouter();
   return (
     <>
-      <div>
+      <div className='mt-md-5 pt-md-4'>
         <Styleguide />
       </div>
     </>

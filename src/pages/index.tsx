@@ -1,7 +1,8 @@
 import Head from "next/head";
 import Banner from "../Components/Home/Banner";
 // import Header from "../components/global/Header";
-import BannerHome from "../../public/images/Banners/homebanner.webp"
+// import BannerHome from "../../public/images/Banners/homebanner.webp"
+// import BannerHome from "../../public/video/bannervideo.mp4";
 import Slider from "../Components/Slider";
 import SectionSix from "../Components/Home/Sections/SectionSix";
 import ActualizedDashboard from "../Components/Home/Dashboard";
@@ -24,8 +25,7 @@ export default function Home() {
         <link rel="icon" href="/favicon.ico" />
        </Head>
        <Banner
-        imageUrl={BannerHome.src}
-        altText="Banner Image Alt Text"
+        videoUrl='video/bannervideo.mp4'
         bannerText="Leadership"
         bannerHighlight="Delivered by data."
       />

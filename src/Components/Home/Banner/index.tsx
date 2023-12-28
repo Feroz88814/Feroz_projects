@@ -8,19 +8,26 @@ import Col from 'react-bootstrap/Col';
 import Link from "next/link";
 
 interface BannerProps {
-  imageUrl: any;
-  altText: string;
+  // imageUrl: any;
+  videoUrl: string;
+  // altText: string;
   bannerText: string;
   bannerHighlight: string;
 }
 
 gsap.registerPlugin(ScrollTrigger);
 
-const Banner: React.FC<BannerProps> = ({ imageUrl, altText, bannerText, bannerHighlight }) => {
+const Banner: React.FC<BannerProps> = ({ videoUrl, bannerText, bannerHighlight }) => {
 
   return (
     <section className={`${styles.act_bannerwrapper} px-0 gsap-container`}>
-      <img src={imageUrl} alt={altText} className={`${styles.act_bannerFig} act-imgfit`} />
+      
+      <video className={`${styles.act_bannerFig} act-imgfit d-block`} loop muted autoPlay preload="auto" crossOrigin="anonymous" tabIndex={0}>
+        <source src={videoUrl} type="video/mp4" />
+      </video>
+
+      {/* <img src={imageUrl} alt={altText} className={`${styles.act_bannerFig} act-imgfit`} /> */}
+
         <div className={`${styles.act_bannerContent} act-flexVr flex-column`}>
           <Container>
               <Row>
