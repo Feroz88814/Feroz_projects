@@ -4,10 +4,24 @@
 
 .terms_conditions{
     padding: 118px 0 188px 0;
+    @media only screen and (max-width: 425px) {
+        padding: 40px 0;
+    }
+    h1{
+        @media only screen and (max-width: 425px) {
+            margin-bottom: 40px;
+        }
+    }
     ul {
+        @media only screen and (max-width: 425px) {
+            padding-left: 20px !important;
+        }
         li{
             letter-spacing: -1px;
             list-style-type: disc;
+            @media only screen and (max-width: 425px) {
+                font-size: 16px;
+            }
         }
     }
 }
