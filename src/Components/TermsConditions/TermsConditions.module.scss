@@ -4,10 +4,20 @@
 
 .terms_conditions{
     padding: 118px 0 188px 0;
+    background-image: url(../../../public/images/TermsConditions/waves.svg);
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: top -72px left;
+    // overflow: hidden;
     @media only screen and (max-width: 425px) {
         padding: 40px 0;
+        background-image: none;
     }
     h1{
+        position: sticky;
+        top: 150px;
+        left: 0;
+        right: 0;
         @media only screen and (max-width: 425px) {
             margin-bottom: 40px;
         }

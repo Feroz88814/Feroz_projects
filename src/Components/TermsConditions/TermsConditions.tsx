@@ -1,8 +1,9 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import styles from './TermsConditions.module.scss'
 import { Col, Container, Row } from 'react-bootstrap'
 
 function TermsConditions() {
+
   return (
     <div>
       <div className={styles.emptyHeight}></div>
