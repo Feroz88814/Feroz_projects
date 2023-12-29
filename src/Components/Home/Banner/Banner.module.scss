@@ -34,6 +34,19 @@
 
 // Gsap interaactions
 
-.text-appear {
+.gsap-container {
     overflow: hidden;
+    position: relative;
+}
+
+.span {
+    height: 100px;
+    position: relative;
+    overflow: hidden;
+    span{
+        position: absolute;
+        display: inline-block;
+        left: 0;
+        right: 0;
+      }
 }

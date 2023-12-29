@@ -22,7 +22,7 @@ const SectionSix = () => {
                     delay: 1000,
                     disableOnInteraction: false,
                   }}
-                  speed={700}
+                  speed={1000}
                   modules={[Autoplay]}
                   loop={true}
                   // fadeEffect={{ crossFade: true }}

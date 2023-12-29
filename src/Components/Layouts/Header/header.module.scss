@@ -1,6 +1,9 @@
 @import "../../../styles/0-base/functions";
 @import "../../../styles/utilities/text";
 
+
+// onscroll adding background
+
 .header {
     position: fixed !important;
     left: 0;
@@ -31,6 +34,26 @@
         width: rem(125px);
     }
 }
+
+.navscrollback {
+  background-color: var(--white) !important;
+  box-shadow: var(--boxshadow-wht);
+
+  .act_navlink {
+    color: var(--global) !important;
+  }
+  button {
+    background-color: var(--primary-blue-600) !important;
+    color: var(--white);
+  }
+
+  .logoPath {
+    fill: var(--primary-blue-600);
+  }
+}
+
+// Main header links
+
 .act_navlist {
   gap: 12px;
 }
