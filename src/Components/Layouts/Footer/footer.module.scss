@@ -1,17 +1,34 @@
 @import "../../../styles/0-base/functions";
 
 .act_footer {
-    padding: 100px 0 60px 0;
+    padding: 40px 10px 30px 10px;
     background: var(--global);
     color: var(--white);
+    overflow: hidden;
+    
+    @include respond(small) {
+        padding: 100px 0 60px 0;
+    }
+
+    &__leadtext {
+        @include respond(mobile) {
+            font-size: rem(16px) !important;
+            max-width: 255px;
+        }
+    }
+
     // main footer grid divide
     &__grid {
-        display: grid;
-        gap: 70px;
         border-bottom: 1px solid rgba($color: #fff, $alpha: .2);
         padding-bottom: rem(28px);
         margin-bottom: rem(28px);
-        grid-template-columns: minmax(0, 253px) 2fr;
+        display: grid;
+        gap: 40px;
+        
+        @include respond(small) {
+            grid-template-columns: minmax(0, 253px) 2fr;
+            gap: 70px;
+        }
 
         @media (min-width: 1200px) {
             gap: 130px;
@@ -34,8 +51,10 @@
     }
     &__rightwrap {
         display: grid;
-        grid-template-columns: 1.8fr 1fr 1fr;
-        gap: 30px;
+        gap: 40px;
+        @include respond(small) {
+            grid-template-columns: 1.8fr 1fr 1fr;
+        }
         @media (min-width: 1200px) {
             gap: 70px;
         }

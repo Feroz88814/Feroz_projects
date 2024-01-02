@@ -1,37 +1,42 @@
-.emptyHeight{
-    height: 100px;
+@import '../../styles/utilities//utilities';
+.terms_conditions {
+  padding: 218px 0 188px 0;
+  background-image: url(../../../public/images/TermsConditions/waves.svg);
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: top -72px left;
+  @media only screen and (max-width: 425px) {
+    padding: 140px 0;
+    background-image: none;
+  }
+
+  ul {
+    @media only screen and (max-width: 425px) {
+      padding-left: 20px !important;
+    }
+    li {
+      letter-spacing: -1px;
+      list-style-type: disc;
+      @extend .txt-gray-60;
+      @extend .fs-18;
+      padding-left: 8px !important;
+      margin-bottom: 1.5rem !important;
+      @media only screen and (max-width: 767px) {
+        margin-bottom: 1rem !important;
+        padding-left: 4px !important;
+      }
+    }
+  }
 }
 
-.terms_conditions{
-    padding: 118px 0 188px 0;
-    background-image: url(../../../public/images/TermsConditions/waves.svg);
-    background-repeat: no-repeat;
-    background-size: contain;
-    background-position: top -72px left;
-    // overflow: hidden;
-    @media only screen and (max-width: 425px) {
-        padding: 40px 0;
-        background-image: none;
-    }
-    h1{
-        position: sticky;
-        top: 150px;
-        left: 0;
-        right: 0;
-        @media only screen and (max-width: 425px) {
-            margin-bottom: 40px;
-        }
-    }
-    ul {
-        @media only screen and (max-width: 425px) {
-            padding-left: 20px !important;
-        }
-        li{
-            letter-spacing: -1px;
-            list-style-type: disc;
-            @media only screen and (max-width: 425px) {
-                font-size: 16px;
-            }
-        }
-    }
+.act_sidesticky {
+  position: sticky ;
+  top: 150px;
+  left: 0;
+  right: 0;
+
+  @media only screen and (max-width: 767px) {
+    margin-bottom: 40px;
+    top: 100px ;
+  }
 }

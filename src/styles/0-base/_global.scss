@@ -50,3 +50,33 @@ li, p {
   align-items: center;
   justify-content: center;
 }
+
+
+.act-overflow { 
+  overflow: hidden;
+}
+
+.text-swiper {
+  .swiper {
+    height: 50px;
+    @include respond(small) {
+      width: 450px;
+      height: 100px;
+    }
+    .swiper-slide {
+      @extend .h1;
+      @include respond(small) {
+        text-align: left;
+      }
+    }
+  }
+}
+
+
+// Mobile
+
+section {
+  @include respond(mobile) {
+    padding-inline: .4rem !important;
+  }
+}

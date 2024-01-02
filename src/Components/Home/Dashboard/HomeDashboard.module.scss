@@ -5,9 +5,6 @@
 .main {
   .for-executives {
     text-align: left;
-    button {
-      margin: 26px 26px 0 0;
-    }
   }
 }
 
@@ -25,5 +22,15 @@
       position: absolute;
       left: 0;
     }
+  }
+}
+
+.act-btn_group {
+  display: flex;
+  gap: 26px;
+  
+  @include respond(mobile) {
+    gap: 20px;
+    display: grid;
   }
 }
