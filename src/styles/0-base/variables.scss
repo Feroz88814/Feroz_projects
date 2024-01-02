@@ -1,6 +1,6 @@
 :root {
   --max-width: 1280px;
-  --Epilogue-font: "Epilogue" !important;
+  --Epilogue-font: 'Epilogue' !important;
   --global: #04102b;
   --primary-blue-600: #112c61;
   --primary-blue-400: #336cdc;
@@ -12,7 +12,7 @@
   --red-300: #ff5b5a;
   --bg-primary: #04102b !important;
   --bg-primary-600: #112c61 !important;
---white:#FFFFFF;
+  --white: #ffffff;
   --black: #1c1c1c !important;
   --text-gradient: linear-gradient(
     90deg,
@@ -29,7 +29,7 @@
     #ff4443 24.95%,
     #a36bff 73.33%
   ) !important;
-
+  --bg-gradient: linear-gradient(88deg, #ff4443 0%, #a36bff 98.4%);
   --fw-400: 400 !important;
   --fw-500: 500 !important;
   --fw-600: 600 !important;
@@ -41,7 +41,7 @@
   --bs-brrd-12: 12px !important;
   --bs-brrd-40: 40px !important;
 
-  --boxshadow-wht: 0px 4px 40px 0px rgba(0, 0, 0, 0.10);
+  --boxshadow-wht: 0px 4px 40px 0px rgba(0, 0, 0, 0.1);
 
   --spacing1: -1px;
 }
