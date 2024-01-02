@@ -6,7 +6,7 @@ import Image from "next/image";
 import patterTop from "../../../../public/images/svg/Capaup.svg";
 import patterBottom from "../../../../public/images/svg/Capadown.svg";
 
-const LeadershipHub = () => {
+const LeadershipHub = ({heading}:any) => {
   return (
     <section className="act-bgradial act-section120 act-overflow">
         <div className={`${styles.act_pattern} ${styles.act_pattern_rightTop}`}>
@@ -17,8 +17,9 @@ const LeadershipHub = () => {
           <Col xl={{ span: 11, offset: 1 }}>
             <div className={styles.act_grid2}>
               <h2 className={`${styles.act_sectionheading} h2 mb-0`}>
-                    <span>You are worth</span>{" "}
-                    <span>more than you think</span>
+                    {/* <span>You are worth</span>{" "}
+                    <span>more than you think</span> */}
+                    {heading}
                 </h2>
               <div className={styles.act_contentlist}>
                 <p>

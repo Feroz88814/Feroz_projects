@@ -8,8 +8,18 @@ import SectionSix from "../Components/Home/Sections/SectionSix";
 import ActualizedDashboard from "../Components/Home/Dashboard";
 import LeadershipHub from "../Components/Home/LeadershipHub";
 import YourData from "../Components/Home/YourData";
+import { base_url } from "./api/base";
+import axios from "axios";
 
-export default function Home() {
+export default function Home({ data, error }: any) {
+  // if (error) {
+  //   return (
+  //     <h1 className="text-center ">
+  //       something went wrong please refresh the page
+  //     </h1>
+  //   );
+  // }
+  console.log('raj',data,error)
   return (
     <>
       <Head>
@@ -26,14 +36,23 @@ export default function Home() {
        </Head>
        <Banner
         videoUrl='video/bannervideo.mp4'
-        bannerText="Leadership"
-        bannerHighlight="Delivered by data."
+        bannerText={data?.banner?.heading}
+        bannerDescription={data?.banner?.subHeading}
       />
-      <LeadershipHub />
+      <LeadershipHub heading={data?.intro.heading} />
       <ActualizedDashboard/>
       <YourData />
       <SectionSix/>
       {/* <Slider/> */}
     </>
   );
+}
+export async function getServerSideProps() {
+  try {
+    const response = await axios.post(`${base_url}/home`);
+    const data = response.data.data[0];
+    return { props: { data } };
+  } catch (error: any) {
+    return { props: { error: error.message } };
+  }
 }
