@@ -16,12 +16,29 @@
         padding: 0;
         height: 64px;
         font-weight: var(--fw-500);
+        color: var(--gray-600);
         &:focus{
             outline: 0;
             box-shadow: none;
         }
+        option{
+            color: var(--global);
+            font-size: 29px;
+            -webkit-text-size-adjust: 29px; 
+            -ms-text-size-adjust: 29px;
+            font-weight: var(--fw-500);
+            line-height: 140%; 
+            letter-spacing: -0.2px;
+        }
     }
-    
+    textarea{
+        &.form-control {
+            border-radius: 12px;
+            border: 1px solid var(--grey-200);
+            height: 138px;
+            padding: 15px;
+        }
+    }
     .form-floating>.form-control-plaintext~label, 
     .form-floating>.form-control:focus~label, 
     .form-floating>.form-control:not(:placeholder-shown)~label, 
@@ -32,13 +49,69 @@
         line-height: 26px;
         transform: scale(.85) translateY(-0.8rem) translateX(0.15rem);
     }
-    textarea{
-        &.form-control {
-            border-radius: 12px;
-            border: 1px solid var(--grey-200);
-            height: 138px;
-            padding: 15px;
+    .form-control:focus,
+    .form-control:not(:placeholder-shown){
+        border-image: linear-gradient(90deg, #2968E4 0.17%, #D74AFE 100.17%);
+        border-image-slice: 1;
+        border-bottom: 1px solid transparent;
+        width: 100%;
+        border-radius: 12px;
+    }
+    textarea.form-control:focus,
+    textarea.form-control:not(:placeholder-shown){
+        border-radius: 12px;
+    }
+
+    .react-dropdown-select {
+        border: 0;
+        border-bottom: 1px solid var(--grey-200);
+        background: #FFF;
+        border-radius: 0;
+        padding: 0;
+        height: 64px;
+        &:focus{
+            outline: 0;
+            box-shadow: none;
         }
     }
-    
+    .react-dropdown-select-input, .react-dropdown-select-content  {
+        font-size: 20px;
+        font-weight: var(--fw-500);
+        color: var(--gray-600);
+        &::placeholder{
+            color: var(--gray-600);
+        }
+    }
+    .react-dropdown-select-dropdown {
+        padding: 20px;
+        border-radius: 12px;
+        border: 1px solid rgba(0, 0, 0, 0.12);
+        background: var(--white);
+        box-shadow: 2px 3px 24px 0px rgba(0, 0, 0, 0.08);
+        .react-dropdown-select-item    {
+            color: var(--global);
+            font-size: 20px;
+            font-weight: var(--fw-500);;
+            line-height: 140%; 
+            letter-spacing: -0.2px;
+            border-bottom: 1px solid #EAEAEA;
+            padding: 12px 0;
+            &:first-child{
+                padding-top: 0;
+            }
+            &:last-child{
+                border-bottom: 0;
+                padding-bottom: 0;
+            }
+            &:hover{
+                background-color: transparent;
+            }
+            &.react-dropdown-select-item-selected{
+                background-color: transparent;
+            }
+        }
+    }
 }
+
+
+
