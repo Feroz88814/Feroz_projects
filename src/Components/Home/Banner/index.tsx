@@ -7,10 +7,9 @@ import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Link from "next/link";
 
+
 interface BannerProps {
-  // imageUrl: any;
   videoUrl: string;
-  // altText: string;
   bannerText: string;
   bannerDescription: string;
 }
@@ -23,23 +22,67 @@ const Banner: React.FC<BannerProps> = ({ videoUrl, bannerText,bannerDescription 
   useEffect(() => {
     if (textRef.current) {
       gsap.registerPlugin(ScrollTrigger);
-      gsap.set('.textmask', { opacity: 1,  y: 0, });  
-      gsap.from('.textmask',  1.8, {
-        y: 100,
-        ease: 'power4.out',
-        opacity: 0,
-        delay: 1,
-        skewY: 6,
-        stagger: {
-          amount: 0.2,
+  
+      const elementsToAnimate = [
+        {
+          selector: '.textmask span',
+          initialProperties: { opacity: 1, y: 0 },
+          animation: {
+            y: 100,
+            ease: 'power4.out',
+            opacity: 0,
+            duration: 1.8, // Add the duration property
+            delay: 0.6,
+            skewY: 2,
+            stagger: {
+              amount: 0.2,
+            },
+          },
+          scrollTrigger: {
+            trigger: textRef.current,
+            start: 'top 80%',
+          },
         },
-        scrollTrigger: {
-          trigger: textRef.current,
-          start: 'top 80%', // Adjust the start position as needed
+        {
+          selector: '.gsp-des',
+          initialProperties: { opacity: 1, y: 0 },
+          animation: {
+            y: 40,
+            ease: 'power4.out',
+            opacity: 0,
+            duration: 1, // Add the duration property
+            delay: 1.4,
+          },
+          scrollTrigger: {
+            trigger: textRef.current,
+            start: 'top 80%',
+          },
         },
+        {
+          selector: '.gsp-link',
+          initialProperties: { opacity: 1, y: 0 },
+          animation: {
+            y: 40,
+            ease: 'power4.out',
+            opacity: 0,
+            duration: 1, // Add the duration property
+            delay: 1.8,
+          },
+          scrollTrigger: {
+            trigger: textRef.current,
+            start: 'top 80%',
+          },
+        },
+        // Add more elements as needed
+      ];
+  
+      elementsToAnimate.forEach((element) => {
+        gsap.set(element.selector, element.initialProperties);
+        gsap.from(element.selector, element.animation);
       });
     }
   }, []);
+  
 
   return (
     <section className={`${styles.act_bannerwrapper} px-0`}>    
@@ -59,11 +102,11 @@ const Banner: React.FC<BannerProps> = ({ videoUrl, bannerText,bannerDescription 
                   <div className={styles.span}>
                     <span className={`txt-red d-block`}>{bannerHighlight}</span>
                   </div> */}
-                    <h1 className={`gsap-container h1 text-center textmask`} ref={textRef}
+                    <h1 className={`h1 text-center textmask`} ref={textRef}
                         dangerouslySetInnerHTML={{__html: bannerText}}
                        />
-                    <p className='fs-20 px-4 px-md-5 mx-xl-5'>{bannerDescription}</p>
-                    <Link className='act-btn act-btn--lg act-btn-default mt-4 mt-md-5' href="mailto:team@actualized.io">Check Membership</Link>
+                    <p className='fs-20 px-4 px-md-5 mx-xl-5 gsp-des'>{bannerDescription}</p>
+                    <Link className='act-btn act-btn--lg act-btn-default mt-4 mt-md-5 gsp-link' href="mailto:team@actualized.io">Check Membership</Link>
                 </Col>
               </Row>
           </Container>
