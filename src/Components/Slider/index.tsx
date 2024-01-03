@@ -1,4 +1,6 @@
-import React, { useRef } from "react";
+import React, { useRef, useEffect } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import styles from "./Slider.module.scss";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
@@ -58,11 +60,41 @@ const sliderData = [
   },
 ];
 
+gsap.registerPlugin(ScrollTrigger);
+
 const Slider = () => {
     const swiperRef = useRef<SwiperType>();
+  
+    useEffect(() => {
+      gsap.from(".gsap-sec-solo .txt", {
+        opacity: 0,
+        x: -80,
+        stagger: 0.3,
+        delay: 1,
+        duration: 1,
+        ease: 'power4.out',
+        scrollTrigger: {
+          trigger: ".gsap-sec-solo",
+          start: "top 80%", // Adjust the start position as needed
+        },
+      });
+      gsap.from(".gsp-slider .item", {
+        opacity: 0,
+        stagger: 0.3,
+        delay: 1.6,
+        x: -80,
+        duration: 1,
+        ease: 'power4.out',
+        scrollTrigger: {
+          trigger: ".gsap-sec-solo",
+          start: "top 70%", // Adjust the start position as needed
+        },
+      });
+    }, []);
+
   return (
-    <section className={styles.container}>
-      <h2 className="h2 mb-4 ms-3 ms-md-0">Leadership Hub</h2>
+    <section className={`${styles.container} gsap-sec-solo`}>
+      <h2 className="h2 mb-4 ms-3 ms-md-0 txt">Leadership Hub</h2>
       <Swiper
       breakpoints={{
         640: {
@@ -84,7 +116,7 @@ const Slider = () => {
           clickable: true,
         }}
         // modules={[Pagination]}
-        className={styles.mySwiper}
+        className={`${styles.mySwiper} gsp-slider`}
         modules={[Navigation]}
         onBeforeInit={(swiper) => {
           swiperRef.current = swiper;
@@ -92,7 +124,7 @@ const Slider = () => {
         
       >
         {sliderData.map((item) => (
-          <SwiperSlide className={styles.swiper_slide}>
+          <SwiperSlide className={`${styles.swiper_slide} item`}>
             <Image
               src={item.image}
               width={425}
@@ -117,11 +149,11 @@ const Slider = () => {
         </button>
         <button className={styles.icon_btn} onClick={() => swiperRef.current?.slideNext()}>
         <Image
-                            src={NextIcon}
-                            alt="My SVG Image"
-                            width={18}
-                            height={18}
-                          />
+            src={NextIcon}
+            alt="My SVG Image"
+            width={18}
+            height={18}
+          />
         </button>
         </div>
         <div className={styles.view_all}>View All</div>

@@ -1,3 +1,23 @@
+@import "../0-base//variables.scss";
+
 .act-pos-rel {
     position: relative;
+}
+
+// Text Typing animation
+
+.act-txt-type > .txt {
+    display: inline-block;
+    // border-right: 0.2rem solid var(--global);
+
+    &::after {
+        content: "";
+        position: absolute;
+        top: 45%;
+        right: -10px;
+        height: rem(59px);
+        width: rem(4px);
+        background: var(--global);
+        transform: translateY(-50%);
+    }
 }

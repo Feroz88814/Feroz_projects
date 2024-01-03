@@ -4,10 +4,10 @@ import Banner from "../Components/Home/Banner";
 // import BannerHome from "../../public/images/Banners/homebanner.webp"
 // import BannerHome from "../../public/video/bannervideo.mp4";
 import Slider from "../Components/Slider";
-import SectionSix from "../Components/Home/Sections/SectionSix";
 import ActualizedDashboard from "../Components/Home/Dashboard";
 import LeadershipHub from "../Components/Home/LeadershipHub";
 import YourData from "../Components/Home/YourData";
+import SuiteLeaders from "../Components/Home/Suiteleaders";
 import { base_url } from "./api/base";
 import axios from "axios";
 
@@ -42,7 +42,7 @@ export default function Home({ data, error }: any) {
       <LeadershipHub heading={data?.intro.heading} />
       <ActualizedDashboard/>
       <YourData />
-      <SectionSix/>
+      <SuiteLeaders/>
       <Slider/>
     </>
   );

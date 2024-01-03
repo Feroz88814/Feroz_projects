@@ -23,7 +23,7 @@ const LeadershipHub = ({ heading }: any) => {
       ease: 'power4.out',
       scrollTrigger: {
         trigger: ".gsp-sheading",
-        start: "top 60%", // Adjust the start position as needed
+        start: "top 80%", // Adjust the start position as needed
       },
     });
 
@@ -36,7 +36,7 @@ const LeadershipHub = ({ heading }: any) => {
       ease: 'power4.out',
       scrollTrigger: {
         trigger: ".gsp-spara",
-        start: "top 60%", // Adjust the start position as needed
+        start: "top 80%", // Adjust the start position as needed
       },
     });
   }, []);
