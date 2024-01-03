@@ -75,19 +75,19 @@ const Slider = () => {
         ease: 'power4.out',
         scrollTrigger: {
           trigger: ".gsap-sec-solo",
-          start: "top 80%", // Adjust the start position as needed
+          start: "top 70%", // Adjust the start position as needed
         },
       });
       gsap.from(".gsp-slider .item", {
         opacity: 0,
         stagger: 0.3,
         delay: 1.6,
-        x: -80,
+        x: 80,
         duration: 1,
         ease: 'power4.out',
         scrollTrigger: {
           trigger: ".gsap-sec-solo",
-          start: "top 70%", // Adjust the start position as needed
+          start: "top 60%", // Adjust the start position as needed
         },
       });
     }, []);
