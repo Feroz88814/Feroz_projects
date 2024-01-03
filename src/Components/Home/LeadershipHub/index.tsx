@@ -11,6 +11,7 @@ import patterBottom from "../../../../public/images/svg/Capadown.svg";
 gsap.registerPlugin(ScrollTrigger);
 
 const LeadershipHub = ({ heading }: any) => {
+  
   useEffect(() => {
     // GSAP animation
     gsap.from(".gsp-sheading span", {
@@ -22,7 +23,7 @@ const LeadershipHub = ({ heading }: any) => {
       ease: 'power4.out',
       scrollTrigger: {
         trigger: ".gsp-sheading",
-        start: "bottom 100%", // Adjust the start position as needed
+        start: "top 60%", // Adjust the start position as needed
       },
     });
 
@@ -35,7 +36,7 @@ const LeadershipHub = ({ heading }: any) => {
       ease: 'power4.out',
       scrollTrigger: {
         trigger: ".gsp-spara",
-        start: "bottom 100%", // Adjust the start position as needed
+        start: "top 60%", // Adjust the start position as needed
       },
     });
   }, []);

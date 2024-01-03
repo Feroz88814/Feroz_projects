@@ -43,7 +43,7 @@ export default function Home({ data, error }: any) {
       <ActualizedDashboard/>
       <YourData />
       <SectionSix/>
-      {/* <Slider/> */}
+      <Slider/>
     </>
   );
 }
