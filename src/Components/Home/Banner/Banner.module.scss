@@ -30,7 +30,7 @@
     width: 100%;
     background: linear-gradient(0deg, rgba(6, 19, 44, 0.53) 0%, rgba(6, 19, 44, 0.53) 100%);
     color: var(--white);
-    span{
+    span:last-child{
         @extend .txt-red;
     }
 }
@@ -40,18 +40,4 @@
 // .gsap-container {
 //     overflow: hidden;
 //     position: relative;
-//     background-color: red;
-    
-// }
-
-// .span {
-//     height: 100px;
-//     position: relative;
-//     overflow: hidden;
-//     span{
-//         position: absolute;
-//         display: inline-block;
-//         left: 0;
-//         right: 0;
-//       }
 // }

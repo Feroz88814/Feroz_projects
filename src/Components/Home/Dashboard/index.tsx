@@ -1,33 +1,80 @@
-import React from "react";
+import React , { useEffect } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import styles from "./HomeDashboard.module.scss";
 import { Tabs, Tab, Row, Col, Container } from "react-bootstrap";
 import dashboardImg from "../../../../public/images/Home/dashboardImg.png";
 import Image from "next/image";
 
+
+gsap.registerPlugin(ScrollTrigger);
+
 const ActualizedDashboard = () => {
+
+  useEffect(() => {
+    // GSAP animation
+    gsap.from(".gsp-heading31 .txt", {
+      opacity: 0,
+      y: 30,
+      stagger: 0.3,
+      delay: .6,
+      duration: 1,
+      ease: 'power4.out',
+      scrollTrigger: {
+        trigger: ".gsp-heading31",
+        start: "top 60%", // Adjust the start position as needed
+      },
+    });
+   
+    gsap.from(".gsp-fig", {
+      opacity: 0,
+      x: 50,
+      delay: 1,
+      duration: 1,
+      ease: 'power4.out',
+      scrollTrigger: {
+        trigger: ".gsp-fig",
+        start: "top 80%", // Adjust the start position as needed
+      },
+    });
+
+    gsap.from(".for-executives .onebyone", {
+      opacity: 0,
+      y: 50,
+      stagger: 0.3,
+      duration: 1,
+      delay: 1.6,
+      ease: "power4.out",
+      scrollTrigger: {
+        trigger: ".for-executives",
+        start: "top 80%",
+      },
+    });
+  }, []);
+  
   return (
-    <section className={`${styles.main} text-center act-section100 `}>
-          <Container>
+    <section className={`${styles.main} text-center act-section100`}>
+          <Container className="gsp-heading31">
             <Row>
-              <h2 className="h2 fw-medium txt-primary">The Actualized Dashboard</h2>
-              <p className="fs-20 txt-primary act-lettrspace1">You won’t need a CV anymore.</p>
+              <h2 className="h2 fw-medium txt-primary txt">The Actualized Dashboard</h2>
+              <p className="fs-20 txt-primary act-lettrspace1 txt">You won’t need a CV anymore.</p>
             </Row>
-            <Tabs className="actualize_tabs">
+            <Tabs className="actualize_tabs txt">
               <Tab eventKey="executive" title="Executive">
                   <Row className="gap-4 gap-md-5 align-items-md-center">
                     <Col md={6}>
-                      <Image className="w-100 h-auto" src={dashboardImg} alt="" />
+                      <Image className="w-100 h-auto gsp-fig" src={dashboardImg} alt="" />
                     </Col>
-                    <Col md={5} className={styles['for-executives']}>
-                      <h3 className="fs-40 fw-semibold act-textgradient--sec d-inline-block mb-3">For Executives</h3>
-                      <ul className={styles.act_blocklist}>
+                    <Col md={5} className={`${styles['for-executives']} for-executives`}>
+                      <h3 className="fs-40 fw-semibold act-textgradient--sec d-inline-block mb-3 onebyone">For Executives</h3>
+                      <ul className={`${styles.act_blocklist} gsp-list onebyone`}>
                         <li>Are you paid in line with the market?</li>
                         <li>Does your pay match your performance?</li>
                         <li>Can you earn more?</li>
                         <li>Do your know about better jobs in the market?</li>
                       </ul>
-                      <div className={`${styles['act-btn_group']} mt-3 mt-md-4`}>
-                        <button className='act-btn act-btn-primary act-btn--lg act-btn-wauto '>Build Your Dashboard</button>
+                      <div className={`${styles['act-btn_group']} mt-3 mt-md-4 onebyone`}>
+                        <button className='act-btn act-btn-primary act-btn--lg act-btn-wauto'>Build Your Dashboard</button>
                         <button className='act-btn act-border act-border-pri-info'>Learn More</button>
                       </div>
                     </Col>

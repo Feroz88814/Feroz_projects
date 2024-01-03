@@ -65,7 +65,7 @@
   &::after {
     content: "";
     transition: all ease-in-out 0.5s;
-    background: none repeat scroll 0 0 #FF5B5A;
+    background: none repeat scroll 0 0 var(--red-300);
     display: block;
     height: 1.5px;
     width: 0;
