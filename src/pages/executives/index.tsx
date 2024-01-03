@@ -6,6 +6,7 @@ import BuildPortfolio from '../../Components/Executive/Porfolio'
 import YourData from '../../Components/Home/YourData'
 import Slider from '../../Components/Slider'
 import FAQ from '../../Components/Executive/FAQ'
+import ExecCheckMembership from '../../Components/Executive/checkMemb'
 
 const Executives = ({ data, error }: any) => {
   console.log('raj', data, error)
@@ -16,10 +17,20 @@ const Executives = ({ data, error }: any) => {
         bannerText={data?.banner?.heading}
         bannerDescription={data?.banner?.subText}
       />
-      <BuildPortfolio />
-      <YourData />
-      <Slider />
-      <FAQ />
+      <BuildPortfolio
+        heading={data.dashboard.heading}
+        subHeading={data.dashboard.subText}
+        sideMenu={data.dashboard.cards}
+      />
+      <YourData heading={data.hero.heading} subText={data.hero.subText} />
+      <ExecCheckMembership heading={data.hero.heroText} />
+      <Slider cards={data.leadership.posts} />
+      <FAQ
+        joinText={data.ctaBlock.title}
+        faqTitle={data.faq.heading}
+        faqSubText={data.faq.subText}
+        faqs={data.faq.posts}
+      />
     </div>
   )
 }

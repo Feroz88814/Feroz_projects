@@ -1,15 +1,15 @@
-import Head from "next/head";
-import Banner from "../Components/Home/Banner";
+import Head from 'next/head'
+import Banner from '../Components/Home/Banner'
 // import Header from "../components/global/Header";
 // import BannerHome from "../../public/images/Banners/homebanner.webp"
 // import BannerHome from "../../public/video/bannervideo.mp4";
-import Slider from "../Components/Slider";
-import ActualizedDashboard from "../Components/Home/Dashboard";
-import LeadershipHub from "../Components/Home/LeadershipHub";
-import YourData from "../Components/Home/YourData";
-import SuiteLeaders from "../Components/Home/Suiteleaders";
-import { base_url } from "./api/base";
-import axios from "axios";
+import Slider from '../Components/Slider'
+import ActualizedDashboard from '../Components/Home/Dashboard'
+import LeadershipHub from '../Components/Home/LeadershipHub'
+import YourData from '../Components/Home/YourData'
+import SuiteLeaders from '../Components/Home/Suiteleaders'
+import { base_url } from './api/base'
+import axios from 'axios'
 
 export default function Home({ data, error }: any) {
   // if (error) {
@@ -19,7 +19,7 @@ export default function Home({ data, error }: any) {
   //     </h1>
   //   );
   // }
-  console.log('raj',data,error)
+  console.log('raj', data, error)
   return (
     <>
       <Head>
@@ -33,26 +33,26 @@ export default function Home({ data, error }: any) {
         />
         {/* <link rel="manifest" href="/manifest.json"></link> */}
         <link rel="icon" href="/favicon.ico" />
-       </Head>
-       <Banner
-        videoUrl='video/bannervideo.mp4'
+      </Head>
+      <Banner
+        videoUrl="video/bannervideo.mp4"
         bannerText={data?.banner?.heading}
         bannerDescription={data?.banner?.subHeading}
       />
       <LeadershipHub heading={data?.intro.heading} />
-      <ActualizedDashboard/>
-      <YourData />
-      <SuiteLeaders/>
-      <Slider/>
+      <ActualizedDashboard />
+      <YourData heading={data.hero.title} subText={data.hero.subText} />
+      <SuiteLeaders />
+      <Slider cards={data.leaderShipHub.leaderShipPost} />
     </>
-  );
+  )
 }
 export async function getServerSideProps() {
   try {
-    const response = await axios.post(`${base_url}/home`);
-    const data = response.data.data[0];
-    return { props: { data } };
+    const response = await axios.post(`${base_url}/home`)
+    const data = response.data.data[0]
+    return { props: { data } }
   } catch (error: any) {
-    return { props: { error: error.message } };
+    return { props: { error: error.message } }
   }
 }

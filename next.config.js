@@ -1,4 +1,12 @@
 /** @type {import('next').NextConfig} */
-const nextConfig = {}
+const nextConfig = {
+    images: {
+        minimumCacheTTL: 60,
+        domains: [
+          "terra-cms.irepo.in",
+        ],
+        unoptimized: false,
+      },
+}
 
 module.exports = nextConfig

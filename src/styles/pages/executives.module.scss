@@ -23,15 +23,22 @@
     margin-bottom: 16px;
     line-height: 100%;
   }
-  button {
-    margin-top: 50px;
+  .description{
+    @extend .fs-20;
+    @extend .txt-gray;
+    @extend .fw-medium;
+    margin-bottom: 60px !important;
     @media (max-width: 767px) {
-      margin-top: 40px;
-      width: 100%;
+      margin-bottom: 40px !important;
     }
   }
 }
-//faq section
+.membership {
+  span {
+    @extend .act-textgradient--sec;
+  }
+}
+// faq section
 .join-early {
   .pioneer {
     margin-bottom: 100px;
@@ -41,49 +48,47 @@
       margin-bottom: 80px;
       padding: 80px 0;
     }
-    
   }
 }
 
-.custom_accordion{
+.custom_accordion {
   padding: 100px 0;
-  h2{
-      max-width: 879px;
-      width: 100%;
+  h2 {
+    max-width: 879px;
+    width: 100%;
   }
-  
 }
 
-.contatc_accordion{
-  h2{
-      max-width: 100%;
+.contatc_accordion {
+  h2 {
+    max-width: 100%;
   }
-  .accordion_item{
-      border: 0;
-      border-bottom: 1px solid #E4E4E5;
-      padding: 30px 0;
-      border-radius: 0;
+  .accordion_item {
+    border: 0;
+    border-bottom: 1px solid #e4e4e5;
+    padding: 30px 0;
+    border-radius: 0;
   }
-  button{
-      background: transparent !important;
+  button {
+    background: transparent !important;
+    width: 100%;
+    color: #04102b !important;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 140%;
+    letter-spacing: -0.24px;
+    box-shadow: none !important;
+    padding: 0;
+    &::after {
+      width: 21px;
+      height: 21px;
+    }
+  }
+  .accordion_body {
+    padding: 20px 0 0 0;
+    p {
+      max-width: 777px;
       width: 100%;
-      color: #04102B !important;
-      font-size: 24px;
-      font-weight: 500;
-      line-height: 140%;
-      letter-spacing: -0.24px;
-      box-shadow: none !important;
-      padding: 0;
-      &::after{
-          width: 21px;
-          height: 21px;
-      }
-  }
-  .accordion_body{
-      padding: 20px 0 0 0;
-      p{
-          max-width: 777px;
-          width: 100%;
-      }
+    }
   }
 }
