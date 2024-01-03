@@ -6,11 +6,11 @@ import Accordion from 'react-bootstrap/Accordion';
 function Accordion1() {
   return (
     <div>
-        <section className={styles.custom_accordion}>
+        <section className={styles.accordions}>
             <Container>
                 <h2 className='h2 mb-4 pb-3'>Your questions are very welcome. See if we have already addressed your question.</h2>
 
-                <Accordion defaultActiveKey="0" className={styles.contatc_accordion}>
+                <Accordion defaultActiveKey="0" className={styles.accordion_ques}>
                     <Accordion.Item eventKey="0"  className={styles.accordion_item}>
                         <Accordion.Header>How much does your subscription cost?</Accordion.Header>
                         <Accordion.Body className={styles.accordion_body}>

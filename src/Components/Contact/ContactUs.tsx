@@ -1,9 +1,10 @@
-import React from 'react'
+import React, { useState } from 'react'
 import styles from './Contact.module.scss'
 import { Container } from 'react-bootstrap'
 import * as Yup from 'yup';
 import { ErrorMessage, Field, Form, Formik } from 'formik';
 import Select from 'react-dropdown-select';
+
 
 
 function ContactUs() {
@@ -13,28 +14,38 @@ function ContactUs() {
         company: '',
         message: '',
         selectedOption: '',
-      };
+    };
     
-      const validationSchema = Yup.object({
+    const validationSchema = Yup.object({
         labelText: Yup.string().required('Enter label text'),
         email: Yup.string().matches(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}$/, 'Invalid email address').required(' Enter your email address'),
         company: Yup.string().required('Enter your company'),
         message: Yup.string().required('Enter your message'),
         selectedOption: Yup.string().required('Select an option'),
-      });
+    });
     
-      const onSubmit = (values:any) => {
+    
+    const onSubmit = (values:any) => {
         console.log(values);
-      };
-      const options = [
+    };
+    const options = [
         { value: 'option1', label: 'Option 1' },
         { value: 'option2', label: 'Option 2' },
         { value: 'option3', label: 'Option 3' },
-      ];
-    //   const options1 = [
-    //     'one', 'two', 'three'
-    //   ];
-    //   const defaultOption = options1[0];
+    ];
+
+
+    const [selectedOption, setSelectedOption] = useState('');
+    const [isFocused, setIsFocused] = useState(false);
+      
+    const handleFocus = () => {
+        setIsFocused(true);
+    };
+    
+    const handleBlur = () => {
+        selectedOption.length===0 && setIsFocused(false);
+    };
+
     return (
         <div>
             <div className={styles.emptyHeight}></div>
@@ -47,38 +58,39 @@ function ContactUs() {
                             <div className="form-floating form-group col-md-6">
                                 <Field type="text" className="form-control act-border-gray fs-20" name="labelText" id="labelText" autocomplete="off" placeholder=" " />
                                 <label htmlFor="floatingInput" className="form-label fs-20">Label text*</label>
-                                <ErrorMessage name="labelText" component="div" />
+                                <ErrorMessage className='error' name="labelText" component="div" />
                             </div>
                             <div className="form-floating form-group col-md-6">
                                 <Field type="email" className="form-control act-border-gray fs-20" name="email" id="email" autocomplete="off" placeholder=" " />
                                 <label htmlFor="floatingInput" className="form-label fs-20">Email Address</label>
-                                <ErrorMessage name="email" component="div" />
+                                <ErrorMessage className='error' name="email" component="div" />
                             </div>
                             <div className="form-floating form-group col-md-6">
                                 <Field type="email" className="form-control act-border-gray fs-20" name="company" id="company" placeholder=" " />
                                 <label htmlFor="floatingInput" className="form-label fs-20">Company</label>
-                                <ErrorMessage name="company" component="div" />
+                                <ErrorMessage className='error' name="company" component="div" />
                             </div>
-                            <div className="form-floating form-group col-md-6">
+                            <div className={`floating-label-select ${isFocused || selectedOption ? 'active' : ''} form-group col-md-6`} >
                                 <Field name="selectedOption"
                                     render={({ field, form }:any) => (
                                         <Select
                                             {...field}
                                             options={options}
-                                            placeholder="Select an option"
-                                            onChange={(selected:any) => form.setFieldValue('selectedOption', selected[0]?.value || '')} />
-                                            // style={{
-                                            //     border: `1px solid ${Form.touched.selectedOption && Form.errors.selectedOption ? 'red' : '#ccc'}`,
-                                            //   }}
+                                            values={[selectedOption]}
+                                            placeholder=" "
+                                            onChange={(selected:any) =>{ form.setFieldValue('selectedOption', selected[0]?.value || '');setSelectedOption(selected[0]?.value || '')}} 
+                                            onDropdownOpen={()=>handleFocus()}
+                                            onDropdownClose={()=>handleBlur()}
+                                        />
                                     )}
                                 />
-                                <ErrorMessage name="selectedOption" component="div" />
-                                {/* <label htmlFor="floatingInput" className="form-label fs-20">I am looking for*</label> */}
+                                <ErrorMessage className='error' name="selectedOption" component="div" />
+                                <label htmlFor="floatingInput" className="fs-20 label">I am looking for*</label>
                             </div>
                             <div className="form-group col-md-6">
                                 <label htmlFor="floatingInput" className="form-label fs-20">Your message to us</label>
                                 <Field as="textarea" className="form-control act-border-gray fs-20" name="message" id="message" placeholder="" />
-                                <ErrorMessage name="message" component="div" />
+                                <ErrorMessage className='error' name="message" component="div" />
                             </div>
                             <div className='col-md-12'>
                                 <button type="submit" className="act-btn act-btn-primary act-btn--sm">Submit</button>
@@ -89,6 +101,7 @@ function ContactUs() {
             </section>
         </div>
     )
+                                    
 }
 
 export default ContactUs

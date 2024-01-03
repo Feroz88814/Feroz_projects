@@ -1,6 +1,29 @@
+@import "../../../styles/0-base/functions";
+@import '../../../styles/utilities/utilities';
 
-.custom_accordion{
+.accordions{
     padding: 100px 0;
+    position: relative;
+    @include respond(mobile) {
+        padding: 80px 0;
+    }
+    &::after{
+        content: '';
+        position: absolute;
+        background-image: url(../../../../public/images/ContactUs/contact-wave.svg);
+        background-repeat: no-repeat;
+        background-size: contain;
+        background-position: top right;
+        background-position: top right;
+        height: 2101px;
+        width: 800px;
+        top: -1020px;
+        right: 0;
+        z-index: -1;
+        @include respond(mobile) {
+            display: none;
+        }
+    }
     h2{
         max-width: 879px;
         width: 100%;
@@ -8,7 +31,7 @@
     
 }
 
-.contatc_accordion{
+.accordion_ques{
     h2{
         max-width: 100%;
     }
@@ -17,6 +40,10 @@
         border-bottom: 1px solid #E4E4E5;
         padding: 30px 0;
         border-radius: 0;
+        background-color: transparent;
+        @include respond(mobile) {
+            padding: 16px 0;
+        }
     }
     button{
         background: transparent !important;
@@ -28,9 +55,19 @@
         letter-spacing: -0.24px;
         box-shadow: none !important;
         padding: 0;
+        @include respond(mobile) {
+            font-size: 22px;
+        }
         &::after{
             width: 21px;
             height: 21px;
+            
+            @include respond(mobile) {
+                background-position: right;
+                padding-left: 40px;
+                width: 15px;
+                height: 15px;
+            }
         }
     }
     .accordion_body{
