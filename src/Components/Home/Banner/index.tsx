@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useRef} from 'react'
 import { gsap } from 'gsap'
 import ScrollTrigger from 'gsap/dist/ScrollTrigger'
 import styles from './Banner.module.scss'
@@ -109,7 +109,11 @@ const Banner: React.FC<BannerProps> = ({
             <Col xl={11} lg={12} className="mx-auto text-center">
               <h1
                 className={`${
-                  router.pathname === '/' ? 'h1' : 'fs-64'
+                  router.pathname === '/'
+                    ? 'h1'
+                    : router.pathname === '/executives'
+                    ? 'fs-64 act-wordtarget'
+                    : 'fs-64'
                 } text-center textmask`}
                 ref={textRef}
                 dangerouslySetInnerHTML={{ __html: bannerText }}

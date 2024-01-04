@@ -12,8 +12,10 @@ const epilogue = Epilogue({
   variable: "--heebo-font",
 });
 
+// pathname
+
 const MyApp: React.FC<AppProps> = ({ Component, pageProps }) => {
-  const { pathname } = useRouter();
+  const {  } = useRouter();
   return (
     <main className={`${epilogue.className}`}>
       <Layout>

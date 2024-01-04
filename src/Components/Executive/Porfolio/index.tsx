@@ -1,28 +1,78 @@
-import React from 'react'
+import React, {useEffect} from 'react'
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import { Container, Row, Col } from 'react-bootstrap'
 import Image from 'next/image'
 import dashboardImg from '../../../../public/images/Home/dashboardImg.png'
 import styles from '../../../styles/pages/executives.module.scss'
+
+gsap.registerPlugin(ScrollTrigger);
+
 const BuildPortfolio = (props: any) => {
   const { heading, subHeading, sideMenu } = props
+
+  useEffect(() => {
+    // GSAP animation
+    gsap.from(".gsp-herocontent .txt", {
+      opacity: 0,
+      y: 80,
+      stagger: 0.3,
+      delay: 1,
+      duration: 1,
+      ease: 'power4.out',
+      scrollTrigger: {
+        trigger: ".gsp-herocontent",
+        start: "top 80%", // Adjust the start position as needed
+      },
+    });
+
+    gsap.from(".gsap-row .blockcateg", {
+      opacity: 0,
+      y: 80,
+      stagger: 0.3,
+      duration: 1,
+      delay: 1.6,
+      ease: 'power4.out',
+      scrollTrigger: {
+        trigger: ".gsap-row",
+        start: "top 60%", // Adjust the start position as needed
+      },
+    });
+
+    gsap.from(".gsap-row img", {
+      opacity: 0,
+      x: -80,
+      duration: 1,
+      delay: 1.6,
+      ease: 'power4.out',
+      scrollTrigger: {
+        trigger: ".gsap-row",
+        start: "top 60%", // Adjust the start position as needed
+      },
+    });
+    
+  }, []);
+
   return (
-    <Container className={styles.portfolio}>
-      <h2 className="h2 fw-medium txt-primary">{heading}</h2>
-      <p className="act-lettrspace1 fs-20">{subHeading}</p>
-      <Row className="gap-4 gap-md-5 flex-column-reverse flex-md-row">
-        <Col md={5}>
+    <Container className={`${styles.portfolio} gsp-herocontent`}>
+      <h2 className="h2 fw-medium txt-primary txt mb-3">{heading}</h2>
+      <p className="act-lettrspace1 fs-20 txt">{subHeading}</p>
+      <Row className="gap-4 gap-md-5 flex-column-reverse flex-md-row mt-5 pt-md-3 gsap-row">
+        <Col md={5} className={styles.act_gridv}>
           {sideMenu.map((item: any) => (
             <React.Fragment key={item.title}>
-              <span className={styles.higlight_span}>{item.title}</span>
-              <h3 className="fs-40 fw-semibold act-textgradient--sec d-inline-block mb-2">
-                {item.heading}
-              </h3>
-              <p className={styles.description}>
-                {item.subText}
-              </p>
+              <div className={`${styles.act_gridv_item} blockcateg`}>
+                <span className={`${styles.higlight_span} fs-16 text-uppercase fw-semibold`}>{item.title}</span>
+                <h3 className="fs-40 fw-semibold act-textgradient--sec d-inline-block mb-2">
+                  {item.heading}
+                </h3>
+                <p className={styles.description}>
+                  {item.subText}
+                </p>
+              </div>
             </React.Fragment>
           ))}
-          <button className="act-btn act-btn-primary act-btn--lg">
+          <button className="act-btn act-btn-primary act-btn--lg blockcateg">
             Build Your Portfolio
           </button>
         </Col>

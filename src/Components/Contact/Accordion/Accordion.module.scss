@@ -2,11 +2,6 @@
 @import '../../../styles/utilities/utilities';
 
 .accordions{
-    padding: 100px 0;
-    position: relative;
-    @include respond(mobile) {
-        padding: 80px 0;
-    }
     &::after{
         content: '';
         position: absolute;
@@ -28,7 +23,6 @@
         max-width: 879px;
         width: 100%;
     }
-    
 }
 
 .accordion_ques{

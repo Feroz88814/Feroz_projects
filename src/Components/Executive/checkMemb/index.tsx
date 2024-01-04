@@ -1,7 +1,11 @@
-import React from 'react'
+import React, {useEffect} from 'react'
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import styles from '../../../styles/pages/executives.module.scss'
 import { Container } from 'react-bootstrap'
 import MultiTextAnimation from '../../Common/MultiTextAnimation'
+
+gsap.registerPlugin(ScrollTrigger);
 
 const ExecCheckMembership = (props: any) => {
   const { heading } = props
@@ -21,16 +25,31 @@ const ExecCheckMembership = (props: any) => {
     }
   }
   const [textInsideSpan, textOutsideSpan] = separateTextFromSpan(heading)
+  useEffect(() => {
+    // GSAP animation
+    gsap.from(".gsp-herosec .txt", {
+      opacity: 0,
+      y: 80,
+      stagger: 0.3,
+      delay: 1,
+      duration: 1,
+      ease: 'power4.out',
+      scrollTrigger: {
+        trigger: ".gsp-herosec",
+        start: "top 80%",
+      },
+    });
+  }, []);
   return (
     <section className="act-section100 act-overflow">
-      <Container className="mx-auto text-center">
-        <h2 className={`${styles.membership} h1 `}>
+      <Container className="mx-auto text-center gsp-herosec">
+        <h2 className={`${styles.membership} h1 txt`}>
           {textOutsideSpan}{' '}
           <MultiTextAnimation words={[textInsideSpan]} wait={3000} />
         </h2>
         {/* //   dangerouslySetInnerHTML={{ __html: heading }}
         // /> */}
-        <button className="act-btn act-btn-primary mt-4 mt-md-5">
+        <button className="act-btn act-btn-primary mt-4 mt-md-5 txt">
           Check Membership
         </button>
       </Container>

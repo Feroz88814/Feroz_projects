@@ -45,7 +45,7 @@ const Slider = ({ cards }: any) => {
 
   return (
     <section className={`${styles.container} gsap-sec-solo`}>
-      <h2 className="h2 mb-4 ms-3 ms-md-0 txt">Leadership Hub</h2>
+      <h2 className="h2 mb-4 mb-md-5 ms-3 ms-md-0 txt">Leadership Hub</h2>
       <Swiper
         breakpoints={{
           640: {
@@ -79,6 +79,7 @@ const Slider = ({ cards }: any) => {
               src={item.image}
               width={425}
               height={340}
+              className={styles.act_sliderfig}
               alt="Picture of the author"
             />
             <div className={`${styles.date} fs-16 fw-medium`}>{item.date}</div>

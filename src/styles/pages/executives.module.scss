@@ -6,49 +6,64 @@
     margin-top: 80px;
     margin-bottom: 80px;
   }
-  h2 + p {
-    margin-bottom: 60px !important;
-    @media (max-width: 767px) {
-      margin-bottom: 40px !important;
-    }
-  }
   .higlight_span {
-    font-size: 16px;
-    font-weight: 700;
-    padding: 12px 16px;
+    padding: 10px 16px;
     border-radius: 10px;
     display: block;
     width: fit-content;
     background-color: #e7e9ff;
     margin-bottom: 16px;
     line-height: 100%;
+    letter-spacing: -0.16px;
   }
   .description {
     @extend .fs-20;
     @extend .txt-gray;
     @extend .fw-medium;
-    margin-bottom: 60px !important;
-    @media (max-width: 767px) {
-      margin-bottom: 40px !important;
-    }
+    letter-spacing: var(--spacing1);
   }
 }
 .membership {
   max-width: 1050px;
   margin: 0 auto;
 }
-// faq section
+
+
+// Join now
+
 .join-early {
   .pioneer {
-    margin-bottom: 100px;
+    position: relative;
     padding: 72px 0;
-    background-image: var(--bg-gradient);
     @media (max-width: 767px) {
       margin-bottom: 80px;
       padding: 80px 0;
     }
   }
 }
+
+.act_gridv {
+  display: grid;
+  gap: rem(60px);
+  
+  &_item {
+    p{
+      padding-right: rem(80px) !important;
+    }
+  }
+}
+
+.act_bgexpandGradient {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  z-index: -1;
+}
+
+// Accordian 
 
 .custom_accordion {
   padding: 100px 0;

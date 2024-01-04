@@ -5,9 +5,9 @@ import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-interface AnimatedComponentProps {
-  // Define any additional props your WrappedComponent might receive
-}
+// interface AnimatedComponentProps {
+//   // Define any additional props your WrappedComponent might receive
+// }
 
 export interface AnimationConfig {
   targetClass: string;
