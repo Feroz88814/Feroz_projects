@@ -51,11 +51,11 @@ const FAQ = (props: any) => {
     gsap.from('.gsp-accord .panels', {
       opacity: 0,
       duration: 1,
-      delay: 1.6,
+      delay: 1.8,
       ease: 'power4.out',
       scrollTrigger: {
         trigger: '.gsp-accord',
-        start: 'top 60%', // Adjust the start position as needed
+        start: 'top 50%', // Adjust the start position as needed
       },
     });
 
