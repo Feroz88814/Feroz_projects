@@ -31,18 +31,29 @@ export default function Home({ data, error }: any) {
           name="apple-mobile-web-app-status-bar-style"
           content="black-translucent"
         />
-        {/* <link rel="manifest" href="/manifest.json"></link> */}
         <link rel="icon" href="/favicon.ico" />
       </Head>
       <Banner
         videoUrl="video/bannervideo.mp4"
         bannerText={data?.banner?.heading}
         bannerDescription={data?.banner?.subHeading}
+        buttonText={data?.banner?.cta.text}
       />
-      <LeadershipHub heading={data?.intro.heading} />
-      <ActualizedDashboard />
+      <LeadershipHub
+        heading={data?.intro.heading}
+        subText={data.intro.content}
+      />
+      <ActualizedDashboard
+        heading={data.dashboard.heading}
+        subText={data.dashboard.heading}
+        tabs={data.dashboard.tabs}
+      />
       <YourData heading={data.hero.title} subText={data.hero.subText} />
-      <SuiteLeaders />
+      <SuiteLeaders
+        headingFirst={data.hero.heading}
+        headingLast={data.hero.headingTwo}
+        dynamicTexts={data.hero.headingTextSlider}
+      />
       <Slider cards={data.leaderShipHub.leaderShipPost} />
     </>
   )

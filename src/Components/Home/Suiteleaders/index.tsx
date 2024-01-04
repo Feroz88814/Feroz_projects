@@ -1,18 +1,19 @@
-import React , { useEffect } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
-import Container from "react-bootstrap/Container";
-import Row from "react-bootstrap/Row";
-import Col from "react-bootstrap/Col";
-import styles from "./Sections.module.scss";
-import MultiTextAnimation from '../../Common/MultiTextAnimation';
+import React, { useEffect } from 'react'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
+import Container from 'react-bootstrap/Container'
+import Row from 'react-bootstrap/Row'
+import Col from 'react-bootstrap/Col'
+import styles from './Sections.module.scss'
+import MultiTextAnimation from '../../Common/MultiTextAnimation'
 
+gsap.registerPlugin(ScrollTrigger)
 
-gsap.registerPlugin(ScrollTrigger);
-
-const SuiteLeaders = () => {
+const SuiteLeaders = (props: any) => {
+  const { headingFirst, headingLast, dynamicTexts } = props
+  const textsArray = dynamicTexts.map((text:any) => text.slider_text)
   useEffect(() => {
-    gsap.from(".gsp-section .txt-scroll", {
+    gsap.from('.gsp-section .txt-scroll', {
       opacity: 0,
       y: 80,
       stagger: 0.3,
@@ -20,29 +21,31 @@ const SuiteLeaders = () => {
       duration: 1,
       ease: 'power4.out',
       scrollTrigger: {
-        trigger: ".gsp-section",
-        start: "top 80%", // Adjust the start position as needed
+        trigger: '.gsp-section',
+        start: 'top 80%', // Adjust the start position as needed
       },
-    });
-  }, []);
+    })
+  }, [])
   return (
     <section className="act-section100 act-overflow">
       <Container>
         <Row>
           <Col xl={9} lg={12} className="mx-auto text-center gsp-section">
-              <h2 className={`${styles.act_slideheading} h1 px-xl-5 txt-scroll`}>
-                Actualized 
-                <MultiTextAnimation words={['is backed by', 'built by', 'made for',]} wait={3000} />
-                C-Suite Leaders.
-              </h2>
-            <button className="act-btn act-btn-primary mt-4 mt-md-5 txt-scroll">
-              Check Membership
+            <h2 className={`${styles.act_slideheading} h1 px-xl-5 txt-scroll`}>
+              {headingFirst}
+              <MultiTextAnimation
+                words={textsArray}
+                wait={3000}
+              />
+              {headingLast}
+            </h2>
+            <button className="act-btn act-btn-primary mt-4 mt-md-5 txt-scroll">Check Membership
             </button>
           </Col>
         </Row>
       </Container>
     </section>
-  );
-};
+  )
+}
 
-export default SuiteLeaders;
+export default SuiteLeaders

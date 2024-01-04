@@ -1,52 +1,51 @@
 // components/Header.tsx
-import React, { useState, useEffect } from "react";
-import Button from "react-bootstrap/Button";
-import { debounce } from "lodash";
-import Container from "react-bootstrap/Container";
-import Nav from "react-bootstrap/Nav";
-import Navbar from "react-bootstrap/Navbar";
-import styles from "./header.module.scss";
-import Image from "next/image";
-import logoImg from "../../../../public/images/svg/brandlogo.svg";
-import { useRouter } from "next/router";
+import React, { useState, useEffect } from 'react'
+import Button from 'react-bootstrap/Button'
+import Container from 'react-bootstrap/Container'
+import Nav from 'react-bootstrap/Nav'
+import Navbar from 'react-bootstrap/Navbar'
+import styles from './header.module.scss'
+import { usePathname } from 'next/navigation'
 
 const Header: React.FC = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [prevScrollPos, setPrevScrollPos] = useState(0);
-  const [addHeaderClass, setAddHeaderClass] = useState(false);
-  const router = useRouter();
-  const videoLessPages = ["/terms-conditions",'/contact'];
-  const scrollOffsetToShowBgWhite = 100;
+  const [isScrolled, setIsScrolled] = useState(false)
+  const [prevScrollPos, setPrevScrollPos] = useState(0)
+  const [addHeaderClass, setAddHeaderClass] = useState(false)
+  const pathname = usePathname()
+  const videoLessPages = ['/terms-conditions', '/contact']
+  const scrollOffsetToShowBgWhite = 100
+
   useEffect(() => {
     const handleScroll = () => {
       // const scrollOffset = 10;
-      const currentScrollPos = window.scrollY;
-      setIsScrolled(currentScrollPos > 0 && currentScrollPos > prevScrollPos);
-      setPrevScrollPos(currentScrollPos);
+      const currentScrollPos = window.scrollY
+      setIsScrolled(currentScrollPos > 0 && currentScrollPos > prevScrollPos)
+      setPrevScrollPos(currentScrollPos)
 
-      setAddHeaderClass(currentScrollPos > scrollOffsetToShowBgWhite);
-    };
+      setAddHeaderClass(currentScrollPos > scrollOffsetToShowBgWhite)
+    }
     // Attach the scroll event listener
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener('scroll', handleScroll)
     // Detach the scroll event listener on component unmount
     return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, [prevScrollPos]);
+      window.removeEventListener('scroll', handleScroll)
+    }
+  }, [prevScrollPos])
+
   return (
     <header>
       <Navbar
         expand="md"
         className={`${styles.header} ${
-          isScrolled ? styles.scrolled : "nav-up"
+          isScrolled ? styles.scrolled : 'nav-up'
         } ${
           isScrolled && prevScrollPos > scrollOffsetToShowBgWhite
             ? styles.bgWhite
-            : ""
+            : ''
         } ${
-          addHeaderClass || videoLessPages.includes(router.pathname)
+          addHeaderClass || videoLessPages.includes(pathname)
             ? styles.navscrollback
-            : ""
+            : ''
         }`}
       >
         <Container>
@@ -134,7 +133,6 @@ const Header: React.FC = () => {
                 fill="white"
               />
             </svg>
-            {/* <Image className={styles.act_brandlogo} src={logoImg} alt="My SVG Image" width={185} height={44} /> */}
           </Navbar.Brand>
           <Navbar.Toggle aria-controls="basic-navbar-nav">
             <svg
@@ -155,13 +153,18 @@ const Header: React.FC = () => {
           </Navbar.Toggle>
           <Navbar.Collapse id="responsive-navbar-nav">
             <Nav className={`${styles.act_navlist} mx-auto`}>
-              <Nav.Link className={styles.act_navlink} href="#executives">
+              <Nav.Link
+                className={`${styles.act_navlink} ${
+                  pathname === '/executives' ? styles.active : ''
+                }`}
+                href="/executives"
+              >
                 Executives
               </Nav.Link>
-              <Nav.Link className={styles.act_navlink} href="#companies">
+              <Nav.Link className={`${styles.act_navlink}`} href="/companies">
                 Companies
               </Nav.Link>
-              <Nav.Link className={styles.act_navlink} href="#boards">
+              <Nav.Link className={`${styles.act_navlink}`} href="/boards">
                 Boards
               </Nav.Link>
             </Nav>
@@ -174,7 +177,7 @@ const Header: React.FC = () => {
         </Container>
       </Navbar>
     </header>
-  );
-};
+  )
+}
 
-export default Header;
+export default Header

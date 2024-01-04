@@ -1,10 +1,13 @@
-@import "../../../styles/utilities/colors";
-@import "../../../styles/0-base/functions";
-@import "../../../styles/utilities/text";
+@import '../../../styles/utilities/colors';
+@import '../../../styles/0-base/functions';
+@import '../../../styles/utilities/text';
 
 .main {
   .for-executives {
     text-align: left;
+    ul {
+      @extend .act_blocklist;
+    }
   }
 }
 
@@ -28,7 +31,7 @@
 .act-btn_group {
   display: flex;
   gap: 26px;
-  
+
   @include respond(mobile) {
     gap: 20px;
     display: grid;

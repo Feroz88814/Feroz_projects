@@ -12,6 +12,7 @@ interface BannerProps {
   videoUrl: string
   bannerText: string
   bannerDescription: string
+  buttonText: string
 }
 
 // gsap.registerPlugin(ScrollTrigger);
@@ -20,6 +21,7 @@ const Banner: React.FC<BannerProps> = ({
   videoUrl,
   bannerText,
   bannerDescription,
+  buttonText,
 }) => {
   const textRef = useRef<HTMLDivElement>(null)
 
@@ -106,7 +108,9 @@ const Banner: React.FC<BannerProps> = ({
           <Row>
             <Col xl={11} lg={12} className="mx-auto text-center">
               <h1
-                className={`${router.pathname==='/'?'h1':'fs-64'} text-center textmask`}
+                className={`${
+                  router.pathname === '/' ? 'h1' : 'fs-64'
+                } text-center textmask`}
                 ref={textRef}
                 dangerouslySetInnerHTML={{ __html: bannerText }}
               />
@@ -114,10 +118,10 @@ const Banner: React.FC<BannerProps> = ({
                 {bannerDescription}
               </p>
               <Link
+                href="/"
                 className="act-btn act-btn--lg act-btn-default mt-4 mt-md-5 gsp-link"
-                href="mailto:team@actualized.io"
               >
-                Check Membership
+                {buttonText}
               </Link>
             </Col>
           </Row>
