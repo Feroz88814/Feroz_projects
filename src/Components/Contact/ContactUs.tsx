@@ -5,8 +5,6 @@ import * as Yup from 'yup';
 import { ErrorMessage, Field, Form, Formik } from 'formik';
 import Select from 'react-dropdown-select';
 
-
-
 function ContactUs() {
     const initialValues = {
         labelText: '',
