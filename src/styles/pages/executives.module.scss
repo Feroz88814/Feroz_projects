@@ -23,7 +23,7 @@
     margin-bottom: 16px;
     line-height: 100%;
   }
-  .description{
+  .description {
     @extend .fs-20;
     @extend .txt-gray;
     @extend .fw-medium;
@@ -34,9 +34,8 @@
   }
 }
 .membership {
-  span {
-    @extend .act-textgradient--sec;
-  }
+  max-width: 1050px;
+  margin: 0 auto;
 }
 // faq section
 .join-early {

@@ -1,3 +1,14 @@
+.fs-64 {
+  font-size: rem(36px);
+  line-height: 120%;
+  @include respond(small) {
+    font-size: rem(48px);
+  }
+  @include respond(medium) {
+    font-size: rem(64px);
+  }
+}
+
 .fs-40 {
   font-size: rem(20px);
   letter-spacing: -1px;
@@ -51,7 +62,6 @@
 
 :is(.fs-40, .fs-24, .fs-20, .fs-18, .fs-16) {
   line-height: 140%;
-  letter-spacing: 0px;
 }
 
 .act-lettrspace1 {

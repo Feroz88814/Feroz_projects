@@ -1,28 +1,32 @@
-import React, {useEffect, useRef} from 'react';
-import { gsap } from 'gsap';
-import ScrollTrigger from 'gsap/dist/ScrollTrigger';
-import styles from "./Banner.module.scss";
-import Container from 'react-bootstrap/Container';
-import Row from 'react-bootstrap/Row';
-import Col from 'react-bootstrap/Col';
-import Link from "next/link";
-
+import React, { useEffect, useRef } from 'react'
+import { gsap } from 'gsap'
+import ScrollTrigger from 'gsap/dist/ScrollTrigger'
+import styles from './Banner.module.scss'
+import Container from 'react-bootstrap/Container'
+import Row from 'react-bootstrap/Row'
+import Col from 'react-bootstrap/Col'
+import Link from 'next/link'
+import { useRouter } from 'next/router'
 
 interface BannerProps {
-  videoUrl: string;
-  bannerText: string;
-  bannerDescription: string;
+  videoUrl: string
+  bannerText: string
+  bannerDescription: string
 }
 
 // gsap.registerPlugin(ScrollTrigger);
 
-const Banner: React.FC<BannerProps> = ({ videoUrl, bannerText,bannerDescription  }) => {
-  const textRef = useRef<HTMLDivElement>(null);
+const Banner: React.FC<BannerProps> = ({
+  videoUrl,
+  bannerText,
+  bannerDescription,
+}) => {
+  const textRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (textRef.current) {
-      gsap.registerPlugin(ScrollTrigger);
-  
+      gsap.registerPlugin(ScrollTrigger)
+
       const elementsToAnimate = [
         {
           selector: '.textmask span',
@@ -74,45 +78,53 @@ const Banner: React.FC<BannerProps> = ({ videoUrl, bannerText,bannerDescription 
           },
         },
         // Add more elements as needed
-      ];
-  
+      ]
+
       elementsToAnimate.forEach((element) => {
-        gsap.set(element.selector, element.initialProperties);
-        gsap.from(element.selector, element.animation);
-      });
+        gsap.set(element.selector, element.initialProperties)
+        gsap.from(element.selector, element.animation)
+      })
     }
-  }, []);
-  
+  }, [])
+  const router = useRouter()
 
   return (
-    <section className={`${styles.act_bannerwrapper} px-0`}>    
-      <video className={`${styles.act_bannerFig} act-imgfit d-block`} loop muted autoPlay preload="auto" crossOrigin="anonymous" tabIndex={0}>
+    <section className={`${styles.act_bannerwrapper} px-0`}>
+      <video
+        className={`${styles.act_bannerFig} act-imgfit d-block`}
+        loop
+        muted
+        autoPlay
+        preload="auto"
+        crossOrigin="anonymous"
+        tabIndex={0}
+      >
         <source src={videoUrl} type="video/mp4" />
       </video>
-
-      {/* <img src={imageUrl} alt={altText} className={`${styles.act_bannerFig} act-imgfit`} /> */}
-
-        <div className={`${styles.act_bannerContent} act-flexVr flex-column`}>
-          <Container>
-              <Row>
-                <Col xl={7} lg={12} className="mx-auto text-center">
-                  {/* <div className={styles.span}>
-                    <span>{bannerText}</span>
-                  </div>
-                  <div className={styles.span}>
-                    <span className={`txt-red d-block`}>{bannerHighlight}</span>
-                  </div> */}
-                    <h1 className={`h1 text-center textmask`} ref={textRef}
-                        dangerouslySetInnerHTML={{__html: bannerText}}
-                       />
-                    <p className='fs-20 px-4 px-md-5 mx-xl-5 gsp-des'>{bannerDescription}</p>
-                    <Link className='act-btn act-btn--lg act-btn-default mt-4 mt-md-5 gsp-link' href="mailto:team@actualized.io">Check Membership</Link>
-                </Col>
-              </Row>
-          </Container>
+      <div className={`${styles.act_bannerContent} act-flexVr flex-column`}>
+        <Container>
+          <Row>
+            <Col xl={11} lg={12} className="mx-auto text-center">
+              <h1
+                className={`${router.pathname==='/'?'h1':'fs-64'} text-center textmask`}
+                ref={textRef}
+                dangerouslySetInnerHTML={{ __html: bannerText }}
+              />
+              <p className="fs-20 px-4 px-md-5 mx-xl-5 gsp-des">
+                {bannerDescription}
+              </p>
+              <Link
+                className="act-btn act-btn--lg act-btn-default mt-4 mt-md-5 gsp-link"
+                href="mailto:team@actualized.io"
+              >
+                Check Membership
+              </Link>
+            </Col>
+          </Row>
+        </Container>
       </div>
-      </section>
-  );
-};
+    </section>
+  )
+}
 
-export default Banner;
+export default Banner
