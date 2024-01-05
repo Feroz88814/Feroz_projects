@@ -17,7 +17,7 @@
 .act_sectionheading {
   span {
     display: block;
-    height: 80px;
+    // height: 80px;
     overflow: hidden;
   }
 }
@@ -27,6 +27,7 @@
   display: grid;
   gap: 20px;
   @include respond(small) {
+    max-width: 534px;
     gap: 40px;
   }
   p {

@@ -30,7 +30,12 @@ const YourData= ({ heading, subText }: any) => {
         transformOrigin: 'center center',
         opacity: 1,
       })
-      gsap.set(textRef.current, { opacity: 0 })
+      gsap.set([textRef.current, '.gsap-txt'], { opacity: 0, stagger: {
+        amount: 0.3,
+      },})
+      gsap.set([textRef.current, '.gsap-list'], { opacity: 0, stagger: {
+        amount: 0.3,
+      }, })
 
       // Animate logo to move left after a delay
       tl.to(
@@ -48,17 +53,27 @@ const YourData= ({ heading, subText }: any) => {
       )
 
       tl.to(
-        [textRef.current],
+        [textRef.current, '.gsap-txt'],
         {
           opacity: 1,
           duration: 1,
+          dealy: 1.2,
           ease: 'power2.inOut',
-          stagger: {
-            amount: 0.5, // Adjust the stagger amount as needed
-          },
         },
         '-=0.2',
       )
+
+      tl.to(
+        [textRef.current, '.gsap-list'],
+        {
+          opacity: 1,
+          duration: 1.,
+          dealy: 1.8,
+          ease: 'power4.inOut',
+        },
+        '-=0.2',
+      )
+
 
       // Clear transform property at the end of the logo animation
       tl.eventCallback('onComplete', () => {
@@ -81,11 +96,11 @@ const YourData= ({ heading, subText }: any) => {
           <Col md={{ span: 11, offset: 1 }}>
             <div className={`${styles.act_grid2} py-2`} ref={textRef}>
               <h2
-                className={`${styles.act_sectionheading} h1 mb-0`}
+                className={`${styles.act_sectionheading} h1 mb-0 gsap-txt`}
                 dangerouslySetInnerHTML={{ __html: heading }}
               />
               <div
-                className={styles.act_contentlist}
+                className={`${styles.act_contentlist} gsap-list`}
                 dangerouslySetInnerHTML={{ __html: subText }}
               />
             </div>

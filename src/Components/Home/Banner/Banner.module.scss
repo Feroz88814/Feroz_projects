@@ -49,3 +49,10 @@
 //     overflow: hidden;
 //     position: relative;
 // }
+
+.act_btngroup {
+  display: inline-flex;
+  gap: 26px;
+  align-items: center;
+  margin-top: rem(60px);
+}
