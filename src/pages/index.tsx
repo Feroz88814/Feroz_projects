@@ -10,7 +10,7 @@ import YourData from '../Components/Home/YourData'
 import SuiteLeaders from '../Components/Home/Suiteleaders'
 import { base_url } from './api/base'
 import axios from 'axios'
-
+import gsap from 'gsap'
 export default function Home({ data, error }: any) {
   // if (error) {
   //   return (
