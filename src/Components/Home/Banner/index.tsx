@@ -89,6 +89,8 @@ const Banner: React.FC<BannerProps> = ({
     }
   }, [])
   const router = useRouter()
+  const isExecutivesPage = router.pathname === '/executives';
+  const isCompaniesPage = router.pathname === '/companies';
 
   return (
     <section className={`${styles.act_bannerwrapper} px-0`}>
@@ -106,6 +108,9 @@ const Banner: React.FC<BannerProps> = ({
       <div className={`${styles.act_bannerContent} act-flexVr flex-column`}>
         <Container>
           <Row>
+          {
+          // Executive page
+          isExecutivesPage ? (
             <Col xl={11} lg={12} className="mx-auto text-center">
               <h1
                 className={`${
@@ -128,6 +133,55 @@ const Banner: React.FC<BannerProps> = ({
                 {buttonText}
               </Link>
             </Col>
+          )
+          : 
+          // Compaines page
+          isCompaniesPage ? (
+              <Col xl={11} lg={12} className="mx-auto text-center">
+                <h1
+                  className="fs-64 text-center textmask"
+                  ref={textRef}
+                  dangerouslySetInnerHTML={{ __html: bannerText }}
+                />
+                <p className="fs-20 px-4 px-md-0 gsp-des">
+                  {bannerDescription}
+                </p>
+                <div className={styles.act_btngroup}>
+                  <Link
+                    href="/"
+                    className="act-btn act-btn-auto act-btn-default  gsp-link"
+                  >
+                    {buttonText}
+                  </Link>
+                  <Link
+                    href="/"
+                    className="act-btn act-border act-btn-auto act-btn--txt-wh gsp-link"
+                  >
+                    Acquire Talent
+                  </Link>
+                </div>
+            </Col>
+          ) 
+          : 
+          // Default banner 
+            <Col xl={11} lg={12} className="mx-auto text-center">
+              <h1
+                className="h1 text-center textmask"
+                ref={textRef}
+                dangerouslySetInnerHTML={{ __html: bannerText }}
+              />
+              <p className="fs-20 px-4 px-md-5 mx-xl-5 gsp-des">
+                {bannerDescription}
+              </p>
+                <Link
+                  href="/"
+                  className="act-btn act-btn--lg act-btn-default mt-4 mt-md-5 gsp-link"
+                >
+                  {buttonText}
+                </Link>
+            </Col>
+           }
+          
           </Row>
         </Container>
       </div>
