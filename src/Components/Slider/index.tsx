@@ -14,7 +14,7 @@ import { Navigation } from 'swiper/modules'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const Slider = ({ cards }: any) => {
+const Slider = ({ cards, sliderHeading }: any) => {
   const swiperRef = useRef<SwiperType>()
   useEffect(() => {
     gsap.from('.gsap-sec-solo .txt', {
@@ -44,8 +44,11 @@ const Slider = ({ cards }: any) => {
   }, [])
 
   return (
-    <section className={`${styles.container} gsap-sec-solo`}>
-      <h2 className="h2 mb-4 mb-md-5 ms-3 ms-md-0 txt">Leadership Hub</h2>
+    <section className={`${styles.act_Sliderwrap} ${sliderHeading ? 'act-section100' : ''} gsap-sec-solo`}>
+      {
+      sliderHeading ? <h2 className="h2 mb-4 mb-md-5 ms-3 ms-md-0 txt">{sliderHeading}</h2> 
+      : <h2 className="h2 mb-4 mb-md-5 ms-3 ms-md-0 txt">Leadership Hub</h2>
+      }
       <Swiper
         breakpoints={{
           640: {

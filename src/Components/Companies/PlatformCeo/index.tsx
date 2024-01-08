@@ -4,7 +4,6 @@ import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
 import styles from '../../Home/LeadershipHub/leadership.module.scss'
 import { Row, Col, Container } from 'react-bootstrap'
 import Image from 'next/image'
-
 import patterTop from '../../../../public/images/svg/Capaup.svg'
 import patterBottom from '../../../../public/images/svg/Capadown.svg'
 
@@ -40,6 +39,10 @@ const PlatformCeo = ({ heading, subText }: any) => {
     })
   }, [])
 
+  const act_cntPadding = {
+    paddingRight: '145px',
+  };
+
   return (
     <section className="act-bgradial act-section120 act-overflow">
       <div className={`${styles.act_pattern} ${styles.act_pattern_rightTop}`}>
@@ -55,6 +58,7 @@ const PlatformCeo = ({ heading, subText }: any) => {
               />
               <div
                 className={`${styles.act_contentlist} gsp-spara`}
+                style={act_cntPadding}
                 dangerouslySetInnerHTML={{ __html: subText }}
               />
             </div>

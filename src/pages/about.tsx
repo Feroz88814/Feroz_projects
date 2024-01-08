@@ -15,15 +15,9 @@ function about() {
       />
        <LeadershipHub
           heading='<span>Leadership talent</span> <span>market. Redefined.</span>'
-          subText='
-            <p>Actualized brings a modern, <span>data-driven approach</span> to leadership acquisition. </p>
-            <p>Real-time data on performance and pay helps leaders <span>maximize their earning.</span></p>
-            <p> A data-driven market platform expands <span>access to opportunities and talent.</span></p>
-          '
+          subText='<p>Actualized brings a modern, <span>data-driven approach</span> to leadership acquisition. </p><p>Real-time data on performance and pay helps leaders <span>maximize their earning.</span></p><p> A data-driven market platform expands <span>access to opportunities and talent.</span></p>'
         />
-
         <Leaders />
-       
         <Journey />
     </>
   )

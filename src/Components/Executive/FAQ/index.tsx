@@ -25,11 +25,12 @@ const FAQ = (props: any) => {
       },
     });
     gsap.from('.join-early .text', {
-      x: -50,
+      y: -20,
       opacity: 0,
       duration: 1,
       delay: 1.6,
       ease: 'power2.out',
+      stagger: 0.3,
       scrollTrigger: {
         trigger: '.join-early',
         start: 'top 80%', // Adjust the start position as needed
@@ -63,7 +64,7 @@ const FAQ = (props: any) => {
   }, []);
   return (
     <div className={`${styles['join-early']}`}>
-      <section className={`${styles.pioneer} join-early`}>
+      {joinText ? (<section className={`${styles.pioneer} join-early`}>
         <div className={`${styles.act_bgexpandGradient} act-bggradient`}></div>
         <Container>
           <Row className="gap-md-5 justify-content-between align-items-center gsap-row">
@@ -77,7 +78,8 @@ const FAQ = (props: any) => {
             </Col>
           </Row>
         </Container>
-      </section>
+      </section>) : ""
+      }
       <section className={`${styles.custom_accordion} gsp-accord`}>
         <Container>
           <h3 className="h2 fw-medium titles">{faqTitle}</h3>

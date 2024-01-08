@@ -1,0 +1,39 @@
+@import "../../../styles/0-base//functions";
+
+.act_secgap {
+    display: grid;
+    gap: rem(56px);
+}
+
+.act_sectionheading {
+    span {
+        display: block;
+    }
+}
+
+.act_gridrow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+}
+
+
+.act-scrollFigright {
+    position: relative;
+  }
+  
+  .act-scrollFigright img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease-in-out;
+  }
+  
+  .act-scrollFigright img.active {
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 1;
+  }
+    
