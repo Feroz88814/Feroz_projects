@@ -1,0 +1,51 @@
+@import '../../../styles/0-base/functions';
+@import '../../../styles/utilities/utilities';
+.act_bannerwrapper {
+  position: relative;
+  @include respond(mobile) {
+    height: rem(508px);
+  }
+  p {
+    @include respond(mobile) {
+      font-size: rem(14px);
+    }
+  }
+}
+
+.act_bannerFig {
+  width: 100%;
+  height: rem(508px);
+  @include respond(small) {
+    height: calc(100vh - 16px);
+  }
+}
+
+.act_bannerContent {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(
+    0deg,
+    rgba(6, 19, 44, 0.53) 0%,
+    rgba(6, 19, 44, 0.53) 100%
+  );
+  color: var(--white);
+  span:last-child {
+    @extend .txt-red;
+  }
+  p {
+    max-width: 610px;
+    margin: 0 auto !important;
+  }
+}
+
+// Gsap interaactions
+
+// .gsap-container {
+//     overflow: hidden;
+//     position: relative;
+// }

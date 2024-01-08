@@ -1,0 +1,18 @@
+
+.leaders{
+    h2{
+        line-height: 140%;
+    }
+}
+
+.leader_grid{
+    display: grid;
+    grid-gap: 40px;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.leader_card{
+    .bg_shape{
+    
+    }
+}

@@ -14,6 +14,10 @@
     @include respond(mobile) {
         padding: 40px 0;
     }
+    .conatct_container{
+        max-width: 1040px;
+        margin: 0 auto;
+    }
     h1{
         max-width: 800px;
         width: 100%;

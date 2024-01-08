@@ -12,12 +12,16 @@
         background-position: top right;
         height: 2101px;
         width: 800px;
-        top: -1020px;
+        top: 50px;
         right: 0;
         z-index: -1;
         @include respond(mobile) {
             display: none;
         }
+    }
+    .conatct_container{
+        max-width: 1040px;
+        margin: 0 auto;
     }
     h2{
         max-width: 879px;

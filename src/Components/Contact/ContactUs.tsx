@@ -48,7 +48,7 @@ function ContactUs() {
         <div>
             <div className={styles.emptyHeight}></div>
             <section className={styles.cantact_banner}>
-                <Container>
+                <Container className={styles.conatct_container}>
                     <h1 className='h2 act-textgradient--sec'>Actualized knows youre looking for a quick response. We will respond soon.</h1>
                     <h2 className='h2 txt-primary fw-medium'>Reach out to us</h2>
                     <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={onSubmit}>
@@ -96,6 +96,7 @@ function ContactUs() {
                         </Form>
                     </Formik>
                 </Container>
+
             </section>
         </div>
     )

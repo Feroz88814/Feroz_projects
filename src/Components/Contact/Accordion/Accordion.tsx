@@ -7,7 +7,7 @@ function Accordion1() {
   return (
     <div>
         <section className={`${styles.accordions} act-section100`}>
-            <Container>
+            <Container className={styles.conatct_container}>
                 <h2 className='h2 mb-4 pb-3'>Your questions are very welcome. See if we have already addressed your question.</h2>
                 <Accordion defaultActiveKey="0" className={styles.accordion_ques}>
                     <Accordion.Item eventKey="0"  className={styles.accordion_item}>
