@@ -11,36 +11,36 @@ gsap.registerPlugin(ScrollTrigger)
 
 function Journey() {
 
-  // useEffect(() => {
+  useEffect(() => {
 
-  //   gsap.from('.gsp-journey-main .txt', {
-  //     y: 50,
-  //     opacity: 0,
-  //     stagger: 0.3,
-  //     delay: 1,
-  //     duration: 1,
-  //     ease: 'power4.out',
-  //     scrollTrigger: {
-  //       trigger: '.gsp-journey-main',
-  //       start: 'top 80%',
-  //     },
-  //   })
+    gsap.from('.gsp-journey-main .lines', {
+      y: 50,
+      opacity: 0,
+      stagger: 0.3,
+      delay: 1,
+      duration: 1,
+      ease: 'power4.out',
+      scrollTrigger: {
+        trigger: '.gsp-journey-main',
+        start: 'top 80%',
+      },
+    })
 
-  // }, [])
+  }, [])
 
   return (
-    <section className={`${styles.journey} gsp-journey-main`}>
+    <section className={`${styles.journey} `}>
       <div className=''>
         <Image className={`${styles.journey_wave} w-100 d-none d-md-block`} src={wave} alt="" />
         <Image className={`${styles.journey_wave} w-100 d-block d-md-none`} src={wave_sm} alt="" />
       </div>
-      <Container>
-        <h2 className='h2 act-textgradient--sec fw-medium col-xl-10'>
-          <span className='txt d-block'>Your journey begins</span> 
-          <span className='txt d-block'>with insights, start</span> 
-          <span className='txt d-block'>exploring today.</span>
+      <Container className='gsp-journey-main'>
+        <h2 className='h2 act-textgradient--sec fw-medium col-xl-10 lines'>
+          <span className=''>Your journey begins</span> 
+          <span className=''>with insights, start</span> 
+          <span className=' '>exploring today.</span>
         </h2>
-        <div className={styles.journey_cta}>
+        <div className={`${styles.journey_cta} lines`}>
           <button className='act-btn act-btn-primary act-btn--sm'>For Executives</button>
           <button className='act-btn act-btn-primary act-btn--sm'>For Companies</button>
         </div>
