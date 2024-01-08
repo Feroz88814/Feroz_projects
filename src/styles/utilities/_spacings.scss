@@ -1,6 +1,8 @@
 @import '../../styles/0-base/functions';
 .act-section100 {
     padding: rem(80px) 0;
+    position: relative;
+    overflow: hidden;
     @include respond(small) {
         padding: rem(100px) 0;
     }

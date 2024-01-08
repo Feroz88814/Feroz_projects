@@ -20,7 +20,7 @@
     &-auto {
         width: auto !important;
         max-width: max-content;
-        padding: rem(12px) rem(20px) !important; 
+        padding: rem(16px) rem(20px) !important; 
     }
 
     &--lg {
@@ -31,6 +31,10 @@
     &--sm {
         width: rem(144px);
         max-width: 100%;
+    }
+    // text
+    &--txt-wh {
+        color: var(--white) !important;
     }
 
     // Backgrounds
