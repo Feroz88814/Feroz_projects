@@ -6,187 +6,193 @@ import Container from 'react-bootstrap/Container'
 import Row from 'react-bootstrap/Row'
 import Col from 'react-bootstrap/Col'
 import Link from 'next/link'
+import Image from 'next/image'
 import { useRouter } from 'next/router'
 
+
 interface BannerProps {
-  videoUrl: string
-  bannerText: string
-  bannerDescription: string
-  buttonText: string
+videoUrl?: string
+imgUrl?: any
+bannerText: string
+bannerDescription?: string
+buttonText?: string
+Bannervideo?: boolean;
 }
 
 // gsap.registerPlugin(ScrollTrigger);
 
 const Banner: React.FC<BannerProps> = ({
-  videoUrl,
-  bannerText,
-  bannerDescription,
-  buttonText,
+videoUrl,
+imgUrl,
+bannerText,
+bannerDescription,
+buttonText,
+Bannervideo
 }) => {
-  const textRef = useRef<HTMLDivElement>(null)
+const textRef = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
-    if (textRef.current) {
-      gsap.registerPlugin(ScrollTrigger)
+useEffect(() => {
+if (textRef.current) {
+gsap.registerPlugin(ScrollTrigger)
 
-      const elementsToAnimate = [
-        {
-          selector: '.textmask span',
-          initialProperties: { opacity: 1, y: 0 },
-          animation: {
-            y: 100,
-            ease: 'power4.out',
-            opacity: 0,
-            duration: 1.8, // Add the duration property
-            delay: 0.6,
-            skewY: 2,
-            stagger: {
-              amount: 0.2,
-            },
-          },
-          scrollTrigger: {
-            trigger: textRef.current,
-            start: 'top 80%',
-          },
-        },
-        {
-          selector: '.gsp-des',
-          initialProperties: { opacity: 1, y: 0 },
-          animation: {
-            y: 40,
-            ease: 'power4.out',
-            opacity: 0,
-            duration: 1, // Add the duration property
-            delay: 1.4,
-          },
-          scrollTrigger: {
-            trigger: textRef.current,
-            start: 'top 80%',
-          },
-        },
-        {
-          selector: '.gsp-link',
-          initialProperties: { opacity: 1, y: 0 },
-          animation: {
-            y: 40,
-            ease: 'power4.out',
-            opacity: 0,
-            duration: 1, // Add the duration property
-            delay: 1.8,
-          },
-          scrollTrigger: {
-            trigger: textRef.current,
-            start: 'top 80%',
-          },
-        },
-        // Add more elements as needed
-      ]
+const elementsToAnimate = [
+{
+selector: '.textmask span',
+initialProperties: { opacity: 1, y: 0 },
+animation: {
+y: 100,
+ease: 'power4.out',
+opacity: 0,
+duration: 1.8, // Add the duration property
+delay: 0.6,
+skewY: 2,
+stagger: {
+amount: 0.2,
+},
+},
+scrollTrigger: {
+trigger: textRef.current,
+start: 'top 80%',
+},
+},
+{
+selector: '.gsp-des',
+initialProperties: { opacity: 1, y: 0 },
+animation: {
+y: 40,
+ease: 'power4.out',
+opacity: 0,
+duration: 1, // Add the duration property
+delay: 1.4,
+},
+scrollTrigger: {
+trigger: textRef.current,
+start: 'top 80%',
+},
+},
+{
+selector: '.gsp-link',
+initialProperties: { opacity: 1, y: 0 },
+animation: {
+y: 40,
+ease: 'power4.out',
+opacity: 0,
+duration: 1, // Add the duration property
+delay: 1.8,
+},
+scrollTrigger: {
+trigger: textRef.current,
+start: 'top 80%',
+},
+},
+// Add more elements as needed
+]
 
-      elementsToAnimate.forEach((element) => {
-        gsap.set(element.selector, element.initialProperties)
-        gsap.from(element.selector, element.animation)
-      })
-    }
-  }, [])
-  const router = useRouter()
-  const isExecutivesPage = router.pathname === '/executives';
-  const isCompaniesPage = router.pathname === '/companies';
+elementsToAnimate.forEach((element) => {
+gsap.set(element.selector, element.initialProperties)
+gsap.from(element.selector, element.animation)
+})
+}
+}, [])
+const router = useRouter()
+const isExecutivesPage = router.pathname === '/executives';
+const isCompaniesPage = router.pathname === '/companies';
 
-  return (
-    <section className={`${styles.act_bannerwrapper} px-0`}>
-      <video
-        className={`${styles.act_bannerFig} act-imgfit d-block`}
-        loop
-        muted
-        autoPlay
-        preload="auto"
-        crossOrigin="anonymous"
-        tabIndex={0}
-      >
-        <source src={videoUrl} type="video/mp4" />
-      </video>
-      <div className={`${styles.act_bannerContent} act-flexVr flex-column`}>
-        <Container>
-          <Row>
-          {
-          // Executive page
-          isExecutivesPage ? (
-            <Col xl={11} lg={12} className="mx-auto text-center">
-              <h1
-                className={`${
-                  router.pathname === '/'
-                    ? 'h1'
-                    : router.pathname === '/executives'
-                    ? 'fs-64 act-wordtarget'
-                    : 'fs-64'
-                } text-center textmask`}
-                ref={textRef}
-                dangerouslySetInnerHTML={{ __html: bannerText }}
-              />
-              <p className="fs-20 px-4 px-md-5 mx-xl-5 gsp-des">
-                {bannerDescription}
-              </p>
-              <Link
-                href="/"
-                className="act-btn act-btn--lg act-btn-default mt-4 mt-md-5 gsp-link"
-              >
-                {buttonText}
-              </Link>
-            </Col>
-          )
-          : 
-          // Compaines page
-          isCompaniesPage ? (
-              <Col xl={11} lg={12} className="mx-auto text-center">
-                <h1
-                  className="fs-64 text-center textmask"
-                  ref={textRef}
-                  dangerouslySetInnerHTML={{ __html: bannerText }}
-                />
-                <p className="fs-20 px-4 px-md-0 gsp-des">
-                  {bannerDescription}
-                </p>
-                <div className={styles.act_btngroup}>
-                  <Link
-                    href="/"
-                    className="act-btn act-btn-auto act-btn-default  gsp-link"
-                  >
-                    {buttonText}
-                  </Link>
-                  <Link
-                    href="/"
-                    className="act-btn act-border act-btn-auto act-btn--txt-wh gsp-link"
-                  >
-                    Acquire Talent
-                  </Link>
-                </div>
-            </Col>
-          ) 
-          : 
-          // Default banner 
-            <Col xl={11} lg={12} className="mx-auto text-center">
-              <h1
-                className="h1 text-center textmask"
-                ref={textRef}
-                dangerouslySetInnerHTML={{ __html: bannerText }}
-              />
-              <p className="fs-20 px-4 px-md-5 mx-xl-5 gsp-des">
-                {bannerDescription}
-              </p>
-                <Link
-                  href="/"
-                  className="act-btn act-btn--lg act-btn-default mt-4 mt-md-5 gsp-link"
-                >
-                  {buttonText}
-                </Link>
-            </Col>
-           }
-          
-          </Row>
-        </Container>
-      </div>
-    </section>
-  )
+return (
+<section className={`${styles.act_bannerwrapper} px-0`}>
+{Bannervideo ? (<video
+className={`${styles.act_bannerFig} act-imgfit d-block`}
+loop
+muted
+autoPlay
+preload="auto"
+crossOrigin="anonymous"
+tabIndex={0}
+>
+<source src={videoUrl} type="video/mp4" />
+</video> ) : <Image className={`${styles.act_bannerFig} act-imgfit d-block`} src={imgUrl} alt={''} />
+}
+<div className={`${styles.act_bannerContent} act-flexVr flex-column`}>
+<Container>
+<Row>
+{
+// Executive page
+isExecutivesPage ? (
+<Col xl={11} lg={12} className="mx-auto text-center">
+<h1
+className={`${
+router.pathname === '/'
+? 'h1'
+: router.pathname === '/executives'
+? 'fs-64 act-wordtarget'
+: 'fs-64'
+} text-center textmask`}
+ref={textRef}
+dangerouslySetInnerHTML={{ __html: bannerText }}
+/>
+<p className="fs-20 px-4 px-md-5 mx-xl-5 gsp-des">
+{bannerDescription}
+</p>
+<Link
+href="/"
+className="act-btn act-btn--lg act-btn-default mt-4 mt-md-5 gsp-link"
+>
+{buttonText}
+</Link>
+</Col>
+)
+:
+// Compaines page
+isCompaniesPage ? (
+<Col xl={11} lg={12} className="mx-auto text-center">
+<h1
+className="fs-64 text-center textmask"
+ref={textRef}
+dangerouslySetInnerHTML={{ __html: bannerText }}
+/>
+<p className="fs-20 px-4 px-md-0 gsp-des">
+{bannerDescription}
+</p>
+<div className={styles.act_btngroup}>
+<Link
+href="/"
+className="act-btn act-btn-auto act-btn-default gsp-link"
+>
+{buttonText}
+</Link>
+<Link
+href="/"
+className="act-btn act-border act-btn-auto act-btn--txt-wh gsp-link"
+>
+Acquire Talent
+</Link>
+</div>
+</Col>
+)
+:
+// Default banner
+<Col xl={11} lg={12} className="mx-auto text-center">
+<h1
+className="h1 text-center textmask"
+ref={textRef}
+dangerouslySetInnerHTML={{ __html: bannerText }}
+/>
+<p className="fs-20 px-4 px-md-5 mx-xl-5 gsp-des">
+{bannerDescription}
+</p>
+<Link
+href="/"
+className="act-btn act-btn--lg act-btn-default mt-4 mt-md-5 gsp-link"
+>
+{buttonText}
+</Link>
+</Col>
+}
+</Row>
+</Container>
+</div>
+</section>
+)
 }
 
 export default Banner

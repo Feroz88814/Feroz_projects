@@ -35,6 +35,7 @@ export default function Home({ data, error }: any) {
       </Head>
       <Banner
         videoUrl="video/bannervideo.mp4"
+        Bannervideo= {true}
         bannerText={data?.banner?.heading}
         bannerDescription={data?.banner?.subHeading}
         buttonText={data?.banner?.cta.text}

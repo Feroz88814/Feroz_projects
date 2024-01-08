@@ -1,3 +1,5 @@
+@import "../../../styles/0-base/functions";
+@import '../../../styles/utilities/utilities';
 
 .leaders{
     h2{
@@ -9,10 +11,31 @@
     display: grid;
     grid-gap: 40px;
     grid-template-columns: repeat(4, 1fr);
+    @include respond(mobile) {
+        grid-template-columns: repeat(2, 1fr);
+        grid-gap: 23px;
+    }
 }
 
 .leader_card{
     .bg_shape{
-    
+        position: relative;
+        &:after{
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-image: url(../../../../public/images/About/leader-shape.svg);
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-size: contain;
+            @include respond(mobile) {
+                
+            }
+        }
+    }
+    .leader_card_body{
+        margin-top: 14px;
     }
 }
