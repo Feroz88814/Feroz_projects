@@ -9,11 +9,11 @@ import styles from "./journey.module.scss"
 
 gsap.registerPlugin(ScrollTrigger)
 
-function Journey() {
+function Journey({ heading, buttonText, buttonTexttwo  }: any) {
 
   useEffect(() => {
 
-    gsap.from('.gsp-journey-main .lines', {
+    gsap.from('.gsp-journey-main span', {
       y: 50,
       opacity: 0,
       stagger: 0.3,
@@ -23,6 +23,18 @@ function Journey() {
       scrollTrigger: {
         trigger: '.gsp-journey-main',
         start: 'top 80%',
+      },
+    })
+    gsap.from('.gsp-journey-main .lines', {
+      y: 50,
+      opacity: 0,
+      stagger: 0.3,
+      delay: 1.4,
+      duration: 1,
+      ease: 'power4.out',
+      scrollTrigger: {
+        trigger: '.gsp-journey-main',
+        start: 'top 60%',
       },
     })
 
@@ -35,14 +47,10 @@ function Journey() {
         <Image className={`${styles.journey_wave} w-100 d-block d-md-none`} src={wave_sm} alt="" />
       </div>
       <Container className='gsp-journey-main'>
-        <h2 className='h2 act-textgradient--sec fw-medium col-xl-10 lines'>
-          <span className=''>Your journey begins</span> 
-          <span className=''>with insights, start</span> 
-          <span className=' '>exploring today.</span>
-        </h2>
+        <h2 className={`${styles.gspTxt_gradient} h2 act-textgradient--sec fw-medium col-xl-10`} dangerouslySetInnerHTML={{ __html: heading }} />
         <div className={`${styles.journey_cta} lines`}>
-          <button className='act-btn act-btn-primary act-btn--sm'>For Executives</button>
-          <button className='act-btn act-btn-primary act-btn--sm'>For Companies</button>
+          <button className='act-btn act-btn-primary act-btn--sm'>{buttonText}</button>
+          <button className='act-btn act-btn-primary act-btn--sm'>{buttonTexttwo}</button>
         </div>
       </Container>
     </section>

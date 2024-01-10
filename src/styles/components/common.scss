@@ -4,6 +4,17 @@
     position: relative;
 }
 
+.gsap-blockhead span {
+    display: block;
+}
+
+.gsap-higlight {
+    b {
+      color: #ff5b5a;
+      font-weight: var(--fw-500);
+    }
+ }
+
 // Text Typing animation
 
 .act-txt-type > .txt {
@@ -20,42 +31,4 @@
         background: var(--global);
         transform: translateY(-50%);
     }
-}
-
-#text { 
-    max-height: 100vh;
-}
-
-.w-1\/2 {
-    width: 50%;
-}
-
-.w-96 {
-    width: 24rem;
-}
-
-.h-96 {
-    height: 24rem;
-}
-
-.bg-red-500 {
-    background: red;
-    margin-top: 3rem;
-}
-
-.max-w-5xl {
-    max-width: 64rem;
-}
-
-.w-full {
-    width: 100%;
-}
-
-.flex {
-    display: flex;
-}
-
-.mx-auto {
-    margin-left: auto;
-    margin-right: auto;
 }

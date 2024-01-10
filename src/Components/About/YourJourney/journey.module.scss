@@ -1,5 +1,6 @@
-@import "../../../styles/0-base/functions";
 @import '../../../styles/utilities/utilities';
+@import "../../../styles/0-base/functions";
+@import "../../../styles/utilities/backgrounds";
 
 .journey{
     padding: 40px 0 177px 0;
@@ -51,4 +52,14 @@
         @include respond(mobile) {
             top: -10px;
         }
+}
+
+
+// Animation
+
+.gspTxt_gradient {
+    span {
+        display: block;
+        @extend .act-textgradient--sec;
+    }
 }

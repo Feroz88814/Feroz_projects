@@ -6,7 +6,7 @@ import PlatformCeo from '../Components/Companies/PlatformCeo';
 import YourData from '../Components/Home/YourData';
 import FAQ from '../Components/Executive/FAQ';
 import Slider from '../Components/Slider';
-import BuildbestTeam from '../Components/Companies/BuildbestTeam';
+// import BuildbestTeam from '../Components/Companies/BuildbestTeam';
 
 const Companies = ({ data, error }: any) => {
 
@@ -14,20 +14,22 @@ const Companies = ({ data, error }: any) => {
   return (
     <>
       <Banner
-        videoUrl="video/executive.mp4"
-        bannerText="<span>Your leadership team.</span> <span>Delivered by data.</span>"
-        bannerDescription="Acquire C-suite talent.Maintain a live succession bench. Benchmark pay and performance of your leadership team."
-        buttonText="Build Your Company’s Profile"
+        Bannervideo={true}
+        videoUrl="video/executive12.mp4"
+        bannerText={data?.banner?.heading}
+        bannerDescription={data.banner.subText}
+        buttonText={data?.banner?.cta.company.text}
+        buttonText2={data?.banner?.cta.acquire.text}
       />
       <PlatformCeo 
-        heading={"<span>An exclusive </span><span>platform for CEOs</span>"}
-        subText={"<p>Leadership hiring <span>should not take so long.</span></p> <p>Leadership hiring <span>should not take so long.</span></p> <p>Executive pay <span>should not be so contentious</span></p> <p>Succession Plans <span>should work.</span></p>"} 
+        heading={data.intro.heading}
+        subText={data.intro.content} 
       />
-      <BuildbestTeam  heading="<span>Follow the data.</span> <span>Build your best team.</span>" />
+      {/* <BuildbestTeam  heading="<span>Follow the data.</span> <span>Build your best team.</span>" /> */}
 
-       <YourData heading={"Your data is yours alone"} subText={"<p>Actualized will <span>never share your data</span> without your consent.</p><p>Actualized is not a social platform, but <span>an exclusive place</span> for its members.</p><p>Actualized will <span> is not available</span> for any marketing or promotional activity.</p>"}/>
+       <YourData heading={data.hero.heading} subText={data.hero.content}/>
        
-       <Slider sliderHeading="Industry Perspectives" cards={data.leadership.posts} />
+       <Slider sliderHeading={data.industryPersp.heading} cards={data.industryPersp.cards  } />
        <FAQ
         faqTitle={data.faq.heading}
         faqSubText={data.faq.subText}
@@ -42,7 +44,7 @@ export default Companies
 
 export async function getServerSideProps() {
   try {
-    const response = await axios.post(`${base_url}/executive`)
+    const response = await axios.post(`${base_url}/companies`)
     const data = response.data.data[0]
     return { props: { data } }
   } catch (error: any) {

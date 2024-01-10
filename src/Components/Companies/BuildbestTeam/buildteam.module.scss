@@ -36,4 +36,127 @@
     pointer-events: auto;
     z-index: 1;
   }
-    
+
+// Onscroll image change 
+
+.act_projectlink {
+  position: absolute;
+  top: 0px;
+  height: 100vh;
+  width: 100%;
+  display: block;
+
+  &_figwrap {
+    height: 100%;
+    width: 100%;
+    padding-inline: 3rem;
+    // padding-block: 4rem;
+  }
+}
+
+.act_figinfo {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+}
+
+.act_pos_rel {
+  position: relative;
+}
+
+/* New styles for making rightImages sticky */
+.stickySection {
+  display: flex;
+}
+
+.leftContent {
+  flex: 1;
+}
+
+.rightImages {
+  position: sticky;
+  top: 100px;
+  height: 100vh; /* Take full height of viewport */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end; /* Align images to the right */
+  padding: 20px; /* Adjust padding as needed */
+}
+
+.act_imgfit {
+  width: auto;
+  height: 100%;
+  opacity: 0; /* Hide images by default */
+  transition: opacity 0.3s ease; 
+  object-fit: cover; /* Preserve aspect ratio while covering the container */
+}
+
+
+.actvisible {
+  opacity: 1;
+}
+
+.inactiveImage {
+  /* Styles for inactive images */
+  display: none;
+}
+
+.newstyle {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+}
+
+
+.hiddenImage {
+  display: none; /* or use other CSS properties to hide the image */
+}
+
+.Scrollcontainer {
+  min-height: 100vh;
+}
+
+.ScrollcontainerCnt {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0%;
+}
+
+
+// overide one 
+
+.stickySection {
+  display: flex;
+  // flex-direction: column;
+}
+
+.leftContent {
+  flex: 1 1 0%;
+  // overflow-y: auto;
+  width: 50%;
+  display: flex;
+  /* Add other styles for your left content */
+}
+
+.act_contentLink {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  padding: 4rem 0 3rem 0;
+  min-height: 60vh;
+  transform: translateY(-60px);
+  // opacity: 0;
+  transition: opacity 0.5s, transform 0.5s;
+
+}
+
+.rightwraper {
+  position: relative;
+  width: 50%;
+}
+
+/* Add styles for your images, both active and inactive */
+.rightImages img {
+  max-width: 100%;
+  margin-bottom: 10px; /* Add margin between images */
+}

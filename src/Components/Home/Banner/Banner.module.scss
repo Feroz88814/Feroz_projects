@@ -1,5 +1,7 @@
 @import '../../../styles/0-base/functions';
 @import '../../../styles/utilities/utilities';
+
+
 .act_bannerwrapper {
   position: relative;
   @include respond(mobile) {
@@ -42,13 +44,6 @@
     margin: 0 auto !important;
   }
 }
-
-// Gsap interaactions
-
-// .gsap-container {
-//     overflow: hidden;
-//     position: relative;
-// }
 
 .act_btngroup {
   display: inline-flex;

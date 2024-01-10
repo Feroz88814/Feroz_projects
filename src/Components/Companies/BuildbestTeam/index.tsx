@@ -1,86 +1,168 @@
-import React, { useEffect } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
-import styles from './buildteam.module.scss';
-import { Row, Col, Container } from 'react-bootstrap';
+// MyComponent.tsx
+
+import React, {useEffect} from 'react';
 import Image from 'next/image';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 import scrollFig from '../../../../public/images/Companies/scrollfig.webp';
+import scrollFig2 from '../../../../public/images/Slider/Slider1.jpg';
+import scrollFig3 from '../../../../public/images/About/banner.jpg';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const BuildbestTeam: React.FC<{ heading: string }> = ({ heading }) => {
+const BuildbestTeam: React.FC = () => {
+  
   useEffect(() => {
-    let boxes = gsap.utils.toArray<HTMLDivElement>("#container .w-96"),
-      container = document.querySelector<HTMLDivElement>("#container"),
-      text = document.querySelector<HTMLDivElement>("#text");
+    const texts = document.querySelector('.texts');
 
-    ScrollTrigger.create({
-      trigger: container,
-      markers: true,
-      pin: '#text',
-      pinSpacing: false,
-      start: "top 15%",
-      end: () => "+=" + (boxes[boxes.length - 1].getBoundingClientRect().top - boxes[0].getBoundingClientRect().top),
+    if (!texts) {
+      console.error('Element with class "texts" not found.');
+      return;
+    }
+
+    // GSAP animation for pinning .images while scrolling .scroller
+    gsap.to('.images', {
+      scrollTrigger: {
+        trigger: '.scroller',
+        pin: '.images',
+        scrub: 0.5,
+        start: 'top top',
+        end: () => '+=' + (texts.scrollHeight - window.innerHeight),
+        markers: true,
+        id: 'scroller',
+      },
     });
 
-    boxes.forEach((box, i) => {
-      ScrollTrigger.create({
-        trigger: box,
-        start: "top center",
-        end: "bottom center",
-        onToggle: self => {
-          if (self.isActive && text) {
-            const images = document.querySelectorAll<HTMLImageElement>("#container .act-imgfit img");
-            images.forEach((image, index) => {
-              image.style.display = i === index ? 'block' : 'none';
-            });
-          }
-        }
-      });
+    // GSAP timeline animation for transitioning between image blocks
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '.scroller',
+        start: 'top top',
+        end: 'bottom',
+        pin: false,
+        scrub: true,
+        markers: true,
+        id: 'img',
+      },
     });
+
+    const images_blk = gsap.utils.toArray('.image-block');
+    images_blk.forEach((img, i) => {
+      if (images_blk[i + 1]) {
+        tl.to(img as HTMLElement, { opacity: 0, ease: Power2.easeInOut }, `+=0.2`).to(
+          images_blk[i + 1] as HTMLElement,
+          { opacity: 1, ease: Power2.easeInOut },
+          '<'
+        );
+      }
+    });
+
+    tl.to({}, {}, '+=0.2');
   }, []);
 
+
   return (
-    <section className={`act-section120 act-overflow act-pos-rel ${styles.act_pos_rel}`}>
-      <Container>
-        <Row>
-          <Col xl={{ span: 11, offset: 1 }} className={styles.act_secgap}>
-            <h2
-              className={`${styles.act_sectionheading} h2 mb-0`}
-              dangerouslySetInnerHTML={{ __html: heading }}
+    <div className="wrapper">
+      <div className="scroller">
+        <div className="images">
+          <div className="first-image image-block">
+            <Image height={400} width={400}
+              src={scrollFig}
+              alt="unsplash image"
             />
-            <div id="container" className={`max-w-5xl mx-auto w-full flex py-20 ${styles.act_pos_rel}`}>
-              <div className={`w-1/2 space-y-16 text-white text-2xl ${styles.act_pos_rel}`}>
-                <div className={`w-96 h-96 bg-red-500 p-4 ${styles.act_pos_rel}`}>
-                  <h2>Real-time Benchmarking</h2>
-                  <p>Benchmark your team’s performance, price and demographics against the market</p>
-                </div>
-                <div className={`w-96 h-96 bg-red-500 p-4 ${styles.act_pos_rel}`}>
-                  <h2>Real-time Benchmarking</h2>
-                  <p>Benchmark your team’s performance, price and demographics against the market</p>
-                </div>
-                <div className={`w-96 h-96 bg-red-500 p-4 ${styles.act_pos_rel}`}>
-                  <h2>Real-time Benchmarking</h2>
-                  <p>Benchmark your team’s performance, price and demographics against the market</p>
-                </div>
-                <div className={`w-96 h-96 bg-red-500 p-4 ${styles.act_pos_rel}`}>
-                <h2>Real-time Benchmarking</h2>
-                  <p>Benchmark your team’s performance, price and demographics against the market</p>
-                </div>
-              </div>
-              <div id="text" className={`w-1/2 ${styles.act_pos_rel}`}>
-                {/* Your text content here */}
-                <Image className="act-imgfit" height={305} src={scrollFig} alt="Image 1" />
-                <Image className="act-imgfit" height={305} src={scrollFig} alt="Image 2" />
-                <Image className="act-imgfit" height={305} src={scrollFig} alt="Image 3" />
-                <Image className="act-imgfit" height={305} src={scrollFig} alt="Image 4" />
-              </div>
-            </div>
-          </Col>
-        </Row>
-      </Container>
-    </section>
+          </div>
+
+          <div className="second-image image-block">
+            <Image height={400} width={400}
+              src={scrollFig2}
+              alt="unsplash image"
+            />
+          </div>
+
+          <div className="third-image image-block">
+            <Image height={400} width={400}
+              src={scrollFig3}
+              alt="unsplash image"
+            />
+          </div>
+
+          <div className="fourth-image image-block">
+            <Image height={400} width={400}
+              src={scrollFig2}
+              alt="unsplash image"
+            />
+          </div>
+        </div>
+
+        <div className="texts">
+          <div className="first-text text-block">
+            <p>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer
+              at est eget metus convallis tempus. Quisque sit amet placerat
+              nisl.
+              <br />
+              Proin luctus velit nec nibh rutrum consequat. Suspendisse id
+              mauris lorem.
+              <br />
+              Donec tincidunt vulputate nulla vel lacinia. Etiam sollicitudin
+              ante eget lectus luctus, at consequat nulla commodo. Morbi luctus
+              diam non lorem blandit luctus.
+              <br />
+              Mauris consequat imperdiet felis, id mattis nulla facilisis vel.
+              Cras sed tempor lacus, maximus posuere risus. Sed erat enim,
+              dictum eu dui ac, dignissim scelerisque arcu.
+            </p>
+          </div>
+
+          <div className="second-text text-block">
+            <p>
+              Lorem ipsum dolor sit amet, consectetur <br />
+              adipiscing elit. Integer at est eget metus convallis tempus.
+              Quisque sit amet placerat nisl. Proin luctus velit nec nibh rutrum
+              consequat. Suspendisse id mauris lorem. <br />
+              Donec tincidunt vulputate nulla vel lacinia. Etiam sollicitudin
+              ante eget lectus luctus, at consequat
+              <br />
+              nulla commodo. Morbi luctus diam non lorem blandit luctus. Mauris
+              consequat <br />
+              imperdiet felis, id mattis nulla facilisis vel. Cras sed tempor
+              lacus, maximus posuere risus. Sed erat enim, <br />
+              dictum eu dui ac, dignissim scelerisque arcu.
+            </p>
+          </div>
+
+          <div className="third-text text-block">
+            <p>
+              Lorem ipsum dolor sit amet consectetur <br />
+              adipisicing elit. <br />
+              Excepturi maxime placeat, <br />
+              perspiciatis dolorem tempora sint id <br />
+              iure in odio blanditiis vitae recusandae, <br />
+              eligendi dolore fugit provident, <br />
+              amet minus aperiam ad. <br />
+              Quibusdam hic quam accusamus, <br />
+            </p>
+            <p>
+              Lorem ipsum dolor sit amet consectetur <br />
+              adipisicing elit. <br />
+              Excepturi maxime placeat, <br />
+              perspiciatis dolorem tempora sint id <br />
+              iure in odio blanditiis vitae recusandae, <br />
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="other">
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Reiciendis
+          odio sequi quaerat nisi a rem quis impedit, et consequuntur
+          reprehenderit quidem dolorem, quas perspiciatis ab quam aperiam quia
+          facere. Similique!
+        </p>
+      </div>
+    </div>
   );
 };
 

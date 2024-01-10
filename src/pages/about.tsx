@@ -3,24 +3,40 @@ import Leaders from '../Components/About/Leaders/Leaders'
 import Journey from '../Components/About/YourJourney/Journey'
 import LeadershipHub from '../Components/Home/LeadershipHub'
 import Banner from '../Components/Home/Banner'
-import bannerfig from '../../public/images/About/banner.jpg' 
+import bannerfig from '../../public/images/About/banner.jpg'
+import { base_url } from './api/base'
+import axios from 'axios'
 
-function about() {
+function about({ data, error }: any) {
+  console.log('raj', data, error)
   return (
     <>
       <Banner
         Bannervideo= {false}
         imgUrl= {bannerfig}
-        bannerText="<span>Our mission. Transform the </span> <span>leadership talent market.</span>"
+        bannerText={data?.banner?.heading}
       />
        <LeadershipHub
-          heading='<span>Leadership talent</span> <span>market. Redefined.</span>'
-          subText='<p>Actualized brings a modern, <span>data-driven approach</span> to leadership acquisition. </p><p>Real-time data on performance and pay helps leaders <span>maximize their earning.</span></p><p> A data-driven market platform expands <span>access to opportunities and talent.</span></p>'
+          heading={data?.intro.heading}
+          subText={data?.intro.content}
         />
-        <Leaders />
-        <Journey />
+        <Leaders heading={data?.teams.heading} teamcards={data.teams.cards} />
+        <Journey 
+        heading={data?.hero.heading}  
+        buttonText={data?.hero?.cta_text} 
+        buttonTexttwo={data?.hero?.cta_text_two} />
     </>
   )
 }
 
 export default about
+
+export async function getServerSideProps() {
+  try {
+    const response = await axios.post(`${base_url}/about`)
+    const data = response.data.data[0]
+    return { props: { data } }
+  } catch (error: any) {
+    return { props: { error: error.message } }
+  }
+}

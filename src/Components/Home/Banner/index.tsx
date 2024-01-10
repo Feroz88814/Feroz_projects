@@ -15,6 +15,7 @@ interface BannerProps {
   bannerText: string
   bannerDescription?: string
   buttonText?: string
+  buttonText2?: string
   Bannervideo?: boolean
 }
 
@@ -26,6 +27,7 @@ const Banner: React.FC<BannerProps> = ({
   bannerText,
   bannerDescription,
   buttonText,
+  buttonText2,
   Bannervideo,
 }) => {
   const textRef = useRef<HTMLDivElement>(null)
@@ -168,7 +170,7 @@ const Banner: React.FC<BannerProps> = ({
                       href="/"
                       className="act-btn act-border act-btn-auto act-btn--txt-wh gsp-link"
                     >
-                      Acquire Talent
+                     {buttonText2}
                     </Link>
                   </div>
                 </Col>
@@ -176,19 +178,19 @@ const Banner: React.FC<BannerProps> = ({
                 // Default banner
                 <Col xl={11} lg={12} className="mx-auto text-center">
                   <h1
-                    className="h1 text-center textmask"
+                    className="h1 text-center textmask gsap-higlight"
                     ref={textRef}
                     dangerouslySetInnerHTML={{ __html: bannerText }}
                   />
                   <p className="fs-20 px-4 px-md-5 mx-xl-5 gsp-des">
                     {bannerDescription}
                   </p>
-                  <Link
+                  { Bannervideo ? <Link
                     href="/"
                     className="act-btn act-btn--lg act-btn-default mt-4 mt-md-5 gsp-link"
                   >
                     {buttonText}
-                  </Link>
+                  </Link> : null }
                 </Col>
               )
             }
