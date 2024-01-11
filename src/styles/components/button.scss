@@ -21,6 +21,9 @@
         width: auto !important;
         max-width: max-content;
         padding: rem(16px) rem(20px) !important; 
+        @include respond(mobile) {
+            padding-block: rem(14px) !important;
+        }
     }
 
     &--lg {
@@ -58,5 +61,11 @@
 .act-btn-wauto {
     @include respond(mobile) {
         width: auto !important;
+    }
+}
+
+.act_mobileban {
+    .act-btn-auto{
+        max-width: 100% !important;
     }
 }

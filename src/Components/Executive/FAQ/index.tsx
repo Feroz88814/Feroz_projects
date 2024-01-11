@@ -83,7 +83,7 @@ const FAQ = (props: any) => {
       <section className={`${styles.custom_accordion} gsp-accord`}>
         <Container>
           <h3 className="h2 fw-medium titles">{faqTitle}</h3>
-          <p className="fs-20 mb-5 titles">{faqSubText}</p>
+          <p className="fs-20 mb-4 mb-md-5 titles">{faqSubText}</p>
           {faqs.map((faq: any, index: number) => (
             <Accordion
               key={faq.id}

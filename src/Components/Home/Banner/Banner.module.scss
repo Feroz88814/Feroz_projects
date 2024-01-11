@@ -5,7 +5,7 @@
 .act_bannerwrapper {
   position: relative;
   @include respond(mobile) {
-    height: rem(508px);
+    height: rem(600px);
   }
   p {
     @include respond(mobile) {
@@ -16,7 +16,7 @@
 
 .act_bannerFig {
   width: 100%;
-  height: rem(508px);
+  height: rem(600px);
   @include respond(small) {
     height: calc(100vh - 16px);
   }
@@ -46,8 +46,20 @@
 }
 
 .act_btngroup {
-  display: inline-flex;
+  margin-top: rem(40px);
   gap: 26px;
+  display: grid;
   align-items: center;
-  margin-top: rem(60px);
+
+  @include respond(mobile) {
+    max-width: 270px;
+    margin-inline: auto;
+  }
+  @include respond(small) {
+    margin-top: rem(60px);
+    display: inline-flex;
+  }
 }
+
+
+// Mobile

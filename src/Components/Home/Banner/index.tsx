@@ -150,7 +150,7 @@ const Banner: React.FC<BannerProps> = ({
                 </Col>
               ) : // Compaines page
               isCompaniesPage ? (
-                <Col xl={11} lg={12} className="mx-auto text-center">
+                <Col xl={11} lg={12} className="act_mobileban mx-auto text-center">
                   <h1
                     className="fs-64 text-center textmask"
                     ref={textRef}

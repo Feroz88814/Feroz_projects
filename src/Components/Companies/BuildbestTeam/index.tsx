@@ -1,169 +1,107 @@
-// MyComponent.tsx
-
-import React, {useEffect} from 'react';
+import React, { useEffect } from 'react';
+import { Row, Col, Container } from 'react-bootstrap';
+import Link from 'next/link';
 import Image from 'next/image';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
+import styles from './buildteam.module.scss';
 
-import scrollFig from '../../../../public/images/Companies/scrollfig.webp';
-import scrollFig2 from '../../../../public/images/Slider/Slider1.jpg';
-import scrollFig3 from '../../../../public/images/About/banner.jpg';
+import dashboardImage from "../../../../public/images/Companies/scrollfig.webp";
 
-gsap.registerPlugin(ScrollTrigger);
+// import Image from 'next/image'
 
-const BuildbestTeam: React.FC = () => {
-  
+gsap.registerPlugin(ScrollTrigger)
+
+const BuildbestTeam = ({ heading, buttonText, buttonText2 }: any) => {
   useEffect(() => {
-    const texts = document.querySelector('.texts');
-
-    if (!texts) {
-      console.error('Element with class "texts" not found.');
-      return;
-    }
-
-    // GSAP animation for pinning .images while scrolling .scroller
-    gsap.to('.images', {
+    // GSAP animation
+    gsap.from('.gsp-plainheading span', {
+      opacity: 0,
+      y: 80,
+      stagger: 0.3,
+      delay: 1,
+      duration: 1,
+      ease: 'power4.out',
       scrollTrigger: {
-        trigger: '.scroller',
-        pin: '.images',
-        scrub: 0.5,
-        start: 'top top',
-        end: () => '+=' + (texts.scrollHeight - window.innerHeight),
-        markers: true,
-        id: 'scroller',
+        trigger: '.gsp-plainheading',
+        start: 'top 80%', // Adjust the start position as needed
       },
-    });
-
-    // GSAP timeline animation for transitioning between image blocks
-    const tl = gsap.timeline({
+    })
+    gsap.from('.gsp-scrollanimate .textlines', {
+      opacity: 0,
+      y: 30,
+      stagger: 0.3,
+      delay: 1.4,
+      duration: 1,
+      ease: 'power4.out',
       scrollTrigger: {
-        trigger: '.scroller',
-        start: 'top top',
-        end: 'bottom',
-        pin: false,
-        scrub: true,
-        markers: true,
-        id: 'img',
+        trigger: '.gsp-scrollanimate',
+        start: 'top 80%', // Adjust the start position as needed
       },
-    });
-
-    const images_blk = gsap.utils.toArray('.image-block');
-    images_blk.forEach((img, i) => {
-      if (images_blk[i + 1]) {
-        tl.to(img as HTMLElement, { opacity: 0, ease: Power2.easeInOut }, `+=0.2`).to(
-          images_blk[i + 1] as HTMLElement,
-          { opacity: 1, ease: Power2.easeInOut },
-          '<'
-        );
-      }
-    });
-
-    tl.to({}, {}, '+=0.2');
-  }, []);
-
+    })
+    gsap.from('.gsp-scrollanimate .gsp-fig', {
+      opacity: 0,
+      x: 100,
+      delay: 1.3,
+      duration: 1,
+      ease: 'power4.out',
+      scrollTrigger: {
+        trigger: '.gsp-scrollanimate',
+        start: 'top 80%', // Adjust the start position as needed
+      },
+    })
+  }, [])
 
   return (
-    <div className="wrapper">
-      <div className="scroller">
-        <div className="images">
-          <div className="first-image image-block">
-            <Image height={400} width={400}
-              src={scrollFig}
-              alt="unsplash image"
+    <section className="act-section120 act-overflow">
+      <Container>
+        <Row>
+          <Col lg={{ span: 11, offset: 1 }}>
+            <h2
+              className={`${styles.act_sectionheading} h2 mb-0 gsp-plainheading mb-md-5`}
+              dangerouslySetInnerHTML={{ __html: heading }}
             />
-          </div>
+            <div className={`${styles.act_verticalScroll} gsp-scrollanimate`}>
+                {/* Left side content */}
+              <div className={styles.act_verticalScroll__leftcnt}>
+                <div className={styles.act_verticalScroll__leftcnt__innerwrap}>
 
-          <div className="second-image image-block">
-            <Image height={400} width={400}
-              src={scrollFig2}
-              alt="unsplash image"
-            />
-          </div>
+                    {/* Content item1 */}
+                  <div className={styles.act_verticalScroll__cntItem}>
+                    <h3 className={`${styles.act_verticalScroll__cntItemheading} fs-40 fw-semibold`}>
+                      <span className='act-textgradient--sec textlines'>Real-time</span>
+                      <span className='act-textgradient--sec textlines'>Benchmarking</span>
+                    </h3>
+                    <p className={`${styles.act_verticalScroll__cntItem_des} textlines fs-20`} >
+                      Benchmark your team’s performance, price and demographics
+                      against the market
+                    </p>
+                    <div className={`${styles.act_btngroup} textlines`}>
+                      <Link href="/" className="act-btn act-btn-auto act-btn-primary gsp-link">
+                        {buttonText}
+                      </Link>
+                      <Link href="/" className="act-btn act-border act-border-pri-info act-btn-auto gsp-link">
+                        {buttonText2}
+                      </Link>
+                    </div>
+                  </div>
+                     {/* Content item1 end */}
+                </div>
+              </div>
+                {/* Right side Image wrap */}
+              <div className={`${styles.act_verticalScroll__rightImgwrap} gsp-fig`}>
+                    <div className={styles.act_verticalScroll__figinfo}>
+                        <div className={styles.act_verticalScroll_imgItem}>
+                            <Image height={305} width={524} className='act-imgfit' src={dashboardImage} alt="dashboard" />
+                        </div>
+                    </div>
+              </div>
+            </div>
+          </Col>
+        </Row>
+      </Container>
+    </section>
+  )
+}
 
-          <div className="third-image image-block">
-            <Image height={400} width={400}
-              src={scrollFig3}
-              alt="unsplash image"
-            />
-          </div>
-
-          <div className="fourth-image image-block">
-            <Image height={400} width={400}
-              src={scrollFig2}
-              alt="unsplash image"
-            />
-          </div>
-        </div>
-
-        <div className="texts">
-          <div className="first-text text-block">
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer
-              at est eget metus convallis tempus. Quisque sit amet placerat
-              nisl.
-              <br />
-              Proin luctus velit nec nibh rutrum consequat. Suspendisse id
-              mauris lorem.
-              <br />
-              Donec tincidunt vulputate nulla vel lacinia. Etiam sollicitudin
-              ante eget lectus luctus, at consequat nulla commodo. Morbi luctus
-              diam non lorem blandit luctus.
-              <br />
-              Mauris consequat imperdiet felis, id mattis nulla facilisis vel.
-              Cras sed tempor lacus, maximus posuere risus. Sed erat enim,
-              dictum eu dui ac, dignissim scelerisque arcu.
-            </p>
-          </div>
-
-          <div className="second-text text-block">
-            <p>
-              Lorem ipsum dolor sit amet, consectetur <br />
-              adipiscing elit. Integer at est eget metus convallis tempus.
-              Quisque sit amet placerat nisl. Proin luctus velit nec nibh rutrum
-              consequat. Suspendisse id mauris lorem. <br />
-              Donec tincidunt vulputate nulla vel lacinia. Etiam sollicitudin
-              ante eget lectus luctus, at consequat
-              <br />
-              nulla commodo. Morbi luctus diam non lorem blandit luctus. Mauris
-              consequat <br />
-              imperdiet felis, id mattis nulla facilisis vel. Cras sed tempor
-              lacus, maximus posuere risus. Sed erat enim, <br />
-              dictum eu dui ac, dignissim scelerisque arcu.
-            </p>
-          </div>
-
-          <div className="third-text text-block">
-            <p>
-              Lorem ipsum dolor sit amet consectetur <br />
-              adipisicing elit. <br />
-              Excepturi maxime placeat, <br />
-              perspiciatis dolorem tempora sint id <br />
-              iure in odio blanditiis vitae recusandae, <br />
-              eligendi dolore fugit provident, <br />
-              amet minus aperiam ad. <br />
-              Quibusdam hic quam accusamus, <br />
-            </p>
-            <p>
-              Lorem ipsum dolor sit amet consectetur <br />
-              adipisicing elit. <br />
-              Excepturi maxime placeat, <br />
-              perspiciatis dolorem tempora sint id <br />
-              iure in odio blanditiis vitae recusandae, <br />
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div className="other">
-        <p>
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Reiciendis
-          odio sequi quaerat nisi a rem quis impedit, et consequuntur
-          reprehenderit quidem dolorem, quas perspiciatis ab quam aperiam quia
-          facere. Similique!
-        </p>
-      </div>
-    </div>
-  );
-};
-
-export default BuildbestTeam;
+export default BuildbestTeam

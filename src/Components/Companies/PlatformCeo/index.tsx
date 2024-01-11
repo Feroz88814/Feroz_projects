@@ -39,9 +39,6 @@ const PlatformCeo = ({ heading, subText }: any) => {
     })
   }, [])
 
-  const act_cntPadding = {
-    paddingRight: '145px',
-  };
 
   return (
     <section className="act-bgradial act-section120 act-overflow">
@@ -57,8 +54,8 @@ const PlatformCeo = ({ heading, subText }: any) => {
                 dangerouslySetInnerHTML={{ __html: heading }}
               />
               <div
-                className={`${styles.act_contentlist} gsp-spara`}
-                style={act_cntPadding}
+                className={`${styles.act_contentlist} ${styles.act_cntPadding} gsp-spara`}
+                // style={act_cntPadding}
                 dangerouslySetInnerHTML={{ __html: subText }}
               />
             </div>

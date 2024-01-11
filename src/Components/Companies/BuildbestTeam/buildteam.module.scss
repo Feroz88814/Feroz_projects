@@ -1,4 +1,5 @@
-@import "../../../styles/0-base//functions";
+@import "../../../styles/0-base/functions";
+@import "../../../styles/utilities/text";
 
 .act_secgap {
     display: grid;
@@ -159,4 +160,31 @@
 .rightImages img {
   max-width: 100%;
   margin-bottom: 10px; /* Add margin between images */
+}
+
+
+
+// New updated css
+
+.act_verticalScroll {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: flex-end;
+  &__cntItemheading {
+    display: inline-block;
+    & > span {
+      display: block;
+    }
+  }
+  &__cntItem_des {
+    @extend .fw-medium;
+    color: var(--grey-700);
+  }
+}
+
+.act_btngroup {
+  display: flex;
+  gap: 26px;
+  margin-top: rem(40px);
 }
