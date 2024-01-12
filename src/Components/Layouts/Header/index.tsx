@@ -49,7 +49,7 @@ const Header: React.FC = () => {
         }`}
       >
         <Container>
-          <Navbar.Brand href="/">
+          <Navbar.Brand className='me-0' href="/">
             <svg
               viewBox="0 0 185 45"
               fill="none"
@@ -154,7 +154,7 @@ const Header: React.FC = () => {
           <Navbar.Collapse id="responsive-navbar-nav">
             <Nav className={`${styles.act_navlist} mx-auto`}>
               <Nav.Link
-                className={`${styles.act_navlink} ${
+                className={`${styles.act_navlink} act-navlink ${
                   pathname === '/executives' ? styles.active : ''
                 }`}
                 href="/executives"

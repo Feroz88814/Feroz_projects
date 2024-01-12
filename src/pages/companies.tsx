@@ -29,7 +29,7 @@ const Companies = ({ data, error }: any) => {
 
        <YourData heading={data.hero.heading} subText={data.hero.content}/>
        
-       <Slider sliderHeading={data.industryPersp.heading} cards={data.industryPersp.cards  } />
+       <Slider sliderHeading={data.industryPersp.heading} cards={data.industryPersp.cards} />
        <FAQ
         faqTitle={data.faq.heading}
         faqSubText={data.faq.subText}

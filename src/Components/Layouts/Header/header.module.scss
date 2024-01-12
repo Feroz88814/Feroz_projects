@@ -29,6 +29,10 @@
     }
 }
 
+.nav-link {
+  padding: 0 !important;
+}
+
 .act_brandlogo {
     @include respond(mobile) {
         width: rem(125px);
@@ -55,7 +59,7 @@
 // Main header links
 
 .act_navlist {
-  gap: 12px;
+  gap: 24px;
 }
 
 .act_navlink {
