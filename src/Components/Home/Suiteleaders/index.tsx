@@ -16,6 +16,10 @@ const SuiteLeaders = (props: any) => {
   const { headingFirst, headingLast } = props
   const texts = ['is backed by', 'is built by', 'and built for'];
   // const textsArray = dynamicTexts.map((text:any) => text.slider_text)
+  const handleSectionInView = () => {
+    // Start your animation or any other actions when the section is in view
+    console.log('Section is in view!');
+  };
   useEffect(() => {
     gsap.from('.gsp-section .txt-scroll', {
       opacity: 0,
@@ -41,7 +45,7 @@ const SuiteLeaders = (props: any) => {
                 words={textsArray}
                 wait={3000}
               /> */}
-               <AnimatedText texts={texts} />
+               <AnimatedText texts={texts} onInView={handleSectionInView} />
               {headingLast}
             </h2>
             <button className="act-btn act-btn-primary mt-4 mt-md-5 txt-scroll">Check Membership

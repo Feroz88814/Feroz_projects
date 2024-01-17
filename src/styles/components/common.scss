@@ -35,5 +35,15 @@
 
 
 .act-navlink {
-    padding-inline: 0 !important;
+    padding-inline: 1.2rem !important;
+
+    @include respond(mobile) {
+        padding-block: 1rem;
+        color: var(--bg-primary-600) !important;
+        width: 100%;
+        border-bottom: 1px dashed var(--primary-blue-100, #DEE3FB);
+    }
+    @include respond(small) {
+        padding-inline: 0 !important;
+    }
 }
