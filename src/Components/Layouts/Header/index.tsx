@@ -1,5 +1,6 @@
 // components/Header.tsx
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
+import { useRouter } from 'next/router';
 import Image from 'next/image';
 import Button from 'react-bootstrap/Button'
 import Container from 'react-bootstrap/Container'
@@ -17,6 +18,14 @@ const Header: React.FC = () => {
   const pathname = usePathname()
   const videoLessPages = ['/terms-conditions', '/contact']
   const scrollOffsetToShowBgWhite = 100
+
+  const router = useRouter();
+
+  const handleLogin = () => {
+    // Add any login logic here if needed
+    // Then navigate to the login page
+    router.push('/login'); // Replace '/login' with the actual path to your login page
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -41,17 +50,19 @@ const Header: React.FC = () => {
     setCollapseOpen(!collapseOpen);
   };
 
-  const handleClose = () => {
-    setCollapseOpen(false);
-    // Remove 'show' class from the collapse element
-    const collapseElement = document.getElementById('responsive-navbar-nav');
-    
-    if (collapseElement) {
-      collapseElement.classList.remove('.show');
-      document.body.classList.remove(styles.bodyoverflow);
-    }
-  };
-  
+  const collapseRef = useRef(null);
+
+ const handleClose = () => {
+  setCollapseOpen(false);
+
+  // Remove 'show' class from the collapse element
+  const collapseElement = document.getElementById('responsive-navbar-nav');
+  console.log('Collapse Element:', collapseElement);
+
+  if (collapseElement) {
+    collapseElement.classList.remove('show');
+  }
+};
 
   useEffect(() => {
     if (collapseOpen) {
@@ -180,14 +191,12 @@ const Header: React.FC = () => {
               />
             </svg>
           </Navbar.Toggle>
-          <Navbar.Collapse id="responsive-navbar-nav" className={`${collapseOpen ? styles.menushow : ''}`}>
+           <Navbar.Collapse id="responsive-navbar-nav" ref={collapseRef} className={`${collapseOpen ? styles.menushow : ''}`} >
             <div className={`${styles.act_headerlogo} d-flex d-md-none`}>
               <Image src={logoImg} alt="Brand logo" />
-              <span onClick={handleClose}>
-                <svg className={styles.act_closebtn} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                <svg onClick={handleClose} className={styles.act_closebtn} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
                   <path d="M17 7L7 17M7 7L17 17" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
-              </span>
             </div>
             <Nav className={`${styles.act_navlist} mx-md-auto`}>
               <Nav.Link
@@ -207,7 +216,7 @@ const Header: React.FC = () => {
             </Nav>
             <div className={styles.mContainer}>
               <Button
-                className={`${styles.act_navbtn} act-btn act-btn--default act-btn--sm`}>
+                className={`${styles.act_navbtn} act-btn act-btn--default act-btn--sm`} onClick={handleLogin}>
                 Login
               </Button>
             </div>

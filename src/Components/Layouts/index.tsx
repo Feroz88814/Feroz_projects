@@ -1,6 +1,6 @@
 // import dynamic from "next/dynamic";
-// import { useRouter } from "next/router";
-import React, { ReactNode } from "react";
+import React, { ReactNode, useEffect } from "react";
+import { useRouter } from "next/router";
 import Header from "./Header";
 import Footer from "./Footer";
 // const Header = dynamic(() => import("./Header"));
@@ -13,15 +13,21 @@ interface Props {
 }
 
 export const Layout = ({ children }: Props) => {
-  // const router = useRouter();
+  const router = useRouter();
+  const routesWithoutHeaderAndFooter = ["/login", "/register", "/onboarding", "/styleguide"];
+  const hideHeaderAndFooter = routesWithoutHeaderAndFooter.some(route => router.pathname.startsWith(route));
+
+  useEffect(() => {
+    console.log("Current Route:", router.pathname);
+  }, [router.pathname]);
 
   // const [isHover, setIsHover] = useState(false);
   // const path = router.pathname;
   return (
     <>
-      <Header />
+      {!hideHeaderAndFooter && <Header /> }
       <div className="main-wrapper">{children}</div>
-      <Footer />
+      {!hideHeaderAndFooter && <Footer /> }
     </>
   );
 };
