@@ -22,6 +22,20 @@
     font-size: rem(40px);
   }
 }
+
+.fs-32 {
+  font-size: rem(20px);
+  line-height: 140%;
+  letter-spacing: var(--spacing1);
+
+  @include respond(small) {
+    font-size: rem(26px);
+  }
+  @include respond(medium) {
+   font-size: rem(32px);
+  }
+}
+
 .fs-26 {
   font-size: rem(20px);
   line-height: 146%;

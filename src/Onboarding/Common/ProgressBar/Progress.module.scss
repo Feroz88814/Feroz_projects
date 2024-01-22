@@ -1,0 +1,20 @@
+@import "../../../styles/0-base/functions";
+
+$progressbar-gardient: linear-gradient(90deg, #3A7DFF 0%, #093386 100.02%) !important;
+
+.progressContainer {
+  position: absolute;
+  top: 0;
+  left: -65px;
+  width: calc(100% + 65px);
+  height: rem(12px);
+  background: var(--primary-blue-100, #DEE3FB);
+  margin-bottom: rem(30px);
+}
+.progressBar {
+  height: 100%;
+  background: $progressbar-gardient;
+  transition: width 0.3s;
+  border-radius: 0px 16px 16px 0px;
+}
+
