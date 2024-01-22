@@ -4,8 +4,10 @@ import { Container } from 'react-bootstrap'
 import * as Yup from 'yup';
 import { ErrorMessage, Field, Form, Formik } from 'formik';
 import Select from 'react-dropdown-select';
+import axios from 'axios';
 
-function ContactUs() {
+function ContactUs({ data, error, heading, faqheading }: any) {
+    console.log('raj', data, error)
     const initialValues = {
         labelText: '',
         email: '',
@@ -22,16 +24,27 @@ function ContactUs() {
         selectedOption: Yup.string().required('Select an option'),
     });
     
-    
-    const onSubmit = (values:any) => {
-        console.log(values);
-    };
+
+    const onSubmit = (values: any) => {
+        console.log(values)
+        const formData = new FormData()
+        formData.append('email-id', values.email)
+        formData.append('full-name', values.labelText)
+        formData.append('message', values.message)
+        formData.append('lookingfor', values.selectedOption)
+        formData.append('company', values.company)
+        axios
+          .post(
+            'https://terra-cms.irepo.in/actualized-cms/wp-json/contact-form-7/v1/contact-forms/6/feedback',
+            formData,
+          )
+
+    }
     const options = [
         { value: 'option1', label: 'Option 1' },
         { value: 'option2', label: 'Option 2' },
         { value: 'option3', label: 'Option 3' },
     ];
-
 
     const [selectedOption, setSelectedOption] = useState('');
     const [isFocused, setIsFocused] = useState(false);
@@ -48,9 +61,9 @@ function ContactUs() {
         <div>
             <div className={styles.emptyHeight}></div>
             <section className={styles.cantact_banner}>
-                <Container>
-                    <h1 className='h2 act-textgradient--sec'>Actualized knows youre looking for a quick response. We will respond soon.</h1>
-                    <h2 className='h2 txt-primary fw-medium'>Reach out to us</h2>
+                <Container className={styles.conatct_container}>
+                    <h1 className='h2 act-textgradient--sec'>{heading}</h1>
+                    <h2 className='h2 txt-primary fw-medium'>{faqheading}</h2>
                     <Formik initialValues={initialValues} validationSchema={validationSchema} onSubmit={onSubmit}>
                         <Form className="contact_form row">
                             <div className="form-floating form-group col-md-6">
@@ -64,7 +77,7 @@ function ContactUs() {
                                 <ErrorMessage className='error' name="email" component="div" />
                             </div>
                             <div className="form-floating form-group col-md-6">
-                                <Field type="email" className="form-control act-border-gray fs-20" name="company" id="company" placeholder=" " />
+                                <Field type="text" className="form-control act-border-gray fs-20" name="company" id="company" placeholder=" " />
                                 <label htmlFor="floatingInput" className="form-label fs-20">Company</label>
                                 <ErrorMessage className='error' name="company" component="div" />
                             </div>
@@ -96,6 +109,7 @@ function ContactUs() {
                         </Form>
                     </Formik>
                 </Container>
+
             </section>
         </div>
     )
@@ -103,3 +117,6 @@ function ContactUs() {
 }
 
 export default ContactUs
+
+
+

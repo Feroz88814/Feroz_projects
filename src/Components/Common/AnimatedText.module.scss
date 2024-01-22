@@ -1,0 +1,39 @@
+.animatedText {
+    overflow: hidden;
+    margin-right: auto;
+    text-align: left;
+    width: 450px;
+    max-width: 100%;
+  }
+  
+  .textItem {
+    position: relative;
+    color: #000;
+    top: 30%;
+    margin-left: 5px;
+  }
+  
+  .textItem::after {
+    content: ' ';
+    position: absolute;
+    padding-left: 30px;
+    color: #fff;
+    width: 526px;
+    // margin-left: 20px;
+    // background: #000;
+    animation: textrotate 5s linear infinite;
+    -webkit-animation: textrotate 5s linear infinite;
+  }
+  
+  @keyframes textrotate {
+    0% {
+      content: 'Developer';
+    }
+    50% {
+      content: 'Designer';
+    }
+    100% {
+      content: 'Animator';
+    }
+  }
+  

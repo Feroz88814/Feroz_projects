@@ -14,6 +14,11 @@
     &-thrice {
         @include textGradient(#FF4443, #A36BFF);
     }
+    &--slide {
+        background: linear-gradient(90deg, #FF4443 24.95%, #A36BFF 73.33%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
 }
 
 .act-bgradial {

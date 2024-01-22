@@ -1,20 +1,39 @@
 import React from 'react'
+import { base_url } from './api/base';
+import axios from 'axios';
 import Banner from '../Components/Home/Banner';
 import PlatformCeo from '../Components/Companies/PlatformCeo';
+import YourData from '../Components/Home/YourData';
+import FAQ from '../Components/Executive/FAQ';
+import Slider from '../Components/Slider';
+import BuildbestTeam from '../Components/Companies/BuildbestTeam';
 
 const Companies = ({ data, error }: any) => {
+
   console.log('raj', data, error)
   return (
     <>
       <Banner
-        videoUrl="video/executive.mp4"
-        bannerText="<span>Your leadership team.</span> <span>Delivered by data.</span>"
-        bannerDescription="Acquire C-suite talent.Maintain a live succession bench. Benchmark pay and performance of your leadership team."
-        buttonText="Build Your Company’s Profile"
+        Bannervideo={true}
+        videoUrl="video/executive12.mp4"
+        bannerText={data?.banner?.heading}
+        bannerDescription={data.banner.subText}
+        buttonText={data?.banner?.cta.company.text}
+        buttonText2={data?.banner?.cta.acquire.text}
       />
       <PlatformCeo 
-        heading={"<span>An exclusive </span><span>platform for CEOs</span>"}
-        subText={"hello"} 
+        heading={data.intro.heading}
+        subText={data.intro.content} 
+      />
+      <BuildbestTeam  heading={data.dashboard.heading} buttonText={data.dashboard.cta.company.text} buttonText2={data.dashboard.cta.acquire.text} />
+
+       <YourData heading={data.hero.heading} subText={data.hero.content}/>
+       
+       <Slider sliderHeading={data.industryPersp.heading} cards={data.industryPersp.cards} />
+       <FAQ
+        faqTitle={data.faq.heading}
+        faqSubText={data.faq.subText}
+        faqs={data.faq.posts}
       />
     </>
   )
@@ -22,3 +41,13 @@ const Companies = ({ data, error }: any) => {
 
 export default Companies
 
+
+export async function getServerSideProps() {
+  try {
+    const response = await axios.post(`${base_url}/companies`)
+    const data = response.data.data[0]
+    return { props: { data } }
+  } catch (error: any) {
+    return { props: { error: error.message } }
+  }
+}

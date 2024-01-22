@@ -13,6 +13,7 @@ const Executives = ({ data, error }: any) => {
   return (
     <div>
       <Banner
+        Bannervideo={true}
         videoUrl="video/executive.mp4"
         bannerText={data?.banner?.heading}
         bannerDescription={data?.banner?.subText}

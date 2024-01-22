@@ -12,11 +12,11 @@ const Typography: React.FC = () => {
                 <h6 className='fs-24'>h5 Subtitle Medium</h6>
                 <h6 className='fs-20'>h6 Body  Medium</h6>
             </div>
-            <h2 className='mt-5'>Text gradients</h2>
+            <h2 className='mt-5 mb-3'>Text gradients</h2>
             <div className='col-4'>
                 <h3 className='h2 act-textgradient--pri'>is backed by </h3>
                 <h3 className='fs-40 fw-semibold act-textgradient--sec'>For Executives </h3>
-                <h3 className='fs-40 fw-semibold act-textgradient-banner'>For Executives </h3>
+                <h3 className='fs-40 fw-semibold act-textgradient--slide'>For Executives </h3>
             </div>
         </div>
     );

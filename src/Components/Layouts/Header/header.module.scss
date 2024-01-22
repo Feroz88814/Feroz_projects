@@ -27,6 +27,23 @@
     &.nav-up {
       transform: translateY(0%);
     }
+    button {
+      @include respond(mobile) {
+        padding: 0;
+        background: transparent;
+        border: none;
+      }
+    }
+    .act_navbtn {
+      @include respond(mobile) {
+        background: var(--primary-blue-600) !important;
+        color: var(--white);
+      }
+    }
+}
+
+.nav-link {
+  padding: 0 !important;
 }
 
 .act_brandlogo {
@@ -36,17 +53,19 @@
 }
 
 .navscrollback {
-  background-color: var(--white) !important;
+  background-color: var(--grey-100) !important;
   box-shadow: var(--boxshadow-wht);
 
   .act_navlink {
     color: var(--global) !important;
   }
-  button {
+  .mContainer .button {
     background-color: var(--primary-blue-600) !important;
     color: var(--white);
+    @include respond(mobile) {
+      background: none !important;
+    }
   }
-
   .logoPath {
     fill: var(--primary-blue-600);
   }
@@ -55,7 +74,12 @@
 // Main header links
 
 .act_navlist {
-  gap: 12px;
+  gap: 24px;
+  @include respond(mobile) {
+    width: 100%;
+    gap: 0;
+    padding-top: 4.2rem;
+  }
 }
 
 .act_navlink {
@@ -81,4 +105,52 @@
   padding-block: 0.95rem !important;
   line-height: 110% !important;
   width: 8.2rem !important;
+}
+
+
+// Mobile hamberg
+
+.menushow {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  right: 0;
+  height: 96%;
+  width: 93%;
+  transform: translate(-50%, -50%);
+  background-color: var(--white);
+  border-radius: var(--bs-brrd-12);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start !important;
+
+  .act-btn {
+    background: red !important;
+  }
+}
+
+.act_headerlogo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.2rem;
+}
+
+.bodyoverflow {
+  @include respond(mobile) {
+    overflow: hidden;
+  }
+}
+
+.mContainer {
+  @include respond(mobile) {
+    background: linear-gradient(0deg, rgba(222, 227, 251, 0.30) 0%, rgba(222, 227, 251, 0.30) 100%), #FFF;
+    padding: rem(20px);
+    width: 100%;
+    text-align: center;
+  }
 }

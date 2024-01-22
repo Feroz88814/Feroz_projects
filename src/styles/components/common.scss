@@ -4,6 +4,17 @@
     position: relative;
 }
 
+.gsap-blockhead span {
+    display: block;
+}
+
+.gsap-higlight {
+    b {
+      color: #ff5b5a;
+      font-weight: var(--fw-500);
+    }
+ }
+
 // Text Typing animation
 
 .act-txt-type > .txt {
@@ -19,5 +30,20 @@
         width: rem(4px);
         background: var(--global);
         transform: translateY(-50%);
+    }
+}
+
+
+.act-navlink {
+    padding-inline: 1.2rem !important;
+
+    @include respond(mobile) {
+        padding-block: 1rem;
+        color: var(--bg-primary-600) !important;
+        width: 100%;
+        border-bottom: 1px dashed var(--primary-blue-100, #DEE3FB);
+    }
+    @include respond(small) {
+        padding-inline: 0 !important;
     }
 }

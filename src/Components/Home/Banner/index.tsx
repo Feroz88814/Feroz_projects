@@ -1,4 +1,4 @@
-import React, { useEffect, useRef} from 'react'
+import React, { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import ScrollTrigger from 'gsap/dist/ScrollTrigger'
 import styles from './Banner.module.scss'
@@ -6,22 +6,29 @@ import Container from 'react-bootstrap/Container'
 import Row from 'react-bootstrap/Row'
 import Col from 'react-bootstrap/Col'
 import Link from 'next/link'
+import Image from 'next/image'
 import { useRouter } from 'next/router'
 
 interface BannerProps {
-  videoUrl: string
+  videoUrl?: string
+  imgUrl?: any
   bannerText: string
-  bannerDescription: string
-  buttonText: string
+  bannerDescription?: string
+  buttonText?: string
+  buttonText2?: string
+  Bannervideo?: boolean
 }
 
 // gsap.registerPlugin(ScrollTrigger);
 
 const Banner: React.FC<BannerProps> = ({
   videoUrl,
+  imgUrl,
   bannerText,
   bannerDescription,
   buttonText,
+  buttonText2,
+  Bannervideo,
 }) => {
   const textRef = useRef<HTMLDivElement>(null)
 
@@ -89,99 +96,104 @@ const Banner: React.FC<BannerProps> = ({
     }
   }, [])
   const router = useRouter()
-  const isExecutivesPage = router.pathname === '/executives';
-  const isCompaniesPage = router.pathname === '/companies';
+  const isExecutivesPage = router.pathname === '/executives'
+  const isCompaniesPage = router.pathname === '/companies'
 
   return (
     <section className={`${styles.act_bannerwrapper} px-0`}>
-      <video
-        className={`${styles.act_bannerFig} act-imgfit d-block`}
-        loop
-        muted
-        autoPlay
-        preload="auto"
-        crossOrigin="anonymous"
-        tabIndex={0}
-      >
-        <source src={videoUrl} type="video/mp4" />
-      </video>
+      {Bannervideo ? (
+        <video
+          className={`${styles.act_bannerFig} act-imgfit d-block`}
+          loop
+          muted
+          autoPlay
+          preload="auto"
+          crossOrigin="anonymous"
+          tabIndex={0}
+        >
+          <source src={videoUrl} type="video/mp4" />
+        </video>
+      ) : (
+        <Image
+          className={`${styles.act_bannerFig} act-imgfit d-block`}
+          src={imgUrl}
+          alt={''}
+        />
+      )}
       <div className={`${styles.act_bannerContent} act-flexVr flex-column`}>
         <Container>
           <Row>
-          {
-          // Executive page
-          isExecutivesPage ? (
-            <Col xl={11} lg={12} className="mx-auto text-center">
-              <h1
-                className={`${
-                  router.pathname === '/'
-                    ? 'h1'
-                    : router.pathname === '/executives'
-                    ? 'fs-64 act-wordtarget'
-                    : 'fs-64'
-                } text-center textmask`}
-                ref={textRef}
-                dangerouslySetInnerHTML={{ __html: bannerText }}
-              />
-              <p className="fs-20 px-4 px-md-5 mx-xl-5 gsp-des">
-                {bannerDescription}
-              </p>
-              <Link
-                href="/"
-                className="act-btn act-btn--lg act-btn-default mt-4 mt-md-5 gsp-link"
-              >
-                {buttonText}
-              </Link>
-            </Col>
-          )
-          : 
-          // Compaines page
-          isCompaniesPage ? (
-              <Col xl={11} lg={12} className="mx-auto text-center">
-                <h1
-                  className="fs-64 text-center textmask"
-                  ref={textRef}
-                  dangerouslySetInnerHTML={{ __html: bannerText }}
-                />
-                <p className="fs-20 px-4 px-md-0 gsp-des">
-                  {bannerDescription}
-                </p>
-                <div className={styles.act_btngroup}>
+            {
+              // Executive page
+              isExecutivesPage ? (
+                <Col xl={11} lg={12} className="mx-auto text-center">
+                  <h1
+                    className={`${
+                      router.pathname === '/'
+                        ? 'h1'
+                        : router.pathname === '/executives'
+                          ? 'fs-64 act-wordtarget'
+                          : 'fs-64'
+                    } text-center textmask`}
+                    ref={textRef}
+                    dangerouslySetInnerHTML={{ __html: bannerText }}
+                  />
+                  <p className="fs-20 px-4 px-md-5 mx-xl-5 gsp-des">
+                    {bannerDescription}
+                  </p>
                   <Link
                     href="/"
-                    className="act-btn act-btn-auto act-btn-default  gsp-link"
+                    className="act-btn act-btn--lg act-btn-default mt-4 mt-md-5 gsp-link"
                   >
                     {buttonText}
                   </Link>
-                  <Link
+                </Col>
+              ) : // Compaines page
+              isCompaniesPage ? (
+                <Col xl={11} lg={12} className="act_mobileban mx-auto text-center">
+                  <h1
+                    className="fs-64 text-center textmask"
+                    ref={textRef}
+                    dangerouslySetInnerHTML={{ __html: bannerText }}
+                  />
+                  <p className="fs-20 px-4 px-md-0 gsp-des">
+                    {bannerDescription}
+                  </p>
+                  <div className={styles.act_btngroup}>
+                    <Link
+                      href="/"
+                      className="act-btn act-btn-auto act-btn-default gsp-link"
+                    >
+                      {buttonText}
+                    </Link>
+                    <Link
+                      href="/"
+                      className="act-btn act-border act-btn-auto act-btn--txt-wh gsp-link"
+                    >
+                     {buttonText2}
+                    </Link>
+                  </div>
+                </Col>
+              ) : (
+                // Default banner
+                <Col xl={11} lg={12} className="mx-auto text-center">
+                  <h1
+                    className="h1 text-center textmask gsap-higlight"
+                    ref={textRef}
+                    dangerouslySetInnerHTML={{ __html: bannerText }}
+                  />
+                  <p className="fs-20 px-4 px-md-5 mx-xl-5 gsp-des">
+                    {bannerDescription}
+                  </p>
+                  { Bannervideo ? <Link
                     href="/"
-                    className="act-btn act-border act-btn-auto act-btn--txt-wh gsp-link"
+                    className="act-btn act-btn--lg act-btn-default mt-4 mt-md-5 gsp-link"
                   >
-                    Acquire Talent
-                  </Link>
-                </div>
-            </Col>
-          ) 
-          : 
-          // Default banner 
-            <Col xl={11} lg={12} className="mx-auto text-center">
-              <h1
-                className="h1 text-center textmask"
-                ref={textRef}
-                dangerouslySetInnerHTML={{ __html: bannerText }}
-              />
-              <p className="fs-20 px-4 px-md-5 mx-xl-5 gsp-des">
-                {bannerDescription}
-              </p>
-                <Link
-                  href="/"
-                  className="act-btn act-btn--lg act-btn-default mt-4 mt-md-5 gsp-link"
-                >
-                  {buttonText}
-                </Link>
-            </Col>
-           }
-          
+                    {buttonText}
+                  </Link> : null }
+                </Col>
+              )
+            }
           </Row>
         </Container>
       </div>

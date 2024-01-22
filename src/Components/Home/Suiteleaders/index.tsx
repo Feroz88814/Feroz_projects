@@ -5,13 +5,21 @@ import Container from 'react-bootstrap/Container'
 import Row from 'react-bootstrap/Row'
 import Col from 'react-bootstrap/Col'
 import styles from './Sections.module.scss'
-import MultiTextAnimation from '../../Common/MultiTextAnimation'
+// import MultiTextAnimation from '../../Common/MultiTextAnimation'
+// import YourComponent from '../../Common/Textslide'
+import AnimatedText from '../../Common/Textslide'
+
 
 gsap.registerPlugin(ScrollTrigger)
 
 const SuiteLeaders = (props: any) => {
-  const { headingFirst, headingLast, dynamicTexts } = props
-  const textsArray = dynamicTexts.map((text:any) => text.slider_text)
+  const { headingFirst, headingLast } = props
+  const texts = ['is backed by', 'is built by', 'and built for'];
+  // const textsArray = dynamicTexts.map((text:any) => text.slider_text)
+  const handleSectionInView = () => {
+    // Start your animation or any other actions when the section is in view
+    console.log('Section is in view!');
+  };
   useEffect(() => {
     gsap.from('.gsp-section .txt-scroll', {
       opacity: 0,
@@ -30,13 +38,14 @@ const SuiteLeaders = (props: any) => {
     <section className="act-section100 act-overflow">
       <Container>
         <Row>
-          <Col xl={9} lg={12} className="mx-auto text-center gsp-section">
+          <Col xxl={9} xl={11} lg={12} className="mx-auto text-center gsp-section">
             <h2 className={`${styles.act_slideheading} h1 px-xl-5 txt-scroll`}>
               {headingFirst}
-              <MultiTextAnimation
+              {/* <MultiTextAnimation
                 words={textsArray}
                 wait={3000}
-              />
+              /> */}
+               <AnimatedText texts={texts} onInView={handleSectionInView} />
               {headingLast}
             </h2>
             <button className="act-btn act-btn-primary mt-4 mt-md-5 txt-scroll">Check Membership

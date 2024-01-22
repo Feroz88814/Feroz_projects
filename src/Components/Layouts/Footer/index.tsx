@@ -5,10 +5,10 @@ import Col from 'react-bootstrap/Col';
 import styles from "./footer.module.scss";
 import Link from "next/link";
 import Image from 'next/image';
-import logoImg from "../../../../public/images/svg/logo.svg"
-import linkdinImg from "../../../../public/images/svg/social/linkedin.svg"
-import twitterImg from "../../../../public/images/svg/social/twitter.svg"
-import mediumImg from "../../../../public/images/svg/social/medium.svg"
+import logoImg from "../../../../public/images/svg/footerlogo.svg";
+import linkdinImg from "../../../../public/images/svg/social/linkedin.svg";
+import twitterImg from "../../../../public/images/svg/social/twitter.svg";
+import mediumImg from "../../../../public/images/svg/social/medium.svg";
 
 interface FooterListProps {
   items: (string | { name: string; url: string })[];
@@ -56,10 +56,10 @@ const Footer: React.FC = () => {
                   <Image
                       src={logoImg}
                       alt="My SVG Image"
-                      width={45}
-                      height={41}
+                      width={185}
+                      height={44}
                     />
-                    <span>Actualized</span>
+                    {/* <span>Actualized</span> */}
                 </div>
                 <span>New York, NY</span>
                 <p className={`${styles.act_footer__leadtext} mt-3 fs-16 fw-medium`}><i>At the intersection of market economics and ambition</i></p>
@@ -94,7 +94,7 @@ const Footer: React.FC = () => {
                 </div>
               </div>
             </div>
-            <p className='text-center'>© 2023 Actualized - All Rights Reserved</p>
+            <p className='text-center'>© 2024 Actualized - All Rights Reserved</p>
           </Col>
         </Row>
       </Container>

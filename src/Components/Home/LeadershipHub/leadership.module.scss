@@ -26,6 +26,7 @@
   max-width: 470px;
   display: grid;
   gap: 20px;
+
   @include respond(small) {
     max-width: 534px;
     gap: 40px;
@@ -44,6 +45,13 @@
   span {
     @extend .act-textgradient-thrice;
     @extend .fw-semibold;
+  }
+}
+
+.act_cntPadding {
+  padding-right: rem(30px) !important;
+  @include respond(small) {
+    padding-right: rem(145px) !important;
   }
 }
 

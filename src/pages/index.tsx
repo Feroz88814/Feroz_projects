@@ -34,6 +34,7 @@ export default function Home({ data, error }: any) {
       </Head>
       <Banner
         videoUrl="video/bannervideo.mp4"
+        Bannervideo= {true}
         bannerText={data?.banner?.heading}
         bannerDescription={data?.banner?.subHeading}
         buttonText={data?.banner?.cta.text}
@@ -44,7 +45,7 @@ export default function Home({ data, error }: any) {
       />
       <ActualizedDashboard
         heading={data.dashboard.heading}
-        subText={data.dashboard.heading}
+        subText={data.dashboard.image}
         tabs={data.dashboard.tabs}
       />
       <YourData heading={data.hero.title} subText={data.hero.subText} />
