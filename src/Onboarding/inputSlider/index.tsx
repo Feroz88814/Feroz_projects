@@ -1,0 +1,37 @@
+import { useState } from 'react'
+import styles from './inputSlider.module.scss'
+
+function InputRange({ minValue, maxValue }: any) {
+  const [value, setValue] = useState(0)
+
+  const getBackgroundSize = () => {
+    return { backgroundSize: `${(value * 100) / maxValue}% 100%` }
+  }
+
+  return (
+    <>
+      <div className={styles.range}>
+        <div
+          className={styles.valueDisplay}
+          style={{ left: `${(value * 100) / maxValue}%` }}
+        >
+          <span>{value}</span>
+        </div>
+        <input
+          defaultValue={value}
+          type="range"
+          min={minValue}
+          max={maxValue}
+          step={10}
+          onChange={(e) => setValue(e.target.value as any)}
+          style={getBackgroundSize()}
+        />
+      </div>
+      <div className="d-flex justify-content-between">
+        <span>{minValue}</span>
+        <span>{maxValue}</span>
+      </div>
+    </>
+  )
+}
+export default InputRange
