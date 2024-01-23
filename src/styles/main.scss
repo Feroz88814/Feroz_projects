@@ -1,8 +1,40 @@
-@import "./0-base/base-dir";
-@import "./layouts/layouts.scss";
+@import './0-base/base-dir';
+@import './layouts/layouts.scss';
 // @import "./pages/page.scss";
-@import "./components/components.scss";
-@import "./utilities/utilities.scss";
-@import '../styles/components/tabs.scss'
+@import './components/components.scss';
+@import './utilities/utilities.scss';
+@import '../styles/components/tabs.scss';
 
-
+//dropdown css
+.react-dropdown-select {
+  border: 0 !important;
+  border-bottom: 1px solid var(--grey-200) !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  height: 64px !important;
+  outline: 0 !important;
+  box-shadow: none !important ;
+  @include respond(mobile) {
+    height: 48px !important;
+  }
+  &:hover {
+    border-bottom: 1px solid var(--grey-200) !important;
+  }
+}
+.react-dropdown-select-input,
+.react-dropdown-select-content {
+  font-size: 20px;
+  font-weight: var(--fw-500);
+  color: var(--gray-600);
+  @include respond(mobile) {
+    font-size: 18px;
+  }
+  &::placeholder {
+    color: var(--gray-600);
+  }
+  span {
+    padding-top: 14px;
+    padding-left: 10px;
+  }
+}
