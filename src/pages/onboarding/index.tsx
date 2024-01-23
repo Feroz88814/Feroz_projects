@@ -31,7 +31,7 @@ const OnboardingIndexPage: React.FC = () => {
       <Leftvideo />
       <div className={styles.act_onboardContent}>
         <h1 className='fs-26 fw-semibold act-textgradient--slide d-inline-block'>Let’s get started</h1>
-        <span className={`${styles.act_onboardtitle} fw-semibold d-block`}>I am a:</span>
+        <span className={`${styles.act_onboardtitle} fw-semibold d-block fs-32`}>I am a:</span>
         
         {/* radio options */}
         <div className={`${styles.act_radiogroup} act-custom-radio text-center`}>
