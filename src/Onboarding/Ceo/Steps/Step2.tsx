@@ -24,8 +24,8 @@ const Step2: React.FC = () => {
         <div>
             <StepComponent heading={heading} description={description} />   
             <div>
-                <RangeSlider min={0}
-                    max={100}
+                <RangeSlider min={50}
+                    max={1000}
                     value={sliderValue}
                     onChange={handleSliderChange} />
             </div>
