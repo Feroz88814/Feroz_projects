@@ -54,17 +54,17 @@ const RangeSlider: React.FC<RangeSliderProps> = ({ min, max, value, onChange }) 
             opacity: 1,
           },
         }}
-        tipFormatter={null}
-        handle={(props: { value: number }) => (
-          <Tooltip
-            placement="top"
-            overlay={tipFormatter(props.value)}
-            overlayInnerStyle={{ minHeight: 'auto' }}
-            visible={true}
-          >
-            <span>{props.value}</span>
-          </Tooltip>
-        )}
+        // tipFormatter={null}
+        // handle={(props: { value: number }) => (
+        //   <Tooltip
+        //     placement="top"
+        //     overlay={tipFormatter(props.value)}
+        //     overlayInnerStyle={{ minHeight: 'auto' }}
+        //     visible={true}
+        //   >
+        //     <span>{props.value}</span>
+        //   </Tooltip>
+        // )}
       />
     </div>
   );
