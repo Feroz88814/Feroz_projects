@@ -93,41 +93,7 @@
 
    
 
-    .react-dropdown-select-dropdown-handle{
-        svg{
-            width: 23px;
-            height: 23px;
-        }
-    }
-    .react-dropdown-select-dropdown {
-        padding: 20px;
-        border-radius: 12px;
-        border: 1px solid rgba(0, 0, 0, 0.12);
-        background: var(--white);
-        box-shadow: 2px 3px 24px 0px rgba(0, 0, 0, 0.08);
-        .react-dropdown-select-item    {
-            color: var(--global);
-            font-size: 20px;
-            font-weight: var(--fw-500);;
-            line-height: 140%; 
-            letter-spacing: -0.2px;
-            border-bottom: 1px solid #EAEAEA;
-            padding: 12px 0;
-            &:first-child{
-                padding-top: 0;
-            }
-            &:last-child{
-                border-bottom: 0;
-                padding-bottom: 0;
-            }
-            &:hover{
-                background-color: transparent;
-            }
-            &.react-dropdown-select-item-selected{
-                background-color: transparent;
-            }
-        }
-    }
+  
     .act-btn-primary{
         margin-top: 40px;
         @include respond(mobile) {

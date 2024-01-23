@@ -20,7 +20,7 @@ export const CustomDropdown = (props: any) => {
     <div
       className={`${styles['floating-label-select']} ${
         isFocused ? styles.active : ''
-      } `}
+      } cust-drop`}
     >
       <Select
         {...props}

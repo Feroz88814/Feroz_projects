@@ -1,14 +1,85 @@
 // pages/onboarding/ceo.tsx
-import React from 'react';
-import styles from '../../Onboarding/Common/Onboarding.module.scss';
+import React, { useState } from 'react'
+import styles from '../../Onboarding/Common/Onboarding.module.scss'
+import Link from 'next/link'
+import { useRouter } from 'next/router'
+import ProgressBar from '../Common/ProgressBar'
+import FirstStep from './steps/FirstStep'
+import Step from '../Common/StepComponent/step'
+import SecondStep from './steps/SecondStep'
 
 const CsuiteExecutive: React.FC = () => {
-  return (
-    <div className={styles.act_onboardContent}>
-      <h1 className={styles.act_onboardtitle}>My role is</h1>
-      {/* Add CEO-specific content here */}
-    </div>
-  );
-};
+  const router = useRouter()
+  const totalSteps = 4 
+  const [currentStep, setCurrentStep] = useState(1)
 
-export default CsuiteExecutive;
+  const handleNextStep = () => {
+    if (currentStep < totalSteps) {
+      setCurrentStep(currentStep + 1)
+    }
+  }
+
+  const handlePrevStep = () => {
+    if (currentStep > 1) {
+      setCurrentStep(currentStep - 1)
+    } else {
+      router.push('/onboarding')
+    }
+  }
+
+  return (
+    <div
+      className={`${styles.act_onboardContent} ${styles.act_onboardContent__steps} position-relative`}
+    >
+      <ProgressBar totalSteps={totalSteps} currentStep={currentStep} />
+
+      <div className={`${styles.act_stepscontainer}`}>
+        {currentStep > 0 && (
+          <div className={styles.act_backBtn} onClick={handlePrevStep}>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+            >
+              <path
+                d="M20 12H4M4 12L10 18M4 12L10 6"
+                stroke="#717176"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+        )}
+
+        <Step stepNumber={1} currentStep={currentStep}>
+          <FirstStep />
+        </Step>
+
+        <Step stepNumber={2} currentStep={currentStep}>
+          <SecondStep />
+        </Step>
+
+      </div>
+      <div className={styles.act_stepsFooter}>
+        <button
+          className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
+          onClick={handleNextStep}
+          disabled={currentStep === totalSteps}
+        >
+          Continue
+        </button>
+        <p className="fs-18">
+          Not sure how Actualized works?{' '}
+          <Link className="act-link act-link--pri text-capitalize" href={'/'}>
+            Explore here
+          </Link>
+        </p>
+      </div>
+    </div>
+  )
+}
+
+export default CsuiteExecutive
