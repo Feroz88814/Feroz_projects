@@ -9,7 +9,7 @@ function InputRange({ minValue, maxValue }: any) {
   }
 
   return (
-    <>
+    <div>
       <div className={styles.range}>
         <div
           className={styles.valueDisplay}
@@ -31,7 +31,7 @@ function InputRange({ minValue, maxValue }: any) {
         <span>{minValue}</span>
         <span>{maxValue}</span>
       </div>
-    </>
+    </div>
   )
 }
 export default InputRange
