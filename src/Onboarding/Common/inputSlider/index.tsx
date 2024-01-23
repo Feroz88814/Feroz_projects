@@ -1,21 +1,18 @@
-import { useState } from 'react'
-import styles from './inputSlider.module.scss'
+import { useState } from 'react';
+import styles from './inputSlider.module.scss';
 
 function InputRange({ minValue, maxValue }: any) {
-  const [value, setValue] = useState(0)
+  const [value, setValue] = useState(0);
 
   const getBackgroundSize = () => {
-    return { backgroundSize: `${(value * 100) / maxValue}% 100%` }
-  }
+    return { backgroundSize: `${(value * 100) / maxValue}% 100%` };
+  };
 
   return (
     <div>
       <div className={styles.range}>
-        <div
-          className={styles.valueDisplay}
-          style={{ left: `${(value * 100) / maxValue}%` }}
-        >
-          <span>{value}</span>
+        <div className={styles.valueDisplay} style={{ left: `calc(${(value * 100) / maxValue}%)` }}>
+          <span className='fs-14'>{value}</span>
         </div>
         <input
           defaultValue={value}
@@ -23,7 +20,7 @@ function InputRange({ minValue, maxValue }: any) {
           min={minValue}
           max={maxValue}
           step={10}
-          onChange={(e) => setValue(e.target.value as any)}
+          onChange={(e) => setValue(Number(e.target.value))}
           style={getBackgroundSize()}
         />
       </div>
@@ -32,6 +29,7 @@ function InputRange({ minValue, maxValue }: any) {
         <span>{maxValue}</span>
       </div>
     </div>
-  )
+  );
 }
-export default InputRange
+
+export default InputRange;
