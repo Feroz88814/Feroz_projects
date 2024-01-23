@@ -1,7 +1,7 @@
 // pages/onboarding/ceo.tsx
 import React from 'react';
 import styles from '../../Onboarding/Common/Onboarding.module.scss';
-import InputRange from '../inputSlider';
+import InputRange from '../Common/inputSlider';
 
 const CLevelSuccessor: React.FC = () => {
   return (
