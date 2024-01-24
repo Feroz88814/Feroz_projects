@@ -5,15 +5,23 @@ import SpeedoMeter from '../../../Components/Common/SpeedMeter'
 import styles from '../../Common/Onboarding.module.scss'
 import RangeSlider from '../../../Components/Common/rangeInput'
 
-interface rcsliderOption {
-  id: any
-  value: string
-  label: string
-}
-
-const rcsliderOptions: rcsliderOption[] = [
-  { id: 1, value: '50 Mn to 1 Bn', label: '50 Mn to 1 Bn' },
-  { id: 2, value: 'Over 1 Bn to 700 Bn', label: 'Over 1 Bn to 700 Bn' },
+const rcsliderOptions = [
+  {
+    id: 1,
+    value: '50 Mn to 1 Bn',
+    label: '50 Mn to 1 Bn',
+    min: 50,
+    max: 1000,
+    unit: 'MN',
+  },
+  {
+    id: 2,
+    value: 'Over 1 Bn to 700 Bn',
+    label: 'Over 1 Bn to 700 Bn',
+    min: 1,
+    max: 700,
+    unit: 'BN',
+  },
 ]
 
 const Step2: React.FC = () => {
@@ -21,9 +29,11 @@ const Step2: React.FC = () => {
   const description =
     'Annual revenue is one of the factors to compare the size or your role with the market.'
 
-    const [selectedOption, setSelectedOption] = useState<string | null>(
-      rcsliderOptions[0].value
-    );
+  const [selectedOption, setSelectedOption] = useState<string | null>(
+    rcsliderOptions[0].value,
+  )
+
+  const [selectedRange, setSelectedRange] = useState(rcsliderOptions[0])
 
   const [sliderValue, setSliderValue] = useState<[number, number]>([0, 100])
 
@@ -31,8 +41,9 @@ const Step2: React.FC = () => {
     setSliderValue(value as [number, number])
   }
 
-  const handleOptionClick = (option: string) => {
-    setSelectedOption(option)
+  const handleOptionClick = (option: any) => {
+    setSelectedOption(option.value)
+    setSelectedRange(option)
   }
 
   return (
@@ -42,21 +53,20 @@ const Step2: React.FC = () => {
         <div className={`${styles.act_radiogroup} align-items-md-start`}>
           {rcsliderOptions.map((option) => (
             <label
+              key={option.value}
               className={`${styles.act_selectionlabel} act-radiolabel ${
                 selectedOption === option.value
                   ? 'act-selectionlabel-checked'
                   : ''
               }`}
-              key={option.value}
             >
               <input
                 type="radio"
                 name="onboardingOption"
-                id={option.id}
+                // id={option.id}
                 value={option.value}
-                defaultChecked={selectedOption === option.value}
                 checked={selectedOption === option.value}
-                onChange={() => handleOptionClick(option.value)}
+                onChange={() => handleOptionClick(option)}
               />
               {option.label}
             </label>
@@ -64,14 +74,23 @@ const Step2: React.FC = () => {
         </div>
         <div className="mt-md-5">
           <RangeSlider
-            min={50}
-            max={1000}
+            min={selectedRange.min}
+            max={selectedRange.max}
             value={sliderValue}
             onChange={handleSliderChange}
+            unit={selectedRange.unit}
           />
+          <div className="d-flex justify-content-between mt-1">
+            <span>
+              {selectedRange.min} {selectedRange.unit}{' '}
+            </span>
+            <span>
+              {selectedRange.max} {selectedRange.unit}
+            </span>
+          </div>
         </div>
       </div>
-      <div className="">
+      <div>
         <SpeedoMeter />
       </div>
     </div>

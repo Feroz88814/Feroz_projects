@@ -7,10 +7,11 @@ import ProgressBar from '../Common/ProgressBar'
 import FirstStep from './steps/FirstStep'
 import Step from '../Common/StepComponent/step'
 import SecondStep from './steps/SecondStep'
+import ThirdStep from '../Ceo/Steps/Step2'
 
 const CsuiteExecutive: React.FC = () => {
   const router = useRouter()
-  const totalSteps = 4 
+  const totalSteps = 4
   const [currentStep, setCurrentStep] = useState(1)
 
   const handleNextStep = () => {
@@ -60,6 +61,11 @@ const CsuiteExecutive: React.FC = () => {
 
         <Step stepNumber={2} currentStep={currentStep}>
           <SecondStep />
+        </Step>
+
+        {/* third step  */}
+        <Step stepNumber={3} currentStep={currentStep}>
+          <ThirdStep />
         </Step>
 
       </div>

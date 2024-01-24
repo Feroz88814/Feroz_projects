@@ -46,8 +46,7 @@ const HandleTooltip: React.FC<HandleTooltipProps> = (props) => {
       overlay={tipFormatter(value)}
       overlayInnerStyle={{ minHeight: 'auto',backgroundColor:'#336CDC'}}
       ref={tooltipRef}
-      // visible={visible}
-      arrowContent={<div style={{ background: '#336CDC !important' }} />}
+      visible={visible}
       {...restProps}
     >
       {children}
@@ -79,7 +78,7 @@ const TooltipSlider: React.FC<TooltipSliderProps> = ({ tipFormatter, tipProps, .
     </HandleTooltip>
   );
 
-  return <Slider {...props} handleRender={tipHandleRender} className='cust-tip'
+  return <Slider {...props} handleRender={tipHandleRender} 
   styles={{
     rail: {
       background:

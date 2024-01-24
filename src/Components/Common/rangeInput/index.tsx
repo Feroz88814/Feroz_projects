@@ -11,6 +11,7 @@ interface RangeSliderProps {
   max: number
   value: [number, number]
   onChange: (value: number | number[]) => void
+  unit?:string
 }
 
 const RangeSlider: React.FC<RangeSliderProps> = ({
@@ -18,6 +19,7 @@ const RangeSlider: React.FC<RangeSliderProps> = ({
   max,
   value,
   onChange,
+  unit
 }) => {
   const marks = {
     [min]: min,
@@ -29,7 +31,7 @@ const RangeSlider: React.FC<RangeSliderProps> = ({
   }
 
   function dynamicFormatter(v: number) {
-    return `${v} Mn`
+    return `${v} ${unit}`
   }
 
   return (
@@ -40,8 +42,6 @@ const RangeSlider: React.FC<RangeSliderProps> = ({
         onChange={handleSliderChange}
         min={min}
         max={max}
-        step={100}
-        marks={marks}
       />
     </div>
   )
