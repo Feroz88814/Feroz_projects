@@ -12,7 +12,6 @@ const Step2: React.FC = () => {
 
   const [sliderValue, setSliderValue] = useState<[number, number]>([0, 80])
 
-  // Update the type here to match the expected type in RangeSlider
   const handleSliderChange = (value: number | number[]) => {
     setSliderValue(value as [number, number])
   }
@@ -22,6 +21,7 @@ const Step2: React.FC = () => {
       <div>
         <StepComponent heading={heading} description={description} />
         <div className="mt-md-4">
+        <div>
           <RangeSlider
             min={50}
             max={1000}
@@ -33,7 +33,7 @@ const Step2: React.FC = () => {
       <div className="">
         <SpeedoMeter />
       </div>
-    </div>
+    </div></div>
   )
 }
 
