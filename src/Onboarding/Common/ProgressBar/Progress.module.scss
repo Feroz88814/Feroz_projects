@@ -5,8 +5,8 @@ $progressbar-gardient: linear-gradient(90deg, #3A7DFF 0%, #093386 100.02%) !impo
 .progressContainer {
   position: absolute;
   top: 0;
-  left: -65px;
-  width: calc(100% + 65px);
+  left: 0;
+  width: calc(100%);
   height: rem(12px);
   background: var(--primary-blue-100, #DEE3FB);
   margin-bottom: rem(30px);

@@ -5,7 +5,7 @@
     display: grid;
     grid-template-columns: minmax(0, 36%) 1fr;
     height: calc(100vh - 36px);
-    gap: 65px;
+    // gap: 65px;
     overflow: hidden;
     background: var(--grey-50);
 }
@@ -35,7 +35,8 @@
 
 .act_onboardContent {
     padding-block: rem(70px);
-    padding-inline-end: rem(70px);
+    padding-inline: rem(70px);
+    overflow: auto;
     &__steps {
         display: flex;
         flex-direction: column;
@@ -90,6 +91,7 @@
     flex-direction: column;
     align-items: flex-start;
     gap: rem(40px);
+    padding-top: rem(80px);
 }
 
 .act_stepNext {

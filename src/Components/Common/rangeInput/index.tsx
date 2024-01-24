@@ -36,7 +36,7 @@ const RangeSlider: React.FC<RangeSliderProps> = ({
     <div className='act-rcslider-box'>
       <TooltipSlider
         tipFormatter={dynamicFormatter}
-        tipProps={{ overlayClassName: 'act-tooltip',  }}
+        tipProps={{ overlayClassName: 'act-tooltip',}}
         onChange={handleSliderChange}
         min={min}
         max={max}

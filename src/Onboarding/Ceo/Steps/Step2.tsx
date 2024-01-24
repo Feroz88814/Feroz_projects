@@ -23,7 +23,7 @@ const Step2: React.FC = () => {
 
   const [selectedOption, setSelectedOption] = useState<string | null>(null)
 
-  const [sliderValue, setSliderValue] = useState<[number, number]>([0, 80])
+  const [sliderValue, setSliderValue] = useState<[number, number]>([0, 100])
 
   const handleSliderChange = (value: number | number[]) => {
     setSliderValue(value as [number, number])
