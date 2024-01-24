@@ -1,9 +1,9 @@
+import * as React from 'react';
 import type { SliderProps } from 'rc-slider';
 import Slider from 'rc-slider';
 import Tooltip from 'rc-tooltip';
 import 'rc-tooltip/assets/bootstrap.css';
 import raf from 'rc-util/lib/raf';
-import * as React from 'react';
 
 interface HandleTooltipProps {
   value: number;
@@ -42,10 +42,11 @@ const HandleTooltip: React.FC<HandleTooltipProps> = (props) => {
   return (
     <Tooltip
       placement="top"
+      destroyTooltipOnHide={false}
       overlay={tipFormatter(value)}
-      overlayInnerStyle={{ minHeight: 'auto',backgroundColor:'#336CDC', }}
+      overlayInnerStyle={{ minHeight: 'auto',backgroundColor:'#336CDC'}}
       ref={tooltipRef}
-      visible={visible}
+      // visible={visible}
       arrowContent={<div style={{ background: '#336CDC !important' }} />}
       {...restProps}
     >

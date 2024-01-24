@@ -1,7 +1,7 @@
 /* eslint-disable no-unused-vars */
 import React from 'react'
-import Slider from 'rc-slider'
-import Tooltip from 'rc-tooltip'
+// import Slider from 'rc-slider'
+// import Tooltip from 'rc-tooltip'
 import 'rc-slider/assets/index.css'
 import 'rc-tooltip/assets/bootstrap.css'
 import TooltipSlider from './TooltipSlider'
@@ -29,17 +29,19 @@ const RangeSlider: React.FC<RangeSliderProps> = ({
   }
 
   function dynamicFormatter(v: number) {
-    return `${v} MN`
+    return `${v} Mn`
   }
 
   return (
-    <div style={{ margin: '20px' }}>
+    <div className='act-rcslider-box'>
       <TooltipSlider
         tipFormatter={dynamicFormatter}
-        tipProps={{ overlayClassName: 'foo' }}
+        tipProps={{ overlayClassName: 'act-tooltip',  }}
         onChange={handleSliderChange}
         min={min}
         max={max}
+        step={100}
+        marks={marks}
       />
     </div>
   )

@@ -1,9 +1,9 @@
 .act-rcslider-box {
-    background: linear-gradient(180deg, #FFF 29.41%, #9FABC0 152%);
-    box-shadow: 0px -4px 6px 0px rgba(255, 255, 255, 0.55) inset, 0px 4px 7px 0px rgba(159, 171, 192, 0.25) inset;
-    border-radius: 56px;
-    padding-block: 8px;
-    padding-inline: 20px;
+    background        : linear-gradient(180deg, #FFF 29.41%, #9FABC0 152%);
+    box-shadow        : 0px -4px 6px 0px rgba(255, 255, 255, 0.55) inset, 0px 4px 7px 0px rgba(159, 171, 192, 0.25) inset;
+    border-radius     : 56px;
+    padding-block     : 8px;
+    padding-inline    : 20px;
     padding-inline-end: 15px;
 }
 
@@ -16,12 +16,13 @@
 }
 
 .rc-slider-mark {
-font-size: 16px !important;
-margin-top: 10px;
-top: 20px !important;
- &-text {
-     color: #323232 !important;
- }
+    font-size : 16px !important;
+    margin-top: 10px;
+    top       : 24px !important;
+
+    &-text {
+        color: #323232 !important;
+    }
 }
 
 .rc-slider-track {
@@ -29,10 +30,34 @@ top: 20px !important;
 }
 
 .rc-slider-handle {
-    background: url('../../../public/images/svg/slider-knob.svg') center
-        center no-repeat;
+    background: url('../../../public/images/svg/slider-knob.svg') center center no-repeat;
     box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.10) inset, 0px -1px 2px 0px rgba(0, 0, 0, 0.10) inset;
+
     &-dragging {
         box-shadow: none !important;
+    }
+}
+
+// ToolTip changing for rangeslider
+
+.act-tooltip {
+    display: block !important;
+    opacity: 1 !important;
+    font-size: 14px !important;
+    line-height: 120% !important;
+    font-weight: var(--fw-500) !important;
+    font-family: '__Epilogue_fbc2aa', '__Epilogue_Fallback_fbc2aa';
+    padding-top: 3px !important;
+
+    .rc-tooltip-inner {
+        background  : #336CDC !important;
+        stroke-width: 1px;
+        stroke      : #6C9EFF;
+        filter: drop-shadow(0px 4px 10px rgba(0, 0, 0, 0.10));
+        padding-bottom: 5px !important;
+    }
+    .rc-tooltip-arrow {
+        margin-left: -9px !important;
+        border-width: 5px 9px 0 !important;
     }
 }

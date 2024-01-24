@@ -9,7 +9,7 @@ import "../styles/main.scss";
 const epilogue = Epilogue({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
-  variable: "--heebo-font",
+  variable: "--Epilogue-font",
 });
 
 // pathname

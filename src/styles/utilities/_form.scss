@@ -90,10 +90,6 @@
     textarea.form-control:not(:placeholder-shown){
         border-radius: 12px;
     }
-
-   
-
-  
     .act-btn-primary{
         margin-top: 40px;
         @include respond(mobile) {
@@ -101,8 +97,6 @@
             margin-top: 40px;
         }
     }
-
-    
 }
 
 
