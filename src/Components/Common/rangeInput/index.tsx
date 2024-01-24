@@ -4,6 +4,7 @@ import Slider from 'rc-slider';
 import Tooltip from 'rc-tooltip';
 import 'rc-slider/assets/index.css';
 import 'rc-tooltip/assets/bootstrap.css';
+// import customHandleImage from '../../../../public/images/svg/slider-knob.svg';
 
 interface RangeSliderProps {
   min: number;
@@ -27,11 +28,12 @@ const RangeSlider: React.FC<RangeSliderProps> = ({ min, max, value, onChange }) 
   };
 
   return (
-    <div style={{ margin: '20px' }}>
+    <div className="act-rcslider-box">
       <Slider
         min={min}
         max={max}
         value={value}
+        step={100}
         onChange={handleSliderChange}
         marks={marks}
         styles={{
@@ -54,17 +56,17 @@ const RangeSlider: React.FC<RangeSliderProps> = ({ min, max, value, onChange }) 
             opacity: 1,
           },
         }}
-        // tipFormatter={null}
-        // handle={(props: { value: number }) => (
-        //   <Tooltip
-        //     placement="top"
-        //     overlay={tipFormatter(props.value)}
-        //     overlayInnerStyle={{ minHeight: 'auto' }}
-        //     visible={true}
-        //   >
-        //     <span>{props.value}</span>
-        //   </Tooltip>
-        // )}
+        tipFormatter={null}
+        handle={(props: { value: number }) => (
+          <Tooltip
+            placement="top"
+            overlay={tipFormatter(props.value)}
+            overlayInnerStyle={{ minHeight: 'auto' }}
+            visible={true}
+          >
+            <span>{props.value}</span>
+          </Tooltip>
+        )}
       />
     </div>
   );
