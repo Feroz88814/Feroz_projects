@@ -21,7 +21,9 @@ const Step2: React.FC = () => {
   const description =
     'Annual revenue is one of the factors to compare the size or your role with the market.'
 
-  const [selectedOption, setSelectedOption] = useState<string | null>(null)
+    const [selectedOption, setSelectedOption] = useState<string | null>(
+      rcsliderOptions[0].value
+    );
 
   const [sliderValue, setSliderValue] = useState<[number, number]>([0, 100])
 
