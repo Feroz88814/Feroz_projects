@@ -7,19 +7,19 @@ import { CustomDropdown } from '../../../Components/customDropdown'
 const CStep1: React.FC = () => {
   const heading = 'My direct manager is:'
   const options = [
-    { value: 'Energy', label: 'Energy' },
+    { value: 'Chief Financial Officer (CFO)', label: 'Chief Financial Officer (CFO)' },
     { value: 'Materials_and_Industrials', label: 'Materials and Industrials' },
     {
-      value: 'Commercial_and_Professional_services',
-      label: 'Commercial and Professional Services',
+      value: 'Chief Operating Officer (COO)',
+      label: 'Chief Operating Officer (COO)',
     },
-    { value: 'Transportation', label: 'Transportation' },
-    { value: 'Automobile_and_components', label: 'Automobile and Components' },
+    { value: 'Chief Marketing Officer (CMO)', label: 'Chief Marketing Officer (CMO)' },
+    { value: 'Chief Information Officer (CIO)', label: 'Chief Information Officer (CIO)' },
     {
-      value: 'Consumer_durables_and_apparel',
-      label: 'Consumer Durables and Apparel',
+      value: 'Chief Human Resources Officer (CHRO)',
+      label: 'Chief Human Resources Officer (CHRO)',
     },
-    { value: 'Customer_services', label: 'Customer Services' },
+    { value: 'General Counsel (GC)', label: 'General Counsel (GC)' },
     {
       value: 'Consumer_Discretionary_Distribution_and_Retail',
       label: 'Consumer Discretionary Distribution and Retail',
@@ -31,48 +31,6 @@ const CStep1: React.FC = () => {
     {
       value: 'Food_Beverage_and_Tobacco',
       label: 'Food, Beverage, and Tobacco',
-    },
-    {
-      value: 'Household_and_Personal_Products',
-      label: 'Household and Personal Products',
-    },
-    {
-      value: 'Health_Care_Services_and_Equipment',
-      label: 'Health Care Services and Equipment',
-    },
-    {
-      value: 'Pharmaceuticals_Biotechnology_and_Life_Sciences',
-      label: 'Pharmaceuticals, Biotechnology, and Life Sciences',
-    },
-    { value: 'Banks', label: 'Banks' },
-    { value: 'Financial_Services', label: 'Financial Services' },
-    { value: 'Insurance', label: 'Insurance' },
-    { value: 'Software_and_Services', label: 'Software and Services' },
-    {
-      value: 'Technology_Hardware_and_Equipment',
-      label: 'Technology Hardware and Equipment',
-    },
-    {
-      value: 'Semiconductors_Semiconductor_Equipment',
-      label: 'Semiconductors and Semiconductor Equipment',
-    },
-    {
-      value: 'Telecommunication_Services',
-      label: 'Telecommunication Services',
-    },
-    { value: 'Media_and_Entertainment', label: 'Media and Entertainment' },
-    { value: 'Utilities', label: 'Utilities' },
-    {
-      value: 'Equity_Real_Estate_Investment_Trusts_REITs',
-      label: 'Equity Real Estate Investment Trusts (REITs)',
-    },
-    {
-      value: 'Real_Estate_Management_and_Development',
-      label: 'Real Estate Management and Development',
-    },
-    {
-      value: 'Tourism_Hospitality_Airlines',
-      label: 'Tourism, Hospitality, Airlines',
     },
   ]
 

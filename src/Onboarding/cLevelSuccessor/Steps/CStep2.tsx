@@ -24,7 +24,7 @@ const CStep2: React.FC = () => {
       <StepComponent heading={heading}  />
       <div className='mt-md-4'>
         <CustomDropdown
-          placeholder="Select Industry"
+          placeholder="Select Role"
           value={industry}
           onChange={(selected: any) => setIndustry(selected[0]?.value)}
           options={options}

@@ -4,14 +4,16 @@ import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import ProgressBar from '../Common/ProgressBar'
-import FirstStep from './steps/FirstStep'
 import Step from '../Common/StepComponent/step'
+import FirstStep from './steps/FirstStep'
 import SecondStep from './steps/SecondStep'
 import ThirdStep from '../Ceo/Steps/Step2'
+import FourthStep from '../cSuiteExecutive/steps/FourthStep'
+import FifthStep from '../cSuiteExecutive/steps/FifthStep'
 
 const CsuiteExecutive: React.FC = () => {
   const router = useRouter()
-  const totalSteps = 4
+  const totalSteps = 5
   const [currentStep, setCurrentStep] = useState(1)
 
   const handleNextStep = () => {
@@ -66,6 +68,12 @@ const CsuiteExecutive: React.FC = () => {
         {/* third step  */}
         <Step stepNumber={3} currentStep={currentStep}>
           <ThirdStep />
+        </Step>
+        <Step stepNumber={4} currentStep={currentStep}>
+          <FourthStep />
+        </Step>
+        <Step stepNumber={5} currentStep={currentStep}>
+          <FifthStep />
         </Step>
 
       </div>

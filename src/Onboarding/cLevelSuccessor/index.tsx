@@ -8,12 +8,14 @@ import ProgressBar from '../Common/ProgressBar';
 import Step from '../Common/StepComponent/step';
 import CStep1 from "../cLevelSuccessor/Steps/CStep1";
 import CStep2 from "../cLevelSuccessor/Steps/CStep2";
+import CIndustry from "../cLevelSuccessor/Steps/CIndustry";
 import CStep3 from '../cLevelSuccessor/Steps/CStep3';
 import CStep4 from '../cLevelSuccessor/Steps/CStep4';
+import CStep5 from '../cLevelSuccessor/Steps/Cstep5';
 
 const CLevelSuccessor: React.FC = () => {
   const router = useRouter();
-  const totalSteps = 4; // Update this based on the total number of steps
+  const totalSteps = 6; // Update this based on the total number of steps
   const [currentStep, setCurrentStep] = useState(1);
 
   const handleNextStep = () => {
@@ -54,12 +56,19 @@ const CLevelSuccessor: React.FC = () => {
           <CStep2 /> 
         </Step>
         
-        <Step stepNumber={3} currentStep={currentStep}>
-          <CStep3 /> 
+        <Step stepNumber={3} currentStep={currentStep} >
+          <CIndustry /> 
         </Step>
         
         <Step stepNumber={4} currentStep={currentStep}>
+          <CStep3 /> 
+        </Step>
+        
+        <Step stepNumber={5} currentStep={currentStep}>
           <CStep4 /> 
+        </Step>
+        <Step stepNumber={6} currentStep={currentStep}>
+          <CStep5 /> 
         </Step>
 
       </div>
