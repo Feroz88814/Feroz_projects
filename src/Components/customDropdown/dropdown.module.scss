@@ -2,14 +2,11 @@
   position: relative;
   margin-bottom: 20px;
   .label {
-    position: absolute;
-    top: 20px;
-    left: 5px;
-    font-weight: var(--fw-500);
-    color: var(--grey-600);
-    transform-origin: 0 0;
-    transition: all 0.2s ease-out;
-    pointer-events: none;
+  
+  }
+
+  input {
+    margin-top: 10px;
   }
 
   &.active {
@@ -25,5 +22,20 @@
       border-bottom: 1px solid transparent;
       width: 100%;
     }
+  }
+}
+
+.act-dropdownlg {
+  width: 530px;
+  max-width: 100%;
+  &__label {
+    position: absolute;
+    top: 20px;
+    left: 5px;
+    font-weight: var(--fw-500);
+    color: var(--grey-600);
+    transform-origin: 0 0;
+    transition: all 0.2s ease-out;
+    pointer-events: none;
   }
 }

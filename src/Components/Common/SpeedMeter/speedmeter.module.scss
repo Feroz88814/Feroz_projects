@@ -25,3 +25,75 @@
         color: #323232;
     }
 }
+
+
+/* ==========================================================================
+   Generic Animated Arc Component
+   ========================================================================== */
+
+   $maxAnimationDuration: 2s;
+   $trackLength: 100;
+   $stepper: 2;
+   
+   .guage {
+     
+     display: block;
+     position: relative;
+     width: 50%;
+     padding-bottom: 30%;
+     vertical-align: middle;
+     margin: 0 auto;
+     
+     &__graphic {
+       display: block;
+       position: absolute;
+       top: 0;
+       left: 0;
+       width: 100%;
+       
+       &--nat {
+         height: 75%;
+         top: 40px;
+       }
+     }
+     
+     &__track {
+       fill: transparent;
+       stroke: #d6d6d6;
+       stroke-width: 10;
+       stroke-linecap: round;   
+     }
+     
+     &__meter {
+       stroke-dashoffset: 190;
+       stroke-dasharray: 190;
+       fill-opacity: 0;
+   
+       animation-duration: 2s;
+       animation-timing-function: linear;
+       animation-fill-mode: forwards;
+     }
+     
+     &--reverse &__meter {
+       stroke-dashoffset: 0;
+     }
+   
+     @for $i from 0 through 100 {
+       @if($i % $stepper == 0) {
+         [data-move-to = '#{$i}'] &__meter {
+           animation-name: dash-#{$i};
+           animation-duration: $maxAnimationDuration - (($maxAnimationDuration / 100) * $i);
+           animation-timing-function: cubic-bezier(0,1.1,.93,.99);
+         }
+   
+         @keyframes dash-#{$i} {
+           to {
+             stroke-dashoffset: $trackLength - (($trackLength / 100) * $i);
+           }
+         }
+       }
+     }
+     
+   }
+   
+   

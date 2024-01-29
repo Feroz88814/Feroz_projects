@@ -21,7 +21,7 @@ const CEOPage: React.FC = () => {
       setCurrentStep(currentStep + 1);
     }
   };
-
+  
   const handlePrevStep = () => {
     if (currentStep > 1) {
       setCurrentStep(currentStep - 1);
@@ -29,8 +29,7 @@ const CEOPage: React.FC = () => {
       router.push('/onboarding');
     }
   };
-
-  // };
+  
   return (
     <div className={`${styles.act_onboardContent} ${styles.act_onboardContent__steps} position-relative`}>
       {/* Steps container */}
@@ -51,7 +50,7 @@ const CEOPage: React.FC = () => {
           <Step1 />
         </Step>
         
-        <Step stepNumber={2} currentStep={currentStep}>
+        <Step stepNumber={2} currentStep={currentStep} >
           <Step2 /> 
         </Step>
         

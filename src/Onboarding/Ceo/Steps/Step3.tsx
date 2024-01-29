@@ -1,43 +1,62 @@
 // pages/onboarding/ceo/Step1.tsx
-import React, {useState} from 'react'
+import React, { useState } from 'react'
 import StepComponent from '../../Common/StepComponent'
 import SpeedoMeter from '../../../Components/Common/SpeedMeter'
 import styles from '../../Common/Onboarding.module.scss'
 // import styles from '../../Common/Onboarding.module.scss';
 import RangeSlider from '../../../Components/Common/rangeInput'
 
-
-interface rcsliderOption {
-    id: any
-    value: string
-    label: string
-  }
-  
-  const rcsliderOptions: rcsliderOption[] = [
-    { id: 1, value: '10 to 100,000', label: '10 to 100,000' },
-    { id: 2, value: 'Above 100,000 to Above 500,000', label: 'Above 100,000 to Above 500,000' },
-  ]
+const rcsliderOptions = [
+  {
+    id: 1,
+    value: '10 to 100,000',
+    label: '10 to 100,000',
+    min: 10,
+    max: 100000,
+    unit: '',
+  },
+  {
+    id: 2,
+    value: 'Above 100,000 to Above 500,000',
+    label: 'Above 100,000 to Above 500,000',
+    min: 100000,
+    max: 500000,
+    unit: '',
+  },
+]
 
 const Step3: React.FC = () => {
   const heading = 'Number of employees in my company:'
   const description =
     'Number of employees is one of the factors to compare the size of your role with the market.'
 
-
-  const [selectedOption, setSelectedOption] = useState<string | null>(null)
-
+  const [selectedOption, setSelectedOption] = useState<string | null>(
+    rcsliderOptions[0].value,
+  )
   const [sliderValue, setSliderValue] = useState<[number, number]>([0, 100])
+
+  const [selectedRange, setSelectedRange] = useState(rcsliderOptions[0])
 
   const handleSliderChange = (value: number | number[]) => {
     setSliderValue(value as [number, number])
   }
 
-  const handleOptionClick = (option: string) => {
-    setSelectedOption(option)
+  const handleOptionClick = (option: any) => {
+    setSelectedOption(option.value)
+    setSelectedRange(option)
   }
 
+    // adding comma after three zeros
+    const formatNumber = (number: number) => {
+      return number.toLocaleString('en-US', {
+        minimumFractionDigits: 0,
+        useGrouping: true,
+      });
+    };
+  
+
   return (
-    <div className={styles.act_stepsgrid}>
+    <div className={`${styles.act_stepsgrid} act-rangesliderinfo`}>
       <div>
         <StepComponent heading={heading} description={description} />
         <div className={`${styles.act_radiogroup} align-items-md-start`}>
@@ -53,23 +72,33 @@ const Step3: React.FC = () => {
               <input
                 type="radio"
                 name="onboardingOption"
-                id={option.id}
+                // id={option.id}
                 value={option.value}
-                defaultChecked={selectedOption === option.value}
                 checked={selectedOption === option.value}
-                onChange={() => handleOptionClick(option.value)}
+                onChange={() => handleOptionClick(option)}
               />
               {option.label}
             </label>
           ))}
         </div>
-        <div className="mt-md-5">
+        <div className="mt-md-5 pt-2">
           <RangeSlider
-            min={10}
-            max={100000}
+            min={selectedRange.min}
+            max={selectedRange.max}
             value={sliderValue}
             onChange={handleSliderChange}
+            unit={selectedRange.unit}
           />
+          {/* marks */}
+          <div className="d-flex justify-content-between mt-1">
+            <span>
+            {formatNumber(selectedRange.min)} {selectedRange.unit}{' '}
+            </span>
+            <span>
+            {formatNumber(selectedRange.max)} {selectedRange.unit}
+            </span>
+          </div>
+          <p className='fs-14 mt-3' style={{fontStyle: 'italic', color: 'rgba(50, 50, 50, 0.75)'}}>Slide to change numbers</p>
         </div>
       </div>
       <div className="">

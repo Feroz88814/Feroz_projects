@@ -1,5 +1,5 @@
 // pages/onboarding/role/[role].tsx
-import React from 'react';
+import React, {useEffect} from 'react';
 import { useRouter } from 'next/router';
 import styles from '../../Onboarding/Common/Onboarding.module.scss';
 import CEOPage from '../../Onboarding/Ceo';
@@ -11,14 +11,24 @@ const RolePage = () => {
   const router = useRouter();
   const { role } = router.query;
   console.log('Selected Role:', role);
+  useEffect(() => {
+    const body = document.body;
+    if (body) {
+      body.classList.add('removeframeborder');
+      return () => {
+        body.classList.remove('removeframeborder');
+      };
+    }
+  }, []);
 
   // Render the appropriate components based on the role
   const renderRoleSpecificComponents = () => {
+
     switch (role) {
       case 'CEO':
         return <CEOPage />;
       case 'CSuiteExecutive':
-        return <CsuiteExecutive />;
+        return <CsuiteExecutive  />;
         case 'CLevelSuccessor':
         return <CLevelSuccessor />;
       default:
@@ -26,8 +36,8 @@ const RolePage = () => {
     }
   };
 
-  return <div className={styles.act_gridsplit}>
-      <Leftvideo />
+  return <div className={`${styles.act_gridsplit} act-split`}>
+     <Leftvideo />
       {renderRoleSpecificComponents()}
     </div>;
 };

@@ -1,5 +1,5 @@
 // pages/onboarding/index.tsx
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
 import styles from '../../Onboarding/Common/Onboarding.module.scss';
 import Leftvideo from '../../Onboarding/Common/leftVideo';
@@ -19,6 +19,16 @@ const onboardingOptions: OnboardingOption[] = [
 const OnboardingIndexPage: React.FC = () => {
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const router = useRouter();
+
+  useEffect(() => {
+    const body = document.body;
+    if (body) {
+      body.classList.add('removeframeborder');
+      return () => {
+        body.classList.remove('removeframeborder');
+      };
+    }
+  }, []);
 
   const handleOptionClick = (option: string) => {
     setSelectedOption(option);

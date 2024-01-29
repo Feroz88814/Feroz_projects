@@ -3,6 +3,7 @@ import { AppProps } from "next/app"; // Import AppProps from next/app
 import { Epilogue } from "next/font/google";
 import { Layout } from "../Components/Layouts";
 import { useRouter } from "next/router";
+import {GlobalStateProvider} from "../GlobalStateContext/GlobalStateContext"
 import 'bootstrap/dist/css/bootstrap.min.css';
 import "../styles/main.scss";
 
@@ -18,10 +19,12 @@ const MyApp: React.FC<AppProps> = ({ Component, pageProps }) => {
   const {  } = useRouter();
   return (
     <main className={`${epilogue.className}`}>
-      <Layout>
-        <Component {...pageProps} />
-      </Layout>
-    </main>
+        <GlobalStateProvider>
+          <Layout>
+            <Component {...pageProps} />
+          </Layout>
+        </GlobalStateProvider>
+      </main>
   );
 };
 

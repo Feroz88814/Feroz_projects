@@ -83,7 +83,7 @@ const Step1: React.FC = () => {
   return (
     <div>
       <StepComponent heading={heading} description={description} />
-      <div>
+      <div className='mt-md-4'>
         <CustomDropdown
           placeholder="Select Industry"
           value={industry}

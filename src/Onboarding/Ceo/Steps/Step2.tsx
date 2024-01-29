@@ -4,6 +4,7 @@ import StepComponent from '../../Common/StepComponent'
 import SpeedoMeter from '../../../Components/Common/SpeedMeter'
 import styles from '../../Common/Onboarding.module.scss'
 import RangeSlider from '../../../Components/Common/rangeInput'
+// import { useGlobalState } from '../../../GlobalStateContext/GlobalStateContext'
 
 const rcsliderOptions = [
   {
@@ -47,7 +48,7 @@ const Step2: React.FC = () => {
   }
 
   return (
-    <div className={styles.act_stepsgrid}>
+    <div className={`${styles.act_stepsgrid} act-rangesliderinfo`}>
       <div>
         <StepComponent heading={heading} description={description} />
         <div className={`${styles.act_radiogroup} align-items-md-start`}>
@@ -72,7 +73,7 @@ const Step2: React.FC = () => {
             </label>
           ))}
         </div>
-        <div className="mt-md-5">
+        <div className="mt-md-5 pt-2">
           <RangeSlider
             min={selectedRange.min}
             max={selectedRange.max}
@@ -82,15 +83,16 @@ const Step2: React.FC = () => {
           />
           <div className="d-flex justify-content-between mt-1">
             <span>
-              {selectedRange.min} {selectedRange.unit}{' '}
+            {selectedRange.min} {selectedRange.unit}{' '}
             </span>
             <span>
-              {selectedRange.max} {selectedRange.unit}
+            {selectedRange.max} {selectedRange.unit}
             </span>
           </div>
+          <p className='fs-14 mt-3' style={{fontStyle: 'italic', color: 'rgba(50, 50, 50, 0.75)'}}>Slide to change numbers</p>
         </div>
       </div>
-      <div>
+      <div className="">
         <SpeedoMeter />
       </div>
     </div>
