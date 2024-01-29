@@ -1,12 +1,9 @@
 import React from 'react'
-import pointer from '../../../../public/images/svg/pointerNeedle.svg'
 import dynamic from 'next/dynamic'
-
 const Chart = dynamic(() => import('react-apexcharts'), { ssr: false })
-import Image from 'next/image'
 import styles from './guage.module.scss'
 function SpeedometerGuage() {
-  const options = {
+  const options:any = {
     plotOptions: {
       radialBar: {
         startAngle: -90,
@@ -69,14 +66,6 @@ function SpeedometerGuage() {
   const series = [50]
   const pointerPosition = (series[0] / 100) * 180
 
-  const pointerStyle = {
-    position: 'absolute',
-    top: '245px',
-    left: '145px',
-    transform: `translate(-50%, -100%)  rotate(${pointerPosition}deg)`,
-    transformOrigin: 'bottom right',
-    width: '100px',
-  }
   return (
     <div className={styles['speedo-guage']}>
       <div className={styles.chart}>
@@ -86,6 +75,7 @@ function SpeedometerGuage() {
       {/* <Image style={{rotate:`${pointerPosition}deg`}} className={styles.pointer} src={pointer} alt="" /> */}
       
     <svg className={styles.pointer}
+    style={{rotate:`${pointerPosition}deg`}}
       xmlns="http://www.w3.org/2000/svg"
       xmlnsXlink="http://www.w3.org/1999/xlink"
       version="1.1"
