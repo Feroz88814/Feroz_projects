@@ -1,0 +1,13 @@
+.speedo-guage {
+  position: relative;
+  .chart {
+    position: relative;
+  }
+  .pointer {
+    position: absolute;
+    width: 100px;
+    top: 250px;
+    left: 120px;
+    transform: rotate(attr(data-speed) deg);
+  }
+}

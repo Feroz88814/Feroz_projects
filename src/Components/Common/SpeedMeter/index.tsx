@@ -1,5 +1,6 @@
 import React from 'react'
 import styles from '../../../Components/Common/SpeedMeter/speedmeter.module.scss'
+import SpeedometerGuage from '../SpeedometerGuage'
 
 interface SpeedoMeterProps {}
 
@@ -47,6 +48,7 @@ const SpeedoMeter: React.FC<SpeedoMeterProps> = ({}) => {
               </g>
             </svg>
           </div> */}
+          <SpeedometerGuage/>
           <p className={styles.act_speedmeterBox__txt}>
           Based on data of public companies
         </p>
