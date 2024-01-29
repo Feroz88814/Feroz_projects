@@ -80,7 +80,7 @@ function SpeedometerGuage() {
       <div className={styles.meterfixed}>
         <svg
           className={styles.pointer}
-          style={{ rotate: `${pointerPosition}deg` }}
+          transform={`rotate(${pointerPosition}, 50, 50)`}
           xmlns="http://www.w3.org/2000/svg"
           xmlnsXlink="http://www.w3.org/1999/xlink"
           version="1.1"

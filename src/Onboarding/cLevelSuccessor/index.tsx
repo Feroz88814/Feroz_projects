@@ -11,7 +11,7 @@ import CStep2 from "../cLevelSuccessor/Steps/CStep2";
 import CIndustry from "../cLevelSuccessor/Steps/CIndustry";
 import CStep3 from '../cLevelSuccessor/Steps/CStep3';
 import CStep4 from '../cLevelSuccessor/Steps/CStep4';
-import CStep5 from '../cLevelSuccessor/Steps/Cstep5';
+import CStep5 from '../cLevelSuccessor/Steps/CStep5';
 
 const CLevelSuccessor: React.FC = () => {
   const router = useRouter();
