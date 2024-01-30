@@ -5,6 +5,7 @@ import SpeedoMeter from '../../../Components/Common/SpeedMeter'
 import styles from '../../Common/Onboarding.module.scss'
 // import styles from '../../Common/Onboarding.module.scss';
 import RangeSlider from '../../../Components/Common/rangeInput'
+import { VideoTypeProps } from '../../../Components/Common/commonTypes'
 
 const rcsliderOptions = [
   {
@@ -25,7 +26,12 @@ const rcsliderOptions = [
   },
 ]
 
-const CStep4: React.FC = () => {
+const CStep4 = (props: VideoTypeProps) => {
+  const { setIsVideoSmall } = props
+  React.useEffect(() => {
+    setIsVideoSmall(true)
+  }, [])
+
   const heading = 'Number of employees in my company:'
   const description =
     'Number of employees is one of the factors to compare the size of your role with the market.'

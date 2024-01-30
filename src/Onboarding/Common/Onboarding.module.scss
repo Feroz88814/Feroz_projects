@@ -10,6 +10,10 @@
     background: var(--grey-50);
 }
 
+.split-small {
+    grid-template-columns: minmax(0, 300px) 1fr;
+}
+
 // Video gif
 
 .act_gifcontainer {

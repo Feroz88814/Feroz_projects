@@ -4,6 +4,7 @@ import StepComponent from '../../Common/StepComponent'
 import SpeedoMeter from '../../../Components/Common/SpeedMeter'
 import styles from '../../Common/Onboarding.module.scss'
 import RangeSlider from '../../../Components/Common/rangeInput'
+import { VideoTypeProps } from '../../../Components/Common/commonTypes'
 
 const rcsliderOptions = [
   {
@@ -14,7 +15,12 @@ const rcsliderOptions = [
   },
 ]
 
-const CStep5: React.FC = () => {
+const CStep5 = (props: VideoTypeProps) => {
+  const { setIsVideoSmall } = props
+  React.useEffect(() => {
+    setIsVideoSmall(true)
+  }, [setIsVideoSmall])
+
   const heading = 'I have been in my role for:'
 
   const rcOption  = (rcsliderOptions[0])

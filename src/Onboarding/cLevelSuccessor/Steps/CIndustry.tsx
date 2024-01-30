@@ -2,9 +2,12 @@
 import React from 'react'
 import StepComponent from '../../Common/StepComponent'
 import { CustomDropdown } from '../../../Components/customDropdown'
+import { VideoTypeProps } from '../../../Components/Common/commonTypes'
 // import styles from '../../Common/Onboarding.module.scss';
 
-const CIndustry: React.FC = () => {
+const CIndustry=(props: VideoTypeProps) => {
+  const { setIsVideoSmall } = props
+
   const heading = 'Industry group of my company'
   const description =
     'Actualized provides insights related to your industry group.'
@@ -77,6 +80,9 @@ const CIndustry: React.FC = () => {
       label: 'Tourism, Hospitality, Airlines',
     },
   ]
+  React.useEffect(() => {
+    setIsVideoSmall(false)
+  }, [])
 
   const [industry, setIndustry] = React.useState('')
 
