@@ -84,12 +84,12 @@ function SpeedometerGuage() {
           xmlns="http://www.w3.org/2000/svg"
           xmlnsXlink="http://www.w3.org/1999/xlink"
           version="1.1"
-          width="100"
-          height="100"
+          width="10"
+          height="10"
           viewBox="0 0 1000 1000"
           xmlSpace="preserve"
         >
-          <desc>Created with Fabric.js 3.5.0</desc>
+          {/* <desc>Created with Fabric.js 3.5.0</desc>
           <defs></defs>
           <rect
             x="0"
@@ -97,7 +97,7 @@ function SpeedometerGuage() {
             width="100%"
             height="100%"
             fill="rgba(255,255,255,0)"
-          />
+          /> */}
           <g
             transform="matrix(5.5925 -5.0177 5.0177 5.5925 457.2896 113.9475)"
             id="107504"
