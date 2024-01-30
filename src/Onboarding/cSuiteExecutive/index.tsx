@@ -10,8 +10,11 @@ import SecondStep from './steps/SecondStep'
 import ThirdStep from '../Ceo/Steps/Step2'
 import FourthStep from '../cSuiteExecutive/steps/FourthStep'
 import FifthStep from '../cSuiteExecutive/steps/FifthStep'
+import { VideoTypeProps } from '../../Components/Common/commonTypes'
 
-const CsuiteExecutive: React.FC = () => {
+const CsuiteExecutive = (props: VideoTypeProps) => {
+  const { setIsVideoSmall } = props
+
   const router = useRouter()
   const totalSteps = 5
   const [currentStep, setCurrentStep] = useState(1)
@@ -62,12 +65,12 @@ const CsuiteExecutive: React.FC = () => {
         </Step>
 
         <Step stepNumber={2} currentStep={currentStep}>
-          <SecondStep />
+          <SecondStep  setIsVideoSmall={setIsVideoSmall}/>
         </Step>
 
         {/* third step  */}
         <Step stepNumber={3} currentStep={currentStep}>
-          <ThirdStep />
+          <ThirdStep setIsVideoSmall={setIsVideoSmall} />
         </Step>
         <Step stepNumber={4} currentStep={currentStep}>
           <FourthStep />
@@ -75,7 +78,6 @@ const CsuiteExecutive: React.FC = () => {
         <Step stepNumber={5} currentStep={currentStep}>
           <FifthStep />
         </Step>
-
       </div>
       <div className={styles.act_stepsFooter}>
         <button

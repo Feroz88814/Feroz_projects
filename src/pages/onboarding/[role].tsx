@@ -25,9 +25,9 @@ const RolePage = () => {
   const renderRoleSpecificComponents = () => {
     switch (role) {
       case 'CEO':
-        return <CEOPage />
+        return <CEOPage setIsVideoSmall={setIsVideoSmall}/>
       case 'CSuiteExecutive':
-        return <CsuiteExecutive />
+        return <CsuiteExecutive  setIsVideoSmall={setIsVideoSmall}/>
       case 'CLevelSuccessor':
         return <CLevelSuccessor setIsVideoSmall={setIsVideoSmall} />
       default:

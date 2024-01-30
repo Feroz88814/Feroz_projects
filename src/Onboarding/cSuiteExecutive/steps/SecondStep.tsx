@@ -1,8 +1,14 @@
 import React from 'react'
 import StepComponent from '../../Common/StepComponent'
 import { CustomDropdown } from '../../../Components/customDropdown'
+import { VideoTypeProps } from '../../../Components/Common/commonTypes'
 
-const SecondStep = () => {
+const SecondStep  = (props: VideoTypeProps)  => {
+  const { setIsVideoSmall } = props
+  React.useEffect(() => {
+    setIsVideoSmall(false)
+  }, [])
+
   const [role, setRole] = React.useState('')
   const options = [
     { value: 'CFO', label: 'Chief Financial Officer (CFO)' },
