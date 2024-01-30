@@ -37,7 +37,7 @@ const SecondStep  = (props: VideoTypeProps)  => {
         heading="Industry group of my company:"
         description="Actualized provides insights related to your industry group."
       />
-      <div style={{ width: '600px',marginTop:'40px' }}>
+      <div className="mt-3 mt-md-4">
 
         <CustomDropdown
           placeholder="Select Industry Group"

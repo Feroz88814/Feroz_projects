@@ -110,6 +110,7 @@ console.log('raj',buttonURL)
           autoPlay
           preload="auto"
           crossOrigin="anonymous"
+          playsInline
           tabIndex={0}
         >
           <source src={videoUrl} type="video/mp4" />

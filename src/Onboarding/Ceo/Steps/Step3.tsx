@@ -75,13 +75,16 @@ const Step3: React.FC = () => {
                 // id={option.id}
                 value={option.value}
                 checked={selectedOption === option.value}
-                onChange={() => handleOptionClick(option)}
+                onChange={() => {
+                  handleOptionClick(option)
+                  setSliderValue(0 as any)
+                }}
               />
               {option.label}
             </label>
           ))}
         </div>
-        <div className="mt-md-5 pt-2">
+        <div className="mt-5 pt-3 pt-md-2">
           <RangeSlider
             min={selectedRange.min}
             max={selectedRange.max}

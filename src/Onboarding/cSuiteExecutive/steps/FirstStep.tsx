@@ -28,7 +28,7 @@ const FirstStep = () => {
   return (
     <div>
       <StepComponent heading="My role is" />
-      <div style={{width:'600px',marginTop:'40px'}}>
+      <div className="mt-3 mt-md-4">
         <CustomDropdown
           placeholder="Select Industry"
           value={role}

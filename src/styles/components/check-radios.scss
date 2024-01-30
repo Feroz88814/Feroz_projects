@@ -2,13 +2,21 @@
     border-radius: var(--bs-brrd-12);
     background: var(--white);
     box-shadow: 0px 4px 40px 0px rgba(0, 0, 0, 0.10);
-    padding: rem(8px) rem(24px);
+    padding: rem(9px) rem(16px);
     @extend .fs-20;
     color: var(--gray-400);
     font-weight: var(--fw-500);
     letter-spacing: var(--spacing1);
     cursor: pointer;
     border: 1px solid var(--white);
+
+    @include respond(mobile) {
+        font-size: rem(14px) !important;
+    }
+
+    @include respond(small) {
+        padding: rem(8px) rem(24px);
+    }
 
     &:is( :focus) {
         border: 1px solid var(--primary-blue-400);

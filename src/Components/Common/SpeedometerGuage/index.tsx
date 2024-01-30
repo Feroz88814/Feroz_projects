@@ -20,7 +20,7 @@ function SpeedometerGuage() {
             left: 0,
             color: '#999',
             opacity: 1,
-            blur: 3,
+            blur: 1,
           },
           stroke: {
             lineCap: 'round',

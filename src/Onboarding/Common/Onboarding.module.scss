@@ -2,22 +2,37 @@
 @import "../../styles/utilities/text";
 
 .act_gridsplit {
-    display: grid;
-    grid-template-columns: minmax(0, 35.5%) 1fr;
     height: calc(100vh);
     // gap: 65px;
     overflow: hidden;
     background: var(--grey-50);
+    @include respond(small) {
+        // height: calc(100vh);
+        display: grid;
+        grid-template-columns: minmax(0, 35.5%) 1fr;
+    }
+    @include respond(extralarge) {
+        grid-template-columns: minmax(0, 30%) 1fr;
+    }
 }
 
 .split-small {
-    grid-template-columns: minmax(0, 300px) 1fr;
+    grid-template-columns: minmax(0, 260px) 1fr;
+    .minleftvideo {
+        display: block;
+    }
+    .act_logotxt {
+        display: none;
+    }   
+}
+.minleftvideo {
+    display: none;
 }
 
 // Video gif
 
 .act_gifcontainer {
-    // height: 100%;
+    height: 100%;
     position: relative;
     &__wrap, .act_gifFig {
         height: 100%;
@@ -38,14 +53,30 @@
 // Main content
 
 .act_onboardContent {
-    padding-block: rem(70px);
-    padding-inline: rem(70px);
-    overflow: auto;
+    padding-block: rem(20px);
+    padding-inline: rem(20px);
+    
+    @include respond(small) {
+        overflow: auto;
+        padding-block: rem(70px);
+        padding-inline: rem(70px);
+    }
     &__steps {
         display: flex;
         flex-direction: column;
         justify-content: space-between;
         align-items: flex-start;
+        @include respond(mobile) {
+            height: 100%;
+            overflow-y: auto;
+        }
+    }
+}
+
+.act_onboardheading {
+    @include respond(mobile) {
+        font-size: rem(24px);
+        line-height: 140%;
     }
 }
 
@@ -55,21 +86,35 @@
 
 .act_radiogroup {
     display: inline-flex;
+    margin-top: rem(24px);
+    gap: rem(16px);
+    @include respond(small) {
     flex-direction: column;
-    margin-top: rem(35px);
-    gap: rem(24px);
+        margin-top: rem(35px);
+        gap: rem(24px);
+    }
 }
 
 .act_onboardtitle {
     display: inline-block;
-    margin-top: rem(20px);
+    margin-top: rem(15px);
+    @include respond(small) {
+        margin-top: rem(20px);
+    }
 }
 
 // Steps styling
 
 .act_stepscontainer {
     display: grid;
-    gap: rem(40px);
+    gap: rem(42px);
+    width: 100%;
+    @include respond(mobile) {
+        margin-top: rem(15px);
+    }
+    @include respond(small) {
+        gap: rem(40px);
+    }
 }
 
 .act_backBtn {
@@ -85,19 +130,43 @@
 }
 
 .act_stepsgrid {
-    display: grid;
-    grid-template-columns: 1fr minmax(0, 426px);
-    gap: rem(60px)
+    gap: rem(25px);
+    display: flex;
+    flex-direction: column-reverse;
+    @include respond(small) {
+        gap: rem(80px);
+        display: grid;
+        grid-template-columns: 1fr minmax(0, 426px);
+    }
 }
 
 .act_stepsFooter {
     display: inline-flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: rem(40px);
-    padding-top: rem(80px);
+    gap: rem(25px);
+    padding-top: rem(30px);
+
+    @include respond(medium) {
+        gap: rem(40px);
+        padding-top: rem(80px);
+    }
 }
 
 .act_stepNext {
     padding-inline: rem(60px);
+    @include respond(mobile) {
+        width: 100%;
+        font-size: rem(18px);
+    }
+}
+
+// Mobile adjustments
+
+.act_mobileLogo {
+    display: none;
+    @include respond(mobile) {
+        display: block;
+        margin-bottom: rem(40px);
+    }
 }

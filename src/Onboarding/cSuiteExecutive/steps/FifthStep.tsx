@@ -5,6 +5,7 @@ import SpeedoMeter from '../../../Components/Common/SpeedMeter'
 import styles from '../../Common/Onboarding.module.scss'
 import RangeSlider from '../../../Components/Common/rangeInput'
 
+
 const rcsliderOptions = [
   {
     id: 1,
@@ -28,7 +29,7 @@ const FifthStep: React.FC = () => {
     <div className={`${styles.act_stepsgrid} act-rangesliderinfo`}>
       <div>
         <StepComponent heading={heading} />
-        <div className="mt-md-5 pt-2">
+        <div className="mt-5 pt-3 pt-md-2">
           <RangeSlider
             min={rcOption.min}
             max={rcOption.max}

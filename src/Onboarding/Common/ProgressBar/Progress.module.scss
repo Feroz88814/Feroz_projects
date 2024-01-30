@@ -6,10 +6,17 @@ $progressbar-gardient: linear-gradient(90deg, #3A7DFF 0%, #093386 100.02%) !impo
   position: absolute;
   top: 0;
   left: 0;
-  width: calc(100%);
+  width: calc(100% - 40px);
   height: rem(12px);
   background: var(--primary-blue-100, #DEE3FB);
-  margin-bottom: rem(30px);
+  @include respond(mobile) {
+    margin: 0 auto;
+    right: 0;
+  }
+  @include respond(small) {
+    width: calc(100%);
+    margin-bottom: rem(30px);
+  }
 }
 .progressBar {
   height: 100%;

@@ -81,7 +81,7 @@ const FourthStep: React.FC = () => {
             </label>
           ))}
         </div>
-        <div className="mt-md-5 pt-2">
+        <div className="mt-5 pt-3 pt-md-2">
           <RangeSlider
             min={selectedRange.min}
             max={selectedRange.max}

@@ -88,7 +88,7 @@ const Step1 = (props: VideoTypeProps) => {
   return (
     <div>
       <StepComponent heading={heading} description={description} />
-      <div className='mt-md-4'>
+      <div className='mt-3 mt-md-4'>
         <CustomDropdown
           placeholder="Select Industry"
           value={industry}

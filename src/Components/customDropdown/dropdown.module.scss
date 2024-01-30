@@ -1,3 +1,5 @@
+@import "../../styles/0-base/functions";
+
 .floating-label-select {
   position: relative;
   margin-bottom: 20px;
@@ -26,8 +28,10 @@
 }
 
 .act-dropdownlg {
-  width: 530px;
   max-width: 100%;
+  @include respond(small) {
+    width: 530px;
+  }
   &__label {
     position: absolute;
     top: 20px;

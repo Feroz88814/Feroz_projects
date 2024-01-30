@@ -1,4 +1,10 @@
 .cust-drop .react-dropdown-select-dropdown {
     width: 100%;
     top: 71px;
+    @include respond(mobile) {
+        top: 50px;
+        .react-dropdown-select-item {
+            font-size: 18px !important;
+        }
+    }
 }
