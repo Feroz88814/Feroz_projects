@@ -43,7 +43,6 @@ const Step2 = (props: VideoTypeProps) => {
   const [selectedRange, setSelectedRange] = useState(rcsliderOptions[0])
 
   const [sliderValue, setSliderValue] = useState<[number, number]>([0, 100])
-
   const handleSliderChange = (value: number | number[]) => {
     setSliderValue(value as [number, number])
   }
@@ -73,7 +72,10 @@ const Step2 = (props: VideoTypeProps) => {
                 // id={option.id}
                 value={option.value}
                 checked={selectedOption === option.value}
-                onChange={() => handleOptionClick(option)}
+                onChange={() => {
+                  handleOptionClick(option)
+                  setSliderValue(0 as any)
+                }}
               />
               {option.label}
             </label>
@@ -89,13 +91,18 @@ const Step2 = (props: VideoTypeProps) => {
           />
           <div className="d-flex justify-content-between mt-1">
             <span>
-            {selectedRange.min} {selectedRange.unit}{' '}
+              {selectedRange.min} {selectedRange.unit}{' '}
             </span>
             <span>
-            {selectedRange.max} {selectedRange.unit}
+              {selectedRange.max} {selectedRange.unit}
             </span>
           </div>
-          <p className='fs-14 mt-3' style={{fontStyle: 'italic', color: 'rgba(50, 50, 50, 0.75)'}}>Slide to change numbers</p>
+          <p
+            className="fs-14 mt-3"
+            style={{ fontStyle: 'italic', color: 'rgba(50, 50, 50, 0.75)' }}
+          >
+            Slide to change numbers
+          </p>
         </div>
       </div>
       <div className="">

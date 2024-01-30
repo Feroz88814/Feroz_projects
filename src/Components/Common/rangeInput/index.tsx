@@ -12,6 +12,7 @@ interface RangeSliderProps {
   value: [number, number]
   onChange: (value: number | number[]) => void
   unit?:string
+  // value:number
 }
 
 const RangeSlider: React.FC<RangeSliderProps> = ({
@@ -42,6 +43,7 @@ const RangeSlider: React.FC<RangeSliderProps> = ({
         onChange={handleSliderChange}
         min={min}
         max={max}
+        value={value}
       />
     </div>
   )
