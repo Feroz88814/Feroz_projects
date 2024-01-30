@@ -1,18 +1,14 @@
 // Step.tsx
-import React, {ReactNode} from 'react';
+import React, { ReactNode } from 'react'
 
 interface StepProps {
-  stepNumber: number;
-  currentStep: number;
-  children: ReactNode;
+  stepNumber: number
+  currentStep: number
+  children: ReactNode
 }
 
 const Step: React.FC<StepProps> = ({ stepNumber, currentStep, children }) => {
-  return (
-    <div style={{ display: stepNumber === currentStep ? 'block' : 'none' }}>
-      {children}
-    </div>
-  );
-};
+  return <>{stepNumber === currentStep && <div>{children}</div>}</>
+}
 
-export default Step;
+export default Step

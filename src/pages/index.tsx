@@ -38,6 +38,7 @@ export default function Home({ data, error }: any) {
         bannerText={data?.banner?.heading}
         bannerDescription={data?.banner?.subHeading}
         buttonText={data?.banner?.cta.text}
+        buttonURL='/onboarding'
       />
       <LeadershipHub
         heading={data?.intro.heading}

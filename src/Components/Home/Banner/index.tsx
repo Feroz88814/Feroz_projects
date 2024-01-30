@@ -17,6 +17,7 @@ interface BannerProps {
   buttonText?: string
   buttonText2?: string
   Bannervideo?: boolean
+  buttonURL?: string
 }
 
 // gsap.registerPlugin(ScrollTrigger);
@@ -28,10 +29,10 @@ const Banner: React.FC<BannerProps> = ({
   bannerDescription,
   buttonText,
   buttonText2,
-  Bannervideo,
+  Bannervideo,buttonURL
 }) => {
   const textRef = useRef<HTMLDivElement>(null)
-
+console.log('raj',buttonURL)
   useEffect(() => {
     if (textRef.current) {
       gsap.registerPlugin(ScrollTrigger)
@@ -142,7 +143,7 @@ const Banner: React.FC<BannerProps> = ({
                     {bannerDescription}
                   </p>
                   <Link
-                    href="/"
+                    href={buttonURL||'/'}
                     className="act-btn act-btn--lg act-btn-default mt-4 mt-md-5 gsp-link"
                   >
                     {buttonText}
@@ -161,14 +162,14 @@ const Banner: React.FC<BannerProps> = ({
                   </p>
                   <div className={styles.act_btngroup}>
                     <Link
-                      href="/"
-                      className="act-btn act-btn-auto act-btn-default gsp-link"
+                    href={buttonURL||'/'}
+                    className="act-btn act-btn-auto act-btn-default gsp-link"
                     >
                       {buttonText}
                     </Link>
                     <Link
-                      href="/"
-                      className="act-btn act-border act-btn-auto act-btn--txt-wh gsp-link"
+                    href={buttonURL||'/'}
+                    className="act-btn act-border act-btn-auto act-btn--txt-wh gsp-link"
                     >
                      {buttonText2}
                     </Link>
@@ -186,7 +187,7 @@ const Banner: React.FC<BannerProps> = ({
                     {bannerDescription}
                   </p>
                   { Bannervideo ? <Link
-                    href="/"
+                    href={buttonURL||'/'}
                     className="act-btn act-btn--lg act-btn-default mt-4 mt-md-5 gsp-link"
                   >
                     {buttonText}

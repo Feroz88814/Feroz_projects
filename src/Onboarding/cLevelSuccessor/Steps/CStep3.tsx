@@ -4,6 +4,7 @@ import StepComponent from '../../Common/StepComponent'
 import SpeedoMeter from '../../../Components/Common/SpeedMeter'
 import styles from '../../Common/Onboarding.module.scss'
 import RangeSlider from '../../../Components/Common/rangeInput'
+import { VideoTypeProps } from '../../../Components/Common/commonTypes'
 // import { useGlobalState } from '../../../GlobalStateContext/GlobalStateContext'
 
 const rcsliderOptions = [
@@ -25,11 +26,15 @@ const rcsliderOptions = [
   },
 ]
 
-const CStep3: React.FC = () => {
+const CStep3 = (props: VideoTypeProps) => {
+  const { setIsVideoSmall } = props
   const heading = 'My companys annual revenue is:'
   const description =
     'Annual revenue is one of the factors to compare the size or your role with the market.'
-
+    React.useEffect(() => {
+      setIsVideoSmall(true)
+    }, [])
+  
   const [selectedOption, setSelectedOption] = useState<string | null>(
     rcsliderOptions[0].value,
   )

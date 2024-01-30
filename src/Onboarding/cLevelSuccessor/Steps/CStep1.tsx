@@ -2,19 +2,30 @@
 import React from 'react'
 import StepComponent from '../../Common/StepComponent'
 import { CustomDropdown } from '../../../Components/customDropdown'
-// import styles from '../../Common/Onboarding.module.scss';
+import { VideoTypeProps } from '../../../Components/Common/commonTypes'
 
-const CStep1: React.FC = () => {
+const CStep1 = (props: VideoTypeProps) => {
+  const { setIsVideoSmall } = props
+
   const heading = 'My direct manager is:'
   const options = [
-    { value: 'Chief Financial Officer (CFO)', label: 'Chief Financial Officer (CFO)' },
+    {
+      value: 'Chief Financial Officer (CFO)',
+      label: 'Chief Financial Officer (CFO)',
+    },
     { value: 'Materials_and_Industrials', label: 'Materials and Industrials' },
     {
       value: 'Chief Operating Officer (COO)',
       label: 'Chief Operating Officer (COO)',
     },
-    { value: 'Chief Marketing Officer (CMO)', label: 'Chief Marketing Officer (CMO)' },
-    { value: 'Chief Information Officer (CIO)', label: 'Chief Information Officer (CIO)' },
+    {
+      value: 'Chief Marketing Officer (CMO)',
+      label: 'Chief Marketing Officer (CMO)',
+    },
+    {
+      value: 'Chief Information Officer (CIO)',
+      label: 'Chief Information Officer (CIO)',
+    },
     {
       value: 'Chief Human Resources Officer (CHRO)',
       label: 'Chief Human Resources Officer (CHRO)',
@@ -35,11 +46,13 @@ const CStep1: React.FC = () => {
   ]
 
   const [industry, setIndustry] = React.useState('')
-
+  React.useEffect(() => {
+    setIsVideoSmall(false)
+  }, [])
   return (
     <div>
       <StepComponent heading={heading} />
-      <div className='mt-md-4'>
+      <div className="mt-md-4">
         <CustomDropdown
           placeholder="Select Industry"
           value={industry}
