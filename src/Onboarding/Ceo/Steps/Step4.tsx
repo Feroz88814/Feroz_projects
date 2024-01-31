@@ -1,23 +1,14 @@
-// pages/onboarding/ceo/Step1.tsx
 import React, { useState } from 'react'
 import StepComponent from '../../Common/StepComponent'
 import SpeedoMeter from '../../../Components/Common/SpeedMeter'
 import styles from '../../Common/Onboarding.module.scss'
 import RangeSlider from '../../../Components/Common/rangeInput'
 
-const rcsliderOptions = [
-  {
-    id: 1,
-    min: 1,
-    max: 20,
-    unit: 'yr',
-  },
-]
-
-const Step4: React.FC = () => {
-  const heading = 'I have been in my role for:'
+const Step4 = ({data}:any) => {
+  const rcsliderOptions = data?.onboardingOption
 
   const rcOption  = (rcsliderOptions[0])
+
   const [sliderValue, setSliderValue] = useState<[number, number]>([0, 2])
 
   const handleSliderChange = (value: number | number[]) => {
@@ -27,22 +18,22 @@ const Step4: React.FC = () => {
   return (
     <div className={`${styles.act_stepsgrid} act-rangesliderinfo`}>
       <div>
-        <StepComponent heading={heading} />
+        <StepComponent heading={data?.heading} />
         <div className="mt-md-5 pt-2">
           <RangeSlider
-            min={rcOption.min}
-            max={rcOption.max}
+            min={parseInt(rcOption.min)}
+            max={parseInt(rcOption.max)}
             value={sliderValue}
             onChange={handleSliderChange}
-            unit={rcOption.unit}
+            unit={rcOption.unit_for_min+'s'}
           />
-          {/* marks */}
+
           <div className="d-flex justify-content-between mt-1">
             <span>
-              {rcOption.min} {rcOption.unit}{' '}
+              {rcOption.min} {rcOption.unit_for_min}{' '}
             </span>
             <span>
-              {rcOption.max} {rcOption.unit}
+              {rcOption.max} {rcOption.unit_for_max}
             </span>
           </div>
           <p className='fs-14 mt-3' style={{fontStyle: 'italic', color: 'rgba(50, 50, 50, 0.75)'}}>Slide to change numbers</p>

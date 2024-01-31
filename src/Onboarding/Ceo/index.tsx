@@ -1,9 +1,7 @@
-// pages/onboarding/ceo.tsx
 import React, { useState } from 'react'
 import { useRouter } from 'next/router'
 import Link from 'next/link'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
-// import step from '../Common/StepComponent/step';
 import ProgressBar from '../Common/ProgressBar'
 import Step from '../Common/StepComponent/step'
 import Step1 from '../Ceo/Steps/Step1'
@@ -11,6 +9,8 @@ import Step2 from '../Ceo/Steps/Step2'
 import Step3 from './Steps/Step3'
 import Step4 from './Steps/Step4'
 import { VideoTypeProps } from '../../Components/Common/commonTypes'
+import { base_url } from '../../pages/api/base'
+import axios from 'axios'
 
 const CEOPage = (props: VideoTypeProps) => {
   const { setIsVideoSmall } = props
@@ -32,6 +32,15 @@ const CEOPage = (props: VideoTypeProps) => {
       router.push('/onboarding')
     }
   }
+
+  const [data, setData] = useState<any>([])
+
+  React.useEffect(() => {
+    axios
+      .post(base_url + '/csute-onboarding', { csutes: ['ceo'] })
+      .then((res) => setData(res.data.data))
+      .catch((err) => console.log(err.message))
+  }, [])
 
   return (
     <div
@@ -64,19 +73,19 @@ const CEOPage = (props: VideoTypeProps) => {
 
         {/* Main step */}
         <Step stepNumber={1} currentStep={currentStep}>
-          <Step1 setIsVideoSmall={setIsVideoSmall} />
+          <Step1 setIsVideoSmall={setIsVideoSmall} data={data[0]} />
         </Step>
 
         <Step stepNumber={2} currentStep={currentStep}>
-          <Step2 setIsVideoSmall={setIsVideoSmall} />
+          <Step2 setIsVideoSmall={setIsVideoSmall} data={data[1]}/>
         </Step>
 
         <Step stepNumber={3} currentStep={currentStep}>
-          <Step3 />
+          <Step3 data={data[2]}/>
         </Step>
 
         <Step stepNumber={4} currentStep={currentStep}>
-          <Step4 />
+          <Step4 data={data[3]}/>
         </Step>
       </div>
       <div className={styles.act_stepsFooter}>

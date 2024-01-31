@@ -10,7 +10,6 @@ import Leftvideo from '../../Onboarding/Common/leftVideo'
 const RolePage = () => {
   const router = useRouter()
   const { role } = router.query
-  console.log('Selected Role:', role)
   useEffect(() => {
     const body = document.body
     if (body) {

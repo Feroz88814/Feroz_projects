@@ -1,10 +1,9 @@
 /* eslint-disable no-unused-vars */
 import React from 'react'
-// import Slider from 'rc-slider'
-// import Tooltip from 'rc-tooltip'
 import 'rc-slider/assets/index.css'
 import 'rc-tooltip/assets/bootstrap.css'
 import TooltipSlider from './TooltipSlider'
+import { formatNumber } from '../Methods'
 
 interface RangeSliderProps {
   min: number
@@ -32,7 +31,7 @@ const RangeSlider: React.FC<RangeSliderProps> = ({
   }
 
   function dynamicFormatter(v: number) {
-    return `${v} ${unit}`
+    return `${formatNumber(v)} ${unit}`
   }
 
   return (
