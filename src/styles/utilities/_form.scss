@@ -8,12 +8,6 @@
         @include respond(mobile) {
             margin-bottom: 30px;
         }
-        .error{
-            color: var(--red-300);
-            font-weight: var(--fw-400);
-            font-size: 14px;
-            margin-top: 5px;
-        }
     }
     .form-label{
         font-weight: var(--fw-500);
@@ -100,7 +94,27 @@
 }
 
 
+// Form controls 
 
-  
+.act-bgtransparent {
+    input {
+        background: transparent !important;
+    }
+    .form-control:not(:placeholder-shown)~label::after, 
+    &.form-floating > .form-control:focus ~ label::after {
+        background: transparent !important;
+    }
+    .form-label {
+        padding-inline: 0 !important;
+    }
+}
+
+.error{
+    color: var(--red-300);
+    font-weight: var(--fw-400);
+    font-size: 14px;
+    margin-top: 5px;
+}
+
   
 
