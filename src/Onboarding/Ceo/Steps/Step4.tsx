@@ -18,7 +18,7 @@ const Step4 = ({data}:any) => {
   return (
     <div className={`${styles.act_stepsgrid} act-rangesliderinfo`}>
       <div>
-        <StepComponent heading={data?.heading} />
+        <StepComponent heading={data?.title} />
         <div className="mt-md-5 pt-2">
           <RangeSlider
             min={parseInt(rcOption.min)}
