@@ -1,0 +1,17 @@
+// Nummbers
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.act-otpinput {
+    background: transparent !important;
+    border: 1px solid var(--gray-400) !important;
+    height: rem(60px) !important;
+    width: rem(60px) !important;
+    border-radius: rem(12px) !important;
+    text-align: center;
+    font-size: rem(24px);
+    padding: .8rem;
+}

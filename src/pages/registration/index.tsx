@@ -26,7 +26,6 @@ const Registration = () => {
   }, [])
 
   const handleContinue = (values: RegistrationFormValues) => {
-    // Add your condition to determine whether to proceed to the next step
     if (currentStep === 1) {
       setSubmittedEmail(values.email)
       setCurrentStep(2)
@@ -35,14 +34,27 @@ const Registration = () => {
       console.log('Form submitted!')
     }
   }
-  const handleBack = () => {
-    setCurrentStep(1);
+
+  const handleOtpInput = (e: React.ChangeEvent<HTMLInputElement>, index: number) => {
+    const inputValue = e.target.value;
+    // formik.setFieldValue(`otp[${index}]`, inputValue);
+
+    // Move to the next input field
+    if (inputValue !== '' && index < 5) {
+      const nextInput = document.getElementById(`otp[${index + 1}]`) as HTMLInputElement;
+      if (nextInput) {
+        nextInput.focus();
+      }
+    }
   };
 
   return (
     <div className={styles.act_gridsplit}>
       <Leftvideo />
-      <div className={`${styles.act_onboardContent} onboardContentbetween`} onClick={handleBack}>
+      <div
+        className={`${styles.act_onboardContent} onboardContentbetween`}
+        // onClick={handleBack}
+      >
         <div className={styles.act_backBtn}>
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -62,7 +74,7 @@ const Registration = () => {
         </div>
         {/* Main content */}
         <Formik
-          initialValues={{ email: '', labelTexts: ['', '', '', '', ''] }}
+          initialValues={{ email: '', labelTexts: [''] }}
           validationSchema={
             currentStep === 1
               ? Yup.object({
@@ -86,15 +98,15 @@ const Registration = () => {
         >
           <Form className="contact_form mt-0 onboardbodyContent mt-md-5">
             <div className="act-formcontent-group">
-                <StepComponent heading="Secured environment ahead" />
-                <div>
-                  <h3 className="h3 act-textgradient--sec">
-                    Your data is yours alone.
-                  </h3>
-                  <p className="fs-20 fw-medium">
-                    Unlock personalized market insights and job access securely.{' '}
-                  </p>
-                </div>
+              <StepComponent heading="Secured environment ahead" />
+              <div>
+                <h3 className="h3 act-textgradient--sec">
+                  Your data is yours alone.
+                </h3>
+                <p className="fs-20 fw-medium">
+                  Unlock personalized market insights and job access securely.{' '}
+                </p>
+              </div>
 
               {currentStep === 1 && (
                 <>
@@ -137,10 +149,31 @@ const Registration = () => {
                   <h3 className="h3 act-textgradient--sec mb-3">
                     Please enter your codes
                   </h3>
-                  <p className='fs-14'>Please enter the codes sent to {submittedEmail}</p>
-                  <div className="form-floating form-group act-bgtransparent my-0 me-xl-5 pe-xl-5">
-                    <Link href={''}>Resend Code</Link>
+                  <p className="fs-14 txt-gray-60">
+                    Please enter the codes sent to {submittedEmail}
+                  </p>
+                  <div className='act-otp-inputgroup my-2'>
+                    {Array.from({ length: 6 }).map((_, index) => (
+                      <div key={index}>
+                        <Field
+                          type="number"
+                          className="form-control border-bottom-0 act-otpinput"
+                          name={`otp[${index}]`}
+                          id={`otp[${index}]`}
+                          maxLength="1"
+
+                          onChange={(e: React.ChangeEvent<HTMLInputElement>) => handleOtpInput(e, index)}
+
+                        />
+                        <ErrorMessage
+                          className="error"
+                          name={`otp[${index}]`}
+                          component="div"
+                        />
+                      </div>
+                    ))}
                   </div>
+                    <Link className='act-link act-link--pri pt-3 d-inline-block' href={''}>Resend Code</Link>
                 </div>
               )}
             </div>

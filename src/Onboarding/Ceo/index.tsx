@@ -22,6 +22,10 @@ const CEOPage = (props: VideoTypeProps) => {
     if (currentStep < totalSteps) {
       setCurrentStep(currentStep + 1)
     }
+    else {
+      // If on the last step, navigate to the registration page
+      router.push('/registration');
+    }
   }
 
   const handlePrevStep = () => {
@@ -84,7 +88,7 @@ const CEOPage = (props: VideoTypeProps) => {
         <button
           className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
           onClick={handleNextStep}
-          disabled={currentStep === totalSteps}
+          // disabled={currentStep === totalSteps}
         >
           Continue
         </button>

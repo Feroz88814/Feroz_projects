@@ -16,7 +16,7 @@
         border-radius: rem(18px);
         box-shadow: 4px 4px 22px 0px rgba(0, 0, 0, 0.10);
         display: grid;
-        gap: rem(60px);
+        // gap: rem(60px);
         @include respond(small) {
           padding-block: rem(47px);
           padding-inline: rem(17px);
