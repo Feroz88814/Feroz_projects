@@ -8,7 +8,7 @@ import '@amcharts/amcharts4/core'
 import '@amcharts/amcharts4/charts'
 import '@amcharts/amcharts4/themes/animated'
 
-am4core.useTheme(am4themes_animated);
+am4core.useTheme(am4themes_animated)
 
 const AnimatedGaugeChart: React.FC = () => {
   useEffect(() => {
@@ -16,6 +16,7 @@ const AnimatedGaugeChart: React.FC = () => {
 
     // Create chart
     let chart = am4core.create('chartdiv', am4charts.GaugeChart)
+    chart.logo.__disabled = true
 
     // Create axis
     let axis = chart.xAxes.push(
@@ -25,13 +26,18 @@ const AnimatedGaugeChart: React.FC = () => {
     axis.max = 100
     axis.strictMinMax = true
     axis.renderer.inside = true
-    axis.renderer.radius = am4core.percent(90)
-    axis.renderer.innerRadius = 105
-    axis.renderer.line.strokeOpacity = 0.3
+    axis.renderer.radius = am4core.percent(92)
+    axis.renderer.innerRadius = 107
+    axis.renderer.line.strokeOpacity = 0.1
     axis.renderer.line.strokeWidth = 2
     axis.renderer.labels.template.disabled = true
     axis.renderer.grid.template.disabled = false
     axis.renderer.inside = true
+
+    let ds = new am4core.DropShadowFilter()
+    ds.blur = 25
+    ds.opacity = 0.8
+    axis.filters.push(ds)
 
     // Set inner radius
     chart.innerRadius = -10
@@ -65,6 +71,8 @@ const AnimatedGaugeChart: React.FC = () => {
     // range.axisFill.zIndex = -1;
     // range.axisBreak
 
+    const easingFunction = am4core.ease.cubicOut;
+
     var range0 = axis2.axisRanges.create()
     range0.value = 0
     range0.endValue = 50
@@ -88,24 +96,45 @@ const AnimatedGaugeChart: React.FC = () => {
     // hand.startWidth = 15;
 
     hand.events.on('propertychanged', function (ev) {
-      range0.endValue = ev.target.value
-      range1.value = ev.target.value
-      axis2.invalidate()
+        const newValue = ev.target.value;
+        range0.animate(
+            { property: 'endValue', to: newValue },
+            300, // duration
+            easingFunction
+        );
+        range1.animate(
+            { property: 'value', to: newValue },
+            300, // duration
+            easingFunction
+        );
+        axis2.invalidate();
     })
 
     // Animate
     const interval = setInterval(() => {
-      // hand.showValue(Math.random() * 100, 1000, am4core.ease.cubicOut);
-      //   hand2.showValue(Math.random() * 100, 1000, am4core.ease.cubicOut);
+        hand.showValue(Math.random() * 100, 100);
     }, 2000)
+
+    // const interval = setInterval(() => {
+    //     // hand.showValue(Math.random() * 100, 100);
+    //     var value = Math.round(Math.random() * 100);
+
+    //     var animation = new am4core.Animation(hand, {
+    //         property: "value",
+    //         to: value
+    //     }, 1000, am4core.ease.cubicOut);
+
+    //     animation.start();
+    // }, 2000)
 
     // Axis labels
     var label0 = chart.radarContainer.createChild(am4core.Label)
     label0.isMeasured = false
-    label0.y = 10
-    label0.horizontalCenter = 'middle'
-    label0.verticalCenter = 'top'
+    label0.y = 18
+    label0.horizontalCenter = 'right'
+    label0.verticalCenter = 'middle'
     label0.text = 'Bottom'
+    label0.fontSize = 18;
 
     label0.adapter.add('x', function () {
       return -(
@@ -120,20 +149,26 @@ const AnimatedGaugeChart: React.FC = () => {
     label1.horizontalCenter = 'middle'
     label1.verticalCenter = 'top'
     label1.text = 'Median'
+    label1.fontSize = 18;
 
     var label2 = chart.radarContainer.createChild(am4core.Label)
     label2.isMeasured = false
-    label2.y = 10
-    label2.horizontalCenter = 'middle'
-    label2.verticalCenter = 'top'
+    label2.y = 18
+    label2.horizontalCenter = 'left'
+    label2.verticalCenter = 'middle'
     label2.text = 'Top'
+    label2.fontSize = 18;
 
-    label2.adapter.add('x', function () {
-      return (
-        axis.renderer.pixelInnerRadius +
-        (axis.renderer.pixelRadius - axis.renderer.pixelInnerRadius) / 3
-      )
-    })
+
+    label2.x = 0;  // Set initial position
+
+    // Apply translateX transformation using animation
+    const translateXValue = 125;
+    label2.animate(
+        { property: 'x', to: translateXValue },
+        1000, // duration in milliseconds
+        am4core.ease.cubicOut
+    );
 
     // Cleanup function to dispose of the chart and interval when the component is unmounted
     return () => {
