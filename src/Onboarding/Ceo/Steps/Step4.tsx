@@ -4,10 +4,10 @@ import SpeedoMeter from '../../../Components/Common/SpeedMeter'
 import styles from '../../Common/Onboarding.module.scss'
 import RangeSlider from '../../../Components/Common/rangeInput'
 
-const Step4 = ({data}:any) => {
+const Step4 = ({ data }: any) => {
   const rcsliderOptions = data?.onboardingOption
 
-  const rcOption  = (rcsliderOptions[0])
+  const rcOption = rcsliderOptions[0]
 
   const [sliderValue, setSliderValue] = useState<[number, number]>([0, 2])
 
@@ -25,7 +25,7 @@ const Step4 = ({data}:any) => {
             max={parseInt(rcOption.max)}
             value={sliderValue}
             onChange={handleSliderChange}
-            unit={rcOption.unit_for_min+'s'}
+            unit={rcOption.unit_for_min + 's'}
           />
 
           <div className="d-flex justify-content-between mt-1">
@@ -36,7 +36,12 @@ const Step4 = ({data}:any) => {
               {rcOption.max} {rcOption.unit_for_max}
             </span>
           </div>
-          <p className='fs-14 mt-3' style={{fontStyle: 'italic', color: 'rgba(50, 50, 50, 0.75)'}}>Slide to change numbers</p>
+          <p
+            className="fs-14 mt-3"
+            style={{ fontStyle: 'italic', color: 'rgba(50, 50, 50, 0.75)' }}
+          >
+            Slide to change numbers
+          </p>
         </div>
       </div>
       <div className="">

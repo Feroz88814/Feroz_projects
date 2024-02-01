@@ -4,66 +4,43 @@ import StepComponent from '../../Common/StepComponent'
 import SpeedoMeter from '../../../Components/Common/SpeedMeter'
 import styles from '../../Common/Onboarding.module.scss'
 import RangeSlider from '../../../Components/Common/rangeInput'
-import { VideoTypeProps } from '../../../Components/Common/commonTypes'
-// import { useGlobalState } from '../../../GlobalStateContext/GlobalStateContext'
 
-const rcsliderOptions = [
-  {
-    id: 1,
-    value: '50 Mn to 1 Bn',
-    label: '50 Mn to 1 Bn',
-    min: 50,
-    max: 1000,
-    unit: 'MN',
-  },
-  {
-    id: 2,
-    value: 'Over 1 Bn to 700 Bn',
-    label: 'Over 1 Bn to 700 Bn',
-    min: 1,
-    max: 700,
-    unit: 'BN',
-  },
-]
 
-const CStep3 = (props: VideoTypeProps) => {
-  const { setIsVideoSmall } = props
-  const heading = 'My companys annual revenue is:'
-  const description =
-    'Annual revenue is one of the factors to compare the size or your role with the market.'
-    React.useEffect(() => {
-      setIsVideoSmall(true)
-    }, [])
-  
-  const [selectedOption, setSelectedOption] = useState<string | null>(
-    rcsliderOptions[0].value,
-  )
+const CStep3 = (props: any) => {
+  const { setIsVideoSmall, data } = props
+
+  const rcsliderOptions = data?.onboardingOption
+
+  React.useEffect(() => {
+    setIsVideoSmall(true)
+  }, [])
+
+  const [selectedOption, setSelectedOption] = useState(rcsliderOptions[0].label)
 
   const [selectedRange, setSelectedRange] = useState(rcsliderOptions[0])
 
   const [sliderValue, setSliderValue] = useState<[number, number]>([0, 100])
-
-
 
   const handleSliderChange = (value: number | number[]) => {
     setSliderValue(value as [number, number])
   }
 
   const handleOptionClick = (option: any) => {
-    setSelectedOption(option.value)
+    setSelectedOption(option.label)
     setSelectedRange(option)
   }
 
   return (
     <div className={`${styles.act_stepsgrid} act-rangesliderinfo`}>
       <div>
-        <StepComponent heading={heading} description={description} />
+        <StepComponent heading={data?.title} description={data?.subContent} />
+
         <div className={`${styles.act_radiogroup} align-items-md-start`}>
-          {rcsliderOptions.map((option) => (
+          {rcsliderOptions.map((option: any) => (
             <label
-              key={option.value}
+              key={option.label}
               className={`${styles.act_selectionlabel} act-radiolabel ${
-                selectedOption === option.value
+                selectedOption === option.label
                   ? 'act-selectionlabel-checked'
                   : ''
               }`}
@@ -71,9 +48,8 @@ const CStep3 = (props: VideoTypeProps) => {
               <input
                 type="radio"
                 name="onboardingOption"
-                // id={option.id}
-                value={option.value}
-                checked={selectedOption === option.value}
+                value={option.label}
+                checked={selectedOption === option.label}
                 onChange={() => {
                   handleOptionClick(option)
                   setSliderValue(0 as any)
@@ -83,23 +59,29 @@ const CStep3 = (props: VideoTypeProps) => {
             </label>
           ))}
         </div>
-        <div className="mt-5 pt-3 pt-md-2">
+
+        <div className="mt-md-5 pt-2">
           <RangeSlider
-            min={selectedRange.min}
-            max={selectedRange.max}
+            min={parseInt(selectedRange.min)}
+            max={selectedRange.max === '1' ? 1000 : parseInt(selectedRange.max)}
             value={sliderValue}
             onChange={handleSliderChange}
-            unit={selectedRange.unit}
+            unit={selectedRange.unit_for_min}
           />
           <div className="d-flex justify-content-between mt-1">
             <span>
-            {selectedRange.min} {selectedRange.unit}{' '}
+              {selectedRange.min} {selectedRange.unit_for_min}{' '}
             </span>
             <span>
-            {selectedRange.max} {selectedRange.unit}
+              {selectedRange.max} {selectedRange.unit_for_max}
             </span>
           </div>
-          <p className='fs-14 mt-3' style={{fontStyle: 'italic', color: 'rgba(50, 50, 50, 0.75)'}}>Slide to change numbers</p>
+          <p
+            className="fs-14 mt-3"
+            style={{ fontStyle: 'italic', color: 'rgba(50, 50, 50, 0.75)' }}
+          >
+            Slide to change numbers
+          </p>
         </div>
       </div>
       <div className="">

@@ -4,15 +4,16 @@ import { useRouter } from 'next/router'
 import Link from 'next/link'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
 // import step from '../Common/StepComponent/step';
-import ProgressBar from '../Common/ProgressBar';
-import Step from '../Common/StepComponent/step';
-import CStep1 from "../cLevelSuccessor/Steps/CStep1";
-import CStep2 from "../cLevelSuccessor/Steps/CStep2";
-import CIndustry from "../cLevelSuccessor/Steps/CIndustry";
-import CStep3 from '../cLevelSuccessor/Steps/CStep3';
-import CStep4 from '../cLevelSuccessor/Steps/CStep4';
-import CStep5 from '../cLevelSuccessor/Steps/CStep5';
-import { VideoTypeProps } from '../../Components/Common/commonTypes';
+import ProgressBar from '../Common/ProgressBar'
+import Step from '../Common/StepComponent/step'
+import CStep1 from '../cLevelSuccessor/Steps/CStep1'
+import CStep2 from '../cLevelSuccessor/Steps/CStep2'
+import CIndustry from '../cLevelSuccessor/Steps/CIndustry'
+import CStep3 from '../cLevelSuccessor/Steps/CStep3'
+import CStep4 from '../cLevelSuccessor/Steps/CStep4'
+import CStep5 from '../cLevelSuccessor/Steps/CStep5'
+import { VideoTypeProps } from '../../Components/Common/commonTypes'
+import Datafetch from '../DataFetching'
 
 const CLevelSuccessor = (props: VideoTypeProps) => {
   const { setIsVideoSmall } = props
@@ -34,7 +35,8 @@ const CLevelSuccessor = (props: VideoTypeProps) => {
       router.push('/onboarding')
     }
   }
-
+  const { data } = Datafetch('c-level-successor')
+  console.log('raj', data)
   return (
     <div
       className={`${styles.act_onboardContent} ${styles.act_onboardContent__steps} position-relative`}
@@ -66,26 +68,26 @@ const CLevelSuccessor = (props: VideoTypeProps) => {
 
         {/* Main step */}
         <Step stepNumber={1} currentStep={currentStep}>
-          <CStep1 setIsVideoSmall={setIsVideoSmall} />
+          <CStep1 setIsVideoSmall={setIsVideoSmall} data={data[0]} />
         </Step>
-
+        {/* pending data */}
         <Step stepNumber={2} currentStep={currentStep}>
           <CStep2 setIsVideoSmall={setIsVideoSmall} />
         </Step>
 
         <Step stepNumber={3} currentStep={currentStep}>
-          <CIndustry setIsVideoSmall={setIsVideoSmall} />
+          <CIndustry setIsVideoSmall={setIsVideoSmall} data={data[1]} />
         </Step>
 
         <Step stepNumber={4} currentStep={currentStep}>
-          <CStep3 setIsVideoSmall={setIsVideoSmall} />
+          <CStep3 setIsVideoSmall={setIsVideoSmall} data={data[2]} />
         </Step>
 
         <Step stepNumber={5} currentStep={currentStep}>
-          <CStep4 setIsVideoSmall={setIsVideoSmall} />
+          <CStep4 setIsVideoSmall={setIsVideoSmall} data={data[3]} />
         </Step>
         <Step stepNumber={6} currentStep={currentStep}>
-          <CStep5 setIsVideoSmall={setIsVideoSmall} />
+          <CStep5 setIsVideoSmall={setIsVideoSmall} data={data[4]} />
         </Step>
       </div>
       <div className={styles.act_stepsFooter}>

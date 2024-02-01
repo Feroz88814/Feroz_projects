@@ -9,8 +9,7 @@ import Step2 from '../Ceo/Steps/Step2'
 import Step3 from './Steps/Step3'
 import Step4 from './Steps/Step4'
 import { VideoTypeProps } from '../../Components/Common/commonTypes'
-import { base_url } from '../../pages/api/base'
-import axios from 'axios'
+import Datafetch from '../DataFetching'
 
 const CEOPage = (props: VideoTypeProps) => {
   const { setIsVideoSmall } = props
@@ -33,14 +32,7 @@ const CEOPage = (props: VideoTypeProps) => {
     }
   }
 
-  const [data, setData] = useState<any>([])
-
-  React.useEffect(() => {
-    axios
-      .post(base_url + '/csute-onboarding', { csutes: ['ceo'] })
-      .then((res) => setData(res.data.data))
-      .catch((err) => console.log(err.message))
-  }, [])
+  const { data } = Datafetch('ceo')
 
   return (
     <div
@@ -77,15 +69,15 @@ const CEOPage = (props: VideoTypeProps) => {
         </Step>
 
         <Step stepNumber={2} currentStep={currentStep}>
-          <Step2 setIsVideoSmall={setIsVideoSmall} data={data[1]}/>
+          <Step2 setIsVideoSmall={setIsVideoSmall} data={data[1]} />
         </Step>
 
         <Step stepNumber={3} currentStep={currentStep}>
-          <Step3 data={data[2]}/>
+          <Step3 data={data[2]} />
         </Step>
 
         <Step stepNumber={4} currentStep={currentStep}>
-          <Step4 data={data[3]}/>
+          <Step4 data={data[3]} />
         </Step>
       </div>
       <div className={styles.act_stepsFooter}>

@@ -11,6 +11,7 @@ import ThirdStep from '../Ceo/Steps/Step2'
 import FourthStep from '../cSuiteExecutive/steps/FourthStep'
 import FifthStep from '../cSuiteExecutive/steps/FifthStep'
 import { VideoTypeProps } from '../../Components/Common/commonTypes'
+import Datafetch from '../DataFetching'
 
 const CsuiteExecutive = (props: VideoTypeProps) => {
   const { setIsVideoSmall } = props
@@ -32,6 +33,7 @@ const CsuiteExecutive = (props: VideoTypeProps) => {
       router.push('/onboarding')
     }
   }
+  const { data } = Datafetch('c-suite-executive')
 
   return (
     <div
@@ -61,24 +63,26 @@ const CsuiteExecutive = (props: VideoTypeProps) => {
         )}
 
         <Step stepNumber={1} currentStep={currentStep}>
-          <FirstStep />
+          <FirstStep data={data[0]} />
         </Step>
 
         <Step stepNumber={2} currentStep={currentStep}>
-          <SecondStep  setIsVideoSmall={setIsVideoSmall}/>
+          <SecondStep setIsVideoSmall={setIsVideoSmall} data={data[1]} />
         </Step>
 
-        {/* third step  */}
         <Step stepNumber={3} currentStep={currentStep}>
-          <ThirdStep setIsVideoSmall={setIsVideoSmall} />
+          <ThirdStep setIsVideoSmall={setIsVideoSmall} data={data[2]} />
         </Step>
+
         <Step stepNumber={4} currentStep={currentStep}>
-          <FourthStep />
+          <FourthStep data={data[3]} />
         </Step>
+
         <Step stepNumber={5} currentStep={currentStep}>
-          <FifthStep />
+          <FifthStep data={data[4]} />
         </Step>
       </div>
+
       <div className={styles.act_stepsFooter}>
         <button
           className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
@@ -87,6 +91,7 @@ const CsuiteExecutive = (props: VideoTypeProps) => {
         >
           Continue
         </button>
+
         <p className="fs-18">
           Not sure how Actualized works?{' '}
           <Link className="act-link act-link--pri text-capitalize" href={'/'}>
