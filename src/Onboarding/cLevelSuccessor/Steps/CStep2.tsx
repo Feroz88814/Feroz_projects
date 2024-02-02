@@ -2,34 +2,27 @@
 import React from 'react'
 import StepComponent from '../../Common/StepComponent'
 import { CustomDropdown } from '../../../Components/customDropdown'
-import { VideoTypeProps } from '../../../Components/Common/commonTypes'
-// import styles from '../../Common/Onboarding.module.scss';
 
-const CStep2 = (props: VideoTypeProps) => {
-  const { setIsVideoSmall } = props
+const CStep2 = (props: any) => {
+  const { setIsVideoSmall, manager, data } = props
+  const selectedManager = data?.onboardingOption
+    .find((option: any) => option.acf_fc_layout === 'multilevel_dropdown')
+    ?.multilevel_dropdown?.find((obj: any) => obj.main_option === manager)
 
-  const heading = 'My role is'
-  const options = [
-    { value: 'Financial Controller', label: 'Financial Controller' },
-    { value: 'Corporate Treasurer', label: 'Corporate Treasurer' },
-    {
-      value: 'Head of Planning and Analysis',
-      label: 'Head of Planning and Analysis',
-    },
-    {
-      value: 'Head of Investor Relations',
-      label: 'Head of Investor Relations',
-    },
-  ]
+  const options = selectedManager?.sub_options.map((option: any) => ({
+    value: option.sub_options,
+    label: option.sub_options,
+  }))
+  
   React.useEffect(() => {
     setIsVideoSmall(false)
-  }, [])
+  }, [setIsVideoSmall])
 
   const [industry, setIndustry] = React.useState('')
 
   return (
     <div>
-      <StepComponent heading={heading} />
+      <StepComponent heading="My role is" />
       <div className="mt-3 mt-md-4">
         <CustomDropdown
           placeholder="Select Role"

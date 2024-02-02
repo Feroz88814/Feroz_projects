@@ -36,7 +36,9 @@ const CLevelSuccessor = (props: VideoTypeProps) => {
     }
   }
   const { data } = Datafetch('c-level-successor')
-  console.log('raj', data)
+
+  const [manager, setManager] = useState<any>()
+
   return (
     <div
       className={`${styles.act_onboardContent} ${styles.act_onboardContent__steps} position-relative`}
@@ -68,11 +70,19 @@ const CLevelSuccessor = (props: VideoTypeProps) => {
 
         {/* Main step */}
         <Step stepNumber={1} currentStep={currentStep}>
-          <CStep1 setIsVideoSmall={setIsVideoSmall} data={data[0]} />
+          <CStep1
+            setIsVideoSmall={setIsVideoSmall}
+            data={data[0]}
+            manager={manager}
+            setManager={setManager}
+          />
         </Step>
-        {/* pending data */}
         <Step stepNumber={2} currentStep={currentStep}>
-          <CStep2 setIsVideoSmall={setIsVideoSmall} />
+          <CStep2
+            setIsVideoSmall={setIsVideoSmall}
+            manager={manager&&manager[0]?.value}
+            data={data[0]}
+          />
         </Step>
 
         <Step stepNumber={3} currentStep={currentStep}>

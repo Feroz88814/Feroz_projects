@@ -9,11 +9,11 @@ export const CustomDropdown = (props: any) => {
   }
 
   React.useEffect(() => {
-    setIsFocused(!!props.value)
-  }, [props.value])
+    setIsFocused(!!props.values)
+  }, [props.values])
 
   const handleBlur = () => {
-    setIsFocused(!!props?.value)
+    setIsFocused(!!props?.values)
   }
 
   return (
@@ -22,7 +22,7 @@ export const CustomDropdown = (props: any) => {
         isFocused ? styles.active : ''
       } cust-drop`}
     >
-      <Select
+      <Select 
         {...props}
         placeholder=" "
         onDropdownOpen={() => handleFocus()}

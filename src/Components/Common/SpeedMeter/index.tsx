@@ -7,6 +7,7 @@ import dynamic from 'next/dynamic'
 interface SpeedoMeterProps {}
 const AnimatedGaugeChart = dynamic(() => import('./AnimatedGaugeChart'), {
   ssr: false,
+  loading: () => <h1 className="act-textgradient--slide">Loading...</h1>,
 })
 const SpeedoMeter: React.FC<SpeedoMeterProps> = ({}) => {
   return (
