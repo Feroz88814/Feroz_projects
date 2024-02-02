@@ -18,7 +18,7 @@ const CStep2 = (props: any) => {
     setIsVideoSmall(false)
   }, [setIsVideoSmall])
 
-  const [industry, setIndustry] = React.useState('')
+  const [industry, setIndustry] = React.useState()
 
   return (
     <div>
@@ -26,8 +26,8 @@ const CStep2 = (props: any) => {
       <div className="mt-3 mt-md-4">
         <CustomDropdown
           placeholder="Select Role"
-          value={industry}
-          onChange={(selected: any) => setIndustry(selected[0]?.value)}
+          values={industry}
+          onChange={(selected: any) => setIndustry(selected)}
           options={options}
         />
       </div>

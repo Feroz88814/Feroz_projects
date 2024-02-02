@@ -14,7 +14,7 @@ const CIndustry = (props: any) => {
     (el: any) => ({ value: el.items, label: el.items }),
   )
 
-  const [industry, setIndustry] = React.useState('')
+  const [industry, setIndustry] = React.useState()
 
   return (
     <div>
@@ -22,8 +22,8 @@ const CIndustry = (props: any) => {
       <div className="mt-3 mt-md-4">
         <CustomDropdown
           placeholder="Select Industry"
-          value={industry}
-          onChange={(selected: any) => setIndustry(selected[0]?.value)}
+          values={industry}
+          onChange={(selected: any) => setIndustry(selected)}
           options={options}
         />
       </div>

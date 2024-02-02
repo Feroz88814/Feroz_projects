@@ -9,7 +9,7 @@ const SecondStep = (props: any) => {
     setIsVideoSmall(false)
   }, [])
 
-  const [role, setRole] = React.useState('')
+  const [role, setRole] = React.useState()
 
   const options = data?.onboardingOption[0]?.onboading_dropdown?.map(
     (el: any) => ({ value: el.items, label: el.items }),
@@ -21,8 +21,8 @@ const SecondStep = (props: any) => {
       <div className="mt-3 mt-md-4">
         <CustomDropdown
           placeholder="Select Industry Group"
-          value={role}
-          onChange={(selected: any) => setRole(selected[0]?.value)}
+          values={role}
+          onChange={(selected: any) => setRole(selected)}
           options={options}
         />
       </div>
