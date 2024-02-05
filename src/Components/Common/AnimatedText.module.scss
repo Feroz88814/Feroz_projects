@@ -1,9 +1,13 @@
+@import "../../styles/0-base/functions";
+
 .animatedText {
     overflow: hidden;
     margin-right: auto;
-    text-align: left;
     width: 450px;
     max-width: 100%;
+    @include respond(small) {
+      text-align: left;
+    }
   }
   
   .textItem {

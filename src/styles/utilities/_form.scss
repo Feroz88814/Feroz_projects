@@ -1,120 +1,120 @@
 // @import "styles/0-base/functions";
 // @import 'styles/utilities/utilities';
 
-.contact_form{
-    margin-top: 50px;
-    .form-group{
-        margin-bottom: 40px;
-        @include respond(mobile) {
-            margin-bottom: 30px;
-        }
-    }
-    .form-label{
-        font-weight: var(--fw-500);
-        color: var(--grey-600);
-        @include respond(mobile) {
-            font-size: 14px;
-            padding: 16px 0 0 0px;
-            left: 10px;
-        }
-    }
-    .form-control {
-        border: 0;
-        border-bottom: 1px solid var(--grey-200);
-        background: #FFF;
-        border-radius: 0;
-        padding: 0;
-        height: 64px;
-        font-weight: var(--fw-500);
-        color: var(--gray-600);
-        @include respond(mobile) {
-            height: 100%;
-            min-height: 48px;
-            max-height: 48px;
-            font-size: 18px;
-        }
-        &:focus{
-            outline: 0;
-            box-shadow: none;
-        }
-        option{
-            color: var(--global);
-            font-size: 29px;
-            -webkit-text-size-adjust: 29px; 
-            -ms-text-size-adjust: 29px;
-            font-weight: var(--fw-500);
-            line-height: 140%; 
-            letter-spacing: -0.2px;
-        }
-    }
-    textarea{
-        &.form-control {
-            border-radius: 12px;
-            border: 1px solid var(--grey-200);
-            height: 138px;
-            padding: 15px;
-            @include respond(mobile) {
-                min-height: 138px;
-                max-height: 138px;
-            }
-        }
-    }
-    .form-floating>.form-control-plaintext~label, 
-    .form-floating>.form-control:focus~label, 
-    .form-floating>.form-control:not(:placeholder-shown)~label, 
-    .form-floating>.form-select~label {
-        font-size: 14px;
-        font-weight: var(--fw-400);
-        color: var(--grey-600);
-        line-height: 26px;
-        transform: scale(.85) translateY(-0.8rem) translateX(0.15rem);
-        @include respond(mobile) {
-            transform: scale(.85) translateY(-1.4rem) translateX(0.15rem);
-        }
-    }
-    .form-control:focus,
-    .form-control:not(:placeholder-shown){
-        border-image: linear-gradient(90deg, #2968E4 0.17%, #D74AFE 100.17%);
-        border-image-slice: 1;
-        border-bottom: 1px solid transparent;
-        width: 100%;
-        border-radius: 12px;
-    }
-    textarea.form-control:focus,
-    textarea.form-control:not(:placeholder-shown){
-        border-radius: 12px;
-    }
-    .act-btn-primary{
-        margin-top: 40px;
-        @include respond(mobile) {
-            width: 100%;
-            margin-top: 40px;
-        }
-    }
+.contact_form {
+  margin-top: 50px;
+}
+.form-group {
+  margin-bottom: 40px;
+  @include respond(mobile) {
+    margin-bottom: 30px;
+  }
+}
+.form-label {
+  font-weight: var(--fw-500);
+  color: var(--grey-600);
+  height: auto !important;
+  @include respond(mobile) {
+    font-size: 14px;
+    padding: 16px 0 0 0px;
+    left: 10px;
+  }
 }
 
+textarea {
+  &.form-control {
+    border-radius: 12px;
+    border: 1px solid var(--grey-200);
+    height: 138px;
+    padding: 15px;
+    @include respond(mobile) {
+      min-height: 138px;
+      max-height: 138px;
+    }
+  }
+}
+.form-floating > .form-control-plaintext ~ label,
+.form-floating > .form-control:focus ~ label,
+.form-floating > .form-control:not(:placeholder-shown) ~ label,
+.form-floating > .form-select ~ label {
+  font-size: 14px;
+  font-weight: var(--fw-400);
+  color: var(--grey-600);
+  line-height: 26px;
+  transform: scale(0.85) translateY(-0.8rem) translateX(0.15rem);
+  @include respond(mobile) {
+    transform: scale(0.85) translateY(-1.4rem) translateX(0.15rem);
+  }
+}
+.form-control:focus,
+.form-control:not(:placeholder-shown) {
+  border-image: linear-gradient(90deg, #2968e4 0.17%, #d74afe 100.17%);
+  border-image-slice: 1;
+  border-bottom: 1px solid transparent;
+  width: 100%;
+  border-radius: 12px;
+}
+textarea.form-control:focus,
+textarea.form-control:not(:placeholder-shown) {
+  border-radius: 12px;
+}
+.act-btn-primary {
+  margin-top: 40px;
+  @include respond(mobile) {
+    width: 100%;
+    margin-top: 40px;
+  }
+}
+// }
 
-// Form controls 
+// Form controls
+
+.form-control {
+  border: 0;
+  border-bottom: 1px solid var(--grey-200);
+  background: #fff;
+  border-radius: 0;
+  padding: 0;
+  height: 64px;
+  font-weight: var(--fw-500);
+  color: var(--gray-600);
+  @include respond(mobile) {
+    height: 100%;
+    min-height: 48px;
+    max-height: 48px;
+    font-size: 18px;
+  }
+  &:focus {
+    outline: 0;
+    box-shadow: none;
+  }
+  option {
+    color: var(--global);
+    font-size: 29px;
+    -webkit-text-size-adjust: 29px;
+    -ms-text-size-adjust: 29px;
+    font-weight: var(--fw-500);
+    line-height: 140%;
+    letter-spacing: -0.2px;
+  }
+}
 
 .act-bgtransparent {
-    input {
-        background: transparent !important;
-    }
-    .form-control:not(:placeholder-shown)~label::after, 
-    &.form-floating > .form-control:focus ~ label::after {
-        background: transparent !important;
-    }
-    .form-label {
-        padding-inline: 0 !important;
-    }
+  input {
+    background: transparent !important;
+  }
+  .form-control:not(:placeholder-shown) ~ label::after,
+  &.form-floating > .form-control:focus ~ label::after {
+    background: transparent !important;
+  }
+  .form-label {
+    padding-inline: 0 !important;
+  }
 }
 
-.error{
-    color: var(--red-300);
-    font-weight: var(--fw-400);
-    font-size: 14px;
-    margin-top: 5px;
+.error {
+  color: var(--red-300);
+  font-weight: var(--fw-400);
+  font-size: 14px;
+  margin-top: 5px;
 }
-
-  
-
