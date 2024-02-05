@@ -7,7 +7,7 @@ const Step1 = (props: any) => {
 
   React.useEffect(() => {
     setIsVideoSmall(false)
-  }, [])
+  }, [setIsVideoSmall])
 
   const options = data?.onboardingOption[0]?.onboading_dropdown?.map(
     (el: any) => ({ value: el.items, label: el.items }),

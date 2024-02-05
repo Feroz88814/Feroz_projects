@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect } from 'react'
 import styles from '../../../Onboarding/Common/Onboarding.module.scss'
 // import { useRouter } from 'next/router'
 // import Image from 'next/image'
