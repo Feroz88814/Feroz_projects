@@ -1,5 +1,5 @@
 import React from 'react'
-import styles from '../../../Onboarding/info/info.module.scss'
+import styles from '../../../Onboarding/Common/Onboarding.module.scss'
 import Leftvideo from '../../../Onboarding/Common/leftVideo'
 import RightSideContent from '../../../Onboarding/info/rightSide/RightSideContent'
 import { useRemoveBodyBorder } from '../../../Components/Common/Methods'
@@ -14,8 +14,8 @@ const Info = () => {
 
   return (
     <div
-      className={`${styles['grid-view']} ${
-        isVideoSmall ? styles['min-video'] : ''
+    className={`${styles.act_gridsplit} ${
+      isVideoSmall ? styles['split-small'] : ''
       }`}
     >
       <Leftvideo />
