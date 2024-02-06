@@ -49,3 +49,10 @@ input[type="number"]::-webkit-outer-spin-button {
     gap: rem(10px);
   }
 }
+
+.act-createaccount {
+  &__body {
+    display: grid;
+    gap: rem(20px);
+  }
+}
