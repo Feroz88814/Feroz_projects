@@ -4,7 +4,7 @@ import RangeSliderComponent from '../Common/RangeSliderComponent'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import BarGraph from '../../Components/Common/BarGraph'
 
-const StepOne = ({ data }: any) => {
+const ScreenWithBarGraph = ({ data, chartHeading, setIsVideoSmall }: any) => {
   const rcsliderOptions = data?.onboardingOption || []
 
   const rcOption = rcsliderOptions[0]
@@ -15,14 +15,18 @@ const StepOne = ({ data }: any) => {
     setSliderValue(value as [number, number])
   }
 
+  React.useEffect(() => {
+    setIsVideoSmall(true)
+  }, [setIsVideoSmall])
+
   return (
     <>
       {data ? (
         <div className={`${styles.act_stepsgrid} act-rangesliderinfo`}>
           <div>
             <StepComponent
-              heading={data?.title || 'Loading...'}
-              description={data?.subContent || 'Loading...'}
+              heading={data?.title}
+              description={data?.subContent}
             />
             <RangeSliderComponent
               min={rcOption.min}
@@ -37,8 +41,7 @@ const StepOne = ({ data }: any) => {
             value={sliderValue}
             min={rcOption.min}
             max={rcOption.max}
-            heading="Revenue Growth in your industry group"
-            subContent='Based on data of public companies'
+            heading={chartHeading}
           />
         </div>
       ) : (
@@ -53,4 +56,4 @@ const StepOne = ({ data }: any) => {
   )
 }
 
-export default StepOne
+export default ScreenWithBarGraph
