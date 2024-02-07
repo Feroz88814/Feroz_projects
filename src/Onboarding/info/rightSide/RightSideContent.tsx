@@ -4,14 +4,14 @@ import styles from '../../Common/Onboarding.module.scss'
 import ProgressBar from '../../Common/ProgressBar'
 import Step from '../../Common/StepComponent/step'
 import Link from 'next/link'
-import StepOne from '../StepOne'
+import ScreenWithBarGraph from '../ScreenWithBarGraph'
 import axios from 'axios'
 import { base_url } from '../../../pages/api/base'
+import IndustriesInCareer from '../IndustriesInCareer'
 
 const RightSideContent = ({ setIsVideoSmall }: any) => {
-  console.log('first', setIsVideoSmall)
   const router = useRouter()
-  const totalSteps = 4 // Update this based on the total number of steps
+  const totalSteps = 10
   const [currentStep, setCurrentStep] = React.useState(1)
 
   const handleNextStep = () => {
@@ -38,10 +38,11 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
       .then((res) => setData(res.data.data))
       .catch((err) => console.log(err.message))
   }, [])
-console.log('raju',data)
+
   return (
     <div
-      className={`${styles.act_onboardContent} ${styles.act_onboardContent__steps} position-relative`}
+      className={`${styles.act_onboardContent}
+       ${styles.act_onboardContent__steps} position-relative`}
     >
       <ProgressBar totalSteps={totalSteps} currentStep={currentStep} />
 
@@ -66,16 +67,52 @@ console.log('raju',data)
           </div>
         )}
 
-        {/* Main step */}
         <Step stepNumber={1} currentStep={currentStep}>
-          <StepOne data={data[0]} />
+          <ScreenWithBarGraph
+            data={data[0]}
+            chartHeading="Revenue Growth in your industry group"
+            setIsVideoSmall={setIsVideoSmall}
+          />
+        </Step>
+        <Step stepNumber={2} currentStep={currentStep}>
+          <ScreenWithBarGraph
+            data={data[1]}
+            chartHeading="Gross Margin % in your industry group"
+            setIsVideoSmall={setIsVideoSmall}
+          />
+        </Step>
+        <Step stepNumber={3} currentStep={currentStep}>
+          <ScreenWithBarGraph
+            data={data[2]}
+            chartHeading="EPS Growth rate in your industry group"
+            setIsVideoSmall={setIsVideoSmall}
+          />
+        </Step>
+        <Step stepNumber={4} currentStep={currentStep}>
+          <ScreenWithBarGraph
+            data={data[3]}
+            chartHeading="TSR Growth rate in your industry group"
+            setIsVideoSmall={setIsVideoSmall}
+          />
+        </Step>
+        <Step stepNumber={5} currentStep={currentStep}>
+          <ScreenWithBarGraph
+            data={data[4]}
+            chartHeading="Years of Experience"
+            setIsVideoSmall={setIsVideoSmall}
+          />
+        </Step>
+        <Step stepNumber={6} currentStep={currentStep}>
+          <IndustriesInCareer
+            data={data[5]}
+            setIsVideoSmall={setIsVideoSmall}
+          />
         </Step>
       </div>
       <div className={styles.act_stepsFooter}>
         <button
           className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
           onClick={handleNextStep}
-          // disabled={currentStep === totalSteps}
         >
           Continue
         </button>

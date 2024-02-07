@@ -22,7 +22,7 @@ function BarChart({ value, min, max }: any) {
       },
       {
         category: '90th',
-        value: 95,
+        value: parseInt(max) - 10,
       },
     ]
 
@@ -73,11 +73,12 @@ function BarChart({ value, min, max }: any) {
     range.label.text = value + '%'
     range.label.fill = range.grid.stroke
     range.label.fontSize = 14
-    range.label.fill = am4core.color('white') 
+    range.label.fill = am4core.color('white')
     range.label.background.fill = am4core.color('#336CDC')
     range.label.padding(10, 10, 5, 10)
     range.label.margin(0, 10, 0, 0)
     chartRef.current = chart
+
     return () => {
       chart.dispose()
     }
