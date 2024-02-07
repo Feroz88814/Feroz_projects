@@ -7,7 +7,7 @@ import { useRemoveBodyBorder } from '../../../Components/Common/Methods'
 const Info = () => {
   // const router=useRouter()
   // console.log('raj',router.query)
-  const [isVideoSmall, setIsVideoSmall] = React.useState(false)
+  const [isVideoSmall, setIsVideoSmall] = React.useState(true)
 
   //removing border
   useRemoveBodyBorder()

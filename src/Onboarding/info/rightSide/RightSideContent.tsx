@@ -38,7 +38,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
       .then((res) => setData(res.data.data))
       .catch((err) => console.log(err.message))
   }, [])
-
+console.log('raju',data)
   return (
     <div
       className={`${styles.act_onboardContent} ${styles.act_onboardContent__steps} position-relative`}
@@ -68,7 +68,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
 
         {/* Main step */}
         <Step stepNumber={1} currentStep={currentStep}>
-          <StepOne data={data[data.length - 1]} />
+          <StepOne data={data[0]} />
         </Step>
       </div>
       <div className={styles.act_stepsFooter}>

@@ -5,7 +5,7 @@ import am4themes_animated from '@amcharts/amcharts4/themes/animated'
 
 am4core.useTheme(am4themes_animated)
 
-function BarChart({ value }: any) {
+function BarChart({ value, min, max }: any) {
   const chartRef = useRef<any>(null)
 
   useEffect(() => {
@@ -32,8 +32,8 @@ function BarChart({ value }: any) {
     categoryAxis.renderer.minGridDistance = 30
 
     let valueAxis = chart.yAxes.push(new am4charts.ValueAxis())
-    valueAxis.min = -20
-    valueAxis.max = 100
+    valueAxis.min = parseInt(min)
+    valueAxis.max = parseInt(max)
     valueAxis.renderer.labels.template.adapter.add('text', function (text) {
       return text
     })
@@ -65,19 +65,24 @@ function BarChart({ value }: any) {
 
     let range = valueAxis.axisRanges.create()
     range.value = value
-    range.grid.stroke = am4core.color('#396478')
-    range.grid.strokeWidth = 2
+    range.grid.stroke = am4core.color('#214B9C')
+    range.grid.strokeWidth = 1
+    range.grid.strokeDasharray = '5,3'
     range.grid.strokeOpacity = 1
-    range.label.inside = true
+    range.label.inside = false
     range.label.text = value + '%'
     range.label.fill = range.grid.stroke
-
+    range.label.fontSize = 14
+    range.label.fill = am4core.color('white') 
+    range.label.background.fill = am4core.color('#336CDC')
+    range.label.padding(10, 10, 5, 10)
+    range.label.margin(0, 10, 0, 0)
     chartRef.current = chart
-
     return () => {
       chart.dispose()
     }
   }, [])
+
   useEffect(() => {
     if (chartRef.current) {
       let chart = chartRef.current

@@ -1,15 +1,15 @@
 import React from 'react'
 import StepComponent from '../Common/StepComponent'
 import RangeSliderComponent from '../Common/RangeSliderComponent'
-import dynamic from 'next/dynamic'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
-const BarChart = dynamic(() => import('./BarChart'), { ssr: false })
+import BarGraph from '../../Components/Common/BarGraph'
+
 const StepOne = ({ data }: any) => {
   const rcsliderOptions = data?.onboardingOption || []
 
   const rcOption = rcsliderOptions[0]
 
-  const [sliderValue, setSliderValue] = React.useState<[number, number]>([0, 2])
+  const [sliderValue, setSliderValue] = React.useState<any>(0)
 
   const handleSliderChange = (value: number | number[]) => {
     setSliderValue(value as [number, number])
@@ -33,7 +33,13 @@ const StepOne = ({ data }: any) => {
               unit_for_max={rcOption.unit_for_max}
             />
           </div>
-          <BarChart value={sliderValue} />
+          <BarGraph
+            value={sliderValue}
+            min={rcOption.min}
+            max={rcOption.max}
+            heading="Revenue Growth in your industry group"
+            subContent='Based on data of public companies'
+          />
         </div>
       ) : (
         <h1
