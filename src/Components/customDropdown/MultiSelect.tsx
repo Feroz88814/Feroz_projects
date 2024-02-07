@@ -59,20 +59,13 @@ const InputOption = ({
   )
 }
 
-const allOptions = [
-  { value: 'option 1', label: 'option 1' },
-  { value: 'option 2', label: 'option 2' },
-  { value: 'option 3', label: 'option 3' },
-  { value: 'option 4', label: 'option 4' },
-]
-
-export default function MultiSelect() {
+export default function MultiSelect({ options }: any) {
   const [selectedOptions, setSelectedOptions] = useState<any[]>([])
 
   return (
-    <Select 
+    <Select
       placeholder="Select Options"
-      classNamePrefix='multi-select'
+      classNamePrefix="multi-select"
       value={selectedOptions}
       isMulti
       closeMenuOnSelect={false}
@@ -82,7 +75,7 @@ export default function MultiSelect() {
           setSelectedOptions(options.map((opt: any) => opt))
         }
       }}
-      options={allOptions}
+      options={options}
       components={{
         Option: InputOption,
       }}
