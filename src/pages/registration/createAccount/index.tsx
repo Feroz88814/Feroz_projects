@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react'
+import { useRouter } from 'next/router'
 import { Formik, Field, Form, ErrorMessage } from 'formik'
 import * as Yup from 'yup'
 import styles from '../../../Onboarding/Common/Onboarding.module.scss'
@@ -12,6 +13,8 @@ const CreateAccountSchema = Yup.object().shape({
 })
 
 const CreateAccount = () => {
+  const router = useRouter()
+
   useEffect(() => {
     const body = document.body
     if (body) {
@@ -26,6 +29,7 @@ const CreateAccount = () => {
     // Handle submission logic
     console.log('Submitted:', values)
     // You can add your navigation logic here
+    router.push('/registration/allSet')
   }
 
   return (
@@ -40,7 +44,6 @@ const CreateAccount = () => {
         validationSchema={CreateAccountSchema}
         onSubmit={handleSubmit}
       >
-        {({ isValid }) => (
           <Form>
             <div
               className={`${styles.act_onboardContent} onboardContentbetween h-100`}
@@ -91,7 +94,6 @@ const CreateAccount = () => {
               <div className={`${styles.act_stepsFooter} justify-content-end`}>
                 <button
                   type="submit"
-                  disabled={!isValid}
                   className={`${styles.act_stepNext} act-btn act-btn-primary fs-16 mt-0`}
                 >
                   Continue
@@ -109,7 +111,6 @@ const CreateAccount = () => {
               </div>
             </div>
           </Form>
-        )}
       </Formik>
     </div>
   )

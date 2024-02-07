@@ -1,22 +1,49 @@
-/* Login.module.css */
-.loginContainer {
-    height: 100vh;
-}
-  
-.imageContainer {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-  
-  .loginForm {
-    max-width: 400px;
-    width: 100%;
-  }
-  
+@import "../../styles/0-base/functions";
 
-  .loginButton {
-    width: 100%;
-    margin-top: 20px;
+.act-login-wrap {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: auto;
+}
+
+.act_formconatiner {
+  @include respond(small) {
+    width: rem(530px);
+    max-width: 100%;
+    padding-bottom: rem(80px);
   }
-  
+}
+
+.act_fieldsgroup {
+ margin-top: rem(40px);
+ display: grid;
+ gap: 5px;
+}
+
+.act-btnsm {
+  max-width: 100%;
+  @include respond(small) {
+    width: rem(202px);
+  }
+}
+
+.act-btngroup {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  @include respond(small) {
+    position: relative;
+    bottom: 0;
+    height: 100%;
+  }
+}
+
+// Password
+
+.act_passStar {
+  position: absolute;
+  top: rem(28px);
+  background: var(--grey-50);
+} 

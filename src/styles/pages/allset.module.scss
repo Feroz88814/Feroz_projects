@@ -1,0 +1,33 @@
+.act-blocklist {
+    display: flex;
+    gap: rem(24px);
+    &__item {
+        @extend .fs-26;
+        position: relative;
+        padding-right: rem(24px) !important;
+        &::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            height: 80%;
+            width: rem(2px);
+            background: var(--primary-blue-200);
+            right: 0;
+            border-radius: rem(24px);
+            transform: translateY(-50%);
+        }
+        &:last-child {
+            &::before {
+                display: none;
+            }
+        }
+    }
+}
+
+.act-content-grid {
+    display: grid;
+    gap: rem(30px);
+    position: relative;
+    top: 50%;
+    transform: translateY(-100%);
+}

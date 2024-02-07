@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import * as Yup from 'yup'
+import { useRouter } from 'next/router'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import Leftvideo from '../../Onboarding/Common/leftVideo'
@@ -12,6 +13,7 @@ interface RegistrationFormValues {
 }
 
 const Registration = () => {
+  const router = useRouter()
   const [currentStep, setCurrentStep] = useState(1)
   const [submittedEmail, setSubmittedEmail] = useState('')
 
@@ -26,12 +28,16 @@ const Registration = () => {
   }, [])
 
   const handleContinue = (values: RegistrationFormValues) => {
+    console.log('Handling continue for step:', currentStep);
+    console.log('Form values:', values);
     if (currentStep === 1) {
       setSubmittedEmail(values.email)
       setCurrentStep(2)
     } else {
       // Perform any final actions, e.g., form submission
       console.log('Form submitted!')
+      router.push('/registration/createPassword')
+      console.log('Navigating to /registration/allSet');
     }
   }
 
@@ -84,13 +90,14 @@ const Registration = () => {
                       'Invalid email address',
                     )
                     .required('Enter your email address'),
-                })
-              : Yup.object({
-                  labelTexts: Yup.array().of(
-                    Yup.string().required('Enter label text'),
-                  ),
-                })
+                }) : null
+              // : Yup.object({
+              //     labelTexts: Yup.array().of(
+              //       Yup.string().required('Enter label text'),
+              //     ),
+              //   })
           }
+          // onSubmit={handleContinue}
           onSubmit={(values) => {
             console.log(values)
             handleContinue(values) // Proceed to the next step

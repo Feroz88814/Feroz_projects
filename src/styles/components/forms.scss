@@ -5,6 +5,22 @@ input[type="number"]::-webkit-outer-spin-button {
   margin: 0;
 }
 
+
+// error 
+
+.error {
+  color: var(--form-error) !important;
+  @extend .fs-14;
+  margin-top: rem(5px);
+}
+
+.border-danger {
+  background-color: red;
+}
+
+
+// Input
+
 .act-otpinput {
     background: transparent !important;
     border: 1px solid var(--gray-400) !important;

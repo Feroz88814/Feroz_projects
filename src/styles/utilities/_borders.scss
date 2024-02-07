@@ -5,11 +5,11 @@
     color: var(--grey-700);
 
     &-pri-info {
-        border-color: var(--primary-blue-600);
+        border: 1px solid var(--primary-blue-600) !important;
         color: var(--primary-blue-600);
     }
     &-pri {
-        border-color: var(--primary-blue-400);
+        border: 1px solid var(--primary-blue-400);
         color: var(--primary-blue-400);
     }
     &-gray{
