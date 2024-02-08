@@ -22,11 +22,10 @@ const CompanyInfo = ({ companydata }: any) => {
     },
   ])
   const initialValues = {
-    firstname: companydata?.firstname,
-    lastname: companydata?.lastname,
-    roles: companydata?.roles,
-    phone: companydata?.phone,
-    email: companydata?.email,
+    orgName: companydata?.orgName,
+    location: companydata?.location,
+    url: companydata?.url,
+    about: companydata?.about,
   }
   const options = [
     { value: 'Pubilc', label: 'Public' },
@@ -39,19 +38,19 @@ const CompanyInfo = ({ companydata }: any) => {
     }),
   )
   const validationSchema = Yup.object({
-    firstname: Yup.string().required('Enter your first name'),
-    lastname: Yup.string().required('Enter your last name'),
-    roles: Yup.string().required('Select your role'),
-    phone: Yup.string().required('Enter your phone'),
+    orgName: Yup.string().required('Enter your organization name'),
+    location: Yup.string().required('Enter your location'),
+    url: Yup.string().required('Enter your company URL'),
+    about: Yup.string().required('Write about you company'),
   })
   const onSubmit = (values: any) => {
     console.log(values)
     const formData = new FormData()
-    formData.append('email-id', values.email)
-    formData.append('full-name', values.labelText)
-    formData.append('message', values.message)
-    formData.append('lookingfor', values.selectedOption)
-    formData.append('company', values.company)
+    // formData.append('email-id', values.email)
+    // formData.append('full-name', values.labelText)
+    // formData.append('message', values.message)
+    // formData.append('lookingfor', values.selectedOption)
+    // formData.append('company', values.company)
     console.log(formData)
     // axios.post(
     //   'https://terra-cms.irepo.in/actualized-cms/wp-json/contact-form-7/v1/contact-forms/6/feedback',
@@ -160,12 +159,13 @@ const CompanyInfo = ({ companydata }: any) => {
                   name="about"
                   id="about"
                   multiline
+                  row={5}
                   autocomplete="off"
                   placeholder=" "
                   minHeight={100}
                 />
                 <label htmlFor="floatingInput" className="form-label fs-20">
-                  About
+                  About your company
                 </label>
                 <ErrorMessage className="error" name="about" component="div" />
               </div>
