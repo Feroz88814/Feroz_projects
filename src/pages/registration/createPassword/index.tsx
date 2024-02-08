@@ -10,6 +10,7 @@ import eyeOpen from '../../../../public/images/svg/password/eye.svg'
 import eyeClose from '../../../../public/images/svg/password/closeEye.svg'
 import checkIocn from '../../../../public/images/svg/password/check.svg'
 import uncheckIocn from '../../../../public/images/svg/password/invaild.svg'
+import { createPassword } from '../../api/onboarding'
 
 interface FormValues {
   password: string
@@ -18,7 +19,7 @@ interface FormValues {
 const CreatePassword = () => {
   const [showPassword, setShowPassword] = useState(false)
   const router = useRouter()
-
+  const emailId = router?.query?.email
   useEffect(() => {
     const body = document.body
     if (body) {
@@ -38,22 +39,22 @@ const CreatePassword = () => {
   }
 
   const validatePassword = (value: string) => {
-    const errors: string[] = [];
+    const errors: string[] = []
 
     if (!/[a-z]/.test(value)) {
-      errors.push('Password must contain at least one lowercase letter');
+      errors.push('Password must contain at least one lowercase letter')
     }
 
     if (!/[A-Z]/.test(value)) {
-      errors.push('Password must contain at least one uppercase letter');
+      errors.push('Password must contain at least one uppercase letter')
     }
 
     if (!/\d/.test(value)) {
-      errors.push('Password must contain at least one number');
+      errors.push('Password must contain at least one number')
     }
 
     if (value.length < 8) {
-      errors.push('Password must be at least 8 characters long');
+      errors.push('Password must be at least 8 characters long')
     }
 
     const validCriteria: { criterion: string; valid: boolean }[] = [
@@ -61,28 +62,45 @@ const CreatePassword = () => {
       { criterion: 'Uppercase characters', valid: /[A-Z]/.test(value) },
       { criterion: 'Numbers', valid: /\d/.test(value) },
       { criterion: '8 characters minimum', valid: value.length >= 8 },
-    ];
+    ]
 
-    return { errors, validCriteria };
-  };
+    return { errors, validCriteria }
+  }
 
   const handleSubmit = (values: FormValues) => {
+    console.log('Submitted:', values)
+    const reqBody = {
+      emailId: emailId,
+      password: values.password,
+    }
+    createPassword(reqBody)
+      .then((res: any) => {
+        console.log('res', res.data)
+        router.push('/registration')
+      })
+      .catch((error) => console.log('error', error))
     // Handle submission logic
-    console.log('Submitted:', values);
-  
+
     // Add this log statement
-    console.log('Attempting to navigate to /registration');
-  
-    // Attempt to navigate
-    router.push('/registration')
-      .then(() => console.log('Navigation succeeded'))
-      .catch((error) => console.error('Navigation failed:', error));
+    console.log('Attempting to navigate to /registration')
+
+    // // Attempt to navigate
+    // router
+    //   .push('/registration')
+    //   .then(() => console.log('Navigation succeeded'))
+    //   .catch((error) => console.error('Navigation failed:', error))
   }
 
   return (
     <div className={`${styles.act_gridsplit} act-createpassword`}>
       <Leftvideo />
-      <Formik initialValues={initialValues} onSubmit={handleSubmit}>
+      <Formik
+        initialValues={initialValues}
+        onSubmit={(values) => {
+          console.log(values)
+          handleSubmit(values) // Proceed to the next step
+        }}
+      >
         {({ isValid, values }) => {
           const { errors, validCriteria } = validatePassword(values.password)
           return (
@@ -125,8 +143,8 @@ const CreatePassword = () => {
                       </span>
                     </div>
 
-                     {/* valid list */}
-                     <ul className="act-vaildlist mt-3">
+                    {/* valid list */}
+                    <ul className="act-vaildlist mt-3">
                       {validCriteria.map((criterion, index) => (
                         <li
                           key={index}
@@ -135,9 +153,19 @@ const CreatePassword = () => {
                           }`}
                         >
                           {criterion.valid ? (
-                            <Image height={13} width={13} src={checkIocn} alt="check" />
-                            ) : (
-                              <Image height={13} width={13} src={uncheckIocn} alt="check" />
+                            <Image
+                              height={13}
+                              width={13}
+                              src={checkIocn}
+                              alt="check"
+                            />
+                          ) : (
+                            <Image
+                              height={13}
+                              width={13}
+                              src={uncheckIocn}
+                              alt="check"
+                            />
                           )}
                           {criterion.criterion}
                         </li>
@@ -158,7 +186,8 @@ const CreatePassword = () => {
                 </div>
                 {/* Footer content */}
                 <div
-                  className={`${styles.act_stepsFooter} justify-content-end`}>
+                  className={`${styles.act_stepsFooter} justify-content-end`}
+                >
                   <button
                     type="submit"
                     disabled={!isValid}
