@@ -8,10 +8,16 @@ import ScreenWithBarGraph from '../ScreenWithBarGraph'
 import axios from 'axios'
 import { base_url } from '../../../pages/api/base'
 import IndustriesInCareer from '../IndustriesInCareer'
+import EmployeesInCompany from '../EmployeesInCompany'
+import TopAcheivements from '../TopAcheivements'
+import ComingSoonScreenSlider from '../ComingSoonScreenWithRange'
+import EverLedAnIpo from '../EverLedAnIpo'
+import NetImpact from '../NetImpact'
+import ScreenWithSpeedometer from '../../Ceo/Steps/Step4'
 
 const RightSideContent = ({ setIsVideoSmall }: any) => {
   const router = useRouter()
-  const totalSteps = 10
+  const totalSteps = 25
   const [currentStep, setCurrentStep] = React.useState(1)
 
   const handleNextStep = () => {
@@ -39,12 +45,22 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
       .catch((err) => console.log(err.message))
   }, [])
 
+  console.log('raj', data[22-2])
   return (
     <div
       className={`${styles.act_onboardContent}
        ${styles.act_onboardContent__steps} position-relative`}
     >
       <ProgressBar totalSteps={totalSteps} currentStep={currentStep} />
+
+      <ul
+        className={`d-flex justify-content-around
+       ${styles.stepper_label}`}
+      >
+        <li className={styles.active}>Company</li>
+        <li className={currentStep > 4 ? styles.active : ''}>CFO Role</li>
+        <li className={currentStep > 17 ? styles.active : ''}>Salary</li>
+      </ul>
 
       <div className={`${styles.act_stepscontainer}`}>
         {currentStep > 0 && (
@@ -108,6 +124,68 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
             setIsVideoSmall={setIsVideoSmall}
           />
         </Step>
+        <Step stepNumber={7} currentStep={currentStep}>
+          <EmployeesInCompany
+            data={data[6]}
+            setIsVideoSmall={setIsVideoSmall}
+          />
+        </Step>
+        <Step stepNumber={8} currentStep={currentStep}>
+          <TopAcheivements data={data[7]} />
+        </Step>
+        <Step stepNumber={9} currentStep={currentStep}>
+          <ComingSoonScreenSlider data={data[8]} />
+        </Step>
+        <Step stepNumber={10} currentStep={currentStep}>
+          <ComingSoonScreenSlider data={data[9]} />
+        </Step>
+        <Step stepNumber={11} currentStep={currentStep}>
+          <ComingSoonScreenSlider data={data[10]} />
+        </Step>
+        <Step stepNumber={12} currentStep={currentStep}>
+          <EverLedAnIpo data={data[11]} />
+        </Step>
+        <Step stepNumber={13} currentStep={currentStep}>
+          <ComingSoonScreenSlider data={data[12]} />
+        </Step>
+        <Step stepNumber={14} currentStep={currentStep}>
+          <NetImpact data={data[13]} />
+        </Step>
+        <Step stepNumber={15} currentStep={currentStep}>
+          <ScreenWithBarGraph
+            data={data[14]}
+            chartHeading="GM/Employee"
+            setIsVideoSmall={setIsVideoSmall}
+          />
+        </Step>
+        <Step stepNumber={16} currentStep={currentStep}>
+          <ScreenWithBarGraph
+            data={data[15]}
+            chartHeading="Market Cap growth rate in your industry group"
+            setIsVideoSmall={setIsVideoSmall}
+          />
+        </Step>
+        <Step stepNumber={17} currentStep={currentStep}>
+          <ScreenWithBarGraph
+            data={data[16]}
+            chartHeading="PE Growth rate in your industry group"
+            setIsVideoSmall={setIsVideoSmall}
+          />
+        </Step>
+        <Step stepNumber={18} currentStep={currentStep}>
+          <ScreenWithSpeedometer data={data[17]} />
+        </Step>
+        <Step stepNumber={19} currentStep={currentStep}>
+          <ScreenWithBarGraph
+            data={data[18]}
+            chartHeading="Target Bonus %"
+            setIsVideoSmall={setIsVideoSmall}
+          />
+        </Step>
+        {/* need to add 2 more screens */}
+        <Step stepNumber={22-2} currentStep={currentStep}>
+          <ScreenWithSpeedometer data={data[20]} />
+        </Step>
       </div>
       <div className={styles.act_stepsFooter}>
         <button
@@ -119,7 +197,6 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
         <p className="fs-18">
           Not sure how Actualized works?{' '}
           <Link className="act-link act-link--pri text-capitalize" href={'/'}>
-            {' '}
             Explore here
           </Link>
         </p>

@@ -17,7 +17,9 @@ const StepComponent: React.FC<StepComponentProps> = ({
         className={`${styles.act_stepsContent_heading} fw-semibold fs-32`}
         dangerouslySetInnerHTML={{ __html: heading }}
       />
-      <p className={`${styles.act_stepsContent_des} fs-20`}>{description}</p>
+      {description && (
+        <p className={`${styles.act_stepsContent_des} fs-20`}>{description}</p>
+      )}
     </div>
   )
 }

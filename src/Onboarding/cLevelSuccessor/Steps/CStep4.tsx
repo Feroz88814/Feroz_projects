@@ -24,7 +24,7 @@ const CStep4 = ({ data }: any) => {
   }
 
   return (
-    <div className={`${styles.act_stepsgrid} act-rangesliderinfo`}>
+    <div className={`${styles.act_stepsgrid} `}>
       <div>
         <StepComponent heading={data?.title} description={data?.subContent} />
         <div className={`${styles.act_radiogroup} align-items-md-start`}>

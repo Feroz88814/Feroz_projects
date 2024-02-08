@@ -22,7 +22,7 @@ const ScreenWithBarGraph = ({ data, chartHeading, setIsVideoSmall }: any) => {
   return (
     <>
       {data ? (
-        <div className={`${styles.act_stepsgrid} act-rangesliderinfo`}>
+        <div className={`${styles.act_stepsgrid} `}>
           <div>
             <StepComponent
               heading={data?.title}
