@@ -1,0 +1,11 @@
+.act-sidebar-enable {
+    .act-gb-dashboard {
+        transition: all .25s ease-in-out;
+        width: var(--leftbar-width);
+        min-width: var(--leftbar-width);
+    }
+    .act-sideexpand {
+        transition: all .25s ease-in-out;
+        margin-left: var(--leftbar-width);
+    }
+}
