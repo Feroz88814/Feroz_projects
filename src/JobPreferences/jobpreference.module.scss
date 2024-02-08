@@ -1,0 +1,27 @@
+
+.job_banner{
+    background-image: url(../../public/images/JobPreference/job_bg.svg);
+    background-repeat: no-repeat;
+    background-position: center right;
+    height: 100vh;
+    a{
+        display: flex;
+        justify-content: center;
+    }
+}
+.job_banner_txt{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    min-width: 1200px;
+    h1{
+        // opacity: 0;
+        span{
+            background: linear-gradient(267deg, #2968E4 15.55%, #D74AFE 85.89%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    }
+}
