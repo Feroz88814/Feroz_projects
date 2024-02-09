@@ -24,7 +24,7 @@ const Step3 = ({ data, handleChangeQut }: any) => {
   }
   React.useEffect(() => {
     const qutParam = {
-      question_id: data?.postId || 4,
+      question_id: data?.postID || 4,
       answer_type: 'noofyears',
       answer: sliderValue,
     }

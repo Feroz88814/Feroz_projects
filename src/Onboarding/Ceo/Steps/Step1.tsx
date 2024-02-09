@@ -16,7 +16,7 @@ const Step1 = (props: any) => {
   const [industry, setIndustry] = React.useState<any>()
   React.useEffect(() => {
     const qutParam = {
-      question_id: data?.postId || 1,
+      question_id: data?.postID || 1,
       answer_type: 'userType',
       answer: industry?.[0]?.value,
     }

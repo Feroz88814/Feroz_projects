@@ -31,7 +31,7 @@ const Step2 = (props: any) => {
 
   React.useEffect(() => {
     const qutParam = {
-      question_id: data?.postId || 2,
+      question_id: data?.postID || 2,
       answer_type: 'revenue',
       answer: sliderValue,
     }
