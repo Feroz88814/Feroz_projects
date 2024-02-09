@@ -4,7 +4,7 @@ import SpeedoMeter from '../../../Components/Common/SpeedMeter'
 import styles from '../../Common/Onboarding.module.scss'
 import RangeSlider from '../../../Components/Common/rangeInput'
 
-const CStep5 = ({ data }: any) => {
+const CStep5 = ({ data, handleChangeQut }: any) => {
   const rcsliderOptions = data?.onboardingOption
 
   const rcOption = rcsliderOptions[0]
@@ -14,6 +14,14 @@ const CStep5 = ({ data }: any) => {
   const handleSliderChange = (value: number | number[]) => {
     setSliderValue(value as [number, number])
   }
+  React.useEffect(() => {
+    const qutParam = {
+      question_id: data?.postID || 1,
+      answer_type: 'cLNoofyears',
+      answer: sliderValue,
+    }
+    handleChangeQut(qutParam)
+  }, [sliderValue])
 
   return (
     <div className={`${styles.act_stepsgrid} act-rangesliderinfo`}>

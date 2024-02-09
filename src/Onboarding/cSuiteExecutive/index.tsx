@@ -29,18 +29,7 @@ const CsuiteExecutive = (props: VideoTypeProps) => {
     answer: '',
   })
 
-  // const handleNextStep = () => {
-  //   if (currentStep < totalSteps) {
-  //     setCurrentStep(currentStep + 1)
-  //   }
-  // }
-  console.log(question, 'question')
-  console.log(currentStep, 'currentStep')
   const handleNextStep = () => {
-    console.log(
-      typeof question.answer,
-      'typeof question.answertypeof question.answer',
-    )
     if (question.answer && typeof question.answer !== 'object') {
       const reqBody = {
         user_id: tempUserId,
