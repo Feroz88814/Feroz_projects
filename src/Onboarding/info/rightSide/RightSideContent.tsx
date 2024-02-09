@@ -45,7 +45,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
       .catch((err) => console.log(err.message))
   }, [])
 
-  console.log('raj', data[22-2])
+  console.log('raj', data[27])
   return (
     <div
       className={`${styles.act_onboardContent}
@@ -172,6 +172,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
             setIsVideoSmall={setIsVideoSmall}
           />
         </Step>
+        {/* salary section starts */}
         <Step stepNumber={18} currentStep={currentStep}>
           <ScreenWithSpeedometer data={data[17]} />
         </Step>
@@ -183,10 +184,24 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
           />
         </Step>
         {/* need to add 2 more screens */}
-        <Step stepNumber={22-2} currentStep={currentStep}>
+        <Step stepNumber={22 - 2} currentStep={currentStep}>
           <ScreenWithSpeedometer data={data[20]} />
         </Step>
       </div>
+      {/* 1 screen should be added */}
+      <Step stepNumber={24-3} currentStep={currentStep}>
+        <ComingSoonScreenSlider data={data[22]} />
+      </Step>
+      {/* 1 screen should be added */}
+      <Step stepNumber={26-4} currentStep={currentStep}>
+        <ComingSoonScreenSlider data={data[24]} />
+      </Step>
+      <Step stepNumber={27-4} currentStep={currentStep}>
+        <ComingSoonScreenSlider data={data[25]} />
+      </Step>
+      <Step stepNumber={28-4} currentStep={currentStep}>
+        <ComingSoonScreenSlider data={data[26]} />
+      </Step>
       <div className={styles.act_stepsFooter}>
         <button
           className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}

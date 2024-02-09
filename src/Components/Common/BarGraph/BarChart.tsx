@@ -43,7 +43,7 @@ function BarChart({ value, min, max }: any) {
     series.dataFields.categoryX = 'category'
     series.name = 'Value'
     series.columns.template.tooltipText = '{categoryX}: [bold]{valueY}[/]'
-    series.columns.template.fillOpacity = 0.8
+    series.columns.template.fillOpacity = .9
     series.columns.template.adapter.add('fill', function (fill, target: any) {
       let category = target.dataItem?.categoryX
       if (category == 'Median') {

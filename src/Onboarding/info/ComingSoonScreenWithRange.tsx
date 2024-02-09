@@ -30,7 +30,8 @@ const ComingSoonScreenSlider = ({ data }: any) => {
             unit_for_max={rcOption.unit_for_max}
           />
         </div>
-        <Image src={ComingSoon} alt="chart" />
+
+        <Image src={ComingSoon} alt="chart" className={styles.act_chartBox} />
       </div>
     </>
   )

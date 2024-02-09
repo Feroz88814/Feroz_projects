@@ -213,3 +213,11 @@
     }
   }
 }
+.act_chartBox{
+  background: var(--grey-50);
+    box-shadow: 8px 8px 18.2px 0px #E7E7E7 inset, -11px -11px 27px 0px #FFF inset;
+    border-radius: 1.25rem;
+    padding: 0.75rem;
+    @include respond(small) {
+      padding: 1.25rem;
+        }    }
