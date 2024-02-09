@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useRouter } from 'next/router'
 import Image from 'next/image'
-import { ErrorMessage, Field, Form, Formik } from 'formik'
+import { Field, Form, Formik } from 'formik'
 import styles from '../../../Onboarding/Common/Onboarding.module.scss'
 import Leftvideo from '../../../Onboarding/Common/leftVideo'
 import StepComponent from '../../../Onboarding/Common/StepComponent'
@@ -70,25 +70,15 @@ const CreatePassword = () => {
   const handleSubmit = (values: FormValues) => {
     console.log('Submitted:', values)
     const reqBody = {
-      emailId: emailId,
+      email: emailId,
       password: values.password,
     }
     createPassword(reqBody)
       .then((res: any) => {
         console.log('res', res.data)
-        router.push('/registration')
+        router.push('/dashboard')
       })
       .catch((error) => console.log('error', error))
-    // Handle submission logic
-
-    // Add this log statement
-    console.log('Attempting to navigate to /registration')
-
-    // // Attempt to navigate
-    // router
-    //   .push('/registration')
-    //   .then(() => console.log('Navigation succeeded'))
-    //   .catch((error) => console.error('Navigation failed:', error))
   }
 
   return (
@@ -97,11 +87,10 @@ const CreatePassword = () => {
       <Formik
         initialValues={initialValues}
         onSubmit={(values) => {
-          console.log(values)
           handleSubmit(values) // Proceed to the next step
         }}
       >
-        {({ isValid, values }) => {
+        {({ values, touched }) => {
           const { errors, validCriteria } = validatePassword(values.password)
           return (
             <Form>
@@ -118,9 +107,10 @@ const CreatePassword = () => {
                       type={showPassword ? 'text' : 'password'}
                       name="password"
                       className="form-control pl-0"
-                      validate={(value: string) =>
+                      validate={(value: string) => {
                         validatePassword(value).errors
-                      }
+                      }}
+                      //validate={true}
                       id="password"
                       autoComplete="off"
                       placeholder=" "
@@ -171,17 +161,26 @@ const CreatePassword = () => {
                         </li>
                       ))}
                     </ul>
-
                     {/* error message */}
-                    {errors.length > 0 && (
+                    {/* {errors.length > 0 && (
                       <ErrorMessage name="password">
-                        {(msg) => (
+                        {(errors) => (
                           <div style={{ color: 'red' }}>
-                            <div>{msg}</div>
+                            <div>{errors}</div>
                           </div>
                         )}
                       </ErrorMessage>
-                    )}
+                    )} */}
+
+                    {Object.keys(touched).length > 0 &&
+                      errors.length > 0 &&
+                      errors?.map((msg: any) => (
+                        <>
+                          <div style={{ color: 'red' }}>
+                            <div>{msg}</div>
+                          </div>
+                        </>
+                      ))}
                   </div>
                 </div>
                 {/* Footer content */}
@@ -190,7 +189,7 @@ const CreatePassword = () => {
                 >
                   <button
                     type="submit"
-                    disabled={!isValid}
+                    disabled={errors.length === 0 ? false : true}
                     className={`${styles.act_stepNext} act-btn act-btn-primary fs-16 mt-0`}
                   >
                     Continue
