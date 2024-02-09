@@ -56,6 +56,10 @@
         background: var(--primary-blue-400);
         color: var(--white);
     }
+    &:disabled {
+        background: transparent;
+        color: var(--primary-blue-700);
+    }
 }
 
 .act-btn-wauto {

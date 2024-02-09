@@ -82,6 +82,13 @@
     font-size: rem(14px);
   }
 }
+.fs-12 {
+  font-size: rem(10px);
+  line-height: 16px;
+  @include respond(medium) {
+    font-size: rem(12px);
+  }
+}
 
 :is(.fs-40, .fs-24, .fs-20, .fs-18, .fs-16) {
   line-height: 140%;

@@ -1,6 +1,6 @@
 // components/dashboard/SideNavigation.js
 import React, { useEffect, useState } from 'react'
-import Link from 'next/link'
+// import Link from 'next/link'
 import Image from 'next/image'
 import { useRouter } from 'next/router'
 import styles from '../SideNavigation/sidenavigation.module.scss'
@@ -14,8 +14,8 @@ import backarrowIcon from '../../../../public/images/svg/dashboard/double-arrow.
 const dashboardPages = [
   { icon: dashboardIcon, name: 'Dashboard', slug: 'dashboard' },
   { icon: insightsIcon, name: 'Insights', slug: 'insights' },
-  { icon: portfolioIcon, name: 'Portfolio', slug: 'portfolio' },
   { icon: newsIcon, name: 'News', slug: 'news' },
+  { icon: portfolioIcon, name: 'Portfolio', slug: 'portfolio' },
   { icon: jobsIcon, name: 'Jobs', slug: 'jobs' },
 ]
 
@@ -33,6 +33,7 @@ const SideNavigation = () => {
     } else {
       document.body.classList.remove('act-sidebar-enable');
     }
+
     return () => {
       document.body.classList.remove('act-sidebar-enable');
     };
@@ -54,14 +55,13 @@ const SideNavigation = () => {
               }`}
               key={page.slug}
             >
-              <Link
-                className={styles.sidemenulink}
-                href={`/dashboard/[slug]`}
-                as={`/dashboard/${page.slug}`}
+              <div
+                className={`${styles.sidemenulink} fs-18`}
+                onClick={() => router.push(`/dashboard/${page.slug}`)}
               >
                 <Image src={page.icon} alt="icon" />
                 <span>{page.name}</span>
-              </Link>
+              </div>
             </li>
           ))}
         </ul>
