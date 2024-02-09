@@ -1,0 +1,39 @@
+import React from 'react'
+import styles from '../../Onboarding/Common/Onboarding.module.scss'
+import RangeSliderComponent from '../Common/RangeSliderComponent'
+import StepComponent from '../Common/StepComponent'
+import ComingSoon from '../../../public/images/coming-soon.png'
+import Image from 'next/image'
+
+const ComingSoonScreenSlider = ({ data }: any) => {
+  const rcsliderOptions = data?.onboardingOption || []
+
+  const rcOption = rcsliderOptions[0]
+
+  const [sliderValue, setSliderValue] = React.useState<any>(0)
+
+  const handleSliderChange = (value: number | number[]) => {
+    setSliderValue(value as [number, number])
+  }
+
+  return (
+    <>
+      <div className={`${styles.act_stepsgrid} `}>
+        <div>
+          <StepComponent heading={data?.title} description={data?.subContent} />
+          <RangeSliderComponent
+            min={rcOption.min}
+            max={rcOption.max}
+            value={sliderValue}
+            onChange={handleSliderChange}
+            unit_for_min={rcOption.unit_for_min}
+            unit_for_max={rcOption.unit_for_max}
+          />
+        </div>
+        <Image src={ComingSoon} alt="chart" />
+      </div>
+    </>
+  )
+}
+
+export default ComingSoonScreenSlider

@@ -67,7 +67,6 @@ const CEOPage = (props: VideoTypeProps) => {
           </div>
         )}
 
-        {/* Main step */}
         <Step stepNumber={1} currentStep={currentStep}>
           <Step1 setIsVideoSmall={setIsVideoSmall} data={data[0]} />
         </Step>
