@@ -10,22 +10,36 @@ import Step3 from './Steps/Step3'
 import Step4 from './Steps/Step4'
 import { VideoTypeProps } from '../../Components/Common/commonTypes'
 import Datafetch from '../DataFetching'
+import { saveData } from '../../pages/api/onboarding'
 
 const CEOPage = (props: VideoTypeProps) => {
   const { setIsVideoSmall } = props
 
   const router = useRouter()
+  const tempUserId = router?.query?.uId
   const totalSteps = 4 // Update this based on the total number of steps
   const [currentStep, setCurrentStep] = useState(1)
-
+  const [question, setQuestion] = useState({
+    question_id: '',
+    answer_type: '',
+    answer: '',
+  })
   const handleNextStep = () => {
-    if (currentStep < totalSteps) {
-      setCurrentStep(currentStep + 1)
+    const reqBody = {
+      user_id: tempUserId,
+      ...question,
     }
-    else {
-      // If on the last step, navigate to the registration page
-      router.push('/registration');
-    }
+    saveData(reqBody)
+      .then((res: any) => {
+        console.log('res', res.data)
+        if (currentStep < totalSteps) {
+          setCurrentStep(currentStep + 1)
+        } else {
+          // If on the last step, navigate to the registration page
+          router.push('/registration')
+        }
+      })
+      .catch((error) => console.log('error', error))
   }
 
   const handlePrevStep = () => {
@@ -37,7 +51,12 @@ const CEOPage = (props: VideoTypeProps) => {
   }
 
   const { data } = Datafetch('ceo')
+  console.log(data, 'datadata')
 
+  const handleChangeQut = (quesData: any) => {
+    setQuestion(quesData)
+  }
+  console.log(question, 'questionquestion')
   return (
     <div
       className={`${styles.act_onboardContent} ${styles.act_onboardContent__steps} position-relative`}
@@ -68,19 +87,27 @@ const CEOPage = (props: VideoTypeProps) => {
         )}
 
         <Step stepNumber={1} currentStep={currentStep}>
-          <Step1 setIsVideoSmall={setIsVideoSmall} data={data[0]} />
+          <Step1
+            setIsVideoSmall={setIsVideoSmall}
+            data={data[0]}
+            handleChangeQut={handleChangeQut}
+          />
         </Step>
 
         <Step stepNumber={2} currentStep={currentStep}>
-          <Step2 setIsVideoSmall={setIsVideoSmall} data={data[1]} />
+          <Step2
+            setIsVideoSmall={setIsVideoSmall}
+            data={data[1]}
+            handleChangeQut={handleChangeQut}
+          />
         </Step>
 
         <Step stepNumber={3} currentStep={currentStep}>
-          <Step3 data={data[2]} />
+          <Step3 data={data[2]} handleChangeQut={handleChangeQut} />
         </Step>
 
         <Step stepNumber={4} currentStep={currentStep}>
-          <Step4 data={data[3]} />
+          <Step4 data={data[3]} handleChangeQut={handleChangeQut} />
         </Step>
       </div>
       <div className={styles.act_stepsFooter}>

@@ -5,9 +5,8 @@ import SpeedoMeter from '../../../Components/Common/SpeedMeter'
 import styles from '../../Common/Onboarding.module.scss'
 import RangeSlider from '../../../Components/Common/rangeInput'
 
-
 const CStep3 = (props: any) => {
-  const { setIsVideoSmall, data } = props
+  const { setIsVideoSmall, data, handleChangeQut } = props
 
   const rcsliderOptions = data?.onboardingOption
 
@@ -29,6 +28,14 @@ const CStep3 = (props: any) => {
     setSelectedOption(option.label)
     setSelectedRange(option)
   }
+  React.useEffect(() => {
+    const qutParam = {
+      question_id: data?.postID || 1,
+      answer_type: 'cLRevenue',
+      answer: sliderValue,
+    }
+    handleChangeQut(qutParam)
+  }, [sliderValue])
 
   return (
     <div className={`${styles.act_stepsgrid} `}>
