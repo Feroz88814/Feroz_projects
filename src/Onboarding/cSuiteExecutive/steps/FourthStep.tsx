@@ -5,7 +5,7 @@ import styles from '../../Common/Onboarding.module.scss'
 import RangeSlider from '../../../Components/Common/rangeInput'
 import { formatNumber } from '../../../Components/Common/Methods'
 
-const FourthStep = ({ data }: any) => {
+const FourthStep = ({ data, handleChangeQut }: any) => {
   const rcsliderOptions = data?.onboardingOption
 
   const [selectedOption, setSelectedOption] = useState(rcsliderOptions[0].label)
@@ -22,6 +22,14 @@ const FourthStep = ({ data }: any) => {
     setSelectedOption(option.label)
     setSelectedRange(option)
   }
+  React.useEffect(() => {
+    const qutParam = {
+      question_id: data?.postID || 2,
+      answer_type: 'cEmployees',
+      answer: sliderValue,
+    }
+    handleChangeQut(qutParam)
+  }, [sliderValue])
 
   return (
     <div className={`${styles.act_stepsgrid} act-rangesliderinfo`}>
@@ -58,12 +66,13 @@ const FourthStep = ({ data }: any) => {
             max={parseInt(selectedRange.max)}
             value={sliderValue}
             onChange={handleSliderChange}
-            unit=''
+            unit=""
           />
 
           <div className="d-flex justify-content-between mt-1">
             <span>
-              {formatNumber(parseInt(selectedRange.min))} {selectedRange.unit_for_min}{' '}
+              {formatNumber(parseInt(selectedRange.min))}{' '}
+              {selectedRange.unit_for_min}{' '}
             </span>
             <span>
               {formatNumber(parseInt(selectedRange.max))} {selectedRange.unit}
