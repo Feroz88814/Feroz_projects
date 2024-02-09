@@ -2,6 +2,7 @@
   --max-width: 1280px;
   --Epilogue-font: 'Epilogue' !important;
   --global: #04102b;
+  --primary-blue-700: #04102B;
   --primary-blue-600: #112c61;
   --primary-blue-400: #336cdc;
   --primary-blue-200: #AABAF6;
@@ -34,12 +35,14 @@
   ) !important;
 
   --bg-gradient: linear-gradient(88deg, #ff4443 0%, #a36bff 98.4%);
+  --bg-gradient-info: linear-gradient(88deg, #214B9C 100%, #214B9C 100%);
   --fw-400: 400 !important;
   --fw-500: 500 !important;
   --fw-600: 600 !important;
 
   --bg-gray100: #fafafa;
   --btn-border: 1px solid #112c61;
+  --border-gray100: #E4E4E5;
 
   --bs-brrd-8: 8px !important;
   --bs-brrd-12: 12px !important;
@@ -51,6 +54,10 @@
   --spacing4: -4px;
 
   --form-error: #E00201;
+
+  --leftbar-width: 245px;
+  --leftbar-width-md: 160px;
+  --leftbar-width-sm: 100px;
 }
 
 // Transtion

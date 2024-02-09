@@ -1,0 +1,29 @@
+@import "../../../styles/0-base/functions";
+
+.headersticky {
+    position: sticky;
+    background: var(--ct-topbar-bg);
+    top: 0;
+    transition: all .25s ease-in-out;
+    z-index: 10;
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border-gray100);
+    margin-bottom: rem(20px);
+    margin-left: var(--leftbar-width-sm);
+}
+
+
+.act-navbarcustom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 1rem;
+    padding-inline: 2rem;
+    &__right {
+        display: flex;
+        gap: 20px;
+    }
+    &__link {
+        text-decoration: none;
+    }
+}

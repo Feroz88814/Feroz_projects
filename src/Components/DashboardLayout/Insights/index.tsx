@@ -1,16 +1,16 @@
-// components/dashboard/Insights.js
-import React from 'react';
-import DashboardLayout from './DashboardLayout';
+import React from 'react'
+import DashboardLayout from '../DashboardLayout'
 
 const Insights = () => {
+  console.log('Rendering Insights')
   return (
-    <DashboardLayout>
-      <div>
+    <div>
+      <DashboardLayout>
+        {/* Add your Insights content */}
         <h2>Insights Content</h2>
-        {/* Add your insights content here */}
-      </div>
-    </DashboardLayout>
-  );
-};
+      </DashboardLayout>
+    </div>
+  )
+}
 
-export default Insights;
+export default Insights

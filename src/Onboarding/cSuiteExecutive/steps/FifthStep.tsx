@@ -16,7 +16,7 @@ const Step4 = ({data}:any) => {
   }
 
   return (
-    <div className={`${styles.act_stepsgrid} act-rangesliderinfo`}>
+    <div className={`${styles.act_stepsgrid} `}>
       <div>
         <StepComponent heading={data?.title} />
         <div className="mt-md-5 pt-2">

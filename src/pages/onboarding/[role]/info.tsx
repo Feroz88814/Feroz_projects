@@ -5,8 +5,7 @@ import RightSideContent from '../../../Onboarding/info/rightSide/RightSideConten
 import { useRemoveBodyBorder } from '../../../Components/Common/Methods'
 
 const Info = () => {
-  // const router=useRouter()
-  // console.log('raj',router.query)
+
   const [isVideoSmall, setIsVideoSmall] = React.useState(true)
 
   //removing border

@@ -1,16 +1,16 @@
-// components/dashboard/News.js
-import React from 'react';
-import DashboardLayout from './DashboardLayout';
+import React from 'react'
+import DashboardLayout from '../DashboardLayout'
 
 const News = () => {
+  console.log('Rendering Insights')
   return (
-    <DashboardLayout>
-      <div>
+    <div>
+      <DashboardLayout>
+        {/* Add your Insights content */}
         <h2>News Content</h2>
-        {/* Add your news content here */}
-      </div>
-    </DashboardLayout>
-  );
-};
+      </DashboardLayout>
+    </div>
+  )
+}
 
-export default News;
+export default News
