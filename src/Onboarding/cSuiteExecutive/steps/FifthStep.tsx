@@ -9,10 +9,10 @@ const Step4 = ({ data, handleChangeQut }: any) => {
 
   const rcOption = rcsliderOptions[0]
 
-  const [sliderValue, setSliderValue] = useState<[number, number]>([0, 2])
+  const [sliderValue, setSliderValue] = useState<any>(rcOption.min)
 
-  const handleSliderChange = (value: number | number[]) => {
-    setSliderValue(value as [number, number])
+  const handleSliderChange = (value: any) => {
+    setSliderValue(value)
   }
   React.useEffect(() => {
     const qutParam = {
@@ -22,7 +22,6 @@ const Step4 = ({ data, handleChangeQut }: any) => {
     }
     handleChangeQut(qutParam)
   }, [sliderValue])
-
   return (
     <div className={`${styles.act_stepsgrid} `}>
       <div>

@@ -10,23 +10,24 @@ const FourthStep = ({ data, handleChangeQut }: any) => {
 
   const [selectedOption, setSelectedOption] = useState(rcsliderOptions[0].label)
 
-  const [sliderValue, setSliderValue] = useState<[number, number]>([0, 100])
+  const [sliderValue, setSliderValue] = useState<any>(rcsliderOptions[0].min)
 
   const [selectedRange, setSelectedRange] = useState(rcsliderOptions[0])
 
-  const handleSliderChange = (value: number | number[]) => {
-    setSliderValue(value as [number, number])
+  const handleSliderChange = (value: any) => {
+    setSliderValue(value)
   }
 
   const handleOptionClick = (option: any) => {
     setSelectedOption(option.label)
     setSelectedRange(option)
+    setSliderValue(option.min)
   }
   React.useEffect(() => {
     const qutParam = {
       question_id: data?.postID || 2,
       answer_type: 'cEmployees',
-      answer: sliderValue,
+      answer: Number(sliderValue),
     }
     handleChangeQut(qutParam)
   }, [sliderValue])
@@ -52,7 +53,6 @@ const FourthStep = ({ data, handleChangeQut }: any) => {
                 checked={selectedOption === option.label}
                 onChange={() => {
                   handleOptionClick(option)
-                  setSliderValue(0 as any)
                 }}
               />
               {option.label}

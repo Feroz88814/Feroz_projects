@@ -19,27 +19,33 @@ const CEOPage = (props: VideoTypeProps) => {
   const tempUserId = router?.query?.uId
   const totalSteps = 4 // Update this based on the total number of steps
   const [currentStep, setCurrentStep] = useState(1)
+  const [showError, setshowError] = useState<any>()
   const [question, setQuestion] = useState({
     question_id: '',
     answer_type: '',
     answer: '',
   })
   const handleNextStep = () => {
-    const reqBody = {
-      user_id: tempUserId,
-      ...question,
+    if (question.answer && typeof question.answer !== 'object') {
+      const reqBody = {
+        user_id: tempUserId,
+        ...question,
+      }
+
+      saveData(reqBody)
+        .then((res: any) => {
+          console.log('res', res.data)
+          if (currentStep < totalSteps) {
+            setCurrentStep(currentStep + 1)
+          } else {
+            // If on the last step, navigate to the registration page
+            router.push('/registration')
+          }
+        })
+        .catch((error) => console.log('error', error))
+    } else {
+      setshowError('This field is required')
     }
-    saveData(reqBody)
-      .then((res: any) => {
-        console.log('res', res.data)
-        if (currentStep < totalSteps) {
-          setCurrentStep(currentStep + 1)
-        } else {
-          // If on the last step, navigate to the registration page
-          router.push('/registration')
-        }
-      })
-      .catch((error) => console.log('error', error))
   }
 
   const handlePrevStep = () => {
@@ -51,10 +57,10 @@ const CEOPage = (props: VideoTypeProps) => {
   }
 
   const { data } = Datafetch('ceo')
-  console.log(data, 'datadata')
 
   const handleChangeQut = (quesData: any) => {
     setQuestion(quesData)
+    setshowError('')
   }
   console.log(question, 'questionquestion')
   return (
@@ -109,6 +115,11 @@ const CEOPage = (props: VideoTypeProps) => {
         <Step stepNumber={4} currentStep={currentStep}>
           <Step4 data={data[3]} handleChangeQut={handleChangeQut} />
         </Step>
+        {showError && (
+          <div style={{ color: 'red', marginTop: '-2rem' }}>
+            <div>{showError}</div>
+          </div>
+        )}
       </div>
       <div className={styles.act_stepsFooter}>
         <button

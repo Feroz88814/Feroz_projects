@@ -18,21 +18,27 @@ const CStep3 = (props: any) => {
 
   const [selectedRange, setSelectedRange] = useState(rcsliderOptions[0])
 
-  const [sliderValue, setSliderValue] = useState<[number, number]>([0, 100])
+  const [sliderValue, setSliderValue] = useState<any>(rcsliderOptions[0].min)
+  const [activeUnit, setActiveUnit] = useState<any>(
+    rcsliderOptions[0].unit_for_min,
+  )
 
   const handleSliderChange = (value: number | number[]) => {
-    setSliderValue(value as [number, number])
+    setSliderValue(value)
   }
 
   const handleOptionClick = (option: any) => {
     setSelectedOption(option.label)
     setSelectedRange(option)
+    setActiveUnit(option.unit_for_min)
   }
   React.useEffect(() => {
+    const convertValue =
+      sliderValue + (activeUnit === 'Mn' ? '000000' : '000000000')
     const qutParam = {
       question_id: data?.postID || 1,
       answer_type: 'cLRevenue',
-      answer: sliderValue,
+      answer: Number(convertValue),
     }
     handleChangeQut(qutParam)
   }, [sliderValue])
