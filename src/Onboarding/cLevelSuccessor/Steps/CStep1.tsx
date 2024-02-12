@@ -3,7 +3,7 @@ import StepComponent from '../../Common/StepComponent'
 import { CustomDropdown } from '../../../Components/customDropdown'
 
 const CStep1 = (props: any) => {
-  const { setIsVideoSmall, data, manager, setManager } = props
+  const { setIsVideoSmall, data, manager, setManager, handleChangeQut } = props
 
   const options = data?.onboardingOption[0]?.onboading_dropdown?.map(
     (el: any) => ({ value: el.items, label: el.items }),
@@ -13,7 +13,15 @@ const CStep1 = (props: any) => {
     setIsVideoSmall(false)
   }, [setIsVideoSmall])
 
-  
+  React.useEffect(() => {
+    const qutParam = {
+      question_id: data?.postID || 1,
+      answer_type: 'myManager',
+      answer: manager?.[0]?.value,
+    }
+    handleChangeQut(qutParam)
+  }, [manager])
+
   return (
     <div>
       <StepComponent heading={data?.title || 'Loading...'} />
