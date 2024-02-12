@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react'
 import * as Yup from 'yup'
 import { useRouter } from 'next/router'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
-import styles from '../../Onboarding/Common/Onboarding.module.scss'
+// import styles from '../../Onboarding/Common/Onboarding.module.scss'
 
 import Link from 'next/link'
 import StepComponent from '../../Onboarding/Common/StepComponent'

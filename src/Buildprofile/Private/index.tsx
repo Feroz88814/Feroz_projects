@@ -15,15 +15,14 @@ import Step5 from '../../Buildprofile/Steps/step5'
 import Step6 from '../../Buildprofile/Steps/step6'
 import Step7 from '../../Buildprofile/Steps/step7'
 import ThanksPage from '../../Buildprofile/Steps/thankspage'
-import { VideoTypeProps } from '../../Components/Common/commonTypes'
-import Datafetch from '../../Onboarding/DataFetching'
+import Datafetch from '../../Buildprofile/DataFetching'
 import Image from 'next/image'
 import ThanksImage from '../../../public/images/Companies/thanks.png'
 import Registration from '../commonpages/registration'
 import VerifyOTP from '../commonpages/verifyotp'
 import VerifyEmail from '../commonpages/verifyemail'
-const PrivatePage = (props: VideoTypeProps) => {
-  const { setIsVideoSmall } = props
+const PrivatePage = () => {
+  // const { setIsVideoSmall } = props
 
   const router = useRouter()
   const totalSteps = 13 // Update this based on the total number of steps
@@ -46,7 +45,8 @@ const PrivatePage = (props: VideoTypeProps) => {
     }
   }
 
-  //   const { data } = Datafetch('ceo')
+  const { data } = Datafetch('private')
+  console.log('--private--', data)
 
   return (
     <div

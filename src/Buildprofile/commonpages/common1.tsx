@@ -1,26 +1,12 @@
-import React, { useEffect } from 'react'
+// import React, { useEffect } from 'react'
 
 import { ErrorMessage, Field, Form, Formik } from 'formik'
+import { useRemoveBodyBorder } from '../../Components/Common/Methods'
 
-const Commonpage = () => {
-  useEffect(() => {
-    const body = document.body
-    if (body) {
-      body.classList.add('removeframeborder')
-      return () => {
-        body.classList.remove('removeframeborder')
-      }
-    }
-  }, [])
-
-  // const handleContinue = (values: RegistrationFormValues) => {
-  //   console.log('Handling continue for step:', currentStep)
-  //   console.log('Form values:', values)
-  //   if (currentStep < totalSteps) {
-  //     setCurrentStep(currentStep + 1)
-  //   }
-  // }
-
+const Commonpage = (props: any) => {
+  const { data } = props
+  useRemoveBodyBorder()
+  console.log('--common--', data)
   return (
     <div>
       <Formik

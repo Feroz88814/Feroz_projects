@@ -1,16 +1,8 @@
 import React, { useState, useEffect } from 'react'
-import * as Yup from 'yup'
-import { useRouter } from 'next/router'
-import { ErrorMessage, Field, Form, Formik } from 'formik'
+
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
-import Leftvideo from '../../../Onboarding/Common/leftVideo'
-import Link from 'next/link'
 
 import RangeSlider from '../../Components/Common/rangeInput'
-interface RegistrationFormValues {
-  email: string
-  labelTexts: string[]
-}
 
 const Step1 = () => {
   const data = [
@@ -63,7 +55,12 @@ const Step1 = () => {
     <div>
       <>
         <div>
-          <h2>Your company's annual revenue is:</h2>
+          <h1
+            className={`${styles.act_stepsContent_heading} fw-semibold fs-32`}
+          >
+            {' '}
+            Your company's annual revenue is:
+          </h1>
           <div className={`${styles.act_radiogroup} align-items-md-start`}>
             {rcsliderOptions.map((option: any) => (
               <label
