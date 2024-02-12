@@ -47,10 +47,6 @@ const PublicPage = (props: VideoTypeProps) => {
     }
   }
 
-  const { data } = Datafetch('public')
-
-  console.log('--51--', data)
-
   return (
     <div
       className={`${styles.act_onboardContent} ${styles.act_onboardContent__steps} position-relative`}
@@ -90,8 +86,8 @@ const PublicPage = (props: VideoTypeProps) => {
         ) : (
           ''
         )}
-        {currentStep === 1 && <Commonpage data={data[0]} />}
-        {currentStep === 2 && <Commonpage2 data={data[1]} />}
+        {currentStep === 1 && <Commonpage />}
+        {currentStep === 2 && <Commonpage2 />}
         {currentStep === 3 && <Commonpage3 />}
         {currentStep === 4 && <Registration />}
         {currentStep === 5 && <VerifyOTP />}
