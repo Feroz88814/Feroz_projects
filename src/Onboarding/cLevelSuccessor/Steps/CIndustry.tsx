@@ -4,7 +4,7 @@ import StepComponent from '../../Common/StepComponent'
 import { CustomDropdown } from '../../../Components/customDropdown'
 
 const CIndustry = (props: any) => {
-  const { setIsVideoSmall, data } = props
+  const { setIsVideoSmall, data, handleChangeQut } = props
 
   React.useEffect(() => {
     setIsVideoSmall(false)
@@ -14,7 +14,15 @@ const CIndustry = (props: any) => {
     (el: any) => ({ value: el.items, label: el.items }),
   )
 
-  const [industry, setIndustry] = React.useState()
+  const [industry, setIndustry] = React.useState<any>()
+  React.useEffect(() => {
+    const qutParam = {
+      question_id: data?.postID || 1,
+      answer_type: 'cLIndustry',
+      answer: industry?.[0]?.value,
+    }
+    handleChangeQut(qutParam)
+  }, [industry])
 
   return (
     <div>
