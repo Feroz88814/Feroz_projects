@@ -45,9 +45,6 @@ const PrivatePage = () => {
     }
   }
 
-  const { data } = Datafetch('private')
-  console.log('--private--', data)
-
   return (
     <div
       className={`${styles.act_onboardContent} ${styles.act_onboardContent__steps} position-relative`}
