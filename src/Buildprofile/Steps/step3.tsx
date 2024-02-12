@@ -33,7 +33,7 @@ const Step3 = () => {
   const [text, setText] = useState('')
   const maxCharacters = 100
 
-  const handleChange = (event: ChangeEvent<HTMLTextAreaElement>) => {
+  const handleChange = (event: any) => {
     const newText = event.target.value
     if (newText.length <= maxCharacters) {
       setText(newText)
