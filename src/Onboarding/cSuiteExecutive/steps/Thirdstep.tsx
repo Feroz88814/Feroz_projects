@@ -18,27 +18,33 @@ const ThirdStep = (props: any) => {
 
   const [selectedRange, setSelectedRange] = useState(rcsliderOptions[0])
 
-  const [sliderValue, setSliderValue] = useState<[number, number]>([0, 100])
+  const [sliderValue, setSliderValue] = useState<any>(rcsliderOptions[0].min)
+  const [activeUnit, setActiveUnit] = useState<any>(
+    rcsliderOptions[0].unit_for_min,
+  )
 
-  const handleSliderChange = (value: number | number[]) => {
-    setSliderValue(value as [number, number])
+  const handleSliderChange = (value: any) => {
+    setSliderValue(value)
   }
 
   const handleOptionClick = (option: any) => {
     setSelectedOption(option.label)
     setSelectedRange(option)
+    setActiveUnit(option.unit_for_min)
+    setSliderValue(option.min)
   }
 
   React.useEffect(() => {
+    const convertValue =
+      sliderValue + (activeUnit === 'Mn' ? '000000' : '000000000')
     const qutParam = {
       question_id: data?.postID || 2,
       answer_type: 'Crevenue',
-      answer: sliderValue,
+      answer: Number(convertValue),
     }
     handleChangeQut(qutParam)
   }, [sliderValue])
 
-  console.log(sliderValue, 'selectedRange')
   return (
     <div className={`${styles.act_stepsgrid} act-rangesliderinfo`}>
       <div>
@@ -61,7 +67,6 @@ const ThirdStep = (props: any) => {
                 checked={selectedOption === option.label}
                 onChange={() => {
                   handleOptionClick(option)
-                  setSliderValue(0 as any)
                 }}
               />
               {option.label}
