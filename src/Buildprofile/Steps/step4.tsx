@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import RangeSlider from '../../Components/Common/rangeInput'
-
+import styles2 from '../../Onboarding/Common/StepComponent/StepsComponent.module.scss'
 const Step4 = () => {
   const data = [
     {
@@ -53,9 +53,11 @@ const Step4 = () => {
     <div>
       <>
         <div>
-          <h2>
+          <h1
+            className={`${styles2.act_stepsContent_heading} fw-semibold fs-32`}
+          >
             Number of employees in your <br /> company:
-          </h2>
+          </h1>
           <div className={`${styles.act_radiogroup} align-items-md-start`}>
             {rcsliderOptions.map((option: any) => (
               <label

@@ -16,12 +16,13 @@ import Step6 from '../../Buildprofile/Steps/step6'
 import Step7 from '../../Buildprofile/Steps/step7'
 import ThanksPage from '../../Buildprofile/Steps/thankspage'
 import { VideoTypeProps } from '../../Components/Common/commonTypes'
-import Datafetch from '../../Onboarding/DataFetching'
+import Datafetch from '../../Buildprofile/DataFetching'
 import Image from 'next/image'
 import ThanksImage from '../../../public/images/Companies/thanks.png'
 import Registration from '../commonpages/registration'
 import VerifyOTP from '../commonpages/verifyotp'
 import VerifyEmail from '../commonpages/verifyemail'
+
 const PublicPage = (props: VideoTypeProps) => {
   const { setIsVideoSmall } = props
 
@@ -46,7 +47,9 @@ const PublicPage = (props: VideoTypeProps) => {
     }
   }
 
-  const { data } = Datafetch('ceo')
+  const { data } = Datafetch('public')
+
+  console.log('--51--', data)
 
   return (
     <div
@@ -87,8 +90,8 @@ const PublicPage = (props: VideoTypeProps) => {
         ) : (
           ''
         )}
-        {currentStep === 1 && <Commonpage />}
-        {currentStep === 2 && <Commonpage2 data={data[0]} />}
+        {currentStep === 1 && <Commonpage data={data[0]} />}
+        {currentStep === 2 && <Commonpage2 data={data[1]} />}
         {currentStep === 3 && <Commonpage3 />}
         {currentStep === 4 && <Registration />}
         {currentStep === 5 && <VerifyOTP />}

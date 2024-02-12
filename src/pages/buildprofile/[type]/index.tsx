@@ -4,7 +4,6 @@ import { useRouter } from 'next/router'
 import styles from '../../../Onboarding/Common/Onboarding.module.scss'
 import PublicPage from '../../../Buildprofile/Public'
 import PrivatePage from '../../../Buildprofile/Private'
-import CsuiteExecutive from '../../../Onboarding/cSuiteExecutive'
 import Leftvideo from '../../../Onboarding/Common/leftVideo'
 import { useRemoveBodyBorder } from '../../../Components/Common/Methods'
 

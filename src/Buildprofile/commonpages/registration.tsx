@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from 'react'
+import React, { useEffect } from 'react'
 import * as Yup from 'yup'
-import { useRouter } from 'next/router'
+
 import { ErrorMessage, Field, Form, Formik } from 'formik'
 import StepComponent from '../../Onboarding/Common/StepComponent'
-import { registerAccount, verifyOTP } from '../../pages/api/onboarding'
+import { registerAccount } from '../../pages/api/onboarding'
 interface RegistrationFormValues {
   otp: any
   email: string
@@ -19,15 +19,15 @@ const Registration = () => {
       }
     }
   }, [])
-  const router = useRouter()
+  // const router = useRouter()
 
-  const [submittedEmail, setSubmittedEmail] = useState('')
-  const [userToken, setUserToken] = useState(null)
+  // const [submittedEmail, setSubmittedEmail] = useState('')
+  // const [userToken, setUserToken] = useState(null)
 
   const handleContinue = (values: RegistrationFormValues) => {
     registerAccount({ email: values.email }).then((res: any) => {
       if (res.data.success) {
-        setUserToken(res.data?.token)
+        // setUserToken(res.data?.token)
       } else {
         console.log(res?.data?.message, 'Error')
       }
