@@ -16,6 +16,7 @@
     transform: translate(-50%, -50%);
     text-align: center;
     min-width: 1200px;
+    z-index: -1;
     h1{
         // opacity: 0;
         span{
@@ -24,4 +25,8 @@
             -webkit-text-fill-color: transparent;
         }
     }
+}
+
+.job_questions{
+    justify-content: center;
 }
