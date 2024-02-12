@@ -1,15 +1,14 @@
 import React from 'react'
-import { base_url } from './api/base';
-import axios from 'axios';
-import Banner from '../Components/Home/Banner';
-import PlatformCeo from '../Components/Companies/PlatformCeo';
-import YourData from '../Components/Home/YourData';
-import FAQ from '../Components/Executive/FAQ';
-import Slider from '../Components/Slider';
-import BuildbestTeam from '../Components/Companies/BuildbestTeam';
+import { base_url } from './api/base'
+import axios from 'axios'
+import Banner from '../Components/Home/Banner'
+import PlatformCeo from '../Components/Companies/PlatformCeo'
+import YourData from '../Components/Home/YourData'
+import FAQ from '../Components/Executive/FAQ'
+import Slider from '../Components/Slider'
+import BuildbestTeam from '../Components/Companies/BuildbestTeam'
 
 const Companies = ({ data, error }: any) => {
-
   console.log('raj', data, error)
   return (
     <>
@@ -20,17 +19,22 @@ const Companies = ({ data, error }: any) => {
         bannerDescription={data.banner.subText}
         buttonText={data?.banner?.cta.company.text}
         buttonText2={data?.banner?.cta.acquire.text}
+        buttonURL="/buildcompany"
       />
-      <PlatformCeo 
-        heading={data.intro.heading}
-        subText={data.intro.content} 
+      <PlatformCeo heading={data.intro.heading} subText={data.intro.content} />
+      <BuildbestTeam
+        heading={data.dashboard.heading}
+        buttonText={data.dashboard.cta.company.text}
+        buttonText2={data.dashboard.cta.acquire.text}
       />
-      <BuildbestTeam  heading={data.dashboard.heading} buttonText={data.dashboard.cta.company.text} buttonText2={data.dashboard.cta.acquire.text} />
 
-       <YourData heading={data.hero.heading} subText={data.hero.content}/>
-       
-       <Slider sliderHeading={data.industryPersp.heading} cards={data.industryPersp.cards} />
-       <FAQ
+      <YourData heading={data.hero.heading} subText={data.hero.content} />
+
+      <Slider
+        sliderHeading={data.industryPersp.heading}
+        cards={data.industryPersp.cards}
+      />
+      <FAQ
         faqTitle={data.faq.heading}
         faqSubText={data.faq.subText}
         faqs={data.faq.posts}
@@ -40,7 +44,6 @@ const Companies = ({ data, error }: any) => {
 }
 
 export default Companies
-
 
 export async function getServerSideProps() {
   try {
