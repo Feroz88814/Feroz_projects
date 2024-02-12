@@ -10,17 +10,19 @@ const Step3 = ({ data, handleChangeQut }: any) => {
 
   const [selectedOption, setSelectedOption] = useState(rcsliderOptions[0].label)
 
-  const [sliderValue, setSliderValue] = useState<[number, number]>([0, 100])
-
   const [selectedRange, setSelectedRange] = useState(rcsliderOptions[0])
+  const [sliderValue, setSliderValue] = useState<any>(
+    Number(rcsliderOptions[0].min),
+  )
 
   const handleSliderChange = (value: number | number[]) => {
-    setSliderValue(value as [number, number])
+    setSliderValue(value)
   }
 
   const handleOptionClick = (option: any) => {
     setSelectedOption(option.label)
     setSelectedRange(option)
+    setSliderValue(Number(option.min))
   }
   React.useEffect(() => {
     const qutParam = {
@@ -52,7 +54,6 @@ const Step3 = ({ data, handleChangeQut }: any) => {
                 checked={selectedOption === option.label}
                 onChange={() => {
                   handleOptionClick(option)
-                  setSliderValue(0 as any)
                 }}
               />
               {option.label}

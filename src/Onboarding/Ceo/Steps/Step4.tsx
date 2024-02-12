@@ -9,17 +9,17 @@ const Step4 = ({ data, handleChangeQut }: any) => {
 
   const rcOption = rcsliderOptions[0]
 
-  const [sliderValue, setSliderValue] = useState<[number, number]>([0, 2])
+  const [sliderValue, setSliderValue] = useState<any>(Number(rcOption.min))
 
   const handleSliderChange = (value: number | number[]) => {
-    setSliderValue(value as [number, number])
+    setSliderValue(value)
   }
 
   React.useEffect(() => {
     const qutParam = {
       question_id: data?.postID || 5,
       answer_type: 'noofyears',
-      answer: sliderValue,
+      answer: Number(sliderValue),
     }
     handleChangeQut(qutParam)
   }, [sliderValue])
