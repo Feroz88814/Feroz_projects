@@ -1,13 +1,13 @@
 // LoginForm.js
-import React, {useState} from 'react'
+import React, { useState } from 'react'
 import { Formik, Form, Field, ErrorMessage } from 'formik'
 import * as Yup from 'yup'
-import styles from './Login.module.scss'
+import styles from '../login/Login.module.scss'
 import StepComponent from '../../Onboarding/Common/StepComponent'
 
 const LoginForm = () => {
-  const [inputValue, setInputValue] = useState('');
-  const [dummyText, setDummyText] = useState('');
+  const [inputValue, setInputValue] = useState('')
+  const [dummyText, setDummyText] = useState('')
   const initialValues = {
     email: '',
     password: '',
@@ -20,13 +20,12 @@ const LoginForm = () => {
     password: Yup.string().required('Incorrect Password'),
   })
 
-
   const handleInputChange = (event) => {
-    const newValue = event.target.value;
-    setInputValue(newValue);
-    const newDummyText = Array(newValue.length).fill('*').join('');
-    setDummyText(newDummyText);
-  };
+    const newValue = event.target.value
+    setInputValue(newValue)
+    const newDummyText = Array(newValue.length).fill('*').join('')
+    setDummyText(newDummyText)
+  }
 
   const onSubmit = (values) => {
     // Handle login logic here
@@ -41,7 +40,9 @@ const LoginForm = () => {
     >
       <Form className={`${styles['act-login-wrap']}`}>
         <div className={styles.act_formconatiner}>
-          <h1 className='fs-26 fw-semibold act-textgradient--slide d-inline-block mb-3 mb-md-4 pb-md-3'>Welcome back!</h1>
+          <h1 className="fs-26 fw-semibold act-textgradient--slide d-inline-block mb-3 mb-md-4 pb-md-3">
+            Welcome back!
+          </h1>
           <StepComponent heading="Login to access your personalized Dashboard" />
           <div className={styles.act_fieldsgroup}>
             <div className="form-floating form-group act-bgtransparent my-3">

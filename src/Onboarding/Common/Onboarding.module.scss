@@ -97,6 +97,15 @@
   }
 }
 
+.act_btn_group {
+  position: absolute;
+  bottom: 100px;
+}
+.login_text_grp {
+  display: flex;
+  margin-top: 50px;
+  color: rgba(46, 46, 50, 1);
+}
 .act_onboardtitle {
   display: inline-block;
   margin-top: rem(15px);
@@ -198,7 +207,13 @@
     }
   }
 }
+.company_box_area::placeholder {
+  position: absolute;
+  top: '50%';
+  left: 15px; /* Adjust the left position to move the placeholder horizontally */
 
+  color: rgba(78, 78, 84, 1); /* Placeholder color */
+}
 .stepper_label {
   position: absolute;
   width: 100%;
@@ -209,7 +224,7 @@
     font-size: rem(16px);
     color: #bcbcbe;
     &.active {
-      color: #4E4E54;
+      color: #4e4e54;
     }
   }
 }
