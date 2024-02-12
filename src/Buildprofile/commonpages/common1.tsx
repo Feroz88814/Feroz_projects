@@ -32,7 +32,7 @@ const Commonpage = (props: any) => {
       >
         <Form className="contact_form mt-0 onboardbodyContent mt-md-5">
           <div>
-            <h3>Your company's name is:</h3>
+            <h3>Your company name is:</h3>
             <div className="form-floating form-group act-bgtransparent my-3 me-xl-5 pe-xl-5">
               <Field
                 type="ticket_symbol"
@@ -49,7 +49,7 @@ const Commonpage = (props: any) => {
               <ErrorMessage className="error" name="email" component="div" />
             </div>
 
-            <h3>Your Company's website is:</h3>
+            <h3>Your Company website is:</h3>
             <div className="form-floating form-group act-bgtransparent my-3 me-xl-5 pe-xl-5">
               <Field
                 type="ticket_symbol"

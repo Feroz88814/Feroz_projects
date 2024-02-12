@@ -59,7 +59,7 @@ const Step1 = () => {
             className={`${styles.act_stepsContent_heading} fw-semibold fs-32`}
           >
             {' '}
-            Your company's annual revenue is:
+            Your company annual revenue is:
           </h1>
           <div className={`${styles.act_radiogroup} align-items-md-start`}>
             {rcsliderOptions.map((option: any) => (

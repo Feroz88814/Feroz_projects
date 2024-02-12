@@ -16,6 +16,7 @@ const Step2 = () => {
   ]
 
   const [selectedRange, setSelectedRange] = useState(rcsliderOptions[0])
+  console.log(setSelectedRange)
   const [sliderValue, setSliderValue] = useState<[number, number]>([0, 100])
 
   const handleSliderChange = (value: number | number[]) => {
