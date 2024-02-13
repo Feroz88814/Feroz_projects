@@ -44,3 +44,53 @@
     }
   }
 }
+
+// Dashboard tabs 
+
+.act-nav-tablines {
+  border-color: var(--tab-border-color);
+  padding-inline: var(--space-inline) !important;
+  .nav-link {
+    position: relative;
+    border: none;
+    @extend .fs-18;
+    padding-inline:  0;
+    padding-bottom: 1rem;
+    margin-inline-end: rem(40px);
+    color: var(--gray-500);
+    font-weight: var(--fw-500);
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 0;
+      bottom: 0;
+      height: 3px;
+      transition: all .3s ease-in-out;
+      background: var(--bg-linegradient);
+    }
+
+    // active state
+    &:is(:hover, :focus) {
+      border: none;
+      border-radius: 0
+    }
+    &.active {
+      @extend .act-textgradient--sec;
+      font-weight: var(--fw-600);
+      border: none;
+      &::after {
+        width: 100%;
+      }
+    }
+  }
+}
+
+.act-tabswrap {
+  padding-block-start: .5rem !important;
+  .tab-content {
+    padding-block: 1.5rem;
+    padding-inline: 3rem !important;
+  }
+}

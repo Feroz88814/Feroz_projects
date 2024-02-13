@@ -1,0 +1,21 @@
+@import "../../../styles/0-base/functions";
+@import "../../../styles/utilities/text";
+.act_recCard {
+    border: 1px solid red;
+    padding-inline: 1rem;
+    padding-block: 2rem;
+    border-radius: var(--bs-brrd-12);
+    display: flex;
+    gap: rem(40px);
+
+    &_des {
+        @extend .fs-14;
+        @extend .fw-medium;
+        color: var(--gray-500);
+    }
+    &__number {
+        font-size: rem(32px);
+        line-height: 140%;
+        color: var(--primary-blue-700);
+    }
+}

@@ -22,8 +22,6 @@ import Registration from '../commonpages/registration'
 import VerifyOTP from '../commonpages/verifyotp'
 import VerifyEmail from '../commonpages/verifyemail'
 const PrivatePage = () => {
-  // const { setIsVideoSmall } = props
-
   const router = useRouter()
   const totalSteps = 13 // Update this based on the total number of steps
   const [currentStep, setCurrentStep] = useState(1)

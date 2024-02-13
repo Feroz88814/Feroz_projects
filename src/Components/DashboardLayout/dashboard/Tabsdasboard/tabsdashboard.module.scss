@@ -1,0 +1,17 @@
+.act-tabs-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 440px) 1fr;
+    gap: 25px;
+}
+
+.act-cardtab {
+    &-list {
+        display: grid;
+        gap: 20px;
+    }
+    &-content {
+        border: 1px solid var(--tab-border-color);
+        border-radius: var(--bs-brrd-12);
+        padding: 1.2rem;
+    }
+}
