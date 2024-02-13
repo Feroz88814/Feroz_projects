@@ -17,15 +17,15 @@ const RolePage = () => {
   const renderTypeSpecificComponents = () => {
     switch (type) {
       case 'Public':
-        return <PublicPage setIsVideoSmall={setIsVideoSmall} />
+        return <PublicPage />
       case 'Private':
-        return <PrivatePage setIsVideoSmall={setIsVideoSmall} />
+        return <PrivatePage />
 
       default:
         return <p>Invalid type</p>
     }
   }
-  const [isVideoSmall, setIsVideoSmall] = React.useState(false)
+  const [isVideoSmall] = React.useState(false)
   return (
     <div
       className={`${styles.act_gridsplit} ${
