@@ -8,7 +8,7 @@ export const getUserTempToken = async () => {
     )
     return response
   } catch (err: any) {
-    console.log(err, 'something went wrong')
+    return err.response
     //alert('something went wrong')
   }
 }
@@ -21,7 +21,7 @@ export const updateUserType = async (parameter: any) => {
     )
     return response
   } catch (err: any) {
-    console.log(err, 'something went wrong')
+    return err.response
   }
 }
 
@@ -33,7 +33,7 @@ export const saveData = async (params: any) => {
     )
     return response
   } catch (err: any) {
-    console.log(err, 'something went wrong')
+    return err.response
   }
 }
 
@@ -42,7 +42,7 @@ export const registerAccount = async (params: any) => {
     const response = await axios.post(base_url_app + '/user/send-otp', params)
     return response
   } catch (err: any) {
-    console.log(err, 'something went wrong')
+    return err.response
   }
 }
 
@@ -58,15 +58,30 @@ export const verifyOTP = async (params: any) => {
     )
     return response
   } catch (err: any) {
-    console.log(err, 'something went wrong')
+    return err.response
   }
 }
 
+export const resendOTP = async (params: any) => {
+  const config = {
+    headers: { Authorization: `Bearer ${params.token}` },
+  }
+  try {
+    const response = await axios.post(
+      base_url_app + '/user/resend-otp',
+      {},
+      config,
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
 export const createPassword = async (params: any) => {
   try {
     const response = await axios.post(base_url_app + '/token/register', params)
     return response
   } catch (err: any) {
-    console.log(err, 'something went wrong')
+    return err.response
   }
 }

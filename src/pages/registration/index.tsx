@@ -1,4 +1,10 @@
-import React, { useState, useEffect } from 'react'
+import React, {
+  useState,
+  useEffect,
+  useRef,
+  KeyboardEvent,
+  BaseSyntheticEvent,
+} from 'react'
 import * as Yup from 'yup'
 import { useRouter } from 'next/router'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
@@ -6,7 +12,7 @@ import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import Leftvideo from '../../Onboarding/Common/leftVideo'
 import Link from 'next/link'
 import StepComponent from '../../Onboarding/Common/StepComponent'
-import { registerAccount, verifyOTP } from '../api/onboarding'
+import { registerAccount, verifyOTP, resendOTP } from '../api/onboarding'
 
 interface RegistrationFormValues {
   otp: any
@@ -18,6 +24,83 @@ const Registration = () => {
   const [currentStep, setCurrentStep] = useState(1)
   const [submittedEmail, setSubmittedEmail] = useState('')
   const [userToken, setUserToken] = useState(null)
+  //OTP
+  const [arrayValue, setArrayValue] = useState<(string | number)[]>([
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+  ])
+  const [showError, setshowError] = useState(false)
+  const inputRefs = useRef<(HTMLInputElement | null)[]>([])
+
+  React.useEffect(() => {
+    inputRefs.current[0]?.focus()
+  }, [])
+  const onPaste = (e: React.ClipboardEvent, index: number) => {
+    e.preventDefault()
+    const paste = e.clipboardData.getData('text/plain').split('')
+    if (paste.every((item) => !isNaN(Number(item)))) {
+      let newInputValue = [...arrayValue]
+      for (let i = 0; i < paste.length; i++) {
+        if (index + i < arrayValue.length) {
+          newInputValue[index + i] = paste[i]
+        }
+      }
+      setArrayValue(newInputValue)
+    }
+  }
+
+  const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    const keyCode = parseInt(e.key)
+    if (
+      e.key !== 'Backspace' &&
+      e.key !== 'Delete' &&
+      e.key !== 'Tab' &&
+      !(e.metaKey && e.key === 'v') &&
+      !(keyCode >= 0 && keyCode <= 9)
+    ) {
+      e.preventDefault()
+      arrayValue.join('').length === 6
+        ? setshowError(false)
+        : setshowError(true)
+    }
+  }
+
+  const onChange = (e: BaseSyntheticEvent, index: number) => {
+    const input = e.target.value
+
+    if (!isNaN(input)) {
+      setArrayValue((preValue: (string | number)[]) => {
+        const newArray = [...preValue]
+        newArray[index] = input
+        return newArray
+      })
+      if (input !== '' && index < arrayValue.length - 1) {
+        inputRefs.current[index + 1]?.focus()
+      }
+    }
+  }
+
+  const onKeyUp = (e: KeyboardEvent<HTMLInputElement>, index: number) => {
+    if (e.key === 'Backspace' || e.key === 'Delete') {
+      setArrayValue((prevValue: (string | number)[]) => {
+        const newArray = [...prevValue]
+        newArray[index] = ''
+        return newArray
+      })
+      if (index > 0) {
+        inputRefs.current[index - 1]?.focus()
+      }
+    }
+  }
+  // const resetInputs = () => {
+  //   setArrayValue(['', '', '', ''])
+  //   setMaskedValue(['', '', '', ''])
+  //   inputRefs.current[0]?.focus()
+  // }
 
   useEffect(() => {
     const body = document.body
@@ -37,11 +120,11 @@ const Registration = () => {
           setSubmittedEmail(values.email)
           setCurrentStep(2)
         } else {
-          console.log(res?.data?.message, 'Error')
+          alert(`Error: ${res?.data?.message}`)
         }
       })
     } else if (currentStep === 2) {
-      const otpValues = values?.otp
+      const otpValues = arrayValue
       verifyOTP({ token: userToken, otp: otpValues.join('') }).then(
         (res: any) => {
           if (res?.data?.success) {
@@ -53,47 +136,28 @@ const Registration = () => {
               `/registration/createPassword`,
             )
           } else {
-            console.log(res?.data?.message, 'Error')
-            router.push(
-              {
-                pathname: `/registration/createPassword`,
-                query: { email: submittedEmail },
-              },
-              `/registration/createPassword`,
-            )
+            alert(`Error: ${res?.data?.message}`)
           }
         },
       )
-    } else {
-      router.push('/registration/createPassword')
     }
   }
 
-  const handleOtpInput = (
-    e: React.ChangeEvent<HTMLInputElement>,
-    index: number,
-  ) => {
-    const inputValue = e.target.value
-    // formik.setFieldValue(`otp[${index}]`, inputValue);
-
-    // Move to the next input field
-    if (inputValue !== '' && index < 5) {
-      const nextInput = document.getElementById(
-        `otp[${index + 1}]`,
-      ) as HTMLInputElement
-      if (nextInput) {
-        nextInput.focus()
+  const handleResentOTP = () => {
+    setArrayValue(['', '', '', '', '', ''])
+    resendOTP({ token: userToken }).then((res: any) => {
+      if (res.data.success) {
+        alert(`Success: ${res?.data?.message}`)
+      } else {
+        alert(`Error: ${res?.data?.message}`)
       }
-    }
+    })
   }
 
   return (
     <div className={styles.act_gridsplit}>
       <Leftvideo />
-      <div
-        className={`${styles.act_onboardContent} onboardContentbetween`}
-        // onClick={handleBack}
-      >
+      <div className={`${styles.act_onboardContent} onboardContentbetween`}>
         <div className={styles.act_backBtn}>
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -124,21 +188,22 @@ const Registration = () => {
                     )
                     .required('Enter your email address'),
                 })
-              : currentStep === 2
-                ? Yup.object({
-                    otp: Yup.array()
-                      .of(Yup.string().required('Invalid OTP'))
-                      .required('OTP is required'),
-                  })
-                : null
+              : null
           }
-          // onSubmit={handleContinue}
           onSubmit={(values) => {
-            console.log(values)
-            handleContinue(values) // Proceed to the next step
+            if (currentStep !== 2) {
+              handleContinue(values) // Proceed to the next step
+            } else {
+              if (arrayValue.join('').length === 6) {
+                setshowError(false)
+                handleContinue(values) // Proceed to the next step
+              } else {
+                setshowError(true)
+              }
+            }
           }}
         >
-          {({ setFieldValue }) => (
+          {() => (
             <Form className="contact_form mt-0 onboardbodyContent mt-md-5">
               <div className="act-formcontent-group">
                 <StepComponent heading="Secured environment ahead" />
@@ -196,32 +261,36 @@ const Registration = () => {
                       Please enter the codes sent to {submittedEmail}
                     </p>
                     <div className="act-otp-inputgroup my-2">
-                      {Array.from({ length: 6 }).map((_, index) => (
-                        <div key={index}>
-                          <Field
-                            type="number"
+                      {arrayValue.map(
+                        (value: string | number, index: number) => (
+                          <input
+                            key={`index-${index}`}
+                            ref={(el) => el && (inputRefs.current[index] = el)}
+                            inputMode="numeric"
+                            maxLength={1}
+                            name="otp"
+                            type="text"
+                            value={String(value)}
+                            onChange={(e) => onChange(e, index)}
+                            onKeyUp={(e) => onKeyUp(e, index)}
+                            onKeyDown={(e) => onKeyDown(e)}
+                            onPaste={(e) => onPaste(e, index)}
                             className="form-control border-bottom-0 act-otpinput"
-                            name={`otp[${index}]`}
-                            id={`otp[${index}]`}
-                            maxLength="1"
-                            onChange={(
-                              e: React.ChangeEvent<HTMLInputElement>,
-                            ) => {
-                              handleOtpInput(e, index)
-                              setFieldValue(`otp[${index}]`, e.target.value)
-                            }}
+                            autoComplete="off"
+                            accessKey={String(index)}
                           />
-                          <ErrorMessage
-                            className="error"
-                            name={`otp[${index}]`}
-                            component="div"
-                          />
-                        </div>
-                      ))}
+                        ),
+                      )}
                     </div>
+                    {showError && (
+                      <div style={{ color: 'red' }}>
+                        <div>Invalid OTP</div>
+                      </div>
+                    )}
                     <Link
                       className="act-link act-link--pri pt-3 d-inline-block"
                       href={''}
+                      onClick={handleResentOTP}
                     >
                       Resend Code
                     </Link>
