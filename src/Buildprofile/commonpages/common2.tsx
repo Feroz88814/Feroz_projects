@@ -4,7 +4,7 @@ import { CustomDropdown } from '../../Components/customDropdown'
 
 const Commonpage2 = (props: any) => {
   const { data } = props
-  console.log('--private--common2--', data)
+  console.log('--private--raj--', data)
 
   const [industry, setIndustry] = React.useState()
   useEffect(() => {
@@ -24,12 +24,11 @@ const Commonpage2 = (props: any) => {
     <div>
       <div className={styles.act_stepsContent}>
         <h1 className={`${styles.act_stepsContent_heading} fw-semibold fs-32`}>
-          {' '}
-          {data.title}:
+          {data?.title || 'Loading...'}:
         </h1>
 
         <p className={`${styles.act_stepsContent_des} fs-20`}>
-          {data.subContent}
+          {data?.subContent|| 'Loading...'}
         </p>
       </div>
       <div className="form-floating form-group act-bgtransparent my-3 me-xl-5 pe-xl-5">
