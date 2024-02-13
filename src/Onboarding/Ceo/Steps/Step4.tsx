@@ -21,7 +21,7 @@ const Step4 = ({ data, handleChangeQut }: any) => {
       answer_type: 'noofyears',
       answer: Number(sliderValue),
     }
-    handleChangeQut(qutParam)
+    handleChangeQut&& handleChangeQut(qutParam)
   }, [sliderValue])
 
   return (

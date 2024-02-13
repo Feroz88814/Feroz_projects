@@ -1,5 +1,5 @@
 import { useRouter } from 'next/router'
-import React from 'react'
+import React, { useState } from 'react'
 import styles from '../../Common/Onboarding.module.scss'
 import ProgressBar from '../../Common/ProgressBar'
 import Step from '../../Common/StepComponent/step'
@@ -14,10 +14,13 @@ import ComingSoonScreenSlider from '../ComingSoonScreenWithRange'
 import EverLedAnIpo from '../EverLedAnIpo'
 import NetImpact from '../NetImpact'
 import ScreenWithSpeedometer from '../../Ceo/Steps/Step4'
+import ComingSoonWithInput from '../ComingSoonWithInput'
+import CapturedValues from '../CapturedValues'
+import SuccessMsgPage from '../SuccessMsgPage'
 
 const RightSideContent = ({ setIsVideoSmall }: any) => {
   const router = useRouter()
-  const totalSteps = 25
+  const totalSteps = 30
   const [currentStep, setCurrentStep] = React.useState(1)
 
   const handleNextStep = () => {
@@ -36,6 +39,28 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
 
   const [data, setData] = React.useState<any[]>([])
 
+  const [annualCashBonus, setAnnualCashBonus] = React.useState([
+    { individual_perfomance: '' },
+    { company_performance: '' },
+  ])
+
+  const [companyPerformance, setCompanyPerformance] = useState([
+    { profit_growth: '' },
+    { revenue_growth: '' },
+    { other: '' },
+  ])
+
+  const [annualStockGrant, setAnnualStockGrant] = useState([
+    { time_vested_portion: '' },
+    { performance_linked_portion: '' },
+  ])
+
+  const [performanceBasedStock, setPerformanceBasedStock] = useState([
+    { revenue_growth: '' },
+    { TSR_based: '' },
+    { other: '' },
+  ])
+
   React.useEffect(() => {
     axios
       .post(base_url + '/csute-onboarding-eighty', {
@@ -45,14 +70,12 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
       .catch((err) => console.log(err.message))
   }, [])
 
-  console.log('raj', data[27])
   return (
     <div
       className={`${styles.act_onboardContent}
        ${styles.act_onboardContent__steps} position-relative`}
     >
       <ProgressBar totalSteps={totalSteps} currentStep={currentStep} />
-
       <ul
         className={`d-flex justify-content-around
        ${styles.stepper_label}`}
@@ -61,7 +84,6 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
         <li className={currentStep > 4 ? styles.active : ''}>CFO Role</li>
         <li className={currentStep > 17 ? styles.active : ''}>Salary</li>
       </ul>
-
       <div className={`${styles.act_stepscontainer}`}>
         {currentStep > 0 && (
           <div className={styles.act_backBtn} onClick={handlePrevStep}>
@@ -183,32 +205,69 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
             setIsVideoSmall={setIsVideoSmall}
           />
         </Step>
-        {/* need to add 2 more screens */}
-        <Step stepNumber={22 - 2} currentStep={currentStep}>
-          <ScreenWithSpeedometer data={data[20]} />
+        <Step stepNumber={20} currentStep={currentStep}>
+          <ComingSoonWithInput
+            data={data[19]}
+            inputFields={annualCashBonus}
+            setInputFields={setAnnualCashBonus}
+          />
+        </Step>
+        <Step stepNumber={21} currentStep={currentStep}>
+          <ComingSoonWithInput
+            data={data[20]}
+            inputFields={companyPerformance}
+            setInputFields={setCompanyPerformance}
+          />
+        </Step>
+        <Step stepNumber={22} currentStep={currentStep}>
+          <ScreenWithSpeedometer data={data[21]} />
         </Step>
       </div>
-      {/* 1 screen should be added */}
-      <Step stepNumber={24-3} currentStep={currentStep}>
-        <ComingSoonScreenSlider data={data[22]} />
+      <Step stepNumber={23} currentStep={currentStep}>
+        <ComingSoonWithInput
+          data={data[20]}
+          inputFields={annualStockGrant}
+          setInputFields={setAnnualStockGrant}
+        />
       </Step>
-      {/* 1 screen should be added */}
-      <Step stepNumber={26-4} currentStep={currentStep}>
-        <ComingSoonScreenSlider data={data[24]} />
+      <Step stepNumber={24} currentStep={currentStep}>
+        <ComingSoonScreenSlider data={data[23]} />
       </Step>
-      <Step stepNumber={27-4} currentStep={currentStep}>
+      <Step stepNumber={25} currentStep={currentStep}>
+        <ComingSoonWithInput
+          data={data[24]}
+          inputFields={performanceBasedStock}
+          setInputFields={setPerformanceBasedStock}
+        />
+      </Step>
+      <Step stepNumber={26} currentStep={currentStep}>
         <ComingSoonScreenSlider data={data[25]} />
       </Step>
-      <Step stepNumber={28-4} currentStep={currentStep}>
+      <Step stepNumber={27} currentStep={currentStep}>
         <ComingSoonScreenSlider data={data[26]} />
       </Step>
+      <Step stepNumber={28} currentStep={currentStep}>
+        <ComingSoonScreenSlider data={data[27]} />
+      </Step>
+      <Step stepNumber={29} currentStep={currentStep}>
+        <CapturedValues setIsVideoSmall={setIsVideoSmall} />
+      </Step>
+      <Step stepNumber={30} currentStep={currentStep}>
+        <SuccessMsgPage setIsVideoSmall={setIsVideoSmall} />
+      </Step>
+
       <div className={styles.act_stepsFooter}>
-        <button
-          className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
-          onClick={handleNextStep}
-        >
-          Continue
-        </button>
+        <div className="d-flex gap-3 gap-md-4">
+          <button
+            className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
+            onClick={handleNextStep}
+          >
+            Continue
+          </button>
+          <button className="act-btn act-border act-border-pri-info">
+            Skip if it does not apply
+          </button>
+        </div>
         <p className="fs-18">
           Not sure how Actualized works?{' '}
           <Link className="act-link act-link--pri text-capitalize" href={'/'}>
