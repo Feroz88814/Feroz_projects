@@ -22,7 +22,7 @@ const BuildCompany = () => {
           <>
             <div>
               <h1
-                className={`${styles.act_onboardheading} fs-26 fw-semibold act-textgradient--slide d-inline-block`}
+                className={`${styles.build_heading}  fs-26 fw-semibold act-textgradient--slide d-inline-block `}
               >
                 Build your company’s profile <br /> to start acquiring talent
               </h1>

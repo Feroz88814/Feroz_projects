@@ -21,9 +21,10 @@ import ThanksImage from '../../../public/images/Companies/thanks.png'
 import Registration from '../commonpages/registration'
 import VerifyOTP from '../commonpages/verifyotp'
 import VerifyEmail from '../commonpages/verifyemail'
+import AllSet from '../../Buildprofile/commonpages/allset'
 const PrivatePage = () => {
   const router = useRouter()
-  const totalSteps = 13 // Update this based on the total number of steps
+  const totalSteps = 14 // Update this based on the total number of steps
   const [currentStep, setCurrentStep] = useState(1)
 
   const handleNextStep = () => {
@@ -50,12 +51,15 @@ const PrivatePage = () => {
     >
       {/* Steps container */}
       {currentStep > 6 && (
-        <ProgressBar totalSteps={totalSteps} currentStep={currentStep} />
+        <ProgressBar
+          totalSteps={totalSteps - 6}
+          currentStep={Math.max(Math.min(currentStep - 6, 8), 1)}
+        />
       )}
 
       {/* steps */}
       <div className={`${styles.act_stepscontainer}`}>
-        {currentStep !== 13 ? (
+        {currentStep !== 14 && currentStep !== 6 ? (
           <div className={styles.act_backBtn} onClick={handlePrevStep}>
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -73,7 +77,7 @@ const PrivatePage = () => {
               />
             </svg>
           </div>
-        ) : currentStep === 13 ? (
+        ) : currentStep === 14 ? (
           <Image
             src={ThanksImage} // Specify the path to your image
             alt="Description of the image"
@@ -88,17 +92,18 @@ const PrivatePage = () => {
         {currentStep === 3 && <Registration />}
         {currentStep === 4 && <VerifyOTP />}
         {currentStep === 5 && <VerifyEmail />}
-        {currentStep === 6 && <Step1 />}
-        {currentStep === 7 && <Step2 />}
-        {currentStep === 8 && <Step3 />}
-        {currentStep === 9 && <Step4 />}
-        {currentStep === 10 && <Step5 />}
-        {currentStep === 11 && <Step6 />}
-        {currentStep === 12 && <Step7 />}
-        {currentStep === 13 && <ThanksPage />}
+        {currentStep === 6 && <AllSet />}
+        {currentStep === 7 && <Step1 />}
+        {currentStep === 8 && <Step2 />}
+        {currentStep === 9 && <Step3 />}
+        {currentStep === 10 && <Step4 />}
+        {currentStep === 11 && <Step5 />}
+        {currentStep === 12 && <Step6 />}
+        {currentStep === 13 && <Step7 />}
+        {currentStep === 14 && <ThanksPage />}
       </div>
       <div className={styles.act_stepsFooter}>
-        {currentStep === 13 ? (
+        {currentStep === 14 ? (
           <button
             className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
             onClick={handleNextStep}
