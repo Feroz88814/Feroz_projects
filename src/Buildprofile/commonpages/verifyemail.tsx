@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 // import * as Yup from 'yup'
 import { useRouter } from 'next/router'
 import { Field, Form, Formik } from 'formik'
@@ -10,20 +10,13 @@ import eyeOpen from '../../../public/images/svg/password/eye.svg'
 import eyeClose from '../../../public/images/svg/password/closeEye.svg'
 import checkIocn from '../../../public/images/svg/password/check.svg'
 import uncheckIocn from '../../../public/images/svg/password/invaild.svg'
+import { useRemoveBodyBorder } from '../../Components/Common/Methods'
 interface FormValues {
   password: string
 }
 
 const Registration = () => {
-  useEffect(() => {
-    const body = document.body
-    if (body) {
-      body.classList.add('removeframeborder')
-      return () => {
-        body.classList.remove('removeframeborder')
-      }
-    }
-  }, [])
+  useRemoveBodyBorder()
   const router = useRouter()
   const emailId = router?.query?.email
   const [showPassword, setShowPassword] = useState(false)

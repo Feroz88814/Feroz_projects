@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import * as Yup from 'yup'
 import { useRouter } from 'next/router'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
 // import styles from '../../Onboarding/Common/Onboarding.module.scss'
-
+import { useRemoveBodyBorder } from '../../Components/Common/Methods'
 import Link from 'next/link'
 import StepComponent from '../../Onboarding/Common/StepComponent'
 import { registerAccount, verifyOTP } from '../../pages/api/onboarding'
@@ -13,15 +13,7 @@ interface RegistrationFormValues {
 }
 
 const Registration = () => {
-  useEffect(() => {
-    const body = document.body
-    if (body) {
-      body.classList.add('removeframeborder')
-      return () => {
-        body.classList.remove('removeframeborder')
-      }
-    }
-  }, [])
+  useRemoveBodyBorder()
   const router = useRouter()
   const [currentStep, setCurrentStep] = useState(1)
   const [submittedEmail, setSubmittedEmail] = useState('')
