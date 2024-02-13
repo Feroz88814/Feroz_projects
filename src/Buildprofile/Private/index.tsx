@@ -84,7 +84,7 @@ const PrivatePage = () => {
           ''
         )}
         {currentStep === 1 && <Commonpage2 data={data[1]} />}
-        {currentStep === 2 && <Commonpage3 />}
+        {currentStep === 2 && <Commonpage3 data={data[0]} />}
         {currentStep === 3 && <Registration />}
         {currentStep === 4 && <VerifyOTP />}
         {currentStep === 5 && <VerifyEmail />}
