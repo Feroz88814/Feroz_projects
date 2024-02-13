@@ -1,0 +1,37 @@
+import React from 'react';
+import Button from 'react-bootstrap/Button';
+import Image from 'next/image';
+import DashboardLayout from '../DashboardLayout';
+import HeadingComponent from '../Common/Title';
+import styles from './dashboard.module.scss';
+import Link from 'next/link';
+import downloadIcon from "../../../../public/images/svg/dashboard/download.svg";
+import plusIcon from "../../../../public/images/svg/dashboard/plus.svg";
+import TabsDasboard from './Tabsdasboard';
+
+const Dashboard = () => {
+  console.log('Rendering Insights')
+  return (
+    <div>
+      <DashboardLayout>
+        {/* main head */}
+        <div className={`${styles['act-dashboard-head']} py-md-2`}>
+          <HeadingComponent title="Alex Turner's Dashboard" />
+          <div className="act-btnContainer">
+            <Link className='act-btn act-border act-border-gray' href={''}>
+              <span>Download</span>
+              <Image src={downloadIcon} alt="download icon" />
+            </Link>
+            <Button className='act-btn act-border act-border-gray' disabled>
+              <span>Add new update </span>
+              <Image src={plusIcon} alt="download icon" />
+            </Button>
+          </div>
+        </div>
+        <TabsDasboard />
+      </DashboardLayout>
+    </div>
+  )
+}
+
+export default Dashboard

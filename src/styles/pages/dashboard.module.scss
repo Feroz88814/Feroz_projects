@@ -1,0 +1,31 @@
+.act-sidebar-enable {
+    .act-gb-dashboard {
+        transition: all .25s ease-in-out;
+        width: var(--leftbar-width);
+        min-width: var(--leftbar-width);
+    }
+    .act-sideexpand {
+        transition: all .25s ease-in-out;
+        margin-left: var(--leftbar-width);
+    }
+}
+
+// Main content here
+
+.act-dashboard-heading {
+    font-size: rem(28px);
+    line-height: 140%;
+    letter-spacing: var(--spacing1);
+    color: var(--primary-blue-700);
+}
+
+.act-btnContainer {
+    display: flex;
+    gap: rem(20px);
+    .act-btn {
+        padding-block: .7rem;
+        display: inline-flex;
+        align-items: center;
+        gap: rem(10px);
+    }
+}

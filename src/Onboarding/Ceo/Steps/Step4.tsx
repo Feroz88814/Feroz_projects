@@ -4,21 +4,30 @@ import SpeedoMeter from '../../../Components/Common/SpeedMeter'
 import styles from '../../Common/Onboarding.module.scss'
 import RangeSlider from '../../../Components/Common/rangeInput'
 
-const Step4 = ({ data }: any) => {
+const Step4 = ({ data, handleChangeQut }: any) => {
   const rcsliderOptions = data?.onboardingOption
 
   const rcOption = rcsliderOptions[0]
 
-  const [sliderValue, setSliderValue] = useState<[number, number]>([0, 2])
+  const [sliderValue, setSliderValue] = useState<any>(Number(rcOption.min))
 
   const handleSliderChange = (value: number | number[]) => {
-    setSliderValue(value as [number, number])
+    setSliderValue(value)
   }
 
+  React.useEffect(() => {
+    const qutParam = {
+      question_id: data?.postID || 5,
+      answer_type: 'noofyears',
+      answer: Number(sliderValue),
+    }
+    handleChangeQut&& handleChangeQut(qutParam)
+  }, [sliderValue])
+
   return (
-    <div className={`${styles.act_stepsgrid} act-rangesliderinfo`}>
+    <div className={`${styles.act_stepsgrid} `}>
       <div>
-        <StepComponent heading={data?.title} />
+        <StepComponent heading={data?.title} description={data?.subContent} />
         <div className="mt-md-5 pt-2">
           <RangeSlider
             min={parseInt(rcOption.min)}

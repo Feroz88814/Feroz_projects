@@ -14,17 +14,41 @@ import CStep4 from '../cLevelSuccessor/Steps/CStep4'
 import CStep5 from '../cLevelSuccessor/Steps/CStep5'
 import { VideoTypeProps } from '../../Components/Common/commonTypes'
 import Datafetch from '../DataFetching'
+import { saveData } from '../../pages/api/onboarding'
 
 const CLevelSuccessor = (props: VideoTypeProps) => {
   const { setIsVideoSmall } = props
 
   const router = useRouter()
+  const tempUserId = router?.query?.uId
   const totalSteps = 6 // Update this based on the total number of steps
   const [currentStep, setCurrentStep] = useState(1)
+  const [showError, setshowError] = useState<any>()
+  const [question, setQuestion] = useState({
+    question_id: '',
+    answer_type: '',
+    answer: '',
+  })
 
   const handleNextStep = () => {
-    if (currentStep < totalSteps) {
-      setCurrentStep(currentStep + 1)
+    if (question.answer && typeof question.answer !== 'object') {
+      const reqBody = {
+        user_id: tempUserId,
+        ...question,
+      }
+      saveData(reqBody)
+        .then((res: any) => {
+          console.log('res', res.data)
+          if (currentStep < totalSteps) {
+            setCurrentStep(currentStep + 1)
+          } else {
+            // If on the last step, navigate to the registration page
+            router.push('/registration')
+          }
+        })
+        .catch((error) => console.log('error', error))
+    } else {
+      setshowError('This field is required')
     }
   }
 
@@ -35,6 +59,11 @@ const CLevelSuccessor = (props: VideoTypeProps) => {
       router.push('/onboarding')
     }
   }
+  const handleChangeQut = (quesData: any) => {
+    setQuestion(quesData)
+    setshowError('')
+  }
+
   const { data } = Datafetch('c-level-successor')
 
   const [manager, setManager] = useState<any>()
@@ -75,36 +104,59 @@ const CLevelSuccessor = (props: VideoTypeProps) => {
             data={data[0]}
             manager={manager}
             setManager={setManager}
+            handleChangeQut={handleChangeQut}
           />
         </Step>
         <Step stepNumber={2} currentStep={currentStep}>
           <CStep2
             setIsVideoSmall={setIsVideoSmall}
-            manager={manager&&manager[0]?.value}
+            manager={manager && manager[0]?.value}
             data={data[0]}
+            handleChangeQut={handleChangeQut}
           />
         </Step>
 
         <Step stepNumber={3} currentStep={currentStep}>
-          <CIndustry setIsVideoSmall={setIsVideoSmall} data={data[1]} />
+          <CIndustry
+            setIsVideoSmall={setIsVideoSmall}
+            data={data[1]}
+            handleChangeQut={handleChangeQut}
+          />
         </Step>
 
         <Step stepNumber={4} currentStep={currentStep}>
-          <CStep3 setIsVideoSmall={setIsVideoSmall} data={data[2]} />
+          <CStep3
+            setIsVideoSmall={setIsVideoSmall}
+            data={data[2]}
+            handleChangeQut={handleChangeQut}
+          />
         </Step>
 
         <Step stepNumber={5} currentStep={currentStep}>
-          <CStep4 setIsVideoSmall={setIsVideoSmall} data={data[3]} />
+          <CStep4
+            setIsVideoSmall={setIsVideoSmall}
+            data={data[3]}
+            handleChangeQut={handleChangeQut}
+          />
         </Step>
         <Step stepNumber={6} currentStep={currentStep}>
-          <CStep5 setIsVideoSmall={setIsVideoSmall} data={data[4]} />
+          <CStep5
+            setIsVideoSmall={setIsVideoSmall}
+            data={data[4]}
+            handleChangeQut={handleChangeQut}
+          />
         </Step>
+        {showError && (
+          <div style={{ color: 'red', marginTop: '-2rem' }}>
+            <div>{showError}</div>
+          </div>
+        )}
       </div>
       <div className={styles.act_stepsFooter}>
         <button
           className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
           onClick={handleNextStep}
-          disabled={currentStep === totalSteps}
+          //disabled={currentStep === totalSteps}
         >
           Continue
         </button>

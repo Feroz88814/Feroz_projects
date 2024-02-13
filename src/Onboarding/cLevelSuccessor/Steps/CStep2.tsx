@@ -4,7 +4,7 @@ import StepComponent from '../../Common/StepComponent'
 import { CustomDropdown } from '../../../Components/customDropdown'
 
 const CStep2 = (props: any) => {
-  const { setIsVideoSmall, manager, data } = props
+  const { setIsVideoSmall, manager, data, handleChangeQut } = props
   const selectedManager = data?.onboardingOption
     .find((option: any) => option.acf_fc_layout === 'multilevel_dropdown')
     ?.multilevel_dropdown?.find((obj: any) => obj.main_option === manager)
@@ -13,12 +13,20 @@ const CStep2 = (props: any) => {
     value: option.sub_options,
     label: option.sub_options,
   }))
-  
+
   React.useEffect(() => {
     setIsVideoSmall(false)
   }, [setIsVideoSmall])
 
-  const [industry, setIndustry] = React.useState()
+  const [industry, setIndustry] = React.useState<any>()
+  React.useEffect(() => {
+    const qutParam = {
+      question_id: data?.postID || 1,
+      answer_type: 'myRole',
+      answer: industry?.[0]?.value,
+    }
+    handleChangeQut(qutParam)
+  }, [industry])
 
   return (
     <div>

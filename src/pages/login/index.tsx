@@ -2,7 +2,7 @@
 import React, { useEffect } from 'react'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import Leftvideo from '../../Onboarding/Common/leftVideo'
-import LoginForm from './loginForm'
+import LoginForm from '../Login/loginForm'
 
 const Login = () => {
   useEffect(() => {
@@ -18,8 +18,7 @@ const Login = () => {
   return (
     <div className={styles.act_gridsplit}>
       <Leftvideo />
-      <div
-        className={`${styles.act_onboardContent} onboardContentbetween`} >
+      <div className={`${styles.act_onboardContent} onboardContentbetween`}>
         <LoginForm />
       </div>
     </div>

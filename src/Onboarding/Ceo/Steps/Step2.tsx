@@ -5,9 +5,8 @@ import SpeedoMeter from '../../../Components/Common/SpeedMeter'
 import styles from '../../Common/Onboarding.module.scss'
 import RangeSlider from '../../../Components/Common/rangeInput'
 
-
 const Step2 = (props: any) => {
-  const { setIsVideoSmall, data } = props
+  const { setIsVideoSmall, data, handleChangeQut } = props
 
   const rcsliderOptions = data?.onboardingOption
 
@@ -19,19 +18,34 @@ const Step2 = (props: any) => {
 
   const [selectedRange, setSelectedRange] = useState(rcsliderOptions[0])
 
-  const [sliderValue, setSliderValue] = useState<[number, number]>([0, 100])
-
+  const [sliderValue, setSliderValue] = useState<any>(rcsliderOptions[0].min)
+  const [activeUnit, setActiveUnit] = useState<any>(
+    rcsliderOptions[0].unit_for_min,
+  )
   const handleSliderChange = (value: number | number[]) => {
-    setSliderValue(value as [number, number])
+    setSliderValue(value)
   }
 
   const handleOptionClick = (option: any) => {
     setSelectedOption(option.label)
     setSelectedRange(option)
+    setSliderValue(option.min)
+    setActiveUnit(option.unit_for_min)
   }
 
+  React.useEffect(() => {
+    const convertValue =
+      sliderValue + (activeUnit === 'Mn' ? '000000' : '000000000')
+    const qutParam = {
+      question_id: data?.postID || 2,
+      answer_type: 'revenue',
+      answer: Number(convertValue),
+    }
+    handleChangeQut(qutParam)
+  }, [sliderValue])
+
   return (
-    <div className={`${styles.act_stepsgrid} act-rangesliderinfo`}>
+    <div className={`${styles.act_stepsgrid} `}>
       <div>
         <StepComponent heading={data?.title} description={data?.subContent} />
 
@@ -52,7 +66,6 @@ const Step2 = (props: any) => {
                 checked={selectedOption === option.label}
                 onChange={() => {
                   handleOptionClick(option)
-                  setSliderValue(0 as any)
                 }}
               />
               {option.label}

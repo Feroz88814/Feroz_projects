@@ -1,178 +1,319 @@
-@import "../../styles/0-base/functions";
-@import "../../styles/utilities/text";
+@import '../../styles/0-base/functions';
+@import '../../styles/utilities/text';
 
 .act_gridsplit {
-    height: calc(100vh);
-    // gap: 65px;
-    overflow: hidden;
-    background: var(--grey-50);
-    @include respond(small) {
-        // height: calc(100vh);
-        display: grid;
-        grid-template-columns: minmax(0, 35.5%) 1fr;
-    }
-    @include respond(extralarge) {
-        grid-template-columns: minmax(0, 30%) 1fr;
-    }
+  height: calc(100vh);
+  // gap: 65px;
+  overflow: hidden;
+  background: var(--grey-50);
+  @include respond(small) {
+    // height: calc(100vh);
+    display: grid;
+    grid-template-columns: minmax(0, 35.5%) 1fr;
+  }
+  @include respond(extralarge) {
+    grid-template-columns: minmax(0, 30%) 1fr;
+  }
 }
 
 .split-small {
-    grid-template-columns: minmax(0, 260px) 1fr;
-    .minleftvideo {
-        display: block;
-    }
-    .act_logotxt {
-        display: none;
-    }   
+  grid-template-columns: minmax(0, 260px) 1fr;
+  .minleftvideo {
+    display: block;
+  }
+  .act_logotxt {
+    display: none;
+  }
 }
 .minleftvideo {
-    display: none;
+  display: none;
 }
 
 // Video gif
 
 .act_gifcontainer {
+  height: 100%;
+  position: relative;
+  &__wrap,
+  .act_gifFig {
     height: 100%;
-    position: relative;
-    &__wrap, .act_gifFig {
-        height: 100%;
-        width: 100%;
-    }
+    width: 100%;
+  }
 }
 
 .act_logoCenter {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 // Main content
 
 .act_onboardContent {
-    padding-block: rem(20px);
-    padding-inline: rem(20px);
-    
-    @include respond(small) {
-        overflow: auto;
-        padding-block: rem(70px);
-        padding-inline: rem(70px);
+  padding-block: rem(20px);
+  padding-inline: rem(20px);
+
+  @include respond(small) {
+    overflow: auto;
+    padding-block: rem(70px);
+    padding-inline: rem(70px);
+  }
+  &__steps {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    @include respond(mobile) {
+      height: 100%;
+      overflow-y: auto;
     }
-    &__steps {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        align-items: flex-start;
-        @include respond(mobile) {
-            height: 100%;
-            overflow-y: auto;
-        }
-    }
+  }
 }
 
 .act_onboardheading {
-    @include respond(mobile) {
-        font-size: rem(24px);
-        line-height: 140%;
-    }
+  @include respond(mobile) {
+    font-size: rem(24px);
+    line-height: 140%;
+  }
 }
 
 .act_selectionlabel {
-    display: inline-block;
+  display: inline-block;
 }
 
 .act_radiogroup {
-    display: inline-flex;
-    margin-top: rem(24px);
-    gap: rem(16px);
-    @include respond(small) {
+  display: inline-flex;
+  margin-top: rem(24px);
+  gap: rem(16px);
+  @include respond(small) {
     flex-direction: column;
-        margin-top: rem(35px);
-        gap: rem(24px);
-    }
+    margin-top: rem(35px);
+    gap: rem(24px);
+  }
 }
 
+.act_btn_group {
+  position: absolute;
+  bottom: 100px;
+}
+.login_text_grp {
+  display: flex;
+  margin-top: 50px;
+  color: rgba(46, 46, 50, 1);
+}
 .act_onboardtitle {
-    display: inline-block;
-    margin-top: rem(15px);
-    @include respond(small) {
-        margin-top: rem(20px);
-    }
+  display: inline-block;
+  margin-top: rem(15px);
+  @include respond(small) {
+    margin-top: rem(20px);
+  }
 }
 
 // Steps styling
 
 .act_stepscontainer {
-    display: grid;
-    gap: rem(42px);
-    width: 100%;
-    @include respond(mobile) {
-        margin-top: rem(15px);
-    }
-    @include respond(small) {
-        gap: rem(40px);
-    }
+  display: grid;
+  gap: rem(42px);
+  width: 100%;
+  @include respond(mobile) {
+    margin-top: rem(15px);
+  }
+  @include respond(small) {
+    gap: rem(40px);
+  }
 }
 
 .act_backBtn {
-    cursor: pointer;
-    width: fit-content;
+  cursor: pointer;
+  width: fit-content;
 }
 
-.act_active { 
-    display: block;
+.act_active {
+  display: block;
 }
 
 .act_inactive {
-    display: none;
+  display: none;
 }
 
 .act_stepsgrid {
-    gap: rem(25px);
-    display: flex;
-    flex-direction: column-reverse;
-    @include respond(medium) {
-        gap: rem(80px);
-        display: grid;
-        grid-template-columns: 1fr minmax(0, 426px);
-    }
+  gap: rem(25px);
+  width: 100%;
+  display: flex;
+  flex-direction: column-reverse;
+  @include respond(medium) {
+    gap: rem(80px);
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 426px);
+  }
 }
 
 .act_stepsFooter {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: rem(25px);
-    padding-top: rem(30px);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: rem(25px);
+  padding-top: rem(30px);
 
-    @include respond(medium) {
-        gap: rem(40px);
-        padding-top: rem(80px);
-    }
+  @include respond(medium) {
+    gap: rem(40px);
+    padding-top: rem(80px);
+  }
 }
 
 .act_stepNext {
-    padding-inline: rem(60px);
-    @include respond(mobile) {
-        width: 100%;
-        font-size: rem(18px);
-    }
+  padding-inline: rem(60px);
+  @include respond(mobile) {
+    width: 100%;
+    font-size: rem(18px);
+  }
 }
 
 // Mobile adjustments
 
 .act_mobileLogo {
-    display: none;
-    @include respond(mobile) {
-        display: block;
-        margin-bottom: rem(40px);
-    }
+  display: none;
+  @include respond(mobile) {
+    display: block;
+    margin-bottom: rem(40px);
+  }
 }
+
 //80% flow
-.multi-select{
-    max-width: 530px;
+.multi-select {
+  max-width: 530px;
+}
+
+.employee_radio {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: rem(24px);
+  justify-content: space-between;
+  gap: rem(16px);
+  @include respond(small) {
+    flex-direction: column;
+    margin-top: rem(35px);
+    gap: rem(24px);
+  }
+  label {
+    text-align: center;
+    width: 45%;
+    @include respond(small) {
+      width: 250px;
+    }
+  }
+}
+.company_box_area::placeholder {
+  position: absolute;
+  top: '50%';
+  left: 15px; /* Adjust the left position to move the placeholder horizontally */
+
+  color: rgba(78, 78, 84, 1); /* Placeholder color */
+}
+.stepper_label {
+  position: absolute;
+  width: 100%;
+  top: 20px;
+  left: 0;
+  li {
+    font-weight: 500;
+    font-size: rem(16px);
+    color: #bcbcbe;
+    &.active {
+      color: #4e4e54;
+    }
+  }
+}
+.blur-border {
+  background: var(--grey-50);
+  box-shadow:
+    8px 8px 18.2px 0px #e7e7e7 inset,
+    -11px -11px 27px 0px #fff inset;
+  border-radius: 1.25rem;
+}
+.act_chartBox {
+  @extend .blur-border;
+  width: 100%;
+  padding: 0.75rem;
+  @include respond(small) {
+    padding: 1.25rem;
+  }
+}
+.input-cont {
+  max-width: 100%;
+  margin-top: 24px;
+  @include respond(medium) {
+    max-width: 60%;
+    margin-top: 40px;
+  }
+  .percent-grid {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    label,
+    span {
+      @extend .fs-20;
+      text-transform: capitalize;
+    }
+    label {
+      color: #717176;
+    }
+    input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      &:focus-within {
+        outline: none;
+      }
+    }
+  }
+  .input {
+    border-bottom: 1px solid #bcbcbe;
+    padding-bottom: 10px;
+  }
+}
+.value-container {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 700px;
+  margin-top: 24px;
+  gap: 32px;
+  @include respond(medium) {
+    margin-top: 56px;
+  }
+  .submit_value {
+    @extend .blur-border;
+    width: 100%;
+    padding: 10px;
+    @include respond(medium) {
+      width: fit-content;
+      padding: 20px;
+    }
+    div {
+      padding: 16px 54px;
+      background-color: #f5f5f5;
+      border-radius: 18px;
+      background: #f5f5f5;
+      box-shadow: 4px 4px 22px 0px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      @include respond(medium) {
+        padding: 32px;
+      }
+      h4 {
+        @extend .fs-24;
+        color: #04102b;
+        font-weight: 500;
+      }
+      h3 {
+        @extend .fs-36;
+        color: #274bd2;
+        font-weight: 600;
+      }
+    }
+  }
 }
