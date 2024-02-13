@@ -10,7 +10,7 @@ interface CustomCardProps {
 
 const CustomCard: React.FC<CustomCardProps> = ({ title, description, number }) => {
   return (
-    <div className={`${styles.act_recCard} custom-card`}>
+    <div className={`${styles.act_recCard} act-cardrec`}>
       <div className={`${styles.act_recCard__left}`}>
         <h4 className='fs-18 fw-semibold'>{title}</h4>
         <p className={`${styles.act_recCard_des}`}>{description}</p>

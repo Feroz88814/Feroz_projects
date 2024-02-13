@@ -1,6 +1,13 @@
+@import "../../../styles/0-base/functions";
 .act-dashboard-head {
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding-inline: var(--space-inline);
+}
+
+.act-charts-heading {
+    font-size: rem(22px);
+    letter-spacing: var(--spacing1);
+    color: var(--gray-500);
 }
