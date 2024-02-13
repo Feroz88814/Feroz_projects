@@ -15,7 +15,7 @@ const Dashboard = () => {
     <div>
       <DashboardLayout>
         {/* main head */}
-        <div className={`${styles['act-dashboard-head']} py-md-3`}>
+        <div className={`${styles['act-dashboard-head']} py-md-2`}>
           <HeadingComponent title="Alex Turner's Dashboard" />
           <div className="act-btnContainer">
             <Link className='act-btn act-border act-border-gray' href={''}>

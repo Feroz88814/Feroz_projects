@@ -14,7 +14,7 @@ const tabsData = [
 
 const TabsDasboard: React.FC = () => {
   return (
-    <div>
+    <div className='act-tabswrap'>
       <MyTabsComponent tabs={tabsData} />
     </div>
   );
