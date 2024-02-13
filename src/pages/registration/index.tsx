@@ -230,7 +230,7 @@ const Registration = () => {
                       <div className="form-floating form-group act-bgtransparent my-3 me-xl-5 pe-xl-5">
                         <Field
                           type="email"
-                          className="form-control act-border-gray fs-20"
+                          className="form-control fs-20"
                           name="email"
                           id="email"
                           autoComplete="off"
