@@ -23,6 +23,8 @@ import Registration from '../commonpages/registration'
 import VerifyOTP from '../commonpages/verifyotp'
 import VerifyEmail from '../commonpages/verifyemail'
 import AllSet from '../../Buildprofile/commonpages/allset'
+import BackIcon from '../../Components/Common/BackIcon'
+
 const PublicPage = () => {
   const router = useRouter()
   const totalSteps = 15 // Update this based on the total number of steps
@@ -62,21 +64,7 @@ const PublicPage = () => {
       <div className={`${styles.act_stepscontainer}`}>
         {currentStep !== 15 && currentStep !== 7 ? (
           <div className={styles.act_backBtn} onClick={handlePrevStep}>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-            >
-              <path
-                d="M20 12H4M4 12L10 18M4 12L10 6"
-                stroke="#717176"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
+            <BackIcon />
           </div>
         ) : currentStep === 15 ? (
           <Image

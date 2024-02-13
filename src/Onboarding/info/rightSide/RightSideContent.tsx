@@ -17,10 +17,11 @@ import ScreenWithSpeedometer from '../../Ceo/Steps/Step4'
 import ComingSoonWithInput from '../ComingSoonWithInput'
 import CapturedValues from '../CapturedValues'
 import SuccessMsgPage from '../SuccessMsgPage'
+import BackIcon from '../../../Components/Common/BackIcon'
 
 const RightSideContent = ({ setIsVideoSmall }: any) => {
   const router = useRouter()
-  const totalSteps = 30
+  const totalSteps = 32
   const [currentStep, setCurrentStep] = React.useState(1)
 
   const handleNextStep = () => {
@@ -28,7 +29,6 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
       setCurrentStep(currentStep + 1)
     }
   }
-
   const handlePrevStep = () => {
     if (currentStep > 1) {
       setCurrentStep(currentStep - 1)
@@ -70,38 +70,30 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
       .catch((err) => console.log(err.message))
   }, [])
 
+  const skippablePages = [21, 22, 24, 25, 26, 27, 28, 29, 30]
+
   return (
     <div
       className={`${styles.act_onboardContent}
        ${styles.act_onboardContent__steps} position-relative`}
     >
-      <ProgressBar totalSteps={totalSteps} currentStep={currentStep} />
-      <ul
-        className={`d-flex justify-content-around
+      {currentStep !== 32 && (
+        <>
+          <ProgressBar totalSteps={totalSteps} currentStep={currentStep} />
+          <ul
+            className={`d-flex justify-content-around
        ${styles.stepper_label}`}
-      >
-        <li className={styles.active}>Company</li>
-        <li className={currentStep > 4 ? styles.active : ''}>CFO Role</li>
-        <li className={currentStep > 17 ? styles.active : ''}>Salary</li>
-      </ul>
+          >
+            <li className={styles.active}>Company</li>
+            <li className={currentStep > 4 ? styles.active : ''}>CFO Role</li>
+            <li className={currentStep > 18 ? styles.active : ''}>Salary</li>
+          </ul>
+        </>
+      )}
       <div className={`${styles.act_stepscontainer}`}>
-        {currentStep > 0 && (
+        {currentStep > 0 && currentStep !== 32 && (
           <div className={styles.act_backBtn} onClick={handlePrevStep}>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-            >
-              <path
-                d="M20 12H4M4 12L10 18M4 12L10 6"
-                stroke="#717176"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
+            <BackIcon />
           </div>
         )}
 
@@ -194,54 +186,58 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
             setIsVideoSmall={setIsVideoSmall}
           />
         </Step>
-        {/* salary section starts */}
         <Step stepNumber={18} currentStep={currentStep}>
-          <ScreenWithSpeedometer data={data[17]} />
-        </Step>
-        <Step stepNumber={19} currentStep={currentStep}>
           <ScreenWithBarGraph
-            data={data[18]}
-            chartHeading="Target Bonus %"
+            data={data[17]}
+            chartHeading="EBITDA in your industry group"
             setIsVideoSmall={setIsVideoSmall}
           />
         </Step>
+        {/* salary section starts */}
+        <Step stepNumber={19} currentStep={currentStep}>
+          <ScreenWithSpeedometer data={data[18]} />
+        </Step>
         <Step stepNumber={20} currentStep={currentStep}>
-          <ComingSoonWithInput
+          <ScreenWithBarGraph
             data={data[19]}
-            inputFields={annualCashBonus}
-            setInputFields={setAnnualCashBonus}
+            chartHeading="Target Bonus %"
+            setIsVideoSmall={setIsVideoSmall}
           />
         </Step>
         <Step stepNumber={21} currentStep={currentStep}>
           <ComingSoonWithInput
             data={data[20]}
+            inputFields={annualCashBonus}
+            setInputFields={setAnnualCashBonus}
+          />
+        </Step>
+        <Step stepNumber={22} currentStep={currentStep}>
+          <ComingSoonWithInput
+            data={data[21]}
             inputFields={companyPerformance}
             setInputFields={setCompanyPerformance}
           />
         </Step>
-        <Step stepNumber={22} currentStep={currentStep}>
-          <ScreenWithSpeedometer data={data[21]} />
+        <Step stepNumber={23} currentStep={currentStep}>
+          <ScreenWithSpeedometer data={data[22]} />
         </Step>
       </div>
-      <Step stepNumber={23} currentStep={currentStep}>
+      <Step stepNumber={24} currentStep={currentStep}>
         <ComingSoonWithInput
-          data={data[20]}
+          data={data[23]}
           inputFields={annualStockGrant}
           setInputFields={setAnnualStockGrant}
         />
       </Step>
-      <Step stepNumber={24} currentStep={currentStep}>
-        <ComingSoonScreenSlider data={data[23]} />
-      </Step>
       <Step stepNumber={25} currentStep={currentStep}>
+        <ComingSoonScreenSlider data={data[24]} />
+      </Step>
+      <Step stepNumber={26} currentStep={currentStep}>
         <ComingSoonWithInput
-          data={data[24]}
+          data={data[25]}
           inputFields={performanceBasedStock}
           setInputFields={setPerformanceBasedStock}
         />
-      </Step>
-      <Step stepNumber={26} currentStep={currentStep}>
-        <ComingSoonScreenSlider data={data[25]} />
       </Step>
       <Step stepNumber={27} currentStep={currentStep}>
         <ComingSoonScreenSlider data={data[26]} />
@@ -250,9 +246,15 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
         <ComingSoonScreenSlider data={data[27]} />
       </Step>
       <Step stepNumber={29} currentStep={currentStep}>
-        <CapturedValues setIsVideoSmall={setIsVideoSmall} />
+        <ComingSoonScreenSlider data={data[28]} />
       </Step>
       <Step stepNumber={30} currentStep={currentStep}>
+        <ComingSoonScreenSlider data={data[29]} />
+      </Step>
+      <Step stepNumber={31} currentStep={currentStep}>
+        <CapturedValues setIsVideoSmall={setIsVideoSmall} />
+      </Step>
+      <Step stepNumber={32} currentStep={currentStep}>
         <SuccessMsgPage setIsVideoSmall={setIsVideoSmall} />
       </Step>
 
@@ -262,18 +264,22 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
             className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
             onClick={handleNextStep}
           >
-            Continue
+            {currentStep !== 32 ? 'Continue' : 'Go to Dashboard'}
           </button>
-          <button className="act-btn act-border act-border-pri-info">
-            Skip if it does not apply
-          </button>
+          {skippablePages.includes(currentStep) && (
+            <button className="act-btn act-border act-border-pri-info">
+              Skip if it does not apply
+            </button>
+          )}
         </div>
-        <p className="fs-18">
-          Not sure how Actualized works?{' '}
-          <Link className="act-link act-link--pri text-capitalize" href={'/'}>
-            Explore here
-          </Link>
-        </p>
+        {currentStep < 31 && (
+          <p className="fs-18">
+            Not sure how Actualized works?{' '}
+            <Link className="act-link act-link--pri text-capitalize" href={'/'}>
+              Explore here
+            </Link>
+          </p>
+        )}
       </div>
     </div>
   )
