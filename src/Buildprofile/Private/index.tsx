@@ -15,7 +15,7 @@ import Step5 from '../../Buildprofile/Steps/step5'
 import Step6 from '../../Buildprofile/Steps/step6'
 import Step7 from '../../Buildprofile/Steps/step7'
 import ThanksPage from '../../Buildprofile/Steps/thankspage'
-// import Datafetch from '../../Buildprofile/DataFetching'
+import Datafetch from '../../Buildprofile/DataFetching'
 import Image from 'next/image'
 import ThanksImage from '../../../public/images/Companies/thanks.png'
 import Registration from '../commonpages/registration'
@@ -42,6 +42,7 @@ const PrivatePage = () => {
       router.push('/buildprofile')
     }
   }
+  const { data } = Datafetch('private')
 
   return (
     <div
@@ -82,7 +83,7 @@ const PrivatePage = () => {
         ) : (
           ''
         )}
-        {currentStep === 1 && <Commonpage2 />}
+        {currentStep === 1 && <Commonpage2 data={data[1]} />}
         {currentStep === 2 && <Commonpage3 />}
         {currentStep === 3 && <Registration />}
         {currentStep === 4 && <VerifyOTP />}

@@ -16,7 +16,7 @@ import Step6 from '../../Buildprofile/Steps/step6'
 import Step7 from '../../Buildprofile/Steps/step7'
 import ThanksPage from '../../Buildprofile/Steps/thankspage'
 import { VideoTypeProps } from '../../Components/Common/commonTypes'
-// import Datafetch from '../../Buildprofile/DataFetching'
+import Datafetch from '../../Buildprofile/DataFetching'
 import Image from 'next/image'
 import ThanksImage from '../../../public/images/Companies/thanks.png'
 import Registration from '../commonpages/registration'
@@ -44,7 +44,9 @@ const PublicPage = () => {
       router.push('/buildprofile')
     }
   }
-
+  const { data } = Datafetch('public')
+  console.log('--48--', data[2])
+  console.log('--private--', Datafetch('private'))
   return (
     <div
       className={`${styles.act_onboardContent} ${styles.act_onboardContent__steps} position-relative`}
@@ -84,9 +86,9 @@ const PublicPage = () => {
         ) : (
           ''
         )}
-        {currentStep === 1 && <Commonpage />}
-        {currentStep === 2 && <Commonpage2 />}
-        {currentStep === 3 && <Commonpage3 />}
+        {currentStep === 1 && <Commonpage data={data[2]} />}
+        {currentStep === 2 && <Commonpage2 data={data[1]} />}
+        {currentStep === 3 && <Commonpage3 data={data[0]} />}
         {currentStep === 4 && <Registration />}
         {currentStep === 5 && <VerifyOTP />}
         {currentStep === 6 && <VerifyEmail />}

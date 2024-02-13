@@ -2,11 +2,11 @@
 
 import { ErrorMessage, Field, Form, Formik } from 'formik'
 import { useRemoveBodyBorder } from '../../Components/Common/Methods'
-
+import styles from '../../Onboarding/Common/StepComponent/StepsComponent.module.scss'
 const Commonpage = (props: any) => {
   const { data } = props
   useRemoveBodyBorder()
-  console.log('--common--', data)
+  // console.log('--common--', data?.onboardingOption[0]?.onboading_dropdown)
   return (
     <div>
       <Formik
@@ -31,40 +31,35 @@ const Commonpage = (props: any) => {
         }}
       >
         <Form className="contact_form mt-0 onboardbodyContent mt-md-5">
-          <div>
-            <h3>Your company name is:</h3>
-            <div className="form-floating form-group act-bgtransparent my-3 me-xl-5 pe-xl-5">
-              <Field
-                type="ticket_symbol"
-                className="form-control fs-20"
-                name="ticket_symbol"
-                id="ticket_symbol"
-                autoComplete="off"
-                placeholder=" "
-              />
-
-              <label htmlFor="floatingInput" className="form-label fs-20">
-                Company Name
-              </label>
-              <ErrorMessage className="error" name="email" component="div" />
-            </div>
-
-            <h3>Your Company website is:</h3>
-            <div className="form-floating form-group act-bgtransparent my-3 me-xl-5 pe-xl-5">
-              <Field
-                type="ticket_symbol"
-                className="form-control fs-20"
-                name="ticket_symbol"
-                id="ticket_symbol"
-                autoComplete="off"
-                placeholder=" "
-              />
-              <label htmlFor="floatingInput" className="form-label fs-20">
-                Company Website
-              </label>
-              <ErrorMessage className="error" name="email" component="div" />
-            </div>
-          </div>
+          {data?.onboardingOption[0]?.onboading_dropdown?.map(
+            (field: any, index: any) => (
+              <div key={index}>
+                <h1
+                  className={`${styles.act_stepsContent_heading} fw-semibold fs-32`}
+                >
+                  {field.items}
+                </h1>
+                <div className="form-floating form-group act-bgtransparent my-3 me-xl-5 pe-xl-5">
+                  <Field
+                    type="ticket_symbol"
+                    className="form-control fs-20"
+                    name="ticket_symbol"
+                    id="ticket_symbol"
+                    autoComplete="off"
+                    placeholder=" "
+                  />
+                  <label htmlFor={field.items} className="form-label fs-20">
+                    {field.items}
+                  </label>
+                  <ErrorMessage
+                    className="error"
+                    name="email"
+                    component="div"
+                  />
+                </div>
+              </div>
+            ),
+          )}
         </Form>
       </Formik>
     </div>
