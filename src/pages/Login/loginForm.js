@@ -48,7 +48,7 @@ const LoginForm = () => {
             <div className="form-floating form-group act-bgtransparent my-3">
               <Field
                 type="email"
-                className="form-control act-border-gray fs-20"
+                className="form-control  fs-20"
                 name="email"
                 id="email"
                 autoComplete="off"
@@ -63,7 +63,7 @@ const LoginForm = () => {
             <div className="form-floating form-group act-bgtransparent my-3">
               <Field
                 type="password"
-                className="form-control act-border-gray fs-20"
+                className="form-control  fs-20"
                 name="password"
                 id="password"
                 value={inputValue}

@@ -19,7 +19,7 @@ const Companies = ({ data, error }: any) => {
         bannerDescription={data.banner.subText}
         buttonText={data?.banner?.cta.company.text}
         buttonText2={data?.banner?.cta.acquire.text}
-        buttonURL="/buildcompany"
+        buttonURL="/companies/buildcompany"
       />
       <PlatformCeo heading={data.intro.heading} subText={data.intro.content} />
       <BuildbestTeam
