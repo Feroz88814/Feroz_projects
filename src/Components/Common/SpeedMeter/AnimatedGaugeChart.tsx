@@ -91,7 +91,7 @@ const AnimatedGaugeChart: React.FC = () => {
     })
 
     const interval = setInterval(() => {
-      // hand.showValue(Math.random() * 100, 100)
+      hand.showValue(Math.random() * 100, 100)
     }, 2000)
 
     var label0 = chart.radarContainer.createChild(am4core.Label)

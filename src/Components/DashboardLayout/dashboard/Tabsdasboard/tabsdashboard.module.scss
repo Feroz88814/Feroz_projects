@@ -12,7 +12,7 @@
     &-content {
         border: 1px solid var(--tab-border-color);
         border-radius: var(--bs-brrd-12);
-        padding: 1.2rem;
+        padding: 1.4rem 1.2rem;
     }
 }
 
@@ -23,6 +23,14 @@
     display: flex;
     gap: 15px;
 } 
+
+.act-btntab-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-inline: 1rem;
+    padding-block: .45rem !important;
+}
 
 .act-flex-inline {
     display: flex;
@@ -37,4 +45,9 @@
     flex-direction: column;
     align-items: center;
     gap: 60px;
+}
+
+.act-barchart-wrap {
+    width: 423px;
+    max-width: 100%;
 }

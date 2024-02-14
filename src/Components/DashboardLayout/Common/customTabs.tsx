@@ -3,6 +3,8 @@
 import React, { useState } from 'react';
 import CustomCard from '../../Common/Cards';
 import styles from '../dashboard/Tabsdasboard/tabsdashboard.module.scss';
+import ChartIcon from '../dashboard/Svg/chartIcon';
+import TimeCircleIcon from '../dashboard/Svg/timeCircle';
 
 interface TabData {
   title: string;
@@ -35,7 +37,11 @@ const CustomTabs: React.FC<CustomTabsProps> = ({ tabsData, onTabSelect, layout =
             onClick={() => handleTabSelect(index)}
           >
              {layout === 'buttonTabs' ? (
-              <button className='act-btn act-border-gray py-2' onClick={() => onTabSelect(index)}>{tab.title}</button>
+              <button className={`act-btn act-border-gray py-2 ${styles['act-btntab-item']}`} onClick={() => onTabSelect(index)}>
+                {tab.title}
+                  {tab.title === 'Current' && <ChartIcon color={activeTab === index ? '#ffffff' : "#111113"} /> }
+                  {tab.title === 'History' && <TimeCircleIcon color={activeTab === index ? '#ffffff' : "#111113"} /> }
+                </button>
              ) 
              : layout === 'horizontal' ? (
              <>

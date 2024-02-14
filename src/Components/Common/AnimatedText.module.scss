@@ -3,7 +3,8 @@
 .animatedText {
     overflow: hidden;
     margin-right: auto;
-    width: 450px;
+    // width: 450px;
+    width: 400px;
     max-width: 100%;
     @include respond(small) {
       text-align: left;
@@ -22,11 +23,12 @@
     position: absolute;
     padding-left: 30px;
     color: #fff;
-    width: 526px;
+    // width: 526px;
+    width: 450px;
     // margin-left: 20px;
     // background: #000;
-    animation: textrotate 5s linear infinite;
-    -webkit-animation: textrotate 5s linear infinite;
+    animation: textrotate 8s linear infinite;
+    -webkit-animation: textrotate 8s linear infinite;
   }
   
   @keyframes textrotate {

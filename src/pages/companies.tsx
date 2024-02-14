@@ -7,6 +7,7 @@ import YourData from '../Components/Home/YourData'
 import FAQ from '../Components/Executive/FAQ'
 import Slider from '../Components/Slider'
 import BuildbestTeam from '../Components/Companies/BuildbestTeam'
+import GalleryComponent from '../Components/Common/ScrollSticky'
 
 const Companies = ({ data, error }: any) => {
   console.log('raj', data, error)
@@ -29,6 +30,7 @@ const Companies = ({ data, error }: any) => {
       />
 
       <YourData heading={data.hero.heading} subText={data.hero.content} />
+      <GalleryComponent />
 
       <Slider
         sliderHeading={data.industryPersp.heading}

@@ -1,9 +1,10 @@
 import React, { useState } from 'react'
+import dynamic from 'next/dynamic';
 import HeadingComponent from '../../../Common/Title';
 import CustomTabs from '../../../Common/customTabs';
 import styles from '../../Tabsdasboard/tabsdashboard.module.scss';
 import AnimatedGaugeChart from '../../../../Common/SpeedMeter/AnimatedGaugeChart';
-import BarChart from '../../../../Common/BarGraph/BarChart';
+const BarChart = dynamic(() => import('../../../../Common/BarGraph/BarChart'), { ssr: false })
 
 const tabsData = [
   { title: 'Current' },
@@ -22,20 +23,24 @@ const Content1 = () => {
     <div>
       <div className={`${styles['act-flex-inline']} mb-md-4`}>
         <HeadingComponent title="Size by Revenue" subTitle={true} />
-        <CustomTabs tabsData={tabsData} onTabSelect={handleTabSelect}  layout="buttonTabs"/>
+        <CustomTabs tabsData={tabsData} onTabSelect={handleTabSelect} layout="buttonTabs"/>
       </div>
+      
+      {/* Tabs content */}
       <div className={`${styles['act-tchart-maincontent']} mx-auto py-md-4`}>
         {activeTab === 0 && (
           <>
-             <HeadingComponent title="Size of your company by Employees" chartTitle={true} />
+             <HeadingComponent title="Size of your company by Revenue" chartTitle={true} />
              <AnimatedGaugeChart />
           </>
         )}
         {activeTab === 1 && (
-          <>
-            <HeadingComponent title="Company size by Employees" chartTitle={true} />
-            <BarChart value="5" min={20} max={100} />
-          </>
+          <div className={`${styles['act-tchart-maincontent']} mx-auto py-md-4`}>
+            <HeadingComponent title="Company by Revenue" chartTitle={true} />
+            <div className={styles['act-barchart-wrap']}>
+              <BarChart value={30} min={0} max={100} />
+            </div>
+          </div>
         )}
         <span className='act-chart-tagline'>Based on data of public companies</span>
       </div>

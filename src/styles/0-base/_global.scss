@@ -86,3 +86,74 @@ section {
     padding-inline: .4rem !important;
   }
 }
+
+.spacer {
+	width:100%;
+	height:50vh;
+	background:#ddd;
+}
+
+
+.gallery {
+  display:flex;	
+  gap: 60px;
+  // outline:1px solid red;
+}
+
+.left {
+	width:50%;
+}
+
+.detailsWrapper {
+	// margin:auto;
+	// width:80%;
+}
+
+.details {
+	height:100vh;
+	// outline:1px solid green;
+	display:flex;
+	flex-direction:column;
+	justify-content:center;
+}
+
+
+.right {
+	// outline:1px solid purple;
+	width:50%;
+	height:100vh;
+	display:flex;
+	flex-direction:column;
+	justify-content:center;
+}
+
+.photos {
+	// width:40vw;
+	height:30vw;
+	// background:maroon;
+	position:relative;
+  max-width: 100%;
+}
+
+.photo {
+	position:absolute;
+	width:100%;
+	height:100%;
+}
+
+.red {
+	// background: red;
+}
+
+.act-scroll-imgfit {
+  max-width: 100%;
+  object-fit: contain;
+}
+
+// .green {
+// 	background:green;
+// }
+
+// .blue {
+// 	background:blue;
+// }
