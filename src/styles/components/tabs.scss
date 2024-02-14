@@ -49,11 +49,13 @@
   width: fit-content;
   margin: 20px 0 0 0 !important;
   border: none;
-  padding: 8px 15px !important;
+  padding: 8px 0 0 !important;
   border-radius: 40px;
 }
 
 .myaccount_form {
+  width: 90%;
+
   .form-floating .form-control {
     padding: 1.5rem 0 0 0 !important;
   }
@@ -72,15 +74,10 @@
 .nav-underline {
   .nav-link {
     padding-right: 10px;
-    padding-left: 10px;
+    padding-left: 0;
     @extend .txt-gray-40;
     @extend .fs-18;
     font-weight: 500;
-
-    &:hover,
-    &:focus {
-      border-bottom-color: var(--bg-linegradient);
-    }
   }
 
   .nav-link.active,

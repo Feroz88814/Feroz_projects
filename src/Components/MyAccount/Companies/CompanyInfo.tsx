@@ -13,14 +13,14 @@ const CompanyInfo = ({ companydata }: any) => {
   const { data } = Datafetch('ceo')
   const [typebusiness, setTypeBusiness] = useState([
     {
-      value: companydata.type_of_business,
-      label: companydata.type_of_business,
+      value: companydata?.type_of_business,
+      label: companydata?.type_of_business,
     },
   ])
   const [industry, setIndustry] = useState([
     {
-      value: companydata.industry,
-      label: companydata.industry,
+      value: companydata?.industry,
+      label: companydata?.industry,
     },
   ])
   const initialValues = {
@@ -64,7 +64,7 @@ const CompanyInfo = ({ companydata }: any) => {
     <div>
       <Card className="mt-4 p-4">
         <h3>Company Information</h3>
-        <Card.Body>
+        <Card.Body className="ps-0">
           <Formik
             initialValues={initialValues}
             validationSchema={validationSchema}

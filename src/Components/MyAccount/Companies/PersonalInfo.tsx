@@ -52,7 +52,7 @@ const PersonalInfo = ({ data }: any) => {
     <div>
       <Card className="mt-4 p-4">
         <h3>Personal Information</h3>
-        <Card.Body>
+        <Card.Body className="ps-0">
           <Formik
             initialValues={initialValues}
             validationSchema={validationSchema}

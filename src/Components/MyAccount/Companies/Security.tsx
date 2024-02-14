@@ -39,7 +39,7 @@ const SecurityInfo = ({ data }: any) => {
     <div>
       <Card className="mt-4 p-4 pb-3">
         <h4>Security</h4>
-        <Card.Body>
+        <Card.Body className="ps-0">
           <div className={`${styles.security_tab} row `}>
             <div className="form-floating form-group col ">
               <div className="static-text">Email Id</div>
@@ -59,7 +59,7 @@ const SecurityInfo = ({ data }: any) => {
         <h6 className="fs-18 subtitle">
           The new password should be 8 characters long
         </h6>
-        <Card.Body>
+        <Card.Body className="ps-0">
           <Formik
             initialValues={changePassword}
             validationSchema={passwordSchema}
@@ -140,7 +140,7 @@ const SecurityInfo = ({ data }: any) => {
       </Card>
       <Card className="mt-4 p-4 pb-3 security_tab">
         <h4>Account Control</h4>
-        <Card.Body>
+        <Card.Body className="ps-0">
           <Formik
             initialValues={initialValues}
             onSubmit={async (values) => {

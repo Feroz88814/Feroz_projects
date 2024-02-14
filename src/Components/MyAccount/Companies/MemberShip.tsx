@@ -13,7 +13,7 @@ const MemberShip = ({ data }: any) => {
     <div>
       <Card className="mt-4 p-4 pb-3">
         <h4>Membership Details</h4>
-        <Card.Body>
+        <Card.Body className="ps-0">
           <div className={`row `}>
             <div className="form-floating form-group col ">
               <div className="static-text">Membership Status</div>
@@ -30,7 +30,7 @@ const MemberShip = ({ data }: any) => {
       </Card>
       <Card className="mt-4 p-4 pb-3">
         <h4>Billing Details</h4>
-        <Card.Body>
+        <Card.Body className="ps-0">
           <div className="myaccount_form row">
             <div className="col">
               <Card className={`${styles.membership_card}`}>
@@ -95,7 +95,7 @@ const MemberShip = ({ data }: any) => {
       </Card>
       <Card className="mt-4 p-4 pb-3">
         <h4>Invoice Details</h4>
-        <Card.Body>
+        <Card.Body className="ps-0">
           <div className="row">
             <div className={`${styles.invoicedetails} col-8 `}>
               <Table bordered>

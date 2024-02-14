@@ -1,15 +1,16 @@
-import React, { ReactNode } from 'react'
+import React, { ReactNode, lazy } from 'react'
 import { Card, Tab, Nav } from 'react-bootstrap'
-import PersonalInfo from './PersonalInfo'
-import CompanyInfo from './CompanyInfo'
-import SecurityInfo from './Security'
 import { useRemoveBodyBorder } from '../../Common/Methods'
 import NavbarCustom from '../../DashboardLayout/navbarCustom'
 import SideNavigation from '../../DashboardLayout/SideNavigation'
 import dashboardStyle from '../../DashboardLayout/dashboardLayout.module.scss'
 import myacccountStyle from '../Myaccount.module.scss'
-import MemberShip from './MemberShip'
-import CommunicationsPref from './CommunicationPref'
+
+const PersonalInfo = lazy(() => import('./PersonalInfo'))
+const CompanyInfo = lazy(() => import('./CompanyInfo'))
+const SecurityInfo = lazy(() => import('./Security'))
+const MemberShip = lazy(() => import('./MemberShip'))
+const CommunicationsPref = lazy(() => import('./CommunicationPref'))
 
 interface DashboardLayoutProps {
   children?: ReactNode
@@ -57,7 +58,7 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
       >
         <div className={`${myacccountStyle.inner_layout}`}>
           <Tab.Container id="myaccount" defaultActiveKey="personal">
-            <Card className="p-4">
+            <Card className="p-4 pb-0">
               <h1 className="h2 fw-semibold fs-32">
                 {myaccount?.personalInfo.firstname +
                   ' ' +

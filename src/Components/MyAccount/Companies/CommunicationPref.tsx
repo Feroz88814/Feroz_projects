@@ -8,7 +8,7 @@ const CommunicationsPref = ({ data }: any) => {
     <div className="communicationPref">
       <Card className="mt-4 p-4 pb-3">
         <h4>Account Security</h4>
-        <Card.Body>
+        <Card.Body className="ps-0">
           <div className={`row `}>
             <div className="col">
               <p className="fs-20">
@@ -33,7 +33,7 @@ const CommunicationsPref = ({ data }: any) => {
       </Card>
       <Card className="mt-4 p-4 pb-3">
         <h4>Updates and News</h4>
-        <Card.Body>
+        <Card.Body className="ps-0">
           <div className={`row `}>
             <div className="col">
               <p className="fs-20">
@@ -77,7 +77,7 @@ const CommunicationsPref = ({ data }: any) => {
       </Card>
       <Card className="mt-4 p-4 pb-3">
         <h4>Privacy and Data</h4>
-        <Card.Body>
+        <Card.Body className="ps-0">
           <div className={`row `}>
             <div className="col">
               <p className="fs-20">
