@@ -12,6 +12,42 @@
     &-content {
         border: 1px solid var(--tab-border-color);
         border-radius: var(--bs-brrd-12);
-        padding: 1.2rem;
+        padding: 1.4rem 1.2rem;
     }
+}
+
+
+// Button tabs
+
+.act-buttonTabs-container {
+    display: flex;
+    gap: 15px;
+} 
+
+.act-btntab-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-inline: 1rem;
+    padding-block: .45rem !important;
+}
+
+.act-flex-inline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+// Buttons tabs content
+
+.act-tchart-maincontent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 60px;
+}
+
+.act-barchart-wrap {
+    width: 423px;
+    max-width: 100%;
 }

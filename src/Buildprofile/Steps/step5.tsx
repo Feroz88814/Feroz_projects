@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import RangeSlider from '../../Components/Common/rangeInput'
+import { useRemoveBodyBorder } from '../../Components/Common/Methods'
 import styles from '../../Onboarding/Common/StepComponent/StepsComponent.module.scss'
 const Step5 = () => {
   const data = [
@@ -23,15 +24,7 @@ const Step5 = () => {
     setSliderValue(value as [number, number])
   }
 
-  useEffect(() => {
-    const body = document.body
-    if (body) {
-      body.classList.add('removeframeborder')
-      return () => {
-        body.classList.remove('removeframeborder')
-      }
-    }
-  }, [])
+  useRemoveBodyBorder()
 
   return (
     <div>

@@ -20,7 +20,8 @@ export const Layout = ({ children }: Props) => {
     '/onboarding',
     '/styleguide',
     '/dashboard',
-    '/buildcompany',
+    '/companies/buildcompany',
+    '/companies/Login',
     '/buildprofile',
   ]
   const hideHeaderAndFooter = routesWithoutHeaderAndFooter.some((route) =>

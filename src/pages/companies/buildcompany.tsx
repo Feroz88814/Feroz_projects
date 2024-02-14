@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
-import styles from '../Onboarding/Common/Onboarding.module.scss'
-import Leftvideo from '../Onboarding/Common/leftVideo'
+import styles from '../../Onboarding/Common/Onboarding.module.scss'
+import Leftvideo from '../../Onboarding/Common/leftVideo'
 import Link from 'next/link'
 
 const BuildCompany = () => {
@@ -22,7 +22,7 @@ const BuildCompany = () => {
           <>
             <div>
               <h1
-                className={`${styles.act_onboardheading} fs-26 fw-semibold act-textgradient--slide d-inline-block`}
+                className={`${styles.build_heading}  fs-26 fw-semibold act-textgradient--slide d-inline-block `}
               >
                 Build your company’s profile <br /> to start acquiring talent
               </h1>
@@ -43,7 +43,10 @@ const BuildCompany = () => {
           </Link>
           <p className="fs-18">
             Are you a registered user?{' '}
-            <Link className="act-link act-link--pri text-capitalize" href={'/'}>
+            <Link
+              className="act-link act-link--pri text-capitalize"
+              href={'/companies/Login'}
+            >
               {' '}
               Login
             </Link>

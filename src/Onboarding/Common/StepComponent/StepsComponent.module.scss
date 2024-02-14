@@ -1,12 +1,18 @@
-@import "../../../styles/0-base/functions";
-.act_stepsContent{
-    &_des {
-        font-weight: var(--fw-500);
-        letter-spacing: var(--spacing1);
-        color: var(--gray-400);
-        @include respond(mobile) {
-            font-size: 14px !important;
-            letter-spacing: 0;
-        }
+@import '../../../styles/0-base/functions';
+.act_stepsContent {
+  &_des {
+    font-weight: var(--fw-500);
+    letter-spacing: var(--spacing1);
+    color: var(--gray-400);
+    @include respond(mobile) {
+      font-size: 14px !important;
+      letter-spacing: 0;
     }
+  }
+}
+.act_stepsContentContainer {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  height: 45vh;
 }

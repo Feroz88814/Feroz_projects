@@ -1,16 +1,7 @@
-import React, { useEffect } from 'react'
-
+import React from 'react'
+import { useRemoveBodyBorder } from '../../Components/Common/Methods'
 const ThanksPage = () => {
-  useEffect(() => {
-    const body = document.body
-    if (body) {
-      body.classList.add('removeframeborder')
-      return () => {
-        body.classList.remove('removeframeborder')
-      }
-    }
-  }, [])
-
+  useRemoveBodyBorder()
   return (
     <div>
       <>

@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react'
-
+import React, { useState } from 'react'
+import { useRemoveBodyBorder } from '../../Components/Common/Methods'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
 
 import RangeSlider from '../../Components/Common/rangeInput'
@@ -41,16 +41,7 @@ const Step1 = () => {
     setSelectedRange(option)
   }
 
-  useEffect(() => {
-    const body = document.body
-    if (body) {
-      body.classList.add('removeframeborder')
-      return () => {
-        body.classList.remove('removeframeborder')
-      }
-    }
-  }, [])
-
+  useRemoveBodyBorder()
   return (
     <div>
       <>

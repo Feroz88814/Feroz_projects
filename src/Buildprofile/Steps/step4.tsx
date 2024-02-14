@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import RangeSlider from '../../Components/Common/rangeInput'
 import styles2 from '../../Onboarding/Common/StepComponent/StepsComponent.module.scss'
+import { useRemoveBodyBorder } from '../../Components/Common/Methods'
 const Step4 = () => {
   const data = [
     {
@@ -21,7 +22,7 @@ const Step4 = () => {
       label: 'Above 100,000 to Above 500,000',
     },
   ]
-
+  useRemoveBodyBorder()
   const rcsliderOptions = data
 
   const [selectedOption, setSelectedOption] = useState(rcsliderOptions[0].label)
@@ -38,16 +39,6 @@ const Step4 = () => {
     setSelectedOption(option.label)
     setSelectedRange(option)
   }
-
-  useEffect(() => {
-    const body = document.body
-    if (body) {
-      body.classList.add('removeframeborder')
-      return () => {
-        body.classList.remove('removeframeborder')
-      }
-    }
-  }, [])
 
   return (
     <div>

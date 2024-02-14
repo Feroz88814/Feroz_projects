@@ -24,7 +24,7 @@ const AnimatedText: React.FC<AnimatedTextProps> = ({ texts, onInView }) => {
             // Start the text change interval
             const interval = setInterval(() => {
               setCurrentTextIndex((prevIndex) => (prevIndex + 1) % texts.length);
-            }, 2500); // Change text every 5 seconds (adjust as needed)
+            }, 3500); // Change text every 5 seconds (adjust as needed)
 
             return () => {
               // Use the variable in the cleanup function
@@ -36,7 +36,7 @@ const AnimatedText: React.FC<AnimatedTextProps> = ({ texts, onInView }) => {
           }
         });
       },
-      { threshold: 0.5 } // Adjust the threshold as needed
+      { threshold: 0.8 } // Adjust the threshold as needed
     );
 
     if (animatedTextRef.current) {

@@ -1,12 +1,13 @@
 @import "../../../styles/0-base/functions";
 @import "../../../styles/utilities/text";
 .act_recCard {
-    border: 1px solid red;
     padding-inline: 1rem;
-    padding-block: 2rem;
+    padding-block: 1.4rem;
     border-radius: var(--bs-brrd-12);
     display: flex;
     gap: rem(40px);
+    background: var(--white);
+    align-items: center;
 
     &_des {
         @extend .fs-14;

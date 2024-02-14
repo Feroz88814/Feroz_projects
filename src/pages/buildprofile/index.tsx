@@ -5,7 +5,7 @@ import Image from 'next/image'
 import { useRouter } from 'next/router'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import Brandlogo from '../../../public/images/svg/mobile-logo.svg'
-// import Leftvideo from '../../Onboarding/Common/leftVideo';
+import * as Yup from 'yup'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
 import Link from 'next/link'
 const Leftvideo = dynamic(() => import('../../Onboarding/Common/leftVideo'), {
@@ -46,7 +46,6 @@ const PrifileIndexPage: React.FC = () => {
   const handleChange = () => {
     router.push(`/buildprofile/${selectedOption}`)
   }
-  // Condition for mobile
 
   return (
     <div className={styles.act_gridsplit}>
@@ -67,24 +66,34 @@ const PrifileIndexPage: React.FC = () => {
         </span>
 
         <Formik
-          initialValues={{ email: '', labelTexts: [''] }}
-          // validationSchema={
-          //   currentStep === 1
-          //     ? Yup.object({
-          //         email: Yup.string()
-          //           .matches(
-          //             /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}$/,
-          //             'Invalid email address',
-          //           )
-          //           .required('Enter your email address'),
-          //       })
-          //     : null
+          initialValues={{
+            ticket_symbol: '',
+            company_name: '',
+            company_website: '',
+          }}
+          validationSchema={() => {
+            if (selectedOption === 'Public') {
+              return Yup.object().shape({
+                ticket_symbol: Yup.string().required(
+                  'Ticket Symbol is required',
+                ),
+              })
+            } else if (selectedOption === 'Private') {
+              return Yup.object().shape({
+                company_name: Yup.string().required('Company Name is required'),
+                company_website: Yup.string().required(
+                  'Company Website is required',
+                ),
+              })
+            }
 
-          // }
-          // onSubmit={handleContinue}
-          onSubmit={(values) => {
+            return Yup.object().shape({}) // Default empty schema if none of the conditions match
+          }}
+          onSubmit={(values, { setSubmitting }) => {
+            // Add your form submission logic here
             console.log(values)
-            // handleContinue(values) // Proceed to the next step
+            setSubmitting(false)
+            handleChange() // Proceed to the next step
           }}
         >
           <Form>
@@ -124,12 +133,12 @@ const PrifileIndexPage: React.FC = () => {
                     autoComplete="off"
                     placeholder=" "
                   />
-                  <label htmlFor="floatingInput" className="form-label fs-20">
+                  <label htmlFor="ticket_symbol" className="form-label fs-20">
                     Ticket Symbol *
                   </label>
                   <ErrorMessage
                     className="error"
-                    name="email"
+                    name="ticket_symbol"
                     component="div"
                   />
                 </div>
@@ -139,19 +148,19 @@ const PrifileIndexPage: React.FC = () => {
                 {selectedOption === 'Private' && (
                   <div className="form-floating form-group act-bgtransparent my-3 me-xl-12 pe-xl-12">
                     <Field
-                      type="ticket_symbol"
+                      type="company_name"
                       className="form-control fs-20"
-                      name="ticket_symbol"
-                      id="ticket_symbol"
+                      name="company_name"
+                      id="company_name"
                       autoComplete="off"
                       placeholder=" "
                     />
-                    <label htmlFor="floatingInput" className="form-label fs-20">
-                      Company Name*
+                    <label htmlFor="company_name" className="form-label fs-20">
+                      Company Name *
                     </label>
                     <ErrorMessage
                       className="error"
-                      name="email"
+                      name="company_name"
                       component="div"
                     />
                   </div>
@@ -161,19 +170,22 @@ const PrifileIndexPage: React.FC = () => {
                 {selectedOption === 'Private' && (
                   <div className="form-floating form-group act-bgtransparent my-3 me-xl-12 pe-xl-12">
                     <Field
-                      type="ticket_symbol"
+                      type="company_website"
                       className="form-control fs-20"
-                      name="ticket_symbol"
-                      id="ticket_symbol"
+                      name="company_website"
+                      id="company_website"
                       autoComplete="off"
                       placeholder=" "
                     />
-                    <label htmlFor="floatingInput" className="form-label fs-20">
-                      Company Website*
+                    <label
+                      htmlFor="company_website"
+                      className="form-label fs-20"
+                    >
+                      Company Website *
                     </label>
                     <ErrorMessage
                       className="error"
-                      name="email"
+                      name="company_website"
                       component="div"
                     />
                   </div>
@@ -184,7 +196,7 @@ const PrifileIndexPage: React.FC = () => {
               <button
                 type="submit"
                 className={`${styles.act_stepNext} act-btn act-btn-primary fs-16 mt-0`}
-                onClick={handleChange}
+                // onClick={handleChange}
               >
                 Continue
               </button>

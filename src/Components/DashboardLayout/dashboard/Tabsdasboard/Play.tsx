@@ -2,6 +2,10 @@ import React, { useState } from 'react'
 import CustomTabs from '../../Common/customTabs';
 // import CustomCard from '../../../Common/Cards';
 import styles from './tabsdashboard.module.scss';
+import Content1 from '../Tabscontent/Pay/Content1';
+import Content2 from '../Tabscontent/Pay/Content2';
+import Content3 from '../Tabscontent/Pay/Content3';
+
 
 const tabsData = [
   {
@@ -21,10 +25,10 @@ const tabsData = [
   },
 ];
 
-// Example tab components
-const Tab1Content: React.FC = () => <div>Size by Revenue</div>;
-const Tab2Content: React.FC = () => <div>Content for Tab 2</div>;
-const Tab3Content: React.FC = () => <div>Content for Tab 3</div>;
+// Tab components
+const Tab1Content: React.FC = () => <div><Content1 /></div>;
+const Tab2Content: React.FC = () => <div><Content2 /></div>;
+const Tab3Content: React.FC = () => <div><Content3 /></div>;
 
 const tabComponents = [Tab1Content, Tab2Content, Tab3Content];
 

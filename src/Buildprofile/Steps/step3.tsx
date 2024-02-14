@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import styles from '../../Onboarding/Common/StepComponent/StepsComponent.module.scss'
 import { ErrorMessage, Field, Formik } from 'formik'
 import textbox from '../../Onboarding/Common/Onboarding.module.scss'
 import { Form } from 'react-bootstrap'
+import { useRemoveBodyBorder } from '../../Components/Common/Methods'
 interface RegistrationFormValues {
   email: string
   labelTexts: string[]
@@ -12,17 +13,7 @@ const Step3 = () => {
   const totalSteps = 4
   const [currentStep, setCurrentStep] = useState(1)
   // const [submittedEmail, setSubmittedEmail] = useState('')
-
-  useEffect(() => {
-    const body = document.body
-    if (body) {
-      body.classList.add('removeframeborder')
-      return () => {
-        body.classList.remove('removeframeborder')
-      }
-    }
-  }, [])
-
+  useRemoveBodyBorder()
   const handleContinue = (values: RegistrationFormValues) => {
     console.log('Handling continue for step:', currentStep)
     console.log('Form values:', values)

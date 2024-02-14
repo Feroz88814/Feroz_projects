@@ -11,6 +11,7 @@ import Step4 from './Steps/Step4'
 import { VideoTypeProps } from '../../Components/Common/commonTypes'
 import Datafetch from '../DataFetching'
 import { saveData } from '../../pages/api/onboarding'
+import BackIcon from '../../Components/Common/BackIcon'
 
 const CEOPage = (props: VideoTypeProps) => {
   const { setIsVideoSmall } = props
@@ -74,21 +75,7 @@ const CEOPage = (props: VideoTypeProps) => {
       <div className={`${styles.act_stepscontainer}`}>
         {currentStep > 0 && (
           <div className={styles.act_backBtn} onClick={handlePrevStep}>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-            >
-              <path
-                d="M20 12H4M4 12L10 18M4 12L10 6"
-                stroke="#717176"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
+         <BackIcon/>
           </div>
         )}
 

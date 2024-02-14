@@ -29,3 +29,18 @@
         gap: rem(10px);
     }
 }
+
+.act-cardtab-container {
+    &.active {
+        .act-card-gradient {
+            background: var(--bg-linegradient-trans) !important;
+        }
+        .act-cardrec {
+            background: transparent;
+        }  
+        .act-btn {
+            background: var(--primary-blue-600);
+            color: var(--white);
+        }
+    }
+}
