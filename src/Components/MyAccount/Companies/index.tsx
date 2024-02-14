@@ -1,9 +1,35 @@
-import React from 'react'
-import { Card, Container, Tab, Nav } from 'react-bootstrap'
+import React, { ReactNode } from 'react'
+import { Card, Tab, Nav } from 'react-bootstrap'
 import PersonalInfo from './PersonalInfo'
 import CompanyInfo from './CompanyInfo'
+import SecurityInfo from './Security'
+import { useRemoveBodyBorder } from '../../Common/Methods'
+import NavbarCustom from '../../DashboardLayout/navbarCustom'
+import SideNavigation from '../../DashboardLayout/SideNavigation'
+import dashboardStyle from '../../DashboardLayout/dashboardLayout.module.scss'
+import myacccountStyle from '../Myaccount.module.scss'
+import MemberShip from './MemberShip'
+import CommunicationsPref from './CommunicationPref'
 
-const MyAccountCompanies = () => {
+interface DashboardLayoutProps {
+  children?: ReactNode
+}
+
+interface NavbarCustomProps {
+  authorName: string
+  authorDesignation: string
+}
+
+const authorName = 'John Doe'
+const authorDesignation = 'Chief Executive Officer'
+
+const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
+  useRemoveBodyBorder()
+
+  const navbarCustomProps: NavbarCustomProps = {
+    authorName,
+    authorDesignation,
+  }
   const myaccount = {
     personalInfo: {
       firstname: 'Christie',
@@ -21,81 +47,66 @@ const MyAccountCompanies = () => {
       about: 'About us..',
     },
   }
-  return (
-    <div>
-      <Container>
-        <Tab.Container id="myaccount" defaultActiveKey="personal">
-          <Card className="p-4">
-            <h1 className="h2 fw-semibold fs-32">
-              {myaccount?.personalInfo.firstname +
-                ' ' +
-                myaccount?.personalInfo.lastname +
-                "'s Account"}{' '}
-            </h1>
-            {/* <Tabs className="myaccount_tabs">
-            <Tab eventKey="personal" title="Personal Information">
-              <Card.Body>This is some text within a card body.</Card.Body>
-            </Tab>
-            <Tab eventKey="company" title="Company Information">
-              <Card.Body>This is some text within a card body. cvvcv</Card.Body>
-            </Tab>
-            <Tab eventKey="security" title="Security">
-              <Card.Body>This is some text within a card body. cvvcv</Card.Body>
-            </Tab>
-            <Tab eventKey="membership" title="Membership Details">
-              <Card.Body>This is some text within a card body. cvvcv</Card.Body>
-            </Tab>
-            <Tab eventKey="preferences" title="Communications Preferences">
-              <Card.Body>This is some text within a card body. cvvcv</Card.Body>
-            </Tab>
-          </Tabs> */}
-            <Nav variant="underline" className="myaccount_tabs">
-              <Nav.Item>
-                <Nav.Link eventKey="personal">Personal Information</Nav.Link>
-              </Nav.Item>
-              <Nav.Item>
-                <Nav.Link eventKey="company">Company Information</Nav.Link>
-              </Nav.Item>
-              <Nav.Item>
-                <Nav.Link eventKey="security">Security</Nav.Link>
-              </Nav.Item>
-              <Nav.Item>
-                <Nav.Link eventKey="membership">Membership Details</Nav.Link>
-              </Nav.Item>
-              <Nav.Item>
-                <Nav.Link eventKey="preferences">
-                  Communications Preferences
-                </Nav.Link>
-              </Nav.Item>
-            </Nav>
-          </Card>
 
-          <Tab.Content>
-            <Tab.Pane eventKey="personal">
-              <PersonalInfo data={myaccount?.personalInfo} />
-            </Tab.Pane>
-            <Tab.Pane eventKey="company">
-              <CompanyInfo companydata={myaccount?.companyInfo} />
-            </Tab.Pane>
-            <Tab.Pane eventKey="security">
-              <Card className="mt-4">
-                <Card.Body>This is some text within a card body.</Card.Body>
-              </Card>
-            </Tab.Pane>
-            <Tab.Pane eventKey="membership">
-              <Card className="mt-4">
-                <Card.Body>This is some text within a card body.</Card.Body>
-              </Card>
-            </Tab.Pane>
-            <Tab.Pane eventKey="preferences">
-              <Card className="mt-4">
-                <Card.Body>This is some text within a card body.</Card.Body>
-              </Card>
-            </Tab.Pane>
-          </Tab.Content>
-        </Tab.Container>
-      </Container>
+  return (
+    <div className={dashboardStyle.act_dashboardwraper}>
+      <NavbarCustom {...navbarCustomProps} />
+      <SideNavigation />
+      <div
+        className={`${dashboardStyle.act_dashboard_contentpage} act-sideexpand ${myacccountStyle.main_layout}`}
+      >
+        <div className={`${myacccountStyle.inner_layout}`}>
+          <Tab.Container id="myaccount" defaultActiveKey="personal">
+            <Card className="p-4">
+              <h1 className="h2 fw-semibold fs-32">
+                {myaccount?.personalInfo.firstname +
+                  ' ' +
+                  myaccount?.personalInfo.lastname +
+                  "'s Account"}{' '}
+              </h1>
+              <Nav variant="underline" className="myaccount_tabs">
+                <Nav.Item>
+                  <Nav.Link eventKey="personal">Personal Information</Nav.Link>
+                </Nav.Item>
+                <Nav.Item>
+                  <Nav.Link eventKey="company">Company Information</Nav.Link>
+                </Nav.Item>
+                <Nav.Item>
+                  <Nav.Link eventKey="security">Security</Nav.Link>
+                </Nav.Item>
+                <Nav.Item>
+                  <Nav.Link eventKey="membership">Membership Details</Nav.Link>
+                </Nav.Item>
+                <Nav.Item>
+                  <Nav.Link eventKey="preferences">
+                    Communications Preferences
+                  </Nav.Link>
+                </Nav.Item>
+              </Nav>
+            </Card>
+
+            <Tab.Content>
+              <Tab.Pane eventKey="personal">
+                <PersonalInfo data={myaccount?.personalInfo} />
+              </Tab.Pane>
+              <Tab.Pane eventKey="company">
+                <CompanyInfo companydata={myaccount?.companyInfo} />
+              </Tab.Pane>
+              <Tab.Pane eventKey="security">
+                <SecurityInfo companydata={myaccount?.companyInfo} />
+              </Tab.Pane>
+              <Tab.Pane eventKey="membership">
+                <MemberShip companydata={myaccount?.companyInfo} />
+              </Tab.Pane>
+              <Tab.Pane eventKey="preferences">
+                <CommunicationsPref companydata={myaccount?.companyInfo} />
+              </Tab.Pane>
+            </Tab.Content>
+          </Tab.Container>
+        </div>
+      </div>
     </div>
   )
 }
+
 export default MyAccountCompanies

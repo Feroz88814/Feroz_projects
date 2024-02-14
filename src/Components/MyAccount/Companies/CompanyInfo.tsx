@@ -4,6 +4,8 @@ import * as Yup from 'yup'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
 import { CustomDropdown } from '../../customDropdown'
 import Datafetch from '../../../Onboarding/DataFetching'
+import styles from '../Myaccount.module.scss'
+
 //import axios from 'axios'
 
 const CompanyInfo = ({ companydata }: any) => {
@@ -154,17 +156,19 @@ const CompanyInfo = ({ companydata }: any) => {
 
               <div className="form-floating form-group col-md-12">
                 <Field
-                  type="textarea"
-                  className="form-control act-border-gray fs-20"
+                  component="textarea"
+                  className={`${styles.textarea} fs-20`}
                   name="about"
                   id="about"
                   multiline
                   row={5}
-                  autocomplete="off"
                   placeholder=" "
-                  minHeight={100}
                 />
-                <label htmlFor="floatingInput" className="form-label fs-20">
+                <label
+                  htmlFor="floatingInput"
+                  className="form-label fs-20"
+                  style={{ fontSize: '0.9rem' }}
+                >
                   About your company
                 </label>
                 <ErrorMessage className="error" name="about" component="div" />

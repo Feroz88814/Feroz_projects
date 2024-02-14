@@ -57,6 +57,11 @@
   .form-floating .form-control {
     padding: 1.5rem 0 0 0 !important;
   }
+  .form-floating .act-border-gray {
+    border: none !important;
+    border-radius: 0;
+    border-bottom: 1px solid var(--grey-200) !important;
+  }
   .static-text {
     font-size: 14px;
     font-weight: var(--fw-400);
@@ -66,15 +71,15 @@
 }
 .nav-underline {
   .nav-link {
-    padding-right: 10;
-    padding-left: 10;
+    padding-right: 10px;
+    padding-left: 10px;
     @extend .txt-gray-40;
     @extend .fs-18;
     font-weight: 500;
 
     &:hover,
     &:focus {
-      border-bottom-color: currentcolor;
+      border-bottom-color: var(--bg-linegradient);
     }
   }
 
