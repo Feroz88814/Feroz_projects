@@ -13,12 +13,13 @@ gsap.registerPlugin(ScrollTrigger)
 
 const GalleryComponent = () => {
   useEffect(() => {
-    gsap.set('.photo:not(:first-child)', { opacity: 0, scale: .5 })
+    gsap.set('.photo:not(:first-child)', {clipPath: 'circle(0% at 0% 100%)',
+    transformOrigin: '0% 100%',  scale: 1.1, })
 
     const animation = gsap.to('.photo:not(:first-child)', {
-      opacity: 1,
-      scale: 1,
+      clipPath: 'circle(140% at 0% 100%)',
       duration: 1,
+      scale: 1,
       stagger: 1,
     })
 
@@ -129,9 +130,6 @@ const GalleryComponent = () => {
           </Col>
         </Row>
       </Container>
-      <div className="spacer"></div>
-      <div className="spacer"></div>
-      <div className="spacer"></div>
     </>
   )
 }
