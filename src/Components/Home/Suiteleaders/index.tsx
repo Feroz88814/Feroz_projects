@@ -14,7 +14,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 const SuiteLeaders = (props: any) => {
   const { headingFirst, headingLast } = props
-  const texts = ['is backed by', 'is built by', 'and built for'];
+  const texts = ['Backed by', 'Built by', 'Built for'];
   // const textsArray = dynamicTexts.map((text:any) => text.slider_text)
   const handleSectionInView = () => {
     // Start your animation or any other actions when the section is in view
@@ -34,17 +34,17 @@ const SuiteLeaders = (props: any) => {
       },
     })
   }, [])
+  {/* <MultiTextAnimation
+    words={textsArray}
+    wait={3000}
+  /> */}
   return (
     <section className="act-section100 act-overflow">
       <Container>
         <Row>
           <Col xxl={9} xl={11} lg={12} className="mx-auto text-center gsp-section">
-            <h2 className={`${styles.act_slideheading} h1 px-xl-5 txt-scroll`}>
-              {headingFirst}
-              {/* <MultiTextAnimation
-                words={textsArray}
-                wait={3000}
-              /> */}
+            <h2 className={`${styles.act_slideheading} h1 txt-scroll px-xl-5`}>
+              {headingFirst} - 
                <AnimatedText texts={texts} onInView={handleSectionInView} />
               {headingLast}
             </h2>

@@ -4,19 +4,26 @@ import SpeedoMeter from '../../../Components/Common/SpeedMeter'
 import styles from '../../Common/Onboarding.module.scss'
 import RangeSlider from '../../../Components/Common/rangeInput'
 
-const Step4 = ({data}:any) => {
+const Step4 = ({ data, handleChangeQut }: any) => {
   const rcsliderOptions = data?.onboardingOption
 
-  const rcOption  = (rcsliderOptions[0])
+  const rcOption = rcsliderOptions[0]
 
-  const [sliderValue, setSliderValue] = useState<[number, number]>([0, 2])
+  const [sliderValue, setSliderValue] = useState<any>(rcOption.min)
 
-  const handleSliderChange = (value: number | number[]) => {
-    setSliderValue(value as [number, number])
+  const handleSliderChange = (value: any) => {
+    setSliderValue(value)
   }
-
+  React.useEffect(() => {
+    const qutParam = {
+      question_id: data?.postID || 2,
+      answer_type: 'cNoofyears',
+      answer: sliderValue,
+    }
+    handleChangeQut(qutParam)
+  }, [sliderValue])
   return (
-    <div className={`${styles.act_stepsgrid} act-rangesliderinfo`}>
+    <div className={`${styles.act_stepsgrid} `}>
       <div>
         <StepComponent heading={data?.title} />
         <div className="mt-md-5 pt-2">
@@ -25,7 +32,7 @@ const Step4 = ({data}:any) => {
             max={parseInt(rcOption.max)}
             value={sliderValue}
             onChange={handleSliderChange}
-            unit={rcOption.unit_for_min+'s'}
+            unit={rcOption.unit_for_min + 's'}
           />
 
           <div className="d-flex justify-content-between mt-1">
@@ -36,7 +43,12 @@ const Step4 = ({data}:any) => {
               {rcOption.max} {rcOption.unit_for_max}
             </span>
           </div>
-          <p className='fs-14 mt-3' style={{fontStyle: 'italic', color: 'rgba(50, 50, 50, 0.75)'}}>Slide to change numbers</p>
+          <p
+            className="fs-14 mt-3"
+            style={{ fontStyle: 'italic', color: 'rgba(50, 50, 50, 0.75)' }}
+          >
+            Slide to change numbers
+          </p>
         </div>
       </div>
       <div className="">

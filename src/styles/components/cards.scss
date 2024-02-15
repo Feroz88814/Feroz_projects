@@ -1,0 +1,14 @@
+.act-card-gradient {
+    background: var(--bg-linegradient);
+    padding: rem(1px);
+    border-radius: var(--bs-brrd-12);
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.act-chart-tagline {
+    font-size: rem(10px);
+    line-height: rem(13px);
+    color: #323232;
+    font-style: italic;
+}

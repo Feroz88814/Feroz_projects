@@ -1,5 +1,5 @@
 import { useRouter } from 'next/router'
-import React from 'react'
+import React, { useState } from 'react'
 import styles from '../../Common/Onboarding.module.scss'
 import ProgressBar from '../../Common/ProgressBar'
 import Step from '../../Common/StepComponent/step'
@@ -8,10 +8,20 @@ import ScreenWithBarGraph from '../ScreenWithBarGraph'
 import axios from 'axios'
 import { base_url } from '../../../pages/api/base'
 import IndustriesInCareer from '../IndustriesInCareer'
+import EmployeesInCompany from '../EmployeesInCompany'
+import TopAcheivements from '../TopAcheivements'
+import ComingSoonScreenSlider from '../ComingSoonScreenWithRange'
+import EverLedAnIpo from '../EverLedAnIpo'
+import NetImpact from '../NetImpact'
+import ScreenWithSpeedometer from '../../Ceo/Steps/Step4'
+import ComingSoonWithInput from '../ComingSoonWithInput'
+import CapturedValues from '../CapturedValues'
+import SuccessMsgPage from '../SuccessMsgPage'
+import BackIcon from '../../../Components/Common/BackIcon'
 
 const RightSideContent = ({ setIsVideoSmall }: any) => {
   const router = useRouter()
-  const totalSteps = 10
+  const totalSteps = 32
   const [currentStep, setCurrentStep] = React.useState(1)
 
   const handleNextStep = () => {
@@ -19,7 +29,6 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
       setCurrentStep(currentStep + 1)
     }
   }
-
   const handlePrevStep = () => {
     if (currentStep > 1) {
       setCurrentStep(currentStep - 1)
@@ -30,6 +39,28 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
 
   const [data, setData] = React.useState<any[]>([])
 
+  const [annualCashBonus, setAnnualCashBonus] = React.useState([
+    { individual_perfomance: '' },
+    { company_performance: '' },
+  ])
+
+  const [companyPerformance, setCompanyPerformance] = useState([
+    { profit_growth: '' },
+    { revenue_growth: '' },
+    { other: '' },
+  ])
+
+  const [annualStockGrant, setAnnualStockGrant] = useState([
+    { time_vested_portion: '' },
+    { performance_linked_portion: '' },
+  ])
+
+  const [performanceBasedStock, setPerformanceBasedStock] = useState([
+    { revenue_growth: '' },
+    { TSR_based: '' },
+    { other: '' },
+  ])
+
   React.useEffect(() => {
     axios
       .post(base_url + '/csute-onboarding-eighty', {
@@ -39,31 +70,30 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
       .catch((err) => console.log(err.message))
   }, [])
 
+  const skippablePages = [21, 22, 24, 25, 26, 27, 28, 29, 30]
+
   return (
     <div
       className={`${styles.act_onboardContent}
        ${styles.act_onboardContent__steps} position-relative`}
     >
-      <ProgressBar totalSteps={totalSteps} currentStep={currentStep} />
-
+      {currentStep !== 32 && (
+        <>
+          <ProgressBar totalSteps={totalSteps} currentStep={currentStep} />
+          <ul
+            className={`d-flex justify-content-around
+       ${styles.stepper_label}`}
+          >
+            <li className={styles.active}>Company</li>
+            <li className={currentStep > 4 ? styles.active : ''}>CFO Role</li>
+            <li className={currentStep > 18 ? styles.active : ''}>Salary</li>
+          </ul>
+        </>
+      )}
       <div className={`${styles.act_stepscontainer}`}>
-        {currentStep > 0 && (
+        {currentStep > 0 && currentStep !== 32 && (
           <div className={styles.act_backBtn} onClick={handlePrevStep}>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-            >
-              <path
-                d="M20 12H4M4 12L10 18M4 12L10 6"
-                stroke="#717176"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
+            <BackIcon />
           </div>
         )}
 
@@ -108,21 +138,148 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
             setIsVideoSmall={setIsVideoSmall}
           />
         </Step>
+        <Step stepNumber={7} currentStep={currentStep}>
+          <EmployeesInCompany
+            data={data[6]}
+            setIsVideoSmall={setIsVideoSmall}
+          />
+        </Step>
+        <Step stepNumber={8} currentStep={currentStep}>
+          <TopAcheivements data={data[7]} />
+        </Step>
+        <Step stepNumber={9} currentStep={currentStep}>
+          <ComingSoonScreenSlider data={data[8]} />
+        </Step>
+        <Step stepNumber={10} currentStep={currentStep}>
+          <ComingSoonScreenSlider data={data[9]} />
+        </Step>
+        <Step stepNumber={11} currentStep={currentStep}>
+          <ComingSoonScreenSlider data={data[10]} />
+        </Step>
+        <Step stepNumber={12} currentStep={currentStep}>
+          <EverLedAnIpo data={data[11]} />
+        </Step>
+        <Step stepNumber={13} currentStep={currentStep}>
+          <ComingSoonScreenSlider data={data[12]} />
+        </Step>
+        <Step stepNumber={14} currentStep={currentStep}>
+          <NetImpact data={data[13]} />
+        </Step>
+        <Step stepNumber={15} currentStep={currentStep}>
+          <ScreenWithBarGraph
+            data={data[14]}
+            chartHeading="GM/Employee"
+            setIsVideoSmall={setIsVideoSmall}
+          />
+        </Step>
+        <Step stepNumber={16} currentStep={currentStep}>
+          <ScreenWithBarGraph
+            data={data[15]}
+            chartHeading="Market Cap growth rate in your industry group"
+            setIsVideoSmall={setIsVideoSmall}
+          />
+        </Step>
+        <Step stepNumber={17} currentStep={currentStep}>
+          <ScreenWithBarGraph
+            data={data[16]}
+            chartHeading="PE Growth rate in your industry group"
+            setIsVideoSmall={setIsVideoSmall}
+          />
+        </Step>
+        <Step stepNumber={18} currentStep={currentStep}>
+          <ScreenWithBarGraph
+            data={data[17]}
+            chartHeading="EBITDA in your industry group"
+            setIsVideoSmall={setIsVideoSmall}
+          />
+        </Step>
+        {/* salary section starts */}
+        <Step stepNumber={19} currentStep={currentStep}>
+          <ScreenWithSpeedometer data={data[18]} />
+        </Step>
+        <Step stepNumber={20} currentStep={currentStep}>
+          <ScreenWithBarGraph
+            data={data[19]}
+            chartHeading="Target Bonus %"
+            setIsVideoSmall={setIsVideoSmall}
+          />
+        </Step>
+        <Step stepNumber={21} currentStep={currentStep}>
+          <ComingSoonWithInput
+            data={data[20]}
+            inputFields={annualCashBonus}
+            setInputFields={setAnnualCashBonus}
+          />
+        </Step>
+        <Step stepNumber={22} currentStep={currentStep}>
+          <ComingSoonWithInput
+            data={data[21]}
+            inputFields={companyPerformance}
+            setInputFields={setCompanyPerformance}
+          />
+        </Step>
+        <Step stepNumber={23} currentStep={currentStep}>
+          <ScreenWithSpeedometer data={data[22]} />
+        </Step>
       </div>
+      <Step stepNumber={24} currentStep={currentStep}>
+        <ComingSoonWithInput
+          data={data[23]}
+          inputFields={annualStockGrant}
+          setInputFields={setAnnualStockGrant}
+        />
+      </Step>
+      <Step stepNumber={25} currentStep={currentStep}>
+        <ComingSoonScreenSlider data={data[24]} />
+      </Step>
+      <Step stepNumber={26} currentStep={currentStep}>
+        <ComingSoonWithInput
+          data={data[25]}
+          inputFields={performanceBasedStock}
+          setInputFields={setPerformanceBasedStock}
+        />
+      </Step>
+      <Step stepNumber={27} currentStep={currentStep}>
+        <ComingSoonScreenSlider data={data[26]} />
+      </Step>
+      <Step stepNumber={28} currentStep={currentStep}>
+        <ComingSoonScreenSlider data={data[27]} />
+      </Step>
+      <Step stepNumber={29} currentStep={currentStep}>
+        <ComingSoonScreenSlider data={data[28]} />
+      </Step>
+      <Step stepNumber={30} currentStep={currentStep}>
+        <ComingSoonScreenSlider data={data[29]} />
+      </Step>
+      <Step stepNumber={31} currentStep={currentStep}>
+        <CapturedValues setIsVideoSmall={setIsVideoSmall} />
+      </Step>
+      <Step stepNumber={32} currentStep={currentStep}>
+        <SuccessMsgPage setIsVideoSmall={setIsVideoSmall} />
+      </Step>
+
       <div className={styles.act_stepsFooter}>
-        <button
-          className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
-          onClick={handleNextStep}
-        >
-          Continue
-        </button>
-        <p className="fs-18">
-          Not sure how Actualized works?{' '}
-          <Link className="act-link act-link--pri text-capitalize" href={'/'}>
-            {' '}
-            Explore here
-          </Link>
-        </p>
+        <div className="d-flex gap-3 gap-md-4">
+          <button
+            className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
+            onClick={handleNextStep}
+          >
+            {currentStep !== 32 ? 'Continue' : 'Go to Dashboard'}
+          </button>
+          {skippablePages.includes(currentStep) && (
+            <button className="act-btn act-border act-border-pri-info">
+              Skip if it does not apply
+            </button>
+          )}
+        </div>
+        {currentStep < 31 && (
+          <p className="fs-18">
+            Not sure how Actualized works?{' '}
+            <Link className="act-link act-link--pri text-capitalize" href={'/'}>
+              Explore here
+            </Link>
+          </p>
+        )}
       </div>
     </div>
   )

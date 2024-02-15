@@ -140,7 +140,7 @@ const AnimatedGaugeChart: React.FC = () => {
     }
   }, []) // Empty dependency array ensures this effect runs once when the component mounts
 
-  return <div id="chartdiv" style={{ width: '100%', height: '300px' }}></div>
+  return <div id="chartdiv" style={{ width: '350px', height: '300px' }}></div>
 }
 
 export default AnimatedGaugeChart

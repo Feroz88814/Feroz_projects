@@ -1,31 +1,33 @@
 // components/Header.tsx
 import React, { useState, useEffect, useRef } from 'react'
-import { useRouter } from 'next/router';
-import Image from 'next/image';
+import { useRouter } from 'next/router'
+import Image from 'next/image'
 import Button from 'react-bootstrap/Button'
 import Container from 'react-bootstrap/Container'
 import Nav from 'react-bootstrap/Nav'
 import Navbar from 'react-bootstrap/Navbar'
 import styles from './header.module.scss'
 import { usePathname } from 'next/navigation'
-import logoImg from "../../../../public/images/svg/mobile-logo.svg";
+import logoImg from '../../../../public/images/svg/mobile-logo.svg'
 
 const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false)
   const [prevScrollPos, setPrevScrollPos] = useState(0)
-  const [collapseOpen, setCollapseOpen] = useState(false);
+  const [collapseOpen, setCollapseOpen] = useState(false)
   const [addHeaderClass, setAddHeaderClass] = useState(false)
   const pathname = usePathname()
   const videoLessPages = ['/terms-conditions', '/contact']
   const scrollOffsetToShowBgWhite = 100
 
-  const router = useRouter();
-
+  const router = useRouter()
+  const currentUrlPath = router.pathname
   const handleLogin = () => {
-    // Add any login logic here if needed
-    // Then navigate to the login page
-    router.push('/login'); // Replace '/login' with the actual path to your login page
-  };
+    if (currentUrlPath === '/companies') {
+      router.push('/companies/Login') // Replace '/login' with the actual path to your login page
+    } else {
+      router.push('/login') // Replace '/login' with the actual path to your login page
+    }
+  }
 
   useEffect(() => {
     const handleScroll = () => {
@@ -47,30 +49,30 @@ const Header: React.FC = () => {
   // For mobile making hmaber fadein
 
   const handleToggle = () => {
-    setCollapseOpen(!collapseOpen);
-  };
-
-  const collapseRef = useRef(null);
-
- const handleClose = () => {
-  setCollapseOpen(false);
-
-  // Remove 'show' class from the collapse element
-  const collapseElement = document.getElementById('responsive-navbar-nav');
-  console.log('Collapse Element:', collapseElement);
-
-  if (collapseElement) {
-    collapseElement.classList.remove('show');
+    setCollapseOpen(!collapseOpen)
   }
-};
+
+  const collapseRef = useRef(null)
+
+  const handleClose = () => {
+    setCollapseOpen(false)
+
+    // Remove 'show' class from the collapse element
+    const collapseElement = document.getElementById('responsive-navbar-nav')
+    console.log('Collapse Element:', collapseElement)
+
+    if (collapseElement) {
+      collapseElement.classList.remove('show')
+    }
+  }
 
   useEffect(() => {
     if (collapseOpen) {
-      document.body.classList.add(styles.bodyoverflow);
+      document.body.classList.add(styles.bodyoverflow)
     } else {
-      document.body.classList.remove(styles.bodyoverflow);
+      document.body.classList.remove(styles.bodyoverflow)
     }
-  }, [collapseOpen]);
+  }, [collapseOpen])
 
   return (
     <header>
@@ -89,7 +91,7 @@ const Header: React.FC = () => {
         }`}
       >
         <Container>
-          <Navbar.Brand className='me-0' href="/">
+          <Navbar.Brand className="me-0" href="/">
             <svg
               viewBox="0 0 185 45"
               fill="none"
@@ -174,7 +176,10 @@ const Header: React.FC = () => {
               />
             </svg>
           </Navbar.Brand>
-          <Navbar.Toggle aria-controls="basic-navbar-nav" onClick={handleToggle} >
+          <Navbar.Toggle
+            aria-controls="basic-navbar-nav"
+            onClick={handleToggle}
+          >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="24"
@@ -191,12 +196,30 @@ const Header: React.FC = () => {
               />
             </svg>
           </Navbar.Toggle>
-           <Navbar.Collapse id="responsive-navbar-nav" ref={collapseRef} className={`${collapseOpen ? styles.menushow : ''}`} >
+          <Navbar.Collapse
+            id="responsive-navbar-nav"
+            ref={collapseRef}
+            className={`${collapseOpen ? styles.menushow : ''}`}
+          >
             <div className={`${styles.act_headerlogo} d-flex d-md-none`}>
               <Image src={logoImg} alt="Brand logo" />
-                <svg onClick={handleClose} className={styles.act_closebtn} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
-                  <path d="M17 7L7 17M7 7L17 17" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
+              <svg
+                onClick={handleClose}
+                className={styles.act_closebtn}
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+              >
+                <path
+                  d="M17 7L7 17M7 7L17 17"
+                  stroke="black"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
             </div>
             <Nav className={`${styles.act_navlist} mx-md-auto`}>
               <Nav.Link
@@ -207,16 +230,24 @@ const Header: React.FC = () => {
               >
                 Executives
               </Nav.Link>
-              <Nav.Link className={`${styles.act_navlink} act-navlink`} href="/companies">
+              <Nav.Link
+                className={`${styles.act_navlink} act-navlink`}
+                href="/companies"
+              >
                 Companies
               </Nav.Link>
-              <Nav.Link className={`${styles.act_navlink} act-navlink`} href="/boards">
+              <Nav.Link
+                className={`${styles.act_navlink} act-navlink`}
+                href="/boards"
+              >
                 Boards
               </Nav.Link>
             </Nav>
             <div className={styles.mContainer}>
               <Button
-                className={`${styles.act_navbtn} act-btn act-btn--default act-btn--sm`} onClick={handleLogin}>
+                className={`${styles.act_navbtn} act-btn act-btn--default act-btn--sm`}
+                onClick={handleLogin}
+              >
                 Login
               </Button>
             </div>

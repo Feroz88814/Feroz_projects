@@ -1,0 +1,46 @@
+@import "../../../styles/0-base/functions";
+
+.headersticky {
+    position: sticky;
+    background: var(--ct-topbar-bg);
+    top: 0;
+    transition: all .25s ease-in-out;
+    z-index: 10;
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border-gray100);
+    margin-left: var(--leftbar-width-sm);
+}
+
+
+.act-navbarcustom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 1rem;
+    padding-inline: 3rem;
+    &__right {
+        display: flex;
+        align-items: center;
+        gap: rem(40px);
+    }
+    &__link {
+        text-decoration: none;
+    }
+}
+
+// Author info
+
+.authorInfo {
+    display: flex;
+    gap: 10px;
+}
+
+.act-author-profile {
+    border-radius: 50%;
+}
+
+.authorDesignation {
+    display: inline-block;
+    font-weight: var(--fw-500);
+    color: var(--primary-blue-500);
+}

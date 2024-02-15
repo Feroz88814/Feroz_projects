@@ -43,15 +43,15 @@ function BarChart({ value, min, max }: any) {
     series.dataFields.categoryX = 'category'
     series.name = 'Value'
     series.columns.template.tooltipText = '{categoryX}: [bold]{valueY}[/]'
-    series.columns.template.fillOpacity = 0.8
+    series.columns.template.fillOpacity = .9
     series.columns.template.adapter.add('fill', function (fill, target: any) {
       let category = target.dataItem?.categoryX
       if (category == 'Median') {
-        return am4core.color('red')
+        return am4core.color('#DEE3FB')
       } else if (category == 'Yours') {
-        return am4core.color('magenta')
+        return am4core.color('#336CDC')
       } else if (category == '90th') {
-        return am4core.color('blue')
+        return am4core.color('#15387D')
       } else {
         return fill
       }

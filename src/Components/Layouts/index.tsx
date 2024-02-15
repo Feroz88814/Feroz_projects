@@ -1,33 +1,44 @@
 // import dynamic from "next/dynamic";
-import React, { ReactNode, useEffect } from "react";
-import { useRouter } from "next/router";
-import Header from "./Header";
-import Footer from "./Footer";
+import React, { ReactNode, useEffect } from 'react'
+import { useRouter } from 'next/router'
+import Header from './Header'
+import Footer from './Footer'
 // const Header = dynamic(() => import("./Header"));
 // const NavBar = dynamic(() => import("./NavBar"));
 // import styles from "../Layouts/Header/header.module.scss";
 // import { Button } from "react-bootstrap";
 interface Props {
-  children?: ReactNode;
-  sessions?: any;
+  children?: ReactNode
+  sessions?: any
 }
 
 export const Layout = ({ children }: Props) => {
-  const router = useRouter();
-  const routesWithoutHeaderAndFooter = ["/Login", "/registration", "/onboarding", "/styleguide", "/jobPreference"];
-  const hideHeaderAndFooter = routesWithoutHeaderAndFooter.some(route => router.pathname.startsWith(route));
+  const router = useRouter()
+  const routesWithoutHeaderAndFooter = [
+    '/Login',
+    '/registration',
+    '/onboarding',
+    '/styleguide',
+    '/dashboard',
+    '/companies/buildcompany',
+    '/companies/Login',
+    '/buildprofile',
+  ]
+  const hideHeaderAndFooter = routesWithoutHeaderAndFooter.some((route) =>
+    router.pathname.startsWith(route),
+  )
 
   useEffect(() => {
-    console.log("Current Route:", router.pathname);
-  }, [router.pathname]);
+    console.log('Current Route:', router.pathname)
+  }, [router.pathname])
 
   // const [isHover, setIsHover] = useState(false);
   // const path = router.pathname;
   return (
     <>
-      {!hideHeaderAndFooter && <Header /> }
+      {!hideHeaderAndFooter && <Header />}
       <div className="main-wrapper">{children}</div>
-      {!hideHeaderAndFooter && <Footer /> }
+      {!hideHeaderAndFooter && <Footer />}
     </>
-  );
-};
+  )
+}

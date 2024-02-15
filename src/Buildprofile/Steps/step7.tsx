@@ -1,0 +1,73 @@
+import React, { useState } from 'react'
+import styles from '../../Onboarding/Common/StepComponent/StepsComponent.module.scss'
+import RangeSlider from '../../Components/Common/rangeInput'
+import { useRemoveBodyBorder } from '../../Components/Common/Methods'
+const Step7 = () => {
+  const data = [
+    {
+      acf_fc_layout: 'range_buttons',
+      min: '100000',
+      unit_for_min: '',
+      max: '500000',
+      unit_for_max: '',
+      label: '$100000 to $5Million and above',
+    },
+  ]
+
+  const rcsliderOptions = data
+
+  const [selectedRange, setSelectedRange] = useState(rcsliderOptions[0])
+  console.log(setSelectedRange)
+  const [sliderValue, setSliderValue] = useState<[number, number]>([0, 100])
+
+  const handleSliderChange = (value: number | number[]) => {
+    setSliderValue(value as [number, number])
+  }
+
+  useRemoveBodyBorder()
+
+  return (
+    <div>
+      <>
+        <div>
+          <h1
+            className={`${styles.act_stepsContent_heading} fw-semibold fs-32`}
+          >
+            What is the Net Income of your <br /> company?
+          </h1>
+          <br />
+          <br />
+
+          <div className="orm-floating form-group act-bgtransparent my-3 me-xl-5 pe-xl-5 col-md-10">
+            <RangeSlider
+              min={parseInt(selectedRange.min)}
+              max={parseInt(selectedRange.max)}
+              value={sliderValue}
+              onChange={handleSliderChange}
+              unit={selectedRange.unit_for_min}
+            />
+            <div className="d-flex justify-content-between mt-1">
+              <span>
+                {selectedRange.min} {selectedRange.unit_for_min}{' '}
+              </span>
+              <span>
+                {selectedRange.max} {selectedRange.unit_for_max}
+              </span>
+            </div>
+            <p
+              className="fs-14 mt-3"
+              style={{
+                fontStyle: 'italic',
+                color: 'rgba(50, 50, 50, 0.75)',
+              }}
+            >
+              Slide to change value
+            </p>
+          </div>
+        </div>
+      </>
+    </div>
+  )
+}
+
+export default Step7
