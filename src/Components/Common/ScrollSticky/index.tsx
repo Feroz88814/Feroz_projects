@@ -30,7 +30,7 @@ const GalleryComponent = () => {
       pin: '.right',
       animation: animation,
       scrub: true,
-      markers: true,
+      markers: false,
     })
   }, [])
 

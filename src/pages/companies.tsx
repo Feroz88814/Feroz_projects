@@ -6,7 +6,7 @@ import PlatformCeo from '../Components/Companies/PlatformCeo'
 import YourData from '../Components/Home/YourData'
 import FAQ from '../Components/Executive/FAQ'
 import Slider from '../Components/Slider'
-import BuildbestTeam from '../Components/Companies/BuildbestTeam'
+// import BuildbestTeam from '../Components/Companies/BuildbestTeam'
 import GalleryComponent from '../Components/Common/ScrollSticky'
 
 const Companies = ({ data, error }: any) => {
@@ -23,14 +23,14 @@ const Companies = ({ data, error }: any) => {
         buttonURL="/companies/buildcompany"
       />
       <PlatformCeo heading={data.intro.heading} subText={data.intro.content} />
-      <BuildbestTeam
+      {/* <BuildbestTeam
         heading={data.dashboard.heading}
         buttonText={data.dashboard.cta.company.text}
         buttonText2={data.dashboard.cta.acquire.text}
-      />
+      /> */}
+      <GalleryComponent />
 
       <YourData heading={data.hero.heading} subText={data.hero.content} />
-      <GalleryComponent />
 
       <Slider
         sliderHeading={data.industryPersp.heading}

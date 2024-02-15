@@ -4,6 +4,11 @@ import styles from '../../Components/DashboardLayout/dashboardLayout.module.scss
 import SideNavigation from './SideNavigation';
 import NavbarCustom from './navbarCustom';
 import { useRemoveBodyBorder } from '../Common/Methods';
+import dashboardIcon from '../../../public/images/svg/dashboard/dashboard.svg'
+import insightsIcon from '../../../public/images/svg/dashboard/insights.svg'
+import newsIcon from '../../../public/images/svg/dashboard/news.svg'
+import portfolioIcon from '../../../public/images/svg/dashboard/portfolio.svg'
+import jobsIcon from '../../../public/images/svg/dashboard/jobs.svg'
 // import AuthorFig from "../../../../public/images/dashboard/admin-profile.png"
 
 
@@ -19,6 +24,14 @@ interface NavbarCustomProps {
 const authorName = 'John Doe';
 const authorDesignation = 'Chief Executive Officer';
 
+const dashboardPages = [
+  { icon: dashboardIcon, name: 'Dashboard', slug: 'dashboard' },
+  { icon: insightsIcon, name: 'Insights', slug: 'insights' },
+  { icon: newsIcon, name: 'News', slug: 'news' },
+  { icon: portfolioIcon, name: 'Portfolio', slug: 'portfolio' },
+  { icon: jobsIcon, name: 'Jobs', slug: 'jobs' },
+]
+
 const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
   useRemoveBodyBorder()
 
@@ -30,7 +43,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
   return (
       <div className={styles.act_dashboardwraper}>
         <NavbarCustom {...navbarCustomProps} />
-        <SideNavigation />
+        <SideNavigation pages={dashboardPages} />
         <div className={`${styles.act_dashboard_contentpage} act-sideexpand`}>{children}</div>
       </div>
   );
