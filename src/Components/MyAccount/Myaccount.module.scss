@@ -1,0 +1,115 @@
+@import '../../styles/0-base/functions';
+@import '../../styles/utilities/utilities';
+@import '../../styles/utilities/colors';
+
+.communicationPref .card {
+  background-color: red;
+}
+.main_layout {
+  background-color: #f2f4fd;
+}
+.inner_layout {
+  margin: 10px 30px 30px 30px;
+}
+
+.textarea {
+  border: 1px solid var(--grey-200) !important;
+  border-radius: 5px;
+  min-height: 100px;
+  margin-top: 46px;
+  width: 100%;
+}
+.dropdownstyle {
+  width: auto !important;
+}
+.cust-drop .react-dropdown-select-input span,
+.cust-drop .react-dropdown-select-content span {
+  padding-left: 5px;
+  height: 58px;
+}
+.security_tab {
+  .subtitle {
+    color: var(--grey-400);
+  }
+}
+
+.membership_card {
+  background:
+    linear-gradient(90deg, #2968e4 1.5%, #d74afe 100%),
+    -webkit-linear-gradient(90deg, #2968e4 1.5%, #d74afe 100%);
+  width: 27rem;
+  height: 15rem;
+}
+
+.card_header {
+  color: white;
+  padding: 1rem;
+  border: none;
+}
+.member_round {
+  background-color: #fff;
+  border-radius: 50%;
+  padding: 12px;
+  margin: 6px;
+}
+
+.card_body {
+  color: white;
+  border: none;
+  padding-top: 2.5rem;
+}
+.card_number_head {
+  font-weight: normal;
+  color: #ddd;
+}
+.card_footer {
+  color: white;
+  border: none;
+}
+.addnewcard {
+  border: 4px dashed #ddd;
+  width: 27rem;
+  height: 15rem;
+  border-radius: 5px;
+}
+.member_notes {
+  background-color: #dee3fb80;
+  border: 1px solid #336cdc;
+  border-left: 4px solid #336cdc !important;
+}
+.checkboxswitch {
+  font-size: 1.5rem;
+  margin-top: -4px;
+}
+.checkboxformswitch {
+  float: right;
+}
+
+.tablebgheader {
+  background: #dee3fb !important;
+  border: 1px solid #fff;
+}
+.tableStatuspaid {
+  background: #cdf7c3;
+  border-radius: 5px;
+  margin: 0 6px;
+  color: #016001;
+  text-align: center;
+  padding: 2px;
+}
+.tableStatuspending {
+  background: #f9e0b3;
+  border-radius: 5px;
+  margin: 0 6px;
+  color: #000000;
+  text-align: center;
+  padding: 2px;
+}
+.tableStatusfailed {
+  background: #ffa0a0;
+  border-radius: 5px;
+  margin: 0 6px;
+  color: #000000;
+  text-align: center;
+  padding: 2px;
+}
