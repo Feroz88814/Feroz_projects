@@ -17,7 +17,6 @@ const ComingSoonScreenSlider = ({ data }: any) => {
   }
 
   return (
-    <>
       <div className={`${styles.act_stepsgrid} `}>
         <div>
           <StepComponent heading={data?.title} description={data?.subContent} />
@@ -33,7 +32,6 @@ const ComingSoonScreenSlider = ({ data }: any) => {
 
         <Image src={ComingSoon} alt="chart" className={styles.act_chartBox} />
       </div>
-    </>
   )
 }
 

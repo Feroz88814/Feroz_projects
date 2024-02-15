@@ -14,7 +14,7 @@ function BarChart({ value, min, max }: any) {
     chart.data = [
       {
         category: 'Median',
-        value: 5,
+        value: 15,
       },
       {
         category: 'Yours',
@@ -30,6 +30,8 @@ function BarChart({ value, min, max }: any) {
     categoryAxis.dataFields.category = 'category'
     categoryAxis.renderer.grid.template.location = 0
     categoryAxis.renderer.minGridDistance = 30
+    categoryAxis.renderer.grid.template.stroke = am4core.color('E4E4E5')
+    categoryAxis.renderer.grid.template.strokeDasharray = '5,3'
 
     let valueAxis = chart.yAxes.push(new am4charts.ValueAxis())
     valueAxis.min = parseInt(min)
@@ -37,40 +39,74 @@ function BarChart({ value, min, max }: any) {
     valueAxis.renderer.labels.template.adapter.add('text', function (text) {
       return text
     })
+    valueAxis.renderer.grid.template.stroke = am4core.color('E4E4E5')
+    valueAxis.renderer.grid.template.strokeDasharray = '5,3'
 
+    categoryAxis.renderer.grid.template.strokeWidth = 0
+    let leftBorder = chart.plotContainer.createChild(am4core.Line)
+    leftBorder.stroke = am4core.color('#4E4E54')
+    leftBorder.strokeWidth = 1
+    leftBorder.strokeOpacity = 1
+    leftBorder.y1 = 0
+    leftBorder.y2 = chart.plotContainer.pixelHeight // Set the height of the border line
+    leftBorder.adapter.add('y2', function () {
+      return chart.plotContainer.pixelHeight
+    })
+    // let bottomBorder = chart.plotContainer.createChild(am4core.Line);
+    // bottomBorder.stroke = am4core.color('#000');
+    // bottomBorder.strokeWidth = 1;
+    // bottomBorder.strokeOpacity = 1;
+    // bottomBorder.strokeDasharray = '5,3'; // Adjust the dash pattern as needed
+    
+    // // Set the width of the bottom border line dynamically based on the chart content
+    // bottomBorder.adapter.add('x2', function(x2, target) {
+    //   return chart.plotContainer.pixelWidth;
+    // });
+    
+    // // Position the bottom border line below the chart content
+    // bottomBorder.y = chart.plotContainer.pixelY + chart.plotContainer.pixelHeight;
+    
+    //end
     let series = chart.series.push(new am4charts.ColumnSeries())
     series.dataFields.valueY = 'value'
     series.dataFields.categoryX = 'category'
     series.name = 'Value'
-    series.columns.template.tooltipText = '{categoryX}: [bold]{valueY}[/]'
-    series.columns.template.fillOpacity = .9
+    // series.columns.template.tooltipText = '{categoryX}: [bold]{valueY}[/]'
+    series.columns.template.fillOpacity = 1
     series.columns.template.adapter.add('fill', function (fill, target: any) {
+      let gradient1 = new am4core.LinearGradient()
+      gradient1.rotation = 90
+      gradient1.stops.push({ color: am4core.color('#DEE3FB') })
+      gradient1.stops.push({ color: am4core.color('#C2CCFF') })
+      let gradient2 = new am4core.LinearGradient()
+      gradient2.rotation = 90
+      gradient2.stops.push({ color: am4core.color('#214B9C') })
+      gradient2.stops.push({ color: am4core.color('#15387D') })
       let category = target.dataItem?.categoryX
       if (category == 'Median') {
-        return am4core.color('#DEE3FB')
+        return gradient1
       } else if (category == 'Yours') {
         return am4core.color('#336CDC')
       } else if (category == '90th') {
-        return am4core.color('#15387D')
+        return gradient2
       } else {
         return fill
       }
     })
     series.columns.template.column.cornerRadiusTopLeft = 10
     series.columns.template.column.cornerRadiusTopRight = 10
-
     let columnTemplate = series.columns.template
-    columnTemplate.strokeWidth = 2
+    columnTemplate.strokeWidth = 0
     columnTemplate.strokeOpacity = 1
 
     let range = valueAxis.axisRanges.create()
     range.value = value
     range.grid.stroke = am4core.color('#214B9C')
-    range.grid.strokeWidth = 1
-    range.grid.strokeDasharray = '5,3'
+    range.grid.strokeWidth = 1.5
+    range.grid.strokeDasharray = '7,8'
     range.grid.strokeOpacity = 1
     range.label.inside = false
-    range.label.text = value + '%'
+    // range.label.text = value + '%'
     range.label.fill = range.grid.stroke
     range.label.fontSize = 14
     range.label.fill = am4core.color('white')
@@ -89,7 +125,6 @@ function BarChart({ value, min, max }: any) {
       let chart = chartRef.current
 
       chart.data[1].value = value
-
       chart.invalidateRawData()
 
       let range = chart.yAxes.getIndex(0).axisRanges.getIndex(0)
