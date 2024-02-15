@@ -1,9 +1,6 @@
 import React, { ReactNode, useState } from 'react'
 import { Card, Tab } from 'react-bootstrap'
 import { useRemoveBodyBorder } from '../../Common/Methods'
-import NavbarCustom from '../../DashboardLayout/navbarCustom'
-import SideNavigation from '../../DashboardLayout/SideNavigation'
-import dashboardStyle from '../../DashboardLayout/dashboardLayout.module.scss'
 import myacccountStyle from '../Myaccount.module.scss'
 import CustomTabs from '../../DashboardLayout/Common/customTabs'
 import PersonalInfo from './PersonalInfo'
@@ -11,26 +8,15 @@ import CompanyInfo from './CompanyInfo'
 import SecurityInfo from './Security'
 import MemberShip from './MemberShip'
 import CommunicationsPref from './CommunicationPref'
+import DashboardLayout from '../../DashboardLayout/DashboardLayout'
 
 interface DashboardLayoutProps {
   children?: ReactNode
 }
 
-interface NavbarCustomProps {
-  authorName: string
-  authorDesignation: string
-}
-
-const authorName = 'John Doe'
-const authorDesignation = 'Chief Executive Officer'
-
 const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
   useRemoveBodyBorder()
 
-  const navbarCustomProps: NavbarCustomProps = {
-    authorName,
-    authorDesignation,
-  }
   const myaccount = {
     personalInfo: {
       firstname: 'Christie',
@@ -112,12 +98,8 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
   }
 
   return (
-    <div className={dashboardStyle.act_dashboardwraper}>
-      <NavbarCustom {...navbarCustomProps} />
-      <SideNavigation />
-      <div
-        className={`${dashboardStyle.act_dashboard_contentpage} act-sideexpand ${myacccountStyle.main_layout}`}
-      >
+    <div className={`${myacccountStyle.main_layout}`}>
+      <DashboardLayout>
         <div className={`${myacccountStyle.inner_layout}`}>
           <Tab.Container id="myaccount" defaultActiveKey="0">
             <Card className="p-4 pb-0">
@@ -136,7 +118,7 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
             <div>{TabContentComponent && <TabContentComponent />}</div>
           </Tab.Container>
         </div>
-      </div>
+      </DashboardLayout>
     </div>
   )
 }
