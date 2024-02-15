@@ -23,6 +23,7 @@ export const Layout = ({ children }: Props) => {
     '/companies/buildcompany',
     '/companies/Login',
     '/buildprofile',
+    '/jobPreference',
   ]
   const hideHeaderAndFooter = routesWithoutHeaderAndFooter.some((route) =>
     router.pathname.startsWith(route),

@@ -29,4 +29,31 @@
 
 .job_questions{
     justify-content: center;
+    background-color: #fff;
+    padding: 38px;
+    align-items: unset;
+    h2{
+        font-size: 32px;
+        color: #04102B;
+        font-weight: 600;
+    }
+}
+
+.glbl_stepfrm{
+    h2{
+        margin-bottom: 40px;
+    }
+    .back_img{
+        margin-bottom: 40px;
+    }
+    .frm_sp{
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+}
+
+.react-dropdown-select-content span{
+    background: transparent !important;
 }
