@@ -19,9 +19,13 @@
   margin-top: 46px;
   width: 100%;
 }
+.dropdownstyle {
+  width: auto !important;
+}
 .cust-drop .react-dropdown-select-input span,
 .cust-drop .react-dropdown-select-content span {
   padding-left: 5px;
+  height: 58px;
 }
 .security_tab {
   .subtitle {

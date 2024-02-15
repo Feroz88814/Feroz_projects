@@ -100,6 +100,11 @@ const CommunicationsPref = ({ data }: any) => {
           </div>
         </Card.Body>
       </Card>
+      <div className="col-md-12 mt-4">
+        <button type="submit" className="act-btn act-btn-primary">
+          Save Changes
+        </button>
+      </div>
     </div>
   )
 }

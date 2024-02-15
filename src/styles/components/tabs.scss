@@ -52,7 +52,9 @@
   padding: 8px 0 0 !important;
   border-radius: 40px;
 }
-
+.myaccount_tabs.act-nav-tablines.nav {
+  padding-inline: inherit !important;
+}
 .myaccount_form {
   width: 90%;
 
@@ -71,20 +73,31 @@
     line-height: 26px;
   }
 }
-.nav-underline {
-  .nav-link {
-    padding-right: 10px;
-    padding-left: 0;
-    @extend .txt-gray-40;
-    @extend .fs-18;
-    font-weight: 500;
-  }
+// .nav-underline {
+//   .nav-link {
+//     padding-right: 10px;
+//     padding-left: 0;
+//     @extend .txt-gray-40;
+//     @extend .fs-18;
+//     font-weight: 500;
+//   }
 
-  .nav-link.active,
-  .show > .nav-link {
-    @extend .act-textgradient--sec;
-  }
-}
+//   .nav-link.active,
+//   .show > .nav-link {
+//     @extend .act-textgradient--sec;
+//     border-bottom-color: transparent;
+//   }
+//   .nav-link::after {
+//     content: '';
+//     position: absolute;
+//     left: 0;
+//     width: 0;
+//     bottom: 0;
+//     height: 3px;
+//     transition: all 0.3s ease-in-out;
+//     background: var(--bg-linegradient);
+//   }
+//}
 
 // Dashboard tabs
 

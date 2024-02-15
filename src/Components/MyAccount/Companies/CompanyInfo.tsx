@@ -114,6 +114,7 @@ const CompanyInfo = ({ companydata }: any) => {
                     <CustomDropdown
                       {...field}
                       placeholder="Type of Business"
+                      className={`${styles.dropdownstyle}`}
                       values={typebusiness}
                       onChange={(selected: any) => setTypeBusiness(selected)}
                       options={options}
@@ -130,6 +131,7 @@ const CompanyInfo = ({ companydata }: any) => {
                     <CustomDropdown
                       {...field}
                       placeholder="Industry"
+                      className={`${styles.dropdownstyle}`}
                       values={industry}
                       onChange={(selected: any) => setIndustry(selected)}
                       options={industryOptions}

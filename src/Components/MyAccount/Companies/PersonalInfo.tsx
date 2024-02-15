@@ -3,10 +3,10 @@ import { Card } from 'react-bootstrap'
 import * as Yup from 'yup'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
 import { CustomDropdown } from '../../customDropdown'
+import styles from '../Myaccount.module.scss'
 //import axios from 'axios'
 
 const PersonalInfo = ({ data }: any) => {
-  console.log(data, 'data')
   const [roles, setRoles] = useState([
     {
       value: 'Chief Exectutive Officer',
@@ -102,23 +102,11 @@ const PersonalInfo = ({ data }: any) => {
                     <CustomDropdown
                       {...field}
                       placeholder="Select Role"
+                      className={`${styles.dropdownstyle}`}
                       values={roles}
                       onChange={(selected: any) => setRoles(selected)}
                       options={options}
                     />
-                    // <CustomDropdown
-                    //   {...field}
-                    //   default="Chief Exectutive Officer"
-                    //   options={options}
-                    //   value="Chief Exectutive Officer"
-                    //   placeholder="Select your role"
-                    //   onChange={(selected: any) => {
-                    //     form.setFieldValue(
-                    //       'roles',
-                    //       selected[0]?.value || 'Chief Exectutive Officer',
-                    //     )
-                    //   }}
-                    // />
                   )}
                 />
                 <ErrorMessage className="error" name="roles" component="div" />

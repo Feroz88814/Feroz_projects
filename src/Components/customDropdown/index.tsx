@@ -18,17 +18,20 @@ export const CustomDropdown = (props: any) => {
 
   return (
     <div
-      className={`${styles['floating-label-select']} ${styles['act-dropdownlg']} ${
-        isFocused ? styles.active : ''
-      } cust-drop`}
+      className={`${styles['floating-label-select']} ${
+        styles['act-dropdownlg']
+      } ${props?.className} ${isFocused ? styles.active : ''} cust-drop`}
     >
-      <Select 
+      <Select
         {...props}
         placeholder=" "
         onDropdownOpen={() => handleFocus()}
         onDropdownClose={() => handleBlur()}
       />
-      <label htmlFor="floatingInput" className={`fs-20 ${styles['act-dropdownlg__label']}  ${styles.label}`}>
+      <label
+        htmlFor="floatingInput"
+        className={`fs-20 ${styles['act-dropdownlg__label']}  ${styles.label}`}
+      >
         {props?.placeholder || 'Select an option'}
       </label>
     </div>
