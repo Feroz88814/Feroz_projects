@@ -4,11 +4,12 @@ import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import styles from '../../../styles/pages/executives.module.scss'
 import { Container } from 'react-bootstrap'
 import MultiTextAnimation from '../../Common/MultiTextAnimation'
+import Link from 'next/link';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const ExecCheckMembership = (props: any) => {
-  const { heading } = props
+  const { heading,button } = props
   function separateTextFromSpan(text: string) {
     // Use regular expressions to extract text inside and outside the span tag
     const regex = /<span>(.*?)<\/span>/
@@ -49,9 +50,9 @@ const ExecCheckMembership = (props: any) => {
         </h2>
         {/* //   dangerouslySetInnerHTML={{ __html: heading }}
         // /> */}
-        <button className="act-btn act-btn-primary mt-4 mt-md-5 txt">
-          Check Membership
-        </button>
+        <Link href={button.url} className="act-btn act-btn-primary mt-4 mt-md-5 txt">
+          {button.text}
+        </Link>
       </Container>
     </section>
   )

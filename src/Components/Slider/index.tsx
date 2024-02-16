@@ -12,6 +12,7 @@ import PrevIcon from '../../../public/images/svg/slider/PrevIcon.svg'
 import NextIcon from '../../../public/images/svg/slider/NextIcon.svg'
 import { Navigation } from 'swiper/modules'
 import { useRouter } from 'next/router'
+import Link from 'next/link'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -47,7 +48,7 @@ const Slider = ({ cards, sliderHeading }: any) => {
 
   const blogNavigate = (url: string) => {
     if (url) {
-      router.push(url,'_blank')
+      router.push(url, '_blank')
     }
   }
 
@@ -125,7 +126,9 @@ const Slider = ({ cards, sliderHeading }: any) => {
             <Image src={NextIcon} alt="My SVG Image" width={18} height={18} />
           </button>
         </div>
-        <div className={styles.view_all}>View All</div>
+        <Link href="https://actualized.medium.com" className={styles.view_all}>
+          View All
+        </Link>
       </div>
       <Image alt="line" className={styles.bg_img} src={Line4} />
     </section>

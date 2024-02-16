@@ -1,15 +1,14 @@
 import React, { useEffect } from 'react'
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'; 
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
 import styles from '../../../styles/pages/executives.module.scss'
-import { Container, Row, Col, Button, Accordion } from 'react-bootstrap'
+import { Container, Row, Col,  Accordion } from 'react-bootstrap'
+import Link from 'next/link'
 
-
-gsap.registerPlugin(ScrollTrigger); // Register ScrollTrigger
+gsap.registerPlugin(ScrollTrigger) // Register ScrollTrigger
 
 const FAQ = (props: any) => {
   const { joinText, faqTitle, faqSubText, faqs } = props
-  console.log('raj', faqs)
 
   useEffect(() => {
     // Animate background expansion with ScrollTrigger
@@ -23,7 +22,7 @@ const FAQ = (props: any) => {
         trigger: '.join-early',
         start: 'top 80%', // Adjust the start position as needed
       },
-    });
+    })
     gsap.from('.join-early .text', {
       y: -20,
       opacity: 0,
@@ -35,7 +34,7 @@ const FAQ = (props: any) => {
         trigger: '.join-early',
         start: 'top 80%', // Adjust the start position as needed
       },
-    });
+    })
 
     gsap.from('.gsp-accord .titles', {
       y: -50,
@@ -48,7 +47,7 @@ const FAQ = (props: any) => {
         trigger: '.gsp-accord',
         start: 'top 60%', // Adjust the start position as needed
       },
-    });
+    })
     gsap.from('.gsp-accord .panels', {
       opacity: 0,
       duration: 1,
@@ -58,28 +57,36 @@ const FAQ = (props: any) => {
         trigger: '.gsp-accord',
         start: 'top 50%', // Adjust the start position as needed
       },
-    });
+    })
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [])
   return (
     <div className={`${styles['join-early']}`}>
-      {joinText ? (<section className={`${styles.pioneer} join-early`}>
-        <div className={`${styles.act_bgexpandGradient} act-bggradient`}></div>
-        <Container>
-          <Row className="gap-md-5 justify-content-between align-items-center gsap-row">
-            <Col md={7} lg={9}>
-              <h3 className="h2 fw-medium m-0 txt-fade text">{joinText}</h3>
-            </Col>
-            <Col md={3} lg={2}>
-              <Button className="act-btn act-btn--default act-btn--sm btn btn-grey mt-5 text">
-                Join Now
-              </Button>
-            </Col>
-          </Row>
-        </Container>
-      </section>) : ""
-      }
+      {joinText && (
+        <section className={`${styles.pioneer} join-early`}>
+          <div
+            className={`${styles.act_bgexpandGradient} act-bggradient`}
+          ></div>
+          <Container>
+            <Row className="gap-md-5 justify-content-between align-items-center gsap-row">
+              <Col md={7} lg={9}>
+                <h3 className="h2 fw-medium m-0 txt-fade text">
+                  {joinText.title}
+                </h3>
+              </Col>
+              <Col md={3} lg={2}>
+                <Link
+                  href={joinText.btnUrl}
+                  className="act-btn act-btn--default act-btn--sm btn btn-grey mt-5 text"
+                >
+                  {joinText.btnText}
+                </Link>
+              </Col>
+            </Row>
+          </Container>
+        </section>
+      )}
       <section className={`${styles.custom_accordion} gsp-accord`}>
         <Container>
           <h3 className="h2 fw-medium titles">{faqTitle}</h3>

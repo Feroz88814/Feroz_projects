@@ -9,6 +9,7 @@ import Navbar from 'react-bootstrap/Navbar'
 import styles from './header.module.scss'
 import { usePathname } from 'next/navigation'
 import logoImg from '../../../../public/images/svg/mobile-logo.svg'
+import ScrollUp from '../../ScrollUp'
 
 const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -76,6 +77,7 @@ const Header: React.FC = () => {
 
   return (
     <header>
+      <ScrollUp />
       <Navbar
         expand="md"
         className={`${styles.header} ${
