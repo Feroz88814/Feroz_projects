@@ -129,4 +129,14 @@
   .cust-drop .react-dropdown-select {
     height: 58px !important;
   }
+  .cust-drop .react-dropdown-select-content {
+    font-size: inherit;
+  }
+  .cust-drop .react-dropdown-select-input span,
+  .cust-drop .react-dropdown-select-content span {
+    padding-left: 0;
+  }
+  .customlabel {
+    left: 0;
+  }
 }

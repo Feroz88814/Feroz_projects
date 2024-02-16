@@ -17,12 +17,26 @@ const CompanyInfo = ({ companydata }: any) => {
       label: companydata?.type_of_business,
     },
   ])
+  const [location, setLocation] = useState([
+    {
+      value: '3',
+      label: 'Rochester, NY',
+    },
+  ])
   const [industry, setIndustry] = useState([
     {
       value: companydata?.industry,
       label: companydata?.industry,
     },
   ])
+  const optionlocation = [
+    { value: '1', label: 'New York,NY' },
+    { value: '2', label: 'Buffalo, NY' },
+    { value: '3', label: 'Rochester,NY' },
+    { value: '4', label: 'Yonkers,NY' },
+    { value: '5', label: 'Syracuse,NY' },
+    { value: '6', label: 'Albany,NY' },
+  ]
   const initialValues = {
     orgName: companydata?.orgName,
     location: companydata?.location,
@@ -89,7 +103,7 @@ const CompanyInfo = ({ companydata }: any) => {
                   component="div"
                 />
               </div>
-              <div className="form-floating form-group col-md-6">
+              {/* <div className="form-floating form-group col-md-6">
                 <Field
                   type="text"
                   className="form-control act-border-gray fs-20"
@@ -101,6 +115,26 @@ const CompanyInfo = ({ companydata }: any) => {
                 <label htmlFor="floatingInput" className="form-label fs-20">
                   Location
                 </label>
+                <ErrorMessage
+                  className="error"
+                  name="location"
+                  component="div"
+                />
+              </div> */}
+              <div className={`form-floating form-group customStyle col-6`}>
+                <Field
+                  name="location"
+                  render={({ field }: any) => (
+                    <CustomDropdown
+                      {...field}
+                      placeholder="Location"
+                      className={`${styles.dropdownstyle}`}
+                      values={location}
+                      onChange={(selected: any) => setLocation(selected)}
+                      options={optionlocation}
+                    />
+                  )}
+                />
                 <ErrorMessage
                   className="error"
                   name="location"
