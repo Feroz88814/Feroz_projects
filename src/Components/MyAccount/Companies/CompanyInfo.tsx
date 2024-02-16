@@ -121,7 +121,7 @@ const CompanyInfo = ({ companydata }: any) => {
                   component="div"
                 />
               </div> */}
-              <div className={`form-floating form-group customStyle col-6`}>
+              <div className={`form-floating form-group customStyle col-md-6`}>
                 <Field
                   name="location"
                   render={({ field }: any) => (

@@ -78,7 +78,7 @@ const PersonalInfo = ({ data }: any) => {
             <h3>Personal Information</h3>
             <Card.Body className="ps-0">
               <div className="myaccount_form row">
-                <div className="form-floating form-group col-6">
+                <div className="form-floating form-group col-md-6">
                   <Field
                     type="text"
                     className="form-control act-border-gray fs-18"
@@ -96,7 +96,7 @@ const PersonalInfo = ({ data }: any) => {
                     component="div"
                   />
                 </div>
-                <div className="form-floating form-group col-6">
+                <div className="form-floating form-group col-md-6">
                   <Field
                     type="text"
                     className="form-control act-border-gray fs-18"
@@ -114,12 +114,12 @@ const PersonalInfo = ({ data }: any) => {
                     component="div"
                   />
                 </div>
-                <div className="form-floating form-group col-6">
+                <div className="form-floating form-group col-md-6">
                   <div className="static-text">Email</div>
                   <p className="fs-20">{data?.personalInfo?.email}</p>
                 </div>
 
-                <div className="form-floating form-group col-6">
+                <div className="form-floating form-group col-md-6">
                   <Field
                     type="text"
                     className="form-control act-border-gray fs-18"
@@ -150,7 +150,9 @@ const PersonalInfo = ({ data }: any) => {
             <h3>Current Industry Information</h3>
             <Card.Body className="ps-0">
               <div className="myaccount_form row">
-                <div className={`form-floating form-group customStyle col-6`}>
+                <div
+                  className={`form-floating form-group customStyle col-md-6`}
+                >
                   <Field
                     name="roles"
                     render={({ field }: any) => (
@@ -170,7 +172,9 @@ const PersonalInfo = ({ data }: any) => {
                     component="div"
                   />
                 </div>
-                <div className={`form-floating form-group customStyle col-6`}>
+                <div
+                  className={`form-floating form-group customStyle col-md-6`}
+                >
                   <Field
                     name="company"
                     render={({ field }: any) => (
@@ -190,7 +194,9 @@ const PersonalInfo = ({ data }: any) => {
                     component="div"
                   />
                 </div>
-                <div className={`form-floating form-group customStyle col-6`}>
+                <div
+                  className={`form-floating form-group customStyle col-md-6`}
+                >
                   <Field
                     name="yearsofexp"
                     render={({ field }: any) => (
@@ -210,7 +216,9 @@ const PersonalInfo = ({ data }: any) => {
                     component="div"
                   />
                 </div>
-                <div className={`form-floating form-group customStyle col-6`}>
+                <div
+                  className={`form-floating form-group customStyle col-md-6`}
+                >
                   <Field
                     name="location"
                     render={({ field }: any) => (
@@ -230,7 +238,9 @@ const PersonalInfo = ({ data }: any) => {
                     component="div"
                   />
                 </div>
-                <div className={`form-floating form-group customStyle col-6`}>
+                <div
+                  className={`form-floating form-group customStyle col-md-6`}
+                >
                   <Field
                     name="industry"
                     render={({ field }: any) => (

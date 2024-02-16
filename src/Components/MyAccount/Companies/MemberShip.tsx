@@ -31,7 +31,7 @@ const MemberShip = ({ data }: any) => {
       <Card className="mt-4 p-4 pb-3">
         <h4>Billing Details</h4>
         <Card.Body className="ps-0">
-          <div className="myaccount_form row">
+          <div className="myaccount_form row gy-3">
             <div className="col">
               <Card className={`${styles.membership_card}`}>
                 <Card.Header className={`${styles.card_header}`}>

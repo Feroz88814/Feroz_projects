@@ -59,7 +59,7 @@ const PersonalInfo = ({ data }: any) => {
             onSubmit={onSubmit}
           >
             <Form className="myaccount_form row">
-              <div className="form-floating form-group col-6">
+              <div className="form-floating form-group col-md-6">
                 <Field
                   type="text"
                   className="form-control act-border-gray fs-20"
@@ -77,7 +77,7 @@ const PersonalInfo = ({ data }: any) => {
                   component="div"
                 />
               </div>
-              <div className="form-floating form-group col-6">
+              <div className="form-floating form-group col-md-6">
                 <Field
                   type="text"
                   className="form-control act-border-gray fs-20"
@@ -95,7 +95,7 @@ const PersonalInfo = ({ data }: any) => {
                   component="div"
                 />
               </div>
-              <div className={`form-group col-6`}>
+              <div className={`form-group col-md-6`}>
                 <Field
                   name="roles"
                   render={({ field }: any) => (
@@ -112,7 +112,7 @@ const PersonalInfo = ({ data }: any) => {
                 <ErrorMessage className="error" name="roles" component="div" />
               </div>
 
-              <div className="form-floating form-group col-6">
+              <div className="form-floating form-group col-md-6">
                 <Field
                   type="text"
                   className="form-control act-border-gray fs-20"
@@ -127,7 +127,7 @@ const PersonalInfo = ({ data }: any) => {
                 <ErrorMessage className="error" name="phone" component="div" />
               </div>
 
-              <div className="form-floating form-group col-6">
+              <div className="form-floating form-group col-md-6">
                 <div className="static-text">Email</div>
                 <p>{data?.email}</p>
               </div>

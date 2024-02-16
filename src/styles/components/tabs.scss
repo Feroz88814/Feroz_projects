@@ -57,6 +57,9 @@
 }
 .myaccount_form {
   width: 90%;
+  @include respond(mobile) {
+    width: 100%;
+  }
 
   .form-floating .form-control {
     padding: 1.5rem 0 0 0 !important;
