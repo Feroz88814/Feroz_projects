@@ -2,14 +2,14 @@ import React, {useEffect} from 'react'
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import { Container, Row, Col } from 'react-bootstrap'
-import Image from 'next/image'
-import dashboardImg from '../../../../public/images/Home/dashboardImg.png'
+// import Image from 'next/image'
+// import dashboardImg from '../../../../public/images/Home/dashboardImg.png'
 import styles from '../../../styles/pages/executives.module.scss'
 
 gsap.registerPlugin(ScrollTrigger);
 
 const BuildPortfolio = (props: any) => {
-  const { heading, subHeading, sideMenu } = props
+  const { heading, sideMenu, videoUrl } = props
 
   useEffect(() => {
     // GSAP animation
@@ -22,7 +22,7 @@ const BuildPortfolio = (props: any) => {
       ease: 'power4.out',
       scrollTrigger: {
         trigger: ".gsp-herocontent",
-        start: "top 80%", // Adjust the start position as needed
+        start: "top 90%", // Adjust the start position as needed
       },
     });
 
@@ -35,11 +35,11 @@ const BuildPortfolio = (props: any) => {
       ease: 'power4.out',
       scrollTrigger: {
         trigger: ".gsap-row",
-        start: "top 60%", // Adjust the start position as needed
+        start: "top 80%", // Adjust the start position as needed
       },
     });
 
-    gsap.from(".gsap-row img", {
+    gsap.from(".gsap-row .gsp-fig", {
       opacity: 0,
       x: -80,
       duration: 1,
@@ -47,7 +47,7 @@ const BuildPortfolio = (props: any) => {
       ease: 'power4.out',
       scrollTrigger: {
         trigger: ".gsap-row",
-        start: "top 60%", // Adjust the start position as needed
+        start: "top 80%", // Adjust the start position as needed
       },
     });
     
@@ -56,7 +56,7 @@ const BuildPortfolio = (props: any) => {
   return (
     <Container className={`${styles.portfolio} gsp-herocontent`}>
       <h2 className="h2 fw-medium txt-primary txt mb-3">{heading}</h2>
-      <p className="act-lettrspace1 fs-20 txt">{subHeading}</p>
+      {/* <p className="act-lettrspace1 fs-20 txt">{subHeading}</p> */}
       <Row className="gap-4 gap-md-5 flex-column-reverse flex-md-row mt-5 pt-md-3 gsap-row">
         <Col md={5} className={styles.act_gridv}>
           {sideMenu.map((item: any) => (
@@ -77,7 +77,21 @@ const BuildPortfolio = (props: any) => {
           </button>
         </Col>
         <Col md={6}>
-          <Image className="w-100 h-auto" src={dashboardImg} alt="" />
+          {/* <Image className="w-100 h-auto" src={dashboardImg} alt="" /> */}
+          <div className="act-thumbnail-videowrap gsp-fig">
+                <video
+                  className={`${styles['act_bannerFig']} act-thumbnailvideo act-imgfit`}
+                  loop
+                  muted
+                  autoPlay
+                  preload="auto"
+                  crossOrigin="anonymous"
+                  playsInline
+                  tabIndex={0}
+                >
+                  <source src={videoUrl} type="video/mp4" />
+                </video>
+            </div>
         </Col>
       </Row>
     </Container>

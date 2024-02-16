@@ -48,6 +48,7 @@ export default function Home({ data, error }: any) {
         heading={data.dashboard.heading}
         subText={data.dashboard.image}
         tabs={data.dashboard.tabs}
+        videoUrl="video/dashboard/Executive.mp4"
       />
       <YourData heading={data.hero.title} subText={data.hero.subText} />
       <SuiteLeaders

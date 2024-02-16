@@ -1,44 +1,43 @@
-@import "../../../styles/0-base/functions";
-@import "../../../styles/utilities/text";
+@import '../../../styles/0-base/functions';
+@import '../../../styles/utilities/text';
 
 .act_secgap {
-    display: grid;
-    gap: rem(56px);
+  display: grid;
+  gap: rem(56px);
 }
 
 .act_sectionheading {
-    span {
-        display: block;
-    }
+  span {
+    display: block;
+  }
 }
 
 .act_gridrow {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
 }
 
-
 .act-scrollFigright {
-    position: relative;
-  }
-  
-  .act-scrollFigright img {
-    position: absolute;
-    top: 0;
-    left: 0;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease-in-out;
-  }
-  
-  .act-scrollFigright img.active {
-    opacity: 1;
-    pointer-events: auto;
-    z-index: 1;
-  }
+  position: relative;
+}
 
-// Onscroll image change 
+.act-scrollFigright img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.act-scrollFigright img.active {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 1;
+}
+
+// Onscroll image change
 
 .act_projectlink {
   position: absolute;
@@ -65,112 +64,13 @@
   position: relative;
 }
 
-/* New styles for making rightImages sticky */
-.stickySection {
-  display: flex;
-}
-
-.leftContent {
-  flex: 1;
-}
-
-.rightImages {
-  position: sticky;
-  top: 100px;
-  height: 100vh; /* Take full height of viewport */
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end; /* Align images to the right */
-  padding: 20px; /* Adjust padding as needed */
-}
-
-.act_imgfit {
-  width: auto;
-  height: 100%;
-  opacity: 0; /* Hide images by default */
-  transition: opacity 0.3s ease; 
-  object-fit: cover; /* Preserve aspect ratio while covering the container */
-}
-
-
-.actvisible {
-  opacity: 1;
-}
-
-.inactiveImage {
-  /* Styles for inactive images */
-  display: none;
-}
-
-.newstyle {
-  display: flex;
-  flex: 1 1 0%;
-  flex-direction: column;
-}
-
-
-.hiddenImage {
-  display: none; /* or use other CSS properties to hide the image */
-}
-
-.Scrollcontainer {
-  min-height: 100vh;
-}
-
-.ScrollcontainerCnt {
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 0%;
-}
-
-
-// overide one 
-
-.stickySection {
-  display: flex;
-  // flex-direction: column;
-}
-
-.leftContent {
-  flex: 1 1 0%;
-  // overflow-y: auto;
-  width: 50%;
-  display: flex;
-  /* Add other styles for your left content */
-}
-
-.act_contentLink {
-  display: flex;
-  flex: 1 1 0%;
-  flex-direction: column;
-  padding: 4rem 0 3rem 0;
-  min-height: 60vh;
-  transform: translateY(-60px);
-  // opacity: 0;
-  transition: opacity 0.5s, transform 0.5s;
-
-}
-
-.rightwraper {
-  position: relative;
-  width: 50%;
-}
-
-/* Add styles for your images, both active and inactive */
-.rightImages img {
-  max-width: 100%;
-  margin-bottom: 10px; /* Add margin between images */
-}
-
-
-
 // New updated css
 
 .act_verticalScroll {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 60px;
-  align-items: flex-end;
+  // display: grid;
+  // grid-template-columns: 1fr 1fr;
+  // gap: 60px;
+  // align-items: flex-end;
   &__cntItemheading {
     display: inline-block;
     & > span {
@@ -185,6 +85,24 @@
 
 .act_btngroup {
   display: flex;
-  gap: 26px;
   margin-top: rem(40px);
+  @include respond(mobile) {
+    flex-direction: column;
+    .act-btn-auto {
+      width: 100% !important;
+    }
+  }
+  @include respond(small) {
+    gap: 26px;
+  }
+}
+
+.mobileAccordionOpen {
+@include respond(mobile) {
+    // Add styles to make the content visible and apply the desired animation
+    // For example:
+    opacity: 1;
+    height: auto;
+    max-height: none;
+  }
 }

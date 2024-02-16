@@ -23,6 +23,7 @@ const Executives = ({ data, error }: any) => {
         heading={data.dashboard.heading}
         subHeading={data.dashboard.subText}
         sideMenu={data.dashboard.cards}
+        videoUrl="video/dashboard/Executive.mp4"
       />
       <YourData heading={data.hero.heading} subText={data.hero.subText} />
       <ExecCheckMembership heading={data.hero.heroText} />

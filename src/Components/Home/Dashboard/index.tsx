@@ -3,13 +3,13 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
 import styles from './HomeDashboard.module.scss'
 import { Tabs, Tab, Row, Col, Container } from 'react-bootstrap'
-import dashboardImg from '../../../../public/images/Home/dashboardImg.png'
-import Image from 'next/image'
+// import dashboardImg from '../../../../public/images/Home/dashboardImg.png'
+// import Image from 'next/image'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const ActualizedDashboard = (props: any) => {
-  const { heading, subText, tabs } = props
+  const { heading, subText, videoUrl, tabs } = props
   useEffect(() => {
     // GSAP animation
     gsap.from('.gsp-heading31 .txt', {
@@ -62,11 +62,25 @@ const ActualizedDashboard = (props: any) => {
           <Tab eventKey="executive" title="Executive">
             <Row className="gap-4 gap-md-5 align-items-md-center">
               <Col md={6}>
-                <Image
+                {/* <Image
                   className="w-100 h-auto gsp-fig"
                   src={dashboardImg}
                   alt=""
-                />
+                /> */}
+                <div className="act-thumbnail-videowrap gsp-fig">
+                  <video
+                    className={`${styles['act_bannerFig']} act-thumbnailvideo act-imgfit`}
+                    loop
+                    muted
+                    autoPlay
+                    preload="auto"
+                    crossOrigin="anonymous"
+                    playsInline
+                    tabIndex={0}
+                  >
+                    <source src={videoUrl} type="video/mp4" />
+                  </video>
+                </div>
               </Col>
               <Col
                 md={5}

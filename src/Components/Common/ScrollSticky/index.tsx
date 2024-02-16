@@ -110,7 +110,7 @@ const GalleryComponent = () => {
                       alt="Scroll figure"
                     />
                   </div>
-                  <div className="photo green">
+                  <div className="photo">
                     <Image
                       className="act-scroll-imgfit"
                       src={Slide2}
