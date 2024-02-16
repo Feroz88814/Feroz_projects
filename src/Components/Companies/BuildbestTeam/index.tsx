@@ -14,7 +14,7 @@ import dashboardImage2 from '../../../../public/images/Companies/slide2.png'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const BuildbestTeam = ({ heading, buttonText, buttonText2, contentData }: any) => {
+const BuildbestTeam = ({heading, buttonText, buttonText2, contentData }: any) => {
   const [openAccordionIndex, setOpenAccordionIndex] = useState<number | null>(null);
 
   const toggleAccordion = (index: number) => {
@@ -59,6 +59,8 @@ const BuildbestTeam = ({ heading, buttonText, buttonText2, contentData }: any) =
       },
     })
     if (window.innerWidth >= 768) {
+
+
     gsap.set('.photo:not(:first-child)', {clipPath: 'circle(0% at 0% 100%)',
     transformOrigin: '0% 100%',  scale: 1.1, })
 
@@ -72,8 +74,9 @@ const BuildbestTeam = ({ heading, buttonText, buttonText2, contentData }: any) =
     ScrollTrigger.create({
       trigger: '.gallery',
       start: 'top 20%',
-      end: 'bottom bottom',
-      pin: '.gallery-pin',
+      // end: '+=200%',
+      end: "bottom bottom",
+      pin: '.right',
       animation: animation,
       scrub: true,
       markers: false,
@@ -83,15 +86,15 @@ const BuildbestTeam = ({ heading, buttonText, buttonText2, contentData }: any) =
 
   return (
     <section className="act-section120 act-overflow pb-0">
+    
       <Container>
         <Row>
           <Col lg={{ span: 11, offset: 1 }}>
-            <h2
-              className={`${styles.act_sectionheading} h2 mb-0 gsp-plainheading mb-md-5`}
-              dangerouslySetInnerHTML={{ __html: heading }}
-            />
+          <h2
+          className={`${styles.act_sectionheading} h2 mb-0 gsp-plainheading mb-md-5`}
+          dangerouslySetInnerHTML={{ __html: heading }}
+        />
             <div className={`${styles.act_verticalScroll} gallery gsp-scrollanimate`}>
-              <div className='gallery-pin'>
                 {/* Left side content */}
               <div className="left">
                 <div className="detailsWrapper">
@@ -118,19 +121,17 @@ const BuildbestTeam = ({ heading, buttonText, buttonText2, contentData }: any) =
               </div>
                 {/* Right side Image wrap */}
               <div className={`right gsp-fig ${openAccordionIndex === 1 ? styles.mobileAccordionOpen : ''}`}>
-                    <div className="photos">
-                        <div className="photo">
-                            <Image height={305} width={524} className='act-imgfit' src={dashboardImage} alt="dashboard" />
-                        </div>
-                        <div className="photo">
-                            <Image height={305} width={524} className='act-imgfit' src={dashboardImage1} alt="dashboard" />
-                        </div>
-                        <div className="photo">
-                            <Image height={305} width={524} className='act-imgfit' src={dashboardImage2} alt="dashboard" />
-                        </div>
-                    </div>
-              </div>
-
+                  <div className="photos">
+                      <div className="photo">
+                          <Image height={305} width={524} className='act-imgfit' src={dashboardImage} alt="dashboard" />
+                      </div>
+                      <div className="photo">
+                          <Image height={305} width={524} className='act-imgfit' src={dashboardImage1} alt="dashboard" />
+                      </div>
+                      <div className="photo">
+                          <Image height={305} width={524} className='act-imgfit' src={dashboardImage2} alt="dashboard" />
+                      </div>
+                  </div>
               </div>
             </div>
           </Col>
