@@ -1,17 +1,17 @@
-import React from 'react';
-import Container from 'react-bootstrap/Container';
-import Row from 'react-bootstrap/Row';
-import Col from 'react-bootstrap/Col';
-import styles from "./footer.module.scss";
-import Link from "next/link";
-import Image from 'next/image';
-import logoImg from "../../../../public/images/svg/footerlogo.svg";
-import linkdinImg from "../../../../public/images/svg/social/linkedin.svg";
-import twitterImg from "../../../../public/images/svg/social/twitter.svg";
-import mediumImg from "../../../../public/images/svg/social/medium.svg";
+import React from 'react'
+import Container from 'react-bootstrap/Container'
+import Row from 'react-bootstrap/Row'
+import Col from 'react-bootstrap/Col'
+import styles from './footer.module.scss'
+import Link from 'next/link'
+import Image from 'next/image'
+import logoImg from '../../../../public/images/svg/footerlogo.svg'
+import linkdinImg from '../../../../public/images/svg/social/linkedin.svg'
+import twitterImg from '../../../../public/images/svg/social/twitter.svg'
+import mediumImg from '../../../../public/images/svg/social/medium.svg'
 
 interface FooterListProps {
-  items: (string | { name: string; url: string })[];
+  items: (string | { name: string; url: string })[]
 }
 
 const FooterList: React.FC<FooterListProps> = ({ items }) => (
@@ -21,29 +21,29 @@ const FooterList: React.FC<FooterListProps> = ({ items }) => (
         {typeof item === 'string' ? (
           item
         ) : (
-          <Link className={styles.act_footerlink} href={item.url} target="_blank">
+          <Link className={styles.act_footerlink} href={item.url}>
             {item.name}
           </Link>
         )}
       </li>
     ))}
   </ul>
-);
+)
 
 const Footer: React.FC = () => {
   const executives: (string | { name: string; url: string })[] = [
-    { name: 'Executives', url: 'https://linkedin.com/company/example' },
-    { name: 'Companies', url: 'https://linkedin.com/company/example' },
-    { name: 'Boards', url: 'https://linkedin.com/company/example' },
-    { name: 'About us', url: 'https://linkedin.com/company/example' },
-    { name: 'Privacy Policy', url: 'https://linkedin.com/company/example' },
-  ];
+    { name: 'Executives', url: '/executives' },
+    { name: 'Companies', url: '/companies' },
+    { name: 'Boards', url: '/' },
+    { name: 'About us', url: '/about' },
+    { name: 'Privacy Policy', url: '/terms-conditions' },
+  ]
 
   const socialLinks: { icon?: any; url: string }[] = [
     { icon: mediumImg, url: 'https://linkedin.com/company/example' },
     { icon: linkdinImg, url: 'https://twitter.com/example' },
     { icon: twitterImg, url: 'https://instagram.com/example' },
-  ];
+  ]
 
   return (
     <footer className={styles.act_footer}>
@@ -53,30 +53,38 @@ const Footer: React.FC = () => {
             <div className={styles.act_footer__grid}>
               <div className={styles.act_footer__leftwrap}>
                 <div className={`${styles.act_logoinfo} mb-2`}>
-                  <Image
+                  <Link href="/">
+                    <Image
                       src={logoImg}
                       alt="My SVG Image"
                       width={185}
                       height={44}
                     />
-                    {/* <span>Actualized</span> */}
+                  </Link>
                 </div>
                 <span>New York, NY</span>
-                <p className={`${styles.act_footer__leadtext} mt-3 fs-16 fw-medium`}><i>At the intersection of market economics and ambition</i></p>
+                <p
+                  className={`${styles.act_footer__leadtext} mt-3 fs-16 fw-medium`}
+                >
+                  <i>At the intersection of market economics and ambition</i>
+                </p>
               </div>
 
               <div className={styles.act_footer__rightwrap}>
                 <FooterList items={executives} />
-                
+
                 <div>
                   <h6>Contact us</h6>
-                  <Link className={styles.act_footerlink} href="mailto:team@actualized.io">
+                  <Link
+                    className={styles.act_footerlink}
+                    href="mailto:team@actualized.io"
+                  >
                     team@actualized.io
                   </Link>
                 </div>
 
                 <div className="footer-list">
-                  <h4 className='fs-18'>Follow us on</h4>
+                  <h4 className="fs-18">Follow us on</h4>
                   <ul className={styles.act_sociallist}>
                     {socialLinks.map((link, index) => (
                       <li key={index}>
@@ -94,12 +102,14 @@ const Footer: React.FC = () => {
                 </div>
               </div>
             </div>
-            <p className='text-center'>© 2024 Actualized - All Rights Reserved</p>
+            <p className="text-center">
+              © 2024 Actualized - All Rights Reserved
+            </p>
           </Col>
         </Row>
       </Container>
     </footer>
-  );
-};
+  )
+}
 
-export default Footer;
+export default Footer

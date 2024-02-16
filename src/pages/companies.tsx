@@ -15,20 +15,23 @@ const Companies = ({ data, error }: any) => {
     {
       title1: 'Real-time',
       title2: 'Benchmarking',
-      description: 'Benchmark your team’s performance, price, and demographics against the market',
+      description:
+        'Benchmark your team’s performance, price, and demographics against the market',
     },
     {
       title1: 'The modern',
       title2: 'way to hire',
-      description: 'Access the full market for the C-suite talent, based on real performance and price data.',
+      description:
+        'Access the full market for the C-suite talent, based on real performance and price data.',
     },
     {
       title1: 'Create an ‘Always-ready’',
       title2: 'Successor Bench',
-      description: 'Identify and engage with future C-suite talent in the market. Build your brand.',
+      description:
+        'Identify and engage with future C-suite talent in the market. Build your brand.',
     },
     // Add more items as needed
-  ];
+  ]
   return (
     <>
       <Banner
@@ -38,7 +41,8 @@ const Companies = ({ data, error }: any) => {
         bannerDescription={data.banner.subText}
         buttonText={data?.banner?.cta.company.text}
         buttonText2={data?.banner?.cta.acquire.text}
-        buttonURL="/companies/buildcompany"
+        buttonURL={data?.banner?.cta.company.url}
+        buttonURL2={data?.banner?.cta.acquire.url}
       />
       <PlatformCeo heading={data.intro.heading} subText={data.intro.content} />
       <BuildbestTeam

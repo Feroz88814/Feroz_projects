@@ -11,6 +11,8 @@ import Line4 from '../../../public/images/Slider/Line4.png'
 import PrevIcon from '../../../public/images/svg/slider/PrevIcon.svg'
 import NextIcon from '../../../public/images/svg/slider/NextIcon.svg'
 import { Navigation } from 'swiper/modules'
+import { useRouter } from 'next/router'
+import Link from 'next/link'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -42,13 +44,25 @@ const Slider = ({ cards, sliderHeading }: any) => {
       },
     })
   }, [])
+  const router = useRouter()
+
+  const blogNavigate = (url: string) => {
+    if (url) {
+      router.push(url, '_blank')
+    }
+  }
 
   return (
-    <section className={`${styles.act_Sliderwrap} ${sliderHeading ? 'act-section100' : ''} gsap-sec-solo`}>
-      {
-      sliderHeading ? <h2 className="h2 mb-4 mb-md-5 ms-3 ms-md-0 txt">{sliderHeading}</h2> 
-      : <h2 className="h2 mb-4 mb-md-5 ms-3 ms-md-0 txt">Leadership Hub</h2>
-      }
+    <section
+      className={`${styles.act_Sliderwrap} ${
+        sliderHeading ? 'act-section100' : ''
+      } gsap-sec-solo`}
+    >
+      {sliderHeading ? (
+        <h2 className="h2 mb-4 mb-md-5 ms-3 ms-md-0 txt">{sliderHeading}</h2>
+      ) : (
+        <h2 className="h2 mb-4 mb-md-5 ms-3 ms-md-0 txt">Leadership Hub</h2>
+      )}
       <Swiper
         breakpoints={{
           640: {
@@ -76,7 +90,11 @@ const Slider = ({ cards, sliderHeading }: any) => {
         }}
       >
         {cards?.map((item: any) => (
-          <SwiperSlide key={item.id} className={`${styles.swiper_slide} item`}>
+          <SwiperSlide
+            key={item.id}
+            className={`${styles.swiper_slide} item`}
+            onClick={() => blogNavigate(item.url)}
+          >
             <Image
               unoptimized
               src={item.image}
@@ -108,7 +126,9 @@ const Slider = ({ cards, sliderHeading }: any) => {
             <Image src={NextIcon} alt="My SVG Image" width={18} height={18} />
           </button>
         </div>
-        <div className={styles.view_all}>View All</div>
+        <Link href="https://actualized.medium.com" className={styles.view_all}>
+          View All
+        </Link>
       </div>
       <Image alt="line" className={styles.bg_img} src={Line4} />
     </section>

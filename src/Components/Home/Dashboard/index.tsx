@@ -5,6 +5,7 @@ import styles from './HomeDashboard.module.scss'
 import { Tabs, Tab, Row, Col, Container } from 'react-bootstrap'
 // import dashboardImg from '../../../../public/images/Home/dashboardImg.png'
 // import Image from 'next/image'
+import Link from 'next/link'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -96,12 +97,12 @@ const ActualizedDashboard = (props: any) => {
                 <div
                   className={`${styles['act-btn_group']} mt-3 mt-md-4 onebyone`}
                 >
-                  <button className="act-btn act-btn-primary act-btn--lg act-btn-wauto">
-                    Build Your Dashboard
-                  </button>
-                  <button className="act-btn act-border act-border-pri-info">
-                    Learn More
-                  </button>
+                  <Link href={tabs.executives.url} className="act-btn act-btn-primary act-btn--lg act-btn-wauto">
+                   {tabs.executives.text_url}
+                  </Link>
+                  <Link href={tabs.executives.url_learn_more} className="act-btn act-border act-border-pri-info">
+                  {tabs.executives.text_url_learn_more}
+                  </Link>
                 </div>
               </Col>
             </Row>
