@@ -231,7 +231,9 @@ const Header: React.FC = () => {
                 Executives
               </Nav.Link>
               <Nav.Link
-                className={`${styles.act_navlink} act-navlink`}
+                className={`${styles.act_navlink} act-navlink ${
+                  pathname === '/companies' ? styles.active : ''
+                }`}
                 href="/companies"
               >
                 Companies

@@ -18,7 +18,7 @@ export default function Home({ data, error }: any) {
   //     </h1>
   //   );
   // }
-  console.log('raj', data, error)
+  console.log('raj', error)
   return (
     <>
       <Head>
@@ -34,7 +34,7 @@ export default function Home({ data, error }: any) {
       </Head>
       <Banner
         videoUrl="video/bannervideo.mp4"
-        Bannervideo= {true}
+        Bannervideo={true}
         bannerText={data?.banner?.heading}
         bannerDescription={data?.banner?.subHeading}
         buttonText={data?.banner?.cta.text}
@@ -50,13 +50,19 @@ export default function Home({ data, error }: any) {
         tabs={data.dashboard.tabs}
         videoUrl="video/dashboard/Executive.mp4"
       />
-      <YourData heading={data.hero.title} subText={data.hero.subText} />
+      <YourData
+        heading={data.hero.title}
+        subText={data.hero.subText}
+      />
       <SuiteLeaders
         headingFirst={data.hero.heading}
         headingLast={data.hero.headingTwo}
         dynamicTexts={data.hero.headingTextSlider}
+        buttonText={data.hero.ctaText}
+        url={data.hero.ctaLink}
+
       />
-      <Slider cards={data.leaderShipHub.leaderShipPost} />
+      <Slider sliderHeading={data.leaderShipHub.heading} cards={data.leaderShipHub.leaderShipPost} />
     </>
   )
 }
