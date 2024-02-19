@@ -3,8 +3,9 @@ import dynamic from 'next/dynamic'
 import HeadingComponent from '../../../Common/Title'
 import CustomTabs from '../../../Common/customTabs'
 import styles from '../../Tabsdasboard/tabsdashboard.module.scss'
-import AnimatedGaugeChart from '../../../../Common/SpeedMeter/AnimatedGaugeChart'
-const BarChart = dynamic(() => import('../../../../Common/BarGraph/BarChart'), {
+const AnimatedGaugeChart = dynamic(
+  () => import('../../../../Common/SpeedMeter/AnimatedGaugeChart'), { ssr: false }
+);const BarChart = dynamic(() => import('../../../../Common/BarGraph/BarChart'), {
   ssr: false,
 })
 

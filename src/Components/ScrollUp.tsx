@@ -4,9 +4,9 @@ const ScrollUp = () => {
   const [showScroll, setShowScroll] = useState(false)
   useEffect(() => {
     const checkScrollTop = () => {
-      if (window.pageYOffset > 200) {
+      if (window.scrollY > 200) {
         setShowScroll(true)
-      } else if (window.pageYOffset <= 200) {
+      } else if (window.scrollY <= 200) {
         setShowScroll(false)
       }
     }
