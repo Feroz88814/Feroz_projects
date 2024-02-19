@@ -225,7 +225,7 @@ const Header: React.FC = () => {
             </div>
             <Nav className={`${styles.act_navlist} mx-md-auto`}>
               <Nav.Link
-                className={`${styles.act_navlink} act-navlink ${
+                className={`${styles.act_navlink} act-navlink fs-18  ${
                   pathname === '/executives' ? styles.active : ''
                 }`}
                 href="/executives"
@@ -233,7 +233,7 @@ const Header: React.FC = () => {
                 Executives
               </Nav.Link>
               <Nav.Link
-                className={`${styles.act_navlink} act-navlink ${
+                className={`${styles.act_navlink} act-navlink fs-18  ${
                   pathname === '/companies' ? styles.active : ''
                 }`}
                 href="/companies"
@@ -241,7 +241,7 @@ const Header: React.FC = () => {
                 Companies
               </Nav.Link>
               <Nav.Link
-                className={`${styles.act_navlink} act-navlink`}
+                className={`${styles.act_navlink} act-navlink fs-18 `}
                 href="/boards"
               >
                 Boards
@@ -249,7 +249,7 @@ const Header: React.FC = () => {
             </Nav>
             <div className={styles.mContainer}>
               <Button
-                className={`${styles.act_navbtn} act-btn act-btn--default act-btn--sm`}
+                className={`${styles.act_navbtn} act-btn act-btn-default act-btn--sm`}
                 onClick={handleLogin}
               >
                 Login

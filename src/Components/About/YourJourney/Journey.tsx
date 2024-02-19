@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
-import { Container } from 'react-bootstrap'
+import { Col, Container } from 'react-bootstrap'
 import Image from 'next/image'
 import wave from '../../../../public/images/About/journey-wave.svg' 
 import wave_sm from '../../../../public/images/About/journey-sm-wave.svg' 
@@ -47,11 +47,13 @@ function Journey({ heading, buttonText, buttonTexttwo  }: any) {
         <Image className={`${styles.journey_wave} w-100 d-block d-md-none`} src={wave_sm} alt="" />
       </div>
       <Container className='gsp-journey-main'>
-        <h2 className={`${styles.gspTxt_gradient} h2 act-textgradient--sec fw-medium col-xl-10`} dangerouslySetInnerHTML={{ __html: heading }} />
-        <div className={`${styles.journey_cta} lines`}>
-          <button className='act-btn act-btn-primary act-btn--sm'>{buttonText}</button>
-          <button className='act-btn act-btn-primary act-btn--sm'>{buttonTexttwo}</button>
-        </div>
+        <Col xl={{ span: 11, offset: 1 }}>
+          <h2 className={`${styles.gspTxt_gradient} h2 act-textgradient--sec fw-medium col-xl-10`} dangerouslySetInnerHTML={{ __html: heading }} />
+          <div className={`${styles.journey_cta} lines`}>
+            <button className='act-btn act-btn-primary act-btn--sm'>{buttonText}</button>
+            <button className='act-btn act-btn-primary act-btn--sm'>{buttonTexttwo}</button>
+          </div>
+        </Col>
       </Container>
     </section>
   )
