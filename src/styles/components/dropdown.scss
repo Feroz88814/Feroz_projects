@@ -113,14 +113,30 @@
   }
   &__multi-value {
     border-width: 1px;
-    border-radius: 12px !important; 
+    border-radius: 12px !important;
     border-style: solid;
-    border-image: linear-gradient(to right, #5F94FB, #FF4847) 1;
+    border-image: linear-gradient(to right, #5f94fb, #ff4847) 1;
     background-color: rgba(255, 217, 217, 0.2) !important;
     &__label {
       @extend .act-textgradient-thrice;
       font-size: 18px;
       font-weight: 600;
     }
+  }
+}
+
+.myaccount_form {
+  .cust-drop .react-dropdown-select {
+    height: 58px !important;
+  }
+  .cust-drop .react-dropdown-select-content {
+    font-size: inherit;
+  }
+  .cust-drop .react-dropdown-select-input span,
+  .cust-drop .react-dropdown-select-content span {
+    padding-left: 0;
+  }
+  .customlabel {
+    left: 0;
   }
 }

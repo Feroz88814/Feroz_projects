@@ -7,8 +7,10 @@ interface StepProps {
   children: ReactNode
 }
 
-const Step: React.FC<StepProps> = ({ stepNumber, currentStep, children }) => {
-  return <>{stepNumber === currentStep && <div>{children}</div>}</>
+const Step = ({ stepNumber, currentStep, children }: StepProps) => {
+  return (
+    <>{stepNumber === currentStep && <div className="w-100">{children}</div>}</>
+  )
 }
 
 export default Step

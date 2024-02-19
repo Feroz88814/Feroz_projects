@@ -56,12 +56,11 @@ function Leaders({teamcards, heading} : any) {
                       <div className='d-flex justify-content-between'>
                         <div>
                           <p className='fs-20 fw-medium'>{teams.title}</p>
-                          <p className='fs-16 fw-reg mt-1'>{teams.designation}</p>
+                          <p className={`${styles.leader_card_des} fs-16 fw-reg mt-1`}>{teams.designation}</p>
                         </div>
                         <div>
                           <Image className="w-100 h-auto" src={linkedin} alt="" />
                         </div>
-                        
                       </div>
                     </div>
                 </div>

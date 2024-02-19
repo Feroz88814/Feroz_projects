@@ -3,13 +3,14 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
 import styles from './HomeDashboard.module.scss'
 import { Tabs, Tab, Row, Col, Container } from 'react-bootstrap'
-import dashboardImg from '../../../../public/images/Home/dashboardImg.png'
-import Image from 'next/image'
+// import dashboardImg from '../../../../public/images/Home/dashboardImg.png'
+// import Image from 'next/image'
+import Link from 'next/link'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const ActualizedDashboard = (props: any) => {
-  const { heading, subText, tabs } = props
+  const { heading, subText, videoUrl, tabs } = props
   useEffect(() => {
     // GSAP animation
     gsap.from('.gsp-heading31 .txt', {
@@ -62,11 +63,25 @@ const ActualizedDashboard = (props: any) => {
           <Tab eventKey="executive" title="Executive">
             <Row className="gap-4 gap-md-5 align-items-md-center">
               <Col md={6}>
-                <Image
+                {/* <Image
                   className="w-100 h-auto gsp-fig"
                   src={dashboardImg}
                   alt=""
-                />
+                /> */}
+                <div className="act-thumbnail-videowrap gsp-fig">
+                  <video
+                    className={`${styles['act_bannerFig']} act-thumbnailvideo act-imgfit`}
+                    loop
+                    muted
+                    autoPlay
+                    preload="auto"
+                    crossOrigin="anonymous"
+                    playsInline
+                    tabIndex={0}
+                  >
+                    <source src={videoUrl} type="video/mp4" />
+                  </video>
+                </div>
               </Col>
               <Col
                 md={5}
@@ -82,12 +97,12 @@ const ActualizedDashboard = (props: any) => {
                 <div
                   className={`${styles['act-btn_group']} mt-3 mt-md-4 onebyone`}
                 >
-                  <button className="act-btn act-btn-primary act-btn--lg act-btn-wauto">
-                    Build Your Dashboard
-                  </button>
-                  <button className="act-btn act-border act-border-pri-info">
-                    Learn More
-                  </button>
+                  <Link href={tabs.executives.url} className="act-btn act-btn-primary act-btn--lg act-btn-wauto">
+                   {tabs.executives.text_url}
+                  </Link>
+                  <Link href={tabs.executives.url_learn_more} className="act-btn act-border act-border-pri-info">
+                  {tabs.executives.text_url_learn_more}
+                  </Link>
                 </div>
               </Col>
             </Row>

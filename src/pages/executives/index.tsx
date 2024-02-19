@@ -9,7 +9,7 @@ import FAQ from '../../Components/Executive/FAQ'
 import ExecCheckMembership from '../../Components/Executive/checkMemb'
 
 const Executives = ({ data, error }: any) => {
-  console.log('raj', data, error)
+  console.log('raj', error)
   return (
     <div>
       <Banner
@@ -18,17 +18,21 @@ const Executives = ({ data, error }: any) => {
         bannerText={data?.banner?.heading}
         bannerDescription={data?.banner?.subText}
         buttonText={data?.banner?.ctaText}
+        buttonURL={data?.banner?.ctaLink}
       />
       <BuildPortfolio
         heading={data.dashboard.heading}
         subHeading={data.dashboard.subText}
         sideMenu={data.dashboard.cards}
+        videoUrl="video/dashboard/Executive.mp4"
+        buttonText={data.dashboard.cta.text}
+        buttonURL={data.dashboard.cta.link}
       />
       <YourData heading={data.hero.heading} subText={data.hero.subText} />
-      <ExecCheckMembership heading={data.hero.heroText} />
+      <ExecCheckMembership heading={data.hero.heroText} button={data.hero.cta} />
       <Slider cards={data.leadership.posts} />
       <FAQ
-        joinText={data.ctaBlock.title}
+        joinText={data.ctaBlock}
         faqTitle={data.faq.heading}
         faqSubText={data.faq.subText}
         faqs={data.faq.posts}

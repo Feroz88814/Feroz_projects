@@ -1,5 +1,5 @@
-@import "../../styles/utilities/colors";
-@import "../../styles/utilities/text";
+@import '../../styles/utilities/colors';
+@import '../../styles/utilities/text';
 
 .actualize_tabs {
   width: fit-content;
@@ -15,19 +15,19 @@
     max-width: 305px;
     margin: 35px auto 40px auto !important;
   }
-  
+
   button {
     border-color: transparent;
     border-radius: 30px !important;
     padding: 10px 25px;
     letter-spacing: var(--spacing1);
     cursor: pointer;
-    
+
     @include respond(small) {
       padding: 12px 40px;
     }
-    
-    @extend .txt-gray-40 ;
+
+    @extend .txt-gray-40;
     @extend .fs-24;
     font-weight: 500;
 
@@ -45,7 +45,64 @@
   }
 }
 
-// Dashboard tabs 
+.myaccount_tabs {
+  width: fit-content;
+  margin: 20px 0 0 0 !important;
+  border: none;
+  padding: 8px 0 0 !important;
+  border-radius: 40px;
+}
+.myaccount_tabs.act-nav-tablines.nav {
+  padding-inline: inherit !important;
+}
+.myaccount_form {
+  width: 90%;
+  @include respond(mobile) {
+    width: 100%;
+  }
+
+  .form-floating .form-control {
+    padding: 1.5rem 0 0 0 !important;
+  }
+  .form-floating .act-border-gray {
+    border: none !important;
+    border-radius: 0;
+    border-bottom: 1px solid var(--grey-200) !important;
+  }
+  .static-text {
+    font-size: 14px;
+    font-weight: var(--fw-400);
+    color: var(--gray-600);
+    line-height: 26px;
+  }
+}
+// .nav-underline {
+//   .nav-link {
+//     padding-right: 10px;
+//     padding-left: 0;
+//     @extend .txt-gray-40;
+//     @extend .fs-18;
+//     font-weight: 500;
+//   }
+
+//   .nav-link.active,
+//   .show > .nav-link {
+//     @extend .act-textgradient--sec;
+//     border-bottom-color: transparent;
+//   }
+//   .nav-link::after {
+//     content: '';
+//     position: absolute;
+//     left: 0;
+//     width: 0;
+//     bottom: 0;
+//     height: 3px;
+//     transition: all 0.3s ease-in-out;
+//     background: var(--bg-linegradient);
+//   }
+//}
+
+// Dashboard tabs
 
 .act-nav-tablines {
   border-color: var(--tab-border-color);
@@ -54,27 +111,27 @@
     position: relative;
     border: none;
     @extend .fs-18;
-    padding-inline:  0;
+    padding-inline: 0;
     padding-bottom: 1rem;
     margin-inline-end: rem(40px);
     color: var(--gray-500);
     font-weight: var(--fw-500);
 
     &::after {
-      content: "";
+      content: '';
       position: absolute;
       left: 0;
       width: 0;
       bottom: 0;
       height: 3px;
-      transition: all .3s ease-in-out;
+      transition: all 0.3s ease-in-out;
       background: var(--bg-linegradient);
     }
 
     // active state
     &:is(:hover, :focus) {
       border: none;
-      border-radius: 0
+      border-radius: 0;
     }
     &.active {
       @extend .act-textgradient--sec;
@@ -88,7 +145,7 @@
 }
 
 .act-tabswrap {
-  padding-block-start: .5rem !important;
+  padding-block-start: 0.5rem !important;
   .tab-content {
     padding-block: 1.5rem;
     padding-inline: 3rem !important;

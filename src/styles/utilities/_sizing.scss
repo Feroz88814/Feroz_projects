@@ -1,0 +1,25 @@
+.scroll-up {
+  position: fixed;
+  z-index: 50;
+  transition: scale 200ms ease-in-out;
+  bottom: 30px;
+  right: 20px;
+  border-radius: 50%;
+  background:
+    linear-gradient(90deg, #ff4443 1.5%, #a36bff 100%),
+    -webkit-linear-gradient(90deg, #ff4443 1.5%, #a36bff 100%);
+  cursor: pointer;
+  overflow: hidden;
+  font-size: 40px;
+  padding: 10px;
+
+  &.show {
+    scale: 1;
+    &:hover {
+      scale: 1.1;
+    }
+  }
+  &.hide {
+    scale: 0;
+  }
+}

@@ -15,15 +15,23 @@ function ContactUs({ heading, faqheading }: any) {
   }
 
   const validationSchema = Yup.object({
-    labelText: Yup.string().required('Enter label text'),
-    email: Yup.string()
+    labelText: Yup.string()
+      .required('Enter label text')
+      .min(3, 'Label text must be at least 3 characters')
+      .matches(/^[^0-9\s]/, 'Name must not start with a number or space'),
+
+    email: Yup.string().email().required('Enter your email address'),
+    company: Yup.string()
+      .required('Enter your company')
+      .min(3, 'Company name must be at least 3 characters')
       .matches(
-        /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}$/,
-        'Invalid email address',
-      )
-      .required(' Enter your email address'),
-    company: Yup.string().required('Enter your company'),
-    message: Yup.string().required('Enter your message'),
+        /^[^0-9\s]/,
+        'Company name must not start with a number or space',
+      ),
+    message: Yup.string()
+      .required('Enter your message')
+      .min(3, 'Message must be at least 3 characters')
+      .matches(/^[^0-9\s]/, 'Message must not start with a number or space'),
     selectedOption: Yup.string().required('Select an option'),
   })
 
@@ -63,14 +71,14 @@ function ContactUs({ heading, faqheading }: any) {
               <div className="form-floating form-group col-md-6">
                 <Field
                   type="text"
-                  className="form-control act-border-gray fs-20"
+                  className="form-control  fs-20"
                   name="labelText"
                   id="labelText"
                   autocomplete="off"
                   placeholder=" "
                 />
                 <label htmlFor="floatingInput" className="form-label fs-20">
-                  Label text*
+                  Name
                 </label>
                 <ErrorMessage
                   className="error"
@@ -82,7 +90,7 @@ function ContactUs({ heading, faqheading }: any) {
               <div className="form-floating form-group col-md-6">
                 <Field
                   type="email"
-                  className="form-control act-border-gray fs-20"
+                  className="form-control  fs-20"
                   name="email"
                   id="email"
                   autocomplete="off"
@@ -97,7 +105,7 @@ function ContactUs({ heading, faqheading }: any) {
               <div className="form-floating form-group col-md-6">
                 <Field
                   type="text"
-                  className="form-control act-border-gray fs-20"
+                  className="form-control  fs-20"
                   name="company"
                   id="company"
                   placeholder=" "
@@ -118,7 +126,7 @@ function ContactUs({ heading, faqheading }: any) {
                   render={({ field, form }: any) => (
                     <CustomDropdown
                       {...field}
-                      placeholder="I am looking for*"
+                      placeholder="I am looking for"
                       options={options}
                       onChange={(selected: any) => {
                         form.setFieldValue(
@@ -142,7 +150,7 @@ function ContactUs({ heading, faqheading }: any) {
                 </label>
                 <Field
                   as="textarea"
-                  className="form-control act-border-gray fs-20"
+                  className="form-control fs-20"
                   name="message"
                   id="message"
                   placeholder=""
@@ -154,10 +162,7 @@ function ContactUs({ heading, faqheading }: any) {
                 />
               </div>
               <div className="col-md-12">
-                <button
-                  type="submit"
-                  className="act-btn act-btn-primary act-btn--sm"
-                >
+                <button type="submit" className="act-btn act-btn-primary">
                   Submit
                 </button>
               </div>

@@ -33,7 +33,6 @@
     }
 }
 
-
 .act-navlink {
     padding-inline: 1.2rem !important;
 
@@ -46,4 +45,20 @@
     @include respond(small) {
         padding-inline: 0 !important;
     }
+}
+
+// Video 
+
+.act-thumbnail-videowrap {
+    background: #F9F9F9;
+    border-radius: rem(10px);
+    display: block;
+    padding: 1rem 1.2rem;
+    @include respond(small) {
+        padding: 1.4rem;
+    }
+}
+
+video.act-thumbnailvideo {
+    border-radius: rem(10px);
 }
