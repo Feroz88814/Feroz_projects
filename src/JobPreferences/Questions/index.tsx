@@ -7,11 +7,57 @@ import CEOImg from '../../../public/images/JobPreference/step1_img.png'
 import BackImg from '../../../public/images/JobPreference/arrow-narrow-left.svg'
 import Image from 'next/image';
 import CustomDropdown from '../../Components/customDropdown/MultiSelect'
-import RangeSlider from '../../Components/Common/rangeInput';
+import RangeSlider from '../../Components/Common/rangeInput'
 
+const options = [
+    {
+      value: 'CTO',
+      label: 'Chief Technology Officer (CTO)'
+    },
+    {
+      value: 'CFO',
+      label: 'Chief Financial Officer (CFO)'
+    }
+];
 
+const countryOptions = [
+    {
+      value: 'Google',
+      label: 'Google'
+    },
+    {
+      value: 'IBM',
+      label: 'IBM'
+    },
+    {
+      value: 'Amazon',
+      label: 'Amazon'
+    }
+];
 
-function index() {
+const locationOptions = [
+    {
+      value: 'Los Angeles, California ',
+      label: 'Los Angeles, California '
+    },
+    {
+      value: 'Chicago',
+      label: 'Chicago'
+    },
+    {
+      value: 'Dallas, Texas',
+      label: 'Dallas, Texas'
+    }
+];
+
+const sliderOptions = [
+    { label: 'Option 1', value: 10 },
+    { label: 'Option 2', value: 20 },
+    { label: 'Option 3', value: 30 },
+    // Add more options as needed
+];
+
+const index = (props: any) => {
 
     const router = useRouter();
     const [step, setStep] = useState(1);
@@ -20,20 +66,6 @@ function index() {
         email: '',
         password: ''
     });
-
-    // const rcsliderOptions = data?.onboardingOption
-
-    // const [selectedOption, setSelectedOption] = useState(rcsliderOptions[0].label)
-
-    // const [selectedRange, setSelectedRange] = useState(rcsliderOptions[0])
-
-    // const [sliderValue, setSliderValue] = useState<any>(rcsliderOptions[0].min)
-    // const [activeUnit, setActiveUnit] = useState<any>(
-    //     rcsliderOptions[0].unit_for_min,
-    // )
-    // const handleSliderChange = (value: number | number[]) => {
-    //     setSliderValue(value)
-    // }
 
     const handleChange = (e:any) => {
         const { name, value } = e.target;
@@ -48,7 +80,7 @@ function index() {
         if (step === 4) {
         // Handle form submission when all steps are completed
         console.log(formData);
-        router.push('/success'); // Redirect to success page after form submission
+        router.push('/jobPreference/Success'); // Redirect to success page after form submission
         } else {
         // Proceed to the next step
         setStep(prevStep => prevStep + 1);
@@ -57,49 +89,30 @@ function index() {
 
     const handleBack = () => {
         // Go back to the previous step
-        setStep(prevStep => prevStep - 1);
+        if (step === 1) {
+            // Navigate to the previous page if step is 1
+            router.back();
+        } else {
+            // Go back to the previous step
+            setStep(prevStep => prevStep - 1);
+        }
     };
     
-    const options = [
-        {
-          value: 'Chief Technology Officer (CFO)',
-          label: 'Chief Technology Officer (CTO)'
-        },
-        {
-          value: 'Chief Financial Officer (CFO)',
-          label: 'Chief Financial Officer (CFO)'
-        }
-    ];
+    
 
-    const countryOptions = [
-        {
-          value: 'Google',
-          label: 'Google'
-        },
-        {
-          value: 'IBM',
-          label: 'IBM'
-        },
-        {
-          value: 'Amazon',
-          label: 'Amazon'
-        }
-    ];
+    const [selectedValue, setSelectedOption] = useState(null);
+    const valueChange = (selectedValue:any) => {
+        setSelectedOption(selectedValue);
+        console.log('Selected value:', selectedValue); // Print selected value
+    };
 
-    const locationOptions = [
-        {
-          value: 'Los Angeles, California ',
-          label: 'Los Angeles, California '
-        },
-        {
-          value: 'Chicago',
-          label: 'Chicago'
-        },
-        {
-          value: 'Dallas, Texas',
-          label: 'Dallas, Texas'
-        }
-    ];
+    
+
+    const [value, setValue] = useState<[number,number]>([0,sliderOptions[0].value]);
+
+    const handleSliderChange = (newValue: number | number[]) => {
+        setValue(newValue as unknown as  any);
+    };
     
     return (
         <div className={`${styles.act_onboardContent} ${styles.act_onboardContent__steps} ${style.job_questions} position-relative`}>
@@ -115,8 +128,13 @@ function index() {
                                 <div className="form-floating form-group">
                                     <CustomDropdown
                                     placeholder="Add a role"
+                                    value={selectedValue}
+                                    onChange={valueChange}
                                     options={options}
                                     />
+                                    {selectedValue && (
+                                        <p>Selected value: {selectedValue}</p>
+                                    )}
                                 </div>
                                 </div>
                                 <div>
@@ -202,13 +220,14 @@ function index() {
                                     placeholder="Add a role"
                                     options={locationOptions}
                                     /> */}
-                                    {/* <RangeSlider
-                                        min={parseInt(selectedRange.min)}
-                                        max={selectedRange.max === '1' ? 1000 : parseInt(selectedRange.max)}
-                                        value={sliderValue}
+                                    <RangeSlider
+                                        min={0}
+                                        max={100}
+                                        value={value}
+                                        unit={"%"}
                                         onChange={handleSliderChange}
-                                        unit={selectedRange.unit_for_min}
-                                    /> */}
+                                    />
+                                    <p>Selected value: {value}</p>
                                 </div>
                                 </div>
                                 <div>
