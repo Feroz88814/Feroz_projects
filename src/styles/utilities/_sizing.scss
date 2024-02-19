@@ -12,10 +12,14 @@
   overflow: hidden;
   font-size: 40px;
   padding: 10px;
-}
-.show {
-  scale: 1;
-}
-.hide {
-  scale: 0;
+
+  &.show {
+    scale: 1;
+    &:hover {
+      scale: 1.1;
+    }
+  }
+  &.hide {
+    scale: 0;
+  }
 }

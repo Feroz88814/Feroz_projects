@@ -18,7 +18,7 @@ export default function Home({ data, error }: any) {
   //     </h1>
   //   );
   // }
-  console.log('raj', error)
+  console.log( error)
   return (
     <>
       <Head>
