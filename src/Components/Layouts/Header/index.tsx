@@ -94,7 +94,7 @@ const Header: React.FC = () => {
       >
         <Container>
           <Navbar.Brand className="me-0" href="/">
-            <svg
+            <svg 
               viewBox="0 0 185 45"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
@@ -183,6 +183,7 @@ const Header: React.FC = () => {
             onClick={handleToggle}
           >
             <svg
+            className={styles.ham_icon}
               xmlns="http://www.w3.org/2000/svg"
               width="24"
               height="24"

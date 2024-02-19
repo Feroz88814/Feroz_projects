@@ -3,22 +3,25 @@ import axios from 'axios'
 import { base_url } from './api/base'
 import { Container, Row, Col } from 'react-bootstrap'
 import styles from '../styles/pages/TermsConditions.module.scss'
-function termsCondition({data}:any) {
+function termsCondition({ data }: any) {
   return (
     <section className={styles.terms_conditions}>
-    <Container>
-      <div className="col-md-11 mx-auto">
-        <Row>
-          <Col md={5}>
-            <div className={styles.act_sidesticky}>
-              <h1 className="h2">{data.title}</h1>
-            </div>
-          </Col>
-          <Col md={7} dangerouslySetInnerHTML={{ __html: data.content }} />
-        </Row>
-      </div>
-    </Container>
-  </section>
+      <Container>
+        <div className="col-md-11 mx-auto">
+          <Row>
+            <Col md={5}>
+              <div className={styles.act_sidesticky}>
+                <h1
+                  className="h2"
+                  dangerouslySetInnerHTML={{ __html: data.title }}
+                />
+              </div>
+            </Col>
+            <Col md={7} dangerouslySetInnerHTML={{ __html: data.content }} />
+          </Row>
+        </div>
+      </Container>
+    </section>
   )
 }
 

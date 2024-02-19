@@ -31,7 +31,7 @@ const MemberShip = ({ data }: any) => {
       <Card className="mt-4 p-4 pb-3">
         <h4>Billing Details</h4>
         <Card.Body className="ps-0">
-          <div className="myaccount_form row">
+          <div className="myaccount_form row gy-3">
             <div className="col">
               <Card className={`${styles.membership_card}`}>
                 <Card.Header className={`${styles.card_header}`}>
@@ -55,7 +55,7 @@ const MemberShip = ({ data }: any) => {
                 </Card.Body>
                 <Card.Footer className={`${styles.card_footer}`}>
                   <div className="row">
-                    <div className="col-6">
+                    <div className="col-md-6">
                       <h6 className={`${styles.card_number_head}`}>
                         CARD NAME
                       </h6>
@@ -71,7 +71,7 @@ const MemberShip = ({ data }: any) => {
                 </Card.Footer>
               </Card>
             </div>
-            <div className="col">
+            <div className="col-md-6">
               {' '}
               <div
                 className={`${styles.addnewcard} d-flex justify-content-center align-items-center `}
@@ -97,7 +97,7 @@ const MemberShip = ({ data }: any) => {
         <h4>Invoice Details</h4>
         <Card.Body className="ps-0">
           <div className="row">
-            <div className={`${styles.invoicedetails} col-8 `}>
+            <div className={`${styles.invoicedetails} col-md-8 `}>
               <Table bordered>
                 <thead>
                   <tr>

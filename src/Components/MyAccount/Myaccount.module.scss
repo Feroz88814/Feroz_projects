@@ -37,7 +37,8 @@
   background:
     linear-gradient(90deg, #2968e4 1.5%, #d74afe 100%),
     -webkit-linear-gradient(90deg, #2968e4 1.5%, #d74afe 100%);
-  width: 27rem;
+  max-width: 27rem;
+  min-width: 25rem;
   height: 15rem;
 }
 
@@ -68,7 +69,8 @@
 }
 .addnewcard {
   border: 4px dashed #ddd;
-  width: 27rem;
+  max-width: 27rem;
+  min-width: 25rem;
   height: 15rem;
   border-radius: 5px;
 }

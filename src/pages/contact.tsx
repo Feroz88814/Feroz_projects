@@ -4,13 +4,15 @@ import Accordion from '../Components/Contact/Accordion/Accordion'
 import axios from 'axios'
 import { base_url } from './api/base'
 
-
 function contact({ data, error }: any) {
-  console.log('raj', data, error)
+  console.log('raj', error)
   return (
     <>
-      <ContactUs heading={data?.banner?.heading} faqheading={data?.form?.heading} />
-      <Accordion heading={data?.faq.heading} faqaccordian ={data.faq.posts} />
+      <ContactUs
+        heading={data?.banner?.heading}
+        faqheading={data?.form?.heading}
+      />
+      <Accordion heading={data?.faq.heading} faqaccordian={data.faq.posts} />
     </>
   )
 }

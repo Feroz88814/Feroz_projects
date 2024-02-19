@@ -108,17 +108,17 @@ const SecurityInfo = ({ data }: any) => {
                     component="div"
                   />
                 </div>
-                <div className="col-md-12 mt-4">
-                  <button type="submit" className="act-btn act-btn-primary">
-                    Save password
-                  </button>
-                  <button
-                    type="button"
-                    className="act-btn act-border-gray"
-                    style={{ marginLeft: '20px' }}
-                  >
-                    Forgot password
-                  </button>
+                <div className="row mt-4 gy-3">
+                  <div className="col-md-3">
+                    <button type="submit" className="act-btn act-btn-primary">
+                      Save password
+                    </button>
+                  </div>
+                  <div className="col-md-3">
+                    <button type="button" className="act-btn act-border-gray">
+                      Forgot password
+                    </button>
+                  </div>
                 </div>
               </div>
             </Form>
