@@ -3,6 +3,9 @@
 @import '../../../styles/utilities/text';
 
 .main {
+  h2{
+    max-width: 75%;
+  }
   .for-executives {
     text-align: left;
     ul {

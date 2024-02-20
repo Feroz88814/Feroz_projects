@@ -74,7 +74,7 @@ const BuildPortfolio = (props: any) => {
               </div>
             </React.Fragment>
           ))}
-          <Link
+          <Link style={{width:'fit-content'}}
             href={buttonURL}
             className="act-btn act-btn-primary act-btn--lg blockcateg"
           >
