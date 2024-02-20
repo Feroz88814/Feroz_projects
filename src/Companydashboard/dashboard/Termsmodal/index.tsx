@@ -16,6 +16,8 @@ const TermsModal: React.FC<TermsModalProps> = ({ onClose }) => {
       centered
       size="lg"
       dialogClassName={`${styles['custom-modal']}`}
+      backdrop="static"
+      keyboard={false}
     >
       {/* You can replace the placeholder image with your desired header image */}
 
