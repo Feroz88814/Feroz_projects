@@ -70,7 +70,8 @@ const Header: React.FC = () => {
   return (
     <header>
       <ScrollUp />
-      <Navbar expanded={collapseOpen}
+      <Navbar
+       expanded={collapseOpen}
         expand="md"
         className={`${styles.header} ${
           isScrolled ? styles.scrolled : 'nav-up'
@@ -192,7 +193,8 @@ const Header: React.FC = () => {
             </svg>
           </Navbar.Toggle>
           <Navbar.Collapse
-            className={`${styles.menu} ${collapseOpen ? styles.show : styles.hide}`}
+            id="responsive-navbar-nav"
+            className={`${collapseOpen ? styles.menushow : 'h-auto'}`}
           >
             <div className={`${styles.act_headerlogo} d-flex d-md-none`}>
               <Image src={logoImg} alt="Brand logo" />
