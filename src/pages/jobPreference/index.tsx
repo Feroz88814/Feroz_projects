@@ -9,73 +9,14 @@ import { Container } from 'react-bootstrap'
 
 
 
-function index() {
-    gsap.registerPlugin(ScrollTrigger)
 
-    const textRef1 = useRef(null);
-    const textRef2 = useRef(null);
-    const textRef3 = useRef(null);
+function JobQuestions() {
+    
+  gsap.registerPlugin(ScrollTrigger)
 
-  useEffect(() => {
-    if (textRef1.current && textRef2.current && textRef3.current) {
-      const tl = gsap.timeline();
-
-      // Set initial opacity and position for all text elements
-      gsap.set([textRef1.current, textRef2.current, textRef3.current], { opacity: 0 });
-
-      // Fade in text 1
-      tl.to(textRef1.current, {
-        opacity: 1,
-        duration: 1, // Duration of the fade-in animation
-        // transformOrigin: 'center center',
-        // top: '50%',
-        // left: '50%',
-        // y: '-50%',
-        // x: '-50%',
-      });
-
-      // Fade out text 1 and stay text 2 for 2 seconds
-      tl.to(textRef1.current, {
-        opacity: 0,
-        duration: 1, // Duration of the fade-out animation
-      }).to(textRef2.current, {
-        opacity: 1,
-        duration: 1, // Duration of the fade-in animation
-        // top: '50%',
-        // left: '50%',
-        // y: '-50%',
-        // x: '-50%',
-        // transformOrigin: 'center center',
-         // Decrease font size for textRef2
-        // delay: 2,
-         // Delay text 2 for 2 seconds
-        // onComplete: () => {
-        //   gsap.set(textRef2.current, { textAlign: 'left' });
-        //   // , xPercent:0, yPercent:0,
-        // }
-      });
-
-      // Move text 2 to top left and fade in text 3
-      tl.to(textRef2.current, {
-        textAlign: 'left', // Set text-align to left
-        duration: 1, // Duration of the movement
-        // top: '20%',
-        // left: 0,
-        left: '50%',
-        x: 0,
-        top: '50%',
-        y: '-50%',
-        fontSize: '56px',
-        delay: 2,
-        onComplete: () => {
-          gsap.set(textRef2.current, { textAlign: 'left' }); // Reset transform property
-        }
-      }).to(textRef3.current, {
-        opacity: 1,
-        duration: 1, // Duration of the fade-in animation
-      });
-    }
-  }, []);
+  const textRef1 = useRef(null);
+  const textRef2 = useRef(null);
+  const textRef3 = useRef(null);
 
   const router = useRouter();
 
@@ -83,8 +24,60 @@ function index() {
     router.push('/jobPreference/Questions'); // Navigate to another page
   };
 
+useEffect(() => {
+  if (textRef1.current && textRef2.current && textRef3.current) {
+    const tl = gsap.timeline();
+
+    // Set initial opacity and position for all text elements
+    gsap.set([textRef1.current, textRef2.current, textRef3.current], { opacity: 0 });
+
+    // Fade in text 1
+    tl.to(textRef1.current, {
+      opacity: 1,
+      duration: 1, // Duration of the fade-in animation
+      // transformOrigin: 'center center',
+      // top: '50%',
+      // left: '50%',
+      // y: '-50%',
+      // x: '-50%',
+    });
+
+    // Fade out text 1 and stay text 2 for 2 seconds
+    tl.to(textRef1.current, {
+      opacity: 0,
+      duration: 1, // Duration of the fade-out animation
+    }).to(textRef2.current, {
+      opacity: 1,
+      duration: 1, // Duration of the fade-in animation
+    });
+
+    // Move text 2 to top left and fade in text 3
+    tl.to(textRef2.current, {
+      textAlign: 'left', // Set text-align to left
+      duration: 1, // Duration of the movement
+      // top: '20%',
+      // left: 0,
+      left: '50%',
+      x: 0,
+      top: '50%',
+      y: '-50%',
+      fontSize: '56px',
+      delay: 2,
+      onComplete: () => {
+        gsap.set(textRef2.current, { textAlign: 'left' }); // Reset transform property
+      }
+    }).to(textRef3.current, {
+      opacity: 1,
+      duration: 1, // Duration of the fade-in animation
+    });
+  }
+}, []);
+  
+
+  
+
     return (
-        <>
+        <div>
             <section className={styles.job_banner}>
               <Container className='position-relative h-100'>
                 <a href='#'><Image src={Logo} alt="logo" /></a>
@@ -108,8 +101,8 @@ function index() {
 
               </Container>
             </section>
-        </>
+        </div>
     )
 }
 
-export default index
+export default JobQuestions

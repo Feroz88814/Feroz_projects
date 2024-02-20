@@ -1,5 +1,4 @@
 import React from 'react'
-import { useRouter } from 'next/router'
 import Leftvideo from '../../../Onboarding/Common/leftVideo'
 import styles from '../../../Onboarding/Common/Onboarding.module.scss'
 import Questions from '../../../JobPreferences/Questions'
@@ -7,7 +6,7 @@ import Questions from '../../../JobPreferences/Questions'
 import { useRemoveBodyBorder } from '../../../Components/Common/Methods'
 
 
-function index() {
+function JobPreference() {
     //removing border
     useRemoveBodyBorder()
 
@@ -29,4 +28,4 @@ function index() {
     )
 }
 
-export default index
+export default JobPreference

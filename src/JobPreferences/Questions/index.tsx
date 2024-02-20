@@ -57,29 +57,29 @@ const sliderOptions = [
     // Add more options as needed
 ];
 
-const index = (props: any) => {
+const Question = () => {
 
     const router = useRouter();
     const [step, setStep] = useState(1);
-    const [formData, setFormData] = useState({
-        name: '',
-        email: '',
-        password: ''
-    });
+    // const [formData, setFormData] = useState({
+    //     name: '',
+    //     email: '',
+    //     password: ''
+    // });
 
-    const handleChange = (e:any) => {
-        const { name, value } = e.target;
-        setFormData(prevState => ({
-        ...prevState,
-        [name]: value
-        }));
-    };
+    // const handleChange = (e:any) => {
+    //     const { name, value } = e.target;
+    //     setFormData(prevState => ({
+    //     ...prevState,
+    //     [name]: value
+    //     }));
+    // };
 
     const handleSubmit = (e:any) => {
         e.preventDefault();
         if (step === 4) {
         // Handle form submission when all steps are completed
-        console.log(formData);
+        // console.log(formData);
         router.push('/jobPreference/Success'); // Redirect to success page after form submission
         } else {
         // Proceed to the next step
@@ -248,4 +248,4 @@ const index = (props: any) => {
     )
 }
 
-export default index
+export default Question
