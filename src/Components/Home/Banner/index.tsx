@@ -31,7 +31,8 @@ const Banner: React.FC<BannerProps> = ({
   buttonText,
   buttonText2,
   Bannervideo,
-  buttonURL,buttonURL2
+  buttonURL,
+  buttonURL2,
 }) => {
   const textRef = useRef<HTMLDivElement>(null)
 
@@ -134,7 +135,7 @@ const Banner: React.FC<BannerProps> = ({
                   <h1
                     className={`${
                       router.pathname === '/'
-                        ? 'h1'
+                        ? 'h1 '
                         : router.pathname === '/executives'
                           ? 'fs-64 act-wordtarget'
                           : 'fs-64'
@@ -186,7 +187,9 @@ const Banner: React.FC<BannerProps> = ({
                 // Default banner
                 <Col xl={11} lg={12} className="mx-auto text-center">
                   <h1
-                    className="h1 text-center textmask gsap-higlight"
+                    className={`${
+                      router.pathname === '/' ? 'h1' : 'fs-64'
+                    } text-center textmask gsap-higlight`}
                     ref={textRef}
                     dangerouslySetInnerHTML={{ __html: bannerText }}
                   />

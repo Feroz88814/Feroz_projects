@@ -40,9 +40,9 @@ const Footer: React.FC = () => {
   ]
 
   const socialLinks: { icon?: any; url: string }[] = [
-    { icon: mediumImg, url: 'https://linkedin.com/company/example' },
-    { icon: linkdinImg, url: 'https://twitter.com/example' },
-    { icon: twitterImg, url: 'https://instagram.com/example' },
+    { icon: mediumImg, url: 'https://actualized.medium.com/' },
+    { icon: linkdinImg, url: 'https://www.linkedin.com/company/actualized-io' },
+    { icon: twitterImg, url: 'https://twitter.com/ActualizedNY' },
   ]
 
   return (

@@ -112,27 +112,40 @@
   padding-block: 0.95rem !important;
   line-height: 110% !important;
   width: 8.2rem !important;
+  &.scroll_down{
+    background: var(--primary-blue-600) !important;
+    color: var(--white);
+
+  }
 }
 
 // Mobile hamberg
 
 .menu {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  right: 0;
-  transform: translate(-50%, -50%);
-  background-color: var(--white);
-  border-radius: var(--bs-brrd-12);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: flex-start !important;
-  width: 93%;
-  overflow: hidden;
-  transition: height 150ms;
-  .act-btn {
-    background: red !important;
+  @include respond(mobile) {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    right: 0;
+    transform: translate(-50%, -50%);
+    background-color: var(--white);
+    border-radius: var(--bs-brrd-12);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start !important;
+    width: 93%;
+    overflow: hidden;
+    transition: height 150ms;
+    .act-btn {
+      background: red !important;
+    }
+    &.show {
+      height: 96%;
+    }
+    &.hide {
+      height: 0;
+    }
   }
   &.show {
     height: 96%;

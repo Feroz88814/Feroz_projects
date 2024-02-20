@@ -48,15 +48,13 @@ const Header: React.FC = () => {
     }
   }, [prevScrollPos])
 
-  // For mobile making hmaber fadein
-
   const handleToggle = () => {
     setCollapseOpen(!collapseOpen)
   }
 
+
   const handleClose = () => {
     setCollapseOpen(false)
-
   }
 
   useEffect(() => {
@@ -71,7 +69,7 @@ const Header: React.FC = () => {
     <header>
       <ScrollUp />
       <Navbar
-       expanded={collapseOpen}
+        expanded={collapseOpen}
         expand="md"
         className={`${styles.header} ${
           isScrolled ? styles.scrolled : 'nav-up'
@@ -87,7 +85,7 @@ const Header: React.FC = () => {
       >
         <Container>
           <Navbar.Brand className="me-0" href="/">
-            <svg 
+            <svg
               viewBox="0 0 185 45"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
@@ -171,12 +169,9 @@ const Header: React.FC = () => {
               />
             </svg>
           </Navbar.Brand>
-          <Navbar.Toggle
-            aria-controls="basic-navbar-nav"
-            onClick={handleToggle}
-          >
+          <Navbar.Toggle onClick={handleToggle}>
             <svg
-            className={styles.ham_icon}
+              className={styles.ham_icon}
               xmlns="http://www.w3.org/2000/svg"
               width="24"
               height="24"
@@ -193,8 +188,9 @@ const Header: React.FC = () => {
             </svg>
           </Navbar.Toggle>
           <Navbar.Collapse
-            id="responsive-navbar-nav"
-            className={`${collapseOpen ? styles.menushow : 'h-auto'}`}
+            className={`${styles.menu} ${
+              collapseOpen ? styles.show : styles.hide
+            }`}
           >
             <div className={`${styles.act_headerlogo} d-flex d-md-none`}>
               <Image src={logoImg} alt="Brand logo" />
@@ -242,7 +238,11 @@ const Header: React.FC = () => {
             </Nav>
             <div className={styles.mContainer}>
               <Button
-                className={`${styles.act_navbtn} act-btn act-btn-default act-btn--sm`}
+                className={`${styles.act_navbtn} ${
+                  addHeaderClass || videoLessPages.includes(pathname)
+                    ? styles.scroll_down
+                    : ''
+                } act-btn act-btn-default act-btn--sm`}
                 onClick={handleLogin}
               >
                 Login

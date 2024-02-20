@@ -3,11 +3,11 @@
 
 .act_grid2 {
   display: flex;
-  @include respond(mobile) {
+  // @include respond(mobile) {
     flex-direction: column;
     gap: 40px;
-  }
-  @include respond(small) {
+  // }
+  @include respond(medium) {
     display: grid;
     grid-template-columns: minmax(0px, 521px) 1fr;
     gap: 87px;

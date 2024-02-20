@@ -47,18 +47,24 @@ const LeadershipHub = ({ heading, subText }: any) => {
       </div>
       <Container>
         <Row>
-          <Col xl={{ span: 11, offset: 1 }}>
-            <div className={styles.act_grid2}>
-              <h2
-                className={`${styles.act_sectionheading} h2 mb-0 gsp-sheading`}
-                dangerouslySetInnerHTML={{ __html: heading }}
-              />
-              <div
-                className={`${styles.act_contentlist} gsp-spara`}
-                dangerouslySetInnerHTML={{ __html: subText }}
-              />
-            </div>
+          {/* <Col xl={{ span: 12 }}> */}
+          {/* <div className={styles.act_grid2}> */}
+          <Col xl={7}>
+            <h2
+              className={`${styles.act_sectionheading} h2 mb-0 gsp-sheading`}
+              dangerouslySetInnerHTML={{ __html: heading }}
+            />
           </Col>
+          <Col xl={5}>
+
+          <div
+            className={`${styles.act_contentlist} gsp-spara`}
+            dangerouslySetInnerHTML={{ __html: subText }}
+          />
+          </Col>
+
+          {/* </div> */}
+          {/* </Col> */}
         </Row>
       </Container>
       <div className={`${styles.act_pattern} ${styles.act_pattern_bottomLeft}`}>
