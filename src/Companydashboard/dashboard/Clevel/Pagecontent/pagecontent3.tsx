@@ -33,16 +33,16 @@ const PageContent2 = (props: any) => {
   return (
     <>
       <Formik
-      // initialValues={{}}
-      // validationSchema={() => {
-      //   // Default empty schema if none of the conditions match
-      // }}
-      // onSubmit={(values, {}) => {
-      //   // Add your form submission logic here
-      //   console.log(values)
+        initialValues={{}}
+        validationSchema={() => {
+          // Default empty schema if none of the conditions match
+        }}
+        onSubmit={(values, {}) => {
+          // Add your form submission logic here
+          console.log(values)
 
-      //   // Proceed to the next step
-      // }}
+          // Proceed to the next step
+        }}
       >
         <Form>
           <div className={`${styles['custom-dropdown']} `}>

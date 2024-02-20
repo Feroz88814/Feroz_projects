@@ -6,7 +6,7 @@ import styles from './News.module.scss'
 interface BlogCardProps {
   blogsData: {
     heading: string
-    image: string
+    image: any
     link: any
   }[]
 }
