@@ -52,6 +52,11 @@
             @content;
         }
     }
+    @if $breakpoint == xl {
+        @media (min-width: 1600px) {
+            @content;
+        }
+    }
     @if $breakpoint == extralarge {
         @media (min-width: 1700px) {
             @content;

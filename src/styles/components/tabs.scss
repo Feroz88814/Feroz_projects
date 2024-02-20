@@ -148,6 +148,6 @@
   padding-block-start: 0.5rem !important;
   .tab-content {
     padding-block: 1.5rem;
-    padding-inline: 3rem !important;
+    padding-inline: var(--space-inline) !important;
   }
 }

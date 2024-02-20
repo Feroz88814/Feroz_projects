@@ -17,7 +17,7 @@
     align-items: center;
     justify-content: space-between;
     padding-block: 1rem;
-    padding-inline: 3rem;
+    padding-inline: var(--space-inline);
     &__right {
         display: flex;
         align-items: center;

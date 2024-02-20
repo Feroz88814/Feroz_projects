@@ -1,0 +1,75 @@
+@import "../../../styles/0-base/functions";
+
+.act-news-container {
+    background: rgb(#DEE3FB, .2);
+    padding-inline: var(--space-inline);
+}
+
+.act-blockgrid {
+    display: grid;
+    gap: 25px
+}
+
+.act-paneldate {
+    letter-spacing: var(--spacing1);
+}
+
+.act-panel-leadtxt {
+    font-size: rem(28px);
+    line-height: 140%;
+    letter-spacing: var(--spacing1);
+}
+
+// Media 
+
+.act-panelcard-group {
+    display: grid;
+    gap: 20px;
+}
+
+.act-panel-card {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 234px);
+    align-items: center;
+    background: #F8FAFF;
+    border-radius: var(--bs-brrd-8);
+    padding: 1.2rem;
+    gap: 20px;
+    @include respond(large) {
+        gap: 30px;
+    }
+    @include respond(xl) {
+        gap: 150px;
+    }
+    &__des {
+        color: var(--gray-400);
+    }
+}
+
+.act-media {
+    display: grid;
+    grid-template-columns: minmax(0, 56px) 1fr;
+    width: 100%;
+    gap: 15px;
+}
+
+.act-icon-sqr {
+    height: rem(56px);
+    width: rem(56px);
+    background: #DEE3FB;
+    border-radius: var(--bs-brrd-8);
+}
+
+.act-panel-hr {
+    background: var(--border-gray100) !important;
+    &:last-child {
+        display: none;
+    }
+}
+
+// right side content
+
+.act-cardgroup {
+    display: grid;
+    gap: 30px;
+}
