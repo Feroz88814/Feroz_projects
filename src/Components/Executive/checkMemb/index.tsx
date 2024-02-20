@@ -50,7 +50,7 @@ const ExecCheckMembership = (props: any) => {
         </h2>
         {/* //   dangerouslySetInnerHTML={{ __html: heading }}
         // /> */}
-        <Link href={button.url} className="act-btn act-btn-primary mt-4 mt-md-5 txt">
+        <Link href={button.url} className="act-btn act-btn-primary mt-4 mt-md-5 txt w-auto">
           {button.text}
         </Link>
       </Container>

@@ -51,7 +51,7 @@ const LeadershipHub = ({ heading, subText }: any) => {
           {/* <div className={styles.act_grid2}> */}
           <Col xl={7}>
             <h2
-              className={`${styles.act_sectionheading} h2 mb-0 gsp-sheading`}
+              className={`${styles.act_sectionheading} h2 mb-3 mb-xl-0 gsp-sheading`}
               dangerouslySetInnerHTML={{ __html: heading }}
             />
           </Col>

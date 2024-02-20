@@ -1,9 +1,9 @@
-import React, { ReactNode } from 'react';
+import React, { ReactNode } from 'react'
 // import SideNavigation from './SideNavigation';
-import styles from '../../Components/DashboardLayout/dashboardLayout.module.scss';
-import SideNavigation from './SideNavigation';
-import NavbarCustom from './navbarCustom';
-import { useRemoveBodyBorder } from '../Common/Methods';
+import styles from '../../Components/DashboardLayout/dashboardLayout.module.scss'
+import SideNavigation from './SideNavigation'
+import NavbarCustom from './navbarCustom'
+import { useRemoveBodyBorder } from '../Common/Methods'
 import dashboardIcon from '../../../public/images/svg/dashboard/dashboard.svg'
 import insightsIcon from '../../../public/images/svg/dashboard/insights.svg'
 import newsIcon from '../../../public/images/svg/dashboard/news.svg'
@@ -11,18 +11,17 @@ import portfolioIcon from '../../../public/images/svg/dashboard/portfolio.svg'
 import jobsIcon from '../../../public/images/svg/dashboard/jobs.svg'
 // import AuthorFig from "../../../../public/images/dashboard/admin-profile.png"
 
-
 interface DashboardLayoutProps {
-  children?: ReactNode;
+  children?: ReactNode
 }
 
 interface NavbarCustomProps {
-  authorName: string;
-  authorDesignation: string;
+  authorName: string
+  authorDesignation: string
 }
 
-const authorName = 'John Doe';
-const authorDesignation = 'Chief Executive Officer';
+const authorName = 'John Doe'
+const authorDesignation = 'Chief Executive Officer'
 
 const dashboardPages = [
   { icon: dashboardIcon, name: 'Dashboard', slug: 'dashboard' },
@@ -38,15 +37,17 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
   const navbarCustomProps: NavbarCustomProps = {
     authorName,
     authorDesignation,
-  };
+  }
 
   return (
-      <div className={styles.act_dashboardwraper}>
-        <NavbarCustom {...navbarCustomProps} />
-        <SideNavigation pages={dashboardPages} />
-        <div className={`${styles.act_dashboard_contentpage} act-sideexpand`}>{children}</div>
+    <div className={styles.act_dashboardwraper}>
+      <NavbarCustom {...navbarCustomProps} />
+      <SideNavigation pages={dashboardPages} module="dashboard" />
+      <div className={`${styles.act_dashboard_contentpage} act-sideexpand`}>
+        {children}
       </div>
-  );
-};
+    </div>
+  )
+}
 
-export default DashboardLayout;
+export default DashboardLayout
