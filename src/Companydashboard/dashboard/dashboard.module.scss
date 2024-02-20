@@ -1,0 +1,179 @@
+@import '../../styles/0-base/functions';
+.act-dashboard-head {
+  display: flex;
+  // align-items: center;
+  padding: 0 0 15px 20px;
+  border-bottom: 1px solid #8080803d;
+}
+
+.act_backBtn {
+  margin-right: 10px;
+}
+
+.act-dashboard-content {
+  flex-grow: 1;
+}
+
+.act-dashboard-content h1 {
+  margin: 0; /* Remove default margin */
+}
+
+.act-dashboard-content p {
+  margin-top: 10px; /* Add spacing between heading and paragraph */
+}
+
+.act-charts-heading {
+  font-size: rem(22px);
+  letter-spacing: var(--spacing1);
+  color: var(--gray-500);
+}
+.img-dashboard-main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 55vh;
+}
+.btn-search-txt {
+  display: flex;
+  justify-content: center;
+  font-weight: 500;
+}
+.dashboard-btn-txt {
+  display: flex;
+  justify-content: center;
+  margin-top: 17px;
+}
+.squareBoxesContainer {
+  display: flex;
+  justify-content: space-around; /* Adjust as needed */
+  gap: 17px;
+  padding: 20px;
+  @media (max-width: 768px) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.squareBox {
+  width: 100%; /* Adjust the width as needed */
+  border: 1px solid rgba(228, 228, 229, 1); /* Add a gray border */
+  box-sizing: border-box; /* Include the border in the box sizing */
+  border-radius: 5px;
+
+  @media (max-width: 768px) {
+    margin-bottom: 20px; // Add spacing between boxes on smaller screens
+  }
+}
+.act_radiogroup {
+  display: flex;
+  gap: 16px; // Adjust the gap as needed
+  margin-top: 20px;
+  justify-content: center;
+}
+.act_selectionlabel {
+  width: 254px;
+  text-align: center;
+  // Adjust the maximum width as needed
+  margin-top: 10px; // Adjust the margin-top as needed
+}
+// Add a media query for responsiveness
+@media only screen and (max-width: 767px) {
+  .act_radiogroup {
+    flex-direction: column; // Stack buttons vertically on small screens
+  }
+
+  .act_selectionlabel {
+    width: 100%; // Full width on small screens
+  }
+}
+.act_company_map {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 75vh; /* Ensure the container takes the full height of the squareBox */
+}
+
+.act_stepsBtn {
+  display: flex;
+  justify-content: end;
+  align-items: end;
+  // height: 50vh;
+  margin: 25px;
+  @media (max-width: 768px) {
+    right: 10px; // Adjust as needed for smaller screens
+  }
+}
+
+.custom-dropdown {
+  margin: 35px 20px; /* Adjust the values based on your preference for top/bottom and left/right margins */
+}
+
+.field-container-csuit {
+  display: flex;
+  justify-content: center; // Allow flex items to wrap to the next line on small screens
+  gap: 20px; // Adjust as needed for spacing between fields
+}
+
+.field-label-suit {
+  width: calc(50% - 30px); // Set the width to 50% minus half of the gap
+}
+.field-label-suit label {
+  left: -12px;
+  /* Add other styles as needed */
+}
+.field-heading {
+  margin-left: 19px;
+  font-size: 20px;
+  font-weight: 600;
+  margin-top: 30px;
+}
+.custom-dropdown label {
+  left: 0; /* Adjust the values based on your preference for top/bottom and left/right margins */
+}
+.field-heading-slider {
+  // margin-left: 19px;
+  font-size: 20px;
+  font-weight: 600;
+  margin-top: 30px;
+}
+.slide-range-1 {
+  margin-top: 30px !important;
+  font-size: 16px;
+  font-weight: 600;
+  color: rgba(78, 78, 84, 1);
+}
+.field-label-suit-slider {
+  width: calc(50% - 10px); // Set the width to 50% minus half of the gap
+}
+.multi-select__menu {
+  background: #fff !important;
+  z-index: 9999 !important;
+  position: relative !important;
+}
+.multi-select-ui {
+  z-index: 1000;
+  position: relative;
+}
+
+// / terms conditions modal caa
+.custom-modal {
+  max-width: 692px; /* Adjust the width as per your requirement */
+  margin: auto;
+}
+.custom-list li {
+  list-style-type: disc !important;
+  margin-bottom: 10px !important;
+  color: rgba(4, 16, 43, 1) !important;
+  font-weight: 500 !important;
+}
+
+.footer-content {
+  border: none;
+  justify-content: center;
+}
+.footer-btn-1 {
+  background: rgba(17, 44, 97, 1);
+  width: 296px;
+  padding: 10px;
+  border-radius: 12px;
+}
