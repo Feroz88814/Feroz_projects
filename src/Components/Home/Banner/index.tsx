@@ -193,7 +193,7 @@ const Banner: React.FC<BannerProps> = ({
                     ref={textRef}
                     dangerouslySetInnerHTML={{ __html: bannerText }}
                   />
-                  <p className="fs-20 px-4 px-md-5 mx-xl-5 gsp-des">
+                  <p className="fs-20 px-4 px-md-5 mx-xl-5 gsp-des pb-xl-2">
                     {bannerDescription}
                   </p>
                   {Bannervideo ? (

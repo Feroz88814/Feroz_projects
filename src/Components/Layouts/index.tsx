@@ -18,6 +18,7 @@ export const Layout = ({ children }: Props) => {
     '/Login',
     '/registration',
     '/onboarding',
+    '/comingSoon',
     '/styleguide',
     '/dashboard',
     '/companies/buildcompany',

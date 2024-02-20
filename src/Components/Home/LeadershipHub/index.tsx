@@ -56,11 +56,10 @@ const LeadershipHub = ({ heading, subText }: any) => {
             />
           </Col>
           <Col xl={5}>
-
-          <div
-            className={`${styles.act_contentlist} gsp-spara`}
-            dangerouslySetInnerHTML={{ __html: subText }}
-          />
+            <div
+              className={`${styles.act_contentlist} gsp-spara`}
+              dangerouslySetInnerHTML={{ __html: subText }}
+            />
           </Col>
 
           {/* </div> */}

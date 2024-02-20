@@ -41,7 +41,7 @@ export default function Home({ data, error }: any) {
         buttonURL={data?.banner?.cta.link}
       />
       <LeadershipHub
-        heading={data?.intro.heading}
+        heading={data.intro.heading}
         subText={data.intro.content}
       />
       <ActualizedDashboard

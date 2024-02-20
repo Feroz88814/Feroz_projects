@@ -45,7 +45,7 @@ const FAQ = (props: any) => {
       stagger: 0.3,
       scrollTrigger: {
         trigger: '.gsp-accord',
-        start: 'top 60%', // Adjust the start position as needed
+        start: 'top 80%', // Adjust the start position as needed
       },
     })
     gsap.from('.gsp-accord .panels', {
@@ -55,14 +55,14 @@ const FAQ = (props: any) => {
       ease: 'power4.out',
       scrollTrigger: {
         trigger: '.gsp-accord',
-        start: 'top 50%', // Adjust the start position as needed
+        start: 'top 60%', // Adjust the start position as needed
       },
     })
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   return (
-    <div className={`${styles['join-early']}`}>
+    <div className={`${styles['join-early']} act-overflow mt-md-3`}>
       {joinText && (
         <section className={`${styles.pioneer} join-early`}>
           <div
@@ -90,7 +90,7 @@ const FAQ = (props: any) => {
       <section className={`${styles.custom_accordion} gsp-accord`}>
         <Container>
           <h3 className="h2 fw-medium titles">{faqTitle}</h3>
-          <p className="fs-20 mb-4 mb-md-5 titles">{faqSubText}</p>
+          <p className="fs-20 mb-3 mb-md-4 titles">{faqSubText}</p>
           {faqs.map((faq: any, index: number) => (
             <Accordion
               key={faq.id}

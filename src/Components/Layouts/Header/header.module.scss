@@ -39,6 +39,8 @@
       color: var(--white);
     }
   }
+
+
 }
 
 .nav-link {
@@ -50,6 +52,8 @@
     width: rem(125px);
   }
 }
+
+// Onscroll navigation
 
 .navscrollback {
   background-color: var(--grey-100) !important;
@@ -102,8 +106,11 @@
   }
   &:hover,
   &.active {
-    &::after {
-      width: 100%;
+    color: var(--red-300) !important;
+    @include respond(small) {
+      &::after {
+        width: 100%;
+      }
     }
   }
 }
@@ -146,12 +153,6 @@
     &.hide {
       height: 0;
     }
-  }
-  &.show {
-    height: 96%;
-  }
-  &.hide {
-    height: 0;
   }
 }
 
