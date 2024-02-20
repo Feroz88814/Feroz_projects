@@ -16,9 +16,11 @@
 
 .act_sectionheading {
   span {
-    display: block;
-    // height: 80px;
     overflow: hidden;
+    display: inline-block;
+    @include respond(medium) {
+      display: block;
+    }
   }
 }
 

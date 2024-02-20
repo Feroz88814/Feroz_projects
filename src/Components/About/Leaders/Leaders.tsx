@@ -53,14 +53,12 @@ function Leaders({teamcards, heading} : any) {
                         <Image className="w-100 h-auto" width={150} height={150} src={teams.image} alt="" />
                     </div>
                     <div className={`${styles.leader_card_body}`}>
-                      <div className='d-flex justify-content-between'>
-                        <div>
+                      <div>
+                        <div className={styles['leader-cardes-left']}>
                           <p className='fs-20 fw-medium'>{teams.title}</p>
+                          <Image className={`${styles['act-linkdinIcon']}`} src={linkedin} alt="Linkdin icon" />
+                        </div>
                           <p className={`${styles.leader_card_des} fs-16 fw-reg mt-1`}>{teams.designation}</p>
-                        </div>
-                        <div>
-                          <Image className="w-100 h-auto" src={linkedin} alt="" />
-                        </div>
                       </div>
                     </div>
                 </div>

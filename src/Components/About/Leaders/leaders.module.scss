@@ -9,11 +9,13 @@
 
 .leader_grid{
     display: grid;
-    grid-gap: 40px;
-    grid-template-columns: repeat(4, 1fr);
-    @include respond(mobile) {
-        grid-template-columns: repeat(2, 1fr);
-        grid-gap: 23px;
+    grid-template-columns: repeat(2, 1fr);
+    grid-gap: 20px;
+    @include respond(small) {
+        grid-gap: 40px;
+    }
+    @include respond(medium) {
+        grid-template-columns: repeat(4, 1fr);
     }
 }
 
@@ -39,6 +41,21 @@
         margin-top: 14px;
     }
     &_des {
-        line-height: 26px !important;
+        line-height: 24px !important;
+        @include respond(small) {
+            line-height: 26px !important;
+        }
+    }
+}
+
+.leader-cardes-left {
+    display: flex;
+    justify-content: space-between;
+}
+
+.act-linkdinIcon {
+    @include respond(mobile) {
+        height: rem(22px);
+        width: rem(22px);
     }
 }
