@@ -1,5 +1,5 @@
 // components/Header.tsx
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { useRouter } from 'next/router'
 import Image from 'next/image'
 import Button from 'react-bootstrap/Button'
@@ -23,7 +23,6 @@ const Header: React.FC = () => {
   const router = useRouter()
   const currentUrlPath = router.pathname
   const handleLogin = () => {
-    setCollapseOpen(false)
     if (currentUrlPath === '/companies') {
       router.push('/companies/Login') // Replace '/login' with the actual path to your login page
     } else {
@@ -54,9 +53,18 @@ const Header: React.FC = () => {
     setCollapseOpen(!collapseOpen)
   }
 
+  const collapseRef = useRef(null)
+
   const handleClose = () => {
     setCollapseOpen(false)
 
+    // Remove 'show' class from the collapse element
+    const collapseElement = document.getElementById('responsive-navbar-nav')
+    console.log('Collapse Element:', collapseElement)
+
+    if (collapseElement) {
+      collapseElement.classList.remove('show')
+    }
   }
 
   useEffect(() => {
@@ -70,7 +78,8 @@ const Header: React.FC = () => {
   return (
     <header>
       <ScrollUp />
-      <Navbar expanded={collapseOpen}
+      <Navbar
+       expanded={collapseOpen}
         expand="md"
         className={`${styles.header} ${
           isScrolled ? styles.scrolled : 'nav-up'
@@ -192,7 +201,9 @@ const Header: React.FC = () => {
             </svg>
           </Navbar.Toggle>
           <Navbar.Collapse
-            className={`${styles.menu} ${collapseOpen ? styles.show : styles.hide}`}
+            id="responsive-navbar-nav"
+            ref={collapseRef}
+            className={`${collapseOpen ? styles.menushow : 'h-auto'}`}
           >
             <div className={`${styles.act_headerlogo} d-flex d-md-none`}>
               <Image src={logoImg} alt="Brand logo" />
