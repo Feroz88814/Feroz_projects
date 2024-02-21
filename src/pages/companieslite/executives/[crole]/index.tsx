@@ -1,9 +1,7 @@
 // pages/onboarding/role/[role].tsx
 import React from 'react'
 import { useRouter } from 'next/router'
-// import styles from '../../../../Onboarding/Common/Onboarding.module.scss'
-import CLEVEL from '../../../../Companydashboard/dashboard/Clevel'
-
+import CSUIT from '../../../../Companydashboard/dashboard/Csuit'
 import { useRemoveBodyBorder } from '../../../../Components/Common/Methods'
 
 const RolePage = () => {
@@ -16,7 +14,7 @@ const RolePage = () => {
   const renderRoleSpecificComponents = () => {
     switch (crole) {
       case 'CSuiteLeader':
-        return <CLEVEL />
+        return <CSUIT />
 
       default:
         return <p>Invalid role</p>

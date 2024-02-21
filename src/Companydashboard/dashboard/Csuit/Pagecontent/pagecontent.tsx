@@ -1,9 +1,8 @@
 import React from 'react'
-// import StepComponent from '../../Common/StepComponent'
+import Image from 'next/image'
 import { CustomDropdown } from '../../../../Companydashboard/customDropdown'
 import styles from '../../../../Companydashboard/dashboard/dashboard.module.scss'
-// import { faSearch } from '@fortawesome/free-solid-svg-icons'
-// import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import searchImg from '../../../../../public/images/dashboard/search_icon.png'
 const PageContent = (props: any) => {
   const { data } = props
 
@@ -15,10 +14,21 @@ const PageContent = (props: any) => {
 
   return (
     <>
-      <div className={`${styles['custom-dropdown']} `}>
-        <h5>C-Suite Leaders</h5>
+      <div className={`${styles['custom-dropdown']} m-4`}>
+        <h5 className="fs-20 fw-semibold">C-Suite Leaders</h5>
         <CustomDropdown
           values={industry}
+          placeholder={
+            <>
+              <Image
+                src={searchImg}
+                alt="Search Icon"
+                width={20}
+                height={20}
+                className="m-2"
+              />
+            </>
+          }
           onChange={(selected: any) => {
             setIndustry(selected)
           }}
