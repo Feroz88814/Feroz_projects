@@ -3,12 +3,13 @@ import DashboardLayout from '../../Companydashboard'
 import HeadingComponent from '../../Companydashboard/Common/Title'
 import styles from '../../Companydashboard/dashboard/dashboard.module.scss'
 import ProgressBar from '../../Companydashboard/Common/ProgressBar'
-import Image from 'next/image'
-import companyMap from '../../../public/images/dashboard/company_map.png'
+// import Image from 'next/image'
+// import companyMap from '../../../public/images/dashboard/company_map.png'
 import { useRouter } from 'next/router'
 import BackIcon from '../../Components/Common/BackIcon'
 import TermsModal from '../../Companydashboard/dashboard/Termsmodal'
 // import { useModal } from '../../pages/companieslite/Modalcontext'
+import USAMapChart from '../../Components/Common/MapChart'
 interface OnboardingOption {
   id: any
   value: string
@@ -95,13 +96,7 @@ const Executive = () => {
           </div>
           <div className={styles.squareBox}>
             <div className={styles.act_company_map}>
-              {' '}
-              <Image
-                src={companyMap}
-                alt="dashboardIcon"
-                width={580}
-                height={334}
-              />
+              <USAMapChart />
             </div>
           </div>
         </div>

@@ -13,6 +13,7 @@ import PageContent2 from './Pagecontent/pagecontent2'
 import PageContent3 from './Pagecontent/pagecontent3'
 // import * as Yup from 'yup'
 import BackIcon from '../../../Components/Common/BackIcon'
+import USAMapChart from '../../../Components/Common/MapChart'
 const Executive = () => {
   console.log('Rendering Insights')
 
@@ -80,6 +81,7 @@ const Executive = () => {
               height={334}
             />
           </div> */}
+            <USAMapChart />
           </div>
         </div>
       </DashboardLayout>
