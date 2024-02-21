@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react'
 import * as am4core from '@amcharts/amcharts4/core'
 import * as am4maps from '@amcharts/amcharts4/maps'
-import am4geodata_usaLow from '@amcharts/amcharts4-geodata/usaLow'
+// import am4geodata_usaLow from '@amcharts/amcharts4-geodata/usaLow'
 import am4themes_animated from '@amcharts/amcharts4/themes/animated'
 
 am4core.useTheme(am4themes_animated)
@@ -11,7 +11,7 @@ const USAProjection = (props: any) => {
     let chart = am4core.create('chartdiv', am4maps.MapChart)
     chart.logo.__disabled = true
     // Set map definition
-    chart.geodata = am4geodata_usaLow
+    // chart.geodata = am4geodata_usaLow
 
     // Set projection
     chart.projection = new am4maps.projections.AlbersUsa()

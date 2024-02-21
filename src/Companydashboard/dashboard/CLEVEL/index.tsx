@@ -8,12 +8,14 @@ import ProgressBar from '../../../Companydashboard/Common/ProgressBar'
 import Datafetch from '../../../Onboarding/DataFetching'
 // import IndustryGroup from '../../../Buildprofile/DataFetching'
 // import companyMap from '../../../../public/images/dashboard/company_map.png'
-import PageContent from './Pagecontent/pagecontent'
-import PageContent2 from './Pagecontent/pagecontent2'
-import PageContent3 from './Pagecontent/pagecontent3'
+// import PageContent from './Pagecontent/pagecontent'
+// import PageContent2 from './Pagecontent/pagecontent2'
+// import PageContent3 from './Pagecontent/pagecontent3'
 // import * as Yup from 'yup'
 import BackIcon from '../../../Components/Common/BackIcon'
 import USAMapChart from '../../../Components/Common/MapChart'
+import PageContent from '../Csuit/Pagecontent/pagecontent'
+import PageContent2 from '../Csuit/Pagecontent/pagecontent2'
 const Executive = () => {
   console.log('Rendering Insights')
 
@@ -59,7 +61,7 @@ const Executive = () => {
             <ProgressBar currentStep={currentStep} />
             {currentStep === 1 && <PageContent data={data[0]} />}
             {currentStep === 2 && <PageContent2 data2={data[1]} />}
-            {currentStep === 3 && <PageContent3 data2={data[1]} />}
+            {currentStep === 3 && <PageContent data2={data[1]} />}
 
             <div className={`${styles.act_stepsBtn}`}>
               <button
