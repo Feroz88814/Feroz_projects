@@ -161,8 +161,8 @@ function ContactUs({ heading, faqheading }: any) {
                   component="div"
                 />
               </div>
-              <div className="col-md-12">
-                <button type="submit" className="act-btn act-btn-primary">
+              <div className="col-md-12 mt-2 mt-md-3">
+                <button type="submit" className="act-btn act-btn-primary w-auto">
                   Submit
                 </button>
               </div>

@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import Container from 'react-bootstrap/Container'
 import Row from 'react-bootstrap/Row'
 import Col from 'react-bootstrap/Col'
@@ -9,6 +9,7 @@ import logoImg from '../../../../public/images/svg/footerlogo.svg'
 import linkdinImg from '../../../../public/images/svg/social/linkedin.svg'
 import twitterImg from '../../../../public/images/svg/social/twitter.svg'
 import mediumImg from '../../../../public/images/svg/social/medium.svg'
+import { useWindowSize } from '../../Common/Methods'
 
 interface FooterListProps {
   items: (string | { name: string; url: string })[]
@@ -31,6 +32,32 @@ const FooterList: React.FC<FooterListProps> = ({ items }) => (
 )
 
 const Footer: React.FC = () => {
+  const { width } = useWindowSize();
+  
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.innerWidth > 768) {
+      const unwrapChildren = () => {
+        const parentDiv = document.querySelector('.act-Footermobile-div');
+  
+        if (parentDiv && parentDiv.parentNode) {
+          const parentContainer = parentDiv.parentNode;
+  
+          // Loop through and move each child to the parent's parent
+          while (parentDiv.firstChild) {
+            parentContainer.insertBefore(parentDiv.firstChild, parentDiv);
+          }
+
+          // Remove the empty parentDiv
+          parentDiv.parentNode.removeChild(parentDiv);
+          console.log('ParentDiv removed from the DOM, leaving its children.');
+        } else {
+          console.error('ParentDiv or its parent not found.');
+        }
+      };
+      unwrapChildren();
+    }
+  }, [width]);
+
   const executives: (string | { name: string; url: string })[] = [
     { name: 'Executives', url: '/executives' },
     { name: 'Companies', url: '/companies' },
@@ -73,32 +100,35 @@ const Footer: React.FC = () => {
               <div className={styles.act_footer__rightwrap}>
                 <FooterList items={executives} />
 
-                <div>
-                  <h6>Contact us</h6>
-                  <Link
-                    className={styles.act_footerlink}
-                    href="mailto:team@actualized.io"
-                  >
-                    team@actualized.io
-                  </Link>
-                </div>
+                <div className='act-Footermobile-div'>
+                  <div className='act-footeremail'>
+                    <h6>Contact us</h6>
+                    <Link
+                      className={styles.act_footerlink}
+                      href="mailto:team@actualized.io"
+                    >
+                      team@actualized.io
+                    </Link>
+                  </div>
 
-                <div className="footer-list">
-                  <h4 className="fs-18">Follow us on</h4>
-                  <ul className={styles.act_sociallist}>
-                    {socialLinks.map((link, index) => (
-                      <li key={index}>
-                        <Link href={link.url} target="_blank">
-                          <Image
-                            src={link.icon}
-                            alt="My SVG Image"
-                            width={18}
-                            height={18}
-                          />
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="footer-list">
+                    <h4 className="fs-18">Follow us on</h4>
+                    <ul className={styles.act_sociallist}>
+                      {socialLinks.map((link, index) => (
+                        <li key={index}>
+                          <Link href={link.url} target="_blank">
+                            <Image
+                              src={link.icon}
+                              alt="My SVG Image"
+                              width={18}
+                              height={18}
+                            />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
                 </div>
               </div>
             </div>

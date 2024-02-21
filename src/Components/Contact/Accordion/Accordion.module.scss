@@ -3,22 +3,26 @@
 
 .accordions{
     &::after{
-        content: '';
-        position: absolute;
-        background: url(../../../../public/images/ContactUs/contact-wave.svg) no-repeat;
-        height: 800px;
-        width: 800px;
-        top: 50px;
-        right: 0;
-        z-index: -1;
-        transform: translateX(28%);
-        @include respond(mobile) {
-            display: none;
+        @include respond(small) {
+            content: '';
+            position: absolute;
+            background: url(../../../../public/images/ContactUs/contact-wave.svg) no-repeat;
+            height: 800px;
+            width: 250px;
+            top: 50px;
+            right: 0;
+            z-index: -1;
         }
-    }
-    .conatct_container{
-        max-width: 1040px;
-        margin: 0 auto;
+        @include respond(medium) {
+            transform: translateX(28%);
+            width: 500px;
+        }
+        @include respond(large) {
+            width: 600px;
+        }
+        @include respond(xl) {
+            width: 700px;
+        }
     }
     h2{
         max-width: 879px;

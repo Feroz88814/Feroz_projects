@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { useRouter } from 'next/router';
-import styles from '../../Onboarding/Common/Onboarding.module.scss'
+// import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import style from '../jobpreference.module.scss'
 import { Col, Row } from 'react-bootstrap';
 import CEOImg from '../../../public/images/JobPreference/step1_img.png'

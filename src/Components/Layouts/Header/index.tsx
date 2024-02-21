@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react'
 import { useRouter } from 'next/router'
 import Image from 'next/image'
-import Button from 'react-bootstrap/Button'
+// import Button from 'react-bootstrap/Button'
 import Container from 'react-bootstrap/Container'
 import Nav from 'react-bootstrap/Nav'
 import Navbar from 'react-bootstrap/Navbar'
@@ -10,12 +10,14 @@ import styles from './header.module.scss'
 import { usePathname } from 'next/navigation'
 import logoImg from '../../../../public/images/svg/mobile-logo.svg'
 import ScrollUp from '../../ScrollUp'
+import { useWindowSize } from '../../Common/Methods'
 
 const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false)
   const [prevScrollPos, setPrevScrollPos] = useState(0)
   const [collapseOpen, setCollapseOpen] = useState(false)
   const [addHeaderClass, setAddHeaderClass] = useState(false)
+  const [isMobileOverlayVisible, setIsMobileOverlayVisible] = useState(false);
   const pathname = usePathname()
   const videoLessPages = ['/terms-conditions', '/contact']
   const scrollOffsetToShowBgWhite = 100
@@ -33,7 +35,6 @@ const Header: React.FC = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      // const scrollOffset = 10;
       const currentScrollPos = window.scrollY
       setIsScrolled(currentScrollPos > 0 && currentScrollPos > prevScrollPos)
       setPrevScrollPos(currentScrollPos)
@@ -51,8 +52,6 @@ const Header: React.FC = () => {
   const handleToggle = () => {
     setCollapseOpen(!collapseOpen)
   }
-
-
   const handleClose = () => {
     setCollapseOpen(false)
   }
@@ -65,7 +64,25 @@ const Header: React.FC = () => {
     }
   }, [collapseOpen])
 
+  // only for mobile 
+
+  const { width } = useWindowSize();
+  const mobileThreshold = 768;
+  const isMobile = width < mobileThreshold;
+
+  useEffect(() => {
+    if (isMobile && styles.bodyoverflow) {
+      setIsMobileOverlayVisible(true);
+    } else {
+      setIsMobileOverlayVisible(false);
+    }
+  }, [isMobile]);
+
   return (
+    <>
+      {isMobileOverlayVisible && (
+          <div className={styles.mobileoverlay}></div>
+        )}
     <header>
       <ScrollUp />
       <Navbar
@@ -237,7 +254,7 @@ const Header: React.FC = () => {
               </Nav.Link>
             </Nav>
             <div className={styles.mContainer}>
-              <Button
+              <button
                 className={`${styles.act_navbtn} ${
                   addHeaderClass || videoLessPages.includes(pathname)
                     ? styles.scroll_down
@@ -246,12 +263,13 @@ const Header: React.FC = () => {
                 onClick={handleLogin}
               >
                 Login
-              </Button>
+              </button>
             </div>
           </Navbar.Collapse>
         </Container>
       </Navbar>
     </header>
+      </>
   )
 }
 
