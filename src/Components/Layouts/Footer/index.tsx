@@ -102,7 +102,12 @@ const Footer: React.FC = () => {
 
                 <div className='act-Footermobile-div'>
                   <div className='act-footeremail'>
-                    <h6>Contact us</h6>
+                      <Link href='/contact' >
+                    <h6>
+
+                      Contact us
+                      </h6>
+                      </Link>
                     <Link
                       className={styles.act_footerlink}
                       href="mailto:team@actualized.io"
