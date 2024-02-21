@@ -23,8 +23,8 @@
 }
 
 .act-btnsm {
-  max-width: 100%;
-  @include respond(small) {
+  width: 100%;
+  @include respond(medium) {
     width: rem(202px);
   }
 }
@@ -47,3 +47,9 @@
   top: rem(28px);
   background: var(--grey-50);
 } 
+.forgot{
+  width: 100%;
+  @include respond(medium) {
+    width: fit-content;
+  }
+}

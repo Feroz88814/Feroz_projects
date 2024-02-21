@@ -2,7 +2,7 @@ import React, { useEffect } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
 import styles from '../../../styles/pages/executives.module.scss'
-import { Container, Row, Col,  Accordion } from 'react-bootstrap'
+import { Container, Row, Col, Accordion } from 'react-bootstrap'
 import Link from 'next/link'
 
 gsap.registerPlugin(ScrollTrigger) // Register ScrollTrigger
@@ -71,9 +71,10 @@ const FAQ = (props: any) => {
           <Container>
             <Row className="gap-md-5 justify-content-between align-items-center gsap-row">
               <Col md={7} lg={9}>
-                <h3 className="h2 fw-medium m-0 txt-fade text">
-                  {joinText.title}
-                </h3>
+                <h3
+                  className="h2 fw-medium m-0 txt-fade text"
+                  dangerouslySetInnerHTML={{ __html: joinText.title }}
+                />
               </Col>
               <Col md={3} lg={2}>
                 <Link

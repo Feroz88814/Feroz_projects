@@ -21,7 +21,7 @@
       font-size: 102px;
     }
   }
-  button {
+  a {
     width: auto;
     padding: 1.188rem 1.25rem;
     margin-right: 26px;
@@ -36,9 +36,6 @@
         &:last-child {
           margin-left: 12px;
           margin-right: 0;
-        }
-        &:first-child {
-          margin-right: 12px;
         }
       }
     }
@@ -60,8 +57,8 @@
 // Animation
 
 .gspTxt_gradient {
-  span {
-    display: block;
-    @extend .act-textgradient--sec;
-  }
+    span {
+        display: block;
+        @extend .act-textgradient--sec;
+    }
 }
