@@ -4,7 +4,7 @@ import { useRouter } from 'next/router'
 import HeadingComponent from '../../Common/Title'
 import styles from '../../../Companydashboard/dashboard/dashboard.module.scss'
 import ProgressBar from '../../Common/ProgressBar'
-
+import USAMapChart from '../../../Components/Common/MapChart'
 import Datafetch from '../../../Onboarding/DataFetching'
 // import IndustryGroup from '../../../Buildprofile/DataFetching'
 // import companyMap from '../../../../public/images/dashboard/company_map.png'
@@ -68,15 +68,9 @@ const Executive = () => {
             </div>
           </div>
           <div className={`${styles['squareBox']} w-100 border`}>
-            {/* <div className={styles.act_company_map}>
-            {' '}
-            <Image
-              src={companyMap}
-              alt="dashboardIcon"
-              width={580}
-              height={334}
-            />
-          </div> */}
+            <div className={styles.act_company_map}>
+              <USAMapChart />
+            </div>
           </div>
         </div>
       </DashboardLayout>
