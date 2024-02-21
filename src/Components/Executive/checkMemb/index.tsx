@@ -43,13 +43,11 @@ const ExecCheckMembership = (props: any) => {
   }, []);
   return (
     <section className="act-section100 act-overflow">
-      <Container className="mx-auto text-center gsp-herosec">
+      <Container className="mx-auto text-start text-lg-center gsp-herosec">
         <h2 className={`${styles.membership} h1 txt`}>
           {textOutsideSpan}{' '}
           <MultiTextAnimation words={[textInsideSpan]} wait={3000} />
         </h2>
-        {/* //   dangerouslySetInnerHTML={{ __html: heading }}
-        // /> */}
         <Link href={button.url} className="act-btn act-btn-primary mt-4 mt-md-5 txt w-auto">
           {button.text}
         </Link>
