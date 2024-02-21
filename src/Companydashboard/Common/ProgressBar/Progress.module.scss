@@ -6,14 +6,6 @@ $progressbar-gradient: linear-gradient(
   #093386 100.02%
 ) !important;
 
-.progress-bar {
-  display: flex;
-  // overflow: hidden;
-  width: 100%;
-  border-top-right-radius: 10px;
-  border-top-left-radius: 10px;
-}
-
 .step {
   flex: 0 0 auto;
   line-height: 12px;

@@ -36,12 +36,10 @@
 .btn-search-txt {
   display: flex;
   justify-content: center;
-  font-weight: 500;
 }
 .dashboard-btn-txt {
   display: flex;
   justify-content: center;
-  margin-top: 17px;
 }
 .squareBoxesContainer {
   display: flex;
@@ -104,10 +102,6 @@
   }
 }
 
-.custom-dropdown {
-  margin: 35px 20px; /* Adjust the values based on your preference for top/bottom and left/right margins */
-}
-
 .field-container-csuit {
   display: flex;
   justify-content: center; // Allow flex items to wrap to the next line on small screens
@@ -121,25 +115,14 @@
   left: -12px;
   /* Add other styles as needed */
 }
-.field-heading {
-  margin-left: 19px;
-  font-size: 20px;
-  font-weight: 600;
-  margin-top: 30px;
-}
+// .field-heading {
+//   margin-top: 35px !important;
+// }
 .custom-dropdown label {
-  left: 0; /* Adjust the values based on your preference for top/bottom and left/right margins */
+  left: -12px; /* Adjust the values based on your preference for top/bottom and left/right margins */
 }
-.field-heading-slider {
-  // margin-left: 19px;
-  font-size: 20px;
-  font-weight: 600;
-  margin-top: 30px;
-}
+
 .slide-range-1 {
-  margin-top: 30px !important;
-  font-size: 16px;
-  font-weight: 600;
   color: rgba(78, 78, 84, 1);
 }
 .field-label-suit-slider {
@@ -158,13 +141,12 @@
 // / terms conditions modal caa
 .custom-modal {
   max-width: 692px; /* Adjust the width as per your requirement */
-  margin: auto;
 }
 .custom-list li {
   list-style-type: disc !important;
-  margin-bottom: 10px !important;
-  color: rgba(4, 16, 43, 1) !important;
-  font-weight: 500 !important;
+}
+.custom-list {
+  width: 645px;
 }
 
 .footer-content {
@@ -174,6 +156,6 @@
 .footer-btn-1 {
   background: rgba(17, 44, 97, 1);
   width: 296px;
-  padding: 10px;
+
   border-radius: 12px;
 }

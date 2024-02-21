@@ -6,7 +6,7 @@ const HeadingComponent = ({ title, subTitle, chartTitle }: any) => {
   return (
     <>
       {subTitle ? (
-        <h3 className="fs-26 fw-semibold mb-0">{title}</h3>
+        <h3 className="fs-20 fw-semibold mb-0">{title}</h3>
       ) : chartTitle ? (
         <h4 className={`${styles['act-charts-heading']} fw-semibold`}>
           {title}
