@@ -18,12 +18,10 @@ interface DashboardLayoutProps {
 interface NavbarCustomProps {
   authorName: string
   authorDesignation: string
-  crole: string
 }
 
 const authorName = 'John Doe'
 const authorDesignation = 'Chief Executive Officer'
-const crole = 'dashboard'
 
 const dashboardPages = [
   { icon: dashboardIcon, name: 'Dashboard', slug: 'dashboard' },
@@ -39,7 +37,6 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
   const navbarCustomProps: NavbarCustomProps = {
     authorName,
     authorDesignation,
-    crole,
   }
 
   return (

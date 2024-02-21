@@ -16,7 +16,6 @@ interface DashboardLayoutProps {
 interface NavbarCustomProps {
   authorName: string
   authorDesignation: string
-  crole: string
 }
 const dashboardPages = [
   { icon: dashboardIcon, name: 'Acquire Talent', slug: 'dashboard' },
@@ -25,14 +24,13 @@ const dashboardPages = [
 ]
 const authorName = 'Christie Rose'
 const authorDesignation = 'Chief Executive Officer'
-const crole = 'companieslite'
+
 const Companydashboard: React.FC<DashboardLayoutProps> = ({ children }) => {
   useRemoveBodyBorder()
 
   const navbarCustomProps: NavbarCustomProps = {
     authorName,
     authorDesignation,
-    crole,
   }
 
   return (

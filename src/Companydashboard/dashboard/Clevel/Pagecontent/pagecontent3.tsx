@@ -1,7 +1,7 @@
 import React from 'react'
 import styles from '../../../../Companydashboard/dashboard/dashboard.module.scss'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
-import MultiSelect from '../../../customDropdown/MultiSelect'
+import MultiSelect from '../../../../Companydashboard/customDropdown/MultiSelect'
 import RangeSlider from '../../../../Components/Common/rangeInput'
 const PageContent2 = (props: any) => {
   const { data2 } = props
