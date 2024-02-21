@@ -1,6 +1,5 @@
 // TermsModal.tsx
 import Modal from 'react-bootstrap/Modal'
-import Button from 'react-bootstrap/Button'
 import Image from 'next/image'
 import TermsImage from '../../../../public/images/dashboard/modal_img.png'
 import styles from '../../../Companydashboard/dashboard/dashboard.module.scss'
@@ -24,18 +23,18 @@ const TermsModal: React.FC<TermsModalProps> = ({ onClose }) => {
       <Image src={TermsImage} alt="Header Image" width={690} height={211} />
 
       <Modal.Body>
-        <ol className={`${styles['custom-list']}`}>
-          <li>
+        <ol className={`${styles['custom-list']} fw-medium`}>
+          <li className="mb-3">
             You agree to pay a fee of $60,000.00, when you offer the CFO job,
             within one year of starting this search, to any leader on the
             Actualized candidate list.
           </li>
-          <li>
+          <li className="mb-3">
             If a leader, after accepting your offer, does not join, or leaves
             within six months, you can start another search, free of charge, for
             the same role.
           </li>
-          <li>
+          <li className="mb-3">
             You agree not to share any information about candidates with any
             other organization at any time.
           </li>
@@ -43,13 +42,12 @@ const TermsModal: React.FC<TermsModalProps> = ({ onClose }) => {
         </ol>
       </Modal.Body>
       <Modal.Footer className={`${styles['footer-content']}`}>
-        <Button
-          variant="primary"
-          className={`${styles['footer-btn-1']}`}
+        <button
+          className={`${styles['footer-btn-1']} p-md-3 w-50 fs-18 fw-medium border-0 text-light`}
           onClick={onClose}
         >
           Accept & Start Search
-        </Button>
+        </button>
       </Modal.Footer>
     </Modal>
   )

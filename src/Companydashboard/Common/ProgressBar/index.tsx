@@ -9,7 +9,7 @@ interface ProgressBarProps {
 const ProgressBar: React.FC<ProgressBarProps> = ({ currentStep }) => {
   return (
     <div>
-      <div className={styles['progress-bar']}>
+      <div className={`${styles['progress-bar']} d-flex`}>
         <div className={`${styles.step} ${styles.active}`}></div>
         <div
           className={`${styles.step} ${
