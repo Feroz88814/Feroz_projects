@@ -72,7 +72,7 @@ const FAQ = (props: any) => {
             <Row className="gap-md-5 justify-content-between align-items-center gsap-row">
               <Col md={7} lg={9}>
                 <h3
-                  className="h2 fw-medium m-0 txt-fade text"
+                  className={`${styles.mobiletext_block} h2 fw-medium m-0 txt-fade text`}
                   dangerouslySetInnerHTML={{ __html: joinText.title }}
                 />
               </Col>

@@ -1,7 +1,7 @@
 import React from 'react'
 import styles from '../../../../Companydashboard/dashboard/dashboard.module.scss'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
-import MultiSelect from '../../../../Companydashboard/customDropdown/MultiSelect'
+import MultiSelect from '../../../customDropdown/MultiSelect'
 import RangeSlider from '../../../../Components/Common/rangeInput'
 const PageContent2 = (props: any) => {
   const { data2 } = props
@@ -45,18 +45,21 @@ const PageContent2 = (props: any) => {
         }}
       >
         <Form>
-          <div className={`${styles['custom-dropdown']} `}>
-            <h5>
+          <div className={`${styles['custom-dropdown']} m-4`}>
+            <h5 className="fs-20 fw-semibold">
               Your CFO is expected to focus most on
               <br /> the following areas
             </h5>
+
             <MultiSelect options={options} />
             <div className="work-exp-slider-1">
-              <h5 className={styles['field-heading-slider']}>
+              <h5 className="fs-20 fw-semibold mt-4">
                 Work Experience Information
               </h5>
-              <p className={styles['slide-range-1']}>
-                1.Minimum years of work experience at a VP level
+              <p
+                className={`${styles['slide-range-1']} m-2  mt-4 fs-16 fw-medium`}
+              >
+                1.&nbsp;&nbsp;Minimum years of work experience at a VP level
               </p>
               <div className="orm-floating form-group act-bgtransparent my-5 me-xl-8 pe-xl-8">
                 <RangeSlider
@@ -86,8 +89,10 @@ const PageContent2 = (props: any) => {
               </div>
             </div>
             <div className="work-exp-slider-2">
-              <p className={styles['slide-range-1']}>
-                2.Minimum years of work experience as a CFO
+              <p
+                className={`${styles['slide-range-1']} m-2  mt-4 fs-16 fw-medium`}
+              >
+                2.&nbsp;&nbsp;Minimum years of work experience as a CFO
               </p>
               <div className="orm-floating form-group act-bgtransparent my-5 me-xl-8 pe-xl-8">
                 <RangeSlider
@@ -117,9 +122,11 @@ const PageContent2 = (props: any) => {
               </div>
             </div>
             <div className="work-exp-slider-3">
-              <p className={styles['slide-range-1']}>
-                3.Minimum years of work experience as a CFO in a public <br />{' '}
-                company
+              <p
+                className={`${styles['slide-range-1']} m-2 mt-4 fs-16 fw-medium`}
+              >
+                3.&nbsp;&nbsp;Minimum years of work experience as a CFO in a
+                public <br /> company
               </p>
               <div className="orm-floating form-group act-bgtransparent my-5 me-xl-8 pe-xl-8">
                 <RangeSlider
@@ -149,8 +156,10 @@ const PageContent2 = (props: any) => {
               </div>
             </div>
             <div className="work-exp-slider-4">
-              <p className={styles['slide-range-1']}>
-                4.Total Compensation Range
+              <p
+                className={`${styles['slide-range-1']} m-2  mt-4 fs-16 fw-medium`}
+              >
+                4.&nbsp;Total Compensation Range
               </p>
               <div className={`${styles['field-container-csuit']} `}>
                 <div

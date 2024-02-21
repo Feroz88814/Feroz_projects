@@ -3,12 +3,13 @@ import DashboardLayout from '../../Companydashboard'
 import HeadingComponent from '../../Companydashboard/Common/Title'
 import styles from '../../Companydashboard/dashboard/dashboard.module.scss'
 import ProgressBar from '../../Companydashboard/Common/ProgressBar'
-import Image from 'next/image'
-import companyMap from '../../../public/images/dashboard/company_map.png'
+// import Image from 'next/image'
+// import companyMap from '../../../public/images/dashboard/company_map.png'
 import { useRouter } from 'next/router'
 import BackIcon from '../../Components/Common/BackIcon'
 import TermsModal from '../../Companydashboard/dashboard/Termsmodal'
 // import { useModal } from '../../pages/companieslite/Modalcontext'
+import USAMapChart from '../../Components/Common/MapChart'
 interface OnboardingOption {
   id: any
   value: string
@@ -66,8 +67,10 @@ const Executive = () => {
           </div>
         </div>
 
-        <div className={styles.squareBoxesContainer}>
-          <div className={styles.squareBox}>
+        <div
+          className={`${styles['squareBoxesContainer']} d-flex justify-content-around gap-3 p-4`}
+        >
+          <div className={`${styles['squareBox']} w-100 border`}>
             <ProgressBar currentStep={1} />
             <div className={`${styles.act_radiogroup} `}>
               {onboardingOptions.map((option) => (
@@ -93,15 +96,9 @@ const Executive = () => {
               ))}
             </div>
           </div>
-          <div className={styles.squareBox}>
+          <div className={`${styles['squareBox']} w-100 border`}>
             <div className={styles.act_company_map}>
-              {' '}
-              <Image
-                src={companyMap}
-                alt="dashboardIcon"
-                width={580}
-                height={334}
-              />
+              <USAMapChart />
             </div>
           </div>
         </div>

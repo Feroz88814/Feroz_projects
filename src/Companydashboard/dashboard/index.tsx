@@ -23,10 +23,10 @@ const Dashboard = () => {
             height={318}
           />
         </div>
-        <span className={`${styles['btn-search-txt']}`}>
+        <span className={`${styles['btn-search-txt']} fw-medium fs-24`}>
           No active searches
         </span>
-        <div className={`${styles['dashboard-btn-txt']}`}>
+        <div className={`${styles['dashboard-btn-txt']} mt-3`}>
           <Link href="/companieslite/executive?modal=true">
             {' '}
             <button

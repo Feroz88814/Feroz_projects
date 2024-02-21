@@ -63,3 +63,14 @@
 
 
 // Mobile
+
+.act-wordbreak {
+  @include respond(mobile) {
+    max-width: 340px;
+    margin: 0 auto;
+  }
+  strong {
+      font-weight: var(--fw-500);
+      color: var(--white);
+  }
+}

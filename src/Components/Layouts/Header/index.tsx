@@ -65,7 +65,6 @@ const Header: React.FC = () => {
   }, [collapseOpen])
 
   // only for mobile 
-
   const { width } = useWindowSize();
   const mobileThreshold = 768;
   const isMobile = width < mobileThreshold;

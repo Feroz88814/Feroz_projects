@@ -1,10 +1,10 @@
 import React, { useState } from 'react'
-import DashboardLayout from '../../../Companydashboard'
+import DashboardLayout from '../..'
 import { useRouter } from 'next/router'
-import HeadingComponent from '../../../Companydashboard/Common/Title'
+import HeadingComponent from '../../Common/Title'
 import styles from '../../../Companydashboard/dashboard/dashboard.module.scss'
-import ProgressBar from '../../../Companydashboard/Common/ProgressBar'
-
+import ProgressBar from '../../Common/ProgressBar'
+import USAMapChart from '../../../Components/Common/MapChart'
 import Datafetch from '../../../Onboarding/DataFetching'
 // import IndustryGroup from '../../../Buildprofile/DataFetching'
 // import companyMap from '../../../../public/images/dashboard/company_map.png'
@@ -14,17 +14,12 @@ import PageContent3 from './Pagecontent/pagecontent3'
 // import * as Yup from 'yup'
 import BackIcon from '../../../Components/Common/BackIcon'
 const Executive = () => {
-  console.log('Rendering Insights')
-
   const router = useRouter()
-  const totalSteps = 5
+  const totalSteps = 4
   const [currentStep, setCurrentStep] = useState(1)
   const handleNextStep = () => {
     if (currentStep < totalSteps) {
       setCurrentStep(currentStep + 1)
-    } else {
-      // If on the last step, navigate to the registration page
-      router.push('/registration')
     }
   }
 
@@ -53,8 +48,10 @@ const Executive = () => {
           </div>
         </div>
 
-        <div className={styles.squareBoxesContainer}>
-          <div className={styles.squareBox}>
+        <div
+          className={`${styles['squareBoxesContainer']} d-flex justify-content-around gap-3 p-4`}
+        >
+          <div className={`${styles['squareBox']} w-100 border`}>
             <ProgressBar currentStep={currentStep} />
             {currentStep === 1 && <PageContent data={data[0]} />}
             {currentStep === 2 && <PageContent2 data2={data[1]} />}
@@ -70,16 +67,10 @@ const Executive = () => {
               </button>
             </div>
           </div>
-          <div className={styles.squareBox}>
-            {/* <div className={styles.act_company_map}>
-            {' '}
-            <Image
-              src={companyMap}
-              alt="dashboardIcon"
-              width={580}
-              height={334}
-            />
-          </div> */}
+          <div className={`${styles['squareBox']} w-100 border`}>
+            <div className={styles.act_company_map}>
+              <USAMapChart />
+            </div>
           </div>
         </div>
       </DashboardLayout>
