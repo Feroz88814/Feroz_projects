@@ -113,9 +113,9 @@ const Question = () => {
     const handleSliderChange = (newValue: number | number[]) => {
         setValue(newValue as unknown as  any);
     };
-    
+    // ${styles.act_onboardContent} ${styles.act_onboardContent__steps}
     return (
-        <div className={`${styles.act_onboardContent} ${styles.act_onboardContent__steps} ${style.job_questions} position-relative`}>
+        <div className={` ${style.job_questions} position-relative`}>
             <div>
                 {step === 1 && (
                     <form onSubmit={handleSubmit} className={style.glbl_stepfrm}>
