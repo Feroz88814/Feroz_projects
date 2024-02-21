@@ -42,10 +42,6 @@
   justify-content: center;
 }
 .squareBoxesContainer {
-  display: flex;
-  justify-content: space-around; /* Adjust as needed */
-  gap: 17px;
-  padding: 20px;
   @media (max-width: 768px) {
     flex-direction: column;
     align-items: stretch;
@@ -53,11 +49,7 @@
 }
 
 .squareBox {
-  width: 100%; /* Adjust the width as needed */
-  border: 1px solid rgba(228, 228, 229, 1); /* Add a gray border */
-  box-sizing: border-box; /* Include the border in the box sizing */
   border-radius: 5px;
-
   @media (max-width: 768px) {
     margin-bottom: 20px; // Add spacing between boxes on smaller screens
   }

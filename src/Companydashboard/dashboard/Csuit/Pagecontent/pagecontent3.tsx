@@ -3,7 +3,6 @@ import styles from '../../../../Companydashboard/dashboard/dashboard.module.scss
 import { ErrorMessage, Field, Form, Formik } from 'formik'
 import MultiSelect from '../../../customDropdown/MultiSelect'
 import RangeSlider from '../../../../Components/Common/rangeInput'
-import HeadingComponent from '../../../Common/Title'
 const PageContent2 = (props: any) => {
   const { data2 } = props
 

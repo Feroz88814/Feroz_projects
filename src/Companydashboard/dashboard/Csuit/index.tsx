@@ -48,8 +48,10 @@ const Executive = () => {
           </div>
         </div>
 
-        <div className={styles.squareBoxesContainer}>
-          <div className={styles.squareBox}>
+        <div
+          className={`${styles['squareBoxesContainer']} d-flex justify-content-around gap-3 p-4`}
+        >
+          <div className={`${styles['squareBox']} w-100 border`}>
             <ProgressBar currentStep={currentStep} />
             {currentStep === 1 && <PageContent data={data[0]} />}
             {currentStep === 2 && <PageContent2 data2={data[1]} />}
@@ -65,7 +67,7 @@ const Executive = () => {
               </button>
             </div>
           </div>
-          <div className={styles.squareBox}>
+          <div className={`${styles['squareBox']} w-100 border`}>
             {/* <div className={styles.act_company_map}>
             {' '}
             <Image

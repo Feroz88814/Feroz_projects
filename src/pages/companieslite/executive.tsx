@@ -67,8 +67,10 @@ const Executive = () => {
           </div>
         </div>
 
-        <div className={styles.squareBoxesContainer}>
-          <div className={styles.squareBox}>
+        <div
+          className={`${styles['squareBoxesContainer']} d-flex justify-content-around gap-3 p-4`}
+        >
+          <div className={`${styles['squareBox']} w-100 border`}>
             <ProgressBar currentStep={1} />
             <div className={`${styles.act_radiogroup} `}>
               {onboardingOptions.map((option) => (
@@ -94,7 +96,7 @@ const Executive = () => {
               ))}
             </div>
           </div>
-          <div className={styles.squareBox}>
+          <div className={`${styles['squareBox']} w-100 border`}>
             <div className={styles.act_company_map}>
               <USAMapChart />
             </div>
