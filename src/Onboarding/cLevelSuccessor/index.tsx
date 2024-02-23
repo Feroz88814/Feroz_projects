@@ -25,10 +25,13 @@ const CLevelSuccessor = (props: VideoTypeProps) => {
   const totalSteps = 6 // Update this based on the total number of steps
   const [currentStep, setCurrentStep] = useState(1)
   const [showError, setshowError] = useState<any>()
+  const [alldata, setAllData] = useState<any>([])
   const [question, setQuestion] = useState({
     question_id: '',
     answer_type: '',
     answer: '',
+    key_attribute: '',
+    sec_data: '',
   })
 
   const handleNextStep = () => {
@@ -61,6 +64,11 @@ const CLevelSuccessor = (props: VideoTypeProps) => {
     }
   }
   const handleChangeQut = (quesData: any) => {
+    const dataArrya = { ...alldata }
+    dataArrya[quesData.question_id] = quesData
+    if (quesData.answer && typeof quesData.answer !== 'object') {
+      setAllData(dataArrya)
+    }
     setQuestion(quesData)
     setshowError('')
   }
@@ -80,7 +88,7 @@ const CLevelSuccessor = (props: VideoTypeProps) => {
       <div className={`${styles.act_stepscontainer}`}>
         {currentStep > 0 && (
           <div className={styles.act_backBtn} onClick={handlePrevStep}>
-          <BackIcon/>
+            <BackIcon />
           </div>
         )}
 
@@ -92,6 +100,7 @@ const CLevelSuccessor = (props: VideoTypeProps) => {
             manager={manager}
             setManager={setManager}
             handleChangeQut={handleChangeQut}
+            alldata={alldata}
           />
         </Step>
         <Step stepNumber={2} currentStep={currentStep}>
@@ -100,6 +109,7 @@ const CLevelSuccessor = (props: VideoTypeProps) => {
             manager={manager && manager[0]?.value}
             data={data[0]}
             handleChangeQut={handleChangeQut}
+            alldata={alldata}
           />
         </Step>
 
@@ -108,6 +118,7 @@ const CLevelSuccessor = (props: VideoTypeProps) => {
             setIsVideoSmall={setIsVideoSmall}
             data={data[1]}
             handleChangeQut={handleChangeQut}
+            alldata={alldata}
           />
         </Step>
 
@@ -116,6 +127,7 @@ const CLevelSuccessor = (props: VideoTypeProps) => {
             setIsVideoSmall={setIsVideoSmall}
             data={data[2]}
             handleChangeQut={handleChangeQut}
+            alldata={alldata}
           />
         </Step>
 
@@ -124,6 +136,7 @@ const CLevelSuccessor = (props: VideoTypeProps) => {
             setIsVideoSmall={setIsVideoSmall}
             data={data[3]}
             handleChangeQut={handleChangeQut}
+            alldata={alldata}
           />
         </Step>
         <Step stepNumber={6} currentStep={currentStep}>
@@ -131,6 +144,7 @@ const CLevelSuccessor = (props: VideoTypeProps) => {
             setIsVideoSmall={setIsVideoSmall}
             data={data[4]}
             handleChangeQut={handleChangeQut}
+            alldata={alldata}
           />
         </Step>
         {showError && (

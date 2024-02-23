@@ -5,12 +5,15 @@ import styles from '../../Common/Onboarding.module.scss'
 import RangeSlider from '../../../Components/Common/rangeInput'
 import { formatNumber } from '../../../Components/Common/Methods'
 
-const CStep4 = ({ data, handleChangeQut }: any) => {
+const CStep4 = ({ data, handleChangeQut, alldata }: any) => {
   const rcsliderOptions = data?.onboardingOption
+  const defaultValue = alldata[data.postID]?.answer as number
 
   const [selectedOption, setSelectedOption] = useState(rcsliderOptions[0].label)
 
-  const [sliderValue, setSliderValue] = useState<any>(rcsliderOptions[0].min)
+  const [sliderValue, setSliderValue] = useState<any>(
+    defaultValue || rcsliderOptions[0].min,
+  )
 
   const [selectedRange, setSelectedRange] = useState(rcsliderOptions[0])
 
@@ -28,6 +31,8 @@ const CStep4 = ({ data, handleChangeQut }: any) => {
       question_id: data?.postID || 1,
       answer_type: 'cLEmployees',
       answer: Number(sliderValue),
+      key_attribute: data?.keyAttr,
+      sec_data: sliderValue,
     }
     handleChangeQut(qutParam)
   }, [sliderValue])
