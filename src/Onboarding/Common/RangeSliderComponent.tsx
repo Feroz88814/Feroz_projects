@@ -11,7 +11,7 @@ interface props {
 const RangeSliderComponent = (props: props) => {
   const { min, max, value, onChange, unit_for_min, unit_for_max } = props
   return (
-    <div className="mt-md-5 pt-2">
+    <div className="mt-md-5 pt-2 w-100">
       <RangeSlider
         min={parseInt(min)}
         max={parseInt(max)}
