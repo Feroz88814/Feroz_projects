@@ -5,14 +5,19 @@ import styles from '../../Common/Onboarding.module.scss'
 import RangeSlider from '../../../Components/Common/rangeInput'
 import { formatNumber } from '../../../Components/Common/Methods'
 
-const FourthStep = ({ data, handleChangeQut }: any) => {
+const FourthStep = ({ data, handleChangeQut, alldata }: any) => {
   const rcsliderOptions = data?.onboardingOption
 
+  const defaultValue = alldata[data.postID]?.answer as number
+  // const defaultOptions = rcsliderOptions.filter(
+  //   (va: any) => va.max < defaultValue,
+  // )
   const [selectedOption, setSelectedOption] = useState(rcsliderOptions[0].label)
 
-  const [sliderValue, setSliderValue] = useState<any>(rcsliderOptions[0].min)
-
   const [selectedRange, setSelectedRange] = useState(rcsliderOptions[0])
+  const [sliderValue, setSliderValue] = useState<any>(
+    defaultValue || Number(rcsliderOptions[0].min),
+  )
 
   const handleSliderChange = (value: any) => {
     setSliderValue(value)
@@ -28,6 +33,8 @@ const FourthStep = ({ data, handleChangeQut }: any) => {
       question_id: data?.postID || 2,
       answer_type: 'cEmployees',
       answer: Number(sliderValue),
+      key_attribute: data?.keyAttr,
+      sec_data: sliderValue,
     }
     handleChangeQut(qutParam)
   }, [sliderValue])

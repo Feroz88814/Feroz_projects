@@ -2,17 +2,23 @@ import React from 'react'
 import StepComponent from '../../Common/StepComponent'
 import { CustomDropdown } from '../../../Components/customDropdown'
 
-const FirstStep = ({ data, handleChangeQut }: any) => {
-  const [role, setRole] = React.useState<any>()
-
+const FirstStep = ({ data, handleChangeQut, alldata }: any) => {
   const options = data?.onboardingOption[0]?.onboading_dropdown?.map(
     (el: any) => ({ value: el.items, label: el.items }),
   )
+
+  const defaultValues = options?.filter(
+    (va: any) => va.value === alldata[data?.postID]?.answer,
+  )
+  const [role, setRole] = React.useState<any>(defaultValues)
+
   React.useEffect(() => {
     const qutParam = {
       question_id: data?.postID || 1,
       answer_type: 'cRole',
       answer: role?.[0]?.value,
+      key_attribute: data?.keyAttr,
+      sec_data: '',
     }
     handleChangeQut(qutParam)
   }, [role])
