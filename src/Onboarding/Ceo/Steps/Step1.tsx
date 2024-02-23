@@ -3,7 +3,7 @@ import StepComponent from '../../Common/StepComponent'
 import { CustomDropdown } from '../../../Components/customDropdown'
 
 const Step1 = (props: any) => {
-  const { setIsVideoSmall, data, handleChangeQut } = props
+  const { setIsVideoSmall, data, handleChangeQut, alldata } = props
 
   React.useEffect(() => {
     setIsVideoSmall(false)
@@ -12,13 +12,17 @@ const Step1 = (props: any) => {
   const options = data?.onboardingOption[0]?.onboading_dropdown?.map(
     (el: any) => ({ value: el.items, label: el.items }),
   )
-
-  const [industry, setIndustry] = React.useState<any>()
+  const defaultValues = options?.filter(
+    (va: any) => va.value === alldata[data?.postID]?.answer,
+  )
+  const [industry, setIndustry] = React.useState<any>(defaultValues)
   React.useEffect(() => {
     const qutParam = {
       question_id: data?.postID || 1,
       answer_type: 'userType',
       answer: industry?.[0]?.value,
+      key_attribute: data?.keyAttr,
+      sec_data: '',
     }
     handleChangeQut(qutParam)
   }, [industry])

@@ -6,21 +6,34 @@ import styles from '../../Common/Onboarding.module.scss'
 import RangeSlider from '../../../Components/Common/rangeInput'
 
 const Step2 = (props: any) => {
-  const { setIsVideoSmall, data, handleChangeQut } = props
+  const { setIsVideoSmall, data, handleChangeQut, alldata } = props
 
   const rcsliderOptions = data?.onboardingOption
 
   React.useEffect(() => {
     setIsVideoSmall(true)
   }, [])
+  const defaultValue = alldata[data.postID]?.answer as number
+  const defaultUnit = defaultValue > 1000000000 ? 'Bn' : 'Mn'
+  const silderDefault: any =
+    defaultUnit === 'Bn' ? defaultValue / 1000000000 : defaultValue / 1000000
+  const sliderValuedefault = isNaN(silderDefault)
+    ? rcsliderOptions[0].min
+    : silderDefault
+  const defaultOptions = rcsliderOptions.filter(
+    (va: any) => va.unit_for_min === defaultUnit,
+  )
+  const [selectedOption, setSelectedOption] = useState(
+    defaultOptions[0].label || rcsliderOptions[0].label,
+  )
 
-  const [selectedOption, setSelectedOption] = useState(rcsliderOptions[0].label)
+  const [selectedRange, setSelectedRange] = useState(
+    defaultOptions[0] || rcsliderOptions[0],
+  )
 
-  const [selectedRange, setSelectedRange] = useState(rcsliderOptions[0])
-
-  const [sliderValue, setSliderValue] = useState<any>(rcsliderOptions[0].min)
+  const [sliderValue, setSliderValue] = useState<any>(sliderValuedefault)
   const [activeUnit, setActiveUnit] = useState<any>(
-    rcsliderOptions[0].unit_for_min,
+    defaultOptions[0].unit_for_min || rcsliderOptions[0].unit_for_min,
   )
   const handleSliderChange = (value: number | number[]) => {
     setSliderValue(value)
@@ -40,6 +53,8 @@ const Step2 = (props: any) => {
       question_id: data?.postID || 2,
       answer_type: 'revenue',
       answer: Number(convertValue),
+      key_attribute: data?.keyAttr,
+      sec_data: sliderValue,
     }
     handleChangeQut(qutParam)
   }, [sliderValue])

@@ -21,10 +21,13 @@ const CEOPage = (props: VideoTypeProps) => {
   const totalSteps = 4 // Update this based on the total number of steps
   const [currentStep, setCurrentStep] = useState(1)
   const [showError, setshowError] = useState<any>()
+  const [alldata, setAllData] = useState<any>([])
   const [question, setQuestion] = useState({
     question_id: '',
     answer_type: '',
     answer: '',
+    key_attribute: '',
+    sec_data: '',
   })
   const handleNextStep = () => {
     if (question.answer && typeof question.answer !== 'object') {
@@ -60,10 +63,15 @@ const CEOPage = (props: VideoTypeProps) => {
   const { data } = Datafetch('ceo')
 
   const handleChangeQut = (quesData: any) => {
+    const dataArrya = { ...alldata }
+    dataArrya[quesData.question_id] = quesData
+    if (quesData.answer && typeof quesData.answer !== 'object') {
+      setAllData(dataArrya)
+    }
     setQuestion(quesData)
     setshowError('')
   }
-  console.log(question, 'questionquestion')
+
   return (
     <div
       className={`${styles.act_onboardContent} ${styles.act_onboardContent__steps} position-relative`}
@@ -75,7 +83,7 @@ const CEOPage = (props: VideoTypeProps) => {
       <div className={`${styles.act_stepscontainer}`}>
         {currentStep > 0 && (
           <div className={styles.act_backBtn} onClick={handlePrevStep}>
-         <BackIcon/>
+            <BackIcon />
           </div>
         )}
 
@@ -84,6 +92,7 @@ const CEOPage = (props: VideoTypeProps) => {
             setIsVideoSmall={setIsVideoSmall}
             data={data[0]}
             handleChangeQut={handleChangeQut}
+            alldata={alldata}
           />
         </Step>
 
@@ -92,15 +101,24 @@ const CEOPage = (props: VideoTypeProps) => {
             setIsVideoSmall={setIsVideoSmall}
             data={data[1]}
             handleChangeQut={handleChangeQut}
+            alldata={alldata}
           />
         </Step>
 
         <Step stepNumber={3} currentStep={currentStep}>
-          <Step3 data={data[2]} handleChangeQut={handleChangeQut} />
+          <Step3
+            data={data[2]}
+            handleChangeQut={handleChangeQut}
+            alldata={alldata}
+          />
         </Step>
 
         <Step stepNumber={4} currentStep={currentStep}>
-          <Step4 data={data[3]} handleChangeQut={handleChangeQut} />
+          <Step4
+            data={data[3]}
+            handleChangeQut={handleChangeQut}
+            alldata={alldata}
+          />
         </Step>
         {showError && (
           <div style={{ color: 'red', marginTop: '-2rem' }}>
