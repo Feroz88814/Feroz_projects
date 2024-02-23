@@ -26,10 +26,6 @@ const Header: React.FC = () => {
   const currentUrlPath = router.pathname
   const handleLogin = () => {
     setCollapseOpen(false)
-    //temporarry code
-    router.push('/comingSoon')
-    //temporarry code
-    return
     if (currentUrlPath === '/companies') {
       router.push('/companies/Login')
     } else {
