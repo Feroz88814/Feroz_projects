@@ -22,7 +22,7 @@ import BackIcon from '../../../Components/Common/BackIcon'
 const RightSideContent = ({ setIsVideoSmall }: any) => {
   const router = useRouter()
   const totalSteps = 32
-  const [currentStep, setCurrentStep] = React.useState(1)
+  const [currentStep, setCurrentStep] = React.useState(8)
 
   const handleNextStep = () => {
     if (currentStep < totalSteps) {

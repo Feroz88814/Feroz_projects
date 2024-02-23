@@ -1,27 +1,78 @@
-import React from 'react'
+import React, { useMemo } from 'react'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import StepComponent from '../Common/StepComponent'
 import Image from 'next/image'
-import Spider from '../../../public/images/spider-chart.png'
-
+import Spider from '../../../public/images/spider-chart.svg'
+import center from '../../../public/images/svg/slider-knob.svg'
+import Horizon from '../../../public/images/svg/Horizontal.svg'
 const TopAcheivements = ({ data }: any) => {
-  const options =
-    data?.onboardingOption[0].onboading_dropdown.map((option: any) => ({
-      label: option.items,
-    })) || []
+  const options = useMemo(
+    () =>
+      data?.onboardingOption[0].onboading_dropdown.map((option: any) => ({
+        label: option.items,
+      })) || [],
+    [data],
+  )
 
-  const [selectedOption, setSelectedOption] = React.useState(options[0].label)
+  const [selectedOption, setSelectedOption] = React.useState(options[0]?.label)
 
   const handleOptionClick = (option: any) => {
     setSelectedOption(option.label)
   }
+
+  const imageRef = React.useRef<HTMLImageElement>(null)
+
+  const [textPositions, setTextPositions] = React.useState<any[]>([])
+  function calculateAngle(x1: number, y1: number, x2: number, y2: number) {
+    // Calculate the angle in radians
+    const angleRadians = Math.atan2(y2 - y1, x2 - x1)
+
+    // Convert radians to degrees
+    const angleDegrees = angleRadians * (180 / Math.PI)
+
+    // Ensure the angle is positive
+    const positiveAngle = (angleDegrees + 360) % 360
+
+    return positiveAngle
+  }
+
+
+  React.useEffect(() => {
+    const calculateTextPositions = () => {
+      if (imageRef.current) {
+        const octagonCenterX = imageRef.current.offsetWidth / 2
+        const octagonCenterY = imageRef.current.offsetHeight / 2
+        const radius = octagonCenterX
+
+        const angleIncrement = (2 * Math.PI) / options.length
+
+        const positions = options.map((_: any, index: any) => {
+          const angle = angleIncrement * index
+          const x = octagonCenterX + radius * Math.cos(angle)
+          const y = octagonCenterY + radius * Math.sin(angle)
+          const raj= calculateAngle(x, y, octagonCenterX, octagonCenterY)
+          return { left: x, top: y,raj }
+        })
+
+        setTextPositions(positions)
+      }
+    }
+    calculateTextPositions()
+    window.addEventListener('resize', calculateTextPositions)
+
+    return () => {
+      window.removeEventListener('resize', calculateTextPositions)
+    }
+  }, [options])
 
   return (
     <div className={styles.act_stepsgrid}>
       <div>
         <StepComponent heading={data?.title} />
 
-        <div className={`${styles.act_radiogroup} align-items-md-start flex-wrap flex-row`}>
+        <div
+          className={`${styles.act_radiogroup} align-items-md-start flex-wrap flex-row`}
+        >
           {options.map((option: any) => (
             <label
               key={option.label}
@@ -43,7 +94,51 @@ const TopAcheivements = ({ data }: any) => {
           ))}
         </div>
       </div>
-      <Image src={Spider} alt='chart' />
+      <div className={styles.web_chart}>
+        <div className="position-relative">
+          <Image
+            ref={imageRef}
+            src={Spider}
+            alt="chart"
+            width={225}
+            height={225}
+          />
+          {textPositions.map((position, index) => (
+          <Image
+            key={index}
+             style={{rotate:`${position.raj}deg`}}
+             width={110}
+            src={Horizon}
+            alt=""
+            className={styles.web_chart_pointer}
+          />
+           ))} 
+          <Image
+            src={center}
+            alt=""
+            className={styles.web_chart_center}
+            width={20}
+            height={20}
+          />
+
+          {textPositions.map((position, index) => {
+            // let 
+            return(
+            <p
+              key={index}
+              style={{
+                position: 'absolute',
+                left: `${position.left}px`,
+                top: `${position.top}px`,
+              }}
+              className={styles.web_chart_option}
+            >
+              {options[index]?.label.slice(0,6)}
+           
+            </p>
+          )})}
+        </div>
+      </div>
     </div>
   )
 }
