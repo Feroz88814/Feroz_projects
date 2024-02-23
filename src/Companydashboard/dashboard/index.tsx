@@ -11,32 +11,33 @@ const Dashboard = () => {
     <div>
       <DashboardLayout>
         {/* main head */}
-        <div className={`${styles['act-dashboard-head']} py-md-2`}>
+        <div className={`${styles['act-dashboard-head']} py-md-2 px-5`}>
           <HeadingComponent title="Current Search" />
         </div>
-        <div className={`${styles['img-dashboard-main']}`}>
-          {' '}
-          <Image
-            src={dashboardIcon}
-            alt="dashboardIcon"
-            width={318}
-            height={318}
-          />
-        </div>
-        <span className={`${styles['btn-search-txt']} fw-medium fs-24`}>
-          No active searches
-        </span>
-        <div className={`${styles['dashboard-btn-txt']} mt-3`}>
-          <Link href="/companieslite/executive?modal=true">
-            {' '}
-            <button
-              type="submit"
-              className="act-btn act-btn-primary "
-              // onClick={handleStartSearch}
-            >
-              Start New Search
-            </button>
-          </Link>
+        <div className="search-content">
+          <div className={`d-flex justify-content-center m-3`}>
+            <Image
+              src={dashboardIcon}
+              alt="dashboardIcon"
+              width={318}
+              height={318}
+            />
+          </div>
+          <span className={`d-flex justify-content-center fw-medium fs-24`}>
+            No active searches
+          </span>
+          <div className={`d-flex justify-content-center mt-3`}>
+            <Link href="/companieslite/executive?modal=true">
+              {' '}
+              <button
+                type="submit"
+                className="act-btn act-btn-primary "
+                // onClick={handleStartSearch}
+              >
+                Start New Search
+              </button>
+            </Link>
+          </div>
         </div>
       </DashboardLayout>
     </div>
