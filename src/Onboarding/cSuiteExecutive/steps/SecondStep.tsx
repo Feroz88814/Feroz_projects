@@ -5,10 +5,6 @@ import { CustomDropdown } from '../../../Components/customDropdown'
 const SecondStep = (props: any) => {
   const { setIsVideoSmall, data, handleChangeQut, alldata } = props
 
-  React.useEffect(() => {
-    setIsVideoSmall(false)
-  }, [])
-
   const options = data?.onboardingOption[0]?.onboading_dropdown?.map(
     (el: any) => ({ value: el.items, label: el.items }),
   )
@@ -17,7 +13,13 @@ const SecondStep = (props: any) => {
     (va: any) => va.value === alldata[data?.postID]?.answer,
   )
 
-  const [role, setRole] = React.useState<any>(defaultValues)
+  const [role, setRole] = React.useState<any>()
+  React.useEffect(() => {
+    setIsVideoSmall(false)
+    if (defaultValues?.length) {
+      setRole(defaultValues)
+    }
+  }, [])
 
   React.useEffect(() => {
     const qutParam = {

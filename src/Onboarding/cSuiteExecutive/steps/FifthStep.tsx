@@ -27,6 +27,12 @@ const Step4 = ({ data, handleChangeQut, alldata }: any) => {
     }
     handleChangeQut(qutParam)
   }, [sliderValue])
+
+  const [silderData, setSliderData] = useState()
+  const handleAfterChange = () => {
+    setSliderData(sliderValue)
+  }
+
   return (
     <div className={`${styles.act_stepsgrid} `}>
       <div>
@@ -37,6 +43,7 @@ const Step4 = ({ data, handleChangeQut, alldata }: any) => {
             max={parseInt(rcOption.max)}
             value={sliderValue}
             onChange={handleSliderChange}
+            onChangeComplete={handleAfterChange}
             unit={rcOption.unit_for_min + 's'}
           />
 
@@ -57,7 +64,7 @@ const Step4 = ({ data, handleChangeQut, alldata }: any) => {
         </div>
       </div>
       <div className="">
-        <SpeedoMeter />
+        <SpeedoMeter dataSet={silderData} />
       </div>
     </div>
   )
