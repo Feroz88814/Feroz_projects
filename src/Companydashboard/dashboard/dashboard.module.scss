@@ -5,7 +5,18 @@
   padding: 0 0 15px 20px;
   border-bottom: 1px solid #8080803d;
 }
-
+.act-table-head {
+  display: flex;
+  align-items: center;
+  padding: 0 0 15px 20px;
+  border-bottom: 1px solid #8080803d;
+}
+.act-list-head {
+  display: flex;
+  align-items: center;
+  padding: 0 0 15px 20px;
+  border-bottom: 1px solid #8080803d;
+}
 .act_backBtn {
   margin-right: 10px;
 }
@@ -159,6 +170,7 @@
 
 .view-search-item {
   background: rgba(238, 240, 249, 1);
+  width: 97%;
   padding: 30px;
   border-radius: 12px;
   border: 1px solid rgba(170, 186, 246, 1);
@@ -170,4 +182,8 @@
   right: 50px;
   color: rgba(17, 44, 97, 1);
   cursor: pointer;
+}
+.act-btn-history {
+  height: 50px;
+  width: 150px;
 }

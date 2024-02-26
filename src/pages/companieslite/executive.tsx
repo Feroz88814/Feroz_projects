@@ -59,11 +59,11 @@ const Executive = () => {
             <BackIcon />
           </div>
           <div className={styles['act-dashboard-content']}>
-            <HeadingComponent title="Acquire New C-Level Executive" />
-            <p>
-              Let Actualized know your hiring preferences. We&apos;ll connect
-              you with candidates that meet your criteria.
-            </p>
+            <HeadingComponent
+              title="Acquire New C-Level Executive"
+              subTitle=" Let Actualized know your hiring preferences. We'll connect
+              you with candidates that meet your criteria."
+            />
           </div>
         </div>
 

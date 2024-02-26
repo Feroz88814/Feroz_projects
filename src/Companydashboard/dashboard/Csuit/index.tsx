@@ -2,17 +2,15 @@ import React, { useState } from 'react'
 import DashboardLayout from '../..'
 import { useRouter } from 'next/router'
 import HeadingComponent from '../../Common/Title'
+import TableHeading from '../../Common/tableheading'
 import styles from '../../../Companydashboard/dashboard/dashboard.module.scss'
 import ProgressBar from '../../Common/ProgressBar'
 import USAMapChart from '../../../Components/Common/MapChart'
 import Datafetch from '../../../Onboarding/DataFetching'
-// import IndustryGroup from '../../../Buildprofile/DataFetching'
-// import companyMap from '../../../../public/images/dashboard/company_map.png'
 import PageContent from './Pagecontent/pagecontent'
 import PageContent2 from './Pagecontent/pagecontent2'
 import PageContent3 from './Pagecontent/pagecontent3'
 import PageContent4 from './Pagecontent/tablecontent'
-import { Dropdown } from 'react-bootstrap'
 // import * as Yup from 'yup'
 import BackIcon from '../../../Components/Common/BackIcon'
 const Executive = () => {
@@ -33,58 +31,38 @@ const Executive = () => {
     }
   }
 
-  const handleViewSearch = () => {
-    router.push('/companieslite/dashboard')
+  const handleViewSearch = (searchValue: string) => {
+    router.push(`/companieslite/dashboard?search=${searchValue}`)
   }
   const { data } = Datafetch('c-suite-executive')
 
   return (
     <div>
       <DashboardLayout>
-        <div className={styles['act-dashboard-head']}>
+        <div
+          className={
+            currentStep === 4
+              ? styles['act-table-head']
+              : styles['act-dashboard-head']
+          }
+        >
           <div className={styles.act_backBtn} onClick={handlePrevStep}>
             <BackIcon />
           </div>
           {currentStep !== 4 ? (
             <div className={styles['act-dashboard-content']}>
-              <HeadingComponent title="Acquire New C-Level Executive" />
-              <p>
-                Let Actualized know your hiring preferences. We&apos;ll connect
-                you with candidates that meet your criteria.
-              </p>
+              <HeadingComponent
+                title="Acquire New C-Level Executive"
+                subTitle="Let Actualized know your hiring preferences. We'll connect
+                you with candidates that meet your criteria."
+              />
             </div>
           ) : (
             <>
-              <div className={styles['act-dashboard-content']}>
-                <HeadingComponent title="Matched CFOs (30)" />
-              </div>
-              <div className="btn-drop-down d-flex gap-3  mx-5 ">
-                <Dropdown>
-                  <Dropdown.Toggle
-                    variant=""
-                    className={`${styles['act-dropdown-content']} border-black p-2 m-1`}
-                  >
-                    All Selectors
-                  </Dropdown.Toggle>
-                  <Dropdown.Menu>
-                    <Dropdown.Item href="#">Energy</Dropdown.Item>
-                    <Dropdown.Item href="#">
-                      Material Capital & Goods
-                    </Dropdown.Item>
-                    <Dropdown.Item href="#">Financial Services</Dropdown.Item>
-                  </Dropdown.Menu>
-                </Dropdown>
-
-                <div>
-                  <button
-                    type="submit"
-                    className="act-btn act-btn-primary fs-12"
-                    onClick={handleViewSearch}
-                  >
-                    View Current Searches
-                  </button>
-                </div>
-              </div>
+              <TableHeading
+                title="Matched CFOs (30)"
+                handlesearch={handleViewSearch}
+              />
             </>
           )}
         </div>
