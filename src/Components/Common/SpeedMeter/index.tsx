@@ -4,12 +4,15 @@ import dynamic from 'next/dynamic'
 // import AnimatedGaugeChart from './AnimatedGaugeChart'
 // import SpeedometerGuage from '../SpeedometerGuage'
 
-interface SpeedoMeterProps {}
+interface SpeedoMeterProps {
+  dataSet?: any
+}
 const AnimatedGaugeChart = dynamic(() => import('./AnimatedGaugeChart'), {
   ssr: false,
   loading: () => <h1 className="act-textgradient--slide">Loading...</h1>,
 })
-const SpeedoMeter: React.FC<SpeedoMeterProps> = ({}) => {
+
+const SpeedoMeter: React.FC<SpeedoMeterProps> = ({ dataSet }: any) => {
   return (
     <div className={styles.act_chartBox}>
       <div className={`${styles.act_chartBox__inner} text-center`}>
@@ -17,7 +20,7 @@ const SpeedoMeter: React.FC<SpeedoMeterProps> = ({}) => {
           Size of your company By Revenue
         </h2>
         <div>
-          <AnimatedGaugeChart />
+          <AnimatedGaugeChart dataSet={dataSet} />
           {/* <SpeedometerGuage/> */}
           <p className={styles.act_chartBox__txt}>
             Based on data of public companies
