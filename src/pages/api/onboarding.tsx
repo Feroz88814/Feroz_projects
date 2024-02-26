@@ -85,3 +85,15 @@ export const createPassword = async (params: any) => {
     return err.response
   }
 }
+
+export const createAccount = async (params: any) => {
+  try {
+    const response = await axios.post(
+      base_url_app + '/token/create-account',
+      params,
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}

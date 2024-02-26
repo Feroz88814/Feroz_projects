@@ -29,6 +29,10 @@ const CEOPage = (props: VideoTypeProps) => {
     key_attribute: '',
     sec_data: '',
   })
+  if (router?.query?.tempId) {
+    setCurrentStep(4)
+    setAllData(router.query.data ? JSON.parse(router.query.data as any) : '')
+  }
   const handleNextStep = () => {
     if (question.answer && typeof question.answer !== 'object') {
       const reqBody = {
@@ -43,7 +47,14 @@ const CEOPage = (props: VideoTypeProps) => {
             setCurrentStep(currentStep + 1)
           } else {
             // If on the last step, navigate to the registration page
-            router.push('/registration')
+            //router.push('/registration')
+            router.push(
+              {
+                pathname: `/registration`,
+                query: { uId: tempUserId, data: JSON.stringify(alldata) },
+              },
+              `/registration`,
+            )
           }
         })
         .catch((error) => console.log('error', error))

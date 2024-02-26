@@ -22,6 +22,8 @@ interface RegistrationFormValues {
 
 const Registration = () => {
   const router = useRouter()
+  const tempUserId = router?.query?.uId
+  const alldata = router.query.data ? JSON.parse(router.query.data as any) : ''
   const [currentStep, setCurrentStep] = useState(1)
   const [submittedEmail, setSubmittedEmail] = useState('')
   const [userToken, setUserToken] = useState(null)
@@ -158,7 +160,14 @@ const Registration = () => {
     if (currentStep > 1) {
       setCurrentStep(currentStep - 1)
     } else {
-      router.push('/onboarding')
+      //router.push('/onboarding')
+      router.push(
+        {
+          pathname: `/onboarding`,
+          query: { tempId: tempUserId, data: JSON.stringify(alldata) },
+        },
+        `/onboarding`,
+      )
     }
   }
 
