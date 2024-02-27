@@ -50,7 +50,7 @@ const Step2 = (props: any) => {
     (k: any) => k[1].answer_type === 'userType',
   )?.[0][1]
 
-  const [silderData, setSliderData] = useState<number>(0)
+  const [silderData, setSliderData] = useState<any>(0)
   React.useEffect(() => {
     const convertValue =
       sliderValue + (activeUnit === 'Mn' ? '000000' : '000000000')
@@ -80,7 +80,7 @@ const Step2 = (props: any) => {
       })
       .catch((error: any) => {
         console.log('error', error)
-        setSliderData(0)
+        setSliderData(null)
       })
   }
 

@@ -7,7 +7,10 @@ const CIndustry = (props: any) => {
   const { setIsVideoSmall, data, handleChangeQut, alldata } = props
 
   const options = data?.onboardingOption[0]?.onboading_dropdown?.map(
-    (el: any) => ({ value: el.items, label: el.items }),
+    (el: any) => ({
+      value: el.items.replaceAll(',', '').replaceAll(' ', '_'),
+      label: el.items,
+    }),
   )
   const defaultValues = options?.filter(
     (va: any) => va.value === alldata[data?.postID]?.answer,

@@ -120,7 +120,10 @@ const CStep3 = (props: any) => {
         </div>
       </div>
       <div className="">
-        <SpeedoMeter dataSet={silderData} />
+        <SpeedoMeter
+          dataSet={silderData}
+          title={`Size of your company by Revenue`}
+        />
       </div>
     </div>
   )
