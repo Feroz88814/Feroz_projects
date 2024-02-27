@@ -20,7 +20,7 @@ const MyApp: React.FC<AppProps> = ({ Component, pageProps }) => {
   return (
     <main className={`${epilogue.className}`}>
       <Head>
-        <title>Actualised</title>
+        <title>Actualized</title>
         <meta name="description" content="Actualised" />
         <link rel="icon" href="/blueLogo.svg" />
       </Head>

@@ -1,38 +1,41 @@
 .txt-primary {
-    color: var(--global);
+  color: var(--global);
 }
 
 .txt-gray {
-    color: var(--grey-700);
+  color: var(--grey-700);
 }
 
 .txt-gray-60 {
-    color: var(--grey-600);
+  color: var(--grey-600);
 }
 
 .txt-gray-40 {
-    color: var(--gray-400) !important;
+  color: var(--gray-400) !important;
 }
 
+.txt-blue-70 {
+  color: var(--primary-blue-700) !important;
+}
 .txt-blue-60 {
-    color: var(---primary-blue-600);
+  color: var(---primary-blue-600);
 }
 
 .txt-blue-50 {
-    color: var( --primary-blue-500);
+  color: var(--primary-blue-500);
 }
 
-.txt-highlight{
-    color: var(--red);
+.txt-highlight {
+  color: var(--red);
 }
 
 .txt-fade {
-    color: var(--white);
+  color: var(--white);
 }
 
-.txt-red{
-    color: var(--red-300);
+.txt-red {
+  color: var(--red-300);
 }
-.txt-blue-40{
-    color: var(--primary-blue-400) !important;
+.txt-blue-40 {
+  color: var(--primary-blue-400) !important;
 }

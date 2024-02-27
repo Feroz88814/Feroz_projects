@@ -1,0 +1,24 @@
+import React from 'react';
+import styles from './panelCard.module.scss';
+import dynamic from 'next/dynamic';
+
+const BarChart = dynamic(() => import('../../../Common/BarGraph/BarChart'), {
+    ssr: false,
+  })
+
+
+const PanelCard = ({ title, value, containerId }: any) => {
+  return (
+    <div className={`${styles['act-panelcard']} act-border-rec p-0`}>
+      <div className={`${styles['act-panelcard__head']} act-flexVr`}>
+        <h4 className={`mb-0 ${styles['act-panelcard__title']} fs-18`}>{title}</h4>
+        <span className='fw-semibold txt-blue-40'>{value}</span>
+      </div>
+      <div className={styles['act-panelcard__body']}>
+      <BarChart containerId={containerId} value={40} min={0} max={100} />
+      </div>
+    </div>
+  );
+};
+
+export default PanelCard;
