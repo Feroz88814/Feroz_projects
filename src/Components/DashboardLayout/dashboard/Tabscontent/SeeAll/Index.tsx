@@ -3,8 +3,6 @@ import Image from 'next/image'
 import info from '../../../../../../public/images/info-circle.svg' 
 import styles from "./SeeAll.module.scss"
 import dynamic from 'next/dynamic'
-// import BarChart from '../../../../Common/BarGraph/BarChart';
-// import AnimatedGaugeChart from '../../../../Common/SpeedMeter/AnimatedGaugeChart';
 const AnimatedGaugeChart = dynamic(() => import('../../../../Common/SpeedMeter/AnimatedGaugeChart'), {
     ssr: false,
     loading: () => <h1 className="act-textgradient--slide">Loading...</h1>,
@@ -58,7 +56,6 @@ function index() {
                                 <h6 className='fs-24 txt-blue-50 fw-semibold'>{metric.value}</h6>
                             </div>
                             <div className={styles['act-barchart-wrap']}>
-                                {/* <BarChart value={20} min={0} max={50} /> */}
                                 <AnimatedGaugeChart />
                             </div>
                         </div>
