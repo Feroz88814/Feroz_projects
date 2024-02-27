@@ -9,7 +9,7 @@ const AnimatedGaugeChart = dynamic(() => import('../../../../Common/SpeedMeter/A
   })
 
 
-function index() {
+function SeeAllIndex() {
 
     const data = [
         {
@@ -69,4 +69,4 @@ function index() {
   )
 }
 
-export default index
+export default SeeAllIndex
