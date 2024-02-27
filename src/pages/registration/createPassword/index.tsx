@@ -75,8 +75,11 @@ const CreatePassword = () => {
     }
     createPassword(reqBody)
       .then((res: any) => {
-        console.log('res', res.data)
-        router.push('/registration/createAccount')
+        if (res.data.success) {
+          router.push('/registration/createAccount')
+        } else {
+          alert(`Error: ${res?.data?.message}`)
+        }
       })
       .catch((error) => console.log('error', error))
   }

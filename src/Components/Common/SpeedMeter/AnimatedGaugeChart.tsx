@@ -145,8 +145,11 @@ function AnimatedGaugeChart({ dataSet, containerId }: any) {
 
   useEffect(() => {
     if (hand) {
-      //hand.showValue(chartValue, 1000)
-      hand.showValue(Math.random() * 100, 100)
+      if (props?.dataSet) {
+        hand.showValue(props?.dataSet, 1000)
+      } else {
+        hand.showValue(Math.random() * 100, 100)
+      }
     }
   }, [dataSet, hand])
 

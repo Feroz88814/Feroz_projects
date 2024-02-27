@@ -28,7 +28,6 @@ const CreateAccount = () => {
 
   const handleSubmit = (values: any) => {
     // Handle submission logic
-    console.log('Submitted:', values)
     createAccount({
       full_name: values.fullName,
       company_name: values.company,
