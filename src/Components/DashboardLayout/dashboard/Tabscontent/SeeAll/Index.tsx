@@ -14,25 +14,25 @@ function SeeAllIndex() {
         {
             category: "Play",
             metrics: [
-                { name: "Revenue Size", value: "$365B", dataSet: '100', containerId: "revenue" },
-                { name: "Employee Size", value: "5k",  containerId: "employee"},
-                { name: "Time In Role", value: "15 yrs", containerId: "Time"}
+                { name: "Revenue Size", value: "$365B", dataSet: '100', containerId: "revenue size" },
+                { name: "Employee Size", value: "5k",  containerId: "employee size"},
+                { name: "Time In Role", value: "15 yrs", containerId: "time role"}
             ]
         },
         {
             category: "Performance",
             metrics: [
-                { name: "Revenue Growth", value: "--" },
-                { name: "Profit Growth", value: "--" },
-                { name: "Value Growth", value: "--" }
+                { name: "Revenue Growth", value: "--", containerId: "revenue growth" },
+                { name: "Profit Growth", value: "--", containerId: "profit growth" },
+                { name: "Value Growth", value: "--", containerId: "value revenue" }
             ]
         },
         {
             category: "Pay",
             metrics: [
-                { name: "PV Index", value: "45.5" },
-                { name: "PM Index", value: "25" },
-                { name: "MA Index", value: "87" }
+                { name: "PV Index", value: "45.5", containerId: "pv index" },
+                { name: "PM Index", value: "25", containerId: "pm index" },
+                { name: "MA Index", value: "87", containerId: "ma index" }
             ]
         }
     ];
@@ -40,7 +40,7 @@ function SeeAllIndex() {
     <div>
         <div className={`${styles.custom_grid}`}>
             {data.map((categoryData, index) => (
-            <div key={index}>
+            <div className={`${styles.cols}`} key={index}>
                 <div className={`${styles.seeAllCard}`}>
                     <div className={`${styles.seeAllCardHead}`}>
                         <div className={`${styles.seeAllCardHeadContent}`}>
