@@ -5,11 +5,11 @@ import am4themes_animated from '@amcharts/amcharts4/themes/animated'
 
 am4core.useTheme(am4themes_animated)
 
-function BarChart({ value, min, max }: any) {
+function BarChart({ containerId, value, min, max }: any) {
   const chartRef = useRef<any>(null)
 
   useEffect(() => {
-    let chart = am4core.create('chartdiv', am4charts.XYChart)
+    let chart = am4core.create(containerId, am4charts.XYChart)
     chart.logo.__disabled = true
     chart.data = [
       {
@@ -118,7 +118,7 @@ function BarChart({ value, min, max }: any) {
     return () => {
       chart.dispose()
     }
-  }, [])
+  }, [containerId, value, min, max])
 
   useEffect(() => {
     if (chartRef.current) {
@@ -135,7 +135,7 @@ function BarChart({ value, min, max }: any) {
     }
   }, [value])
 
-  return <div id="chartdiv" style={{ width: '100%', height: '300px' }}></div>
+  return <div id={containerId} style={{ width: '100%', height: '300px' }}></div>
 }
 
 export default BarChart

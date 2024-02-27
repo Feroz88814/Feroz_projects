@@ -10,13 +10,26 @@
     }
 }
 
+.act-border-rec {
+    border: 1px solid var(--tab-border-color);
+    border-radius: var(--bs-brrd-12);
+    padding: 1.4rem 1.2rem;
+    background: var(--white);
+}
+
 // Main content here
+
+.act-leadtitle {
+    letter-spacing: var(--spacing1);
+}
 
 .act-dashboard-heading {
     font-size: rem(28px);
     line-height: 140%;
     letter-spacing: var(--spacing1);
     color: var(--primary-blue-700);
+    display: flex;
+    gap: rem(10px);
 }
 
 .act-btnContainer {
@@ -24,10 +37,14 @@
     gap: rem(20px);
     .act-btn {
         padding-block: .7rem;
-        display: inline-flex;
-        align-items: center;
-        gap: rem(10px);
     }
+}
+
+.act-btndownload {
+    display: inline-flex;
+    align-items: center;
+    gap: rem(10px);
+    padding-block: .7rem;
 }
 
 .act-cardtab-container {

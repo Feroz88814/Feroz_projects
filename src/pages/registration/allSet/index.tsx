@@ -34,12 +34,12 @@ const AllSet = () => {
         
         {/* Footer content */}
         <div className={`${styles.act_stepsFooter} justify-content-end`}>
-          <button
+          <Link href='/onboarding/CEO/info'
             type="submit"
             className={`${styles.act_stepNext} act-btn act-btn-primary fs-16 mt-0`}
           >
             Continue
-          </button>
+          </Link>
           <p className="fs-18">
             Not sure how Actualized works?{' '}
             <Link className="act-link act-link--pri text-capitalize" href={'/'}>

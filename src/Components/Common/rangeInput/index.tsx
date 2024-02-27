@@ -10,7 +10,8 @@ interface RangeSliderProps {
   max: number
   value: [number, number]
   onChange: (value: number | number[]) => void
-  unit?:string
+  onChangeComplete?: any
+  unit?: string
   // value:number
 }
 
@@ -19,7 +20,8 @@ const RangeSlider: React.FC<RangeSliderProps> = ({
   max,
   value,
   onChange,
-  unit
+  onChangeComplete,
+  unit,
 }) => {
   const marks = {
     [min]: min,
@@ -30,16 +32,21 @@ const RangeSlider: React.FC<RangeSliderProps> = ({
     onChange(newValue)
   }
 
+  const handleAfterChange = (newValue: number | number[]) => {
+    onChangeComplete(newValue)
+  }
+
   function dynamicFormatter(v: number) {
     return `${formatNumber(v)} ${unit}`
   }
 
   return (
-    <div className='act-rcslider-box'>
+    <div className="act-rcslider-box">
       <TooltipSlider
         tipFormatter={dynamicFormatter}
-        tipProps={{ overlayClassName: 'act-tooltip',}}
+        tipProps={{ overlayClassName: 'act-tooltip' }}
         onChange={handleSliderChange}
+        onChangeComplete={handleAfterChange}
         min={min}
         max={max}
         value={value}

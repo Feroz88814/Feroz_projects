@@ -45,7 +45,7 @@ const Step2 = (props: any) => {
     setSliderValue(option.min)
     setActiveUnit(option.unit_for_min)
   }
-
+  const [silderData, setSliderData] = useState()
   React.useEffect(() => {
     const convertValue =
       sliderValue + (activeUnit === 'Mn' ? '000000' : '000000000')
@@ -58,6 +58,10 @@ const Step2 = (props: any) => {
     }
     handleChangeQut(qutParam)
   }, [sliderValue])
+
+  const handleAfterChange = () => {
+    setSliderData(sliderValue)
+  }
 
   return (
     <div className={`${styles.act_stepsgrid} `}>
@@ -94,6 +98,7 @@ const Step2 = (props: any) => {
             max={selectedRange.max === '1' ? 1000 : parseInt(selectedRange.max)}
             value={sliderValue}
             onChange={handleSliderChange}
+            onChangeComplete={handleAfterChange}
             unit={selectedRange.unit_for_min}
           />
           <div className="d-flex justify-content-between mt-1">
@@ -113,7 +118,7 @@ const Step2 = (props: any) => {
         </div>
       </div>
       <div className="">
-        <SpeedoMeter />
+        <SpeedoMeter dataSet={silderData} />
       </div>
     </div>
   )

@@ -18,7 +18,7 @@ const Dashboard = () => {
         <div className={`${styles['act-dashboard-head']} py-md-2`}>
           <HeadingComponent title="Alex Turner's Dashboard" />
           <div className="act-btnContainer">
-            <Link className='act-btn act-border act-border-gray' href={''}>
+            <Link className='act-btn act-border act-border-gray act-flexVr d-flex gap-2' href={''}>
               <span>Download</span>
               <Image src={downloadIcon} alt="download icon" />
             </Link>

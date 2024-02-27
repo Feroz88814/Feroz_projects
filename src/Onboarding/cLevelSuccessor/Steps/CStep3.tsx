@@ -59,6 +59,11 @@ const CStep3 = (props: any) => {
     handleChangeQut(qutParam)
   }, [sliderValue])
 
+  const [silderData, setSliderData] = useState()
+  const handleAfterChange = () => {
+    setSliderData(sliderValue)
+  }
+
   return (
     <div className={`${styles.act_stepsgrid} `}>
       <div>
@@ -95,6 +100,7 @@ const CStep3 = (props: any) => {
             max={selectedRange.max === '1' ? 1000 : parseInt(selectedRange.max)}
             value={sliderValue}
             onChange={handleSliderChange}
+            onChangeComplete={handleAfterChange}
             unit={selectedRange.unit_for_min}
           />
           <div className="d-flex justify-content-between mt-1">
@@ -114,7 +120,7 @@ const CStep3 = (props: any) => {
         </div>
       </div>
       <div className="">
-        <SpeedoMeter />
+        <SpeedoMeter dataSet={silderData} />
       </div>
     </div>
   )

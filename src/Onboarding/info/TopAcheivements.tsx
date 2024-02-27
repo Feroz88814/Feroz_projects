@@ -22,20 +22,16 @@ const TopAcheivements = ({ data }: any) => {
 
   const imageRef = React.useRef<HTMLImageElement>(null)
 
-  const [textPositions, setTextPositions] = React.useState<any[]>([])
+  let [textPositions, setTextPositions] = React.useState<any[]>([])
   function calculateAngle(x1: number, y1: number, x2: number, y2: number) {
-    // Calculate the angle in radians
     const angleRadians = Math.atan2(y2 - y1, x2 - x1)
 
-    // Convert radians to degrees
     const angleDegrees = angleRadians * (180 / Math.PI)
 
-    // Ensure the angle is positive
     const positiveAngle = (angleDegrees + 360) % 360
 
     return positiveAngle
   }
-
 
   React.useEffect(() => {
     const calculateTextPositions = () => {
@@ -50,8 +46,8 @@ const TopAcheivements = ({ data }: any) => {
           const angle = angleIncrement * index
           const x = octagonCenterX + radius * Math.cos(angle)
           const y = octagonCenterY + radius * Math.sin(angle)
-          const raj= calculateAngle(x, y, octagonCenterX, octagonCenterY)
-          return { left: x, top: y,raj }
+          const textAngle = calculateAngle(x, y, octagonCenterX, octagonCenterY)
+          return { left: x, top: y, textAngle }
         })
 
         setTextPositions(positions)
@@ -104,15 +100,15 @@ const TopAcheivements = ({ data }: any) => {
             height={225}
           />
           {textPositions.map((position, index) => (
-          <Image
-            key={index}
-             style={{rotate:`${position.raj}deg`}}
-             width={110}
-            src={Horizon}
-            alt=""
-            className={styles.web_chart_pointer}
-          />
-           ))} 
+            <Image
+              key={index}
+              style={{ rotate: `${position.textAngle}deg` }}
+              width={110}
+              src={Horizon}
+              alt=""
+              className={styles.web_chart_pointer}
+            />
+          ))}
           <Image
             src={center}
             alt=""
@@ -122,21 +118,28 @@ const TopAcheivements = ({ data }: any) => {
           />
 
           {textPositions.map((position, index) => {
-            // let 
-            return(
-            <p
-              key={index}
-              style={{
-                position: 'absolute',
-                left: `${position.left}px`,
-                top: `${position.top}px`,
-              }}
-              className={styles.web_chart_option}
-            >
-              {options[index]?.label.slice(0,6)}
-           
-            </p>
-          )})}
+            let translate
+            if (position.textAngle < 90 || position.textAngle > 270)
+              translate = '-100% -50%'
+            if (position.textAngle === 90) translate = '-50% -100%'
+            if (position.textAngle === 270) translate = '-50% '
+            if (position.textAngle > 90 && position.textAngle < 270)
+              translate = '0 -50%'
+
+            return (
+              <p
+                key={index}
+                style={{
+                  left: `${position.left}px`,
+                  top: `${position.top}px`,
+                  translate,
+                }}
+                className={styles.web_chart_option}
+              >
+                {options[index]?.label}
+              </p>
+            )
+          })}
         </div>
       </div>
     </div>

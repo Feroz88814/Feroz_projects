@@ -1,6 +1,15 @@
 .act_dashboard_contentpage {
     transition: all .25s ease-in-out;
     margin-left: var(--leftbar-width-sm);
-    padding-block: 1rem;
+    // padding-block: 1rem;
 }
 
+// Panel cards
+
+.act-panelcards-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
