@@ -36,7 +36,7 @@ const Content2 = () => {
               title="Size of your company by Employees"
               chartTitle={true}
             />
-            <AnimatedGaugeChart />
+            <AnimatedGaugeChart containerId="playguage2"  />
           </>
         )}
         {activeTab === 1 && (

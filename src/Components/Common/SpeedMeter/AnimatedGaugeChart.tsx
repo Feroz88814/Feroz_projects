@@ -10,11 +10,11 @@ import '@amcharts/amcharts4/themes/animated'
 
 am4core.useTheme(am4themes_animated)
 
-const AnimatedGaugeChart = (props: any) => {
+function AnimatedGaugeChart({ dataSet, containerId }: any) {
   const [hand, setHand] = useState<any>(null)
 
   useEffect(() => {
-    let chart: any = am4core.create('chartdiv', am4charts.GaugeChart)
+    let chart: any = am4core.create(containerId, am4charts.GaugeChart)
     chart.logo.__disabled = true
     let axis = chart.xAxes.push(
       new am4charts.ValueAxis<am4charts.AxisRendererCircular>(),
@@ -141,18 +141,18 @@ const AnimatedGaugeChart = (props: any) => {
       //clearInterval(interval)
       chart.dispose()
     }
-  }, []) // Empty dependency array ensures this effect runs once when the component mounts
+  }, [dataSet, containerId])
 
   useEffect(() => {
     if (hand) {
       //hand.showValue(chartValue, 1000)
       hand.showValue(Math.random() * 100, 100)
     }
-  }, [props?.dataSet, hand])
+  }, [dataSet, hand])
 
   return (
     <div>
-      <div id="chartdiv" style={{ width: '350px', height: '300px' }}></div>
+      <div id={containerId}  style={{ width: '350px', height: '300px' }}></div>
     </div>
   )
 }

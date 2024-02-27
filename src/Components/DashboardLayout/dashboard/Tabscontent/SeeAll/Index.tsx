@@ -5,9 +5,8 @@ import styles from "./SeeAll.module.scss"
 import dynamic from 'next/dynamic'
 const AnimatedGaugeChart = dynamic(() => import('../../../../Common/SpeedMeter/AnimatedGaugeChart'), {
     ssr: false,
-    loading: () => <h1 className="act-textgradient--slide">Loading...</h1>,
-  })
 
+  })
 
 function SeeAllIndex() {
 
@@ -15,9 +14,9 @@ function SeeAllIndex() {
         {
             category: "Play",
             metrics: [
-                { name: "Revenue Size", value: "$365B" },
-                { name: "Employee Size", value: "5k" },
-                { name: "Time In Role", value: "15 yrs" }
+                { name: "Revenue Size", value: "$365B", dataSet: '100', containerId: "revenue" },
+                { name: "Employee Size", value: "5k",  containerId: "employee"},
+                { name: "Time In Role", value: "15 yrs", containerId: "Time"}
             ]
         },
         {
@@ -56,7 +55,7 @@ function SeeAllIndex() {
                                 <h6 className='fs-24 txt-blue-50 fw-semibold'>{metric.value}</h6>
                             </div>
                             <div className={styles['act-barchart-wrap']}>
-                                <AnimatedGaugeChart />
+                                <AnimatedGaugeChart containerId={metric.containerId}  />
                             </div>
                         </div>
                     ))}
