@@ -23,7 +23,7 @@ import { saveData } from '../../../pages/api/onboarding'
 const RightSideContent = ({ setIsVideoSmall }: any) => {
   const router = useRouter()
   const totalSteps = 32
-  const [currentStep, setCurrentStep] = React.useState(1)
+  const [currentStep, setCurrentStep] = React.useState(8)
   const [showError, setshowError] = useState<any>()
   const [alldata, setAllData] = useState<any>([])
   const [question, setQuestion] = useState({

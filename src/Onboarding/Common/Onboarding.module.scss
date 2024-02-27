@@ -322,12 +322,27 @@
 .web_chart {
   position: relative;
   width: fit-content;
+  min-height: 275px;
+  display: block;
+  margin: 0 auto;
+  &_web {
+    width: 170px;
+    height: 170px;
+    @include respond(medium) {
+      width: 225px;
+      height: 225px;
+    }
+  }
   &_option {
     position: absolute;
     right: 0;
-    width: 80px;
-    text-align: center;
+    width: 70px;
     font-size: 10px;
+    @include respond(medium) {
+      width: 85px;
+      font-size: 11px;
+    }
+    text-align: center;
   }
   &_center {
     position: absolute;
@@ -340,6 +355,10 @@
     top: 50%;
     left: 1%;
     transform-origin: center right;
-    translate: (0 -1% );
+    translate: (0 -1%);
+    width: 83px;
+    @include respond(medium) {
+      width: 110px;
+    }
   }
 }
