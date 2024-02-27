@@ -22,17 +22,29 @@ function SeeAllIndex() {
         {
             category: "Performance",
             metrics: [
+<<<<<<< Updated upstream
                 { name: "Revenue Growth", value: "--", containerId: "revenue growth" },
                 { name: "Profit Growth", value: "--", containerId: "profit growth" },
                 { name: "Value Growth", value: "--", containerId: "value revenue" }
+=======
+                { name: "Revenue Growth", value: "--" , containerId: ""},
+                { name: "Profit Growth", value: "--" , containerId: ""},
+                { name: "Value Growth", value: "--", containerId: ""}
+>>>>>>> Stashed changes
             ]
         },
         {
             category: "Pay",
             metrics: [
+<<<<<<< Updated upstream
                 { name: "PV Index", value: "45.5", containerId: "pv index" },
                 { name: "PM Index", value: "25", containerId: "pm index" },
                 { name: "MA Index", value: "87", containerId: "ma index" }
+=======
+                { name: "PV Index", value: "45.5", containerId: ""},
+                { name: "PM Index", value: "25", containerId: ""},
+                { name: "MA Index", value: "87",containerId: "" }
+>>>>>>> Stashed changes
             ]
         }
     ];
