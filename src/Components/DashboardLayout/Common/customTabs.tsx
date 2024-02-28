@@ -17,7 +17,7 @@ interface TabData {
 interface CustomTabsProps {
   tabsData: TabData[]
   onTabSelect: (index: number) => void
-  layout?: 'buttonTabs' | 'cardsVertical' | 'normal' | 'navLink'
+  layout?: 'buttonTabs' | 'horizontal' | 'normal' | 'navLink'
 }
 
 const CustomTabs: React.FC<CustomTabsProps> = ({
@@ -51,11 +51,13 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
         </div>
       ) : (
         <div
-          className={`${
-            layout === 'buttonTabs'
-              ? styles['act-buttonTabs-container']
-              : styles['act-cardtab-list']
-          }`}
+        className={`${
+          layout === 'buttonTabs'
+            ? styles['act-buttonTabs-container']
+            : layout === 'horizontal'
+            ? styles['act-cardtab-list-horizontal']
+            : styles['act-cardtab-list']
+        }`}
         >
           {tabsData.map((tab, index) => (
             <div
@@ -83,18 +85,19 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
                   )}
                 </button>
               ) : layout === 'horizontal' ? (
-                <>
-                  <h2>horizonatl</h2>
-                </>
+                    <CustomCard
+                      title={tab.title}
+                      description={tab.description || ''}
+                      cardType='insights'
+                    />
               ) : (
                 /* 'normal' layout option */
-                <div className="act-card-gradient">
                   <CustomCard
                     title={tab.title}
                     description={tab.description || ''}
                     number={tab.number || ''}
+                    cardType='dashboard'
                   />
-                </div>
               )}
             </div>
           ))}

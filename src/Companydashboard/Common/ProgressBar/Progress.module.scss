@@ -1,0 +1,68 @@
+@import '../../../styles/0-base/functions';
+
+$progressbar-gradient: linear-gradient(
+  90deg,
+  #3a7dff 0%,
+  #093386 100.02%
+) !important;
+
+.step {
+  flex: 0 0 auto;
+  line-height: 12px;
+  height: 12px;
+  min-width: 190px;
+  position: relative;
+  background-color: rgb(228, 228, 229);
+  text-indent: 0.5em;
+
+  &:after {
+    content: '';
+    position: absolute;
+    right: 100%;
+    margin-right: 0.4em;
+    width: 12px;
+    height: 12px;
+    border: 0px solid white;
+    z-index: 1;
+    transform: rotate(45deg);
+    border-bottom: 0;
+    border-left: 0;
+    box-shadow: 5px -5px 0 3px #fff;
+  }
+
+  &.active {
+    background: $progressbar-gradient;
+    height: 12px;
+
+    &:after {
+      height: 12px;
+      // box-shadow: 6px -6px 0 3px #80808000;
+    }
+  }
+}
+
+.heading {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  text-align: center;
+  font-size: 16px;
+  margin-top: 10px;
+  margin-left: 45px; // Adjust this value based on your design
+}
+
+// Media query for responsiveness
+@media only screen and (max-width: 767px) {
+  .progress-bar {
+    flex-direction: column; // Stack steps vertically on small screens
+  }
+
+  .step {
+    min-width: 100%; // Full width for each step on small screens
+    margin-bottom: 10px; // Add space between steps
+  }
+
+  .heading {
+    margin-left: 0; // Center the headings on small screens
+  }
+}

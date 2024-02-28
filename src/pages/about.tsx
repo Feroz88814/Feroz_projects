@@ -24,7 +24,10 @@ function about({ data, error }: any) {
         <Journey 
         heading={data?.hero.heading}  
         buttonText={data?.hero?.cta_text} 
-        buttonTexttwo={data?.hero?.cta_text_two} />
+        url={data?.hero?.cta_link}
+        buttonTexttwo={data?.hero?.cta_text_two}
+        urlTwo={data?.hero?.cta_link_two}
+        />
     </>
   )
 }

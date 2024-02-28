@@ -79,7 +79,8 @@ useEffect(() => {
     return (
         <div>
             <section className={styles.job_banner}>
-              <Container className='position-relative h-100'>
+            {/* className='position-relative h-100' */}
+              <Container>
                 <a href='#'><Image src={Logo} alt="logo" /></a>
 
                 <div className={styles.job_banner_txt}>
@@ -87,7 +88,7 @@ useEffect(() => {
                 </div>
 
                 {/* Text 2 */}
-                <div className={styles.job_banner_txt}>
+                <div className={`${styles.job_banner_txt} ${styles.snd_txt}`}>
                     <h1 ref={textRef2} className='h1'> Actualized will connect you to <br/> <span>opportunities that align<br/> with your preferences.</span></h1>
                 </div>
 
@@ -100,6 +101,7 @@ useEffect(() => {
                 </div>
 
               </Container>
+              
             </section>
         </div>
     )

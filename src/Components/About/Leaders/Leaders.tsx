@@ -4,15 +4,12 @@ import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
 import { Container } from 'react-bootstrap'
 import Image from 'next/image'
 import linkedin from '../../../../public/images/About/linkedin.svg'
-import styles from "./leaders.module.scss"
+import styles from './leaders.module.scss'
 
 gsap.registerPlugin(ScrollTrigger)
 
-function Leaders({teamcards, heading} : any) {
-
-
+function Leaders({ teamcards, heading }: any) {
   useEffect(() => {
-
     gsap.from('.gsp-main span', {
       y: 50,
       opacity: 0,
@@ -38,36 +35,47 @@ function Leaders({teamcards, heading} : any) {
         start: 'top 80%', // Adjust the start position as needed
       },
     })
-
   }, [])
 
   return (
     <section className={`${styles.leaders} act-section100 gsp-main`}>
-        <Container>
-            <h2 className='h2 txt-primary fw-medium mb-4 pb-md-0 pb-3 offset-xl-1 col-xl-6 gsap-blockhead' dangerouslySetInnerHTML={{ __html: heading }}/>
-            <div className={`${styles.leader_grid} gsp-team-wrap`}>
-                
-            {teamcards.map((teams : any , index : any ) => (
-                <div key={index} className={`${styles.leader_card} gsp-team`}>
-                    <div className={styles.bg_shape}>
-                        <Image className="w-100 h-auto" width={150} height={150} src={teams.image} alt="" />
-                    </div>
-                    <div className={`${styles.leader_card_body}`}>
-                      <div className='d-flex justify-content-between'>
-                        <div>
-                          <p className='fs-20 fw-medium'>{teams.title}</p>
-                          <p className={`${styles.leader_card_des} fs-16 fw-reg mt-1`}>{teams.designation}</p>
-                        </div>
-                        <div>
-                          <Image className="w-100 h-auto" src={linkedin} alt="" />
-                        </div>
-                      </div>
-                    </div>
+      <Container>
+        <h2
+          className="h2 txt-primary fw-medium mb-4 pb-md-0 pb-3 offset-xl-1 col-xl-6 gsap-blockhead"
+          dangerouslySetInnerHTML={{ __html: heading }}
+        />
+        <div className={`${styles.leader_grid} gsp-team-wrap`}>
+          {teamcards.map((teams: any, index: any) => (
+            <div key={index} className={`${styles.leader_card} gsp-team`}>
+              <div className={styles.bg_shape}>
+                <Image
+                  className="w-100 h-auto"
+                  width={150}
+                  height={150}
+                  src={teams.image}
+                  alt=""
+                  objectFit="cover"
+                />
+              </div>
+              <div className={`${styles.leader_card_body}`}>
+                <div>
+                  <div className={styles['leader-cardes-left']}>
+                    <p className="fs-20 fw-medium">{teams.title}</p>
+                    <Image
+                      className={`${styles['act-linkdinIcon']}`}
+                      src={linkedin}
+                      alt="Linkdin icon"
+                    />
+                  </div>
+                  <p className={`${styles.leader_card_des} fs-16 fw-reg mt-1`}>
+                    {teams.designation}
+                  </p>
                 </div>
-              ))}
-
+              </div>
             </div>
-        </Container>
+          ))}
+        </div>
+      </Container>
     </section>
   )
 }

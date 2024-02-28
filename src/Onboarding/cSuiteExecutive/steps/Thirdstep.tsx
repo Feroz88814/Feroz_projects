@@ -4,9 +4,10 @@ import StepComponent from '../../Common/StepComponent'
 import SpeedoMeter from '../../../Components/Common/SpeedMeter'
 import styles from '../../Common/Onboarding.module.scss'
 import RangeSlider from '../../../Components/Common/rangeInput'
+import { getRevenueComparisonData } from '../../../pages/api/onboardingSec'
 
 const ThirdStep = (props: any) => {
-  const { setIsVideoSmall, data, handleChangeQut } = props
+  const { setIsVideoSmall, data, handleChangeQut, alldata } = props
 
   const rcsliderOptions = data?.onboardingOption
 
@@ -14,13 +15,27 @@ const ThirdStep = (props: any) => {
     setIsVideoSmall(true)
   }, [])
 
-  const [selectedOption, setSelectedOption] = useState(rcsliderOptions[0].label)
+  const defaultValue = alldata[data.postID]?.answer as number
+  const defaultUnit = defaultValue > 1000000000 ? 'Bn' : 'Mn'
+  const silderDefault: any =
+    defaultUnit === 'Bn' ? defaultValue / 1000000000 : defaultValue / 1000000
+  const sliderValuedefault = isNaN(silderDefault)
+    ? rcsliderOptions[0].min
+    : silderDefault
+  const defaultOptions = rcsliderOptions.filter(
+    (va: any) => va.unit_for_min === defaultUnit,
+  )
+  const [selectedOption, setSelectedOption] = useState(
+    defaultOptions[0].label || rcsliderOptions[0].label,
+  )
 
-  const [selectedRange, setSelectedRange] = useState(rcsliderOptions[0])
+  const [selectedRange, setSelectedRange] = useState(
+    defaultOptions[0] || rcsliderOptions[0],
+  )
 
-  const [sliderValue, setSliderValue] = useState<any>(rcsliderOptions[0].min)
+  const [sliderValue, setSliderValue] = useState<any>(sliderValuedefault)
   const [activeUnit, setActiveUnit] = useState<any>(
-    rcsliderOptions[0].unit_for_min,
+    defaultOptions[0].unit_for_min || rcsliderOptions[0].unit_for_min,
   )
 
   const handleSliderChange = (value: any) => {
@@ -33,6 +48,11 @@ const ThirdStep = (props: any) => {
     setActiveUnit(option.unit_for_min)
     setSliderValue(option.min)
   }
+  const getSelectCompany: any = Object.entries(alldata).filter(
+    (k: any) => k[1].answer_type === 'cIndustry',
+  )?.[0][1]
+
+  const [silderData, setSliderData] = useState<any>(0)
 
   React.useEffect(() => {
     const convertValue =
@@ -41,10 +61,31 @@ const ThirdStep = (props: any) => {
       question_id: data?.postID || 2,
       answer_type: 'Crevenue',
       answer: Number(convertValue),
+      key_attribute: data?.keyAttr,
+      sec_data: sliderValue,
     }
     handleChangeQut(qutParam)
   }, [sliderValue])
 
+  React.useEffect(() => {
+    handleAfterChange(sliderValue)
+  }, [activeUnit])
+
+  const handleAfterChange = (value: any) => {
+    console.log(value, 'value')
+    const convertValue = value + (activeUnit === 'Mn' ? '000000' : '000000000')
+    const reqBody = {
+      industry: getSelectCompany?.answer,
+      revenue: Number(convertValue),
+    }
+    getRevenueComparisonData(reqBody)
+      .then((res: any) => {
+        setSliderData(res?.data as number)
+      })
+      .catch(() => {
+        setSliderData(null)
+      })
+  }
   return (
     <div className={`${styles.act_stepsgrid} act-rangesliderinfo`}>
       <div>
@@ -80,6 +121,7 @@ const ThirdStep = (props: any) => {
             max={selectedRange.max === '1' ? 1000 : parseInt(selectedRange.max)}
             value={sliderValue}
             onChange={handleSliderChange}
+            onChangeComplete={handleAfterChange}
             unit={selectedRange.unit_for_min}
           />
           <div className="d-flex justify-content-between mt-1">
@@ -99,7 +141,10 @@ const ThirdStep = (props: any) => {
         </div>
       </div>
       <div className="">
-        <SpeedoMeter />
+        <SpeedoMeter
+          dataSet={silderData}
+          title={`Size of your company by Revenue`}
+        />
       </div>
     </div>
   )

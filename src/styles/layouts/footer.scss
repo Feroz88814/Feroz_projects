@@ -1,0 +1,7 @@
+.act-Footermobile-div {
+    @include respond(mobile) {
+        display: flex;
+        justify-content: space-between;
+        padding-inline-end: rem(10px);
+    }
+}

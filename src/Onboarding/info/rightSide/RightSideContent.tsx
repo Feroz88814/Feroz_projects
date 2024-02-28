@@ -18,15 +18,47 @@ import ComingSoonWithInput from '../ComingSoonWithInput'
 import CapturedValues from '../CapturedValues'
 import SuccessMsgPage from '../SuccessMsgPage'
 import BackIcon from '../../../Components/Common/BackIcon'
+import { saveData } from '../../../pages/api/onboarding'
 
 const RightSideContent = ({ setIsVideoSmall }: any) => {
   const router = useRouter()
   const totalSteps = 32
-  const [currentStep, setCurrentStep] = React.useState(1)
+  const [currentStep, setCurrentStep] = React.useState(8)
+  const [showError, setshowError] = useState<any>()
+  const [alldata, setAllData] = useState<any>([])
+  const [question, setQuestion] = useState({
+    question_id: '',
+    answer_type: '',
+    answer: '',
+    key_attribute: '',
+    sec_data: '',
+  })
 
   const handleNextStep = () => {
-    if (currentStep < totalSteps) {
-      setCurrentStep(currentStep + 1)
+    if (
+      (question.answer &&
+        typeof question.answer !== 'object' &&
+        question.answer_type !== 'workedInindustry') ||
+      (question.answer &&
+        Array.isArray(question.answer) &&
+        question.answer.length > 0 &&
+        question.answer_type === 'workedInindustry')
+    ) {
+      const reqBody = {
+        ...question,
+      }
+      saveData(reqBody)
+        .then(() => {
+          if (currentStep < totalSteps) {
+            setCurrentStep(currentStep + 1)
+          } else {
+            // If on the last step, navigate to the registration page
+            router.push('/registration')
+          }
+        })
+        .catch((error) => console.log('error', error))
+    } else {
+      setshowError('This field is required')
     }
   }
   const handlePrevStep = () => {
@@ -36,7 +68,6 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
       router.back()
     }
   }
-
   const [data, setData] = React.useState<any[]>([])
 
   const [annualCashBonus, setAnnualCashBonus] = React.useState([
@@ -61,6 +92,24 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     { other: '' },
   ])
 
+  const handleChangeQut = (quesData: any) => {
+    const dataArrya = { ...alldata }
+    dataArrya[quesData.question_id] = quesData
+
+    if (
+      (quesData.answer &&
+        typeof quesData.answer !== 'object' &&
+        question.answer_type !== 'workedInindustry') ||
+      (question.answer &&
+        Array.isArray(question.answer) &&
+        question.answer.length > 0 &&
+        question.answer_type === 'workedInindustry')
+    ) {
+      setAllData(dataArrya)
+    }
+    setQuestion(quesData)
+    setshowError('')
+  }
   React.useEffect(() => {
     axios
       .post(base_url + '/csute-onboarding-eighty', {
@@ -102,6 +151,9 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
             data={data[0]}
             chartHeading="Revenue Growth in your industry group"
             setIsVideoSmall={setIsVideoSmall}
+            handleChangeQut={handleChangeQut}
+            answerType="revenueGrowth"
+            alldata={alldata}
           />
         </Step>
         <Step stepNumber={2} currentStep={currentStep}>
@@ -109,6 +161,9 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
             data={data[1]}
             chartHeading="Gross Margin % in your industry group"
             setIsVideoSmall={setIsVideoSmall}
+            handleChangeQut={handleChangeQut}
+            answerType="grossMargin"
+            alldata={alldata}
           />
         </Step>
         <Step stepNumber={3} currentStep={currentStep}>
@@ -116,6 +171,9 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
             data={data[2]}
             chartHeading="EPS Growth rate in your industry group"
             setIsVideoSmall={setIsVideoSmall}
+            handleChangeQut={handleChangeQut}
+            answerType="epsGrowth"
+            alldata={alldata}
           />
         </Step>
         <Step stepNumber={4} currentStep={currentStep}>
@@ -123,6 +181,9 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
             data={data[3]}
             chartHeading="TSR Growth rate in your industry group"
             setIsVideoSmall={setIsVideoSmall}
+            handleChangeQut={handleChangeQut}
+            answerType="tsrGrowth"
+            alldata={alldata}
           />
         </Step>
         <Step stepNumber={5} currentStep={currentStep}>
@@ -130,18 +191,27 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
             data={data[4]}
             chartHeading="Years of Experience"
             setIsVideoSmall={setIsVideoSmall}
+            handleChangeQut={handleChangeQut}
+            answerType="yearsExp"
+            alldata={alldata}
           />
         </Step>
         <Step stepNumber={6} currentStep={currentStep}>
           <IndustriesInCareer
             data={data[5]}
             setIsVideoSmall={setIsVideoSmall}
+            handleChangeQut={handleChangeQut}
+            answerType="workedInindustry"
+            alldata={alldata}
           />
         </Step>
         <Step stepNumber={7} currentStep={currentStep}>
           <EmployeesInCompany
             data={data[6]}
             setIsVideoSmall={setIsVideoSmall}
+            handleChangeQut={handleChangeQut}
+            answerType="employessInCompany"
+            alldata={alldata}
           />
         </Step>
         <Step stepNumber={8} currentStep={currentStep}>
@@ -257,6 +327,11 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
       <Step stepNumber={32} currentStep={currentStep}>
         <SuccessMsgPage setIsVideoSmall={setIsVideoSmall} />
       </Step>
+      {showError && (
+        <div style={{ color: 'red', marginTop: '-2rem' }}>
+          <div>{showError}</div>
+        </div>
+      )}
 
       <div className={styles.act_stepsFooter}>
         <div className="d-flex gap-3 gap-md-4">

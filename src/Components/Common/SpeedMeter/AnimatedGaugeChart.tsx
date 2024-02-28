@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import * as am4core from '@amcharts/amcharts4/core'
 import * as am4charts from '@amcharts/amcharts4/charts'
 import am4themes_animated from '@amcharts/amcharts4/themes/animated'
@@ -10,14 +10,16 @@ import '@amcharts/amcharts4/themes/animated'
 
 am4core.useTheme(am4themes_animated)
 
-const AnimatedGaugeChart: React.FC = () => {
+function AnimatedGaugeChart({ dataSet, containerId }: any) {
+  const [hand, setHand] = useState<any>(null)
+
   useEffect(() => {
-    let chart = am4core.create('chartdiv', am4charts.GaugeChart)
+    let chart: any = am4core.create(containerId, am4charts.GaugeChart)
     chart.logo.__disabled = true
     let axis = chart.xAxes.push(
       new am4charts.ValueAxis<am4charts.AxisRendererCircular>(),
     )
-    
+
     axis.min = 0
     axis.max = 100
     axis.strictMinMax = true
@@ -66,16 +68,17 @@ const AnimatedGaugeChart: React.FC = () => {
     range1.axisFill.fillOpacity = 1
     range1.axisFill.fill = am4core.color('#E4E4E5')
     // Add hand
-    let hand = chart.hands.push(new am4charts.ClockHand())
+    let hand: any = chart.hands.push(new am4charts.ClockHand())
     hand.value = 0
     // hand.pin.disabled = true;
     hand.fill = am4core.color('#FF5B5A')
     hand.stroke = am4core.color('#FF5B5A')
     hand.innerRadius = am4core.percent(3)
     hand.radius = am4core.percent(80)
+    setHand(hand)
     // hand.startWidth = 15;
 
-    hand.events.on('propertychanged', function (ev) {
+    hand.events.on('propertychanged', function (ev: any) {
       const newValue = ev.target.value
       range0.animate(
         { property: 'endValue', to: newValue },
@@ -90,9 +93,9 @@ const AnimatedGaugeChart: React.FC = () => {
       axis2.invalidate()
     })
 
-    const interval = setInterval(() => {
-      hand.showValue(Math.random() * 100, 100)
-    }, 2000)
+    // const interval = setInterval(() => {
+    //   hand.showValue(Math.random() * 100, 100)
+    // }, 2000)
 
     var label0 = chart.radarContainer.createChild(am4core.Label)
     label0.isMeasured = false
@@ -135,12 +138,26 @@ const AnimatedGaugeChart: React.FC = () => {
     )
 
     return () => {
-      clearInterval(interval)
+      //clearInterval(interval)
       chart.dispose()
     }
-  }, []) // Empty dependency array ensures this effect runs once when the component mounts
+  }, [dataSet, containerId])
 
-  return <div id="chartdiv" style={{ width: '350px', height: '300px' }}></div>
+  useEffect(() => {
+    if (hand) {
+      if (dataSet > 0 || dataSet !== undefined) {
+        hand.showValue(dataSet, 1000)
+      } else {
+        hand.showValue(Math.random() * 100, 100)
+      }
+    }
+  }, [dataSet, hand])
+
+  return (
+    <div>
+      <div id={containerId} style={{ width: '350px', height: '300px' }}></div>
+    </div>
+  )
 }
 
 export default AnimatedGaugeChart

@@ -32,7 +32,7 @@ const Content1 = () => {
         {activeTab === 0 && (
           <>
              <HeadingComponent title="Your tenure compared to your peers" chartTitle={true} />
-             <AnimatedGaugeChart />
+             <AnimatedGaugeChart containerId="playguage3"  />
           </>
         )}
         {activeTab === 1 && (

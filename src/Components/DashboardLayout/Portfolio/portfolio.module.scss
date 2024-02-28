@@ -1,0 +1,21 @@
+@import "../../../styles/0-base/functions";
+@import "../../../styles/utilities/text";
+$gap-inline: 25px;
+
+.act-portfolio-container {
+    display: grid;
+    gap: $gap-inline;
+    padding-inline: 2.5rem;
+    padding-block: 2.5rem;
+}
+
+.act-panelheading {
+    font-size: rem(28px);
+    line-height: 140%;
+}
+
+.act-grid2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $gap-inline;
+}

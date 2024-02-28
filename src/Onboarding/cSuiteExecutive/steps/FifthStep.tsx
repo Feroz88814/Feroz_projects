@@ -4,12 +4,15 @@ import SpeedoMeter from '../../../Components/Common/SpeedMeter'
 import styles from '../../Common/Onboarding.module.scss'
 import RangeSlider from '../../../Components/Common/rangeInput'
 
-const Step4 = ({ data, handleChangeQut }: any) => {
+const Step4 = ({ data, handleChangeQut, alldata }: any) => {
   const rcsliderOptions = data?.onboardingOption
 
   const rcOption = rcsliderOptions[0]
+  const defaultValue = alldata[data.postID]?.answer as number
 
-  const [sliderValue, setSliderValue] = useState<any>(rcOption.min)
+  const [sliderValue, setSliderValue] = useState<any>(
+    defaultValue || rcOption.min,
+  )
 
   const handleSliderChange = (value: any) => {
     setSliderValue(value)
@@ -19,9 +22,17 @@ const Step4 = ({ data, handleChangeQut }: any) => {
       question_id: data?.postID || 2,
       answer_type: 'cNoofyears',
       answer: sliderValue,
+      key_attribute: data?.keyAttr,
+      sec_data: Number(sliderValue),
     }
     handleChangeQut(qutParam)
   }, [sliderValue])
+
+  const [silderData, setSliderData] = useState()
+  const handleAfterChange = () => {
+    setSliderData(sliderValue)
+  }
+
   return (
     <div className={`${styles.act_stepsgrid} `}>
       <div>
@@ -32,6 +43,7 @@ const Step4 = ({ data, handleChangeQut }: any) => {
             max={parseInt(rcOption.max)}
             value={sliderValue}
             onChange={handleSliderChange}
+            onChangeComplete={handleAfterChange}
             unit={rcOption.unit_for_min + 's'}
           />
 
@@ -52,7 +64,7 @@ const Step4 = ({ data, handleChangeQut }: any) => {
         </div>
       </div>
       <div className="">
-        <SpeedoMeter />
+        <SpeedoMeter dataSet={silderData} />
       </div>
     </div>
   )

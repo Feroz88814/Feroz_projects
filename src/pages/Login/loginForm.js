@@ -79,14 +79,14 @@ const LoginForm = () => {
             </div>
           </div>
         </div>
-        <div className={`${styles['act-btngroup']}`}>
+        <div className={`${styles['act-btngroup']} flex-column flex-lg-row`}>
           <button
             className={`act-btn act-btn-primary ${styles['act-btnsm']}`}
             type="submit"
           >
             Login
           </button>
-          <button className="act-btn act-border-pri-info bg-transparent">
+          <button className={`act-btn act-border-pri-info bg-transparent ${styles.forgot}`}>
             Forgot Password
           </button>
         </div>

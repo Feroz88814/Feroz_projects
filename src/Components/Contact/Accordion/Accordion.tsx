@@ -1,6 +1,6 @@
 import React from 'react'
 import styles from './Accordion.module.scss'
-import { Container } from 'react-bootstrap'
+import {  Container } from 'react-bootstrap'
 import Accordion from 'react-bootstrap/Accordion'
 
 function Accordion1({ heading, faqaccordian }: any) {
@@ -9,7 +9,7 @@ function Accordion1({ heading, faqaccordian }: any) {
         <section className={`${styles.accordions} act-section100`}>
           <Container className={styles.conatct_container}>
             <h2 className='h2 mb-4 pb-3'>{heading}</h2>
-            <Accordion defaultActiveKey="0" className={styles.accordion_ques}>
+            <Accordion  className={styles.accordion_ques}>
               {faqaccordian && Array.isArray(faqaccordian) && faqaccordian.map((item: any, index: any) => (
                 <Accordion.Item key={index} eventKey={index.toString()} className={styles.accordion_item}>
                   <Accordion.Header>{item.title}</Accordion.Header>

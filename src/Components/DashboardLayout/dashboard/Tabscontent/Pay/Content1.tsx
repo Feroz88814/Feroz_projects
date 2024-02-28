@@ -33,7 +33,7 @@ const Content1 = () => {
         {activeTab === 0 && (
           <>
              <HeadingComponent title="Size of your company by Revenue" chartTitle={true} />
-             <AnimatedGaugeChart />
+             <AnimatedGaugeChart containerId="playguage" />
           </>
         )}
         {activeTab === 1 && (

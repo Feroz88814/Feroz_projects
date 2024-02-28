@@ -16,7 +16,7 @@ const Datafetch = (parameter: string) => {
         setData(response.data.data)
       } catch (err: any) {
         setError(err.message)
-        
+
         alert('something went wrong')
       }
     }

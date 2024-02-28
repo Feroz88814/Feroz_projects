@@ -9,10 +9,10 @@
         display: grid;
         gap: 20px;
     }
-    &-content {
-        border: 1px solid var(--tab-border-color);
-        border-radius: var(--bs-brrd-12);
-        padding: 1.4rem 1.2rem;
+    &-list-horizontal {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
     }
 }
 

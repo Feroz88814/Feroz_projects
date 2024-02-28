@@ -4,10 +4,14 @@
     padding-inline: 1rem;
     padding-block: 1.4rem;
     border-radius: var(--bs-brrd-12);
-    display: flex;
     gap: rem(40px);
     background: var(--white);
-    align-items: center;
+    height: 100%;
+    
+    &_inline {
+        display: flex;
+        align-items: center;
+    }
 
     &_des {
         @extend .fs-14;
@@ -19,4 +23,10 @@
         line-height: 140%;
         color: var(--primary-blue-700);
     }
+}
+
+.act_recCard-title {
+    font-size: rem(22px) !important;
+    line-height: 140%;
+    letter-spacing: var(--spacing1);
 }

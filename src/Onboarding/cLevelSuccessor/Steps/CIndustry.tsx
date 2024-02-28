@@ -4,15 +4,23 @@ import StepComponent from '../../Common/StepComponent'
 import { CustomDropdown } from '../../../Components/customDropdown'
 
 const CIndustry = (props: any) => {
-  const { setIsVideoSmall, data, handleChangeQut } = props
-
-  React.useEffect(() => {
-    setIsVideoSmall(false)
-  }, [])
+  const { setIsVideoSmall, data, handleChangeQut, alldata } = props
 
   const options = data?.onboardingOption[0]?.onboading_dropdown?.map(
-    (el: any) => ({ value: el.items, label: el.items }),
+    (el: any) => ({
+      value: el.items.replaceAll(',', '').replaceAll(' ', '_'),
+      label: el.items,
+    }),
   )
+  const defaultValues = options?.filter(
+    (va: any) => va.value === alldata[data?.postID]?.answer,
+  )
+  React.useEffect(() => {
+    if (defaultValues?.length) {
+      setIndustry(defaultValues)
+    }
+    setIsVideoSmall(false)
+  }, [])
 
   const [industry, setIndustry] = React.useState<any>()
   React.useEffect(() => {
@@ -20,6 +28,8 @@ const CIndustry = (props: any) => {
       question_id: data?.postID || 1,
       answer_type: 'cLIndustry',
       answer: industry?.[0]?.value,
+      key_attribute: data?.keyAttr,
+      sec_data: '',
     }
     handleChangeQut(qutParam)
   }, [industry])

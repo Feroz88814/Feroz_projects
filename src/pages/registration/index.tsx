@@ -13,6 +13,7 @@ import Leftvideo from '../../Onboarding/Common/leftVideo'
 import Link from 'next/link'
 import StepComponent from '../../Onboarding/Common/StepComponent'
 import { registerAccount, verifyOTP, resendOTP } from '../api/onboarding'
+import BackIcon from '../../Components/Common/BackIcon'
 
 interface RegistrationFormValues {
   otp: any
@@ -21,6 +22,8 @@ interface RegistrationFormValues {
 
 const Registration = () => {
   const router = useRouter()
+  const tempUserId = router?.query?.uId
+  const alldata = router.query.data ? JSON.parse(router.query.data as any) : ''
   const [currentStep, setCurrentStep] = useState(1)
   const [submittedEmail, setSubmittedEmail] = useState('')
   const [userToken, setUserToken] = useState(null)
@@ -153,27 +156,27 @@ const Registration = () => {
       }
     })
   }
+  const handlePrevStep = () => {
+    if (currentStep > 1) {
+      setCurrentStep(currentStep - 1)
+    } else {
+      //router.push('/onboarding')
+      router.push(
+        {
+          pathname: `/onboarding`,
+          query: { tempId: tempUserId, data: JSON.stringify(alldata) },
+        },
+        `/onboarding`,
+      )
+    }
+  }
 
   return (
     <div className={styles.act_gridsplit}>
       <Leftvideo />
       <div className={`${styles.act_onboardContent} onboardContentbetween`}>
-        <div className={styles.act_backBtn}>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-          >
-            <path
-              d="M20 12H4M4 12L10 18M4 12L10 6"
-              stroke="#717176"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+        <div className={styles.act_backBtn} onClick={handlePrevStep}>
+          <BackIcon />
         </div>
         {/* Main content */}
         <Formik

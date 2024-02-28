@@ -56,7 +56,7 @@ const ActualizedDashboard = (props: any) => {
     <section className={`${styles.main} text-center act-section100`}>
       <Container className="gsp-heading31">
         <Row>
-          <h2 className="h2 fw-medium txt-primary txt">{heading}</h2>
+          <h2 className="h2 fw-medium txt-primary txt mw-75 mx-auto">{heading}</h2>
           <p className="fs-20 txt-primary act-lettrspace1 txt">{subText}</p>
         </Row>
         <Tabs className="actualize_tabs txt">

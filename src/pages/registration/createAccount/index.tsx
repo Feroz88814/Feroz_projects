@@ -6,6 +6,7 @@ import styles from '../../../Onboarding/Common/Onboarding.module.scss'
 import Leftvideo from '../../../Onboarding/Common/leftVideo'
 import StepComponent from '../../../Onboarding/Common/StepComponent'
 import Link from 'next/link'
+import { createAccount } from '../../api/onboarding'
 
 const CreateAccountSchema = Yup.object().shape({
   fullName: Yup.string().required('Full Name is required'),
@@ -27,9 +28,18 @@ const CreateAccount = () => {
 
   const handleSubmit = (values: any) => {
     // Handle submission logic
-    console.log('Submitted:', values)
+    createAccount({
+      full_name: values.fullName,
+      company_name: values.company,
+    }).then((res: any) => {
+      if (res.data.success) {
+        router.push('/registration/allSet')
+      } else {
+        alert(`Error: ${res?.data?.message}`)
+      }
+    })
     // You can add your navigation logic here
-    router.push('/registration/allSet')
+    // router.push('/registration/allSet')
   }
 
   return (
@@ -44,73 +54,73 @@ const CreateAccount = () => {
         validationSchema={CreateAccountSchema}
         onSubmit={handleSubmit}
       >
-          <Form>
-            <div
-              className={`${styles.act_onboardContent} onboardContentbetween h-100`}
-            >
-              <div className='act-createaccount__body pt-md-5'>
-                <StepComponent
-                  heading="Let's create your account"
-                  description="Share your name and the name of your company"
+        <Form>
+          <div
+            className={`${styles.act_onboardContent} onboardContentbetween h-100`}
+          >
+            <div className="act-createaccount__body pt-md-5">
+              <StepComponent
+                heading="Let's create your account"
+                description="Share your name and the name of your company"
+              />
+              {/* Full Name field */}
+              <div className="form-floating form-group act-bgtransparent my-3 act-inpumax500">
+                <Field
+                  type="text"
+                  name="fullName"
+                  className="form-control pl-0"
+                  placeholder=" "
                 />
-                {/* Full Name field */}
-                <div className="form-floating form-group act-bgtransparent my-3 act-inpumax500">
-                  <Field
-                    type="text"
-                    name="fullName"
-                    className="form-control pl-0"
-                    placeholder=" "
-                  />
-                  <label htmlFor="fullName" className="form-label fs-20">
-                    Full Name
-                  </label>
-                  <ErrorMessage
-                    name="fullName"
-                    component="div"
-                    className="error"
-                  />
-                </div>
-
-                {/* Company field */}
-                <div className="form-floating form-group act-bgtransparent my-3 act-inpumax500">
-                  <Field
-                    type="text"
-                    name="company"
-                    className="form-control pl-0"
-                    placeholder=" "
-                  />
-                  <label htmlFor="company" className="form-label fs-20">
-                    Company
-                  </label>
-                  <ErrorMessage
-                    name="company"
-                    component="div"
-                    className="error"
-                  />
-                </div>
+                <label htmlFor="fullName" className="form-label fs-20">
+                  Full Name
+                </label>
+                <ErrorMessage
+                  name="fullName"
+                  component="div"
+                  className="error"
+                />
               </div>
 
-              {/* Footer content */}
-              <div className={`${styles.act_stepsFooter} justify-content-end`}>
-                <button
-                  type="submit"
-                  className={`${styles.act_stepNext} act-btn act-btn-primary fs-16 mt-0`}
-                >
-                  Continue
-                </button>
-                <p className="fs-18">
-                  Not sure how Actualized works?{' '}
-                  <Link
-                    className="act-link act-link--pri text-capitalize"
-                    href={'/'}
-                  >
-                    {' '}
-                    Explore here
-                  </Link>
-                </p>
+              {/* Company field */}
+              <div className="form-floating form-group act-bgtransparent my-3 act-inpumax500">
+                <Field
+                  type="text"
+                  name="company"
+                  className="form-control pl-0"
+                  placeholder=" "
+                />
+                <label htmlFor="company" className="form-label fs-20">
+                  Company
+                </label>
+                <ErrorMessage
+                  name="company"
+                  component="div"
+                  className="error"
+                />
               </div>
             </div>
-          </Form>
+
+            {/* Footer content */}
+            <div className={`${styles.act_stepsFooter} justify-content-end`}>
+              <button
+                type="submit"
+                className={`${styles.act_stepNext} act-btn act-btn-primary fs-16 mt-0`}
+              >
+                Continue
+              </button>
+              <p className="fs-18">
+                Not sure how Actualized works?{' '}
+                <Link
+                  className="act-link act-link--pri text-capitalize"
+                  href={'/'}
+                >
+                  {' '}
+                  Explore here
+                </Link>
+              </p>
+            </div>
+          </div>
+        </Form>
       </Formik>
     </div>
   )

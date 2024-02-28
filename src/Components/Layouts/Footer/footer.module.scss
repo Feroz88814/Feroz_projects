@@ -20,12 +20,16 @@
     // main footer grid divide
     &__grid {
         border-bottom: 1px solid rgba($color: #fff, $alpha: .2);
-        padding-bottom: rem(28px);
+        padding-bottom: rem(50px);
         margin-bottom: rem(28px);
         display: grid;
         gap: 40px;
         
         @include respond(small) {
+            grid-template-columns: minmax(0, 253px) 2fr;
+            gap: 30px;
+        }
+        @include respond(medium) {
             grid-template-columns: minmax(0, 253px) 2fr;
             gap: 70px;
         }
@@ -53,11 +57,20 @@
         display: grid;
         gap: 40px;
         @include respond(small) {
+            grid-template-columns: 1.5fr 1fr;
+            gap: 20px;
+        }
+        @include respond(medium) {
             grid-template-columns: 1.8fr 1fr 1fr;
+            gap: 60px;
         }
         @media (min-width: 1200px) {
             gap: 70px;
         }
+    }
+    a{
+        text-decoration: none;
+        color: inherit;
     }
 }
 

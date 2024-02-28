@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@amcharts/amcharts4": "^4.10.38",
+    "@amcharts/amcharts4-geodata": "^4.1.28",
     "@babel/register": "^7.23.7",
     "@types/eslint": "^8.56.0",
     "@types/gsap": "^3.0.0",

@@ -46,7 +46,7 @@ const PlayContent = () => {
     <div className={`${styles['act-tabs-grid']}`}>
       <CustomTabs tabsData={tabsData} onTabSelect={handleTabSelect} />
       {/* tabs cntent */}
-      <div className={`${styles['act-cardtab-content']}`}>
+      <div className={`${styles['act-cardtab-content']} act-border-rec`}>
        {TabContentComponent && <TabContentComponent />}
       </div>
     </div>

@@ -1,4 +1,6 @@
 @import '../../styles/utilities/utilities';
+@import '../../styles/0-base/functions';
+
 .portfolio {
   margin-top: 140px;
   margin-bottom: 140px;
@@ -38,6 +40,15 @@
     @media (max-width: 767px) {
       // margin-bottom: 80px;
       padding: 80px 0;
+    }
+  }
+}
+
+.mobiletext_block {
+  @include respond(mobile) {
+    line-height: 140%;
+    span {
+      display: block;
     }
   }
 }

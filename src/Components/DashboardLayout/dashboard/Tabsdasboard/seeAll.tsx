@@ -1,8 +1,11 @@
 import React from 'react'
+import Index from '../Tabscontent/SeeAll/Index'
 
 const SeeAll = () => {
   return (
-    <div>Play</div>
+    <div>
+     <Index />
+    </div>
   )
 }
 export default SeeAll;

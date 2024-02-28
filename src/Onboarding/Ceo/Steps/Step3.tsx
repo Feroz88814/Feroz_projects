@@ -5,14 +5,18 @@ import styles from '../../Common/Onboarding.module.scss'
 import RangeSlider from '../../../Components/Common/rangeInput'
 import { formatNumber } from '../../../Components/Common/Methods'
 
-const Step3 = ({ data, handleChangeQut }: any) => {
+const Step3 = ({ data, handleChangeQut, alldata }: any) => {
   const rcsliderOptions = data?.onboardingOption
 
+  const defaultValue = alldata[data.postID]?.answer as number
+  // const defaultOptions = rcsliderOptions.filter(
+  //   (va: any) => va.max < defaultValue,
+  // )
   const [selectedOption, setSelectedOption] = useState(rcsliderOptions[0].label)
 
   const [selectedRange, setSelectedRange] = useState(rcsliderOptions[0])
   const [sliderValue, setSliderValue] = useState<any>(
-    Number(rcsliderOptions[0].min),
+    defaultValue || Number(rcsliderOptions[0].min),
   )
 
   const handleSliderChange = (value: number | number[]) => {
@@ -27,12 +31,18 @@ const Step3 = ({ data, handleChangeQut }: any) => {
   React.useEffect(() => {
     const qutParam = {
       question_id: data?.postID || 4,
-      answer_type: 'noofyears',
+      answer_type: 'employees',
       answer: sliderValue,
+      key_attribute: data?.keyAttr,
+      sec_data: sliderValue,
     }
     handleChangeQut(qutParam)
   }, [sliderValue])
 
+  const [silderData, setSliderData] = useState()
+  const handleAfterChange = () => {
+    setSliderData(sliderValue)
+  }
   return (
     <div className={`${styles.act_stepsgrid} `}>
       <div>
@@ -67,6 +77,7 @@ const Step3 = ({ data, handleChangeQut }: any) => {
             max={parseInt(selectedRange.max)}
             value={sliderValue}
             onChange={handleSliderChange}
+            onChangeComplete={handleAfterChange}
             unit=""
           />
 
@@ -88,7 +99,10 @@ const Step3 = ({ data, handleChangeQut }: any) => {
         </div>
       </div>
       <div className="">
-        <SpeedoMeter />
+        <SpeedoMeter
+          dataSet={silderData}
+          title={`Size of your company by Employees`}
+        />
       </div>
     </div>
   )
