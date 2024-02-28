@@ -15,7 +15,10 @@ const IndustriesInCareer = ({
   }, [setIsVideoSmall])
 
   const options = data?.onboardingOption[0]?.onboading_dropdown?.map(
-    (el: any) => ({ value: el.items, label: el.items }),
+    (el: any) => ({
+      value: el.items.replaceAll(',', '').replaceAll(' ', '_'),
+      label: el.items,
+    }),
   )
   const defaultValue = alldata[data?.postID]?.answer || []
   const defaultSelected = options?.filter(

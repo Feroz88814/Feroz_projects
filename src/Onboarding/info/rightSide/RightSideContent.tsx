@@ -23,7 +23,7 @@ import { saveData } from '../../../pages/api/onboarding'
 const RightSideContent = ({ setIsVideoSmall }: any) => {
   const router = useRouter()
   const totalSteps = 32
-  const [currentStep, setCurrentStep] = React.useState(8)
+  const [currentStep, setCurrentStep] = React.useState(1)
   const [showError, setshowError] = useState<any>()
   const [alldata, setAllData] = useState<any>([])
   const [question, setQuestion] = useState({
@@ -36,11 +36,9 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
 
   const handleNextStep = () => {
     if (
-      (question.answer &&
-        typeof question.answer !== 'object' &&
+      (typeof question.answer !== 'object' &&
         question.answer_type !== 'workedInindustry') ||
-      (question.answer &&
-        Array.isArray(question.answer) &&
+      (Array.isArray(question.answer) &&
         question.answer.length > 0 &&
         question.answer_type === 'workedInindustry')
     ) {
@@ -100,16 +98,17 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
       (quesData.answer &&
         typeof quesData.answer !== 'object' &&
         question.answer_type !== 'workedInindustry') ||
-      (question.answer &&
+      (quesData.answer &&
         Array.isArray(question.answer) &&
-        question.answer.length > 0 &&
-        question.answer_type === 'workedInindustry')
+        quesData.answer.length > 0 &&
+        quesData.answer_type === 'workedInindustry')
     ) {
       setAllData(dataArrya)
     }
     setQuestion(quesData)
     setshowError('')
   }
+  console.log(question, 'quesData')
   React.useEffect(() => {
     axios
       .post(base_url + '/csute-onboarding-eighty', {
@@ -120,7 +119,6 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
   }, [])
 
   const skippablePages = [21, 22, 24, 25, 26, 27, 28, 29, 30]
-
   return (
     <div
       className={`${styles.act_onboardContent}
@@ -215,7 +213,12 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
           />
         </Step>
         <Step stepNumber={8} currentStep={currentStep}>
-          <TopAcheivements data={data[7]} />
+          <TopAcheivements
+            data={data[7]}
+            handleChangeQut={handleChangeQut}
+            answerType="topAcheivement"
+            alldata={alldata}
+          />
         </Step>
         <Step stepNumber={9} currentStep={currentStep}>
           <ComingSoonScreenSlider data={data[8]} />

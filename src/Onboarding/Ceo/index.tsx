@@ -51,7 +51,11 @@ const CEOPage = (props: VideoTypeProps) => {
             router.push(
               {
                 pathname: `/registration`,
-                query: { uId: tempUserId, data: JSON.stringify(alldata) },
+                query: {
+                  uId: tempUserId,
+                  data: JSON.stringify(alldata),
+                  userType: 'CEO',
+                },
               },
               `/registration`,
             )

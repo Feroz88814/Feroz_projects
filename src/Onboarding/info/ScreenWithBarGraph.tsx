@@ -26,7 +26,6 @@ const ScreenWithBarGraph = ({
   React.useEffect(() => {
     setIsVideoSmall(true)
   }, [setIsVideoSmall])
-
   React.useEffect(() => {
     const qutParam = {
       question_id: data?.postID || 1,
