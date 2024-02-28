@@ -8,8 +8,6 @@ import { useRouter } from 'next/router'
 const AllSet = () => {
   const router = useRouter()
   const userType = router?.query?.userType
-  console.log(userType, 'ALlset')
-  console.log(`/onboarding/${userType}/info`, 'URL')
   useEffect(() => {
     const body = document.body
     if (body) {
