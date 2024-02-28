@@ -1,22 +1,15 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import Leftvideo from '../../../Onboarding/Common/leftVideo'
 import styles from '../../../Onboarding/Common/Onboarding.module.scss'
 import StepComponent from '../../../Onboarding/Common/StepComponent'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
+import { useRemoveBodyBorder } from '../../../Components/Common/Methods'
 
 const AllSet = () => {
   const router = useRouter()
   const userType = router?.query?.userType
-  useEffect(() => {
-    const body = document.body
-    if (body) {
-      body.classList.add('removeframeborder')
-      return () => {
-        body.classList.remove('removeframeborder')
-      }
-    }
-  }, [])
+  useRemoveBodyBorder()
   const handleSubmit = () => {
     router.push(`/onboarding/${userType}/info`)
     return
