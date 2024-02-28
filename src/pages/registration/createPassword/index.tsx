@@ -20,6 +20,7 @@ const CreatePassword = () => {
   const [showPassword, setShowPassword] = useState(false)
   const router = useRouter()
   const emailId = router?.query?.email
+  const userType = router?.query?.userType
   useEffect(() => {
     const body = document.body
     if (body) {
@@ -28,6 +29,9 @@ const CreatePassword = () => {
         body.classList.remove('removeframeborder')
       }
     }
+    // if (!emailId && !userType) {
+    //   router.push('/onboarding')
+    // }
   }, [])
 
   const togglePasswordVisibility = () => {
@@ -69,6 +73,14 @@ const CreatePassword = () => {
 
   const handleSubmit = (values: FormValues) => {
     console.log('Submitted:', values)
+    router.push(
+      {
+        pathname: `/registration/createAccount`,
+        query: { userType: userType },
+      },
+      `/registration/createAccount`,
+    )
+    return
     const reqBody = {
       email: emailId,
       password: values.password,
@@ -76,7 +88,14 @@ const CreatePassword = () => {
     createPassword(reqBody)
       .then((res: any) => {
         if (res.data.success) {
-          router.push('/registration/createAccount')
+          //router.push('/registration/createAccount')
+          router.push(
+            {
+              pathname: `/registration/createAccount`,
+              query: { userType: userType },
+            },
+            `/registration/createAccount`,
+          )
         } else {
           alert(`Error: ${res?.data?.message}`)
         }

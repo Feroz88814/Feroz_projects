@@ -42,9 +42,9 @@ const Registration = () => {
   const inputRefs = useRef<(HTMLInputElement | null)[]>([])
 
   React.useEffect(() => {
-    if (!router.query.data && !router?.query?.uId && !router?.query?.userType) {
-      router.push('/onboarding')
-    }
+    // if (!router.query.data && !router?.query?.uId && !router?.query?.userType) {
+    //   router.push('/onboarding')
+    // }
     inputRefs.current[0]?.focus()
   }, [])
   const onPaste = (e: React.ClipboardEvent, index: number) => {
@@ -133,13 +133,28 @@ const Registration = () => {
       })
     } else if (currentStep === 2) {
       const otpValues = arrayValue
+      router.push(
+        {
+          pathname: `/registration/createPassword`,
+          query: { email: submittedEmail, userType: userType },
+        },
+        `/registration/createPassword`,
+      )
+      return
       verifyOTP({ token: userToken, otp: otpValues.join('') }).then(
         (res: any) => {
           if (res?.data?.success) {
-            router.push({
-              pathname: `/registration/createPassword`,
-              query: { email: submittedEmail },
-            })
+            // router.push({
+            //   pathname: `/registration/createPassword`,
+            //   query: { email: submittedEmail },
+            // })
+            router.push(
+              {
+                pathname: `/registration/createPassword`,
+                query: { email: submittedEmail, userType: userType },
+              },
+              `/registration/createPassword`,
+            )
           } else {
             alert(`Error: ${res?.data?.message}`)
           }

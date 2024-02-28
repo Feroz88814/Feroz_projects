@@ -15,7 +15,8 @@ const CreateAccountSchema = Yup.object().shape({
 
 const CreateAccount = () => {
   const router = useRouter()
-
+  const userType = router?.query?.userType
+  console.log(userType, 'CreateAccount')
   useEffect(() => {
     const body = document.body
     if (body) {
@@ -24,16 +25,33 @@ const CreateAccount = () => {
         body.classList.remove('removeframeborder')
       }
     }
+    // if (!userType) {
+    //   router.push('/onboarding')
+    // }
   }, [])
 
   const handleSubmit = (values: any) => {
     // Handle submission logic
+    router.push(
+      {
+        pathname: `/registration/allSet`,
+        query: { userType: userType },
+      },
+      `/registration/allSet`,
+    )
+    return
     createAccount({
       full_name: values.fullName,
       company_name: values.company,
     }).then((res: any) => {
       if (res.data.success) {
-        router.push('/registration/allSet')
+        router.push(
+          {
+            pathname: `/registration/allSet`,
+            query: { userType: userType },
+          },
+          `/registration/allSet`,
+        )
       } else {
         alert(`Error: ${res?.data?.message}`)
       }
