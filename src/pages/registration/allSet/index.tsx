@@ -1,19 +1,12 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import Leftvideo from '../../../Onboarding/Common/leftVideo'
 import styles from '../../../Onboarding/Common/Onboarding.module.scss'
 import StepComponent from '../../../Onboarding/Common/StepComponent'
 import Link from 'next/link'
+import { useRemoveBodyBorder } from '../../../Components/Common/Methods'
 
 const AllSet = () => {
-  useEffect(() => {
-    const body = document.body
-    if (body) {
-      body.classList.add('removeframeborder')
-      return () => {
-        body.classList.remove('removeframeborder')
-      }
-    }
-  }, [])
+ useRemoveBodyBorder()
   return (
     <div className={`${styles.act_gridsplit}`}>
       <Leftvideo />

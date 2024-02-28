@@ -138,7 +138,7 @@ const Registration = () => {
           if (res?.data?.success) {
             router.push({
               pathname: `/registration/createPassword`,
-              query: { email: submittedEmail },
+              query: { email: submittedEmail, },
             })
           } else {
             alert(`Error: ${res?.data?.message}`)
