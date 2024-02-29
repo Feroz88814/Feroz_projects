@@ -9,10 +9,15 @@ import { useRemoveBodyBorder } from '../../../Components/Common/Methods'
 const AllSet = () => {
   const router = useRouter()
   const userType = router?.query?.userType
+
   useRemoveBodyBorder()
+  
+  React.useEffect(() => {
+    if (!userType) router.push('/onboarding')
+  }, [userType, router])
+
   const handleSubmit = () => {
     router.push(`/onboarding/${userType}/info`)
-    return
   }
   return (
     <div className={`${styles.act_gridsplit}`}>

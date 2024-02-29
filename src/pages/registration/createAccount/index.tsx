@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import { useRouter } from 'next/router'
 import { Formik, Field, Form, ErrorMessage } from 'formik'
 import * as Yup from 'yup'
@@ -7,6 +7,7 @@ import Leftvideo from '../../../Onboarding/Common/leftVideo'
 import StepComponent from '../../../Onboarding/Common/StepComponent'
 import Link from 'next/link'
 import { createAccount } from '../../api/onboarding'
+import { useRemoveBodyBorder } from '../../../Components/Common/Methods'
 
 const CreateAccountSchema = Yup.object().shape({
   fullName: Yup.string().required('Full Name is required'),
@@ -16,21 +17,14 @@ const CreateAccountSchema = Yup.object().shape({
 const CreateAccount = () => {
   const router = useRouter()
   const userType = router?.query?.userType
-  useEffect(() => {
-    const body = document.body
-    if (body) {
-      body.classList.add('removeframeborder')
-      return () => {
-        body.classList.remove('removeframeborder')
-      }
-    }
-    if (!userType) {
-      router.push('/onboarding')
-    }
-  }, [])
+
+  useRemoveBodyBorder()
+
+  React.useEffect(() => {
+    if (!userType) router.push('/onboarding')
+  }, [userType, router])
 
   const handleSubmit = (values: any) => {
-    // Handle submission logic
     createAccount({
       full_name: values.fullName,
       company_name: values.company,
