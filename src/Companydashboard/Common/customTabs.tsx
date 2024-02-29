@@ -1,13 +1,14 @@
 /* eslint-disable no-unused-vars */
 // components/CustomTabs.tsx
 import React, { useState } from 'react'
-import CustomCard from '../../Components/Common/Cards'
-import styles from '../dashboard/Tabsdasboard/tabsdashboard.module.scss'
+import CustomCard from '../../Companydashboard/Common/Cards'
+// import styles from '../dashboard/Tabsdasboard/tabsdashboard.module.scss'
+import styles from '../../Companydashboard/dashboard/Csuit/CFO/Tabsdasboard/tabsdashboard.module.scss'
 
 interface TabData {
   title: string
   description?: string
-  number?: any
+  imageUrl?: any
 }
 
 interface CustomTabsProps {
@@ -29,7 +30,7 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
   }
 
   return (
-    <div className="custom-tabs">
+    <div className="custom-tabs col-md-4">
       <div
         className={`${
           layout === 'buttonTabs'
@@ -60,9 +61,9 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
               /* 'normal' layout option */
               <div className="act-card-gradient">
                 <CustomCard
+                  imageUrl={tab.imageUrl || ''}
                   title={tab.title}
                   description={tab.description || ''}
-                  number={tab.number || ''}
                 />
               </div>
             )}

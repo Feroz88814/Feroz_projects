@@ -1,0 +1,38 @@
+@import '../../../styles/0-base/functions';
+@import '../../../styles/utilities/text';
+.act_recCard {
+  padding-inline: 1rem;
+  padding-block: 1.4rem;
+  border-radius: var(--bs-brrd-12);
+  display: flex;
+  gap: rem(40px);
+  background: var(--white);
+  align-items: center;
+
+  &_des {
+    @extend .fs-14;
+    @extend .fw-medium;
+    color: var(--gray-500);
+  }
+  &__number {
+    font-size: rem(32px);
+    line-height: 140%;
+    color: var(--primary-blue-700);
+  }
+}
+
+.act_recCard__head {
+  font-size: 22px;
+}
+.act_profile_head {
+  padding-inline: 1rem;
+  padding-block: 1.4rem;
+  border-top-right-radius: 10px;
+  border-top-left-radius: 10px;
+  display: flex;
+  gap: rem(40px);
+  background: #8080801a;
+}
+.act_heading_btns {
+  right: 45px;
+}
