@@ -23,7 +23,7 @@ import { saveData } from '../../../pages/api/onboarding'
 const RightSideContent = ({ setIsVideoSmall }: any) => {
   const router = useRouter()
   const totalSteps = 32
-  const [currentStep, setCurrentStep] = React.useState(1)
+  const [currentStep, setCurrentStep] = React.useState(12)
   const [showError, setshowError] = useState<any>()
   const [alldata, setAllData] = useState<any>([])
   const [loading, setLoading] = useState(false)
@@ -102,12 +102,12 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     dataArrya[quesData.question_id] = quesData
 
     if (
-      (quesData.answer &&
+      (quesData?.answer !== null &&
         typeof quesData.answer !== 'object' &&
         question.answer_type !== 'workedInindustry') ||
-      (quesData.answer &&
+      (quesData?.answer !== null &&
         Array.isArray(question.answer) &&
-        quesData.answer.length > 0 &&
+        quesData?.answer?.length > 0 &&
         (quesData.answer_type === 'workedInindustry' ||
           quesData.answer_type === 'topAcheivement'))
     ) {
@@ -276,6 +276,9 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
             data={data[14]}
             chartHeading="GM/Employee"
             setIsVideoSmall={setIsVideoSmall}
+            handleChangeQut={handleChangeQut}
+            answerType="gmEmployee"
+            alldata={alldata}
           />
         </Step>
         <Step stepNumber={16} currentStep={currentStep}>
@@ -283,6 +286,9 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
             data={data[15]}
             chartHeading="Market Cap growth rate in your industry group"
             setIsVideoSmall={setIsVideoSmall}
+            handleChangeQut={handleChangeQut}
+            answerType="marketGrowthrate"
+            alldata={alldata}
           />
         </Step>
         <Step stepNumber={17} currentStep={currentStep}>
@@ -290,6 +296,9 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
             data={data[16]}
             chartHeading="PE Growth rate in your industry group"
             setIsVideoSmall={setIsVideoSmall}
+            handleChangeQut={handleChangeQut}
+            answerType="peGrowthrate"
+            alldata={alldata}
           />
         </Step>
         <Step stepNumber={18} currentStep={currentStep}>
@@ -297,6 +306,9 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
             data={data[17]}
             chartHeading="EBITDA in your industry group"
             setIsVideoSmall={setIsVideoSmall}
+            handleChangeQut={handleChangeQut}
+            answerType="ebitda"
+            alldata={alldata}
           />
         </Step>
         {/* salary section starts */}
@@ -308,6 +320,9 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
             data={data[19]}
             chartHeading="Target Bonus %"
             setIsVideoSmall={setIsVideoSmall}
+            handleChangeQut={handleChangeQut}
+            answerType="targetBonus"
+            alldata={alldata}
           />
         </Step>
         <Step stepNumber={21} currentStep={currentStep}>

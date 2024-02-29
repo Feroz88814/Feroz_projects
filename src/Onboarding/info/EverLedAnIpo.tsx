@@ -11,20 +11,27 @@ const EverLedAnIpo = ({ data, handleChangeQut, answerType, alldata }: any) => {
     { label: 'No', value: 'No' },
   ]
 
-  console.log(alldata)
+  const defaultValue = alldata[data?.postID]?.answer as string
+  const selectedOptions = options.filter((itm) => itm.value === defaultValue)
   const [leadStatus, setLeadStatus] = React.useState<any>()
 
   React.useEffect(() => {
-    console.log('raj', leadStatus)
+    if (defaultValue) {
+      setLeadStatus(selectedOptions)
+    }
+  }, [defaultValue])
+
+  React.useEffect(() => {
+    console.log('raj', leadStatus?.[0])
     const qutParam = {
-      question_id: data?.postID ,
+      question_id: data?.postID,
       answer_type: answerType,
-      answer: leadStatus?.value,
+      answer: leadStatus?.[0]?.value || null,
       key_attribute: data?.keyAttr,
-      sec_data: leadStatus?.value,
+      sec_data: leadStatus?.[0]?.value || '',
     }
     handleChangeQut(qutParam)
-  }, [leadStatus])
+  }, [leadStatus, data])
 
   return (
     <div className={styles.act_stepsgrid}>

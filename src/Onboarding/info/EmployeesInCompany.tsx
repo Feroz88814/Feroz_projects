@@ -17,7 +17,6 @@ const EmployeesInCompany = ({
 
   const options = data?.onboardingOption
   const defaultValue = alldata[data.postID]?.answer as number
-
   const handleOptionClick = (option: any) => {
     setSelectedOption(option.label)
     setSelectedRange(option)
@@ -48,14 +47,16 @@ const EmployeesInCompany = ({
               : 0
     setSelectedOption(options[selectedOptions].label)
     setSelectedRange(options[selectedOptions])
-    setSliderValue(Number(defaultValue))
+    setSliderValue(
+      defaultValue > 1000 ? defaultValue / 1000 : Number(defaultValue),
+    )
   }, [])
   const [selectedOption, setSelectedOption] = React.useState(options[0].label)
   React.useEffect(() => {
     const qutParam = {
       question_id: data?.postID || 4,
       answer_type: answerType,
-      answer: sliderValue,
+      answer: selectedRange.unit_for_max ? sliderValue * 1000 : sliderValue,
       key_attribute: data?.keyAttr,
       sec_data: sliderValue,
     }
