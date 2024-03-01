@@ -323,7 +323,12 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
         </Step>
         {/* salary section starts */}
         <Step stepNumber={19} currentStep={currentStep}>
-          <ScreenWithSpeedometer data={data[18]} />
+          <ScreenWithSpeedometer
+            data={data[18]}
+            handleChangeQut={handleChangeQut}
+            answerType="annualbasesalary"
+            alldata={alldata}
+          />
         </Step>
         <Step stepNumber={20} currentStep={currentStep}>
           <ScreenWithBarGraph
@@ -356,7 +361,12 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
           />
         </Step>
         <Step stepNumber={23} currentStep={currentStep}>
-          <ScreenWithSpeedometer data={data[22]} />
+          <ScreenWithSpeedometer
+            data={data[22]}
+            handleChangeQut={handleChangeQut}
+            answerType="annualvalueofstock"
+            alldata={alldata}
+          />
         </Step>
       </div>
       <Step stepNumber={24} currentStep={currentStep}>
@@ -370,7 +380,12 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
         />
       </Step>
       <Step stepNumber={25} currentStep={currentStep}>
-        <ComingSoonScreenSlider data={data[24]} />
+        <ComingSoonScreenSlider
+          data={data[24]}
+          handleChangeQut={handleChangeQut}
+          answerType="performanceperiod"
+          alldata={alldata}
+        />
       </Step>
       <Step stepNumber={26} currentStep={currentStep}>
         <ComingSoonWithInput
@@ -383,16 +398,36 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
         />
       </Step>
       <Step stepNumber={27} currentStep={currentStep}>
-        <ComingSoonScreenSlider data={data[26]} />
+        <ComingSoonScreenSlider
+          data={data[26]}
+          handleChangeQut={handleChangeQut}
+          answerType="valueofstockoptions"
+          alldata={alldata}
+        />
       </Step>
       <Step stepNumber={28} currentStep={currentStep}>
-        <ComingSoonScreenSlider data={data[27]} />
+        <ComingSoonScreenSlider
+          data={data[27]}
+          handleChangeQut={handleChangeQut}
+          answerType="grantpriceoflatest"
+          alldata={alldata}
+        />
       </Step>
       <Step stepNumber={29} currentStep={currentStep}>
-        <ComingSoonScreenSlider data={data[28]} />
+        <ComingSoonScreenSlider
+          data={data[28]}
+          handleChangeQut={handleChangeQut}
+          answerType="blackscholesvalue"
+          alldata={alldata}
+        />
       </Step>
       <Step stepNumber={30} currentStep={currentStep}>
-        <ComingSoonScreenSlider data={data[29]} />
+        <ComingSoonScreenSlider
+          data={data[29]}
+          handleChangeQut={handleChangeQut}
+          answerType="vestingperiod"
+          alldata={alldata}
+        />
       </Step>
       <Step stepNumber={31} currentStep={currentStep}>
         <CapturedValues setIsVideoSmall={setIsVideoSmall} />

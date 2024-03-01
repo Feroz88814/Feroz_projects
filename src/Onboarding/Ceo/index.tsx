@@ -133,6 +133,7 @@ const CEOPage = (props: VideoTypeProps) => {
             data={data[3]}
             handleChangeQut={handleChangeQut}
             alldata={alldata}
+            answerType ='noofyears'
           />
         </Step>
         {showError && (
