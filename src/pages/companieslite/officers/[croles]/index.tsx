@@ -1,20 +1,20 @@
 // pages/onboarding/role/[role].tsx
 import React from 'react'
 import { useRouter } from 'next/router'
-import CSUIT from '../../../../Companydashboard/dashboard/Csuit'
+import CFO from '../../../../Companydashboard/dashboard/Csuit/CFO'
 import { useRemoveBodyBorder } from '../../../../Components/Common/Methods'
 
-const RolePage = () => {
+const RolesPage = () => {
   const router = useRouter()
-  const { crole } = router.query
+  const { croles } = router.query
 
   //removing border
   useRemoveBodyBorder()
 
   const renderRoleSpecificComponents = () => {
-    switch (crole) {
-      case 'CSuiteLeader':
-        return <CSUIT />
+    switch (croles) {
+      case 'CFO':
+        return <CFO />
 
       default:
         return <p>Invalid role</p>
@@ -24,4 +24,4 @@ const RolePage = () => {
   return <div>{renderRoleSpecificComponents()}</div>
 }
 
-export default RolePage
+export default RolesPage

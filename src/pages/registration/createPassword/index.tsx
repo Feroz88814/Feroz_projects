@@ -11,6 +11,7 @@ import eyeClose from '../../../../public/images/svg/password/closeEye.svg'
 import checkIocn from '../../../../public/images/svg/password/check.svg'
 import uncheckIocn from '../../../../public/images/svg/password/invaild.svg'
 import { createPassword } from '../../api/onboarding'
+import { useRemoveBodyBorder } from '../../../Components/Common/Methods'
 
 interface FormValues {
   password: string
@@ -20,15 +21,15 @@ const CreatePassword = () => {
   const [showPassword, setShowPassword] = useState(false)
   const router = useRouter()
   const emailId = router?.query?.email
+  const userType = router?.query?.userType
+
+  useRemoveBodyBorder()
+
   useEffect(() => {
-    const body = document.body
-    if (body) {
-      body.classList.add('removeframeborder')
-      return () => {
-        body.classList.remove('removeframeborder')
-      }
+    if (!emailId && !userType) {
+      router.push('/onboarding')
     }
-  }, [])
+  }, [emailId, userType, router])
 
   const togglePasswordVisibility = () => {
     setShowPassword((prevShowPassword) => !prevShowPassword)
@@ -68,15 +69,24 @@ const CreatePassword = () => {
   }
 
   const handleSubmit = (values: FormValues) => {
-    console.log('Submitted:', values)
     const reqBody = {
       email: emailId,
       password: values.password,
     }
     createPassword(reqBody)
       .then((res: any) => {
-        console.log('res', res.data)
-        router.push('/registration/createAccount')
+        if (res.data.success) {
+          //router.push('/registration/createAccount')
+          router.push(
+            {
+              pathname: `/registration/createAccount`,
+              query: { userType: userType },
+            },
+            `/registration/createAccount`,
+          )
+        } else {
+          alert(`Error: ${res?.data?.message}`)
+        }
       })
       .catch((error) => console.log('error', error))
   }

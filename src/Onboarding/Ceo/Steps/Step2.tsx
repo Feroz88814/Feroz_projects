@@ -4,6 +4,7 @@ import StepComponent from '../../Common/StepComponent'
 import SpeedoMeter from '../../../Components/Common/SpeedMeter'
 import styles from '../../Common/Onboarding.module.scss'
 import RangeSlider from '../../../Components/Common/rangeInput'
+import { getRevenueComparisonData } from '../../../pages/api/onboardingSec'
 
 const Step2 = (props: any) => {
   const { setIsVideoSmall, data, handleChangeQut, alldata } = props
@@ -45,7 +46,11 @@ const Step2 = (props: any) => {
     setSliderValue(option.min)
     setActiveUnit(option.unit_for_min)
   }
-  const [silderData, setSliderData] = useState()
+  const getSelectCompany: any = Object.entries(alldata).filter(
+    (k: any) => k[1].answer_type === 'userType',
+  )?.[0][1]
+
+  const [silderData, setSliderData] = useState<any>(0)
   React.useEffect(() => {
     const convertValue =
       sliderValue + (activeUnit === 'Mn' ? '000000' : '000000000')
@@ -54,13 +59,29 @@ const Step2 = (props: any) => {
       answer_type: 'revenue',
       answer: Number(convertValue),
       key_attribute: data?.keyAttr,
-      sec_data: sliderValue,
+      sec_data: silderData || sliderValue,
     }
     handleChangeQut(qutParam)
   }, [sliderValue])
 
-  const handleAfterChange = () => {
-    setSliderData(sliderValue)
+  React.useEffect(() => {
+    handleAfterChange(sliderValue)
+  }, [activeUnit])
+
+  const handleAfterChange = (value: any) => {
+    const convertValue = value + (activeUnit === 'Mn' ? '000000' : '000000000')
+    const reqBody = {
+      industry: getSelectCompany?.answer,
+      revenue: Number(convertValue),
+    }
+    getRevenueComparisonData(reqBody)
+      .then((res: any) => {
+        setSliderData(res?.data as number)
+      })
+      .catch((error: any) => {
+        console.log('error', error)
+        setSliderData(null)
+      })
   }
 
   return (
@@ -118,7 +139,10 @@ const Step2 = (props: any) => {
         </div>
       </div>
       <div className="">
-        <SpeedoMeter dataSet={silderData} />
+        <SpeedoMeter
+          dataSet={silderData}
+          title={`Size of your company By Revenue`}
+        />
       </div>
     </div>
   )

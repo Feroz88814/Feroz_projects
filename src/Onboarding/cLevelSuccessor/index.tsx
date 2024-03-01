@@ -47,7 +47,18 @@ const CLevelSuccessor = (props: VideoTypeProps) => {
             setCurrentStep(currentStep + 1)
           } else {
             // If on the last step, navigate to the registration page
-            router.push('/registration')
+            //router.push('/registration')
+            router.push(
+              {
+                pathname: `/registration`,
+                query: {
+                  uId: tempUserId,
+                  data: JSON.stringify(alldata),
+                  userType: 'CLevelSuccessor',
+                },
+              },
+              `/registration`,
+            )
           }
         })
         .catch((error) => console.log('error', error))

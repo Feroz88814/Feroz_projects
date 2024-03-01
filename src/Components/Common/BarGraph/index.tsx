@@ -9,7 +9,7 @@ const BarGraph = ({ value, min, max, heading }: any) => {
       <div className={`${styles.act_chartBox__inner} text-center`}>
         <h2 className={styles.act_chartBox__heading}>{heading}</h2>
         <div>
-          <BarChart value={value} min={min} max={max} />
+          <BarChart containerId="chartId" value={value} min={min} max={max} />
           <p className={styles.act_chartBox__txt}>
             Based on data of public companies
           </p>

@@ -70,7 +70,7 @@ const Executive = () => {
         <div
           className={`${styles['squareBoxesContainer']} d-flex justify-content-around gap-3 p-4`}
         >
-          <div className={`${styles['squareBox']} w-100 border`}>
+          <div className={`${styles['squareBox']}  border`}>
             <ProgressBar currentStep={1} />
             <div className={`${styles.act_radiogroup} `}>
               {onboardingOptions.map((option) => (

@@ -1,11 +1,23 @@
 import axios from 'axios'
 import { base_url_app } from './base'
+import Cookies from 'js-cookie'
+
+const getAuthTokenHeader = () => {
+  const token = Cookies.get('authToken')
+  const config = {
+    headers: { 'x-clientfingerprint': `${token}`, cookie: `${token}` },
+  }
+  return config
+}
 
 export const getUserTempToken = async () => {
   try {
     const response = await axios.get(
       base_url_app + '/token/genrerate-uniquetoken',
     )
+    if (response?.data?.data[0]?.jwtToken) {
+      Cookies.set('authToken', response?.data?.data[0]?.jwtToken)
+    }
     return response
   } catch (err: any) {
     return err.response
@@ -18,6 +30,7 @@ export const updateUserType = async (parameter: any) => {
     const response = await axios.put(
       base_url_app + '/token/update_usertype',
       parameter,
+      getAuthTokenHeader(),
     )
     return response
   } catch (err: any) {
@@ -30,6 +43,7 @@ export const saveData = async (params: any) => {
     const response = await axios.post(
       base_url_app + '/token/store_data',
       params,
+      getAuthTokenHeader(),
     )
     return response
   } catch (err: any) {
@@ -39,7 +53,11 @@ export const saveData = async (params: any) => {
 
 export const registerAccount = async (params: any) => {
   try {
-    const response = await axios.post(base_url_app + '/user/send-otp', params)
+    const response = await axios.post(
+      base_url_app + '/user/send-otp',
+      params,
+      getAuthTokenHeader(),
+    )
     return response
   } catch (err: any) {
     return err.response
@@ -79,7 +97,11 @@ export const resendOTP = async (params: any) => {
 }
 export const createPassword = async (params: any) => {
   try {
-    const response = await axios.post(base_url_app + '/token/register', params)
+    const response = await axios.post(
+      base_url_app + '/token/register',
+      params,
+      getAuthTokenHeader(),
+    )
     return response
   } catch (err: any) {
     return err.response
@@ -91,6 +113,7 @@ export const createAccount = async (params: any) => {
     const response = await axios.post(
       base_url_app + '/token/create-account',
       params,
+      getAuthTokenHeader(),
     )
     return response
   } catch (err: any) {

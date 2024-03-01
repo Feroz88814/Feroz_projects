@@ -1,0 +1,126 @@
+import React from 'react'
+import styles from '../../../../../Companydashboard/Common/Cards/Cards.module.scss'
+import Image from 'next/image'
+import StarIcon from '../../../../../../public/images/svg/dashboard/star.svg'
+import Trash from '../../../../../../public/images/svg/dashboard/trash3.svg'
+import Accepted from '../../../../../../public/images/svg/dashboard/Accepted.svg'
+
+const ProfileDataItem = ({ imageUrl, title, isLast }: any) => (
+  <div className={`act_profile_data mt-1 ${isLast ? '' : 'mb-1'}`}>
+    <p>
+      <Image
+        src={imageUrl}
+        alt="download icon"
+        width={15}
+        height={15}
+        className="mb-1"
+      />
+      <span className="mx-1 text-body-secondary">{title}</span>
+      {!isLast && <span className="separator m-2 text-body-secondary">|</span>}
+    </p>
+  </div>
+)
+
+const ProfileHead = ({
+  title,
+  subTitle,
+  imageUrl,
+  profileData,
+  email,
+  emailIcon,
+  tabkey,
+}: any) => (
+  <div className={`${styles.act_profile_head} act-cardrec gap-4`}>
+    <span className={`${styles.act_recCard__number} fw-medium`}>
+      <Image src={imageUrl} alt="download icon" width={109} height={109} />
+    </span>
+    <div className={`${styles.act_recCard__left} `}>
+      <div className="d-flex align-items-center justify-content-between">
+        <div>
+          <h1 className={`${styles.act_recCard__head} fw-semibold mb-1`}>
+            {title}
+            <div className="float-end mx-3 bg-body-secondary px-3">
+              {tabkey === 'Selected' && (
+                <>
+                  <Image src={Accepted} alt="download icon" className="mt-1" />
+                  <span className="fs-12 mx-1 text-success">
+                    Offer Accepted
+                  </span>
+                </>
+              )}
+            </div>
+          </h1>
+          <p className={`${styles.act_recCard_des}`}>{subTitle}</p>
+        </div>
+        <div
+          className={`${styles.act_heading_btns} d-flex gap-3 position-absolute mb-3`}
+        >
+          {tabkey !== 'Selected' && (
+            <button
+              className={`act-btn act-border-gray py-2 d-flex gap-2  ${styles['act-btntab-item']}`}
+            >
+              <Image src={Trash} alt="download icon" className="mt-1" />
+              Drop
+            </button>
+          )}
+          {tabkey === 'Shortlisted' && (
+            <button
+              type="submit"
+              className="act-btn act-btn-primary py-2 d-flex gap-2 align-items-center"
+            >
+              Move to Interview
+            </button>
+          )}
+          {tabkey === 'Interview' && (
+            <button
+              type="submit"
+              className="act-btn act-btn-primary py-2 d-flex gap-2 align-items-center"
+            >
+              Offer Job
+            </button>
+          )}
+          {tabkey === 'Selected' && (
+            <button
+              type="submit"
+              className="act-btn act-btn-primary py-2 d-flex gap-2 align-items-center"
+            >
+              Complete Search
+            </button>
+          )}
+          {tabkey !== 'Shortlisted' &&
+            tabkey !== 'Interview' &&
+            tabkey !== 'Selected' && (
+              <button
+                className={`act-btn act-border-gray py-2 d-flex gap-2 ${styles['act-btntab-item']}`}
+              >
+                <Image src={StarIcon} alt="download icon" />
+                Keep
+              </button>
+            )}
+        </div>
+      </div>
+      <div className="act_profile_row d-flex">
+        {profileData.map((tab: any, index: number) => (
+          <ProfileDataItem
+            key={index}
+            imageUrl={tab.imageUrl}
+            title={tab.title}
+            isLast={index === profileData.length - 1}
+          />
+        ))}
+      </div>
+      <div className="mt-1">
+        <Image
+          src={emailIcon}
+          alt="emailIcon"
+          width={15}
+          height={15}
+          className="mb-1"
+        />
+        <span className="mx-1 text-body-secondary">{email}</span>
+      </div>
+    </div>
+  </div>
+)
+
+export default ProfileHead

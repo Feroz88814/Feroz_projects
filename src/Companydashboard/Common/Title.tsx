@@ -2,7 +2,7 @@ import React from 'react'
 // import styles from '../../../DashboardLayout/dashboard/dashboard.module.scss';
 // import styles from '../../Companydashboard/dashboard/dashboard.module.scss'
 // Functional Component Example
-const HeadingComponent = ({ title, subTitle }: any) => {
+const HeadingComponent = ({ title, subTitle, crole }: any) => {
   return (
     <>
       {subTitle ? (
@@ -11,7 +11,17 @@ const HeadingComponent = ({ title, subTitle }: any) => {
           <p>{subTitle}</p>
         </>
       ) : (
-        <h1 className="act-dashboard-heading fw-semibold">{title}</h1>
+        <div className="d-flex">
+          <h1 className="act-dashboard-heading fw-semibold">{title}</h1>
+          {crole && (
+            <h6
+              className="fs-16  mx-4 bg-success-subtle p-2 text-primary-emphasis"
+              style={{ borderRadius: '10px' }}
+            >
+              {crole}
+            </h6>
+          )}
+        </div>
       )}
     </>
   )

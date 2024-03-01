@@ -6,21 +6,21 @@ import dynamic from 'next/dynamic'
 
 interface SpeedoMeterProps {
   dataSet?: any
+  containerId?: string
+  title?: string
 }
 const AnimatedGaugeChart = dynamic(() => import('./AnimatedGaugeChart'), {
   ssr: false,
   loading: () => <h1 className="act-textgradient--slide">Loading...</h1>,
 })
 
-const SpeedoMeter: React.FC<SpeedoMeterProps> = ({ dataSet }: any) => {
+const SpeedoMeter: React.FC<SpeedoMeterProps> = ({ dataSet, title }: any) => {
   return (
     <div className={styles.act_chartBox}>
       <div className={`${styles.act_chartBox__inner} text-center`}>
-        <h2 className={styles.act_chartBox__heading}>
-          Size of your company By Revenue
-        </h2>
+        <h2 className={styles.act_chartBox__heading}>{title}</h2>
         <div>
-          <AnimatedGaugeChart dataSet={dataSet} />
+          <AnimatedGaugeChart dataSet={dataSet} containerId="chartId" />
           {/* <SpeedometerGuage/> */}
           <p className={styles.act_chartBox__txt}>
             Based on data of public companies

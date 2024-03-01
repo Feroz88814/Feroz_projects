@@ -145,14 +145,17 @@ function AnimatedGaugeChart({ dataSet, containerId }: any) {
 
   useEffect(() => {
     if (hand) {
-      //hand.showValue(chartValue, 1000)
-      hand.showValue(Math.random() * 100, 100)
+      if (dataSet > 0 || dataSet !== undefined) {
+        hand.showValue(dataSet, 1000)
+      } else {
+        hand.showValue(Math.random() * 100, 100)
+      }
     }
   }, [dataSet, hand])
 
   return (
     <div>
-      <div id={containerId}  style={{ width: '350px', height: '300px' }}></div>
+      <div id={containerId} style={{ width: '350px', height: '300px' }}></div>
     </div>
   )
 }

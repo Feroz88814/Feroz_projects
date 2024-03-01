@@ -170,7 +170,7 @@
 
 .view-search-item {
   background: rgba(238, 240, 249, 1);
-  width: 97%;
+  width: 100%;
   padding: 30px;
   border-radius: 12px;
   border: 1px solid rgba(170, 186, 246, 1);
@@ -186,4 +186,10 @@
 .act-btn-history {
   height: 50px;
   width: 150px;
+}
+.act-dashboard-list {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-inline: var(--space-inline);
 }

@@ -64,7 +64,10 @@ const Step4 = ({ data, handleChangeQut, alldata }: any) => {
         </div>
       </div>
       <div className="">
-        <SpeedoMeter dataSet={silderData} />
+        <SpeedoMeter
+          dataSet={silderData}
+          title={`Your tenure compared to your peers`}
+        />
       </div>
     </div>
   )

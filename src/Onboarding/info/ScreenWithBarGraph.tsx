@@ -17,7 +17,9 @@ const ScreenWithBarGraph = ({
   const rcOption = rcsliderOptions[0]
   const defaultValue = alldata && (alldata[data?.postID]?.answer as number)
 
-  const [sliderValue, setSliderValue] = React.useState<any>(defaultValue || 0)
+  const [sliderValue, setSliderValue] = React.useState<any>(
+    defaultValue || rcOption?.min || 0,
+  )
 
   const handleSliderChange = (value: number | number[]) => {
     setSliderValue(value)
@@ -26,17 +28,16 @@ const ScreenWithBarGraph = ({
   React.useEffect(() => {
     setIsVideoSmall(true)
   }, [setIsVideoSmall])
-
   React.useEffect(() => {
     const qutParam = {
-      question_id: data?.postID || 1,
-      answer_type: answerType || 'revenueGrowth' + data?.postID,
+      question_id: data?.postID,
+      answer_type: answerType,
       answer: Number(sliderValue),
       key_attribute: data?.keyAttr,
       sec_data: Number(sliderValue),
     }
     handleChangeQut && handleChangeQut(qutParam)
-  }, [sliderValue])
+  }, [sliderValue, data])
 
   const [silderData, setSliderData] = React.useState(0)
   const handleAfterChange = () => {

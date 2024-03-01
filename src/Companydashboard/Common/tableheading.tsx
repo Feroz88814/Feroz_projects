@@ -3,7 +3,7 @@ import styles from '../../Companydashboard/dashboard/dashboard.module.scss'
 import { Dropdown } from 'react-bootstrap'
 const TableHeading = ({ title, handlesearch }: any) => {
   const handleClick = () => {
-    handlesearch('1')
+    handlesearch()
   }
   return (
     <>

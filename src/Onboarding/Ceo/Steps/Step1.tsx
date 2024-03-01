@@ -10,7 +10,10 @@ const Step1 = (props: any) => {
   }, [setIsVideoSmall])
 
   const options = data?.onboardingOption[0]?.onboading_dropdown?.map(
-    (el: any) => ({ value: el.items, label: el.items }),
+    (el: any) => ({
+      value: el.items.replaceAll(',', '').replaceAll(' ', '_'),
+      label: el.items,
+    }),
   )
   const defaultValues = options?.filter(
     (va: any) => va.value === alldata[data?.postID]?.answer,

@@ -35,20 +35,20 @@ const countryOptions = [
     }
 ];
 
-const locationOptions = [
-    {
-      value: 'Los Angeles, California ',
-      label: 'Los Angeles, California '
-    },
-    {
-      value: 'Chicago',
-      label: 'Chicago'
-    },
-    {
-      value: 'Dallas, Texas',
-      label: 'Dallas, Texas'
-    }
-];
+// const locationOptions = [
+//     {
+//       value: 'Los Angeles, California ',
+//       label: 'Los Angeles, California '
+//     },
+//     {
+//       value: 'Chicago',
+//       label: 'Chicago'
+//     },
+//     {
+//       value: 'Dallas, Texas',
+//       label: 'Dallas, Texas'
+//     }
+// ];
 
 const sliderOptions = [
     { label: 'Option 1', value: 10 },
@@ -61,23 +61,10 @@ const Question = () => {
 
     const router = useRouter();
     const [step, setStep] = useState(1);
-    // const [formData, setFormData] = useState({
-    //     name: '',
-    //     email: '',
-    //     password: ''
-    // });
-
-    // const handleChange = (e:any) => {
-    //     const { name, value } = e.target;
-    //     setFormData(prevState => ({
-    //     ...prevState,
-    //     [name]: value
-    //     }));
-    // };
 
     const handleSubmit = (e:any) => {
         e.preventDefault();
-        if (step === 4) {
+        if (step === 3) {
         // Handle form submission when all steps are completed
         // console.log(formData);
         router.push('/jobPreference/Success'); // Redirect to success page after form submission
@@ -98,12 +85,17 @@ const Question = () => {
         }
     };
     
-    
 
-    const [selectedValue, setSelectedOption] = useState(null);
+    // const [selectedValue, setSelectedValue] = useState(null);
+
+    // const valueChange = (selectedValue:any) => {
+    //     setSelectedValue(selectedValue);
+    // };
+
+    const [selectedValue, setSelectedValue] = useState(null);
+
     const valueChange = (selectedValue:any) => {
-        setSelectedOption(selectedValue);
-        console.log('Selected value:', selectedValue); // Print selected value
+        setSelectedValue(selectedValue);
     };
 
     
@@ -113,7 +105,7 @@ const Question = () => {
     const handleSliderChange = (newValue: number | number[]) => {
         setValue(newValue as unknown as  any);
     };
-    // ${styles.act_onboardContent} ${styles.act_onboardContent__steps}
+
     return (
         <div className={` ${style.job_questions} position-relative`}>
             <div>
@@ -133,7 +125,9 @@ const Question = () => {
                                     options={options}
                                     />
                                     {selectedValue && (
-                                        <p>Selected value: {selectedValue}</p>
+                                        <div>
+                                            Selected value: {selectedValue}
+                                        </div>
                                     )}
                                 </div>
                                 </div>
@@ -178,7 +172,7 @@ const Question = () => {
                         </Row>
                     </form>
                 )}
-                {step === 3 && (
+                {/* {step === 3 && (
                     <form onSubmit={handleSubmit} className={style.glbl_stepfrm}>
                         <Row>
                             <Col md={6}>
@@ -205,8 +199,8 @@ const Question = () => {
                             </Col>
                         </Row>
                     </form>
-                )}
-                {step === 4 && (
+                )} */}
+                {step === 3 && (
                     <form onSubmit={handleSubmit} className={style.glbl_stepfrm}>
                         <Row>
                             <Col md={6}>

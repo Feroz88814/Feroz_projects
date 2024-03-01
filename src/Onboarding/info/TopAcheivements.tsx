@@ -1,11 +1,17 @@
 import React, { useMemo } from 'react'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
+import classes from '../../Components/Common/SpeedMeter/chart.module.scss'
 import StepComponent from '../Common/StepComponent'
 import Image from 'next/image'
 import Spider from '../../../public/images/spider-chart.svg'
 import center from '../../../public/images/svg/slider-knob.svg'
 import Horizon from '../../../public/images/svg/Horizontal.svg'
-const TopAcheivements = ({ data }: any) => {
+const TopAcheivements = ({
+  data,
+  handleChangeQut,
+  answerType,
+  alldata,
+}: any) => {
   const options = useMemo(
     () =>
       data?.onboardingOption[0].onboading_dropdown.map((option: any) => ({
@@ -14,15 +20,23 @@ const TopAcheivements = ({ data }: any) => {
     [data],
   )
 
-  const [selectedOption, setSelectedOption] = React.useState(options[0]?.label)
+  const initialSelectedOption = alldata[data?.postID]?.answer || []
+
+  const [selectedOptions, setSelectedOptions] = React.useState<string[]>(
+    initialSelectedOption,
+  )
 
   const handleOptionClick = (option: any) => {
-    setSelectedOption(option.label)
+    if (selectedOptions.includes(option.label)) {
+      setSelectedOptions(selectedOptions.filter((el) => el !== option.label))
+    } else if (selectedOptions.length < 3) {
+      setSelectedOptions([...selectedOptions, option.label])
+    }
   }
 
   const imageRef = React.useRef<HTMLImageElement>(null)
 
-  let [textPositions, setTextPositions] = React.useState<any[]>([])
+  const [textPositions, setTextPositions] = React.useState<any[]>([])
   function calculateAngle(x1: number, y1: number, x2: number, y2: number) {
     const angleRadians = Math.atan2(y2 - y1, x2 - x1)
 
@@ -34,6 +48,17 @@ const TopAcheivements = ({ data }: any) => {
   }
 
   React.useEffect(() => {
+    const qutParam = {
+      question_id: data?.postID,
+      answer_type: answerType,
+      answer: selectedOptions,
+      key_attribute: data?.keyAttr,
+      sec_data: selectedOptions,
+    }
+    handleChangeQut(qutParam)
+  }, [selectedOptions])
+
+  React.useEffect(() => {
     const calculateTextPositions = () => {
       if (imageRef.current) {
         const octagonCenterX = imageRef.current.offsetWidth / 2
@@ -43,7 +68,7 @@ const TopAcheivements = ({ data }: any) => {
         const angleIncrement = (2 * Math.PI) / options.length
 
         const positions = options.map((_: any, index: any) => {
-          const angle = angleIncrement * index
+          const angle = angleIncrement * (index - 2) - Math.PI / 2
           const x = octagonCenterX + radius * Math.cos(angle)
           const y = octagonCenterY + radius * Math.sin(angle)
           const textAngle = calculateAngle(x, y, octagonCenterX, octagonCenterY)
@@ -73,16 +98,16 @@ const TopAcheivements = ({ data }: any) => {
             <label
               key={option.label}
               className={`${styles.act_selectionlabel} act-radiolabel ${
-                selectedOption === option.label
+                selectedOptions.includes(option.label)
                   ? 'act-selectionlabel-checked'
                   : ''
               }`}
             >
               <input
-                type="radio"
+                type="checkbox"
                 name="onboardingOption"
                 value={option.label}
-                checked={selectedOption === option.label}
+                checked={selectedOptions.includes(option.label)}
                 onChange={() => handleOptionClick(option)}
               />
               {option.label}
@@ -90,56 +115,67 @@ const TopAcheivements = ({ data }: any) => {
           ))}
         </div>
       </div>
-      <div className={styles.web_chart}>
-        <div className="position-relative">
-          <Image
-            ref={imageRef}
-            src={Spider}
-            alt="chart"
-            width={225}
-            height={225}
-          />
-          {textPositions.map((position, index) => (
-            <Image
-              key={index}
-              style={{ rotate: `${position.textAngle}deg` }}
-              width={110}
-              src={Horizon}
-              alt=""
-              className={styles.web_chart_pointer}
-            />
-          ))}
-          <Image
-            src={center}
-            alt=""
-            className={styles.web_chart_center}
-            width={20}
-            height={20}
-          />
+      <div className={classes.act_chartBox}>
+        <div className={classes.act_chartBox__inner}>
+          <h2 className={`${classes.act_chartBox__heading}  mb-5 text-center`}>
+            Achievements
+          </h2>
+          <div className={styles.web_chart}>
+            <div className="position-relative">
+              <Image
+                className={styles.web_chart_web}
+                ref={imageRef}
+                src={Spider}
+                alt="chart"
+                width={225}
+                height={225}
+              />
+              {textPositions.map((position, index) => (
+                <React.Fragment key={index}>
+                  {selectedOptions.includes(options[index]?.label) && (
+                    <Image
+                      style={{ rotate: `${position.textAngle}deg` }}
+                      width={110}
+                      src={Horizon}
+                      alt=""
+                      className={styles.web_chart_pointer}
+                    />
+                  )}
+                </React.Fragment>
+              ))}
+              <Image
+                src={center}
+                alt=""
+                className={styles.web_chart_center}
+                width={20}
+                height={20}
+              />
 
-          {textPositions.map((position, index) => {
-            let translate
-            if (position.textAngle < 90 || position.textAngle > 270)
-              translate = '-100% -50%'
-            if (position.textAngle === 90) translate = '-50% -100%'
-            if (position.textAngle === 270) translate = '-50% '
-            if (position.textAngle > 90 && position.textAngle < 270)
-              translate = '0 -50%'
+              {textPositions.map((position, index) => {
+                let translate
+                if (position.textAngle < 90 || position.textAngle > 270)
+                  translate = '-100% -50%'
+                if (position.textAngle === 90) translate = '-50% -100%'
+                if (position.textAngle === 270) translate = '-50% '
+                if (position.textAngle > 90 && position.textAngle < 270)
+                  translate = '0 -50%'
 
-            return (
-              <p
-                key={index}
-                style={{
-                  left: `${position.left}px`,
-                  top: `${position.top}px`,
-                  translate,
-                }}
-                className={styles.web_chart_option}
-              >
-                {options[index]?.label}
-              </p>
-            )
-          })}
+                return (
+                  <p
+                    key={index}
+                    style={{
+                      left: `${position.left}px`,
+                      top: `${position.top}px`,
+                      translate,
+                    }}
+                    className={styles.web_chart_option}
+                  >
+                    {options[index]?.label}
+                  </p>
+                )
+              })}
+            </div>
+          </div>
         </div>
       </div>
     </div>

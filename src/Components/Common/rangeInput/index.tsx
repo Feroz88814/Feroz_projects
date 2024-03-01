@@ -33,7 +33,7 @@ const RangeSlider: React.FC<RangeSliderProps> = ({
   }
 
   const handleAfterChange = (newValue: number | number[]) => {
-    onChangeComplete(newValue)
+    onChangeComplete&& onChangeComplete(newValue)
   }
 
   function dynamicFormatter(v: number) {

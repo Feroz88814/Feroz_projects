@@ -15,17 +15,13 @@ const EmployeesInCompany = ({
     setIsVideoSmall(true)
   }, [setIsVideoSmall])
 
-  const options = data?.onboardingOption || []
-
-  const [selectedOption, setSelectedOption] = React.useState(options[0].label)
+  const options = data?.onboardingOption
   const defaultValue = alldata[data.postID]?.answer as number
-  console.log(defaultValue, 'defaultValue')
   const handleOptionClick = (option: any) => {
     setSelectedOption(option.label)
     setSelectedRange(option)
     setSliderValue(option.min)
   }
-
   const handleSliderChange = (value: number | number[]) => {
     setSliderValue(value)
   }
@@ -39,19 +35,33 @@ const EmployeesInCompany = ({
   }
 
   React.useEffect(() => {
-    if (sliderValue) {
-      const qutParam = {
-        question_id: data?.postID || 4,
-        answer_type: answerType,
-        answer: sliderValue,
-        key_attribute: data?.keyAttr,
-        sec_data: sliderValue,
-      }
-      console.log(qutParam, 'qutParam')
-      handleChangeQut(qutParam)
+    const selectedOptions =
+      defaultValue <= 100
+        ? 0
+        : defaultValue > 100 && defaultValue < 1000
+          ? 1
+          : defaultValue > 1000 && defaultValue < 5000
+            ? 2
+            : defaultValue > 5000 && defaultValue < 20000
+              ? 3
+              : 0
+    setSelectedOption(options[selectedOptions].label)
+    setSelectedRange(options[selectedOptions])
+    setSliderValue(
+      defaultValue > 1000 ? defaultValue / 1000 : Number(defaultValue),
+    )
+  }, [])
+  const [selectedOption, setSelectedOption] = React.useState(options[0].label)
+  React.useEffect(() => {
+    const qutParam = {
+      question_id: data?.postID || 4,
+      answer_type: answerType,
+      answer: selectedRange.unit_for_max ? sliderValue * 1000 : sliderValue,
+      key_attribute: data?.keyAttr,
+      sec_data: sliderValue,
     }
+    handleChangeQut(qutParam)
   }, [sliderValue])
-  console.log(silderData, 'silderData')
   return (
     <div className={styles.act_stepsgrid}>
       <div>

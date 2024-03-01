@@ -77,14 +77,6 @@ const GaugeAngularChart: React.FC = () => {
 
         axis.renderer.line.strokeLinecap = 'round';
         
-        // var bullet = columnTemplate.createChild(am4charts.CircleBullet);
-bullet.circle.radius = 30;
-bullet.valign = "bottom";
-bullet.align = "center";
-bullet.isMeasured = true;
-bullet.mouseEnabled = false;
-bullet.verticalCenter = "bottom";
-        
     
         // Uncomment the following section for labels
         var label1 = chart.radarContainer.createChild(am4core.Label);
