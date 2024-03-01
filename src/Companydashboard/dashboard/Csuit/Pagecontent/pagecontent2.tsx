@@ -25,7 +25,9 @@ const PageContent2 = (props: any) => {
       >
         <Form>
           <div className={`${styles['custom-dropdown']} m-3`}>
-            <h4 className={` fs-20 fw-semibold`}>Target Industry Sector</h4>
+            <h4 className={` fs-20 fw-semibold mt-5`}>
+              Target Industry Sector
+            </h4>
             <MultiSelect options={options} />
           </div>
 

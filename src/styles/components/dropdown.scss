@@ -31,6 +31,7 @@
     font-size: 20px;
     font-weight: var(--fw-500);
     color: var(--gray-600);
+    margin-left: 15px;
     @include respond(mobile) {
       font-size: 18px;
     }

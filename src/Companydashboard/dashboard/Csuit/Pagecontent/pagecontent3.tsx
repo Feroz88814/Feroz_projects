@@ -46,7 +46,7 @@ const PageContent2 = (props: any) => {
       >
         <Form>
           <div className={`${styles['custom-dropdown']} m-4`}>
-            <h5 className="fs-20 fw-semibold">
+            <h5 className="fs-20 fw-semibold mt-5">
               Your CFO is expected to focus most on
               <br /> the following areas
             </h5>

@@ -37,7 +37,9 @@ const Executive = () => {
   const handlePrevStep = () => {
     router.push('/companieslite/dashboard')
   }
+  // const [currentStep, setCurrentStep] = useState(1)
 
+  const stepLabels = ['Role', 'Target Companies', 'Role Information']
   useEffect(() => {
     // Check if the route is '/executive' and if the modal query parameter is present
     const isModalQueryParamPresent = router.query.modal === 'true'
@@ -71,7 +73,7 @@ const Executive = () => {
           className={`${styles['squareBoxesContainer']} d-flex justify-content-around gap-3 p-4`}
         >
           <div className={`${styles['squareBox']}  border`}>
-            <ProgressBar currentStep={1} />
+            <ProgressBar currentStep={1} stepLabels={stepLabels} />
             <div className={`${styles.act_radiogroup} `}>
               {onboardingOptions.map((option) => (
                 <label

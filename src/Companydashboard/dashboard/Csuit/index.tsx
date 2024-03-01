@@ -23,6 +23,7 @@ const Executive = () => {
     }
   }
 
+  const stepLabels = ['Role', 'Target Companies', 'Role Information']
   const handlePrevStep = () => {
     if (currentStep > 1) {
       setCurrentStep(currentStep - 1)
@@ -70,7 +71,7 @@ const Executive = () => {
         {currentStep !== 4 && (
           <div className={` d-flex justify-content-around gap-3 p-4`}>
             <div className={`${styles['squareBox']} border`}>
-              <ProgressBar currentStep={currentStep} />
+              <ProgressBar currentStep={currentStep} stepLabels={stepLabels} />
               {currentStep === 1 && <PageContent data={data[0]} />}
               {currentStep === 2 && <PageContent2 data2={data[1]} />}
               {currentStep === 3 && <PageContent3 data2={data[1]} />}
