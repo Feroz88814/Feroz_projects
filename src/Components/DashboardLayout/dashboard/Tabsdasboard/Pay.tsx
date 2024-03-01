@@ -10,19 +10,19 @@ import Content3 from '../Tabscontent/Pay/Content3';
 
 const tabsData = [
   {
-    title: 'Size by Revenue',
-    description: 'Your company revenue, compared to companies in your sector.',
-    number: "$365B"
+    title: 'MA Index',
+    description: 'Your Market Attractiveness based on pay, performance and size of your current role..',
+    number: "45.5"
   },
   {
-    title: 'Size by Employees',
-    description: 'Your company employees, compared to companies in your sector.',
-    number: "5K"
+    title: 'PV Index',
+    description: 'Your pay matched with performance in your sector.',
+    number: "25"
   },
   {
-    title: 'Time in role',
-    description: 'Your time in role compared to your peers in companies similar to yours in revenue.',
-    number: "15Yrs"
+    title: 'PM Index',
+    description: 'Your pay matched with companies similar in size to your company.',
+    number: "87"
   },
 ];
 
