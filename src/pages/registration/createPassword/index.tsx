@@ -11,6 +11,7 @@ import eyeClose from '../../../../public/images/svg/password/closeEye.svg'
 import checkIocn from '../../../../public/images/svg/password/check.svg'
 import uncheckIocn from '../../../../public/images/svg/password/invaild.svg'
 import { createPassword } from '../../api/onboarding'
+import { useRemoveBodyBorder } from '../../../Components/Common/Methods'
 
 interface FormValues {
   password: string
@@ -21,18 +22,14 @@ const CreatePassword = () => {
   const router = useRouter()
   const emailId = router?.query?.email
   const userType = router?.query?.userType
+
+  useRemoveBodyBorder()
+
   useEffect(() => {
-    const body = document.body
-    if (body) {
-      body.classList.add('removeframeborder')
-      return () => {
-        body.classList.remove('removeframeborder')
-      }
-    }
     if (!emailId && !userType) {
       router.push('/onboarding')
     }
-  }, [])
+  }, [emailId, userType, router])
 
   const togglePasswordVisibility = () => {
     setShowPassword((prevShowPassword) => !prevShowPassword)

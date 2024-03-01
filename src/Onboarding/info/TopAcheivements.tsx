@@ -6,7 +6,12 @@ import Image from 'next/image'
 import Spider from '../../../public/images/spider-chart.svg'
 import center from '../../../public/images/svg/slider-knob.svg'
 import Horizon from '../../../public/images/svg/Horizontal.svg'
-const TopAcheivements = ({ data }: any) => {
+const TopAcheivements = ({
+  data,
+  handleChangeQut,
+  answerType,
+  alldata,
+}: any) => {
   const options = useMemo(
     () =>
       data?.onboardingOption[0].onboading_dropdown.map((option: any) => ({
@@ -15,7 +20,11 @@ const TopAcheivements = ({ data }: any) => {
     [data],
   )
 
-  const [selectedOptions, setSelectedOptions] = React.useState<string[]>([])
+  const initialSelectedOption = alldata[data?.postID]?.answer || []
+
+  const [selectedOptions, setSelectedOptions] = React.useState<string[]>(
+    initialSelectedOption,
+  )
 
   const handleOptionClick = (option: any) => {
     if (selectedOptions.includes(option.label)) {
@@ -27,7 +36,7 @@ const TopAcheivements = ({ data }: any) => {
 
   const imageRef = React.useRef<HTMLImageElement>(null)
 
-  let [textPositions, setTextPositions] = React.useState<any[]>([])
+  const [textPositions, setTextPositions] = React.useState<any[]>([])
   function calculateAngle(x1: number, y1: number, x2: number, y2: number) {
     const angleRadians = Math.atan2(y2 - y1, x2 - x1)
 
@@ -37,6 +46,17 @@ const TopAcheivements = ({ data }: any) => {
 
     return positiveAngle
   }
+
+  React.useEffect(() => {
+    const qutParam = {
+      question_id: data?.postID,
+      answer_type: answerType,
+      answer: selectedOptions,
+      key_attribute: data?.keyAttr,
+      sec_data: selectedOptions,
+    }
+    handleChangeQut(qutParam)
+  }, [selectedOptions])
 
   React.useEffect(() => {
     const calculateTextPositions = () => {

@@ -138,7 +138,7 @@ const Registration = () => {
             router.push(
               {
                 pathname: `/registration/createPassword`,
-                query: { email: submittedEmail, userType: userType },
+                query: { email: submittedEmail, userType },
               },
               `/registration/createPassword`,
             )

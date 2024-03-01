@@ -5,12 +5,34 @@ import Image from 'next/image'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import { CustomDropdown } from '../../Components/customDropdown'
 
-const EverLedAnIpo = ({ data }: any) => {
+const EverLedAnIpo = ({ data, handleChangeQut, answerType, alldata }: any) => {
   const options = [
     { label: 'Yes', value: 'Yes' },
     { label: 'No', value: 'No' },
   ]
-  const [leadStatus, setLeadStatus] = React.useState()
+
+  const defaultValue = alldata[data?.postID]?.answer as string
+  const selectedOptions = options.filter((itm) => itm.value === defaultValue)
+  const [leadStatus, setLeadStatus] = React.useState<any>()
+
+  React.useEffect(() => {
+    if (defaultValue) {
+      setLeadStatus(selectedOptions)
+    }
+  }, [defaultValue])
+
+  React.useEffect(() => {
+    console.log('raj', leadStatus?.[0])
+    const qutParam = {
+      question_id: data?.postID,
+      answer_type: answerType,
+      answer: leadStatus?.[0]?.value || null,
+      key_attribute: data?.keyAttr,
+      sec_data: leadStatus?.[0]?.value || '',
+    }
+    handleChangeQut(qutParam)
+  }, [leadStatus, data])
+
   return (
     <div className={styles.act_stepsgrid}>
       <div>
