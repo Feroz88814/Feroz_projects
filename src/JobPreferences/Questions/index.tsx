@@ -92,12 +92,6 @@ const Question = () => {
     //     setSelectedValue(selectedValue);
     // };
 
-    const [selectedValue, setSelectedValue] = useState(null);
-
-    const valueChange = (selectedValue:any) => {
-        setSelectedValue(selectedValue);
-    };
-
     
 
     const [value, setValue] = useState<[number,number]>([0,sliderOptions[0].value]);
@@ -118,17 +112,22 @@ const Question = () => {
                                 <Image onClick={handleBack} src={BackImg} alt="Back-arrow" className={style.back_img} />
                                 <h2>Job role I am interested in</h2>
                                 <div className="form-floating form-group">
-                                    <CustomDropdown
+                                    {/* <CustomDropdown
                                     placeholder="Add a role"
                                     value={selectedValue}
                                     onChange={valueChange}
                                     options={options}
+                                    /> */}
+
+                                    <CustomDropdown
+                                    placeholder="Add a role"
+                                    options={options}
                                     />
-                                    {selectedValue && (
+                                    {/* {selectedValue && (
                                         <div>
                                             Selected value: {selectedValue}
                                         </div>
-                                    )}
+                                    )} */}
                                 </div>
                                 </div>
                                 <div>
