@@ -20,7 +20,7 @@ const ComingSoonScreenSlider = ({
   const handleSliderChange = (value: number | number[]) => {
     setSliderValue(value as [number, number])
   }
-  console.log('raj', alldata)
+  console.log('raj', answerType)
   const [unitForDB, setUnitForDB] = React.useState('')
 
   React.useEffect(() => {

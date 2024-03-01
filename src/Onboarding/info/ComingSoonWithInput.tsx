@@ -4,7 +4,13 @@ import StepComponent from '../Common/StepComponent'
 import ComingSoon from '../../../public/images/coming-soon.png'
 import Image from 'next/image'
 
-const ComingSoonWithInput = ({ data, inputFields, setInputFields }: any) => {
+const ComingSoonWithInput = ({
+  data,
+  inputFields,
+  setInputFields,
+  answerType,
+  handleChangeQut,
+}: any) => {
   const handleInputChange = (index: any, key: string, value: string) => {
     setInputFields((prevValues: any[]) => {
       return prevValues.map((item: any, i: any) => {
@@ -15,6 +21,16 @@ const ComingSoonWithInput = ({ data, inputFields, setInputFields }: any) => {
       })
     })
   }
+  React.useEffect(() => {
+    const qutParam = {
+      question_id: data?.postID,
+      answer_type: answerType,
+      answer: inputFields,
+      key_attribute: data?.keyAttr,
+      sec_data: null,
+    }
+    handleChangeQut && handleChangeQut(qutParam)
+  }, [inputFields, data])
 
   return (
     <div className={`${styles.act_stepsgrid} `}>
@@ -36,7 +52,7 @@ const ComingSoonWithInput = ({ data, inputFields, setInputFields }: any) => {
                     key={key}
                     value={item[key]}
                     id={'label' + index}
-                    placeholder='--'
+                    placeholder="--"
                     onChange={(e) =>
                       handleInputChange(index, key, e.target.value)
                     }

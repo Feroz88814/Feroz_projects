@@ -42,7 +42,14 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
       (Array.isArray(question.answer) &&
         question.answer.length > 0 &&
         (question.answer_type === 'workedInindustry' ||
-          question.answer_type === 'topAcheivement'))
+          question.answer_type === 'topAcheivement')) ||
+      (question?.answer !== null &&
+        Array.isArray(question.answer) &&
+        Object.values(question.answer?.[0]).every((v) => v !== '') &&
+        (question.answer_type === 'annualCashbonus' ||
+          question.answer_type === 'companyPerformance' ||
+          question.answer_type === 'annualStockGrant' ||
+          question.answer_type === 'performanceBasedStock'))
     ) {
       const reqBody = {
         ...question,
@@ -54,7 +61,6 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
           if (currentStep < totalSteps) {
             setCurrentStep(currentStep + 1)
           } else {
-            // If on the last step, navigate to the registration page
             router.push('/registration')
           }
         })
@@ -73,28 +79,23 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
       router.back()
     }
   }
+
   const [data, setData] = React.useState<any[]>([])
 
   const [annualCashBonus, setAnnualCashBonus] = React.useState([
-    { individual_perfomance: '' },
-    { company_performance: '' },
+    { individual_perfomance: '', company_performance: '' },
   ])
 
   const [companyPerformance, setCompanyPerformance] = useState([
-    { profit_growth: '' },
-    { revenue_growth: '' },
-    { other: '' },
+    { profit_growth: '', revenue_growth: '', other: '' },
   ])
 
   const [annualStockGrant, setAnnualStockGrant] = useState([
-    { time_vested_portion: '' },
-    { performance_linked_portion: '' },
+    { time_vested_portion: '', performance_linked_portion: '' },
   ])
 
   const [performanceBasedStock, setPerformanceBasedStock] = useState([
-    { revenue_growth: '' },
-    { TSR_based: '' },
-    { other: '' },
+    { revenue_growth: '', TSR_based: '', other: '' },
   ])
 
   const handleChangeQut = (quesData: any) => {
@@ -116,7 +117,6 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     setQuestion(quesData)
     setshowError('')
   }
-  console.log(question, 'quesData')
   React.useEffect(() => {
     axios
       .post(base_url + '/csute-onboarding-eighty', {
@@ -127,6 +127,11 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
   }, [])
 
   const skippablePages = [21, 22, 24, 25, 26, 27, 28, 29, 30]
+  const handleSkipStep = () => {
+    if (currentStep > 1) {
+      setCurrentStep(currentStep + 1)
+    }
+  }
   return (
     <div
       className={`${styles.act_onboardContent}
@@ -269,7 +274,12 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
           />
         </Step>
         <Step stepNumber={14} currentStep={currentStep}>
-          <NetImpact data={data[13]} />
+          <NetImpact
+            data={data[13]}
+            handleChangeQut={handleChangeQut}
+            answerType="netImapact"
+            alldata={alldata}
+          />
         </Step>
         <Step stepNumber={15} currentStep={currentStep}>
           <ScreenWithBarGraph
@@ -313,7 +323,12 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
         </Step>
         {/* salary section starts */}
         <Step stepNumber={19} currentStep={currentStep}>
-          <ScreenWithSpeedometer data={data[18]} />
+          <ScreenWithSpeedometer
+            data={data[18]}
+            handleChangeQut={handleChangeQut}
+            answerType="annualbasesalary"
+            alldata={alldata}
+          />
         </Step>
         <Step stepNumber={20} currentStep={currentStep}>
           <ScreenWithBarGraph
@@ -330,6 +345,9 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
             data={data[20]}
             inputFields={annualCashBonus}
             setInputFields={setAnnualCashBonus}
+            handleChangeQut={handleChangeQut}
+            answerType="annualCashbonus"
+            alldata={alldata}
           />
         </Step>
         <Step stepNumber={22} currentStep={currentStep}>
@@ -337,10 +355,18 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
             data={data[21]}
             inputFields={companyPerformance}
             setInputFields={setCompanyPerformance}
+            handleChangeQut={handleChangeQut}
+            answerType="companyPerformance"
+            alldata={alldata}
           />
         </Step>
         <Step stepNumber={23} currentStep={currentStep}>
-          <ScreenWithSpeedometer data={data[22]} />
+          <ScreenWithSpeedometer
+            data={data[22]}
+            handleChangeQut={handleChangeQut}
+            answerType="annualvalueofstock"
+            alldata={alldata}
+          />
         </Step>
       </div>
       <Step stepNumber={24} currentStep={currentStep}>
@@ -348,29 +374,60 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
           data={data[23]}
           inputFields={annualStockGrant}
           setInputFields={setAnnualStockGrant}
+          handleChangeQut={handleChangeQut}
+          answerType="annualStockGrant"
+          alldata={alldata}
         />
       </Step>
       <Step stepNumber={25} currentStep={currentStep}>
-        <ComingSoonScreenSlider data={data[24]} />
+        <ComingSoonScreenSlider
+          data={data[24]}
+          handleChangeQut={handleChangeQut}
+          answerType="performanceperiod"
+          alldata={alldata}
+        />
       </Step>
       <Step stepNumber={26} currentStep={currentStep}>
         <ComingSoonWithInput
           data={data[25]}
           inputFields={performanceBasedStock}
           setInputFields={setPerformanceBasedStock}
+          handleChangeQut={handleChangeQut}
+          answerType="performanceBasedStock"
+          alldata={alldata}
         />
       </Step>
       <Step stepNumber={27} currentStep={currentStep}>
-        <ComingSoonScreenSlider data={data[26]} />
+        <ComingSoonScreenSlider
+          data={data[26]}
+          handleChangeQut={handleChangeQut}
+          answerType="valueofstockoptions"
+          alldata={alldata}
+        />
       </Step>
       <Step stepNumber={28} currentStep={currentStep}>
-        <ComingSoonScreenSlider data={data[27]} />
+        <ComingSoonScreenSlider
+          data={data[27]}
+          handleChangeQut={handleChangeQut}
+          answerType="grantpriceoflatest"
+          alldata={alldata}
+        />
       </Step>
       <Step stepNumber={29} currentStep={currentStep}>
-        <ComingSoonScreenSlider data={data[28]} />
+        <ComingSoonScreenSlider
+          data={data[28]}
+          handleChangeQut={handleChangeQut}
+          answerType="blackscholesvalue"
+          alldata={alldata}
+        />
       </Step>
       <Step stepNumber={30} currentStep={currentStep}>
-        <ComingSoonScreenSlider data={data[29]} />
+        <ComingSoonScreenSlider
+          data={data[29]}
+          handleChangeQut={handleChangeQut}
+          answerType="vestingperiod"
+          alldata={alldata}
+        />
       </Step>
       <Step stepNumber={31} currentStep={currentStep}>
         <CapturedValues setIsVideoSmall={setIsVideoSmall} />
@@ -396,7 +453,10 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
               : 'Go to Dashboard'}
           </button>
           {skippablePages.includes(currentStep) && (
-            <button className="act-btn act-border act-border-pri-info">
+            <button
+              className="act-btn act-border act-border-pri-info"
+              onClick={handleSkipStep}
+            >
               Skip if it does not apply
             </button>
           )}
