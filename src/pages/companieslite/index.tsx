@@ -4,6 +4,7 @@ import DashboardLayout from '../../Companydashboard'
 
 const DashboardIndex = () => {
   return <DashboardLayout />
+
 }
 
 export default DashboardIndex

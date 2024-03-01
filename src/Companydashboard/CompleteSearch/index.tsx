@@ -1,8 +1,12 @@
 import React from 'react'
+import style from './completeSearch.module.scss'
+import ProfileCard from './ProfileCard'
 
 function index() {
     return (
-        <div>Complete search component</div>
+        <div className={style.frame_pddg}>
+            <ProfileCard />
+        </div>
     )
 }
 
