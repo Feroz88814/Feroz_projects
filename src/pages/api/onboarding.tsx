@@ -18,7 +18,17 @@ const getUserToken = () => {
   }
   return config
 }
-
+const setUserType = (val: string) => {
+  sessionStorage.setItem('user', val)
+  return
+}
+export const getUserType = (key: string) => {
+  const user = sessionStorage.getItem(key)
+  return user
+}
+export const clearSession = () => {
+  sessionStorage.clear()
+}
 export const getUserTempToken = async () => {
   try {
     const response = await axios.get(
@@ -41,6 +51,7 @@ export const updateUserType = async (parameter: any) => {
       parameter,
       getAuthTokenHeader(),
     )
+    setUserType(parameter?.user_type)
     return response
   } catch (err: any) {
     return err.response

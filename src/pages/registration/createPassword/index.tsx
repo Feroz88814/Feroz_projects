@@ -22,15 +22,13 @@ const CreatePassword = () => {
   const router = useRouter()
   const emailId = router?.query?.email
   const userType = router?.query?.userType
-  console.log(emailId, 'emailId')
-  console.log(userType, 'userType')
   useRemoveBodyBorder()
 
   useEffect(() => {
-    if (!emailId && !userType) {
+    if (!emailId) {
       router.push('/onboarding')
     }
-  }, [emailId, userType, router])
+  }, [emailId])
 
   const togglePasswordVisibility = () => {
     setShowPassword((prevShowPassword) => !prevShowPassword)
@@ -77,7 +75,6 @@ const CreatePassword = () => {
     createPassword(reqBody)
       .then((res: any) => {
         if (res.data.success) {
-          //router.push('/registration/createAccount')
           router.push(
             {
               pathname: `/registration/createAccount`,

@@ -18,7 +18,7 @@ import ComingSoonWithInput from '../ComingSoonWithInput'
 import CapturedValues from '../CapturedValues'
 import SuccessMsgPage from '../SuccessMsgPage'
 import BackIcon from '../../../Components/Common/BackIcon'
-import { saveData } from '../../../pages/api/onboarding'
+import { saveData, clearSession } from '../../../pages/api/onboarding'
 
 const RightSideContent = ({ setIsVideoSmall }: any) => {
   const router = useRouter()
@@ -124,6 +124,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
       })
       .then((res) => setData(res.data.data))
       .catch((err) => console.log(err.message))
+    clearSession()
   }, [])
 
   const skippablePages = [21, 22, 24, 25, 26, 27, 28, 29, 30]

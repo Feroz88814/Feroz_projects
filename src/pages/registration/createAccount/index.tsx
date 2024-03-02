@@ -17,11 +17,11 @@ const CreateAccountSchema = Yup.object().shape({
 const CreateAccount = () => {
   const router = useRouter()
   const userType = router?.query?.userType
-
+  console.log(userType, 'CreateAccount')
   useRemoveBodyBorder()
 
   React.useEffect(() => {
-    if (!userType) router.push('/onboarding')
+    //if (!userType) router.push('/onboarding')
   }, [userType, router])
 
   const handleSubmit = (values: any) => {
