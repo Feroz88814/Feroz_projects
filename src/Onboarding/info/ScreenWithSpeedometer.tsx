@@ -14,11 +14,10 @@ const ScreenWithSpeedometer = ({
   alldata,
   answerType,
 }: any) => {
-  console.log(data?.onboardingOption[0], 'first')
   const getOptions = data?.onboardingOption[0]
   const rcsliderOptions = {
     ...data?.onboardingOption[0],
-    min: convertToNumber(getOptions.min + getOptions.unit_for_min),
+    min: convertToNumber(getOptions?.min + getOptions.unit_for_min),
     max: convertToNumber(getOptions.max + getOptions.unit_for_max),
   }
   const marks: any = {}

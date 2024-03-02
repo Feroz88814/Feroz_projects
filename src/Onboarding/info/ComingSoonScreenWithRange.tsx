@@ -17,7 +17,16 @@ const ComingSoonScreenSlider = ({ data, handleChangeQut, answerType }: any) => {
     max: convertToNumber(getOptions.max + getOptions.unit_for_max),
   }
   const marks: any = {}
-  if (answerType !== 'grantpriceoflatest' && answerType !== 'vestingperiod') {
+  const noCurrency = [
+    'grantpriceoflatest',
+    'vestingperiod',
+    'companycurrentdebt',
+    'companycurrentequity',
+    'changeintaxrate',
+    'performanceperiod',
+    'blackscholesvalue',
+  ]
+  if (!noCurrency.includes(answerType)) {
     marks[rcsliderOptions.min] = currencyConverter(rcsliderOptions.min)
     marks[rcsliderOptions.max] = currencyConverter(rcsliderOptions.max)
   }

@@ -53,7 +53,7 @@ const TopAcheivements = ({
       answer_type: answerType,
       answer: selectedOptions,
       key_attribute: data?.keyAttr,
-      sec_data: selectedOptions,
+      sec_data: '',
     }
     handleChangeQut(qutParam)
   }, [selectedOptions])
