@@ -8,6 +8,8 @@ interface props {
   onChangeComplete?: any
   unit_for_min: string
   unit_for_max: string
+  format?: any
+  marks?: any
 }
 const RangeSliderComponent = (props: props) => {
   const {
@@ -18,6 +20,8 @@ const RangeSliderComponent = (props: props) => {
     onChangeComplete,
     unit_for_min,
     unit_for_max,
+    format,
+    marks,
   } = props
   return (
     <div className="mt-md-5 pt-2 w-100">
@@ -27,17 +31,20 @@ const RangeSliderComponent = (props: props) => {
         value={value}
         onChange={onChange}
         onChangeComplete={onChangeComplete}
+        format={format}
         unit={unit_for_min}
+        marksValue={marks}
       />
-
-      <div className="d-flex justify-content-between mt-1">
-        <span>
-          {min} {unit_for_min}{' '}
-        </span>
-        <span>
-          {max} {unit_for_max}
-        </span>
-      </div>
+      {!marks && (
+        <div className="d-flex justify-content-between mt-1">
+          <span>
+            {min} {unit_for_min}{' '}
+          </span>
+          <span>
+            {max} {unit_for_max}
+          </span>
+        </div>
+      )}
       <p
         className="fs-14 mt-3"
         style={{ fontStyle: 'italic', color: 'rgba(50, 50, 50, 0.75)' }}

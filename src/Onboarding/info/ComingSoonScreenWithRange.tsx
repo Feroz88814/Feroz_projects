@@ -4,36 +4,36 @@ import RangeSliderComponent from '../Common/RangeSliderComponent'
 import StepComponent from '../Common/StepComponent'
 import ComingSoon from '../../../public/images/coming-soon.png'
 import Image from 'next/image'
+import {
+  convertToNumber,
+  currencyConverter,
+} from '../../Components/Common/Methods'
 
-const ComingSoonScreenSlider = ({
-  data,
-  handleChangeQut,
-  answerType,
-  alldata,
-}: any) => {
-  const rcsliderOptions = data?.onboardingOption || []
-
-  const rcOption = rcsliderOptions[0]
-
+const ComingSoonScreenSlider = ({ data, handleChangeQut, answerType }: any) => {
+  const getOptions = data?.onboardingOption[0]
+  const rcsliderOptions = {
+    ...data?.onboardingOption[0],
+    min: convertToNumber(getOptions.min + getOptions.unit_for_min),
+    max: convertToNumber(getOptions.max + getOptions.unit_for_max),
+  }
+  const marks: any = {}
+  if (answerType !== 'grantpriceoflatest' && answerType !== 'vestingperiod') {
+    marks[rcsliderOptions.min] = currencyConverter(rcsliderOptions.min)
+    marks[rcsliderOptions.max] = currencyConverter(rcsliderOptions.max)
+  }
   const [sliderValue, setSliderValue] = React.useState<any>(0)
 
   const handleSliderChange = (value: number | number[]) => {
     setSliderValue(value as [number, number])
   }
-  console.log('raj', alldata)
-  const [unitForDB, setUnitForDB] = React.useState('')
-
-  React.useEffect(() => {
-    if (rcOption.unit_for_min === 'M') setUnitForDB('000000')
-  }, [rcOption.unit_for_min])
 
   React.useEffect(() => {
     const qutParam = {
       question_id: data?.postID,
       answer_type: answerType,
-      answer: sliderValue + unitForDB,
+      answer: sliderValue,
       key_attribute: data?.keyAttr,
-      sec_data: sliderValue + unitForDB,
+      sec_data: sliderValue,
     }
     handleChangeQut && handleChangeQut(qutParam)
   }, [sliderValue])
@@ -43,12 +43,14 @@ const ComingSoonScreenSlider = ({
       <div>
         <StepComponent heading={data?.title} description={data?.subContent} />
         <RangeSliderComponent
-          min={rcOption.min}
-          max={rcOption.max}
+          min={rcsliderOptions?.min}
+          max={rcsliderOptions?.max}
           value={sliderValue}
           onChange={handleSliderChange}
-          unit_for_min={rcOption.unit_for_min}
-          unit_for_max={rcOption.unit_for_max}
+          format={'dollars'}
+          unit_for_min={rcsliderOptions?.unit_for_min}
+          unit_for_max={rcsliderOptions?.unit_for_max}
+          marks={Object.keys(marks).length > 0 ? marks : null}
         />
       </div>
 

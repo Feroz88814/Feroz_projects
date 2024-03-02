@@ -25,6 +25,7 @@ const Registration = () => {
   const tempUserId = router?.query?.uId
   const alldata = router.query.data ? JSON.parse(router.query.data as any) : ''
   const userType = router?.query?.userType
+  console.log(userType, 'userType')
   const [currentStep, setCurrentStep] = useState(1)
   const [submittedEmail, setSubmittedEmail] = useState('')
   const [userToken, setUserToken] = useState(null)

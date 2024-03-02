@@ -86,7 +86,7 @@ const CEOPage = (props: VideoTypeProps) => {
     setQuestion(quesData)
     setshowError('')
   }
-
+  console.log(alldata, 'aaaaa')
   return (
     <div
       className={`${styles.act_onboardContent} ${styles.act_onboardContent__steps} position-relative`}
@@ -133,7 +133,7 @@ const CEOPage = (props: VideoTypeProps) => {
             data={data[3]}
             handleChangeQut={handleChangeQut}
             alldata={alldata}
-            answerType ='noofyears'
+            answerType="noofyears"
           />
         </Step>
         {showError && (

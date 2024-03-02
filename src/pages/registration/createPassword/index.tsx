@@ -22,7 +22,8 @@ const CreatePassword = () => {
   const router = useRouter()
   const emailId = router?.query?.email
   const userType = router?.query?.userType
-
+  console.log(emailId, 'emailId')
+  console.log(userType, 'userType')
   useRemoveBodyBorder()
 
   useEffect(() => {

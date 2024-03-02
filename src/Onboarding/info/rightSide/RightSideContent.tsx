@@ -13,7 +13,7 @@ import TopAcheivements from '../TopAcheivements'
 import ComingSoonScreenSlider from '../ComingSoonScreenWithRange'
 import EverLedAnIpo from '../EverLedAnIpo'
 import NetImpact from '../NetImpact'
-import ScreenWithSpeedometer from '../../Ceo/Steps/Step4'
+import ScreenWithSpeedometer from '../ScreenWithSpeedometer'
 import ComingSoonWithInput from '../ComingSoonWithInput'
 import CapturedValues from '../CapturedValues'
 import SuccessMsgPage from '../SuccessMsgPage'
@@ -402,7 +402,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
           data={data[26]}
           handleChangeQut={handleChangeQut}
           answerType="valueofstockoptions"
-          alldata={alldata}
+          //alldata={alldata}
         />
       </Step>
       <Step stepNumber={28} currentStep={currentStep}>
@@ -430,7 +430,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
         />
       </Step>
       <Step stepNumber={31} currentStep={currentStep}>
-        <CapturedValues setIsVideoSmall={setIsVideoSmall} />
+        <CapturedValues setIsVideoSmall={setIsVideoSmall} alldata={alldata} />
       </Step>
       <Step stepNumber={32} currentStep={currentStep}>
         <SuccessMsgPage setIsVideoSmall={setIsVideoSmall} />
@@ -440,7 +440,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
           <div>{showError}</div>
         </div>
       )}
-
+      {currentStep + 'dsfdsfdsfdsfsd'}
       <div className={styles.act_stepsFooter}>
         <div className="d-flex gap-3 gap-md-4">
           <button
