@@ -89,50 +89,52 @@ const ProfileHead = ({ title, subTitle, email }: any) => {
               </div>
             </h1>
             <p className={`${styles.act_recCard_des}`}>{subTitle}</p>
-            <div className={`${styles.act_heading_btns} d-flex gap-3  mb-3`}>
-              {tabkey !== 'Selected' && (
+          </div>
+          <div
+            className={`${styles.act_heading_btns} d-flex gap-3 position-absolute mb-3`}
+          >
+            {tabkey !== 'Selected' && (
+              <button
+                className={`act-btn act-border-gray py-2 d-flex gap-2  ${styles['act-btntab-item']}`}
+              >
+                <Image src={Trash} alt="download icon" className="mt-1" />
+                Drop
+              </button>
+            )}
+            {tabkey === 'Shortlisted' && (
+              <button
+                type="submit"
+                className="act-btn act-btn-primary py-2 d-flex gap-2 align-items-center"
+              >
+                Move to Interview
+              </button>
+            )}
+            {tabkey === 'Interview' && (
+              <button
+                type="submit"
+                className="act-btn act-btn-primary py-2 d-flex gap-2 align-items-center"
+              >
+                Offer Job
+              </button>
+            )}
+            {tabkey === 'Selected' && (
+              <button
+                type="submit"
+                className="act-btn act-btn-primary py-2 d-flex gap-2 align-items-center"
+              >
+                Complete Search
+              </button>
+            )}
+            {tabkey !== 'Shortlisted' &&
+              tabkey !== 'Interview' &&
+              tabkey !== 'Selected' && (
                 <button
-                  className={`act-btn act-border-gray py-2 d-flex gap-2  ${styles['act-btntab-item']}`}
+                  className={`act-btn act-border-gray py-2 d-flex gap-2 ${styles['act-btntab-item']}`}
                 >
-                  <Image src={Trash} alt="download icon" className="mt-1" />
-                  Drop
+                  <Image src={StarIcon} alt="download icon" />
+                  Keep
                 </button>
               )}
-              {tabkey === 'Shortlisted' && (
-                <button
-                  type="submit"
-                  className="act-btn act-btn-primary py-2 d-flex gap-2 align-items-center"
-                >
-                  Move to Interview
-                </button>
-              )}
-              {tabkey === 'Interview' && (
-                <button
-                  type="submit"
-                  className="act-btn act-btn-primary py-2 d-flex gap-2 align-items-center"
-                >
-                  Offer Job
-                </button>
-              )}
-              {tabkey === 'Selected' && (
-                <button
-                  type="submit"
-                  className="act-btn act-btn-primary py-2 d-flex gap-2 align-items-center"
-                >
-                  Complete Search
-                </button>
-              )}
-              {tabkey !== 'Shortlisted' &&
-                tabkey !== 'Interview' &&
-                tabkey !== 'Selected' && (
-                  <button
-                    className={`act-btn act-border-gray py-2 d-flex gap-2 ${styles['act-btntab-item']}`}
-                  >
-                    <Image src={StarIcon} alt="download icon" />
-                    Keep
-                  </button>
-                )}
-            </div>
           </div>
         </div>
         <div className="act_profile_row d-flex">
