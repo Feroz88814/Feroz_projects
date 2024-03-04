@@ -48,7 +48,7 @@ const Content2 = () => {
               chartTitle={true}
             />
             <div className={styles['act-barchart-wrap']}>
-              <BarChart value={30} min={0} max={100} />
+              <BarChart value={30} min={0} max={100} containerId="playbar2" />
             </div>
           </div>
         )}

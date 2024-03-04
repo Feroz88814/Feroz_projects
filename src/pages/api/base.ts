@@ -1,3 +1,3 @@
-export const base_url = 'https://terra-cms.irepo.in/actualized-cms/wp-json/api'
-export const base_url_app = 'https://actualized-uat-api.irepo.in'
-export const base_url_sec = 'https://actualized-uat-api-sec.irepo.in'
+export const base_url = process.env.base_url
+export const base_url_app = process.env.base_url_app
+export const base_url_sec = process.env.base_url_sec

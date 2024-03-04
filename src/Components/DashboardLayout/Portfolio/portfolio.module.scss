@@ -19,3 +19,18 @@ $gap-inline: 25px;
     grid-template-columns: repeat(2, 1fr);
     gap: $gap-inline;
 }
+
+.act-panelhead-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.act-experience {
+    @extend .fs-32;
+    display: inline-block;
+    letter-spacing: var(--spacing1);
+    b {
+        letter-spacing: var(--spacing1);
+    }
+}

@@ -7,6 +7,7 @@ import Insights from '../../Components/DashboardLayout/Insights';
 import Portfolio from '../../Components/DashboardLayout/Portfolio';
 import News from '../../Components/DashboardLayout/News';
 import Dashboard from '../../Components/DashboardLayout/dashboard';
+import Jobs from '../../Components/DashboardLayout/Jobs';
 
 const DashboardPage = () => {
   const router = useRouter();
@@ -24,6 +25,8 @@ const DashboardPage = () => {
         return <Portfolio />;
        case 'news':
         return <News />;
+       case 'jobs':
+        return <Jobs />;
       default:
         return <Dashboard />;
     }

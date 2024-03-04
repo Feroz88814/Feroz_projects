@@ -1,0 +1,78 @@
+@import "../../../../styles/0-base/functions";
+@import "../../../../styles/utilities/text";
+
+$darkblue: #D3DBFD;
+$primaryred:#FFD9D9;
+$lightorange: #F9E0B3;
+$yellow: #F8F5BE;
+$lghtgreen: #ADF2EF;
+
+$opacity: .2;
+
+
+@mixin colored-square($background) {
+    background-color: $background;
+  }
+
+.act-recbox {
+    @include colored-square(rgba($darkblue, $opacity));
+
+    &-list {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+        // &__item {
+
+        // }
+    }
+
+    &__cntinfo {
+        height: 100%;
+        border: 1px solid var(--border-gray100);
+        border-radius: var(--bs-brrd-12);
+        padding-inline: 1rem;
+        padding-block: 1rem;
+    }
+
+    &-squre {
+        height: rem(42px);
+        width: rem(42px);
+        background-color: $darkblue;
+        border-radius: var(--bs-brrd-8);
+        @include colored-square($darkblue);
+    }
+    &--sec {
+        @include colored-square(rgba($primaryred, $opacity));
+        .act-recbox-squre{
+            @include colored-square($primaryred);
+        }
+    }
+    &--thric {
+        @include colored-square(rgba($lightorange, $opacity));
+        .act-recbox-squre{
+            @include colored-square($lightorange);
+        }
+    }
+    &--fourth {
+        @include colored-square(rgba($yellow, $opacity));
+        .act-recbox-squre{
+            @include colored-square($yellow);
+        }
+    }
+    &--fifth {
+        @include colored-square(rgba($lghtgreen, $opacity));
+        .act-recbox-squre{
+            @include colored-square($lghtgreen);
+        }
+    }
+}
+
+
+.act-media {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    &__des {
+        color: var(--gray-500);
+    }
+}

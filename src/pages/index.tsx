@@ -20,6 +20,7 @@ export default function Home({ data, error }: any) {
     }
   }, [])
   console.log(error)
+  console.log(base_url, "hello")
   if (error) {
     return (
       <h1 className="text-center w-100 h-100">
@@ -41,7 +42,7 @@ export default function Home({ data, error }: any) {
         <link rel="icon" href="/favicon.ico" />
       </Head>
       <Banner
-        videoUrl="video/bannervideo.mp4"
+        videoUrl={data?.banner?.image.url}
         Bannervideo={true}
         bannerText={data?.banner?.heading}
         bannerDescription={data?.banner?.subHeading}

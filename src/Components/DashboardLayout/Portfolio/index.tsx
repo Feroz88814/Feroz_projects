@@ -15,7 +15,7 @@ const Portfolio = () => {
         <div className="act-bgasgray hv-100">
           <div className={`${styles['act-portfolio-container']}`}>
             <AuthorPanel />
-            <TotalExprience />
+            <TotalExprience expereience="8" companiesWorked="3" />
             <CompanySize />
             <div className={styles['act-grid2']}>
               <WorkExprience />
