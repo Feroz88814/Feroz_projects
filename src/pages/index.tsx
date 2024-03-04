@@ -10,7 +10,13 @@ import axios from 'axios'
 import { useRouter } from 'next/router'
 import { isuserLoggedIn } from '../Components/Common/Methods'
 import React from 'react'
+
+
+
+
 export default function Home({ data, error }: any) {
+
+  const videoUrl = './api/proxy-video';
  
   const router = useRouter()
 
@@ -20,6 +26,7 @@ export default function Home({ data, error }: any) {
     }
   }, [])
   console.log(error)
+  console.log(base_url, "hello")
   if (error) {
     return (
       <h1 className="text-center w-100 h-100">
@@ -41,7 +48,7 @@ export default function Home({ data, error }: any) {
         <link rel="icon" href="/favicon.ico" />
       </Head>
       <Banner
-        videoUrl="video/bannervideo.mp4"
+        videoUrl={videoUrl}
         Bannervideo={true}
         bannerText={data?.banner?.heading}
         bannerDescription={data?.banner?.subHeading}

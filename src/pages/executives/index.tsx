@@ -15,6 +15,7 @@ const Executives = ({ data, error }: any) => {
       <Banner
         Bannervideo={true}
         videoUrl="video/executive.mp4"
+        // videoUrl={data?.banner?.image.url}
         bannerText={data?.banner?.heading}
         bannerDescription={data?.banner?.subText}
         buttonText={data?.banner?.ctaText}
