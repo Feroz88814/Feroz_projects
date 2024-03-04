@@ -10,7 +10,7 @@ interface ProgressBarProps {
 const getLinearGradient = (step: number, currentStep: number): string => {
   switch (step) {
     case 1:
-      return 'linear-gradient(90deg, #3A7DFF 0%, #093386 199.47%)'
+      return 'linear-gradient(90deg, #3A7DFF 0%, #093386 100.02%)'
     case 2:
       return currentStep >= step
         ? 'linear-gradient(90deg, #3A7DFF -98.68%, #093386 100.02%)'
@@ -32,18 +32,28 @@ const ProgressBar: React.FC<ProgressBarProps> = ({
     <div className={styles.container}>
       <div className={styles.wrapper}>
         <div className={`${styles.arrowSteps} d-flex`}>
-          {stepLabels.map((label, index) => (
+          {[1, 2, 3].map((step, index) => (
             <div
               key={index}
               className={`${styles.step} ${
-                currentStep >= index + 1 ? styles.current : ''
+                currentStep >= step ? styles.current : styles.step
               }`}
-              style={{ background: getLinearGradient(index + 1, currentStep) }}
-            >
-              <span>{label}</span>
-            </div>
+              style={{ background: getLinearGradient(step, currentStep) }}
+            ></div>
           ))}
         </div>
+      </div>
+      <div className="d-flex justify-content-around mt-2">
+        {stepLabels.map((label, index) => (
+          <div
+            key={index}
+            className={`${styles.label} ${
+              index === 1 ? styles.centerLabel : ''
+            } ${currentStep >= index + 1 ? styles.activeLabel : ''}`}
+          >
+            <p>{label}</p>
+          </div>
+        ))}
       </div>
     </div>
   )

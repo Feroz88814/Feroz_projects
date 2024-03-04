@@ -13,22 +13,13 @@ interface MyTabsComponentProps {
 }
 
 const MyTabsComponent: React.FC<MyTabsComponentProps> = ({ tabs }) => {
-  const storedTabKey = localStorage.getItem('tabKeys')
   const [activeKey, setActiveKey] = useState(tabs[0]?.eventKey)
-
   const handleTabSelect = (key: string | null) => {
-    console.log('keys---', key)
-
     if (key) {
-      localStorage.setItem('tabKeys', key)
       setActiveKey(key)
     }
   }
-  useEffect(() => {
-    if (storedTabKey) {
-      setActiveKey(storedTabKey)
-    }
-  }, [storedTabKey])
+
   return (
     <Tabs
       className={`${styles.navTabs} act-nav-tablines`}
