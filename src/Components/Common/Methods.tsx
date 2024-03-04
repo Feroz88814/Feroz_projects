@@ -1,5 +1,13 @@
 import { useCallback, useEffect, useState } from 'react'
 
+export const isuserLoggedIn = () => {
+  if (typeof window === 'undefined') {
+    return false;
+  }
+  const token = localStorage.getItem('token')
+  return !!token 
+}
+
 export const formatNumber = (number: number) => {
   if (number && typeof number === 'number') {
     return number.toLocaleString('en-US', {

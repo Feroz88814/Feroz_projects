@@ -1,19 +1,12 @@
 /* eslint-disable @next/next/no-img-element */
-import React, { useEffect } from 'react'
+import React from 'react'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import Leftvideo from '../../Onboarding/Common/leftVideo'
-import LoginForm from '../Login/loginForm'
+import LoginForm from '../../Components/loginForm'
+import { useRemoveBodyBorder } from '../../Components/Common/Methods'
 
 const Login = () => {
-  useEffect(() => {
-    const body = document.body
-    if (body) {
-      body.classList.add('removeframeborder')
-      return () => {
-        body.classList.remove('removeframeborder')
-      }
-    }
-  }, [])
+useRemoveBodyBorder()
 
   return (
     <div className={styles.act_gridsplit}>

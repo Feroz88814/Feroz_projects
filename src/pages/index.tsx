@@ -7,7 +7,19 @@ import YourData from '../Components/Home/YourData'
 import SuiteLeaders from '../Components/Home/Suiteleaders'
 import { base_url } from './api/base'
 import axios from 'axios'
+import { useRouter } from 'next/router'
+import { isuserLoggedIn } from '../Components/Common/Methods'
+import React from 'react'
 export default function Home({ data, error }: any) {
+ 
+  const router = useRouter()
+
+  React.useEffect(() => {
+    if (isuserLoggedIn()) {
+      router.push('dashboard')
+    }
+  }, [])
+  console.log(error)
   if (error) {
     return (
       <h1 className="text-center w-100 h-100">
@@ -15,7 +27,6 @@ export default function Home({ data, error }: any) {
       </h1>
     )
   }
-  console.log(error)
   return (
     <>
       <Head>
