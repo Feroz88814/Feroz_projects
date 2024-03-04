@@ -70,11 +70,13 @@ interface TooltipSliderProps extends SliderProps {
   // eslint-disable-next-line no-unused-vars
   tipFormatter?: (value: number) => React.ReactNode
   tipProps?: any
+  marks?: any
 }
 
 const TooltipSlider: React.FC<TooltipSliderProps> = ({
   tipFormatter,
   tipProps,
+  marks,
   ...props
 }) => {
   const tipHandleRender: SliderProps['handleRender'] = (node, handleProps) => (
@@ -87,7 +89,7 @@ const TooltipSlider: React.FC<TooltipSliderProps> = ({
       {node}
     </HandleTooltip>
   )
-
+  console.log(marks, 'marksmarks')
   return (
     <Slider
       {...props}
@@ -111,6 +113,7 @@ const TooltipSlider: React.FC<TooltipSliderProps> = ({
           opacity: 1,
         },
       }}
+      marks={marks}
     />
   )
 }

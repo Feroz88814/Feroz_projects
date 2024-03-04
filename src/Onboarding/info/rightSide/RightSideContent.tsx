@@ -13,12 +13,12 @@ import TopAcheivements from '../TopAcheivements'
 import ComingSoonScreenSlider from '../ComingSoonScreenWithRange'
 import EverLedAnIpo from '../EverLedAnIpo'
 import NetImpact from '../NetImpact'
-import ScreenWithSpeedometer from '../../Ceo/Steps/Step4'
+import ScreenWithSpeedometer from '../ScreenWithSpeedometer'
 import ComingSoonWithInput from '../ComingSoonWithInput'
 import CapturedValues from '../CapturedValues'
 import SuccessMsgPage from '../SuccessMsgPage'
 import BackIcon from '../../../Components/Common/BackIcon'
-import { saveData } from '../../../pages/api/onboarding'
+import { saveData, clearSession } from '../../../pages/api/onboarding'
 
 const RightSideContent = ({ setIsVideoSmall }: any) => {
   const router = useRouter()
@@ -124,6 +124,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
       })
       .then((res) => setData(res.data.data))
       .catch((err) => console.log(err.message))
+    clearSession()
   }, [])
 
   const skippablePages = [21, 22, 24, 25, 26, 27, 28, 29, 30]
@@ -137,7 +138,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
       className={`${styles.act_onboardContent}
        ${styles.act_onboardContent__steps} position-relative`}
     >
-      {currentStep !== 32 && (
+      {currentStep !== 32 && currentStep !== 31 && (
         <>
           <ProgressBar totalSteps={totalSteps} currentStep={currentStep} />
           <ul
@@ -151,7 +152,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
         </>
       )}
       <div className={`${styles.act_stepscontainer}`}>
-        {currentStep > 0 && currentStep !== 32 && (
+        {currentStep > 0 && currentStep !== 32 && currentStep !== 31 && (
           <div className={styles.act_backBtn} onClick={handlePrevStep}>
             <BackIcon />
           </div>
@@ -402,7 +403,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
           data={data[26]}
           handleChangeQut={handleChangeQut}
           answerType="valueofstockoptions"
-          alldata={alldata}
+          //alldata={alldata}
         />
       </Step>
       <Step stepNumber={28} currentStep={currentStep}>
@@ -430,7 +431,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
         />
       </Step>
       <Step stepNumber={31} currentStep={currentStep}>
-        <CapturedValues setIsVideoSmall={setIsVideoSmall} />
+        <CapturedValues setIsVideoSmall={setIsVideoSmall} alldata={alldata} />
       </Step>
       <Step stepNumber={32} currentStep={currentStep}>
         <SuccessMsgPage setIsVideoSmall={setIsVideoSmall} />
@@ -440,18 +441,49 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
           <div>{showError}</div>
         </div>
       )}
-
       <div className={styles.act_stepsFooter}>
         <div className="d-flex gap-3 gap-md-4">
-          <button
-            className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
-            onClick={handleNextStep}
-            style={{ pointerEvents: loading ? 'none' : 'unset' }}
-          >
-            {currentStep !== 32
-              ? `${loading ? 'Loading...' : 'Continue'}`
-              : 'Go to Dashboard'}
-          </button>
+          {currentStep != 31 && currentStep != 32 && (
+            <button
+              className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
+              onClick={handleNextStep}
+              style={{ pointerEvents: loading ? 'none' : 'unset' }}
+            >
+              {currentStep !== 32 && currentStep != 31
+                ? `${loading ? 'Loading...' : 'Continue'}`
+                : currentStep === 31
+                  ? `${loading ? 'Loading...' : 'Yes,Correct'}`
+                  : 'Go to Dashboard'}
+            </button>
+          )}
+          {currentStep === 31 && (
+            <div>
+              <button
+                className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
+                onClick={() => setCurrentStep(currentStep + 1)}
+                style={{ pointerEvents: loading ? 'none' : 'unset' }}
+              >
+                Continue
+              </button>
+              <button
+                className="act-btn act-border act-border-pri-info ms-3"
+                onClick={handlePrevStep}
+              >
+                No Edit Information
+              </button>
+            </div>
+          )}
+          {currentStep === 32 && (
+            <div>
+              <button
+                className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
+                onClick={() => alert('Your done...')}
+                style={{ pointerEvents: loading ? 'none' : 'unset' }}
+              >
+                Go to Dashboard
+              </button>
+            </div>
+          )}
           {skippablePages.includes(currentStep) && (
             <button
               className="act-btn act-border act-border-pri-info"

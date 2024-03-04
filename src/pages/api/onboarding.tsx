@@ -5,11 +5,30 @@ import Cookies from 'js-cookie'
 const getAuthTokenHeader = () => {
   const token = Cookies.get('authToken')
   const config = {
-    headers: { 'x-clientfingerprint': `${token}`, cookie: `${token}` },
+    headers: {
+      'x-clientfingerprint': `${token}`,
+    },
   }
   return config
 }
-
+const getUserToken = () => {
+  const token = Cookies.get('token')
+  const config = {
+    headers: { Authorization: `Bearer ${token}` },
+  }
+  return config
+}
+const setUserType = (val: string) => {
+  sessionStorage.setItem('user', val)
+  return
+}
+export const getUserType = (key: string) => {
+  const user = sessionStorage.getItem(key)
+  return user
+}
+export const clearSession = () => {
+  sessionStorage.clear()
+}
 export const getUserTempToken = async () => {
   try {
     const response = await axios.get(
@@ -32,6 +51,7 @@ export const updateUserType = async (parameter: any) => {
       parameter,
       getAuthTokenHeader(),
     )
+    setUserType(parameter?.user_type)
     return response
   } catch (err: any) {
     return err.response
@@ -102,6 +122,9 @@ export const createPassword = async (params: any) => {
       params,
       getAuthTokenHeader(),
     )
+    if (response?.data?.token) {
+      Cookies.set('token', response?.data?.token)
+    }
     return response
   } catch (err: any) {
     return err.response
@@ -113,7 +136,7 @@ export const createAccount = async (params: any) => {
     const response = await axios.post(
       base_url_app + '/token/create-account',
       params,
-      getAuthTokenHeader(),
+      getUserToken(),
     )
     return response
   } catch (err: any) {

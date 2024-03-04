@@ -19,6 +19,7 @@ $progressbar-gradient: linear-gradient(
   color: #666;
   cursor: default;
   margin: 0 3px;
+  height: 12px;
   // padding: 10px 10px 10px 30px;
   min-width: 192px;
   float: left;
@@ -38,8 +39,8 @@ $progressbar-gradient: linear-gradient(
   right: -14px;
   width: 3px;
   height: 7px;
-  border-top: 11px solid transparent;
-  border-bottom: 11px solid transparent;
+  border-top: 6px solid transparent;
+  border-bottom: 7px solid transparent;
   border-left: 17px solid rgba(228, 228, 229, 1);
   z-index: 2;
   transition: border-color 0.2s ease;
@@ -56,10 +57,10 @@ $progressbar-gradient: linear-gradient(
   border: none;
 }
 
-.arrowSteps .step:first-child {
-  border-top-left-radius: 4px;
-  border-bottom-left-radius: 4px;
-}
+// .arrowSteps .step:first-child {
+//   border-top-left-radius: 4px;
+//   border-bottom-left-radius: 4px;
+// }
 
 .arrowSteps .step span {
   position: relative;
@@ -76,15 +77,15 @@ $progressbar-gradient: linear-gradient(
   margin: 0 -3px; /* Adjust the negative margin to remove the space on the right and left corners */
 }
 
-.arrowSteps .step:first-child {
-  border-top-left-radius: 0; /* Remove the border radius from the top left corner of the first step */
-  border-bottom-left-radius: 0; /* Remove the border radius from the bottom left corner of the first step */
-}
+// .arrowSteps .step:first-child {
+//   border-top-left-radius: 0; /* Remove the border radius from the top left corner of the first step */
+//   border-bottom-left-radius: 0; /* Remove the border radius from the bottom left corner of the first step */
+// }
 
-.arrowSteps .step:last-child {
-  border-top-right-radius: 0; /* Remove the border radius from the top right corner of the last step */
-  border-bottom-right-radius: 0; /* Remove the border radius from the bottom right corner of the last step */
-}
+// .arrowSteps .step:last-child {
+//   border-top-right-radius: 0; /* Remove the border radius from the top right corner of the last step */
+//   border-bottom-right-radius: 0; /* Remove the border radius from the bottom right corner of the last step */
+// }
 .arrowSteps .step.done span:before {
   opacity: 1;
   content: '';
@@ -100,12 +101,12 @@ $progressbar-gradient: linear-gradient(
 .arrowSteps .step.current {
   color: #fff;
   background: $progressbar-gradient;
+  height: 12px;
   border-top-left-radius: 5px;
   border-top-right-radius: 5px;
   // height: 12px;
 }
-
-.arrowSteps .step.current:after {
+.step.current:after {
   border-left: 17px solid #093386;
 }
 .heading {
@@ -116,4 +117,8 @@ $progressbar-gradient: linear-gradient(
   font-size: 16px;
   margin-top: 10px;
   margin-left: 45px; // Adjust this value based on your design
+}
+.centerLabel {
+  margin-left: 92px;
+  /* Add any additional styling properties you need for centering */
 }
