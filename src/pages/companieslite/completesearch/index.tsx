@@ -1,6 +1,6 @@
-// pages/onboarding/role/[role].tsx
 import React from 'react'
-import Complete from '../../../Companydashboard/CompleteSearch'
+import ProfileComplete from '../../../Companydashboard/CompleteSearch/ProfileCard/profilecard'
+import EmployeeComplete from '../../../Companydashboard/CompleteSearch/EmployeeForm/EmployeeForm'
 import DashboardLayout from '../../../Companydashboard'
 import BackIcon from '../../../Components/Common/BackIcon'
 import HeadingComponent from '../../../Companydashboard/Common/Title'
@@ -21,7 +21,10 @@ const CompleteSearch = () => {
                 />
               </div>
           </div>
-        <Complete />
+          <div className={style.frame_pddg}>
+            <ProfileComplete />
+            <EmployeeComplete />
+          </div>
     </DashboardLayout>
 }
 
