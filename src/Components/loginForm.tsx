@@ -41,6 +41,10 @@ const LoginForm = () => {
       })
   }
 
+  const handleClick = () => {
+    router.push('/Login/forgotPassword'); // Navigate to another page
+  };
+
   return (
     <Formik
       initialValues={{
@@ -99,6 +103,7 @@ const LoginForm = () => {
           </button>
           <button
             type="reset"
+            onClick={handleClick}
             className={`act-btn act-border-pri-info bg-transparent ${styles.forgot}`}
           >
             Forgot Password
