@@ -3,21 +3,22 @@ import Leftvideo from '../../../Onboarding/Common/leftVideo'
 import styles from '../../../Onboarding/Common/Onboarding.module.scss'
 import StepComponent from '../../../Onboarding/Common/StepComponent'
 import Link from 'next/link'
-import { useRouter } from 'next/router'
+//import { useRouter } from 'next/router'
 import { useRemoveBodyBorder } from '../../../Components/Common/Methods'
+import { getUserType } from '../../api/onboarding'
 
 const AllSet = () => {
-  const router = useRouter()
-  const userType = router?.query?.userType
-
+  //const router = useRouter()
   useRemoveBodyBorder()
-  
-  React.useEffect(() => {
-    if (!userType) router.push('/onboarding')
-  }, [userType, router])
-
   const handleSubmit = () => {
-    router.push(`/onboarding/${userType}/info`)
+    const userType = getUserType('user')
+    console.log(`/onboarding/${userType}/info`, 'URLLL')
+    const formUrl = '/onboarding/' + userType + '/info'
+    if (userType) {
+      //router.push('/myaccount')
+      window.location.href = formUrl
+      //router.push(formUrl)
+    }
   }
   return (
     <div className={`${styles.act_gridsplit}`}>
