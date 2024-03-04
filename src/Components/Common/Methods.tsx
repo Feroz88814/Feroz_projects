@@ -77,3 +77,7 @@ export const convertToNumber = (str: string) => {
 
   return parseFloat(number) * multiplier
 }
+
+export const calculatePercentages = (values: number, percentage: number) => {
+  return (values * percentage) / 100
+}

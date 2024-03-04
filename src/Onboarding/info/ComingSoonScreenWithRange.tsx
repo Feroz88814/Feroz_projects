@@ -9,13 +9,19 @@ import {
   currencyConverter,
 } from '../../Components/Common/Methods'
 
-const ComingSoonScreenSlider = ({ data, handleChangeQut, answerType }: any) => {
+const ComingSoonScreenSlider = ({
+  data,
+  handleChangeQut,
+  answerType,
+  alldata,
+}: any) => {
   const getOptions = data?.onboardingOption[0]
   const rcsliderOptions = {
     ...data?.onboardingOption[0],
     min: convertToNumber(getOptions.min + getOptions.unit_for_min),
     max: convertToNumber(getOptions.max + getOptions.unit_for_max),
   }
+  const defaultValue = alldata && (alldata[data?.postID]?.answer as number)
   const marks: any = {}
   const noCurrency = [
     'grantpriceoflatest',
@@ -30,11 +36,14 @@ const ComingSoonScreenSlider = ({ data, handleChangeQut, answerType }: any) => {
     marks[rcsliderOptions.min] = currencyConverter(rcsliderOptions.min)
     marks[rcsliderOptions.max] = currencyConverter(rcsliderOptions.max)
   }
-  const [sliderValue, setSliderValue] = React.useState<any>(0)
+  const [sliderValue, setSliderValue] = React.useState<any>()
 
   const handleSliderChange = (value: number | number[]) => {
     setSliderValue(value as [number, number])
   }
+  React.useEffect(() => {
+    setSliderValue(defaultValue)
+  }, [])
 
   React.useEffect(() => {
     const qutParam = {
@@ -45,7 +54,7 @@ const ComingSoonScreenSlider = ({ data, handleChangeQut, answerType }: any) => {
       sec_data: sliderValue,
     }
     handleChangeQut && handleChangeQut(qutParam)
-  }, [sliderValue])
+  }, [sliderValue, data])
 
   return (
     <div className={`${styles.act_stepsgrid} `}>
