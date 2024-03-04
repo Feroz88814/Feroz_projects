@@ -16,6 +16,7 @@ export const Layout = ({ children }: Props) => {
   const router = useRouter()
   const routesWithoutHeaderAndFooter = [
     '/login',
+    '/forgotPassword',
     '/registration',
     '/onboarding',
     '/comingSoon',
