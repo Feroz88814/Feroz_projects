@@ -1,7 +1,10 @@
 import React from 'react'
 import StepComponent from '../Common/StepComponent'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
-import { currencyConverter } from '../../Components/Common/Methods'
+import {
+  calculatePercentages,
+  currencyConverter,
+} from '../../Components/Common/Methods'
 
 const CapturedValues = ({ setIsVideoSmall, alldata }: any) => {
   React.useEffect(() => {
@@ -24,14 +27,18 @@ const CapturedValues = ({ setIsVideoSmall, alldata }: any) => {
       getArrayValues.includes(data[key].answer_type)
     ) {
       getValues[data[key].answer_type] = data[key].answer
-      total = (total + data[key].answer) as number
+      if (data[key].answer !== 'targetBonus') {
+        total = (total + data[key].answer) as number
+      }
     }
   }
-  console.log(total, 'total')
+  const annualBonus = calculatePercentages(
+    getValues?.annualbasesalary,
+    getValues?.targetBonus,
+  )
   const heading = `We take it that your approx annual salary is <span class="act-textgradient--slide">${
-    getValues && '$' + currencyConverter(total)
+    getValues && '$' + currencyConverter(total + annualBonus)
   }</span>`
-  console.log(getValues, 'grossMarginAnswers')
   return (
     <div>
       <StepComponent heading={heading} />
@@ -48,7 +55,7 @@ const CapturedValues = ({ setIsVideoSmall, alldata }: any) => {
           <div className={`${styles.submit_value} col-6 m-2`}>
             <div style={{ width: '300px' }}>
               <h4>Annual Bonus</h4>
-              {'---'}
+              <h3>{getValues && currencyConverter(annualBonus)}</h3>
             </div>
           </div>
         </div>

@@ -34,7 +34,6 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     key_attribute: '',
     sec_data: '',
   })
-
   const handleNextStep = () => {
     if (
       (typeof question.answer !== 'object' &&
@@ -123,7 +122,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
         csutes: ['ceo'],
       })
       .then((res) => setData(res.data.data))
-      .catch((err) => console.log(err.message))
+      .catch((err) => alert(err.message))
     clearSession()
   }, [])
 
@@ -403,7 +402,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
           data={data[26]}
           handleChangeQut={handleChangeQut}
           answerType="valueofstockoptions"
-          //alldata={alldata}
+          alldata={alldata}
         />
       </Step>
       <Step stepNumber={28} currentStep={currentStep}>

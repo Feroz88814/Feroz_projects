@@ -1,5 +1,13 @@
 import { useCallback, useEffect, useState } from 'react'
 
+export const isuserLoggedIn = () => {
+  if (typeof window === 'undefined') {
+    return false;
+  }
+  const token = localStorage.getItem('token')
+  return !!token 
+}
+
 export const formatNumber = (number: number) => {
   if (number && typeof number === 'number') {
     return number.toLocaleString('en-US', {
@@ -76,4 +84,8 @@ export const convertToNumber = (str: string) => {
   const multiplier: number = suffixes[suffix]
 
   return parseFloat(number) * multiplier
+}
+
+export const calculatePercentages = (values: number, percentage: number) => {
+  return (values * percentage) / 100
 }

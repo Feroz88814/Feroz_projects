@@ -1,4 +1,4 @@
-import React, { useState, Suspense, useEffect } from 'react'
+import React, { useState, Suspense,  } from 'react'
 import { Tabs, Tab } from 'react-bootstrap'
 import styles from './navTabs.module.scss'
 
