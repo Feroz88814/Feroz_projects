@@ -1,13 +1,18 @@
 import React from 'react'
 import DashboardLayout from '../../Companydashboard'
+import GreetCard from './GreetCard'
+import RecentNews from './RecentNews'
+import styles from './news.module.scss'
 
 const News = () => {
   console.log('Rendering Insights')
   return (
-    <div>
+    <div className={styles.news}>
       <DashboardLayout>
-        {/* Add your Insights content */}
-        <h2>News Content</h2>
+        <section className={styles.newsec}>
+            <GreetCard date="Monday, 24th December" greeting="Good evening, John" />
+            <RecentNews />
+        </section>
       </DashboardLayout>
     </div>
   )
