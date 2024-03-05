@@ -15,7 +15,6 @@ const InputOption = ({
   const onMouseUp = () => setIsActive(false)
   const onMouseLeave = () => setIsActive(false)
 
-  // styles
   let bg = 'transparent'
   if (isFocused) bg = '#eee'
   if (isActive) bg = '#B2D4FF'
@@ -31,7 +30,6 @@ const InputOption = ({
     borderTop: '1px solid #EAEAEA',
   }
 
-  // prop assignment
   const props = {
     ...innerProps,
     onMouseDown,
@@ -58,16 +56,13 @@ const InputOption = ({
     </components.Option>
   )
 }
+
 export default function MultiSelect({
   options,
   setSelectedvalues,
-  // defaultSelected,
   selectedvalues,
 }: any) {
-  // const [selectedOptions, setSelectedOptions] = useState<any[]>(
-  //   defaultSelected || [],
-  // )
-console.log('raj',selectedvalues)
+
   return (
     <Select
       placeholder="Select Options"
