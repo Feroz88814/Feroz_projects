@@ -1,8 +1,8 @@
 import React from 'react'
 import styles from '../../../../Companydashboard/dashboard/dashboard.module.scss'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
-import MultiSelect from '../../../customDropdown/MultiSelect'
 import RangeSlider from '../../../../Components/Common/rangeInput'
+import MultiSelect from '../../../../Components/customDropdown/MultiSelect'
 const PageContent2 = (props: any) => {
   const { data2 } = props
 
@@ -21,8 +21,8 @@ const PageContent2 = (props: any) => {
   ]
 
   const rcsliderOptions = slider
-  const [selectedRange, setSelectedRange] = React.useState(rcsliderOptions[0])
-  console.log(setSelectedRange)
+  const selectedRange = rcsliderOptions[0]
+  const [selectedvalues, setSelectedvalues] = React.useState([])
   const [sliderValue, setSliderValue] = React.useState<[number, number]>([
     0, 100,
   ])
@@ -51,7 +51,11 @@ const PageContent2 = (props: any) => {
               <br /> the following areas
             </h5>
 
-            <MultiSelect options={options} />
+            <MultiSelect
+              options={options}
+              setSelectedvalues={setSelectedvalues}
+              selectedvalues={selectedvalues}
+            />
             <div className="work-exp-slider-1">
               <h5 className="fs-20 fw-semibold mt-4">
                 Work Experience Information

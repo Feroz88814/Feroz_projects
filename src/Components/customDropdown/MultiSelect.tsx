@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import Select, { components } from 'react-select'
 
 const InputOption = ({
@@ -60,32 +60,28 @@ const InputOption = ({
 }
 export default function MultiSelect({
   options,
-  SetSelectedvalues,
-  defaultSelected,
+  setSelectedvalues,
+  // defaultSelected,
+  selectedvalues,
 }: any) {
-  const [selectedOptions, setSelectedOptions] = useState<any[]>(
-    defaultSelected || [],
-  )
-
-  useEffect(() => {
-    if (selectedOptions) {
-      SetSelectedvalues(selectedOptions)
-    }
-  }, [selectedOptions])
+  // const [selectedOptions, setSelectedOptions] = useState<any[]>(
+  //   defaultSelected || [],
+  // )
+console.log('raj',selectedvalues)
   return (
     <Select
       placeholder="Select Options"
       classNamePrefix="multi-select"
-      value={selectedOptions}
+      value={selectedvalues}
       isMulti
       closeMenuOnSelect={false}
       hideSelectedOptions={false}
       onChange={(options) => {
         if (Array.isArray(options)) {
-          setSelectedOptions(options.map((opt: any) => opt))
+          setSelectedvalues(options)
         }
       }}
-      defaultValue={defaultSelected}
+      // defaultValue={defaultSelected}
       options={options}
       components={{
         Option: InputOption,
