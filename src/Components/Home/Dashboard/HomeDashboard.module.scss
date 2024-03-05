@@ -20,8 +20,8 @@
     padding-left: 35px !important;
     padding-bottom: 14px !important;
     font-weight: var(--fw-500);
-    @extend .txt-gray;
     @extend .fs-20;
+    color: var(--white);
 
     &::before {
       content: url(../../../../public/images/Home/listTick.svg);

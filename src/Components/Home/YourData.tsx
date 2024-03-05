@@ -83,7 +83,7 @@ const YourData= ({ heading, subText }: any) => {
   }, [])
 
   return (
-    <section className="act-section100 act-bg-pri text-white act-pos-rel">
+    <section className="act-section100 act-pos-rel">
       <div className={styles.overlayLogo} ref={logoRef}>
         <Image
           className={styles.overlayPanel_fig}
@@ -96,11 +96,11 @@ const YourData= ({ heading, subText }: any) => {
           <Col md={{ span: 11, offset: 1 }}>
             <div className={`${styles.act_grid2} py-2`} ref={textRef}>
               <h2
-                className={`${styles.act_sectionheading} h1 mb-0 gsap-txt`}
+                className={`${styles.act_sectionheading} txt-blue-70 h1 mb-0 gsap-txt`}
                 dangerouslySetInnerHTML={{ __html: heading }}
               />
               <div
-                className={`${styles.act_contentlist} gsap-list`}
+                className={`${styles.act_contentlist} gsap-list txt-blue-70`}
                 dangerouslySetInnerHTML={{ __html: subText }}
               />
             </div>

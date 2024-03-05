@@ -41,7 +41,7 @@ const SuiteLeaders = (props: any) => {
   /> */
   }
   return (
-    <section className="act-section100 act-overflow">
+    <section className="act-section100 act-overflow act-bg-pri">
       <Container>
         <Row>
           <Col
@@ -50,7 +50,7 @@ const SuiteLeaders = (props: any) => {
             lg={12}
             className="mx-auto text-center gsp-section"
           >
-            <h2 className={`${styles.act_slideheading} h1 txt-scroll px-xl-5`}>
+            <h2 className={`${styles.act_slideheading} h1 text-white txt-scroll px-xl-5`}>
               {headingFirst} -
               <AnimatedText texts={texts} onInView={handleSectionInView} />
               {headingLast}

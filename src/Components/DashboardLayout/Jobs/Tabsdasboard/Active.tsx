@@ -4,7 +4,7 @@ import Companies from '../Tabscontent/Active/Comapnies'; // Corrected the import
 
 
 const Active = () => {
-  const [localHasJob, setLocalHasJob] = useState(false);
+  const [localHasJob, setLocalHasJob] = useState(true);
 
   const handleJobUpdate = () => {
     setLocalHasJob(true);

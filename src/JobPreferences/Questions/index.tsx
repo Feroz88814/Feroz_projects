@@ -20,20 +20,20 @@ const options = [
   },
 ]
 
-const countryOptions = [
-  {
-    value: 'Google',
-    label: 'Google',
-  },
-  {
-    value: 'IBM',
-    label: 'IBM',
-  },
-  {
-    value: 'Amazon',
-    label: 'Amazon',
-  },
-]
+// const countryOptions = [
+//   {
+//     value: 'Google',
+//     label: 'Google',
+//   },
+//   {
+//     value: 'IBM',
+//     label: 'IBM',
+//   },
+//   {
+//     value: 'Amazon',
+//     label: 'Amazon',
+//   },
+// ]
 
 // const locationOptions = [
 //     {
