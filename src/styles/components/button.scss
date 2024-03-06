@@ -60,6 +60,8 @@
     &:disabled {
         background: transparent;
         color: var(--primary-blue-700);
+        border: 1px solid var(--primary-blue-700);
+        opacity: .5;
     }
 }
 

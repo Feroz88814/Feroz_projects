@@ -31,6 +31,7 @@ const Closed = () => {
       {jobData.map((job, index) => (
         <CompanyCard
           key={index}
+          companycard="vertical"
           status={job.status}
           companyname={job.companyname}
           location={job.location}

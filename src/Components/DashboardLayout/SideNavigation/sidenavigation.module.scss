@@ -66,10 +66,25 @@
     }
 }
 
+.act-logout {
+    position: fixed;
+    bottom: 2rem;
+    left: 2rem;
+    display: flex;
+    gap: rem(10px);
+
+    > span {
+        display: inline-block;
+        visibility: hidden;
+        letter-spacing: var(--spacing1);
+        line-height: rem(25px) !important;
+    }
+}
+
 // expanded Menu
 
 .act-expanedMenu {
-    .sidemenulink {
+    .sidemenulink, .act-logout {
         span {
             visibility: visible;
             transition: all .25s ease-in-out;

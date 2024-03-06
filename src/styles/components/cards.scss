@@ -4,6 +4,9 @@
     border-radius: var(--bs-brrd-12);
     cursor: pointer;
     overflow: hidden;
+    &--transparent  {
+        background: var(--bg-linegradient-transop);
+    }
 }
 
 .act-chart-tagline {

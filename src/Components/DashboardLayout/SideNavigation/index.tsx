@@ -6,6 +6,8 @@ import { useRouter } from 'next/router'
 import styles from '../SideNavigation/sidenavigation.module.scss'
 import backarrowIcon from '../../../../public/images/svg/dashboard/double-arrow.svg'
 
+import logoutIcon from "../../../../public/images/svg/dashboard/logout.svg"
+
 // const dashboardPages = [
 //   { icon: dashboardIcon, name: 'Dashboard', slug: 'dashboard' },
 //   { icon: insightsIcon, name: 'Insights', slug: 'insights' },
@@ -82,6 +84,10 @@ const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
           ))}
         </ul>
       </nav>
+      <div className={styles['act-logout']}>
+        <Image height={22} width={22} src={logoutIcon} alt="back arrow" />
+        <span>Logout</span>
+      </div>
     </div>
   )
 }

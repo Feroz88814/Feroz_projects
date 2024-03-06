@@ -1,0 +1,34 @@
+@import '../../../../../styles/0-base/functions';
+@import '../../../../../styles/utilities/text';
+
+.act-cardlg {
+    &__header {
+        padding-inline: 1.5rem;
+        padding-block: 1.5rem;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+    }
+    &__header-right {
+        display: flex;
+        gap: 25px;
+        align-items: center;
+    }
+    &__body {
+        padding-inline: 2rem;
+        padding-block: 2rem;
+    }
+}
+
+// Body content list 
+
+
+.act-unorderlist {
+    display: grid;
+    gap: 15px;
+    padding-left: 1rem !important;
+    &__item {
+        list-style-type: disc;
+        color: var(--gray-500);
+    }
+}
