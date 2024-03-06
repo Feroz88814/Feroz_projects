@@ -2,10 +2,10 @@ import { useCallback, useEffect, useState } from 'react'
 
 export const isuserLoggedIn = () => {
   if (typeof window === 'undefined') {
-    return false;
+    return false
   }
   const token = localStorage.getItem('token')
-  return !!token 
+  return !!token
 }
 
 export const formatNumber = (number: number) => {

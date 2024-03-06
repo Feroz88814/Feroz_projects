@@ -6,15 +6,7 @@ import { useRouter } from 'next/router'
 import styles from '../SideNavigation/sidenavigation.module.scss'
 import backarrowIcon from '../../../../public/images/svg/dashboard/double-arrow.svg'
 
-import logoutIcon from "../../../../public/images/svg/dashboard/logout.svg"
-
-// const dashboardPages = [
-//   { icon: dashboardIcon, name: 'Dashboard', slug: 'dashboard' },
-//   { icon: insightsIcon, name: 'Insights', slug: 'insights' },
-//   { icon: newsIcon, name: 'News', slug: 'news' },
-//   { icon: portfolioIcon, name: 'Portfolio', slug: 'portfolio' },
-//   { icon: jobsIcon, name: 'Jobs', slug: 'jobs' },
-// ]
+import logoutIcon from '../../../../public/images/svg/dashboard/logout.svg'
 
 interface Page {
   icon: string
@@ -30,9 +22,6 @@ interface SideNavigationProps {
 const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
   const [isExpanded, setExpanded] = useState(false)
   const router = useRouter()
-  // const currentUrlPath = router.pathname
-  // const targetPath =
-  //   currentUrlPath === '/companieslite' ? '/dashboard' : currentUrlPath
 
   const handleExpandToggle = () => {
     setExpanded(!isExpanded)
@@ -49,6 +38,14 @@ const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
       document.body.classList.remove('act-sidebar-enable')
     }
   }, [isExpanded])
+
+  const handleLogout = () => {
+    router.push('/')
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem('token')
+      localStorage.removeItem('userDetails')
+    }
+  }
 
   return (
     <div
@@ -84,7 +81,7 @@ const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
           ))}
         </ul>
       </nav>
-      <div className={styles['act-logout']}>
+      <div className={styles['act-logout']} onClick={handleLogout}>
         <Image height={22} width={22} src={logoutIcon} alt="back arrow" />
         <span>Logout</span>
       </div>

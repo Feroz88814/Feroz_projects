@@ -1,101 +1,101 @@
-@import "../../../styles/0-base/functions";
+@import '../../../styles/0-base/functions';
 
 // $bg-gradient-info: linear-gradient(88deg, #214B9C 100%, #214B9C 100%);
 
 .act-leftside-menu {
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: var(--leftbar-width-sm);
-    min-width: var(--leftbar-width-sm);
-    background-color: var(--primary-blue-700);
-    z-index: 100;
-    transition: all .25s ease-in-out;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--leftbar-width-sm);
+  min-width: var(--leftbar-width-sm);
+  background-color: var(--primary-blue-700);
+  z-index: 100;
+  transition: all 0.25s ease-in-out;
 }
 
 .act-leftside-back {
-    padding-inline: 1rem;
-    padding-block: 1.7rem;
-    cursor: pointer;
-    
-    > img {
-        position: relative;
-        transform: rotate(180deg) translateX(50%);
-        left: 50%;
-    }
+  padding-inline: 1rem;
+  padding-block: 1.7rem;
+  cursor: pointer;
+
+  > img {
+    position: relative;
+    transform: rotate(180deg) translateX(50%);
+    left: 50%;
+  }
 }
 
-
 .sidemenu_list {
-    display: flex;
-    flex-direction: column;
-    gap: rem(15px);
-    padding-inline: 1rem !important;
-    text-align: center;
-    &__item {
-        padding-block: .5rem !important;
-        &.active {
-            .sidemenulink {
-                transition: all .25s ease-in-out;
-                background: var(--bg-gradient-info);
-                box-shadow: inset 0px 4px 8px 0px rgba(255, 255, 255, 0.2);
-            }
-        }
+  display: flex;
+  flex-direction: column;
+  gap: rem(15px);
+  padding-inline: 1rem !important;
+  text-align: center;
+  &__item {
+    padding-block: 0.5rem !important;
+    &.active {
+      .sidemenulink {
+        transition: all 0.25s ease-in-out;
+        background: var(--bg-gradient-info);
+        box-shadow: inset 0px 4px 8px 0px rgba(255, 255, 255, 0.2);
+      }
     }
+  }
 }
 
 .sidemenulink {
-    display: inline-flex;
-    align-items: center;
-    padding: 1.2rem 1.25rem;
-    border-radius: var(--bs-brrd-8);
-    gap: rem(10px);
-    width: 100%;
-    color: var(--white);
-    text-decoration: none;
-    transition: none;
-    white-space: nowrap;
-    cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  padding: 1.2rem 1.25rem;
+  border-radius: var(--bs-brrd-8);
+  gap: rem(10px);
+  width: 100%;
+  color: var(--white);
+  text-decoration: none;
+  transition: none;
+  white-space: nowrap;
+  cursor: pointer;
 
-    & > span {
-        display: inline-block;
-        visibility: hidden;
-        letter-spacing: var(--spacing1);
-        line-height: rem(25px) !important;
-    }
+  & > span {
+    display: inline-block;
+    visibility: hidden;
+    letter-spacing: var(--spacing1);
+    line-height: rem(25px) !important;
+  }
 }
 
 .act-logout {
-    position: fixed;
-    bottom: 2rem;
-    left: 2rem;
-    display: flex;
-    gap: rem(10px);
-
-    > span {
-        display: inline-block;
-        visibility: hidden;
-        letter-spacing: var(--spacing1);
-        line-height: rem(25px) !important;
-        color: var(--white);
-    }
+  position: fixed;
+  bottom: 2rem;
+  left: 2rem;
+  display: flex;
+  gap: rem(10px);
+  cursor: pointer;
+  > span {
+    display: inline-block;
+    visibility: hidden;
+    letter-spacing: var(--spacing1);
+    line-height: rem(25px) !important;
+    color: var(--white);
+  }
 }
 
 // expanded Menu
 
 .act-expanedMenu {
-    .sidemenulink, .act-logout {
-        span {
-            visibility: visible;
-            transition: all .25s ease-in-out;
-        }
+  .sidemenulink,
+  .act-logout {
+    span {
+      visibility: visible;
+      transition: all 0.25s ease-in-out;
     }
-    .act-leftside-back { 
-        & > img {
-            left: 0;
-            transform: rotate(0deg) translateX(0%);
-            // transition: all .25s ease-in-out;
-        }
+  }
+  .act-leftside-back {
+    & > img {
+      left: 0;
+      transform: rotate(0deg) translateX(0%);
+      // transition: all .25s ease-in-out;
     }
+  }
 }

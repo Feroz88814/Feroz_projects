@@ -8,16 +8,13 @@ import { useRemoveBodyBorder } from '../Components/Common/Methods'
 import dashboardIcon from '../../public/images/svg/dashboard/dashboard.svg'
 import newsIcon from '../../public/images/svg/dashboard/news.svg'
 import portfolioIcon from '../../public/images/svg/dashboard/portfolio.svg'
+import { NavbarCustomProps } from '../Components/DashboardLayout/DashboardLayout'
 
 interface DashboardLayoutProps {
   children?: ReactNode
 }
 
-interface NavbarCustomProps {
-  authorName: string
-  authorDesignation: string
-  crole: string
-}
+
 const dashboardPages = [
   { icon: dashboardIcon, name: 'Acquire Talent', slug: 'dashboard' },
   { icon: portfolioIcon, name: 'Portfolio', slug: 'portfolio' },
