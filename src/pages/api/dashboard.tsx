@@ -5,7 +5,10 @@ export const getSessionToken = () => {
   const token = localStorage.getItem('token')
   return token
 }
-
+export const getLoggedInUser = () => {
+  const userDetails = localStorage.getItem('userDetails')
+  return userDetails
+}
 export const getDashboarddata = async () => {
   const config = {
     headers: { Authorization: `Bearer ` + getSessionToken() },

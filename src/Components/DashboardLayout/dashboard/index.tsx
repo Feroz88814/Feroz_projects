@@ -8,24 +8,28 @@ import Link from 'next/link'
 import downloadIcon from '../../../../public/images/svg/dashboard/download.svg'
 import plusIcon from '../../../../public/images/svg/dashboard/plus.svg'
 import TabsDasboard from './Tabsdasboard'
-import { getDashboarddata } from '../../../pages/api/dashboard'
+import { getDashboarddata, getLoggedInUser } from '../../../pages/api/dashboard'
 
 const Dashboard = () => {
   const [dashData, setDashdata] = useState()
-
+  const [name, setName] = useState()
   useEffect(() => {
     getDashboarddata()
       .then((res: any) => {
         setDashdata(res.data?.answersdata)
       })
       .catch((err) => console.log(err))
+    const loggedInuser: any = getLoggedInUser()
+    if (loggedInuser) {
+      setName(JSON.parse(loggedInuser).first_name)
+    }
   }, [])
   return (
     <div>
       <DashboardLayout>
         {/* main head */}
         <div className={`${styles['act-dashboard-head']} py-md-2 mt-3 mt-md-3`}>
-          <HeadingComponent title="Alex Turner's Dashboard" />
+          <HeadingComponent title={`${name} 's Dashboard`} />
           <div className="act-btnContainer">
             <Link
               className="act-btn act-border act-border-gray act-flexVr d-flex gap-2"
