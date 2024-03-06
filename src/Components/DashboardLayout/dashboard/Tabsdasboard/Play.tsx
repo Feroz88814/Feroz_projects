@@ -2,9 +2,9 @@ import React, { useState } from 'react'
 import CustomTabs from '../../Common/customTabs';
 // import CustomCard from '../../../Common/Cards';
 import styles from './tabsdashboard.module.scss';
-import Content1 from '../Tabscontent/Pay/Content1';
-import Content2 from '../Tabscontent/Pay/Content2';
-import Content3 from '../Tabscontent/Pay/Content3';
+import Content1 from '../Tabscontent/Play/Content1';
+import Content2 from '../Tabscontent/Play/Content2';
+import Content3 from '../Tabscontent/Play/Content3';
 
 
 const tabsData = [

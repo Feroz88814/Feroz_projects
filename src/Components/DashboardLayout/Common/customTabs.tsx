@@ -103,6 +103,7 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
           ))}
         </div>
       )}
+      
     </div>
   )
 }

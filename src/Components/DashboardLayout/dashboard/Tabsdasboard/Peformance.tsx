@@ -2,26 +2,26 @@ import React, { useState } from 'react'
 import CustomTabs from '../../Common/customTabs';
 // import CustomCard from '../../../Common/Cards';
 import styles from './tabsdashboard.module.scss';
-import Content1 from '../Tabscontent/Pay/Content1';
-import Content2 from '../Tabscontent/Pay/Content2';
-import Content3 from '../Tabscontent/Pay/Content3';
+import Content1 from '../Tabscontent/Performance/Content1';
+import Content2 from '../Tabscontent/Performance/Content2';
+import Content3 from '../Tabscontent/Performance/Content3';
 
 
 const tabsData = [
   {
-    title: 'Size by Revenue',
-    description: 'Your company revenue, compared to companies in your sector.',
-    number: "$365B"
+    title: 'Revenue Growth',
+    description: 'Your companys revenue growth, compared to peers in the industry group.',
+    number: "35%"
   },
   {
-    title: 'Size by Employees',
-    description: 'Your company employees, compared to companies in your sector.',
-    number: "5K"
+    title: 'Profit Growth',
+    description: 'Your companys profit growth, compared to peers in the industry group.',
+    number: "63%"
   },
   {
-    title: 'Time in role',
-    description: 'Your time in role compared to your peers in companies similar to yours in revenue.',
-    number: "15Yrs"
+    title: 'Value Growth',
+    description: 'Your companys TSR growth, compared to peers in the industry group.',
+    number: "56%"
   },
 ];
 
@@ -46,7 +46,7 @@ const PeformanceContent = () => {
     <div className={`${styles['act-tabs-grid']}`}>
       <CustomTabs tabsData={tabsData} onTabSelect={handleTabSelect} />
       {/* tabs cntent */}
-      <div className={`${styles['act-cardtab-content']}`}>
+      <div className={`${styles['act-cardtab-content']} act-border-rec`}>
        {TabContentComponent && <TabContentComponent />}
       </div>
     </div>

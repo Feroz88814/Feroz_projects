@@ -24,20 +24,20 @@ const Content1 = () => {
   return (
     <div>
       <div className={`${styles['act-flex-inline']} mb-md-4`}>
-        <HeadingComponent title="Time in role" subTitle={true} />
+        <HeadingComponent title="PM Index" subTitle={true} />
         <CustomTabs tabsData={tabsData} onTabSelect={handleTabSelect} layout="buttonTabs"/>
       </div>
       {/* Tabs content  */}
       <div className={`${styles['act-tchart-maincontent']} mx-auto py-md-4`}>
         {activeTab === 0 && (
           <>
-             <HeadingComponent title="Your tenure compared to your peers" chartTitle={true} />
+             <HeadingComponent title="Market Percentile-Pay" chartTitle={true} />
              <AnimatedGaugeChart containerId="playguage3"  />
           </>
         )}
         {activeTab === 1 && (
           <div className={`${styles['act-tchart-maincontent']} mx-auto py-md-4`}>
-            <HeadingComponent title="Tenure in role" chartTitle={true} />
+            <HeadingComponent title="Market Percentile-Pay" chartTitle={true} />
             <div className={styles['act-barchart-wrap']}>
               <BarChart value={20} min={0} max={50} containerId="playbar3" />
             </div>

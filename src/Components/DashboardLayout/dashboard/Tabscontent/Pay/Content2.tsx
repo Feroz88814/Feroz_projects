@@ -21,7 +21,7 @@ const Content2 = () => {
   return (
     <div>
       <div className={`${styles['act-flex-inline']} mb-md-4`}>
-        <HeadingComponent title="Size by Employees" subTitle={true} />
+        <HeadingComponent title="PV Index" subTitle={true} />
         <CustomTabs
           tabsData={tabsData}
           onTabSelect={handleTabSelect}
@@ -33,7 +33,7 @@ const Content2 = () => {
         {activeTab === 0 && (
           <>
             <HeadingComponent
-              title="Size of your company by Employees"
+              title="PV Index"
               chartTitle={true}
             />
             <AnimatedGaugeChart containerId="playguage2"  />
@@ -44,7 +44,7 @@ const Content2 = () => {
             className={`${styles['act-tchart-maincontent']} mx-auto py-md-4`}
           >
             <HeadingComponent
-              title="Company size by Employees"
+              title="PV Index"
               chartTitle={true}
             />
             <div className={styles['act-barchart-wrap']}>
