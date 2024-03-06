@@ -8,6 +8,9 @@ import Brandlogo from '../../../public/images/svg/mobile-logo.svg'
 import * as Yup from 'yup'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
 import Link from 'next/link'
+import { getUserTempToken } from '../api/onboarding'
+import { useRemoveBodyBorder } from '../../Components/Common/Methods'
+import { createCompany } from '../api/companiesOnboarding'
 const Leftvideo = dynamic(() => import('../../Onboarding/Common/leftVideo'), {
   ssr: false,
 })
@@ -26,25 +29,36 @@ const profileOptions: profileOption[] = [
 const PrifileIndexPage: React.FC = () => {
   const [selectedOption, setSelectedOption] = useState<string | null>('Public')
   const router = useRouter()
-
+  useRemoveBodyBorder()
   useEffect(() => {
-    const body = document.body
-    if (body) {
-      body.classList.add('removeframeborder')
-      return () => {
-        body.classList.remove('removeframeborder')
-      }
-    }
+    getUserTempToken().catch((error) => alert('Error:' + error))
   }, [])
 
   const handleOptionClick = (option: string) => {
     setSelectedOption(option)
-    // Use the router to navigate to the selected role page
-    // router.push(`/buildprofile/${option}`)
   }
 
-  const handleChange = () => {
-    router.push(`/buildprofile/${selectedOption}`)
+  const handleChange = (values: any) => {
+    const reqBody =
+      selectedOption === 'Public'
+        ? {
+            company_type: selectedOption,
+            ticket_symbol: values?.ticket_symbol,
+          }
+        : {
+            company_type: selectedOption,
+            company_name: values?.company_name,
+            company_website: values?.company_website,
+          }
+    createCompany(reqBody)
+      .then((res: any) => {
+        if (res.data.success) {
+          router.push(`/buildprofile/${selectedOption}`)
+        } else {
+          alert('Problem while saving data')
+        }
+      })
+      .catch((err: string) => alert('Error:' + err))
   }
 
   return (
@@ -81,19 +95,20 @@ const PrifileIndexPage: React.FC = () => {
             } else if (selectedOption === 'Private') {
               return Yup.object().shape({
                 company_name: Yup.string().required('Company Name is required'),
-                company_website: Yup.string().required(
-                  'Company Website is required',
-                ),
+                company_website: Yup.string()
+                  .url('Invalid URL format')
+                  .required('Company Website is required'),
               })
             }
 
             return Yup.object().shape({}) // Default empty schema if none of the conditions match
+            selectedOption === 'Private'
           }}
           onSubmit={(values, { setSubmitting }) => {
             // Add your form submission logic here
-            console.log(values)
+            //console.log(values)
             setSubmitting(false)
-            handleChange() // Proceed to the next step
+            handleChange(values) // Proceed to the next step
           }}
         >
           <Form>

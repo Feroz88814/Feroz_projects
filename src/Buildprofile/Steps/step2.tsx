@@ -1,31 +1,25 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import RangeSlider from '../../Components/Common/rangeInput'
 import styles from '../../Onboarding/Common/StepComponent/StepsComponent.module.scss'
 import { useRemoveBodyBorder } from '../../Components/Common/Methods'
 
-const Step2 = () => {
-  const rcsliderOptions = [
-    {
-      acf_fc_layout: 'range_buttons',
-      min: '1',
-      unit_for_min: 'Country',
-      max: '30',
-      unit_for_max: 'Countries',
-      label: '1 country to 30+ countries',
-    },
-  ]
+const Step2 = ({ data, handleSelectedvalues, alldata }: any) => {
+  console.log(alldata, 'alldata')
+  const rcsliderOptions = data?.onboardingOption
 
-  const [selectedRange, setSelectedRange] = useState(rcsliderOptions[0])
-  console.log(setSelectedRange)
-  const [sliderValue, setSliderValue] = useState<[number, number]>([0, 100])
+  const selectedRange = rcsliderOptions[0]
+  const [sliderValue, setSliderValue] = useState<any>(selectedRange.min)
 
-  const handleSliderChange = (value: number | number[]) => {
-    setSliderValue(value as [number, number])
+  const handleSliderChange = (value: any) => {
+    setSliderValue(value)
   }
 
   const useRemoveBorder = () => {
     useRemoveBodyBorder()
   }
+  useEffect(() => {
+    handleSelectedvalues({ company_operates_in: sliderValue })
+  }, [sliderValue])
 
   useRemoveBorder() // Assuming this hook sets up the body border
 

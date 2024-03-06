@@ -1,28 +1,20 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import styles from '../../Onboarding/Common/StepComponent/StepsComponent.module.scss'
 import RangeSlider from '../../Components/Common/rangeInput'
 import { useRemoveBodyBorder } from '../../Components/Common/Methods'
-const Step6 = () => {
-  const data = [
-    {
-      acf_fc_layout: 'range_buttons',
-      min: '-20%',
-      unit_for_min: '',
-      max: '100%',
-      unit_for_max: '',
-      label: '-20 to 100',
-    },
-  ]
+const Step6 = ({ data, handleSelectedvalues, alldata }: any) => {
+  console.log(alldata, 'alldata')
   useRemoveBodyBorder()
-  const rcsliderOptions = data
+  const rcsliderOptions = data?.onboardingOption
+  const selectedRange = rcsliderOptions[0]
+  const [sliderValue, setSliderValue] = useState<any>()
 
-  const [selectedRange, setSelectedRange] = useState(rcsliderOptions[0])
-  console.log(setSelectedRange)
-  const [sliderValue, setSliderValue] = useState<[number, number]>([0, 100])
-
-  const handleSliderChange = (value: number | number[]) => {
-    setSliderValue(value as [number, number])
+  const handleSliderChange = (value: any) => {
+    setSliderValue(value)
   }
+  useEffect(() => {
+    handleSelectedvalues({ revenue_growth: sliderValue })
+  }, [sliderValue])
 
   return (
     <div>

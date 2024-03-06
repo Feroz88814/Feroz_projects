@@ -4,7 +4,7 @@ import { base_url } from '../pages/api/base'
 
 const Datafetch = (parameter: string) => {
   const [data, setData] = React.useState<any>([])
-
+  const [postdata, setPostdata] = React.useState<any>([])
   const [error, setError] = React.useState(null)
 
   React.useEffect(() => {
@@ -23,11 +23,25 @@ const Datafetch = (parameter: string) => {
         alert('something went wrong')
       }
     }
+    const fetchPostLoginData = async () => {
+      try {
+        const response = await axios.post(
+          base_url + '/company-onboarding-postlogin',
+          {
+            'company-type': [parameter],
+          },
+        )
+        setPostdata(response.data.data)
+      } catch (err: any) {
+        alert('something went wrong')
+      }
+    }
 
     fetchData()
+    fetchPostLoginData()
   }, [parameter])
 
-  return { data, error }
+  return { data, postdata, error }
 }
 
 export default Datafetch

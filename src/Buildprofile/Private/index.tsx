@@ -23,18 +23,65 @@ import VerifyOTP from '../commonpages/verifyotp'
 import VerifyEmail from '../commonpages/verifyemail'
 import AllSet from '../../Buildprofile/commonpages/allset'
 import BackIcon from '../../Components/Common/BackIcon'
+import {
+  createCompany,
+  updateCompany,
+} from '../../pages/api/companiesOnboarding'
 const PrivatePage = () => {
   const router = useRouter()
   const totalSteps = 14 // Update this based on the total number of steps
   const [currentStep, setCurrentStep] = useState(1)
+  const [alldata, setAllData] = useState<any>()
+  const [dataset, setDataset] = useState<any>()
+  const [showError, setshowError] = useState<any>()
+  const [ownerEmail, setOwneremail] = useState('')
+  const [signupToken, setSignupToken] = useState()
 
   const handleNextStep = () => {
-    if (currentStep < totalSteps) {
+    console.log(dataset, 'dataset')
+    if (currentStep === 6) {
       setCurrentStep(currentStep + 1)
-    } else {
-      // If on the last step, navigate to the registration page
-      router.push('/registration')
     }
+    if (
+      dataset &&
+      Object.values(dataset).every((value) => value !== undefined)
+    ) {
+      if (currentStep < 6) {
+        createCompany(dataset)
+          .then((res: any) => {
+            if (res.data.success) {
+              if (currentStep === 5 && res.data.token) {
+                setSignupToken(res.data.token)
+              }
+              if (currentStep < totalSteps) {
+                setCurrentStep(currentStep + 1)
+                setDataset('')
+              }
+            }
+          })
+          .catch(() => alert('Error while saving data'))
+      } else {
+        console.log(signupToken, 'signupToken')
+        updateCompany(dataset)
+          .then((res: any) => {
+            if (res.data.success) {
+              if (currentStep < totalSteps) {
+                setCurrentStep(currentStep + 1)
+                setDataset('')
+              }
+            }
+          })
+          .catch(() => alert('Error while saving data'))
+      }
+    } else {
+      setshowError('This field is required')
+    }
+  }
+  const handleSelectedvalues = (values: any) => {
+    const dataValues = { ...alldata, ...values }
+    setDataset(values)
+    setAllData(dataValues)
+    setshowError('')
   }
 
   const handlePrevStep = () => {
@@ -44,8 +91,13 @@ const PrivatePage = () => {
       router.push('/buildprofile')
     }
   }
-  const { data } = Datafetch('private')
+  const customNextStep = (steps: number, val: string) => {
+    setCurrentStep(steps)
+    setOwneremail(val)
+  }
 
+  const { data, postdata } = Datafetch('private')
+  console.log(alldata, 'alldata')
   return (
     <div
       className={`${styles.act_onboardContent} ${styles.act_onboardContent__steps} position-relative`}
@@ -74,48 +126,103 @@ const PrivatePage = () => {
         ) : (
           ''
         )}
-        {currentStep === 1 && <Commonpage2 data={data[1]} />}
-        {currentStep === 2 && <Commonpage3 data={data[0]} />}
-        {currentStep === 3 && <Registration />}
-        {currentStep === 4 && <VerifyOTP />}
-        {currentStep === 5 && <VerifyEmail />}
-        {currentStep === 6 && <AllSet />}
-        {currentStep === 7 && <Step1 />}
-        {currentStep === 8 && <Step2 />}
-        {currentStep === 9 && <Step3 />}
-        {currentStep === 10 && <Step4 />}
-        {currentStep === 11 && <Step5 />}
-        {currentStep === 12 && <Step6 />}
-        {currentStep === 13 && <Step7 />}
-        {currentStep === 14 && <ThanksPage />}
-      </div>
-      <div className={styles.act_stepsFooter}>
-        {currentStep === 14 ? (
-          <button
-            className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
-            onClick={handleNextStep}
-            // disabled={currentStep === totalSteps}
-          >
-            Go to Portfolio
-          </button>
-        ) : (
-          <button
-            className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
-            onClick={handleNextStep}
-            // disabled={currentStep === totalSteps}
-          >
-            Continue
-          </button>
+        {currentStep === 1 && (
+          <Commonpage2
+            data={data[1]}
+            handleSelectedvalues={handleSelectedvalues}
+            alldata={alldata}
+          />
         )}
-
-        <p className="fs-18">
-          Not sure how Actualized works?{' '}
-          <Link className="act-link act-link--pri text-capitalize" href={'/'}>
-            {' '}
-            Explore here
-          </Link>
-        </p>
+        {currentStep === 2 && (
+          <Commonpage3
+            data={data[0]}
+            handleSelectedvalues={handleSelectedvalues}
+          />
+        )}
+        {currentStep === 3 && <Registration customNextStep={customNextStep} />}
+        {currentStep === 4 && <VerifyOTP />}
+        {currentStep === 5 && (
+          <VerifyEmail
+            customNextStep={customNextStep}
+            ownerEmail={ownerEmail}
+          />
+        )}
+        {currentStep === 6 && <AllSet />}
+        {currentStep === 7 && (
+          <Step1
+            data={postdata[6]}
+            handleSelectedvalues={handleSelectedvalues}
+          />
+        )}
+        {currentStep === 8 && (
+          <Step2
+            data={postdata[5]}
+            handleSelectedvalues={handleSelectedvalues}
+          />
+        )}
+        {currentStep === 9 && (
+          <Step3 handleSelectedvalues={handleSelectedvalues} />
+        )}
+        {currentStep === 10 && (
+          <Step4
+            data={postdata[3]}
+            handleSelectedvalues={handleSelectedvalues}
+          />
+        )}
+        {currentStep === 11 && (
+          <Step5
+            data={postdata[2]}
+            handleSelectedvalues={handleSelectedvalues}
+          />
+        )}
+        {currentStep === 12 && (
+          <Step6
+            data={postdata[1]}
+            handleSelectedvalues={handleSelectedvalues}
+          />
+        )}
+        {currentStep === 13 && (
+          <Step7
+            data={postdata[0]}
+            handleSelectedvalues={handleSelectedvalues}
+          />
+        )}
+        {currentStep === 14 && <ThanksPage />}
+        {showError && (
+          <div style={{ color: 'red', marginTop: '-2rem' }}>
+            <div>{showError}</div>
+          </div>
+        )}
       </div>
+      {currentStep !== 3 && currentStep !== 4 && currentStep !== 5 && (
+        <div className={styles.act_stepsFooter}>
+          {currentStep === 14 ? (
+            <button
+              className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
+              onClick={() => alert('Your done...')}
+              // disabled={currentStep === totalSteps}
+            >
+              Go to Portfolio
+            </button>
+          ) : (
+            <button
+              className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
+              onClick={handleNextStep}
+              // disabled={currentStep === totalSteps}
+            >
+              Continue
+            </button>
+          )}
+
+          <p className="fs-18">
+            Not sure how Actualized works?{' '}
+            <Link className="act-link act-link--pri text-capitalize" href={'/'}>
+              {' '}
+              Explore here
+            </Link>
+          </p>
+        </div>
+      )}
     </div>
   )
 }

@@ -2,7 +2,7 @@ import axios from 'axios'
 import { base_url_app } from './base'
 import Cookies from 'js-cookie'
 
-const getAuthTokenHeader = () => {
+export const getAuthTokenHeader = () => {
   const token = Cookies.get('authToken')
   const config = {
     headers: {
