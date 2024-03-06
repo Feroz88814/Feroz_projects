@@ -1,0 +1,22 @@
+import axios from 'axios'
+import { base_url_app } from './base'
+
+export const getSessionToken = () => {
+  const token = localStorage.getItem('token')
+  return token
+}
+
+export const getDashboarddata = async () => {
+  const config = {
+    headers: { Authorization: `Bearer ` + getSessionToken() },
+  }
+  try {
+    const response = await axios.get(
+      base_url_app + '/token/get-my-data',
+      config,
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
