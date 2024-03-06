@@ -5,6 +5,7 @@ import styles from './tabsdashboard.module.scss';
 import Content1 from '../Tabscontent/Pay/Content1';
 import Content2 from '../Tabscontent/Pay/Content2';
 import Content3 from '../Tabscontent/Pay/Content3';
+import ChartIcon from '../Svg/chartIcon';
 
 
 
@@ -45,7 +46,10 @@ const PayContent = () => {
 
   return (
     <div className={`${styles['act-tabs-grid']}`}>
+      <div>
       <CustomTabs tabsData={tabsData} onTabSelect={handleTabSelect} />
+      <button className={`${styles.more_btn} w-100 act-btn act-btn-primary`}>More Insights <ChartIcon color={ '#ffffff'} /></button>
+      </div>
       {/* tabs cntent */}
       <div className={`${styles['act-cardtab-content']} act-border-rec`}>
        {TabContentComponent && <TabContentComponent />}
