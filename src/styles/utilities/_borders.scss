@@ -17,6 +17,7 @@
     }
     &-white {
         border-color: var(--white);
+        color: var(--white);
     }
     &-gray {
         border: 1px solid var(--primary-blue-700) !important;

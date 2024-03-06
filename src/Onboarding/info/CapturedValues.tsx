@@ -1,26 +1,94 @@
 import React from 'react'
 import StepComponent from '../Common/StepComponent'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
+import {
+  calculatePercentages,
+  currencyConverter,
+} from '../../Components/Common/Methods'
 
-const CapturedValues = ({ setIsVideoSmall }: any) => {
+const CapturedValues = ({ setIsVideoSmall, alldata }: any) => {
   React.useEffect(() => {
     setIsVideoSmall(true)
   }, [setIsVideoSmall])
 
-  const heading =
-    'We take it that your approx annual salary is <span class="act-textgradient--slide">$1200k</span>'
+  const data: any = alldata
+  const getValues: any = []
+  // eslint-disable-next-line no-unused-vars
+  let total: number = 0
+  const getArrayValues = [
+    'annualbasesalary',
+    'targetBonus',
+    'annualvalueofstock',
+    'valueofstockoptions',
+  ]
+  for (const key in data) {
+    if (
+      data.hasOwnProperty(key) &&
+      getArrayValues.includes(data[key].answer_type)
+    ) {
+      getValues[data[key].answer_type] = data[key].answer
+      if (data[key].answer !== 'targetBonus') {
+        total = (total + data[key].answer) as number
+      }
+    }
+  }
+  const annualBonus = calculatePercentages(
+    getValues?.annualbasesalary,
+    getValues?.targetBonus,
+  )
+  const heading = `We take it that your approx annual salary is <span class="act-textgradient--slide">${
+    getValues && '$' + currencyConverter(total + annualBonus)
+  }</span>`
   return (
     <div>
       <StepComponent heading={heading} />
       <div className={styles['value-container']}>
-        {Array.from({ length: 4 }, (_, index) => (
+        <div className="row">
+          <div className={`${styles.submit_value} col-6 m-2`}>
+            <div style={{ width: '300px' }}>
+              <h4>Annual Base Salary</h4>
+              <h3>
+                {getValues && currencyConverter(getValues?.annualbasesalary)}
+              </h3>
+            </div>
+          </div>
+          <div className={`${styles.submit_value} col-6 m-2`}>
+            <div style={{ width: '300px' }}>
+              <h4>Annual Bonus</h4>
+              <h3>{getValues && currencyConverter(annualBonus)}</h3>
+            </div>
+          </div>
+        </div>
+        <div className="row">
+          <div className={`${styles.submit_value} col-6 m-2`}>
+            <div style={{ width: '300px' }}>
+              <h4>Annual Stock Grant</h4>
+              <h3>
+                {' '}
+                {getValues &&
+                  '$' + currencyConverter(getValues?.annualvalueofstock)}
+              </h3>
+            </div>
+          </div>
+          <div className={`${styles.submit_value} col-6 m-2`}>
+            <div style={{ width: '300px' }}>
+              <h4>Value of stock options</h4>
+              <h3>
+                {' '}
+                {getValues &&
+                  '$' + currencyConverter(getValues?.valueofstockoptions)}
+              </h3>
+            </div>
+          </div>
+        </div>
+        {/* {Array.from({ length: 4 }, (_, index) => (
           <div className={styles.submit_value} key={index}>
             <div>
               <h4>Annual Base Salary</h4>
               <h3>$600k</h3>
             </div>
           </div>
-        ))}
+        ))} */}
       </div>
     </div>
   )

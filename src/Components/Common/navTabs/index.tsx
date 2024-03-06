@@ -1,4 +1,4 @@
-import React, { useState, Suspense } from 'react'
+import React, { useState, Suspense,  } from 'react'
 import { Tabs, Tab } from 'react-bootstrap'
 import styles from './navTabs.module.scss'
 
@@ -14,12 +14,8 @@ interface MyTabsComponentProps {
 
 const MyTabsComponent: React.FC<MyTabsComponentProps> = ({ tabs }) => {
   const [activeKey, setActiveKey] = useState(tabs[0]?.eventKey)
-
   const handleTabSelect = (key: string | null) => {
-    console.log('keys---', key)
-
     if (key) {
-      localStorage.setItem('tabKeys', key)
       setActiveKey(key)
     }
   }

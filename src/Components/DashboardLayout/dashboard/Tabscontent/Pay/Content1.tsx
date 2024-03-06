@@ -40,7 +40,7 @@ const Content1 = () => {
           <div className={`${styles['act-tchart-maincontent']} mx-auto py-md-4`}>
             <HeadingComponent title="Company by Revenue" chartTitle={true} />
             <div className={styles['act-barchart-wrap']}>
-              <BarChart value={30} min={0} max={100} />
+              <BarChart value={30} min={0} max={100} containerId="playbar" />
             </div>
           </div>
         )}

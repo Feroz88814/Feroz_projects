@@ -3,7 +3,7 @@ import HeadingComponent from '../Common/Title'
 
 const Achievements = () => {
   return (
-    <div className='act-border-rec'>
+    <div className='act-border-rec act-border-rec--space'>
       <HeadingComponent
             title="Achievements" subTitle={true}
           />

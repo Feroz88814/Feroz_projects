@@ -4,17 +4,36 @@ import ComingSoon from '../../../public/images/coming-soon.png'
 import Image from 'next/image'
 import StepComponent from '../Common/StepComponent'
 
-const NetImpact = ({ data }: any) => {
+const NetImpact = ({ data, handleChangeQut, answerType, alldata }: any) => {
   const options =
     data?.onboardingOption[0].onboading_dropdown.map((option: any) => ({
       label: option.items,
     })) || []
 
-  const [selectedOption, setSelectedOption] = React.useState(options[0].label)
+  const defaultValue = alldata && (alldata[data?.postID]?.answer as number)
+  const selectedValue = options.filter((itm: any) => itm.label === defaultValue)
+
+  const [selectedOption, setSelectedOption] = React.useState<any>()
 
   const handleOptionClick = (option: any) => {
     setSelectedOption(option.label)
   }
+  React.useEffect(() => {
+    const qutParam = {
+      question_id: data?.postID,
+      answer_type: answerType,
+      answer: selectedOption,
+      key_attribute: data?.keyAttr,
+      sec_data: selectedOption,
+    }
+    handleChangeQut && handleChangeQut(qutParam)
+  }, [selectedOption, data])
+
+  React.useEffect(() => {
+    if (selectedValue) {
+      setSelectedOption(selectedValue[0]?.label)
+    }
+  }, [])
 
   return (
     <div className={styles.act_stepsgrid}>

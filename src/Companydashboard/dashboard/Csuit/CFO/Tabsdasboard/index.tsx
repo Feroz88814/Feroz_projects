@@ -1,6 +1,6 @@
 import React, { lazy } from 'react'
 // import MyTabsComponent from '../../Common/navTabs';
-import MyTabsComponent from '../../../../../Components/Common/navTabs'
+import MyTabsComponent from '../../../../../Companydashboard/Common/navTabs'
 const AllCfo = lazy(() => import('./AllCfo'))
 const Interview = lazy(() => import('./Interview'))
 const Shortlisted = lazy(() => import('./Shortlisted'))

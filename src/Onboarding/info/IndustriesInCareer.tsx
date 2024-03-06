@@ -24,7 +24,7 @@ const IndustriesInCareer = ({
   const defaultSelected = options?.filter(
     (va: any) => defaultValue?.includes(va.value),
   )
-  const [selectedvalues, SetSelectedvalues] = useState([])
+  const [selectedvalues, setSelectedvalues] = useState(defaultSelected || [])
   React.useEffect(() => {
     const qutParam = {
       question_id: data?.postID || 1,
@@ -41,8 +41,8 @@ const IndustriesInCareer = ({
       <StepComponent heading={data?.title} />
       <MultiSelect
         options={options}
-        SetSelectedvalues={SetSelectedvalues}
-        defaultSelected={defaultSelected}
+        setSelectedvalues={setSelectedvalues}
+        selectedvalues={selectedvalues}
       />
     </div>
   )

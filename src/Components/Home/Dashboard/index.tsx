@@ -53,15 +53,15 @@ const ActualizedDashboard = (props: any) => {
   }, [])
 
   return (
-    <section className={`${styles.main} text-center act-section100`}>
+    <section className={`${styles.main} text-center act-bg-pri act-section100`}>
       <Container className="gsp-heading31">
         <Row>
-          <h2 className="h2 fw-medium txt-primary txt mw-75 mx-auto">{heading}</h2>
-          <p className="fs-20 txt-primary act-lettrspace1 txt">{subText}</p>
+          <h2 className="h2 fw-medium text-white txt mw-75 mx-auto">{heading}</h2>
+          <p className="fs-20 text-white act-lettrspace1 txt">{subText}</p>
         </Row>
         <Tabs className="actualize_tabs txt">
           <Tab eventKey="executive" title="Executive">
-            <Row className="gap-4 gap-md-5 align-items-md-center">
+            <Row className="gap-3 gap-md-4 align-items-md-center">
               <Col md={6}>
                 {/* <Image
                   className="w-100 h-auto gsp-fig"
@@ -97,10 +97,10 @@ const ActualizedDashboard = (props: any) => {
                 <div
                   className={`${styles['act-btn_group']} mt-3 mt-md-4 onebyone`}
                 >
-                  <Link href={tabs.executives.url} className="act-btn act-btn-primary act-btn--lg act-btn-wauto">
+                  <Link href={tabs.executives.url} className="act-btn act-btn-default act-btn--lg act-btn-wauto">
                    {tabs.executives.text_url}
                   </Link>
-                  <Link href={tabs.executives.url_learn_more} className="act-btn act-border act-border-pri-info">
+                  <Link href={tabs.executives.url_learn_more} className="act-btn act-border act-border-white">
                   {tabs.executives.text_url_learn_more}
                   </Link>
                 </div>

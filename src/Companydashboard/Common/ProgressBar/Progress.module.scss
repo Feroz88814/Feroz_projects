@@ -1,46 +1,114 @@
 @import '../../../styles/0-base/functions';
 
+/* YourComponent.module.scss */
 $progressbar-gradient: linear-gradient(
   90deg,
   #3a7dff 0%,
   #093386 100.02%
 ) !important;
 
-.step {
-  flex: 0 0 auto;
-  line-height: 12px;
-  height: 12px;
-  min-width: 190px;
-  position: relative;
-  background-color: rgb(228, 228, 229);
-  text-indent: 0.5em;
+.wrapper {
+  display: table-cell;
 
-  &:after {
-    content: '';
-    position: absolute;
-    right: 100%;
-    margin-right: 0.4em;
-    width: 12px;
-    height: 12px;
-    border: 0px solid white;
-    z-index: 1;
-    transform: rotate(45deg);
-    border-bottom: 0;
-    border-left: 0;
-    box-shadow: 5px -5px 0 3px #fff;
-  }
-
-  &.active {
-    background: $progressbar-gradient;
-    height: 12px;
-
-    &:after {
-      height: 12px;
-      // box-shadow: 6px -6px 0 3px #80808000;
-    }
-  }
+  vertical-align: middle;
 }
 
+.arrowSteps .step {
+  font-size: 14px;
+  text-align: center;
+  color: #666;
+  cursor: default;
+  margin: 0 3px;
+  height: 12px;
+  // padding: 10px 10px 10px 30px;
+  min-width: 192px;
+  float: left;
+  position: relative;
+  // background-color: #d9e3f7;
+  background: rgba(228, 228, 229, 1);
+
+  user-select: none;
+  transition: background-color 0.2s ease;
+}
+
+.arrowSteps .step:after,
+.arrowSteps .step:before {
+  content: ' ';
+  position: absolute;
+  top: 0px;
+  right: -14px;
+  width: 3px;
+  height: 7px;
+  border-top: 6px solid transparent;
+  border-bottom: 7px solid transparent;
+  border-left: 17px solid rgba(228, 228, 229, 1);
+  z-index: 2;
+  transition: border-color 0.2s ease;
+}
+
+.arrowSteps .step:before {
+  right: auto;
+  left: 0;
+  border-left: 17px solid #fff;
+  z-index: 0;
+}
+
+.arrowSteps .step:first-child:before {
+  border: none;
+}
+
+// .arrowSteps .step:first-child {
+//   border-top-left-radius: 4px;
+//   border-bottom-left-radius: 4px;
+// }
+
+.arrowSteps .step span {
+  position: relative;
+}
+
+.arrowSteps .step span:before {
+  opacity: 0;
+  content: '✔';
+  position: absolute;
+  top: -2px;
+  left: -20px;
+}
+.arrowSteps {
+  margin: 0 -3px; /* Adjust the negative margin to remove the space on the right and left corners */
+}
+
+// .arrowSteps .step:first-child {
+//   border-top-left-radius: 0; /* Remove the border radius from the top left corner of the first step */
+//   border-bottom-left-radius: 0; /* Remove the border radius from the bottom left corner of the first step */
+// }
+
+// .arrowSteps .step:last-child {
+//   border-top-right-radius: 0; /* Remove the border radius from the top right corner of the last step */
+//   border-bottom-right-radius: 0; /* Remove the border radius from the bottom right corner of the last step */
+// }
+.arrowSteps .step.done span:before {
+  opacity: 1;
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -10px;
+  font-size: 11px;
+  line-height: 21px;
+}
+.arrowSteps .step:last-child:after {
+  content: none; /* Remove the arrow from the last step */
+}
+.arrowSteps .step.current {
+  color: #fff;
+  background: $progressbar-gradient;
+  height: 12px;
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+  // height: 12px;
+}
+.step.current:after {
+  border-left: 17px solid #093386;
+}
 .heading {
   display: flex;
   justify-content: space-around;
@@ -50,19 +118,7 @@ $progressbar-gradient: linear-gradient(
   margin-top: 10px;
   margin-left: 45px; // Adjust this value based on your design
 }
-
-// Media query for responsiveness
-@media only screen and (max-width: 767px) {
-  .progress-bar {
-    flex-direction: column; // Stack steps vertically on small screens
-  }
-
-  .step {
-    min-width: 100%; // Full width for each step on small screens
-    margin-bottom: 10px; // Add space between steps
-  }
-
-  .heading {
-    margin-left: 0; // Center the headings on small screens
-  }
+.centerLabel {
+  margin-left: 92px;
+  /* Add any additional styling properties you need for centering */
 }

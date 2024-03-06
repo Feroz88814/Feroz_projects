@@ -3,7 +3,7 @@ import React from 'react'
 import 'rc-slider/assets/index.css'
 import 'rc-tooltip/assets/bootstrap.css'
 import TooltipSlider from './TooltipSlider'
-import { formatNumber } from '../Methods'
+import { formatNumber, currencyConverter } from '../Methods'
 
 interface RangeSliderProps {
   min: number
@@ -12,6 +12,8 @@ interface RangeSliderProps {
   onChange: (value: number | number[]) => void
   onChangeComplete?: any
   unit?: string
+  format?: string
+  marksValue?: any
   // value:number
 }
 
@@ -22,34 +24,37 @@ const RangeSlider: React.FC<RangeSliderProps> = ({
   onChange,
   onChangeComplete,
   unit,
+  format,
+  marksValue,
 }) => {
-  const marks = {
-    [min]: min,
-    [max]: max,
-  }
+  const marks = marksValue
 
   const handleSliderChange = (newValue: number | number[]) => {
     onChange(newValue)
   }
 
   const handleAfterChange = (newValue: number | number[]) => {
-    onChangeComplete&& onChangeComplete(newValue)
+    onChangeComplete && onChangeComplete(newValue)
   }
 
   function dynamicFormatter(v: number) {
     return `${formatNumber(v)} ${unit}`
   }
+  function currencyFormatter(v: number) {
+    return `${currencyConverter(v)}`
+  }
 
   return (
     <div className="act-rcslider-box">
       <TooltipSlider
-        tipFormatter={dynamicFormatter}
+        tipFormatter={format ? currencyFormatter : dynamicFormatter}
         tipProps={{ overlayClassName: 'act-tooltip' }}
         onChange={handleSliderChange}
         onChangeComplete={handleAfterChange}
         min={min}
         max={max}
         value={value}
+        marks={marks}
       />
     </div>
   )

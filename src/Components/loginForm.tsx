@@ -1,40 +1,56 @@
-// LoginForm.js
-import React, { useState } from 'react'
+import React from 'react'
 import { Formik, Form, Field, ErrorMessage } from 'formik'
 import * as Yup from 'yup'
-import styles from '../login/Login.module.scss'
-import StepComponent from '../../Onboarding/Common/StepComponent'
+import styles from '../pages/login/Login.module.scss'
+import StepComponent from '../Onboarding/Common/StepComponent'
+import axios from 'axios'
+import { base_url_app } from '../pages/api/base'
+import { useRouter } from 'next/router'
+import { isuserLoggedIn } from './Common/Methods'
 
 const LoginForm = () => {
-  const [inputValue, setInputValue] = useState('')
-  const [dummyText, setDummyText] = useState('')
-  const initialValues = {
-    email: '',
-    password: '',
-  }
-
   const validationSchema = Yup.object({
     email: Yup.string()
       .email('Invalid email address')
       .required('Incorrect email'),
     password: Yup.string().required('Incorrect Password'),
   })
+  const [loading, setLoading] = React.useState(false)
 
-  const handleInputChange = (event) => {
-    const newValue = event.target.value
-    setInputValue(newValue)
-    const newDummyText = Array(newValue.length).fill('*').join('')
-    setDummyText(newDummyText)
+  const router = useRouter()
+  React.useEffect(() => {
+    if (isuserLoggedIn()) {
+      router.push('dashboard')
+    }
+  }, [])
+
+  const onSubmit = (values: any) => {
+    setLoading(true)
+    axios
+      .post(base_url_app + '/token/login', values)
+      .then((res) => {
+        setLoading(false)
+        if (res.data.token) {
+          localStorage.setItem('token', res.data.token)
+          router.push('dashboard')
+        } else alert('something went wrong')
+      })
+      .catch((err) => {
+        setLoading(false)
+        alert(err.message)
+      })
   }
 
-  const onSubmit = (values) => {
-    // Handle login logic here
-    console.log('Form data submitted:', values)
-  }
+  const handleClick = () => {
+    router.push('/Login/forgotPassword'); // Navigate to another page
+  };
 
   return (
     <Formik
-      initialValues={initialValues}
+      initialValues={{
+        email: '',
+        password: '',
+      }}
       validationSchema={validationSchema}
       onSubmit={onSubmit}
     >
@@ -63,18 +79,15 @@ const LoginForm = () => {
             <div className="form-floating form-group act-bgtransparent my-3">
               <Field
                 type="password"
-                className="form-control  fs-20"
+                className="form-control fs-20"
                 name="password"
                 id="password"
-                value={inputValue}
-                onChange={handleInputChange}
                 autoComplete="off"
                 placeholder=" "
               />
               <label htmlFor="password" className="form-label fs-20">
                 Password<sup>*</sup>
               </label>
-              <div className={styles.act_passStar}>{dummyText}</div>
               <ErrorMessage className="error" name="password" component="div" />
             </div>
           </div>
@@ -83,10 +96,16 @@ const LoginForm = () => {
           <button
             className={`act-btn act-btn-primary ${styles['act-btnsm']}`}
             type="submit"
+            style={{ pointerEvents: loading ? 'none' : 'unset' }}
           >
             Login
+            {loading && <span className={`${styles.loader} spinner-border`} />}
           </button>
-          <button className={`act-btn act-border-pri-info bg-transparent ${styles.forgot}`}>
+          <button
+            type="reset"
+            onClick={handleClick}
+            className={`act-btn act-border-pri-info bg-transparent ${styles.forgot}`}
+          >
             Forgot Password
           </button>
         </div>

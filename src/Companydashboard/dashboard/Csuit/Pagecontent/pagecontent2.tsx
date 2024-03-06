@@ -1,13 +1,15 @@
 import React from 'react'
 import styles from '../../../../Companydashboard/dashboard/dashboard.module.scss'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
-import MultiSelect from '../../../customDropdown/MultiSelect'
+import MultiSelect from '../../../../Components/customDropdown/MultiSelect'
 const PageContent2 = (props: any) => {
   const { data2 } = props
 
   const options = data2?.onboardingOption[0]?.onboading_dropdown?.map(
     (el: any) => ({ value: el.items, label: el.items }),
   )
+
+  const [selectedvalues, setSelectedvalues] = React.useState([])
 
   return (
     <>
@@ -25,8 +27,14 @@ const PageContent2 = (props: any) => {
       >
         <Form>
           <div className={`${styles['custom-dropdown']} m-3`}>
-            <h4 className={` fs-20 fw-semibold`}>Target Industry Sector</h4>
-            <MultiSelect options={options} />
+            <h4 className={` fs-20 fw-semibold mt-5`}>
+              Target Industry Sector
+            </h4>
+            <MultiSelect
+              options={options}
+              setSelectedvalues={setSelectedvalues}
+              selectedvalues={selectedvalues}
+            />
           </div>
 
           <h4 className={`m-3 mt-4 fs-20 fw-semibold`}>

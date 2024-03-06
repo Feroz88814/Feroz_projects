@@ -1,50 +1,59 @@
-// pages/onboarding/ceo/ProgressBar.tsx
+// ProgressBar.tsx
 import React from 'react'
 import styles from '../../../Companydashboard/Common/ProgressBar/Progress.module.scss'
 
 interface ProgressBarProps {
   currentStep: number
+  stepLabels: string[]
 }
 
-const ProgressBar: React.FC<ProgressBarProps> = ({ currentStep }) => {
+const getLinearGradient = (step: number, currentStep: number): string => {
+  switch (step) {
+    case 1:
+      return 'linear-gradient(90deg, #3A7DFF 0%, #093386 100.02%)'
+    case 2:
+      return currentStep >= step
+        ? 'linear-gradient(90deg, #3A7DFF -98.68%, #093386 100.02%)'
+        : ''
+    case 3:
+      return currentStep >= step
+        ? 'linear-gradient(90deg, #3A7DFF -98.68%, #093386 100.02%)'
+        : ''
+    default:
+      return ''
+  }
+}
+
+const ProgressBar: React.FC<ProgressBarProps> = ({
+  currentStep,
+  stepLabels,
+}) => {
   return (
-    <div>
-      <div className={`${styles['progress-bar']} d-flex`}>
-        <div className={`${styles.step} ${styles.active}`}></div>
-        <div
-          className={`${styles.step} ${
-            currentStep === 2 || currentStep === 3 ? styles.active : ''
-          }`}
-        ></div>
-        <div
-          className={`${styles.step} ${currentStep === 3 ? styles.active : ''}`}
-        >
-          {' '}
+    <div className={styles.container}>
+      <div className={styles.wrapper}>
+        <div className={`${styles.arrowSteps} d-flex`}>
+          {[1, 2, 3].map((step, index) => (
+            <div
+              key={index}
+              className={`${styles.step} ${
+                currentStep >= step ? styles.current : styles.step
+              }`}
+              style={{ background: getLinearGradient(step, currentStep) }}
+            ></div>
+          ))}
         </div>
       </div>
-
-      <div className={styles.heading}>
-        <p style={{ color: 'rgba(78, 78, 84, 1)' }}>Role</p>
-        <p
-          style={{
-            color:
-              currentStep === 2 || currentStep === 3
-                ? 'rgba(78, 78, 84, 1)'
-                : 'rgba(188, 188, 190, 1)',
-          }}
-        >
-          Target Companies
-        </p>
-        <p
-          style={{
-            color:
-              currentStep === 3
-                ? 'rgba(78, 78, 84, 1)'
-                : 'rgba(188, 188, 190, 1)',
-          }}
-        >
-          Role Information
-        </p>
+      <div className="d-flex justify-content-around mt-2">
+        {stepLabels.map((label, index) => (
+          <div
+            key={index}
+            className={`${styles.label} ${
+              index === 1 ? styles.centerLabel : ''
+            } ${currentStep >= index + 1 ? styles.activeLabel : ''}`}
+          >
+            <p>{label}</p>
+          </div>
+        ))}
       </div>
     </div>
   )
