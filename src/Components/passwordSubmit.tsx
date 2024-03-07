@@ -1,7 +1,7 @@
 import React from 'react'
 import { Formik, Form } from 'formik'
 import * as Yup from 'yup'
-import styles from '../pages/login/Login.module.scss'
+import styles from '../styles/Login.module.scss'
 import StepComponent from '../Onboarding/Common/StepComponent'
 import axios from 'axios'
 import { base_url_app } from '../pages/api/base'
@@ -22,6 +22,7 @@ const ForgotPassword = () => {
     if (isuserLoggedIn()) {
       router.push('dashboard')
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const onSubmit = (values: any) => {

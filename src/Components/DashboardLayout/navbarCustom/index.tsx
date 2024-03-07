@@ -4,18 +4,14 @@ import Image from 'next/image'
 import styles from './navbarCustom.module.scss'
 import NavbarLogo from '../../../../public/images/svg/mobile-logo.svg'
 import Link from 'next/link'
-import AuthorFig from '../../../../public/images/dashboard/admin-profile.png'
 import AuthorFig2 from '../../../../public/images/dashboard/profile_img.png'
-interface NavbarCustomProps {
-  authorName: string
-  authorDesignation: string
-  crole: string
-}
+import { NavbarCustomProps } from '../DashboardLayout'
 
 const NavbarCustom: React.FC<NavbarCustomProps> = ({
   authorName,
   authorDesignation,
   crole,
+  profileimg,
 }) => {
   return (
     <header className={`${styles.headersticky} act-sideexpand`}>
@@ -40,8 +36,8 @@ const NavbarCustom: React.FC<NavbarCustomProps> = ({
               className={`${styles['act-author-profile']}`}
               height={40}
               width={40}
-              src={crole === 'dashboard' ? AuthorFig : AuthorFig2}
-              alt="profile figure"
+              src={crole === 'dashboard' ? profileimg : AuthorFig2}
+              alt=""
               priority
             />
             <div>

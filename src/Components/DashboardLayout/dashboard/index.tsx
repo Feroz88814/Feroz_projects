@@ -1,34 +1,50 @@
-import React from 'react';
-import Button from 'react-bootstrap/Button';
-import Image from 'next/image';
-import DashboardLayout from '../DashboardLayout';
-import HeadingComponent from '../Common/Title';
-import styles from './dashboard.module.scss';
-import Link from 'next/link';
-import downloadIcon from "../../../../public/images/svg/dashboard/download.svg";
-import plusIcon from "../../../../public/images/svg/dashboard/plus.svg";
-import TabsDasboard from './Tabsdasboard';
+import React, { useEffect, useState } from 'react'
+import Button from 'react-bootstrap/Button'
+import Image from 'next/image'
+import DashboardLayout from '../DashboardLayout'
+import HeadingComponent from '../Common/Title'
+import styles from './dashboard.module.scss'
+import Link from 'next/link'
+import downloadIcon from '../../../../public/images/svg/dashboard/download.svg'
+import plusIcon from '../../../../public/images/svg/dashboard/plus.svg'
+import TabsDasboard from './Tabsdasboard'
+import { getDashboarddata, getLoggedInUser } from '../../../pages/api/dashboard'
 
 const Dashboard = () => {
-  console.log('Rendering Insights')
+  const [dashData, setDashdata] = useState()
+  const [name, setName] = useState()
+  useEffect(() => {
+    getDashboarddata()
+      .then((res: any) => {
+        setDashdata(res.data?.answersdata)
+      })
+      .catch((err) => console.log(err))
+    const loggedInuser: any = getLoggedInUser()
+    if (loggedInuser) {
+      setName(JSON.parse(loggedInuser).first_name)
+    }
+  }, [])
   return (
     <div>
       <DashboardLayout>
         {/* main head */}
         <div className={`${styles['act-dashboard-head']} py-md-2 mt-3 mt-md-3`}>
-          <HeadingComponent title="Alex Turner's Dashboard" />
+          <HeadingComponent title={`${name} 's Dashboard`} />
           <div className="act-btnContainer">
-            <Link className='act-btn act-border act-border-gray act-flexVr d-flex gap-2' href={''}>
+            <Link
+              className="act-btn act-border act-border-gray act-flexVr d-flex gap-2"
+              href={''}
+            >
               <span>Download</span>
               <Image src={downloadIcon} alt="download icon" />
             </Link>
-            <Button className='act-btn act-border act-border-gray' disabled>
+            <Button className="act-btn act-border act-border-gray" disabled>
               <span>Add new update </span>
               <Image src={plusIcon} alt="download icon" />
             </Button>
           </div>
         </div>
-        <TabsDasboard />
+        {dashData && <TabsDasboard data={dashData} />}
       </DashboardLayout>
     </div>
   )

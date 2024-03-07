@@ -1,0 +1,62 @@
+import React, { useState } from 'react'
+import dynamic from 'next/dynamic'
+import HeadingComponent from '../../../Common/Title'
+import CustomTabs from '../../../Common/customTabs'
+import styles from '../../Tabsdasboard/tabsdashboard.module.scss'
+const AnimatedGaugeChart = dynamic(
+  () => import('../../../../Common/SpeedMeter/AnimatedGaugeChart'), { ssr: false }
+);const BarChart = dynamic(() => import('../../../../Common/BarGraph/BarChart'), {
+  ssr: false,
+})
+
+const tabsData = [{ title: 'Current' }, { title: 'History' }]
+
+const Content2 = () => {
+  const [activeTab, setActiveTab] = useState(0)
+
+  const handleTabSelect = (index: number) => {
+    console.log(`Button ${index + 1} selected: ${tabsData[index].title}`)
+    setActiveTab(index)
+  }
+  return (
+    <div>
+      <div className={`${styles['act-flex-inline']} mb-md-4`}>
+        <HeadingComponent title="Size by Employees" subTitle={true} />
+        <CustomTabs
+          tabsData={tabsData}
+          onTabSelect={handleTabSelect}
+          layout="buttonTabs"
+        />
+      </div>
+      {/* Tab's content */}
+      <div className={`${styles['act-tchart-maincontent']} mx-auto py-md-4`}>
+        {activeTab === 0 && (
+          <>
+            <HeadingComponent
+              title="Size of your company by Employees"
+              chartTitle={true}
+            />
+            <AnimatedGaugeChart containerId="playguage2"  />
+          </>
+        )}
+        {activeTab === 1 && (
+          <div
+            className={`${styles['act-tchart-maincontent']} mx-auto py-md-4`}
+          >
+            <HeadingComponent
+              title="Company size by Employees"
+              chartTitle={true}
+            />
+            <div className={styles['act-barchart-wrap']}>
+              <BarChart value={30} min={0} max={100} containerId="playbar2" />
+            </div>
+          </div>
+        )}
+        <span className="act-chart-tagline">
+          Based on data of public companies
+        </span>
+      </div>
+    </div>
+  )
+}
+export default Content2

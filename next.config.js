@@ -4,6 +4,7 @@ const nextConfig = {
         minimumCacheTTL: 60,
         domains: [
           "terra-cms.irepo.in",
+          'contour-dev-api.irepo.in'
         ],
         unoptimized: false,
       },

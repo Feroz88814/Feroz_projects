@@ -1,7 +1,7 @@
 import React from 'react'
 import { Formik, Form, Field, ErrorMessage } from 'formik'
 import * as Yup from 'yup'
-import styles from '../pages/login/Login.module.scss'
+import styles from '../styles/Login.module.scss'
 import StepComponent from '../Onboarding/Common/StepComponent'
 import axios from 'axios'
 import { base_url_app } from '../pages/api/base'
@@ -20,8 +20,9 @@ const LoginForm = () => {
   const router = useRouter()
   React.useEffect(() => {
     if (isuserLoggedIn()) {
-      router.push('dashboard')
+      router.push('/executive-dashboard/dashboard')
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const onSubmit = (values: any) => {
@@ -32,7 +33,11 @@ const LoginForm = () => {
         setLoading(false)
         if (res.data.token) {
           localStorage.setItem('token', res.data.token)
-          router.push('dashboard')
+          localStorage.setItem(
+            'userDetails',
+            JSON.stringify(res.data.userdetails[0]),
+          )
+          router.push('/executive-dashboard/dashboard')
         } else alert('something went wrong')
       })
       .catch((err) => {
@@ -42,8 +47,8 @@ const LoginForm = () => {
   }
 
   const handleClick = () => {
-    router.push('/Login/forgotPassword'); // Navigate to another page
-  };
+    router.push('/login/forgotPassword') // Navigate to another page
+  }
 
   return (
     <Formik

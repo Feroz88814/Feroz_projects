@@ -6,7 +6,7 @@ import { useRouter } from 'next/router'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import Brandlogo from '../../../public/images/svg/mobile-logo.svg'
 import { getUserTempToken, updateUserType } from '../api/onboarding'
-// import Leftvideo from '../../Onboarding/Common/leftVideo';
+import { useRemoveBodyBorder } from '../../Components/Common/Methods'
 
 const Leftvideo = dynamic(() => import('../../Onboarding/Common/leftVideo'), {
   ssr: false,
@@ -29,20 +29,12 @@ const OnboardingIndexPage: React.FC = () => {
   const [userTemp, setUserTemp] = useState(null)
   const router = useRouter()
 
-  useEffect(() => {
-    const body = document.body
-    if (body) {
-      body.classList.add('removeframeborder')
-      return () => {
-        body.classList.remove('removeframeborder')
-      }
-    }
-  }, [])
+  useRemoveBodyBorder()
+
   useEffect(() => {
     const fetchData = async () => {
       const tempToken = await getUserTempToken()
       setUserTemp(tempToken?.data?.user_temp_id)
-      console.log(tempToken?.data?.user_temp_id, 'tempToken')
     }
     fetchData()
   }, [])
@@ -67,8 +59,6 @@ const OnboardingIndexPage: React.FC = () => {
       .catch((error) => console.log('error', error))
   }
 
-  // Condition for mobile
-
   return (
     <div className={styles.act_gridsplit}>
       <Leftvideo />
@@ -87,7 +77,6 @@ const OnboardingIndexPage: React.FC = () => {
           I am a:
         </span>
 
-        {/* radio options */}
         <div
           className={`${styles.act_radiogroup} act-custom-radio text-center flex-column`}
         >

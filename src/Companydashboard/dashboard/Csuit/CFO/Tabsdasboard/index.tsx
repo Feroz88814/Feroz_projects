@@ -34,11 +34,13 @@ const tabsData = [
     component: Declined,
   },
 ]
-
-const TabsDasboard: React.FC = () => {
+interface TabsDasboardProps {
+  onTabChange: (key: string) => void
+}
+const TabsDasboard: React.FC<TabsDasboardProps> = ({ onTabChange }) => {
   return (
     <div className="act-tabswrap">
-      <MyTabsComponent tabs={tabsData} />
+      <MyTabsComponent tabs={tabsData} onTabChange={onTabChange} />
     </div>
   )
 }

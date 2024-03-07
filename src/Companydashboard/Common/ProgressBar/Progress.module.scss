@@ -7,12 +7,6 @@ $progressbar-gradient: linear-gradient(
   #093386 100.02%
 ) !important;
 
-.wrapper {
-  display: table-cell;
-
-  vertical-align: middle;
-}
-
 .arrowSteps .step {
   font-size: 14px;
   text-align: center;
@@ -20,16 +14,17 @@ $progressbar-gradient: linear-gradient(
   cursor: default;
   margin: 0 3px;
   height: 12px;
-  // padding: 10px 10px 10px 30px;
-  min-width: 192px;
+  width: 100%;
   float: left;
   position: relative;
   // background-color: #d9e3f7;
   background: rgba(228, 228, 229, 1);
-
   user-select: none;
   transition: background-color 0.2s ease;
 }
+// .arrowSteps2 .step {
+//   min-width: 275px;
+// }
 
 .arrowSteps .step:after,
 .arrowSteps .step:before {

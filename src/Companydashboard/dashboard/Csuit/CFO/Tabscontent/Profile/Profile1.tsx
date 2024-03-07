@@ -6,7 +6,7 @@ import TotalExprience from '../../Tabsdasboard/Totalexp'
 const Profile1 = () => {
   return (
     <div>
-      <div className={`${styles['act-flex-inline']} mb-md-4`}>
+      <div className={`${styles['act-flex-inline']}`}>
         <ProfileHead
           title="James Chapman"
           subTitle="Chief Financial Officer"

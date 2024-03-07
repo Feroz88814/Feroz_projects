@@ -22,11 +22,11 @@ export default function Home({ data, error }: any) {
 
   React.useEffect(() => {
     if (isuserLoggedIn()) {
-      router.push('dashboard')
+      router.push('/executive-dashboard/dashboard')
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  console.log(error)
-  console.log(base_url, "hello")
+
   if (error) {
     return (
       <h1 className="text-center w-100 h-100">

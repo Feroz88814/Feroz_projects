@@ -1,7 +1,7 @@
 import React from 'react'
 
 const HeadingComponent = ({ title, subTitle, crole }: any) => {
-  const lines = title.split('\n')
+  // const lines = title.split('\n')
   return (
     <>
       {subTitle ? (
@@ -11,7 +11,7 @@ const HeadingComponent = ({ title, subTitle, crole }: any) => {
         </>
       ) : (
         <div className="d-flex">
-          <h1 className="act-dashboard-heading fw-semibold">{lines}</h1>
+          <h1 className="act-dashboard-heading fw-semibold">{title}</h1>
           {crole && (
             <h6
               className="fs-16  mx-4 bg-success-subtle p-2 text-primary-emphasis"

@@ -1,6 +1,7 @@
 import React from 'react'
 import styles from '../../../../../Companydashboard/Common/Cards/Cards.module.scss'
 import Image from 'next/image'
+import Link from 'next/link'
 import StarIcon from '../../../../../../public/images/svg/dashboard/star.svg'
 import Trash from '../../../../../../public/images/svg/dashboard/trash3.svg'
 import Accepted from '../../../../../../public/images/svg/dashboard/Accepted.svg'
@@ -12,7 +13,7 @@ import Icon from '../../../../../../public/images/CFO/company.png'
 import Icon2 from '../../../../../../public/images/CFO/brief_case.png'
 import Icon3 from '../../../../../../public/images/CFO/map.png'
 import emailIcon from '../../../../../../public/images/CFO/mail.png'
-
+import { getTabkey } from '../../../../../Companydashboard/Common/navTabs'
 const profileData = [
   {
     title: 'Medi Tech',
@@ -43,9 +44,8 @@ const ProfileDataItem = ({ imageUrl, title, isLast }: any) => (
     </p>
   </div>
 )
-const ProfileHead = ({ title, subTitle, email }: any) => {
-  const tabkey = localStorage.getItem('tabKeys')
-
+const ProfileHead = ({ title, subTitle, email, showButtons = true }: any) => {
+  const tabkey = getTabkey()
   let mainIcon
   switch (title) {
     case 'James Chapman':
@@ -82,7 +82,7 @@ const ProfileHead = ({ title, subTitle, email }: any) => {
                       className="mt-1"
                     />
                     <span className="fs-12 mx-1 text-success">
-                      Offer Accepted
+                      {showButtons ? 'Offer Accepted' : 'Selected'}
                     </span>
                   </>
                 )}
@@ -93,15 +93,17 @@ const ProfileHead = ({ title, subTitle, email }: any) => {
           <div
             className={`${styles.act_heading_btns} d-flex gap-3 position-absolute mb-3`}
           >
-            {tabkey !== 'Selected' && (
-              <button
-                className={`act-btn act-border-gray py-2 d-flex gap-2  ${styles['act-btntab-item']}`}
-              >
-                <Image src={Trash} alt="download icon" className="mt-1" />
-                Drop
-              </button>
-            )}
-            {tabkey === 'Shortlisted' && (
+            {showButtons &&
+              tabkey !== 'Selected' &&
+              tabkey !== 'Offer Declined' && (
+                <button
+                  className={`act-btn act-border-pri-info py-2 d-flex gap-2  ${styles['act-btntab-item']}`}
+                >
+                  <Image src={Trash} alt="download icon" className="mt-1" />
+                  Drop
+                </button>
+              )}
+            {showButtons && tabkey === 'Shortlisted' && (
               <button
                 type="submit"
                 className="act-btn act-btn-primary py-2 d-flex gap-2 align-items-center"
@@ -117,19 +119,19 @@ const ProfileHead = ({ title, subTitle, email }: any) => {
                 Offer Job
               </button>
             )}
-            {tabkey === 'Selected' && (
-              <button
-                type="submit"
-                className="act-btn act-btn-primary py-2 d-flex gap-2 align-items-center"
-              >
-                Complete Search
-              </button>
+            {showButtons && tabkey === 'Selected' && (
+              <Link href="/companieslite/completesearch">
+                <button type="submit" className="act-btn act-btn-primary py-2 ">
+                  Complete Search
+                </button>
+              </Link>
             )}
             {tabkey !== 'Shortlisted' &&
+              tabkey !== 'Offer Declined' &&
               tabkey !== 'Interview' &&
               tabkey !== 'Selected' && (
                 <button
-                  className={`act-btn act-border-gray py-2 d-flex gap-2 ${styles['act-btntab-item']}`}
+                  className={`act-btn act-border-pri-info py-2 d-flex gap-2 ${styles['act-btntab-item']}`}
                 >
                   <Image src={StarIcon} alt="download icon" />
                   Keep

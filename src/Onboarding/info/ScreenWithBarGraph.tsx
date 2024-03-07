@@ -62,54 +62,40 @@ const ScreenWithBarGraph = ({
   }
 
   return (
-    <>
-      {data ? (
-        <div className={`${styles.act_stepsgrid} `}>
-          <div>
-            <StepComponent
-              heading={data?.title}
-              description={data?.subContent}
-            />
-            <RangeSliderComponent
-              min={rcOption.min}
-              max={rcOption.max}
-              value={sliderValue}
-              onChange={handleSliderChange}
-              onChangeComplete={handleAfterChange}
-              unit_for_min={rcOption.unit_for_min}
-              unit_for_max={rcOption.unit_for_max}
-            />
-            {answerType === 'targetBonus' && (
-              <div className="mt-3">
-                <div className="text-primary">
-                  Your cash bonus is approx
-                  <button
-                    type="button"
-                    className="btn m-2 bg-white btn-outline-primary disabled"
-                  >
-                    {annualCash && currencyConverter(annualCash)}
-                  </button>
-                </div>
-              </div>
-            )}
+    <div className={`${styles.act_stepsgrid} `}>
+      <div>
+        <StepComponent heading={data?.title} description={data?.subContent} />
+        <RangeSliderComponent
+          min={rcOption.min}
+          max={rcOption.max}
+          value={sliderValue}
+          onChange={handleSliderChange}
+          onChangeComplete={handleAfterChange}
+          unit_for_min={rcOption.unit_for_min}
+          unit_for_max={rcOption.unit_for_max}
+        />
+        {answerType === 'targetBonus' && (
+          <div className="mt-3">
+            <div className="text-primary">
+              Your cash bonus is approx
+              <button
+                type="button"
+                className="btn m-2 bg-white btn-outline-primary disabled"
+              >
+                {annualCash && currencyConverter(annualCash)}
+              </button>
+            </div>
           </div>
+        )}
+      </div>
 
-          <BarGraph
-            value={silderData}
-            min={rcOption.min}
-            max={rcOption.max}
-            heading={chartHeading}
-          />
-        </div>
-      ) : (
-        <h1
-          style={{ width: 'fit-content' }}
-          className="act-textgradient--slide"
-        >
-          Loading
-        </h1>
-      )}
-    </>
+      <BarGraph
+        value={silderData}
+        min={rcOption.min}
+        max={rcOption.max}
+        heading={chartHeading}
+      />
+    </div>
   )
 }
 

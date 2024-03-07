@@ -37,6 +37,19 @@
   }
 }
 
+.act-mediabody-gap {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.act-cardradius-lg {
+  border-radius: 6.92px;
+  border: .6px solid var(--border-gray100);
+  height: rem(90px);
+  width: rem(90px);
+}
+
 // card Gradient
 
 .act-card-gradient {

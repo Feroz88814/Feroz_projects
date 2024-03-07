@@ -1,4 +1,4 @@
-import React, { useState, Suspense,  } from 'react'
+import React, { useState, Suspense } from 'react'
 import { Tabs, Tab } from 'react-bootstrap'
 import styles from './navTabs.module.scss'
 
@@ -10,9 +10,10 @@ interface TabData {
 
 interface MyTabsComponentProps {
   tabs: TabData[]
+  dataset?: any
 }
 
-const MyTabsComponent: React.FC<MyTabsComponentProps> = ({ tabs }) => {
+const MyTabsComponent: React.FC<MyTabsComponentProps> = ({ tabs, dataset }) => {
   const [activeKey, setActiveKey] = useState(tabs[0]?.eventKey)
   const handleTabSelect = (key: string | null) => {
     if (key) {
@@ -34,7 +35,9 @@ const MyTabsComponent: React.FC<MyTabsComponentProps> = ({ tabs }) => {
           title={tab.title}
         >
           <Suspense fallback={<div>Loading...</div>}>
-            {tab.component && <tab.component data={tab.eventKey} />}
+            {tab.component && (
+              <tab.component data={tab.eventKey} dataset={dataset} />
+            )}
           </Suspense>
         </Tab>
       ))}
