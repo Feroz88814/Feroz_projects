@@ -1,7 +1,7 @@
 import React from 'react'
 import { Formik, Form, Field, ErrorMessage } from 'formik'
 import * as Yup from 'yup'
-import styles from '../pages/login/Login.module.scss'
+import styles from '../styles/Login.module.scss'
 import StepComponent from '../Onboarding/Common/StepComponent'
 import axios from 'axios'
 import { base_url_app } from '../pages/api/base'
@@ -47,7 +47,7 @@ const LoginForm = () => {
   }
 
   const handleClick = () => {
-    router.push('/Login/forgotPassword') // Navigate to another page
+    router.push('/login/forgotPassword') // Navigate to another page
   }
 
   return (

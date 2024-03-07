@@ -20,8 +20,8 @@ interface OnboardingOption {
 
 const onboardingOptions: OnboardingOption[] = [
   { id: 1, value: 'CEO', label: 'CEO' },
-  { id: 2, value: 'C Suite Executive', label: 'C-Suite Executive' },
-  { id: 3, value: 'C Level Successor', label: 'C-Level Successor' },
+  { id: 2, value: 'CSuiteExecutive', label: 'C-Suite Executive' },
+  { id: 3, value: 'CLevelSuccessor', label: 'C-Level Successor' },
 ]
 
 const OnboardingIndexPage: React.FC = () => {

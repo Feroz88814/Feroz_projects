@@ -19,7 +19,7 @@ export interface NavbarCustomProps {
   authorName: string
   authorDesignation: string
   crole: string
-  profileimg?: string
+  profileimg?: any
 }
 
 const dashboardPages = [
@@ -55,7 +55,7 @@ const profileimg= user?.user_profile
   return (
     <div className={styles.act_dashboardwraper}>
       <NavbarCustom {...navbarCustomProps} />
-      <SideNavigation pages={dashboardPages} module="dashboard" />
+      <SideNavigation pages={dashboardPages} module="executive-dashboard" />
       <div className={`${styles.act_dashboard_contentpage} act-sideexpand`}>
         {children}
       </div>
