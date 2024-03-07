@@ -5,9 +5,9 @@ import styles2 from '../../Onboarding/Common/StepComponent/StepsComponent.module
 import { useRemoveBodyBorder } from '../../Components/Common/Methods'
 const Step4 = ({ data, handleSelectedvalues, alldata }: any) => {
   useRemoveBodyBorder()
+
   const rcsliderOptions = data?.onboardingOption
-  console.log(rcsliderOptions, 'rcsliderOptions')
-  const defaultValue = alldata?.[data.postID]?.answer as number
+  const defaultValue = alldata?.employee_count as number
 
   const sliderValuedefault = defaultValue
     ? defaultValue

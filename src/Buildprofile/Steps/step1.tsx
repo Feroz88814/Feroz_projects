@@ -6,7 +6,7 @@ import RangeSlider from '../../Components/Common/rangeInput'
 
 const Step1 = ({ data, handleSelectedvalues, alldata }: any) => {
   const rcsliderOptions = data?.onboardingOption
-  const defaultValue = alldata?.[data.postID]?.answer as number
+  const defaultValue = alldata?.annual_revenue as number
   const defaultUnit = defaultValue > 1000000000 ? 'Bn' : 'Mn'
   const silderDefault: any =
     defaultUnit === 'Bn' ? defaultValue / 1000000000 : defaultValue / 1000000

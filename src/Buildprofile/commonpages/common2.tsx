@@ -4,12 +4,18 @@ import { CustomDropdown } from '../../Components/customDropdown'
 import { useRemoveBodyBorder } from '../../Components/Common/Methods'
 const Commonpage2 = (props: any) => {
   const { data, handleSelectedvalues, alldata } = props
-  console.log(alldata, 'alldata')
   const [industry, setIndustry] = React.useState<any>()
   useRemoveBodyBorder()
   const options = data?.onboardingOption[0]?.onboading_dropdown?.map(
     (el: any) => ({ value: el.items, label: el.items }),
   )
+  useEffect(() => {
+    const selectedVal = options?.filter(
+      (va: any) => va.value === alldata?.industry_group,
+    )
+    setIndustry(selectedVal)
+  }, [])
+
   useEffect(() => {
     handleSelectedvalues({ industry_group: industry?.[0]?.value })
   }, [industry])

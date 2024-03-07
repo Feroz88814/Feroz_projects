@@ -35,10 +35,8 @@ const PrivatePage = () => {
   const [dataset, setDataset] = useState<any>()
   const [showError, setshowError] = useState<any>()
   const [ownerEmail, setOwneremail] = useState('')
-  const [signupToken, setSignupToken] = useState()
 
   const handleNextStep = () => {
-    console.log(dataset, 'dataset')
     if (currentStep === 6) {
       setCurrentStep(currentStep + 1)
     }
@@ -50,9 +48,6 @@ const PrivatePage = () => {
         createCompany(dataset)
           .then((res: any) => {
             if (res.data.success) {
-              if (currentStep === 5 && res.data.token) {
-                setSignupToken(res.data.token)
-              }
               if (currentStep < totalSteps) {
                 setCurrentStep(currentStep + 1)
                 setDataset('')
@@ -61,7 +56,6 @@ const PrivatePage = () => {
           })
           .catch(() => alert('Error while saving data'))
       } else {
-        console.log(signupToken, 'signupToken')
         updateCompany(dataset)
           .then((res: any) => {
             if (res.data.success) {
@@ -97,7 +91,7 @@ const PrivatePage = () => {
   }
 
   const { data, postdata } = Datafetch('private')
-  console.log(alldata, 'alldata')
+  const skipback = [3, 6, 5, 14]
   return (
     <div
       className={`${styles.act_onboardContent} ${styles.act_onboardContent__steps} position-relative`}
@@ -112,7 +106,7 @@ const PrivatePage = () => {
 
       {/* steps */}
       <div className={`${styles.act_stepscontainer}`}>
-        {currentStep !== 14 && currentStep !== 6 ? (
+        {!skipback.includes(currentStep) ? (
           <div className={styles.act_backBtn} onClick={handlePrevStep}>
             <BackIcon />
           </div>
@@ -137,9 +131,12 @@ const PrivatePage = () => {
           <Commonpage3
             data={data[0]}
             handleSelectedvalues={handleSelectedvalues}
+            alldata={alldata}
           />
         )}
-        {currentStep === 3 && <Registration customNextStep={customNextStep} />}
+        {currentStep === 3 && (
+          <Registration customNextStep={customNextStep} email={ownerEmail} />
+        )}
         {currentStep === 4 && <VerifyOTP />}
         {currentStep === 5 && (
           <VerifyEmail
@@ -152,39 +149,48 @@ const PrivatePage = () => {
           <Step1
             data={postdata[6]}
             handleSelectedvalues={handleSelectedvalues}
+            alldata={alldata}
           />
         )}
         {currentStep === 8 && (
           <Step2
             data={postdata[5]}
             handleSelectedvalues={handleSelectedvalues}
+            alldata={alldata}
           />
         )}
         {currentStep === 9 && (
-          <Step3 handleSelectedvalues={handleSelectedvalues} />
+          <Step3
+            handleSelectedvalues={handleSelectedvalues}
+            alldata={alldata}
+          />
         )}
         {currentStep === 10 && (
           <Step4
             data={postdata[3]}
             handleSelectedvalues={handleSelectedvalues}
+            alldata={alldata}
           />
         )}
         {currentStep === 11 && (
           <Step5
             data={postdata[2]}
             handleSelectedvalues={handleSelectedvalues}
+            alldata={alldata}
           />
         )}
         {currentStep === 12 && (
           <Step6
             data={postdata[1]}
             handleSelectedvalues={handleSelectedvalues}
+            alldata={alldata}
           />
         )}
         {currentStep === 13 && (
           <Step7
             data={postdata[0]}
             handleSelectedvalues={handleSelectedvalues}
+            alldata={alldata}
           />
         )}
         {currentStep === 14 && <ThanksPage />}

@@ -3,11 +3,11 @@ import RangeSlider from '../../Components/Common/rangeInput'
 import { useRemoveBodyBorder } from '../../Components/Common/Methods'
 import styles from '../../Onboarding/Common/StepComponent/StepsComponent.module.scss'
 const Step5 = ({ data, handleSelectedvalues, alldata }: any) => {
-  console.log(alldata, 'addd')
   const rcsliderOptions = data?.onboardingOption
-  console.log(rcsliderOptions, 'rcsliderOptions')
   const selectedRange = rcsliderOptions[0]
-  const [sliderValue, setSliderValue] = useState<any>()
+  const [sliderValue, setSliderValue] = useState<any>(
+    alldata?.employee_reporting_ceo || selectedRange.min,
+  )
 
   const handleSliderChange = (value: any) => {
     setSliderValue(value)

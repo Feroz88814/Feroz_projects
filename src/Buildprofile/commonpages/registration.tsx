@@ -23,7 +23,7 @@ interface RegistrationFormValues {
 }
 
 const Registration = (props: any) => {
-  const { customNextStep } = props
+  const { customNextStep, ownerEmail } = props
   useRemoveBodyBorder()
   //const router = useRouter()
   const [currentStep, setCurrentStep] = useState(1)
@@ -120,13 +120,6 @@ const Registration = (props: any) => {
         (res: any) => {
           if (res?.data?.success) {
             customNextStep(5, submittedEmail)
-            // router.push(
-            //   {
-            //     pathname: `/registration/createPassword`,
-            //     query: { email: submittedEmail },
-            //   },
-            //   `/registration/createPassword`,
-            // )
           } else {
             alert(`Error: ${res?.data?.message}`)
           }
@@ -206,6 +199,7 @@ const Registration = (props: any) => {
                         className="form-control fs-20"
                         name="email"
                         id="email"
+                        default={ownerEmail}
                         autoComplete="off"
                         placeholder=" "
                       />
@@ -258,13 +252,12 @@ const Registration = (props: any) => {
                       <div>Invalid OTP</div>
                     </div>
                   )}
-                  <Link
-                    className="act-link act-link--pri pt-3 d-inline-block"
-                    href={''}
+                  <button
+                    className="act-link act-link--pri pt-3 d-inline-block btn btn-link"
                     onClick={handleResentOTP}
                   >
                     Resend Code
-                  </Link>
+                  </button>
                 </div>
               )}
             </div>

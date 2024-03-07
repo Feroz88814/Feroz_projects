@@ -4,7 +4,7 @@ import textbox from '../../Onboarding/Common/Onboarding.module.scss'
 import { Form } from 'react-bootstrap'
 import { useRemoveBodyBorder } from '../../Components/Common/Methods'
 
-const Step3 = ({ handleSelectedvalues }: any) => {
+const Step3 = ({ handleSelectedvalues, alldata }: any) => {
   useRemoveBodyBorder()
   const [text, setText] = useState<any>()
   const maxCharacters = 100
@@ -19,13 +19,16 @@ const Step3 = ({ handleSelectedvalues }: any) => {
   const handleChangename = (event: any) => {
     setName(event.target.value)
   }
+  useEffect(() => {
+    setName(alldata?.ceo_name)
+    setText(alldata?.company_overview)
+  }, [])
 
   useEffect(() => {
     handleSelectedvalues({ ceo_name: name, company_overview: text })
   }, [name, text])
 
   const remainingCharacters = text ? maxCharacters - text.length : maxCharacters
-
   return (
     <div>
       <div className="col-md-10">
@@ -40,6 +43,7 @@ const Step3 = ({ handleSelectedvalues }: any) => {
               className="form-control fs-20"
               name="name"
               id="name"
+              value={name}
               autoComplete="off"
               placeholder="CEO’s Name"
               onChange={handleChangename}

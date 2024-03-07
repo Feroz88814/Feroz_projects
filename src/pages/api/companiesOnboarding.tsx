@@ -1,6 +1,7 @@
 import axios from 'axios'
 import { base_url_app } from './base'
-import { getAuthTokenHeader } from './onboarding'
+import { getAuthTokenHeader, getUserToken } from './onboarding'
+import Cookies from 'js-cookie'
 
 export const createCompany = async (params: any) => {
   try {
@@ -9,6 +10,9 @@ export const createCompany = async (params: any) => {
       params,
       getAuthTokenHeader(),
     )
+    if (response?.data?.token) {
+      Cookies.set('token', response?.data?.token)
+    }
     return response
   } catch (err: any) {
     return err.response
@@ -49,13 +53,11 @@ export const resendOTP = async (params: any) => {
 }
 
 export const updateCompany = async (params: any) => {
-  // const config = {
-  //   headers: { Authorization: `Bearer ${params.token}` },
-  // }
   try {
     const response = await axios.post(
       base_url_app + '/company/update-company',
       { params },
+      getUserToken(),
     )
     return response
   } catch (err: any) {

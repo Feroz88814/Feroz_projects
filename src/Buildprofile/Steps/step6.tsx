@@ -3,11 +3,12 @@ import styles from '../../Onboarding/Common/StepComponent/StepsComponent.module.
 import RangeSlider from '../../Components/Common/rangeInput'
 import { useRemoveBodyBorder } from '../../Components/Common/Methods'
 const Step6 = ({ data, handleSelectedvalues, alldata }: any) => {
-  console.log(alldata, 'alldata')
   useRemoveBodyBorder()
   const rcsliderOptions = data?.onboardingOption
   const selectedRange = rcsliderOptions[0]
-  const [sliderValue, setSliderValue] = useState<any>()
+  const [sliderValue, setSliderValue] = useState<any>(
+    alldata?.revenue_growth || selectedRange.min,
+  )
 
   const handleSliderChange = (value: any) => {
     setSliderValue(value)

@@ -11,7 +11,7 @@ export const getAuthTokenHeader = () => {
   }
   return config
 }
-const getUserToken = () => {
+export const getUserToken = () => {
   const token = Cookies.get('token')
   const config = {
     headers: { Authorization: `Bearer ${token}` },

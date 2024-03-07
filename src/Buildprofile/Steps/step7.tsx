@@ -2,13 +2,11 @@ import React, { useEffect, useState } from 'react'
 import styles from '../../Onboarding/Common/StepComponent/StepsComponent.module.scss'
 import RangeSlider from '../../Components/Common/rangeInput'
 import { useRemoveBodyBorder } from '../../Components/Common/Methods'
-const Step7 = ({ data, handleSelectedvalues, alldata }: any) => {
-  console.log(alldata, 'alldata')
+const Step7 = ({ data, handleSelectedvalues }: any) => {
   const rcsliderOptions = {
     ...data?.onboardingOption[0],
     max: (data?.onboardingOption[0].max as number) * 1000000,
   }
-  console.log(rcsliderOptions, 'rcsliderOptions')
   const selectedRange = rcsliderOptions
   const [sliderValue, setSliderValue] = useState<any>()
 

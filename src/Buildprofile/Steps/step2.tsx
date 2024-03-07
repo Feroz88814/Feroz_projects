@@ -4,11 +4,12 @@ import styles from '../../Onboarding/Common/StepComponent/StepsComponent.module.
 import { useRemoveBodyBorder } from '../../Components/Common/Methods'
 
 const Step2 = ({ data, handleSelectedvalues, alldata }: any) => {
-  console.log(alldata, 'alldata')
   const rcsliderOptions = data?.onboardingOption
 
   const selectedRange = rcsliderOptions[0]
-  const [sliderValue, setSliderValue] = useState<any>(selectedRange.min)
+  const [sliderValue, setSliderValue] = useState<any>(
+    alldata?.company_operates_in || selectedRange.min,
+  )
 
   const handleSliderChange = (value: any) => {
     setSliderValue(value)

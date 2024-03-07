@@ -2,14 +2,18 @@ import React, { useEffect, useState } from 'react'
 import styles from '../../Onboarding/Common/StepComponent/StepsComponent.module.scss'
 import { useRemoveBodyBorder } from '../../Components/Common/Methods'
 const Commonpage3 = (props: any) => {
-  const { data, handleSelectedvalues } = props
+  const { data, handleSelectedvalues, alldata } = props
   useRemoveBodyBorder()
   const [yourRole, SetYourrole] = useState()
+
+  useEffect(() => {
+    SetYourrole(alldata?.role)
+  }, [])
+
   useEffect(() => {
     handleSelectedvalues({ role: yourRole })
   }, [yourRole])
 
-  console.log(yourRole, 'yourRole')
   return (
     <div>
       <div className={styles.act_stepsContent}>
@@ -24,7 +28,7 @@ const Commonpage3 = (props: any) => {
             <input
               type="radio"
               name="onboardingOption"
-              value="CEO"
+              checked={data.items === yourRole ? true : false}
               onChange={() => {
                 SetYourrole(data.items)
               }}

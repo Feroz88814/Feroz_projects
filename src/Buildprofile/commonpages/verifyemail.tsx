@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import Image from 'next/image'
 import { Field, Form, Formik } from 'formik'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
@@ -16,17 +16,10 @@ interface FormValues {
   password: string
 }
 
-const CreatePassword = ({ customNextStep, ownerEmail }: any) => {
-  console.log(ownerEmail, 'ownerEmail')
+const CreatePassword = ({ customNextStep }: any) => {
   const [showPassword, setShowPassword] = useState(false)
   //const router = useRouter()
   useRemoveBodyBorder()
-
-  useEffect(() => {
-    if (!ownerEmail) {
-      alert('Email is not there... go back')
-    }
-  }, [ownerEmail])
 
   const togglePasswordVisibility = () => {
     setShowPassword((prevShowPassword) => !prevShowPassword)
@@ -67,10 +60,9 @@ const CreatePassword = ({ customNextStep, ownerEmail }: any) => {
 
   const handleSubmit = (values: FormValues) => {
     const reqBody = {
-      owner_email: ownerEmail,
+      // owner_email: ownerEmail,
       password: values.password,
     }
-    console.log(reqBody, 'reqBody')
     createCompany(reqBody)
       .then((res: any) => {
         if (res.data.success) {
