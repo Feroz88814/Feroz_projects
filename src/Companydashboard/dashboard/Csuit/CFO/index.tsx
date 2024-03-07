@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import Button from 'react-bootstrap/Button'
 import Image from 'next/image'
 import DashboardLayout from '../../../../Companydashboard'
@@ -10,7 +10,14 @@ import filterIcon from '../../../../../public/images/svg/dashboard/filter.svg'
 import settingsIcon from '../../../../../public/images/svg/dashboard/settings.svg'
 import TabsDasboard from './Tabsdasboard'
 
+import Modal from './Preferences/modal'
+
 const Dashboard = () => {
+
+  const [show, setShow] = useState(false);
+  const handleShow = () => setShow(true);
+  const handleClose = () => setShow(false);
+  
   return (
     <div>
       <DashboardLayout>
@@ -26,7 +33,7 @@ const Dashboard = () => {
               <Image src={filterIcon} alt="download icon" />
               <span>Filter</span>
             </Link>
-            <Button className="act-btn act-border act-border-gray" disabled>
+            <Button className="act-btn act-border act-border-gray" onClick={handleShow}>
               <Image src={settingsIcon} alt="download icon" />
               <span>Preferences </span>
             </Button>
@@ -34,8 +41,10 @@ const Dashboard = () => {
         </div>
         <TabsDasboard />
       </DashboardLayout>
+      <Modal show={show} handleClose={handleClose}/>
     </div>
   )
 }
+
 
 export default Dashboard
