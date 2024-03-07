@@ -5,6 +5,7 @@ import styles from '../../../Companydashboard/Common/ProgressBar/Progress.module
 interface ProgressBarProps {
   currentStep: number
   stepLabels: string[]
+  textAlign: boolean
 }
 
 const getLinearGradient = (step: number, currentStep: number): string => {
@@ -27,9 +28,10 @@ const getLinearGradient = (step: number, currentStep: number): string => {
 const ProgressBar: React.FC<ProgressBarProps> = ({
   currentStep,
   stepLabels,
+  textAlign = true,
 }) => {
   return (
-    <div className={styles.container}>
+    <div className={`${styles.container}`}>
       <div className={styles.wrapper}>
         <div className={`${styles.arrowSteps} d-flex`}>
           {[1, 2, 3].map((step, index) => (
@@ -48,10 +50,21 @@ const ProgressBar: React.FC<ProgressBarProps> = ({
           <div
             key={index}
             className={`${styles.label} ${
-              index === 1 ? styles.centerLabel : ''
+              index === 1 && textAlign ? styles.centerLabel : ''
             } ${currentStep >= index + 1 ? styles.activeLabel : ''}`}
           >
-            <p>{label}</p>
+            <p
+              style={{
+                color:
+                  (index === 0 && currentStep >= 1) ||
+                  (index === 1 && (currentStep === 2 || currentStep === 3)) ||
+                  (index === 2 && currentStep === 3)
+                    ? 'rgba(78, 78, 84, 1)'
+                    : 'rgba(188, 188, 190, 1)',
+              }}
+            >
+              {label}
+            </p>
           </div>
         ))}
       </div>

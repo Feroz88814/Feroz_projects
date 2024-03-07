@@ -27,9 +27,9 @@ const Header: React.FC = () => {
   const handleLogin = () => {
     setCollapseOpen(false)
     if (currentUrlPath === '/companies') {
-      router.push('/companies/Login')
-    } else {
       router.push('/login')
+    } else {
+      router.push('/')
     }
   }
 

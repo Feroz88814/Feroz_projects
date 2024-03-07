@@ -165,7 +165,7 @@ const PageContent2 = (props: any) => {
               >
                 4.&nbsp;Total Compensation Range
               </p>
-              <div className={`${styles['field-container-csuit']} `}>
+              <div className={`d-flex justify-content-around`}>
                 <div
                   className={`${styles['field-label-suit-slider']} form-floating`}
                 >

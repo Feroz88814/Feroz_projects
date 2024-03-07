@@ -10,23 +10,38 @@ interface TabData {
 
 interface MyTabsComponentProps {
   tabs: TabData[]
+  onTabChange: (key: any) => void
 }
 
-const MyTabsComponent: React.FC<MyTabsComponentProps> = ({ tabs }) => {
-  const storedTabKey = localStorage.getItem('tabKeys')
-  const [activeKey, setActiveKey] = useState(tabs[0]?.eventKey)
+export const getTabkey = () => {
+  if (typeof window === 'undefined') {
+    return null
+  }
+
+  return localStorage.getItem('tabKeys')
+}
+
+const MyTabsComponent: React.FC<MyTabsComponentProps> = ({
+  tabs,
+  onTabChange,
+}) => {
+  const storedTabKey = getTabkey()
+  const [activeKey, setActiveKey] = useState(storedTabKey || tabs[0]?.eventKey)
 
   const handleTabSelect = (key: string | null) => {
     if (key) {
       localStorage.setItem('tabKeys', key)
       setActiveKey(key)
+      onTabChange(key)
+      console.log('Selected Tab Key:', key)
     }
   }
   useEffect(() => {
     if (storedTabKey) {
       setActiveKey(storedTabKey)
+      onTabChange(storedTabKey)
     }
-  }, [storedTabKey])
+  }, [storedTabKey, onTabChange])
   return (
     <Tabs
       className={`${styles.navTabs} act-nav-tablines`}
