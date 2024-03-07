@@ -12,8 +12,8 @@ const AllSet = () => {
   useRemoveBodyBorder()
   const handleSubmit = () => {
     const userType = getUserType('user')
-    console.log(`/onboarding/${userType}/info`, 'URLLL')
-    const formUrl = '/onboarding/' + userType + '/info'
+
+    const formUrl = '/onboarding/' + userType + '/revenue-growth-over-the-past-three-years'
     if (userType) {
       //router.push('/myaccount')
       window.location.href = formUrl

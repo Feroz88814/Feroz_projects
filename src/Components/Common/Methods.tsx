@@ -4,7 +4,7 @@ export const isuserLoggedIn = () => {
   if (typeof window === 'undefined') {
     return false
   }
-  const token = localStorage.getItem('token')
+  const token = localStorage.getItem('actu_token')
   return !!token
 }
 

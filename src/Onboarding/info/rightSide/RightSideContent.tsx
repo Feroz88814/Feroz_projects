@@ -34,6 +34,23 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     key_attribute: '',
     sec_data: '',
   })
+
+  const [data, setData] = React.useState<any[]>([])
+
+  const pageSlugs = [
+    ...data.map((item) => item.keyAttr),
+    'all-values',
+    'ready-to-go',
+  ]
+
+  console.log('rajs:', alldata)
+
+  React.useEffect(() => {
+    const pageIndex = pageSlugs.findIndex((x) => x === router.query.info)
+    setCurrentStep(pageIndex + 1)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data, router.query.info])
+
   const handleNextStep = () => {
     if (
       (typeof question.answer !== 'object' &&
@@ -59,27 +76,32 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
           setLoading(false)
           if (currentStep < totalSteps) {
             setCurrentStep(currentStep + 1)
+            router.push(
+              `/onboarding/${router.query.role}/${pageSlugs[currentStep]}`,
+            )
           } else {
             router.push('/registration')
           }
         })
         .catch((error) => {
           setLoading(false)
-          console.log('error', error)
+          alert('error ' + error.message)
         })
     } else {
       setshowError('This field is required')
     }
   }
+
   const handlePrevStep = () => {
     if (currentStep > 1) {
       setCurrentStep(currentStep - 1)
+      router.push(
+        `/onboarding/${router.query.role}/${pageSlugs[currentStep - 2]}`,
+      )
     } else {
-      router.back()
+      router.push(`/onboarding/${router.query.role}`)
     }
   }
-
-  const [data, setData] = React.useState<any[]>([])
 
   const [annualCashBonus, setAnnualCashBonus] = React.useState([
     { individual_perfomance: '', company_performance: '' },
@@ -116,6 +138,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     setQuestion(quesData)
     setshowError('')
   }
+
   React.useEffect(() => {
     axios
       .post(base_url + '/csute-onboarding-eighty', {
@@ -125,7 +148,6 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
       .catch((err) => alert(err.message))
     clearSession()
   }, [])
-  console.log('raj', data.length)
 
   const skippablePages = [21, 22, 24, 25, 26, 27, 28, 29, 30]
   const handleSkipStep = () => {
@@ -133,6 +155,16 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
       setCurrentStep(currentStep + 1)
     }
   }
+
+  if (pageSlugs.length > 2 && !pageSlugs.includes(router.query.info)) {
+    return (
+      <div className="mx-auto mt-5 text-center">
+        <h1>Not Found</h1>
+        <Link href="/">Go to Home</Link>
+      </div>
+    )
+  }
+
   return (
     <>
       {data.length > 0 ? (
@@ -163,7 +195,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 <BackIcon />
               </div>
             )}
-       
+
             <Step stepNumber={1} currentStep={currentStep}>
               <ScreenWithBarGraph
                 data={data[0]}
