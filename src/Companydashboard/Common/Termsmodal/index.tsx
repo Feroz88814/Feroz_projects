@@ -5,13 +5,18 @@ import PropTypes from 'prop-types'
 import styles from '../../../Companydashboard/dashboard/dashboard.module.scss'
 import Link from 'next/link'
 import { Form } from 'react-bootstrap'
+
 interface TermsModalProps {
   show: boolean
-  onClose: () => void
+  // eslint-disable-next-line no-unused-vars
+  onClose: (selectedRadioOption: string) => void
+
   headingContent: any | string[]
   content: React.ReactNode | { id: number; label: string }[]
   buttonText: string
   showCloseSearchButton?: boolean
+  // eslint-disable-next-line no-unused-vars
+  handleRadioChange: (event: React.ChangeEvent<HTMLInputElement>) => void
 }
 
 const TermsModal: React.FC<TermsModalProps> = ({
@@ -21,7 +26,13 @@ const TermsModal: React.FC<TermsModalProps> = ({
   content,
   buttonText,
   showCloseSearchButton = true,
+  handleRadioChange,
 }) => {
+  const [selectedRadioOption, setSelectedRadioOption] =
+    React.useState<string>('')
+  const [validationError, setValidationError] = React.useState<string | null>(
+    null,
+  )
   const getModalContent = () => {
     if (Array.isArray(content)) {
       return (
@@ -33,6 +44,10 @@ const TermsModal: React.FC<TermsModalProps> = ({
                 id={option.id}
                 name="radioOptions"
                 className={`${styles['act_radio_group']}`}
+                onChange={(event) => {
+                  handleRadioChange(event)
+                  setSelectedRadioOption(event.target.id)
+                }}
               />
               <span className="mx-3 fs-18">{option.label}</span>
             </label>
@@ -50,10 +65,18 @@ const TermsModal: React.FC<TermsModalProps> = ({
     }
   }
 
+  const handleCloseSearch = () => {
+    if (showCloseSearchButton && !selectedRadioOption) {
+      setValidationError('Please select a reason') // Set validation error if no radio button is selected
+      return
+    }
+
+    onClose(selectedRadioOption)
+  }
   return (
     <Modal
       show={show}
-      onHide={onClose}
+      onHide={() => onClose('')}
       centered
       size="lg"
       dialogClassName={`${styles['custom-modal']}`}
@@ -79,18 +102,25 @@ const TermsModal: React.FC<TermsModalProps> = ({
           />
         </div>
       )}
-      <Modal.Body>{getModalContent()}</Modal.Body>
+
+      <Modal.Body>
+        {getModalContent()}
+        {validationError && (
+          <div className="text-danger mt-2 mx-5 d-flex justify-content-end">
+            <small>{validationError}</small>
+          </div>
+        )}
+      </Modal.Body>
+
       <Modal.Footer className={`${styles['footer-content']} gap-4`}>
         {showCloseSearchButton && (
-          <Link className="act-btn act-border-pri-info px-5" href={''}>
-            <span>Cancel</span>
+          <Link className="act-btn act-border-pri-info px-5" href="#">
+            <span onClick={() => onClose('')}>Cancel</span>
           </Link>
         )}
         <button
           className={`act-btn act-btn-primary fs-16 mt-0 px-5`}
-          onClick={() => {
-            onClose()
-          }}
+          onClick={handleCloseSearch}
         >
           {buttonText}
         </button>

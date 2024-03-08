@@ -6,7 +6,7 @@ import ProgressBar from '../../Companydashboard/Common/ProgressBar'
 import { useRouter } from 'next/router'
 import BackIcon from '../../Components/Common/BackIcon'
 import TermsModal from '../../Companydashboard/Common/Termsmodal'
-import SpecificTermsImage from '../../../public/images/dashboard/modal_img.png'
+import SpecificTermsImage from '../../../public/images/dashboard/terms_img.png'
 import USAMapChart from '../../Components/Common/MapChart'
 
 interface OnboardingOption {
@@ -52,6 +52,10 @@ const Executive = () => {
       setShowTermsModal(true)
     }
   }, [router.pathname, router.query])
+
+  const handleRadioChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setSelectedOption(event.target.value)
+  }
 
   const specificContent = (
     <ol className={`${styles['custom-list']} fw-medium`}>
@@ -136,6 +140,7 @@ const Executive = () => {
             buttonText="Accept & Start Search"
             onClose={() => setShowTermsModal(false)}
             showCloseSearchButton={false}
+            handleRadioChange={handleRadioChange}
           />
         )}
       </DashboardLayout>

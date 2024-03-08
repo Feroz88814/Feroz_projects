@@ -1,7 +1,7 @@
 import React, { useState, Suspense, useEffect } from 'react'
 import { Tabs, Tab } from 'react-bootstrap'
 import styles from './navTabs.module.scss'
-
+// import Link from 'next/link'
 interface TabData {
   eventKey: string
   title: string
@@ -10,6 +10,7 @@ interface TabData {
 
 interface MyTabsComponentProps {
   tabs: TabData[]
+  // eslint-disable-next-line no-unused-vars
   onTabChange: (key: any) => void
 }
 
@@ -57,6 +58,9 @@ const MyTabsComponent: React.FC<MyTabsComponentProps> = ({
         >
           <Suspense fallback={<div>Loading...</div>}>
             {tab.component && <tab.component data={tab.eventKey} />}
+            {/* <Link className="text-center" href={''}>
+              <span>See All</span>
+            </Link> */}
           </Suspense>
         </Tab>
       ))}

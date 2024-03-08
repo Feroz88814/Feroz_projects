@@ -3,7 +3,10 @@ import React from 'react'
 import Link from 'next/link'
 const CloseSearch = () => {
   return (
-    <div className="container">
+    <div
+      className="container d-flex justify-content-end flex-column"
+      style={{ height: '50vh' }}
+    >
       <div className={`text-center `}>
         <h4 className="fs-20 fw-semibold mt-5 text-body-secondary">
           CFO Search Complete

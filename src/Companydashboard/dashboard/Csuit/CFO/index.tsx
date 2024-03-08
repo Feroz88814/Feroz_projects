@@ -9,11 +9,15 @@ import filterIcon from '../../../../../public/images/svg/dashboard/filter.svg'
 import settingsIcon from '../../../../../public/images/svg/dashboard/settings.svg'
 import TabsDasboard from './Tabsdasboard'
 import TermsModal from '../../../../Companydashboard/Common/Termsmodal'
+// import CompleteSearch from '../../../../pages/companieslite/completesearch'
+import { useRouter } from 'next/router'
 
 const Dashboard = () => {
+  const router = useRouter()
+
   const [activeKey, setActiveKey] = useState<string>('')
   const [radioOptions, setRadioOptions] = useState<
-    { id: number; label: string }[]
+    { id: number; value: number; label: string }[]
   >([])
   const [showCloseSearchModal, setShowCloseSearchModal] = useState(false)
 
@@ -46,26 +50,54 @@ const Dashboard = () => {
     setRadioOptions(dynamicRadioOptions)
     setShowCloseSearchModal(true)
   }
+  const [selectedRadioOption, setSelectedRadioOption] = useState<string>('')
 
-  const closeSearchModal = () => {
+  const handleCloseSearch = (selectedOption: string) => {
+    setSelectedRadioOption(selectedOption)
     setShowCloseSearchModal(false)
+    console.log('Selected Radio Option:', selectedRadioOption)
+    router.push('/companieslite/feedback')
+  }
+  const handleRadioChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setSelectedRadioOption(event.target.id)
   }
 
+  const { croles } = router.query
+  let Role = ''
+  if (croles === 'CFO') {
+    Role = 'Chief Financial Officer'
+  } else if (croles === 'CHRO') {
+    Role = 'Chief Human Resources Officer'
+  } else {
+    Role = 'Chief Executive Officer'
+  }
   return (
     <div>
       <DashboardLayout>
         <div className={`${styles['act-dashboard-list']} py-md-2`}>
-          <HeadingComponent
-            title="Current Search"
-            crole="Chief Financial Officer"
-          />
-          <div className="act-btnContainer">
+          <HeadingComponent title="Current Search" crole={Role} />
+
+          <div
+            className={
+              isCloseSearchVisible
+                ? 'flex-column d-flex gap-2'
+                : 'act-btnContainer'
+            }
+            style={isCloseSearchVisible ? { height: '7vh' } : {}}
+          >
             {isCloseSearchVisible && (
               <a href="#" onClick={openCloseSearchModal}>
                 Close Search
               </a>
             )}
-            <Link className="act-btn act-border act-border-gray" href={''}>
+            <Link
+              className={
+                isCloseSearchVisible
+                  ? 'act-btn act-border act-border-gray p-2'
+                  : 'act-btn act-border act-border-gray'
+              }
+              href={''}
+            >
               <Image src={filterIcon} alt="download icon" />
               <span>Filter</span>
             </Link>
@@ -90,7 +122,8 @@ const Dashboard = () => {
           content={radioOptions}
           buttonText="Close Search"
           showCloseSearchButton={true}
-          onClose={closeSearchModal}
+          onClose={handleCloseSearch}
+          handleRadioChange={handleRadioChange}
         />
       )}
     </div>
