@@ -45,11 +45,25 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
 
   console.log('rajs:', alldata)
 
+  // React.useEffect(() => {
+  //   localStorage.setItem('80%data', JSON.stringify(alldata))
+  // }, [alldata])
+
   React.useEffect(() => {
-    const pageIndex = pageSlugs.findIndex((x) => x === router.query.info)
-    setCurrentStep(pageIndex + 1)
+    let storedData = ''
+    if (typeof window !== 'undefined') {
+      storedData =
+        localStorage.getItem('80%data') &&
+        JSON.parse(localStorage.getItem('80%data') || '')
+      console.log('raj', storedData)
+    }
+    if (storedData) {
+      const pageIndex = pageSlugs.findIndex((x) => x === router.query.info)
+      setCurrentStep(pageIndex + 1)
+      setAllData(storedData)
+    } else router.push(`/onboarding/${router.query.role}/${pageSlugs[0]}`)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data, router.query.info])
+  }, [data, router.query.info, currentStep])
 
   const handleNextStep = () => {
     if (
@@ -71,6 +85,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
         ...question,
       }
       setLoading(true)
+      console.log('raj', pageSlugs[currentStep])
       saveData(reqBody)
         .then(() => {
           setLoading(false)
@@ -79,6 +94,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
             router.push(
               `/onboarding/${router.query.role}/${pageSlugs[currentStep]}`,
             )
+            localStorage.setItem('80%data', JSON.stringify(alldata))
           } else {
             router.push('/registration')
           }
@@ -153,6 +169,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
   const handleSkipStep = () => {
     if (currentStep > 1) {
       setCurrentStep(currentStep + 1)
+      router.push(`/onboarding/${router.query.role}/${pageSlugs[currentStep]}`)
     }
   }
 
@@ -502,8 +519,9 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 <div>
                   <button
                     className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
-                    onClick={() => setCurrentStep(currentStep + 1)}
                     style={{ pointerEvents: loading ? 'none' : 'unset' }}
+                  onClick={handleNextStep}
+
                   >
                     Continue
                   </button>
