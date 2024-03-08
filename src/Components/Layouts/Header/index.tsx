@@ -23,14 +23,10 @@ const Header: React.FC = () => {
   const scrollOffsetToShowBgWhite = 100
 
   const router = useRouter()
-  const currentUrlPath = router.pathname
+  //const currentUrlPath = router.pathname
   const handleLogin = () => {
     setCollapseOpen(false)
-    if (currentUrlPath === '/companies') {
-      router.push('/login')
-    } else {
-      router.push('/')
-    }
+    router.push('/login')
   }
 
   useEffect(() => {

@@ -1,11 +1,11 @@
 import React from 'react'
 import Index from '../Tabscontent/SeeAll/Index'
 
-const SeeAll = () => {
+const SeeAll = ({ dataset }: any) => {
   return (
     <div>
-     <Index />
+      <Index dataset={dataset} />
     </div>
   )
 }
-export default SeeAll;
+export default SeeAll
