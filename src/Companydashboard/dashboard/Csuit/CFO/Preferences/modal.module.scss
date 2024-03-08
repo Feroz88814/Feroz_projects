@@ -35,6 +35,7 @@
                 letter-spacing: -1px;
             }
             ul{
+                padding: 0 !important;
                 li{
                     border-radius: 12px;
                     background: var(--bg-linegradient);
@@ -57,6 +58,14 @@
                     
                 }
             }
+        }
+    }
+}
+.preferencesTabs{
+    ul{
+        padding: 0 20px !important;
+        button{
+            padding: 26px 0px !important;
         }
     }
 }
