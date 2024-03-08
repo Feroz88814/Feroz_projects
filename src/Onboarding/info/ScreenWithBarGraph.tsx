@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import StepComponent from '../Common/StepComponent'
 import RangeSliderComponent from '../Common/RangeSliderComponent'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
@@ -7,6 +7,7 @@ import {
   calculatePercentages,
   currencyConverter,
 } from '../../Components/Common/Methods'
+import { getEPSGrowthData, getGrossMarginValue, getRevenueGrowthData } from '../../pages/api/onboardingSec'
 
 const ScreenWithBarGraph = ({
   data,
@@ -15,10 +16,16 @@ const ScreenWithBarGraph = ({
   handleChangeQut,
   answerType,
   alldata,
+  industryName : industryfromCookie,
 }: any) => {
   const rcsliderOptions = data?.onboardingOption || []
   const rcOption = rcsliderOptions[0]
   const defaultValue = alldata && (alldata[data?.postID]?.answer as number)
+  const [silderData, setSliderData] = React.useState<any>(0)
+  const [industryName, setIndustryName] = useState<any>(industryfromCookie)
+
+  console.log("industryName" , setIndustryName)
+
 
   const [sliderValue, setSliderValue] = React.useState<any>(
     defaultValue || rcOption?.min,
@@ -50,15 +57,68 @@ const ScreenWithBarGraph = ({
         answer_type: answerType,
         answer: Number(sliderValue),
         key_attribute: data?.keyAttr,
-        sec_data: Number(sliderValue),
+        sec_data: silderData,
       }
       handleChangeQut && handleChangeQut(qutParam)
     }
-  }, [sliderValue, data?.postID])
+  }, [sliderValue, data?.postID , silderData])
 
-  const [silderData, setSliderData] = React.useState(0)
-  const handleAfterChange = () => {
-    setSliderData(sliderValue)
+  
+
+  React.useEffect(() => {
+    handleAfterChange(sliderValue)
+  }, [])
+
+  const handleAfterChange = (value: any) => {
+    
+    const reqBodyforGrowthData = {
+      industry: industryName,  
+      revenueGrowthprct: value,
+    }
+
+    const reqBodyForMarginValue = {
+      industry: industryName,  
+      grossMarginPercent: value,
+    }
+
+    const reqBodyForEpsGrowthData = {
+      industry: industryName,  
+      epsGrowthprct: value,
+    }
+    if(answerType === "revenueGrowth"){
+      getRevenueGrowthData(reqBodyforGrowthData)
+      .then((res: any) => {
+        setSliderData(res?.data as number)
+    })
+      .catch((error: any) => {
+        console.log('error', error)
+        setSliderData(null)
+    })
+    return;
+    }
+    else if(answerType === "grossMargin"){
+      getGrossMarginValue(reqBodyForMarginValue)
+      .then((res: any) => {
+        setSliderData(res?.data as number)
+    })
+      .catch((error: any) => {
+        console.log('error', error)
+        setSliderData(null)
+    })
+    return;
+    }
+    else if(answerType === "epsGrowth"){
+      console.log("reqBodyForEpsGrowthData" , reqBodyForEpsGrowthData)
+      getEPSGrowthData(reqBodyForEpsGrowthData)
+      .then((res: any) => {
+        setSliderData(res?.data as number)
+    })
+      .catch((error: any) => {
+        console.log('error', error)
+        setSliderData(null)
+    })
+    return;
+    }    
   }
 
   return (

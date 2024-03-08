@@ -15,6 +15,7 @@ const Step1 = (props: any) => {
       label: el.items,
     }),
   )
+
   const defaultValues = options?.filter(
     (va: any) => va.value === alldata[data?.postID]?.answer,
   )
