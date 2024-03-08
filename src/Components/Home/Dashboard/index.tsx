@@ -6,6 +6,7 @@ import { Tabs, Tab, Row, Col, Container } from 'react-bootstrap'
 // import dashboardImg from '../../../../public/images/Home/dashboardImg.png'
 // import Image from 'next/image'
 import Link from 'next/link'
+import { CommonContext } from '../../Common/GlobalContext'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -52,6 +53,9 @@ const ActualizedDashboard = (props: any) => {
     })
   }, [])
 
+  const { userLoggedIn } = React.useContext(CommonContext)
+
+
   return (
     <section className={`${styles.main} text-center act-bg-pri act-section100`}>
       <Container className="gsp-heading31">
@@ -97,8 +101,8 @@ const ActualizedDashboard = (props: any) => {
                 <div
                   className={`${styles['act-btn_group']} mt-3 mt-md-4 onebyone`}
                 >
-                  <Link href={tabs.executives.url} className="act-btn act-btn-default act-btn--lg act-btn-wauto">
-                   {tabs.executives.text_url}
+                  <Link href={userLoggedIn ? '/executive-dashboard/dashboard' : tabs.executives.url} className="act-btn act-btn-default act-btn--lg act-btn-wauto">
+                   {userLoggedIn ? 'My Dashboard' : tabs.executives.text_url}
                   </Link>
                   <Link href={tabs.executives.url_learn_more} className="act-btn act-border act-border-white">
                   {tabs.executives.text_url_learn_more}

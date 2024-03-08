@@ -7,25 +7,12 @@ import YourData from '../Components/Home/YourData'
 import SuiteLeaders from '../Components/Home/Suiteleaders'
 import { base_url } from './api/base'
 import axios from 'axios'
-import { useRouter } from 'next/router'
-import { isuserLoggedIn } from '../Components/Common/Methods'
 import React from 'react'
-
-
-
+import { CommonContext } from '../Components/Common/GlobalContext'
 
 export default function Home({ data, error }: any) {
-
-  const videoUrl = './api/proxy-video';
- 
-  const router = useRouter()
-
-  React.useEffect(() => {
-    if (isuserLoggedIn()) {
-      router.push('/executive-dashboard/dashboard')
-    }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  const videoUrl = './api/proxy-video'
+  const { userLoggedIn } = React.useContext(CommonContext)
 
   if (error) {
     return (
@@ -52,8 +39,12 @@ export default function Home({ data, error }: any) {
         Bannervideo={true}
         bannerText={data?.banner?.heading}
         bannerDescription={data?.banner?.subHeading}
-        buttonText={data?.banner?.cta.text}
-        buttonURL={data?.banner?.cta.link}
+        buttonText={userLoggedIn ? 'My Dashboard' : data?.banner?.cta.text}
+        buttonURL={
+          userLoggedIn
+            ? '/executive-dashboard/dashboard'
+            : data?.banner?.cta.link
+        }
       />
       <LeadershipHub
         heading={data.intro.heading}
@@ -70,8 +61,10 @@ export default function Home({ data, error }: any) {
         headingFirst={data.hero.heading}
         headingLast={data.hero.headingTwo}
         dynamicTexts={data.hero.headingTextSlider}
-        buttonText={data.hero.ctaText}
-        url={data.hero.ctaLink}
+        buttonText={userLoggedIn ? 'My Dashboard' : data.hero.ctaText}
+        url={
+          userLoggedIn ? '/executive-dashboard/dashboard' : data.hero.ctaLink
+        }
       />
       <Slider
         sliderHeading={data.leaderShipHub.heading}

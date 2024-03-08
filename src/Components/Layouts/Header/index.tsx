@@ -10,7 +10,8 @@ import styles from './header.module.scss'
 import { usePathname } from 'next/navigation'
 import logoImg from '../../../../public/images/svg/mobile-logo.svg'
 import ScrollUp from '../../ScrollUp'
-import { useWindowSize } from '../../Common/Methods'
+import {  useWindowSize } from '../../Common/Methods'
+import { CommonContext } from '../../Common/GlobalContext'
 
 const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -64,6 +65,7 @@ const Header: React.FC = () => {
   const { width } = useWindowSize()
   const mobileThreshold = 768
   const isMobile = width < mobileThreshold
+  const { userLoggedIn,setUserLoggedIn } = React.useContext(CommonContext)
 
   useEffect(() => {
     if (isMobile && styles.bodyoverflow) {
@@ -73,6 +75,13 @@ const Header: React.FC = () => {
     }
   }, [isMobile])
 
+  const handleLogout = () => {
+    setUserLoggedIn(false)
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem('actu_token')
+      localStorage.removeItem('userDetails')
+    }
+  }
   return (
     <>
       {isMobileOverlayVisible && <div className={styles.mobileoverlay}></div>}
@@ -253,9 +262,9 @@ const Header: React.FC = () => {
                       ? styles.scroll_down
                       : ''
                   } act-btn act-btn-default act-btn--sm`}
-                  onClick={handleLogin}
+                  onClick={userLoggedIn ? handleLogout : handleLogin}
                 >
-                  Login
+                  {userLoggedIn ? 'Logout' : 'Login'}
                 </button>
               </div>
             </Navbar.Collapse>
