@@ -66,12 +66,12 @@ const PlayContent = ({ dataset }: any) => {
   )
   const Tab2Content: React.FC = () => (
     <div>
-      <Content2 />
+      <Content2 chartData={sizeOfEmp} />
     </div>
   )
   const Tab3Content: React.FC = () => (
     <div>
-      <Content3 />
+      <Content3 chartData={timeOfRole} />
     </div>
   )
 

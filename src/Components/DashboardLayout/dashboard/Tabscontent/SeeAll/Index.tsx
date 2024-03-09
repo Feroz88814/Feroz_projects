@@ -12,6 +12,7 @@ const AnimatedGaugeChart = dynamic(
 )
 
 const SeeAllIndex = ({ dataset }: any) => {
+  //Play
   const sizeOfRevenue: any = Object.values(dataset).filter(
     (value: any) =>
       value?.answer_type === 'revenue' ||
@@ -31,6 +32,8 @@ const SeeAllIndex = ({ dataset }: any) => {
   )
   const emp =
     sizeOfEmp.length > 0 ? currencyConverter(sizeOfEmp[0]?.answer[0]) : '-'
+  const empChart = parseInt(sizeOfEmp?.[0]?.sec_data || 0)
+
   const timeOfRole: any = Object.values(dataset).filter(
     (value: any) =>
       value?.answer_type === 'noofyears' ||
@@ -41,6 +44,35 @@ const SeeAllIndex = ({ dataset }: any) => {
     timeOfRole.length > 0
       ? currencyConverter(timeOfRole[0]?.answer[0]) + 'Yrs'
       : '-'
+  const roleChart = parseInt(timeOfRole?.[0]?.sec_data || 0)
+
+  //Peformance
+  const companyPerformance: any = Object.values(dataset).filter(
+    (value: any) => value?.answer_type === 'companyPerformance',
+  )
+  // const revenue_growth =
+  //   companyPerformance.length > 0
+  //     ? companyPerformance[0]?.answer[0]?.revenue_growth + '%'
+  //     : '-'
+  const revenue_growth: any = Object.values(dataset).filter(
+    (value: any) => value?.answer_type === 'revenueGrowth',
+  )
+  const revenueValue =
+    revenue_growth.length > 0 ? revenue_growth[0]?.answer[0] + '%' : '-'
+  const revenueGrowthChart = parseInt(revenue_growth?.[0]?.sec_data?.Yours)
+  const profit_growth =
+    companyPerformance.length > 0
+      ? companyPerformance[0]?.answer[0]?.profit_growth + '%'
+      : '-'
+
+  const profitGrowthChart = parseInt(companyPerformance?.[0]?.sec_data?.Yours)
+  const getvalueGrowth: any = Object.values(dataset).filter(
+    (value: any) => value?.answer_type === 'tsrGrowth',
+  )
+  const valueGrowth =
+    getvalueGrowth.length > 0 ? getvalueGrowth[0]?.answer[0] + '%' : ''
+
+  const valueGrowthChart = parseInt(getvalueGrowth?.[0]?.sec_data || 0)
   const data = [
     {
       category: 'Play',
@@ -54,13 +86,13 @@ const SeeAllIndex = ({ dataset }: any) => {
         {
           name: 'Employee Size',
           value: emp,
-          dataSet: revenueChart,
+          dataSet: empChart,
           containerId: 'employeeSize',
         },
         {
           name: 'Time In Role',
           value: role,
-          dataSet: revenueChart,
+          dataSet: roleChart,
           containerId: 'timeRole',
         },
       ],
@@ -70,20 +102,20 @@ const SeeAllIndex = ({ dataset }: any) => {
       metrics: [
         {
           name: 'Revenue Growth',
-          value: '--',
-          dataSet: 0,
+          value: revenueValue,
+          dataSet: revenueGrowthChart,
           containerId: 'revenueGrowth',
         },
         {
           name: 'Profit Growth',
-          value: '--',
-          dataSet: 0,
+          value: profit_growth,
+          dataSet: profitGrowthChart,
           containerId: 'profitGrowth',
         },
         {
           name: 'Value Growth',
-          value: '--',
-          dataSet: 0,
+          value: valueGrowth,
+          dataSet: valueGrowthChart,
           containerId: 'valueRevenue',
         },
       ],
@@ -145,7 +177,7 @@ const SeeAllIndex = ({ dataset }: any) => {
                     </div>
                     <div className={styles['act-barchart-wrap']}>
                       <AnimatedGaugeChart
-                        dataset={metric.dataSet}
+                        dataSet={metric.dataSet}
                         containerId={metric.containerId}
                       />
                     </div>
