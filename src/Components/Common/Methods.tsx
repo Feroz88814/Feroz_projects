@@ -62,7 +62,7 @@ export const currencyConverter = (number: any) => {
   } else if (number >= 1000) {
     return (number / 1000).toFixed() + 'k'
   } else {
-    return number.toString()
+    return number?.toString()
   }
 }
 

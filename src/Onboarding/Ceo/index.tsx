@@ -43,8 +43,10 @@ const CEOPage = (props: VideoTypeProps) => {
       saveData(reqBody)
         .then((res: any) => {
           console.log('res', res.data.data[0])
-          if(res.data.data[0].key_attribute === "industry-group-of-my-company"){
-            sessionStorage.setItem("industry" , JSON.stringify(res.data))         
+          if (
+            res.data.data[0]?.key_attribute === 'industry-group-of-my-company'
+          ) {
+            sessionStorage.setItem('industry', JSON.stringify(res.data))
           }
           if (currentStep < totalSteps) {
             setCurrentStep(currentStep + 1)
@@ -78,7 +80,6 @@ const CEOPage = (props: VideoTypeProps) => {
     }
   }
 
-  
   const { data } = Datafetch('ceo')
 
   const handleChangeQut = (quesData: any) => {

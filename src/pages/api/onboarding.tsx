@@ -23,8 +23,10 @@ const setUserType = (val: string) => {
   return
 }
 export const getUserType = (key: string) => {
-  const user = sessionStorage.getItem(key)
-  return user
+  if (typeof window !== 'undefined') {
+    const user = sessionStorage.getItem(key)
+    return user
+  }
 }
 export const clearSession = () => {
   sessionStorage.clear()
