@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React from 'react'
 import StepComponent from '../Common/StepComponent'
 import RangeSliderComponent from '../Common/RangeSliderComponent'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
@@ -7,7 +7,7 @@ import {
   calculatePercentages,
   currencyConverter,
 } from '../../Components/Common/Methods'
-import { getEPSGrowthData, getGrossMarginValue, getRevenueGrowthData } from '../../pages/api/onboardingSec'
+import { getEPSGrowthData, getExecutiveBonusComparisonData, getGrossMarginValue, getRevenueGrowthData } from '../../pages/api/onboardingSec'
 
 const ScreenWithBarGraph = ({
   data,
@@ -16,16 +16,13 @@ const ScreenWithBarGraph = ({
   handleChangeQut,
   answerType,
   alldata,
-  industryName : industryfromCookie,
+  industryName,
 }: any) => {
   const rcsliderOptions = data?.onboardingOption || []
   const rcOption = rcsliderOptions[0]
   const defaultValue = alldata && (alldata[data?.postID]?.answer as number)
   const [silderData, setSliderData] = React.useState<any>(0)
-  const [industryName, setIndustryName] = useState<any>(industryfromCookie)
-
-  console.log("industryName" , setIndustryName)
-
+  
 
   const [sliderValue, setSliderValue] = React.useState<any>(
     defaultValue || rcOption?.min,
@@ -38,7 +35,7 @@ const ScreenWithBarGraph = ({
           return itm
         }
       })
-      const cashBonus = calculatePercentages(test[0].answer, sliderValue)
+      const cashBonus = calculatePercentages(test[0]?.answer, sliderValue)
       setAnnualCash(cashBonus)
     }
   }, [sliderValue])
@@ -70,6 +67,7 @@ const ScreenWithBarGraph = ({
   }, [])
 
   const handleAfterChange = (value: any) => {
+    console.log("industryName" , industryName)
     
     const reqBodyforGrowthData = {
       industry: industryName,  
@@ -85,6 +83,14 @@ const ScreenWithBarGraph = ({
       industry: industryName,  
       epsGrowthprct: value,
     }
+
+    const reqBodyForExecBonusComp = {
+      industry: industryName,  
+      revenue: 20000009,
+      designation: "CEO",
+      CashBonusVal: 20980,
+    }
+
     if(answerType === "revenueGrowth"){
       getRevenueGrowthData(reqBodyforGrowthData)
       .then((res: any) => {
@@ -94,7 +100,6 @@ const ScreenWithBarGraph = ({
         console.log('error', error)
         setSliderData(null)
     })
-    return;
     }
     else if(answerType === "grossMargin"){
       getGrossMarginValue(reqBodyForMarginValue)
@@ -105,10 +110,8 @@ const ScreenWithBarGraph = ({
         console.log('error', error)
         setSliderData(null)
     })
-    return;
     }
     else if(answerType === "epsGrowth"){
-      console.log("reqBodyForEpsGrowthData" , reqBodyForEpsGrowthData)
       getEPSGrowthData(reqBodyForEpsGrowthData)
       .then((res: any) => {
         setSliderData(res?.data as number)
@@ -117,7 +120,16 @@ const ScreenWithBarGraph = ({
         console.log('error', error)
         setSliderData(null)
     })
-    return;
+    }    
+    else if(answerType === "targetBonus"){
+      getExecutiveBonusComparisonData(reqBodyForExecBonusComp)
+      .then((res: any) => {
+        setSliderData(res?.data as number)
+    })
+      .catch((error: any) => {
+        console.log('error', error)
+        setSliderData(null)
+    })
     }    
   }
 

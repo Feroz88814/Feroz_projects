@@ -40,7 +40,10 @@ const CsuiteExecutive = (props: VideoTypeProps) => {
       }
       saveData(reqBody)
         .then((res: any) => {
-          console.log('res', res.data)
+          // console.log('fromcsuite', res?.data?.data[0]?.key_attribute)
+          if(res?.data?.data[0]?.key_attribute === "industry-group-of-my-company-2"){
+            sessionStorage.setItem("industry" , JSON.stringify(res.data))         
+          }
           if (currentStep < totalSteps) {
             setCurrentStep(currentStep + 1)
           } else {

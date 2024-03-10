@@ -42,8 +42,8 @@ const CEOPage = (props: VideoTypeProps) => {
 
       saveData(reqBody)
         .then((res: any) => {
-          console.log('res', res.data.data[0])
-          if(res.data.data[0].key_attribute === "industry-group-of-my-company"){
+          // console.log('fromCeo', res?.data?.data?.key_attribute , res?.data?.data[0]?.key_attribute)
+          if(res?.data?.data?.key_attribute === "industry-group-of-my-company"){
             sessionStorage.setItem("industry" , JSON.stringify(res.data))         
           }
           if (currentStep < totalSteps) {

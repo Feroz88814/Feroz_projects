@@ -59,7 +59,8 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
   },[])
 
 
-  // console.log("indus" , industry?.data[0]?.answer[0])
+  // console.log("industry" , industry?.data?.answer[0] , industry?.data[0]?.answer[0])  ceo 
+  console.log("industry" , industry?.data[0]?.answer[0]) // clevelsuccessor
 
   const handleNextStep = () => {
     if (
@@ -214,7 +215,8 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 handleChangeQut={handleChangeQut}
                 answerType="revenueGrowth"
                 alldata={alldata}
-                industryName={industry?.data[0]?.answer[0]}
+                // industryName={industry?.data[0]?.answer[0]}
+                industryName={industry?.data?.answer?.[0] || industry?.data[0]?.answer[0]}
               />
             </Step>
             <Step stepNumber={2} currentStep={currentStep}>
@@ -225,7 +227,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 handleChangeQut={handleChangeQut}
                 answerType="grossMargin"
                 alldata={alldata}
-                industryName={industry?.data[0]?.answer[0]}
+                industryName={industry?.data?.answer?.[0] || industry?.data[0]?.answer[0]}
               />
             </Step>
             <Step stepNumber={3} currentStep={currentStep}>
@@ -236,7 +238,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 handleChangeQut={handleChangeQut}
                 answerType="epsGrowth"
                 alldata={alldata}
-                industryName={industry?.data[0]?.answer[0]}
+                industryName={industry?.data?.answer?.[0] || industry?.data[0]?.answer[0]}
               />
             </Step>
             <Step stepNumber={4} currentStep={currentStep}>
@@ -380,6 +382,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 handleChangeQut={handleChangeQut}
                 answerType="annualbasesalary"
                 alldata={alldata}
+                industryName={industry?.data?.answer?.[0] || industry?.data[0]?.answer[0]}
               />
             </Step>
             <Step stepNumber={20} currentStep={currentStep}>
@@ -390,6 +393,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 handleChangeQut={handleChangeQut}
                 answerType="targetBonus"
                 alldata={alldata}
+                industryName={industry?.data?.answer?.[0] || industry?.data[0]?.answer[0]}
               />
             </Step>
             <Step stepNumber={21} currentStep={currentStep}>
@@ -418,6 +422,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 handleChangeQut={handleChangeQut}
                 answerType="annualvalueofstock"
                 alldata={alldata}
+                industryName={industry?.data?.answer?.[0] || industry?.data[0]?.answer[0]}
               />
             </Step>
             <Step stepNumber={24} currentStep={currentStep}>

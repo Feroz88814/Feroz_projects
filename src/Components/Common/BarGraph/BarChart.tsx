@@ -14,15 +14,15 @@ function BarChart({ containerId, value, min, max }: any) {
     chart.data = [
       {
         category: 'Median',
-        value: value.median,
+        value: value?.median,
       },
       {
         category: 'Yours',
-        value: value.Yours,   
+        value: value?.Yours,   
       },
       {
         category: '90th',
-        value: value["90th_Percentile"],
+        value: value?.["90th_Percentile"],
         // value: parseInt(max) - 10,
       },
     ]
@@ -125,7 +125,7 @@ function BarChart({ containerId, value, min, max }: any) {
     if (chartRef.current) {
       let chart = chartRef.current
 
-      chart.data[1].value = value.Yours;   // i don't have any idea i did this as per chatGpt
+      chart.data[1].value = value?.Yours;   // i don't have any idea i did this as per chatGpt
       // chart.data[1].value = value;    
       
       chart.invalidateRawData()

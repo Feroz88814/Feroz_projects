@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import StepComponent from '../Common/StepComponent'
 import SpeedoMeter from '../../Components/Common/SpeedMeter'
 import styles from '../Common/Onboarding.module.scss'
@@ -7,12 +7,14 @@ import {
   convertToNumber,
   currencyConverter,
 } from '../../Components/Common/Methods'
+import { getAnnualStockGrantComparisonData, getExecutiveSalaryComparisonData } from '../../pages/api/onboardingSec'
 
 const ScreenWithSpeedometer = ({
   data,
   handleChangeQut,
   alldata,
   answerType,
+  industryName,
 }: any) => {
   const getOptions = data?.onboardingOption[0]
   const rcsliderOptions = {
@@ -45,10 +47,55 @@ const ScreenWithSpeedometer = ({
     }
     handleChangeQut && handleChangeQut(qutParam)
   }, [sliderValue])
-  const [silderData, setSliderData] = useState()
-  const handleAfterChange = () => {
-    setSliderData(sliderValue)
+  const [silderData, setSliderData] = useState<any>()
+  const [activeUnit, setActiveUnit] = useState<any>()
+
+
+  useEffect(() => {
+    handleAfterChange(sliderValue)
+  }, [activeUnit])
+
+
+  const handleAfterChange = (value: any) => {
+    const convertValue = value + (activeUnit === 'Mn' ? '000000' : '000000000')
+    const reqBodyForExecSalaryComp = {
+      industry: industryName,
+      revenue: Number(convertValue) || 500000000,
+      designation: "CEO",
+      salary: 500000,
+    }
+
+    const reqBodyForAnnualStockComp = {
+      industry: industryName,
+      revenue: Number(convertValue) || 500000000,
+      designation: "CEO",
+      AnnualStockGrandVal: 500000,
+    }
+
+
+    if(answerType === "annualbasesalary"){
+      getExecutiveSalaryComparisonData(reqBodyForExecSalaryComp)
+      .then((res: any) => {
+        setSliderData(res?.data as number)
+      })
+      .catch((error: any) => {
+        console.log('error', error)
+        setSliderData(null)
+      })
+    }
+    else if(answerType === "annualvalueofstock"){
+      getAnnualStockGrantComparisonData(reqBodyForAnnualStockComp)
+      .then((res: any) => {
+        setSliderData(res?.data as number)
+      })
+      .catch((error: any) => {
+        console.log('error', error)
+        setSliderData(null)
+      })
+    } 
   }
+
+  console.log("answerType" , sliderValue , alldata , setActiveUnit)
 
   return (
     <div className={`${styles.act_stepsgrid} `}>

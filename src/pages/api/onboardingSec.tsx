@@ -46,3 +46,36 @@ export const getEPSGrowthData = async (params: any) => {
     return err.response
   }
 }
+export const getExecutiveSalaryComparisonData = async (params: any) => {
+  try {
+    const response = await axios.get(
+      base_url_sec + '/getExecutiveSalaryComparisonData',    
+      { params },
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
+export const getExecutiveBonusComparisonData = async (params: any) => {
+  try {
+    const response = await axios.get(
+      base_url_sec + '/getExecutiveBonusComparisonData',    
+      { params },
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
+export const getAnnualStockGrantComparisonData = async (params: any) => {
+  try {
+    const response = await axios.get(
+      base_url_sec + '/getAnnualStockGrantComparisonData',    
+      { params },
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
