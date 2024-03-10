@@ -17,10 +17,10 @@ const Content1 = ({ chartData }: any) => {
   const [activeTab, setActiveTab] = useState(0)
 
   const handleTabSelect = (index: number) => {
-    console.log(`Button ${index + 1} selected: ${tabsData[index].title}`)
     setActiveTab(index)
   }
-  const chartValue = parseInt(chartData?.[0]?.sec_data)
+  const gaugeChart = parseInt(chartData?.[0]?.sec_data?.Yours || 0)
+  const barChart = chartData?.[0]?.sec_data
   return (
     <div>
       <div className={`${styles['act-flex-inline']} mb-md-4`}>
@@ -38,7 +38,7 @@ const Content1 = ({ chartData }: any) => {
           <>
             <HeadingComponent title="Revenue Growth" chartTitle={true} />
             <AnimatedGaugeChart
-              dataSet={chartValue}
+              dataSet={gaugeChart}
               containerId="revenueGrowthperformace"
             />
           </>
@@ -49,7 +49,12 @@ const Content1 = ({ chartData }: any) => {
           >
             <HeadingComponent title="Company by Revenue" chartTitle={true} />
             <div className={styles['act-barchart-wrap']}>
-              <BarChart value={30} min={0} max={100} containerId="playbar" />
+              <BarChart
+                value={barChart}
+                min={0}
+                max={100}
+                containerId="playbar"
+              />
             </div>
           </div>
         )}

@@ -39,12 +39,12 @@ const PeformanceContent = ({ dataset }: any) => {
   )
   const Tab2Content: React.FC = () => (
     <div>
-      <Content2 />
+      <Content2 chartData={profit_growth} />
     </div>
   )
   const Tab3Content: React.FC = () => (
     <div>
-      <Content3 />
+      <Content3 chartData={getvalueGrowth} />
     </div>
   )
 
@@ -70,7 +70,6 @@ const PeformanceContent = ({ dataset }: any) => {
   const TabContentComponent = tabComponents[activeTab]
 
   const handleTabSelect = (index: number) => {
-    console.log(`Selected tab index: ${index}`)
     setActiveTab(index)
   }
 

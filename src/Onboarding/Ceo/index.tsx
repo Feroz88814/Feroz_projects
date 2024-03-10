@@ -78,7 +78,6 @@ const CEOPage = (props: VideoTypeProps) => {
     }
   }
 
-  
   const { data } = Datafetch('ceo')
 
   const handleChangeQut = (quesData: any) => {

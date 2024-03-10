@@ -4,20 +4,22 @@ import HeadingComponent from '../../../Common/Title'
 import CustomTabs from '../../../Common/customTabs'
 import styles from '../../Tabsdasboard/tabsdashboard.module.scss'
 const AnimatedGaugeChart = dynamic(
-  () => import('../../../../Common/SpeedMeter/AnimatedGaugeChart'), { ssr: false }
-);const BarChart = dynamic(() => import('../../../../Common/BarGraph/BarChart'), {
+  () => import('../../../../Common/SpeedMeter/AnimatedGaugeChart'),
+  { ssr: false },
+)
+const BarChart = dynamic(() => import('../../../../Common/BarGraph/BarChart'), {
   ssr: false,
 })
 
 const tabsData = [{ title: 'Current' }, { title: 'History' }]
 
-const Content2 = () => {
+const Content2 = ({ chartData }: any) => {
   const [activeTab, setActiveTab] = useState(0)
 
   const handleTabSelect = (index: number) => {
-    console.log(`Button ${index + 1} selected: ${tabsData[index].title}`)
     setActiveTab(index)
   }
+  const chartValue = parseInt(chartData?.[0]?.sec_data || 0)
   return (
     <div>
       <div className={`${styles['act-flex-inline']} mb-md-4`}>
@@ -36,7 +38,7 @@ const Content2 = () => {
               title="Size of your company by Employees"
               chartTitle={true}
             />
-            <AnimatedGaugeChart containerId="playguage2"  />
+            <AnimatedGaugeChart dataSet={chartValue} containerId="playguage2" />
           </>
         )}
         {activeTab === 1 && (

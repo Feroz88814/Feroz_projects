@@ -4,20 +4,23 @@ import HeadingComponent from '../../../Common/Title'
 import CustomTabs from '../../../Common/customTabs'
 import styles from '../../Tabsdasboard/tabsdashboard.module.scss'
 const AnimatedGaugeChart = dynamic(
-  () => import('../../../../Common/SpeedMeter/AnimatedGaugeChart'), { ssr: false }
-);const BarChart = dynamic(() => import('../../../../Common/BarGraph/BarChart'), {
+  () => import('../../../../Common/SpeedMeter/AnimatedGaugeChart'),
+  { ssr: false },
+)
+const BarChart = dynamic(() => import('../../../../Common/BarGraph/BarChart'), {
   ssr: false,
 })
 
 const tabsData = [{ title: 'Current' }, { title: 'History' }]
 
-const Content2 = () => {
+const Content2 = ({ chartData }: any) => {
   const [activeTab, setActiveTab] = useState(0)
 
   const handleTabSelect = (index: number) => {
-    console.log(`Button ${index + 1} selected: ${tabsData[index].title}`)
     setActiveTab(index)
   }
+  const gaugeChart = parseInt(chartData?.[0]?.sec_data?.Yours || 0)
+  const barChart = chartData?.[0]?.sec_data
   return (
     <div>
       <div className={`${styles['act-flex-inline']} mb-md-4`}>
@@ -32,23 +35,22 @@ const Content2 = () => {
       <div className={`${styles['act-tchart-maincontent']} mx-auto py-md-4`}>
         {activeTab === 0 && (
           <>
-            <HeadingComponent
-              title="Profit Growth"
-              chartTitle={true}
-            />
-            <AnimatedGaugeChart containerId="playguage2"  />
+            <HeadingComponent title="Profit Growth" chartTitle={true} />
+            <AnimatedGaugeChart dataSet={gaugeChart} containerId="playguage2" />
           </>
         )}
         {activeTab === 1 && (
           <div
             className={`${styles['act-tchart-maincontent']} mx-auto py-md-4`}
           >
-            <HeadingComponent
-              title="Profit Growth"
-              chartTitle={true}
-            />
+            <HeadingComponent title="Profit Growth" chartTitle={true} />
             <div className={styles['act-barchart-wrap']}>
-              <BarChart value={30} min={0} max={100} containerId="playbar2" />
+              <BarChart
+                value={barChart}
+                min={0}
+                max={100}
+                containerId="playbar2"
+              />
             </div>
           </div>
         )}
