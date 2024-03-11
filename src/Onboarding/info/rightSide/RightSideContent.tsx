@@ -77,7 +77,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
       )
       console.log('raj', isURLValueStored)
       if (data.length > 2 && !isURLValueStored) {
-        router.push(`/onboarding/${router.query.role}/${pageSlugs[0]}`)
+        router.push(`/onboarding/${userType}/${pageSlugs[0]}`)
         console.log('raj done')
         return
       }
@@ -113,6 +113,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
         .then(() => {
           setLoading(false)
           if (currentStep < totalSteps) {
+            console.log(currentStep, 'currentStepcurrentStep')
             setCurrentStep(currentStep + 1)
             router.push(`/onboarding/${userType}/${pageSlugs[currentStep]}`)
             localStorage.setItem('80%data', JSON.stringify(alldata))
