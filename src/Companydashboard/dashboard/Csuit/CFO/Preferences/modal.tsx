@@ -9,7 +9,7 @@ const TargetCompanies = lazy(() => import('./TabsContent/TargetCompanies'))
 const RoleInformation = lazy(() => import('./TabsContent/RoleInformation'))  
 
 
-function Modal({show, handleClose, data} : any)  {
+function Modal({show, handleClose} : any)  {
 const tabsData = [
   { eventKey: 'Current Preferences', title: 'Current Preferences', component: CurrentPreferences },
   { eventKey: 'Target Companies', title: 'Target Companies', component: TargetCompanies },

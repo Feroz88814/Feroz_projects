@@ -17,8 +17,13 @@ import Modal from './Preferences/modal'
 const Dashboard = () => {
 
   const [show, setShow] = useState(false);
-  const handleShow = () => setShow(true);
+  // const handleShow = () => setShow(true);
   const handleClose = () => setShow(false);
+  
+  const handleShow = () => {
+    // Your code to handle showing preferences
+  };
+
   const router = useRouter()
 
   const [activeKey, setActiveKey] = useState<string>('')
@@ -108,10 +113,10 @@ const Dashboard = () => {
               <span>Filter</span>
             </Link>
             {!isCloseSearchVisible && (
-              <Link className="act-btn act-border act-border-gray" href="" onClick={handleShow}>
+              <button className="act-btn act-border act-border-gray"  onClick={handleShow}>
                 <Image src={settingsIcon} alt="download icon" />
                 <span>Preferences</span>
-              </Link>
+              </button>
             )}
           </div>
         </div>
