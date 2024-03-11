@@ -1,7 +1,8 @@
 import React, { lazy } from 'react'
 import { Offcanvas } from 'react-bootstrap'
 import styles from './modal.module.scss'
-import MyTabsComponent from '../../../../Common/navTabs';
+import MyTabsComponent from '../../../../../Components/Common/navTabs'
+// import MyTabsComponent from '../../../../Common/navTabs';
 
 const CurrentPreferences = lazy(() => import('./TabsContent/CurrentPreferences'))
 const TargetCompanies = lazy(() => import('./TabsContent/TargetCompanies'))

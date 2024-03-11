@@ -15,6 +15,10 @@ import { useRouter } from 'next/router'
 import Modal from './Preferences/modal'
 
 const Dashboard = () => {
+
+  const [show, setShow] = useState(false);
+  const handleShow = () => setShow(true);
+  const handleClose = () => setShow(false);
   const router = useRouter()
 
   const [activeKey, setActiveKey] = useState<string>('')
@@ -104,7 +108,7 @@ const Dashboard = () => {
               <span>Filter</span>
             </Link>
             {!isCloseSearchVisible && (
-              <Link className="act-btn act-border act-border-gray" href={''}>
+              <Link className="act-btn act-border act-border-gray" href="" onClick={handleShow}>
                 <Image src={settingsIcon} alt="download icon" />
                 <span>Preferences</span>
               </Link>
@@ -113,6 +117,7 @@ const Dashboard = () => {
         </div>
         <TabsDasboard onTabChange={handleTabChange} />
       </DashboardLayout>
+      <Modal show={show} handleClose={handleClose}/>
 
       {showCloseSearchModal && (
         <TermsModal
