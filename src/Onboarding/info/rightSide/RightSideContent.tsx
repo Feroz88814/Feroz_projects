@@ -72,15 +72,15 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
         JSON.parse(localStorage.getItem('80%data') || '')
     }
     if (storedData) {
-      const isURLValueStored = Object.values(storedData).some(
-        (obj: any) => obj.key_attribute === router.query.info,
-      )
-      console.log('raj', isURLValueStored)
-      if (data.length > 2 && !isURLValueStored) {
-        router.push(`/onboarding/${router.query.role}/${pageSlugs[0]}`)
-        console.log('raj done')
-        return
-      }
+      // const isURLValueStored = Object.values(storedData).some(
+      //   (obj: any) => obj.key_attribute === router.query.info,
+      // )
+      // console.log('raj', isURLValueStored)
+      // if (data.length > 2 && !isURLValueStored) {
+      //   router.push(`/onboarding/${router.query.role}/${pageSlugs[0]}`)
+      //   console.log('raj done')
+      //   return
+      // }
       const pageIndex = pageSlugs.findIndex((x) => x === router.query.info)
       setCurrentStep(pageIndex + 1)
       setAllData(storedData)
