@@ -17,13 +17,15 @@ const NavbarCustom: React.FC<NavbarCustomProps> = ({
     <header className={`${styles.headersticky} act-sideexpand`}>
       <div className={`${styles['act-navbarcustom']}`}>
         <div className={styles.logoContainer}>
-          <Image
-            height={44}
-            width={185}
-            src={NavbarLogo}
-            alt="Logo"
-            className={styles.logo}
-          />
+          <Link href="/">
+            <Image
+              height={44}
+              width={185}
+              src={NavbarLogo}
+              alt="Logo"
+              className={styles.logo}
+            />
+          </Link>
         </div>
         <div className={`${styles['act-navbarcustom__right']}`}>
           {crole === 'dashboard' && (
