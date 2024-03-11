@@ -51,7 +51,7 @@ const CStep3 = (props: any) => {
       sliderValue + (activeUnit === 'Mn' ? '000000' : '000000000')
     const qutParam = {
       question_id: data?.postID || 1,
-      answer_type: 'cLRevenue',
+      answer_type: 'revenue',
       answer: Number(convertValue),
       key_attribute: data?.keyAttr,
       sec_data: sliderValue,

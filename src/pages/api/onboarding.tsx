@@ -126,6 +126,7 @@ export const createPassword = async (params: any) => {
     )
     if (response?.data?.token) {
       Cookies.set('token', response?.data?.token)
+      localStorage.setItem('actu_token', response?.data?.token)
     }
     return response
   } catch (err: any) {
