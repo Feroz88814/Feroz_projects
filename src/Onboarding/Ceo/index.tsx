@@ -46,6 +46,10 @@ const CEOPage = (props: VideoTypeProps) => {
           if(res?.data?.data?.key_attribute === "industry-group-of-my-company"){
             sessionStorage.setItem("industry" , JSON.stringify(res.data))         
           }
+          // console.log("res" , res?.data?.data[0]?.answer[0])
+          if(res?.data?.data[0]?.answer_type === "revenue"){
+            sessionStorage.setItem("revenue" , res?.data?.data[0]?.answer[0])         
+          }
           if (currentStep < totalSteps) {
             setCurrentStep(currentStep + 1)
           } else {
@@ -90,6 +94,7 @@ const CEOPage = (props: VideoTypeProps) => {
     setshowError('')
   }
   console.log(alldata, 'aaaaa')
+  console.log("cominghere")
   return (
     <div
       className={`${styles.act_onboardContent} ${styles.act_onboardContent__steps} position-relative`}

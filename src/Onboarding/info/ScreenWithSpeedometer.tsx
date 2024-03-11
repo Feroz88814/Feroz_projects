@@ -8,6 +8,7 @@ import {
   currencyConverter,
 } from '../../Components/Common/Methods'
 import { getAnnualStockGrantComparisonData, getExecutiveSalaryComparisonData } from '../../pages/api/onboardingSec'
+import { getUserType } from '../../pages/api/onboarding'
 
 const ScreenWithSpeedometer = ({
   data,
@@ -15,6 +16,7 @@ const ScreenWithSpeedometer = ({
   alldata,
   answerType,
   industryName,
+  revenue,
 }: any) => {
   const getOptions = data?.onboardingOption[0]
   const rcsliderOptions = {
@@ -58,18 +60,19 @@ const ScreenWithSpeedometer = ({
 
   const handleAfterChange = (value: any) => {
     const convertValue = value + (activeUnit === 'Mn' ? '000000' : '000000000')
+    console.log("convertValue" , convertValue , value)
     const reqBodyForExecSalaryComp = {
       industry: industryName,
-      revenue: Number(convertValue) || 500000000,
-      designation: "CEO",
-      salary: 500000,
+      revenue: revenue,
+      designation: getUserType("user"),
+      salary: convertValue,
     }
 
     const reqBodyForAnnualStockComp = {
       industry: industryName,
-      revenue: Number(convertValue) || 500000000,
-      designation: "CEO",
-      AnnualStockGrandVal: 500000,
+      revenue: revenue,
+      designation: getUserType("user"),
+      AnnualStockGrandVal: convertValue,
     }
 
 
@@ -95,7 +98,7 @@ const ScreenWithSpeedometer = ({
     } 
   }
 
-  console.log("answerType" , sliderValue , alldata , setActiveUnit)
+  console.log("answerType" , setActiveUnit)
 
   return (
     <div className={`${styles.act_stepsgrid} `}>

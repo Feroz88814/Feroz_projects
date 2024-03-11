@@ -4,6 +4,7 @@ import StepComponent from '../../Common/StepComponent'
 import SpeedoMeter from '../../../Components/Common/SpeedMeter'
 import styles from '../../Common/Onboarding.module.scss'
 import RangeSlider from '../../../Components/Common/rangeInput'
+import { getRevenueComparisonData } from '../../../pages/api/onboardingSec'
 
 const CStep3 = (props: any) => {
   const { setIsVideoSmall, data, handleChangeQut, alldata } = props
@@ -41,6 +42,10 @@ const CStep3 = (props: any) => {
     setSliderValue(value)
   }
 
+  const getSelectCompany: any = Object.entries(alldata).filter(
+    (k: any) => k[1].answer_type === 'cLIndustry',
+  )?.[0][1]
+
   const handleOptionClick = (option: any) => {
     setSelectedOption(option.label)
     setSelectedRange(option)
@@ -59,9 +64,27 @@ const CStep3 = (props: any) => {
     handleChangeQut(qutParam)
   }, [sliderValue])
 
-  const [silderData, setSliderData] = useState()
-  const handleAfterChange = () => {
-    setSliderData(sliderValue)
+  const [silderData, setSliderData] = useState<any>()
+
+  React.useEffect(() => {
+    handleAfterChange(sliderValue)
+  }, [activeUnit])
+  
+  const handleAfterChange = (value: any) => {
+    const convertValue = value + (activeUnit === 'Mn' ? '000000' : '000000000')
+    const reqBody = {
+      industry: getSelectCompany?.answer,
+      revenue: Number(convertValue),
+    }
+    
+    getRevenueComparisonData(reqBody)
+      .then((res: any) => {
+        setSliderData(res?.data as number)
+      })
+      .catch((error: any) => {
+        console.log('error', error)
+        setSliderData(null)
+      })
   }
 
   return (

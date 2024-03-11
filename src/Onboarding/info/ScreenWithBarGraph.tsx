@@ -8,6 +8,7 @@ import {
   currencyConverter,
 } from '../../Components/Common/Methods'
 import { getEPSGrowthData, getExecutiveBonusComparisonData, getGrossMarginValue, getRevenueGrowthData } from '../../pages/api/onboardingSec'
+import { getUserType } from '../../pages/api/onboarding'
 
 const ScreenWithBarGraph = ({
   data,
@@ -17,6 +18,7 @@ const ScreenWithBarGraph = ({
   answerType,
   alldata,
   industryName,
+  revenue
 }: any) => {
   const rcsliderOptions = data?.onboardingOption || []
   const rcOption = rcsliderOptions[0]
@@ -67,7 +69,6 @@ const ScreenWithBarGraph = ({
   }, [])
 
   const handleAfterChange = (value: any) => {
-    console.log("industryName" , industryName)
     
     const reqBodyforGrowthData = {
       industry: industryName,  
@@ -86,9 +87,9 @@ const ScreenWithBarGraph = ({
 
     const reqBodyForExecBonusComp = {
       industry: industryName,  
-      revenue: 20000009,
-      designation: "CEO",
-      CashBonusVal: 20980,
+      revenue: revenue,
+      designation: getUserType("user"),
+      CashBonusVal: parseInt(annualCash) || 1415411,     // need to relook 
     }
 
     if(answerType === "revenueGrowth"){
@@ -124,6 +125,10 @@ const ScreenWithBarGraph = ({
     else if(answerType === "targetBonus"){
       getExecutiveBonusComparisonData(reqBodyForExecBonusComp)
       .then((res: any) => {
+        if(res === null){
+          setSliderData(0)
+          return;
+        }
         setSliderData(res?.data as number)
     })
       .catch((error: any) => {
@@ -132,6 +137,8 @@ const ScreenWithBarGraph = ({
     })
     }    
   }
+
+  console.log("annualCash" ,annualCash , parseInt(annualCash))
 
   return (
     <div className={`${styles.act_stepsgrid} `}>

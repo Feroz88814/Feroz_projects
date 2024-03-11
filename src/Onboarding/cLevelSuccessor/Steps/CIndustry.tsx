@@ -8,7 +8,7 @@ const CIndustry = (props: any) => {
 
   const options = data?.onboardingOption[0]?.onboading_dropdown?.map(
     (el: any) => ({
-      value: el.items.replaceAll(',', '').replaceAll(' ', '_'),
+      value: el.items.trim("").replaceAll(',', '').replaceAll(' ', '_'),
       label: el.items,
     }),
   )

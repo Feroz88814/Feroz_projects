@@ -42,9 +42,13 @@ const CLevelSuccessor = (props: VideoTypeProps) => {
       }
       saveData(reqBody)
         .then((res: any) => {
-          console.log('fromclevel', res?.data?.data[0]?.key_attribute)
+          // console.log('fromclevel', res?.data?.data[0]?.key_attribute)
           if(res?.data?.data[0]?.key_attribute === "industry-group-of-my-company-3"){
             sessionStorage.setItem("industry" , JSON.stringify(res.data))         
+          }
+          console.log('fromclevel', res?.data?.data[0].answer[0] , res?.data?.data[0]?.answer_type)
+          if(res?.data?.data[0]?.answer_type === "cLRevenue" || res?.data?.data[0]?.answer_type === "revenue"){
+            sessionStorage.setItem("revenue" , res?.data?.data[0]?.answer[0])         
           }
           if (currentStep < totalSteps) {
             setCurrentStep(currentStep + 1)

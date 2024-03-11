@@ -35,6 +35,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     sec_data: '',
   })
   const [industry, setIndustry] = useState<any>()
+  const [revenue, setRevenue] = useState<any>()
     // we need to change it in later stage
     const [data, setData] = React.useState<any[]>([])
 
@@ -55,7 +56,10 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
 
   useEffect(() => {
     const fromIndustry: any = sessionStorage.getItem("industry"); 
+    const fromRevenue: any = sessionStorage.getItem("revenue"); 
     setIndustry(JSON.parse(fromIndustry))
+    setRevenue(fromRevenue)
+    // console.log("fromRevenue" , fromRevenue)
   },[])
 
   // React.useEffect(() => {
@@ -196,6 +200,8 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
       </div>
     )
   }
+
+  
 
   return (
     <>
@@ -404,6 +410,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 answerType="annualbasesalary"
                 alldata={alldata}
                 industryName={industry?.data?.answer?.[0] || industry?.data[0]?.answer[0]}
+                revenue={revenue}
               />
             </Step>
             <Step stepNumber={20} currentStep={currentStep}>
@@ -415,6 +422,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 answerType="targetBonus"
                 alldata={alldata}
                 industryName={industry?.data?.answer?.[0] || industry?.data[0]?.answer[0]}
+                revenue={revenue}
               />
             </Step>
             <Step stepNumber={21} currentStep={currentStep}>
@@ -444,6 +452,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 answerType="annualvalueofstock"
                 alldata={alldata}
                 industryName={industry?.data?.answer?.[0] || industry?.data[0]?.answer[0]}
+                revenue={revenue}
               />
             </Step>
             <Step stepNumber={24} currentStep={currentStep}>
