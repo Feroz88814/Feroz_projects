@@ -1,0 +1,13 @@
+.modal-backdrop {
+    opacity: .7 !important;
+}
+
+.modal-content {
+    border-radius: var(--bs-brrd-12);
+}
+
+.act-modal-sm {
+    .modal-dialog {
+        max-width: rem(560px);
+    }
+}

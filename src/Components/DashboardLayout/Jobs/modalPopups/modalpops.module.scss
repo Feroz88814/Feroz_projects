@@ -1,0 +1,19 @@
+@import '../../../../styles/0-base/functions';
+@import '../../../../styles/utilities/text';
+
+.act-modal-bodycnt {
+    padding-inline: 1.5rem;
+    padding-block: 3rem;
+    &__des {
+        letter-spacing: var(--spacing1);
+        color: var(--gray-500);
+        max-width: rem(330px);
+        margin: 0 auto;
+    }
+}
+
+.act-modal-btncontainer {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+}
