@@ -50,8 +50,6 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     'ready-to-go',
   ]
 
-  console.log('rajs:', alldata)
-
   React.useEffect(() => {
     const pageIndex = pageSlugs.findIndex((x) => x === router.query.info)
     setCurrentStep(pageIndex + 1)
@@ -66,21 +64,23 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     // console.log("fromRevenue" , fromRevenue)
   }, [])
 
-  // React.useEffect(() => {
-  //   localStorage.setItem('80%data', JSON.stringify(alldata))
-  // }, [alldata])
-
-  // console.log("industry" , industry?.data?.answer[0] , industry?.data[0]?.answer[0])  ceo
-  console.log('industry', industry?.data[0]?.answer[0]) // clevelsuccessor
   React.useEffect(() => {
     let storedData = ''
     if (typeof window !== 'undefined') {
       storedData =
         localStorage.getItem('80%data') &&
         JSON.parse(localStorage.getItem('80%data') || '')
-      console.log('raj', storedData)
     }
     if (storedData) {
+      const isURLValueStored = Object.values(storedData).some(
+        (obj: any) => obj.key_attribute === router.query.info,
+      )
+      console.log('raj', isURLValueStored)
+      if (data.length > 2 && !isURLValueStored) {
+        router.push(`/onboarding/${router.query.role}/${pageSlugs[0]}`)
+        console.log('raj done')
+        return
+      }
       const pageIndex = pageSlugs.findIndex((x) => x === router.query.info)
       setCurrentStep(pageIndex + 1)
       setAllData(storedData)
@@ -98,6 +98,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
           question.answer_type === 'topAcheivement')) ||
       (question?.answer !== null &&
         Array.isArray(question.answer) &&
+        question.answer?.[0] &&
         Object.values(question.answer?.[0]).every((v) => v !== '') &&
         (question.answer_type === 'annualCashbonus' ||
           question.answer_type === 'companyPerformance' ||
@@ -108,7 +109,6 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
         ...question,
       }
       setLoading(true)
-      console.log('raj', pageSlugs[currentStep])
       saveData(reqBody)
         .then(() => {
           setLoading(false)
