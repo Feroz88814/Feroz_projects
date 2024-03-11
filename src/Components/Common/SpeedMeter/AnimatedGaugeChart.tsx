@@ -92,7 +92,6 @@ function AnimatedGaugeChart({ dataSet, containerId }: any) {
       )
       axis2.invalidate()
     })
-
     // const interval = setInterval(() => {
     //   hand.showValue(Math.random() * 100, 100)
     // }, 2000)
@@ -148,7 +147,7 @@ function AnimatedGaugeChart({ dataSet, containerId }: any) {
       if (dataSet > 0 || dataSet !== undefined) {
         hand.showValue(dataSet, 1000)
       } else {
-        hand.showValue(Math.random() * 100, 100)
+        //hand.showValue(Math.random() * 100, 100)
       }
     }
   }, [dataSet, hand])

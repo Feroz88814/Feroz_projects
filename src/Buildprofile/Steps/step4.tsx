@@ -1,44 +1,35 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import RangeSlider from '../../Components/Common/rangeInput'
 import styles2 from '../../Onboarding/Common/StepComponent/StepsComponent.module.scss'
 import { useRemoveBodyBorder } from '../../Components/Common/Methods'
-const Step4 = () => {
-  const data = [
-    {
-      acf_fc_layout: 'range_buttons',
-      min: '10',
-      unit_for_min: '',
-      max: '100000',
-      unit_for_max: '',
-      label: '10 to 100000',
-    },
-    {
-      acf_fc_layout: 'range_buttons',
-      min: '10000',
-      unit_for_min: '',
-      max: '500000',
-      unit_for_max: '',
-      label: 'Above 100,000 to Above 500,000',
-    },
-  ]
+const Step4 = ({ data, handleSelectedvalues, alldata }: any) => {
   useRemoveBodyBorder()
-  const rcsliderOptions = data
+
+  const rcsliderOptions = data?.onboardingOption
+  const defaultValue = alldata?.employee_count as number
+
+  const sliderValuedefault = defaultValue
+    ? defaultValue
+    : rcsliderOptions[0]?.min
 
   const [selectedOption, setSelectedOption] = useState(rcsliderOptions[0].label)
 
   const [selectedRange, setSelectedRange] = useState(rcsliderOptions[0])
+  const [sliderValue, setSliderValue] = useState<any>(sliderValuedefault)
 
-  const [sliderValue, setSliderValue] = useState<[number, number]>([0, 100])
-
-  const handleSliderChange = (value: number | number[]) => {
-    setSliderValue(value as [number, number])
+  const handleSliderChange = (value: any) => {
+    setSliderValue(value)
   }
 
   const handleOptionClick = (option: any) => {
     setSelectedOption(option.label)
     setSelectedRange(option)
+    setSliderValue(option.min as number)
   }
+  useEffect(() => {
+    handleSelectedvalues({ employee_count: sliderValue })
+  }, [sliderValue])
 
   return (
     <div>
@@ -66,7 +57,6 @@ const Step4 = () => {
                   checked={selectedOption === option.label}
                   onChange={() => {
                     handleOptionClick(option)
-                    setSliderValue(0 as any)
                   }}
                 />
                 {option.label}

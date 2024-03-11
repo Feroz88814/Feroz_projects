@@ -1,23 +1,140 @@
-import React from 'react'
+import React, {
+  useState,
+  useRef,
+  KeyboardEvent,
+  BaseSyntheticEvent,
+} from 'react'
 import * as Yup from 'yup'
-import { useRemoveBodyBorder } from '../../Components/Common/Methods'
+//import { useRouter } from 'next/router'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
+import Link from 'next/link'
 import StepComponent from '../../Onboarding/Common/StepComponent'
-import { registerAccount } from '../../pages/api/onboarding'
+import { useRemoveBodyBorder } from '../../Components/Common/Methods'
+import styles from '../../Onboarding/Common/Onboarding.module.scss'
+import {
+  createCompany,
+  otpVerify,
+  resendOTP,
+} from '../../pages/api/companiesOnboarding'
+
 interface RegistrationFormValues {
   otp: any
   email: string
 }
 
-const Registration = () => {
+const Registration = (props: any) => {
+  const { customNextStep, ownerEmail } = props
   useRemoveBodyBorder()
+  //const router = useRouter()
+  const [currentStep, setCurrentStep] = useState(1)
+  const [submittedEmail, setSubmittedEmail] = useState('')
+  const [userToken, setUserToken] = useState(null)
+  //OTP
+  const [arrayValue, setArrayValue] = useState<(string | number)[]>([
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+  ])
+  const [showError, setshowError] = useState(false)
+  const inputRefs = useRef<(HTMLInputElement | null)[]>([])
+
+  React.useEffect(() => {
+    customNextStep(3, '')
+    inputRefs.current[0]?.focus()
+  }, [])
+  const onPaste = (e: React.ClipboardEvent, index: number) => {
+    e.preventDefault()
+    const paste = e.clipboardData.getData('text/plain').split('')
+    if (paste.every((item) => !isNaN(Number(item)))) {
+      let newInputValue = [...arrayValue]
+      for (let i = 0; i < paste.length; i++) {
+        if (index + i < arrayValue.length) {
+          newInputValue[index + i] = paste[i]
+        }
+      }
+      setArrayValue(newInputValue)
+    }
+  }
+
+  const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    const keyCode = parseInt(e.key)
+    if (
+      e.key !== 'Backspace' &&
+      e.key !== 'Delete' &&
+      e.key !== 'Tab' &&
+      !(e.metaKey && e.key === 'v') &&
+      !(keyCode >= 0 && keyCode <= 9)
+    ) {
+      e.preventDefault()
+      arrayValue.join('').length === 6
+        ? setshowError(false)
+        : setshowError(true)
+    }
+  }
+
+  const onChange = (e: BaseSyntheticEvent, index: number) => {
+    const input = e.target.value
+
+    if (!isNaN(input)) {
+      setArrayValue((preValue: (string | number)[]) => {
+        const newArray = [...preValue]
+        newArray[index] = input
+        return newArray
+      })
+      if (input !== '' && index < arrayValue.length - 1) {
+        inputRefs.current[index + 1]?.focus()
+      }
+    }
+  }
+
+  const onKeyUp = (e: KeyboardEvent<HTMLInputElement>, index: number) => {
+    if (e.key === 'Backspace' || e.key === 'Delete') {
+      setArrayValue((prevValue: (string | number)[]) => {
+        const newArray = [...prevValue]
+        newArray[index] = ''
+        return newArray
+      })
+      if (index > 0) {
+        inputRefs.current[index - 1]?.focus()
+      }
+    }
+  }
 
   const handleContinue = (values: RegistrationFormValues) => {
-    registerAccount({ email: values.email }).then((res: any) => {
+    if (currentStep === 1) {
+      createCompany({ owner_email: values.email }).then((res: any) => {
+        if (res.data.success) {
+          setUserToken(res.data?.token)
+          setSubmittedEmail(values.email)
+          setCurrentStep(2)
+        } else {
+          alert(`Error: ${res?.data?.message}`)
+        }
+      })
+    } else if (currentStep === 2) {
+      const otpValues = arrayValue
+      otpVerify({ token: userToken, otp: otpValues.join('') }).then(
+        (res: any) => {
+          if (res?.data?.success) {
+            customNextStep(5, submittedEmail)
+          } else {
+            alert(`Error: ${res?.data?.message}`)
+          }
+        },
+      )
+    }
+  }
+
+  const handleResentOTP = () => {
+    setArrayValue(['', '', '', '', '', ''])
+    resendOTP({ token: userToken }).then((res: any) => {
       if (res.data.success) {
-        // setUserToken(res.data?.token)
+        alert(`Success: ${res?.data?.message}`)
       } else {
-        console.log(res?.data?.message, 'Error')
+        alert(`Error: ${res?.data?.message}`)
       }
     })
   }
@@ -26,64 +143,146 @@ const Registration = () => {
     <div>
       <Formik
         initialValues={{ email: '', otp: '' }}
-        validationSchema={Yup.object({
-          email: Yup.string()
-            .matches(
-              /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}$/,
-              'Invalid email address',
-            )
-            .required('Enter your email address'),
-        })}
-        // onSubmit={handleContinue}
+        validationSchema={
+          currentStep === 3
+            ? Yup.object({
+                email: Yup.string()
+                  .matches(
+                    /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}$/,
+                    'Invalid email address',
+                  )
+                  .required('Enter your email address'),
+              })
+            : null
+        }
         onSubmit={(values) => {
-          console.log(values)
-          handleContinue(values) // Proceed to the next step
+          console.log(currentStep, 'currentStepcurrentStep')
+          if (currentStep !== 2) {
+            handleContinue(values) // Proceed to the next step
+          } else {
+            if (arrayValue.join('').length === 6) {
+              setshowError(false)
+              handleContinue(values) // Proceed to the next step
+            } else {
+              setshowError(true)
+            }
+          }
         }}
       >
-        <Form className="contact_form mt-0 onboardbodyContent mt-md-5">
-          <div className="act-formcontent-group">
-            <StepComponent heading="Secured environment ahead" />
-            <div>
-              <h3 className="h3 act-textgradient--sec">
-                Your data is yours alone.
-              </h3>
-              <p className="fs-20 fw-medium">
-                Unlock personalized market insights and job access securely.{' '}
-              </p>
-            </div>
-
-            <>
-              <div className="mb-3">
+        {() => (
+          <Form className="contact_form mt-0 onboardbodyContent">
+            <div className="act-formcontent-group">
+              <StepComponent heading="Secured environment ahead" />
+              <div>
                 <h3 className="h3 act-textgradient--sec">
-                  Please share your email address
+                  Your data is your’s alone.
                 </h3>
                 <p className="fs-20 fw-medium">
-                  We recommend using your personal email address. Look out for a
-                  verification link.
+                  Securely acquire talent and benchmark your team.
                 </p>
-
-                <div className="form-floating form-group act-bgtransparent my-3 me-xl-5 pe-xl-5">
-                  <Field
-                    type="email"
-                    className="form-control fs-20"
-                    name="email"
-                    id="email"
-                    autoComplete="off"
-                    placeholder=" "
-                  />
-                  <label htmlFor="floatingInput" className="form-label fs-20">
-                    Email Address
-                  </label>
-                  <ErrorMessage
-                    className="error"
-                    name="email"
-                    component="div"
-                  />
-                </div>
               </div>
-            </>
-          </div>
-        </Form>
+
+              {currentStep === 1 && (
+                <>
+                  <div className="mb-3">
+                    <h3 className="h3 act-textgradient--sec">
+                      Please share your email address
+                    </h3>
+                    <p className="fs-20 fw-medium">
+                      We recommend using your business email address. Look out
+                      for a verification link.
+                    </p>
+
+                    <div className="form-floating form-group act-bgtransparent my-3 me-xl-5 pe-xl-5">
+                      <Field
+                        type="email"
+                        className="form-control fs-20"
+                        name="email"
+                        id="email"
+                        default={ownerEmail}
+                        autoComplete="off"
+                        placeholder=" "
+                      />
+                      <label
+                        htmlFor="floatingInput"
+                        className="form-label fs-20"
+                      >
+                        Email Address
+                      </label>
+                      <ErrorMessage
+                        className="error"
+                        name="email"
+                        component="div"
+                      />
+                    </div>
+                  </div>
+                </>
+              )}
+
+              {currentStep === 2 && (
+                <div>
+                  <h3 className="h3 act-textgradient--sec mb-3">
+                    Please enter your codes
+                  </h3>
+                  <p className="fs-14 txt-gray-60">
+                    Please enter the codes sent to {submittedEmail}
+                  </p>
+                  <div className="act-otp-inputgroup my-2">
+                    {arrayValue.map((value: string | number, index: number) => (
+                      <input
+                        key={`index-${index}`}
+                        ref={(el) => el && (inputRefs.current[index] = el)}
+                        inputMode="numeric"
+                        maxLength={1}
+                        name="otp"
+                        type="text"
+                        value={String(value)}
+                        onChange={(e) => onChange(e, index)}
+                        onKeyUp={(e) => onKeyUp(e, index)}
+                        onKeyDown={(e) => onKeyDown(e)}
+                        onPaste={(e) => onPaste(e, index)}
+                        className="form-control border-bottom-0 act-otpinput"
+                        autoComplete="off"
+                        accessKey={String(index)}
+                      />
+                    ))}
+                  </div>
+                  {showError && (
+                    <div style={{ color: 'red' }}>
+                      <div>Invalid OTP</div>
+                    </div>
+                  )}
+                  <button
+                    className="act-link act-link--pri pt-3 d-inline-block btn btn-link"
+                    onClick={handleResentOTP}
+                  >
+                    Resend Code
+                  </button>
+                </div>
+              )}
+            </div>
+
+            {/* Footer content */}
+            <div className={`${styles.act_stepsFooter} justify-content-end`}>
+              <button
+                type="submit"
+                className={`${styles.act_stepNext} act-btn act-btn-primary fs-16 mt-0`}
+              >
+                Continue
+              </button>
+              <p className="fs-18">
+                Not sure how Actualized works?{' '}
+                <Link
+                  className="act-link act-link--pri text-capitalize"
+                  href={'/'}
+                >
+                  {' '}
+                  Explore here
+                </Link>
+              </p>
+            </div>
+          </Form>
+        )}
       </Formik>
     </div>
   )

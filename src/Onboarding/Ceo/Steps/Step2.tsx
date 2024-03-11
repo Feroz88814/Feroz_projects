@@ -40,6 +40,7 @@ const Step2 = (props: any) => {
     setSliderValue(value)
   }
 
+
   const handleOptionClick = (option: any) => {
     setSelectedOption(option.label)
     setSelectedRange(option)
@@ -74,6 +75,7 @@ const Step2 = (props: any) => {
       industry: getSelectCompany?.answer,
       revenue: Number(convertValue),
     }
+    
     getRevenueComparisonData(reqBody)
       .then((res: any) => {
         setSliderData(res?.data as number)

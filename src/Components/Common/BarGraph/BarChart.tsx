@@ -14,15 +14,16 @@ function BarChart({ containerId, value, min, max }: any) {
     chart.data = [
       {
         category: 'Median',
-        value: 15,
+        value: value?.median,
       },
       {
         category: 'Yours',
-        value: value,
+        value: value?.Yours,   
       },
       {
         category: '90th',
-        value: parseInt(max) - 10,
+        value: value?.["90th_Percentile"],
+        // value: parseInt(max) - 10,
       },
     ]
 
@@ -57,15 +58,15 @@ function BarChart({ containerId, value, min, max }: any) {
     // bottomBorder.strokeWidth = 1;
     // bottomBorder.strokeOpacity = 1;
     // bottomBorder.strokeDasharray = '5,3'; // Adjust the dash pattern as needed
-    
+
     // // Set the width of the bottom border line dynamically based on the chart content
     // bottomBorder.adapter.add('x2', function(x2, target) {
     //   return chart.plotContainer.pixelWidth;
     // });
-    
+
     // // Position the bottom border line below the chart content
     // bottomBorder.y = chart.plotContainer.pixelY + chart.plotContainer.pixelHeight;
-    
+
     //end
     let series = chart.series.push(new am4charts.ColumnSeries())
     series.dataFields.valueY = 'value'
@@ -124,12 +125,16 @@ function BarChart({ containerId, value, min, max }: any) {
     if (chartRef.current) {
       let chart = chartRef.current
 
-      chart.data[1].value = value
+      chart.data[1].value = value?.Yours || 0 // i don't have any idea i did this as per chatGpt
+      // chart.data[1].value = value;
+
       chart.invalidateRawData()
 
       let range = chart.yAxes.getIndex(0).axisRanges.getIndex(0)
       range.value = value
-      range.label.text = value + '%'
+      range.label.text = value?.Yours
+        ? (value?.Yours).toFixed(2) + '%'
+        : 0 + '%'
 
       range.axis?.invalidate()
     }

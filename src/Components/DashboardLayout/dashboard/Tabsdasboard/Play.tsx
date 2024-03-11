@@ -7,27 +7,7 @@ import Content2 from '../Tabscontent/Play/Content2'
 import Content3 from '../Tabscontent/Play/Content3'
 import { currencyConverter } from '../../../Common/Methods'
 
-// Tab components
-const Tab1Content: React.FC = () => (
-  <div>
-    <Content1 />
-  </div>
-)
-const Tab2Content: React.FC = () => (
-  <div>
-    <Content2 />
-  </div>
-)
-const Tab3Content: React.FC = () => (
-  <div>
-    <Content3 />
-  </div>
-)
-
-const tabComponents = [Tab1Content, Tab2Content, Tab3Content]
-
 const PlayContent = ({ dataset }: any) => {
-  console.log(dataset, 'noofyears')
   const [activeTab, setActiveTab] = useState(0)
   const sizeOfRevenue: any = Object.values(dataset).filter(
     (value: any) =>
@@ -46,9 +26,7 @@ const PlayContent = ({ dataset }: any) => {
       value?.answer_type === 'cEmployees',
   )
   const emp =
-    sizeOfEmp.length > 0
-      ? '$' + currencyConverter(sizeOfEmp[0]?.answer[0])
-      : '-'
+    sizeOfEmp.length > 0 ? currencyConverter(sizeOfEmp[0]?.answer[0]) : '-'
   const timeOfRole: any = Object.values(dataset).filter(
     (value: any) =>
       value?.answer_type === 'noofyears' ||
@@ -59,7 +37,6 @@ const PlayContent = ({ dataset }: any) => {
     timeOfRole.length > 0
       ? currencyConverter(timeOfRole[0]?.answer[0]) + 'Yrs'
       : '-'
-  console.log(sizeOfRevenue, 'test')
   const tabsData = [
     {
       title: 'Size by Revenue',
@@ -81,10 +58,28 @@ const PlayContent = ({ dataset }: any) => {
     },
   ]
 
+  // Tab components
+  const Tab1Content: React.FC = () => (
+    <div>
+      <Content1 chartData={sizeOfRevenue} />
+    </div>
+  )
+  const Tab2Content: React.FC = () => (
+    <div>
+      <Content2 chartData={sizeOfEmp} />
+    </div>
+  )
+  const Tab3Content: React.FC = () => (
+    <div>
+      <Content3 chartData={timeOfRole} />
+    </div>
+  )
+
+  const tabComponents = [Tab1Content, Tab2Content, Tab3Content]
+
   const TabContentComponent = tabComponents[activeTab]
 
   const handleTabSelect = (index: number) => {
-    console.log(`Selected tab index: ${index}`)
     setActiveTab(index)
   }
 

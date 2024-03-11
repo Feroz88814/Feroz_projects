@@ -1,0 +1,133 @@
+import React from 'react'
+import styles from '../../../../../Companydashboard/dashboard/dashboard.module.scss'
+import { ErrorMessage, Field, Form, Formik } from 'formik'
+interface PaymentOptions {
+  id: any
+  value: string
+  label: string
+}
+
+const PaymentOption: PaymentOptions[] = [
+  { id: 1, value: 'Credit/Debit Card', label: 'Credit/Debit Card' },
+  { id: 2, value: 'Paypal', label: 'Paypal' },
+  { id: 3, value: 'Stripe', label: 'Stripe' },
+]
+
+const PaymentDetails = () => {
+  const [selectedOption, setSelectedOption] = React.useState<string | null>('')
+  const handleOptionClick = (option: string) => {
+    setSelectedOption(option)
+  }
+  return (
+    <Formik
+      initialValues={{}}
+      validationSchema={() => {
+        // Default empty schema if none of the conditions match
+      }}
+      onSubmit={(values, {}) => {
+        // Add your form submission logic here
+        console.log(values)
+      }}
+    >
+      <Form>
+        <div className="container">
+          <div className={`${styles['custom-dropdown']}`}>
+            <h4 className="fs-20 fw-semibold mt-5">Payment methods</h4>
+          </div>
+          <div className="wrapper d-grid gap-3 mt-4">
+            {PaymentOption.map((option) => (
+              <label key={option.value}>
+                <input
+                  type="radio"
+                  name="paymentOption"
+                  className={`${styles['act_radio_group']}`}
+                  id={option.id}
+                  value={option.value}
+                  defaultChecked={selectedOption === option.value}
+                  checked={selectedOption === option.value}
+                  onChange={() => handleOptionClick(option.value)}
+                />
+                <span className="mx-3 fs-18 fw-medium">{option.label}</span>
+              </label>
+            ))}
+          </div>
+          <div className={`${styles['custom-dropdown']}`}>
+            <h4 className="fs-20 fw-semibold mt-5">Card Details</h4>
+          </div>
+          <div className={` form-floating`}>
+            <Field
+              type="name_on_card"
+              className="form-control"
+              name="name_on_card"
+              id="name_on_card"
+              autoComplete="off"
+              placeholder=" "
+            />
+            <label htmlFor="name_on_card" className="form-label px-0">
+              Name on card
+            </label>
+            <ErrorMessage
+              className="error"
+              name="name_on_card"
+              component="div"
+            />
+          </div>
+          <div className="d-flex justify-content-between mt-3">
+            <div className={`${styles['field-label-suit']} form-floating`}>
+              <Field
+                type="card_number"
+                className="form-control"
+                name="card_number"
+                id="card_number"
+                autoComplete="off"
+                placeholder=" "
+              />
+              <label htmlFor="card_number" className="form-label">
+                Card Number
+              </label>
+              <ErrorMessage
+                className="error"
+                name="card_number"
+                component="div"
+              />
+            </div>
+            <div className={`${styles['field-label-expire']} form-floating`}>
+              <Field
+                type="expire_date"
+                className="form-control"
+                name="expire_date"
+                id="expire_date"
+                autoComplete="off"
+                placeholder=" "
+              />
+              <label htmlFor="expire_date" className="form-label px-0">
+                Expiry Date
+              </label>
+              <ErrorMessage
+                className="error"
+                name="expire_date"
+                component="div"
+              />
+            </div>
+            <div className={`${styles['field-label-cvv']} form-floating`}>
+              <Field
+                type="cvv"
+                className="form-control"
+                name="cvv"
+                id="cvv"
+                autoComplete="off"
+                placeholder=" "
+              />
+              <label htmlFor="cvv" className="form-label px-0">
+                CVV
+              </label>
+              <ErrorMessage className="error" name="cvv" component="div" />
+            </div>
+          </div>
+        </div>
+      </Form>
+    </Formik>
+  )
+}
+
+export default PaymentDetails

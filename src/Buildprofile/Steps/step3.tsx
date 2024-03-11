@@ -1,27 +1,12 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import styles from '../../Onboarding/Common/StepComponent/StepsComponent.module.scss'
-import { ErrorMessage, Field, Formik } from 'formik'
 import textbox from '../../Onboarding/Common/Onboarding.module.scss'
 import { Form } from 'react-bootstrap'
 import { useRemoveBodyBorder } from '../../Components/Common/Methods'
-interface RegistrationFormValues {
-  email: string
-  labelTexts: string[]
-}
 
-const Step3 = () => {
-  const totalSteps = 4
-  const [currentStep, setCurrentStep] = useState(1)
-  // const [submittedEmail, setSubmittedEmail] = useState('')
+const Step3 = ({ handleSelectedvalues, alldata }: any) => {
   useRemoveBodyBorder()
-  const handleContinue = (values: RegistrationFormValues) => {
-    console.log('Handling continue for step:', currentStep)
-    console.log('Form values:', values)
-    if (currentStep < totalSteps) {
-      setCurrentStep(currentStep + 1)
-    }
-  }
-  const [text, setText] = useState('')
+  const [text, setText] = useState<any>()
   const maxCharacters = 100
 
   const handleChange = (event: any) => {
@@ -30,79 +15,63 @@ const Step3 = () => {
       setText(newText)
     }
   }
+  const [name, setName] = useState()
+  const handleChangename = (event: any) => {
+    setName(event.target.value)
+  }
+  useEffect(() => {
+    setName(alldata?.ceo_name)
+    setText(alldata?.company_overview)
+  }, [])
 
-  const remainingCharacters = maxCharacters - text.length
+  useEffect(() => {
+    handleSelectedvalues({ ceo_name: name, company_overview: text })
+  }, [name, text])
 
+  const remainingCharacters = text ? maxCharacters - text.length : maxCharacters
   return (
     <div>
-      <Formik
-        initialValues={{ email: '', labelTexts: [''] }}
-        // validationSchema={
-        //   currentStep === 1
-        //     ? Yup.object({
-        //         email: Yup.string()
-        //           .matches(
-        //             /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}$/,
-        //             'Invalid email address',
-        //           )
-        //           .required('Enter your email address'),
-        //       })
-        //     : null
+      <div className="col-md-10">
+        <h1 className={`${styles.act_stepsContent_heading} fw-semibold fs-32`}>
+          The CEO leading your company is:
+        </h1>
 
-        // }
-        // onSubmit={handleContinue}
-        onSubmit={(values) => {
-          console.log(values)
-          handleContinue(values) // Proceed to the next step
-        }}
-      >
-        <Form>
-          <div className="col-md-10">
-            <h1
-              className={`${styles.act_stepsContent_heading} fw-semibold fs-32`}
-            >
-              The CEO leading your company is:
-            </h1>
+        <div className="form-floating form-group act-bgtransparent my-3 me-xl-5 pe-xl-5 col-md-12">
+          <Form.Group controlId="">
+            <Form.Control
+              type="text"
+              className="form-control fs-20"
+              name="name"
+              id="name"
+              value={name}
+              autoComplete="off"
+              placeholder="CEO’s Name"
+              onChange={handleChangename}
+            />
+          </Form.Group>
+        </div>
+        <br />
 
-            <div className="form-floating form-group act-bgtransparent my-3 me-xl-5 pe-xl-5 col-md-12">
-              <Field
-                type="ticket_symbol"
-                className="form-control fs-20"
-                name="ticket_symbol"
-                id="ticket_symbol"
-                autoComplete="off"
-                placeholder=" "
-              />
-              <label htmlFor="floatingInput" className="form-label fs-20">
-                CEO’s Name *
-              </label>
-              <ErrorMessage className="error" name="email" component="div" />
-            </div>
-            <br />
-
-            <h1
-              className={`${styles.act_stepsContent_heading} fw-semibold fs-32`}
-            >
-              A brief overview of your <br /> company’s business:
-            </h1>
-            <div className="form-floating form-group act-bgtransparent my-3 me-xl-12 pe-xl-5">
-              <Form.Group controlId="exampleForm.ControlTextarea1 ">
-                <Form.Control
-                  as="textarea"
-                  className={`${textbox.company_box_area}`}
-                  placeholder="Enter your message here"
-                  rows={4}
-                  value={text}
-                  onChange={handleChange}
-                />
-                <small className={remainingCharacters < 0 ? 'text-danger' : ''}>
-                  {remainingCharacters} characters remaining
-                </small>
-              </Form.Group>
-            </div>
-          </div>
-        </Form>
-      </Formik>
+        <h1 className={`${styles.act_stepsContent_heading} fw-semibold fs-32`}>
+          A brief overview of your <br /> company’s business:
+        </h1>
+        <div className="form-floating form-group act-bgtransparent my-3 me-xl-12 pe-xl-5">
+          <Form.Group controlId="exampleForm.ControlTextarea1 ">
+            <Form.Control
+              as="textarea"
+              className={`${textbox.company_box_area}`}
+              placeholder="Enter your message here"
+              rows={4}
+              value={text}
+              name="company_overview"
+              onChange={handleChange}
+            />
+            <small className={remainingCharacters < 0 ? 'text-danger' : ''}>
+              {remainingCharacters} characters remaining
+            </small>
+          </Form.Group>
+        </div>
+      </div>
     </div>
   )
 }

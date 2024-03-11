@@ -42,7 +42,7 @@ const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
   const handleLogout = () => {
     router.push('/')
     if (typeof window !== 'undefined') {
-      localStorage.removeItem('token')
+      localStorage.removeItem('actu_token')
       localStorage.removeItem('userDetails')
     }
   }

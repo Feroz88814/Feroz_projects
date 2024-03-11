@@ -3,13 +3,12 @@ import DashboardLayout from '../../Companydashboard'
 import HeadingComponent from '../../Companydashboard/Common/Title'
 import styles from '../../Companydashboard/dashboard/dashboard.module.scss'
 import ProgressBar from '../../Companydashboard/Common/ProgressBar'
-// import Image from 'next/image'
-// import companyMap from '../../../public/images/dashboard/company_map.png'
 import { useRouter } from 'next/router'
 import BackIcon from '../../Components/Common/BackIcon'
-import TermsModal from '../../Companydashboard/dashboard/Termsmodal'
-// import { useModal } from '../../pages/companieslite/Modalcontext'
+import TermsModal from '../../Companydashboard/Common/Termsmodal'
+import SpecificTermsImage from '../../../public/images/dashboard/terms_img.png'
 import USAMapChart from '../../Components/Common/MapChart'
+
 interface OnboardingOption {
   id: any
   value: string
@@ -24,7 +23,8 @@ const onboardingOptions: OnboardingOption[] = [
 const Executive = () => {
   const router = useRouter()
   const [selectedOption, setSelectedOption] = useState<string | null>('')
-  const [isModalOpen, setModalOpen] = useState(false)
+  const [showTermsModal, setShowTermsModal] = useState(false) // State for managing modal visibility
+
   const handleOptionClick = (option: string) => {
     setSelectedOption(option)
     router.push(
@@ -34,12 +34,13 @@ const Executive = () => {
       `/companieslite/executives/${option}`,
     )
   }
+
   const handlePrevStep = () => {
     router.push('/companieslite/dashboard')
   }
-  // const [currentStep, setCurrentStep] = useState(1)
 
   const stepLabels = ['Role', 'Target Companies', 'Role Information']
+
   useEffect(() => {
     // Check if the route is '/executive' and if the modal query parameter is present
     const isModalQueryParamPresent = router.query.modal === 'true'
@@ -48,14 +49,38 @@ const Executive = () => {
       router.pathname === '/companieslite/executive' &&
       isModalQueryParamPresent
     ) {
-      setModalOpen(true)
+      setShowTermsModal(true)
     }
   }, [router.pathname, router.query])
+
+  const handleRadioChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setSelectedOption(event.target.value)
+  }
+
+  const specificContent = (
+    <ol className={`${styles['custom-list']} fw-medium`}>
+      <li className="mb-3">
+        You agree to pay a fee of $60,000.00, when you offer the CFO job, within
+        one year of starting this search, to any leader on the Actualized
+        candidate list.
+      </li>
+      <li className="mb-3">
+        If a leader, after accepting your offer, does not join, or leaves within
+        six months, you can start another search, free of charge, for the same
+        role.
+      </li>
+      <li className="mb-3">
+        You agree not to share any information about candidates with any other
+        organization at any time.
+      </li>
+      <li>For best results, search exclusively on Actualized.</li>
+    </ol>
+  )
+
   return (
     <div>
       <DashboardLayout>
         {/* main head */}
-
         <div className={styles['act-dashboard-head']} onClick={handlePrevStep}>
           <div className={styles.act_backBtn}>
             <BackIcon />
@@ -63,8 +88,7 @@ const Executive = () => {
           <div className={styles['act-dashboard-content']}>
             <HeadingComponent
               title="Acquire New C-Level Executive"
-              subTitle=" Let Actualized know your hiring preferences. We'll connect
-              you with candidates that meet your criteria."
+              subTitle=" Let Actualized know your hiring preferences. We'll connect you with candidates that meet your criteria."
             />
           </div>
         </div>
@@ -73,7 +97,11 @@ const Executive = () => {
           className={`${styles['squareBoxesContainer']} d-flex justify-content-around gap-3 p-4`}
         >
           <div className={`${styles['squareBox']}  border`}>
-            <ProgressBar currentStep={1} stepLabels={stepLabels} />
+            <ProgressBar
+              currentStep={1}
+              stepLabels={stepLabels}
+              textAlign={false}
+            />
             <div className={`${styles.act_radiogroup} `}>
               {onboardingOptions.map((option) => (
                 <label
@@ -104,7 +132,17 @@ const Executive = () => {
             </div>
           </div>
         </div>
-        {isModalOpen && <TermsModal onClose={() => setModalOpen(false)} />}
+        {showTermsModal && (
+          <TermsModal
+            show={showTermsModal}
+            headingContent={SpecificTermsImage}
+            content={specificContent}
+            buttonText="Accept & Start Search"
+            onClose={() => setShowTermsModal(false)}
+            showCloseSearchButton={false}
+            handleRadioChange={handleRadioChange}
+          />
+        )}
       </DashboardLayout>
     </div>
   )

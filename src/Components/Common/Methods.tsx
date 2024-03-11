@@ -4,7 +4,7 @@ export const isuserLoggedIn = () => {
   if (typeof window === 'undefined') {
     return false
   }
-  const token = localStorage.getItem('token')
+  const token = localStorage.getItem('actu_token')
   return !!token
 }
 
@@ -62,7 +62,7 @@ export const currencyConverter = (number: any) => {
   } else if (number >= 1000) {
     return (number / 1000).toFixed() + 'k'
   } else {
-    return number.toString()
+    return number?.toString()
   }
 }
 

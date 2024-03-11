@@ -41,7 +41,7 @@ const PageContent2 = (props: any) => {
             Target Companies: Market Cap Range
           </h4>
 
-          <div className={`${styles['field-container-csuit']} `}>
+          <div className="d-flex justify-content-around">
             <div className={`${styles['field-label-suit']} form-floating`}>
               <Field
                 type="ticket_symbol"
@@ -85,7 +85,7 @@ const PageContent2 = (props: any) => {
           >
             Target Companies: Annual Revenue Range
           </h4>
-          <div className={`${styles['field-container-csuit']} `}>
+          <div className="d-flex justify-content-around">
             <div className={`${styles['field-label-suit']} form-floating`}>
               <Field
                 type="ticket_symbol"

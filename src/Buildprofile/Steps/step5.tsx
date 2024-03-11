@@ -1,28 +1,21 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import RangeSlider from '../../Components/Common/rangeInput'
 import { useRemoveBodyBorder } from '../../Components/Common/Methods'
 import styles from '../../Onboarding/Common/StepComponent/StepsComponent.module.scss'
-const Step5 = () => {
-  const data = [
-    {
-      acf_fc_layout: 'range_buttons',
-      min: '1',
-      unit_for_min: 'employee',
-      max: '25',
-      unit_for_max: 'employees',
-      label: '1 employee to 25 employees',
-    },
-  ]
+const Step5 = ({ data, handleSelectedvalues, alldata }: any) => {
+  const rcsliderOptions = data?.onboardingOption
+  const selectedRange = rcsliderOptions[0]
+  const [sliderValue, setSliderValue] = useState<any>(
+    alldata?.employee_reporting_ceo || selectedRange.min,
+  )
 
-  const rcsliderOptions = data
-
-  const [selectedRange, setSelectedRange] = useState(rcsliderOptions[0])
-  console.log(setSelectedRange)
-  const [sliderValue, setSliderValue] = useState<[number, number]>([0, 100])
-
-  const handleSliderChange = (value: number | number[]) => {
-    setSliderValue(value as [number, number])
+  const handleSliderChange = (value: any) => {
+    setSliderValue(value)
   }
+
+  useEffect(() => {
+    handleSelectedvalues({ employee_reporting_ceo: sliderValue })
+  }, [sliderValue])
 
   useRemoveBodyBorder()
 

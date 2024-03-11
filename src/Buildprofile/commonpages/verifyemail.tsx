@@ -1,25 +1,25 @@
 import React, { useState } from 'react'
-// import * as Yup from 'yup'
-import { useRouter } from 'next/router'
-import { Field, Form, Formik } from 'formik'
-import StepComponent from '../../Onboarding/Common/StepComponent'
-// import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import Image from 'next/image'
-import { createPassword } from '../../pages/api/onboarding'
+import { Field, Form, Formik } from 'formik'
+import styles from '../../Onboarding/Common/Onboarding.module.scss'
+//import Leftvideo from '../../../Onboarding/Common/leftVideo'
+import StepComponent from '../../Onboarding/Common/StepComponent'
+import Link from 'next/link'
 import eyeOpen from '../../../public/images/svg/password/eye.svg'
 import eyeClose from '../../../public/images/svg/password/closeEye.svg'
 import checkIocn from '../../../public/images/svg/password/check.svg'
 import uncheckIocn from '../../../public/images/svg/password/invaild.svg'
 import { useRemoveBodyBorder } from '../../Components/Common/Methods'
+import { createCompany } from '../../pages/api/companiesOnboarding'
+
 interface FormValues {
   password: string
 }
 
-const Registration = () => {
-  useRemoveBodyBorder()
-  const router = useRouter()
-  const emailId = router?.query?.email
+const CreatePassword = ({ customNextStep }: any) => {
   const [showPassword, setShowPassword] = useState(false)
+  //const router = useRouter()
+  useRemoveBodyBorder()
 
   const togglePasswordVisibility = () => {
     setShowPassword((prevShowPassword) => !prevShowPassword)
@@ -59,97 +59,102 @@ const Registration = () => {
   }
 
   const handleSubmit = (values: FormValues) => {
-    console.log('Submitted:', values)
     const reqBody = {
-      email: emailId,
+      // owner_email: ownerEmail,
       password: values.password,
     }
-    createPassword(reqBody)
+    createCompany(reqBody)
       .then((res: any) => {
-        console.log('res', res.data)
-        router.push('/registration/createAccount')
+        if (res.data.success) {
+          customNextStep(6, '')
+        } else {
+          alert(`Error: ${res?.data?.message}`)
+        }
       })
       .catch((error) => console.log('error', error))
   }
 
   return (
-    <Formik
-      initialValues={initialValues}
-      onSubmit={(values) => {
-        handleSubmit(values) // Proceed to the next step
-      }}
-    >
-      {({ values, touched }) => {
-        const { errors, validCriteria } = validatePassword(values.password)
-        return (
-          <Form>
-            <div>
-              <div className="act-createpassword__body">
-                <StepComponent
-                  heading="Your email is verified!"
-                  description="Create a password"
-                />
-                <div className="form-floating form-group act-bgtransparent my-3 act-inpumax500">
-                  <Field
-                    type={showPassword ? 'text' : 'password'}
-                    name="password"
-                    className="form-control pl-0"
-                    validate={(value: string) => {
-                      validatePassword(value).errors
-                    }}
-                    //validate={true}
-                    id="password"
-                    autoComplete="off"
-                    placeholder=" "
+    <div className={`${styles.act_gridsplit} act-createpassword`}>
+      <Formik
+        initialValues={initialValues}
+        onSubmit={(values) => {
+          handleSubmit(values) // Proceed to the next step
+        }}
+      >
+        {({ values, touched }) => {
+          const { errors, validCriteria } = validatePassword(values.password)
+          return (
+            <Form>
+              <div
+                className={`${styles.act_onboardContent} onboardContentbetween h-100`}
+              >
+                <div className="act-createpassword__body">
+                  <StepComponent
+                    heading="Your email is verified!"
+                    description="Create a password"
                   />
-                  <label htmlFor="floatingInput" className="form-label fs-20">
-                    Enter Password*
-                  </label>
+                  <div className="form-floating form-group act-bgtransparent my-3 act-inpumax500">
+                    <Field
+                      type={showPassword ? 'text' : 'password'}
+                      name="password"
+                      className="form-control pl-0"
+                      validate={(value: string) => {
+                        validatePassword(value).errors
+                      }}
+                      //validate={true}
+                      id="password"
+                      autoComplete="off"
+                      placeholder=" "
+                    />
+                    <label htmlFor="floatingInput" className="form-label fs-20">
+                      Enter Password*
+                    </label>
 
-                  {/* password visibility */}
-                  <div className="act-passwordtoggle">
-                    <span
-                      className={`icon ${showPassword ? 'show' : 'hide'}`}
-                      onClick={togglePasswordVisibility}
-                    >
-                      {showPassword ? (
-                        <Image src={eyeClose} alt="password" />
-                      ) : (
-                        <Image src={eyeOpen} alt="password" />
-                      )}
-                    </span>
-                  </div>
-
-                  {/* valid list */}
-                  <ul className="act-vaildlist mt-3">
-                    {validCriteria.map((criterion, index) => (
-                      <li
-                        key={index}
-                        className={`act-vaildlist__item ${
-                          criterion.valid ? 'valid' : 'invalid'
-                        }`}
+                    {/* password visibility */}
+                    <div className="act-passwordtoggle">
+                      <span
+                        className={`icon ${showPassword ? 'show' : 'hide'}`}
+                        onClick={togglePasswordVisibility}
                       >
-                        {criterion.valid ? (
-                          <Image
-                            height={13}
-                            width={13}
-                            src={checkIocn}
-                            alt="check"
-                          />
+                        {showPassword ? (
+                          <Image src={eyeClose} alt="password" />
                         ) : (
-                          <Image
-                            height={13}
-                            width={13}
-                            src={uncheckIocn}
-                            alt="check"
-                          />
+                          <Image src={eyeOpen} alt="password" />
                         )}
-                        {criterion.criterion}
-                      </li>
-                    ))}
-                  </ul>
-                  {/* error message */}
-                  {/* {errors.length > 0 && (
+                      </span>
+                    </div>
+
+                    {/* valid list */}
+                    <ul className="act-vaildlist mt-3">
+                      {validCriteria.map((criterion, index) => (
+                        <li
+                          key={index}
+                          className={`act-vaildlist__item ${
+                            criterion.valid ? 'valid' : 'invalid'
+                          }`}
+                        >
+                          {criterion.valid ? (
+                            <Image
+                              height={13}
+                              width={13}
+                              src={checkIocn}
+                              alt="check"
+                            />
+                          ) : (
+                            <Image
+                              height={13}
+                              width={13}
+                              src={uncheckIocn}
+                              alt="check"
+                            />
+                          )}
+                          {criterion.criterion}
+                        </li>
+                      ))}
+                    </ul>
+                    {/* error message */}
+                    {/* {errors.length > 0 && (
                       <ErrorMessage name="password">
                         {(errors) => (
                           <div style={{ color: 'red' }}>
@@ -159,24 +164,46 @@ const Registration = () => {
                       </ErrorMessage>
                     )} */}
 
-                  {Object.keys(touched).length > 0 &&
-                    errors.length > 0 &&
-                    errors?.map((msg: any) => (
-                      <>
-                        <div style={{ color: 'red' }}>
-                          <div>{msg}</div>
-                        </div>
-                      </>
-                    ))}
+                    {Object.keys(touched).length > 0 &&
+                      errors.length > 0 &&
+                      errors?.map((msg: any) => (
+                        <>
+                          <div style={{ color: 'red' }}>
+                            <div>{msg}</div>
+                          </div>
+                        </>
+                      ))}
+                  </div>
+                </div>
+                {/* Footer content */}
+                <div
+                  className={`${styles.act_stepsFooter} justify-content-end`}
+                >
+                  <button
+                    type="submit"
+                    disabled={errors.length === 0 ? false : true}
+                    className={`${styles.act_stepNext} act-btn act-btn-primary fs-16 mt-0`}
+                  >
+                    Continue
+                  </button>
+                  <p className="fs-18">
+                    Not sure how Actualized works?{' '}
+                    <Link
+                      className="act-link act-link--pri text-capitalize"
+                      href={'/'}
+                    >
+                      {' '}
+                      Explore here
+                    </Link>
+                  </p>
                 </div>
               </div>
-              {/* Footer content */}
-            </div>
-          </Form>
-        )
-      }}
-    </Formik>
+            </Form>
+          )
+        }}
+      </Formik>
+    </div>
   )
 }
 
-export default Registration
+export default CreatePassword

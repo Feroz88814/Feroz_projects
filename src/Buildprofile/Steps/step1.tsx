@@ -1,45 +1,47 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useRemoveBodyBorder } from '../../Components/Common/Methods'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
 
 import RangeSlider from '../../Components/Common/rangeInput'
 
-const Step1 = () => {
-  const data = [
-    {
-      acf_fc_layout: 'range_buttons',
-      min: '50',
-      unit_for_min: 'Mn',
-      max: '1',
-      unit_for_max: 'Bn',
-      label: '50 Mn to 1 Bn',
-    },
-    {
-      acf_fc_layout: 'range_buttons',
-      min: '1',
-      unit_for_min: 'Bn',
-      max: '700',
-      unit_for_max: 'Bn',
-      label: 'Over 1 Bn to 700 Bn',
-    },
-  ]
+const Step1 = ({ data, handleSelectedvalues, alldata }: any) => {
+  const rcsliderOptions = data?.onboardingOption
+  const defaultValue = alldata?.annual_revenue as number
+  const defaultUnit = defaultValue > 1000000000 ? 'Bn' : 'Mn'
+  const silderDefault: any =
+    defaultUnit === 'Bn' ? defaultValue / 1000000000 : defaultValue / 1000000
+  const sliderValuedefault = isNaN(silderDefault)
+    ? rcsliderOptions[0]?.min
+    : silderDefault
+  const defaultOptions = rcsliderOptions.filter(
+    (va: any) => va.unit_for_min === defaultUnit,
+  )
+  const [selectedOption, setSelectedOption] = useState(
+    defaultOptions[0].label || rcsliderOptions[0].label,
+  )
 
-  const rcsliderOptions = data
-
-  const [selectedOption, setSelectedOption] = useState(rcsliderOptions[0].label)
-
-  const [selectedRange, setSelectedRange] = useState(rcsliderOptions[0])
-
-  const [sliderValue, setSliderValue] = useState<[number, number]>([0, 100])
-
-  const handleSliderChange = (value: number | number[]) => {
-    setSliderValue(value as [number, number])
+  const [selectedRange, setSelectedRange] = useState(
+    defaultOptions[0] || rcsliderOptions[0],
+  )
+  const [sliderValue, setSliderValue] = useState<any>(sliderValuedefault)
+  const [activeUnit, setActiveUnit] = useState<any>(
+    defaultOptions[0].unit_for_min || rcsliderOptions[0].unit_for_min,
+  )
+  const handleSliderChange = (value: any) => {
+    setSliderValue(value)
   }
 
   const handleOptionClick = (option: any) => {
     setSelectedOption(option.label)
     setSelectedRange(option)
+    setSliderValue(option.min as number)
+    setActiveUnit(option.unit_for_min)
   }
+  useEffect(() => {
+    const convertValue =
+      sliderValue + (activeUnit === 'Mn' ? '000000' : '000000000')
+    handleSelectedvalues({ annual_revenue: convertValue })
+  }, [sliderValue])
 
   useRemoveBodyBorder()
   return (
@@ -69,7 +71,7 @@ const Step1 = () => {
                   checked={selectedOption === option.label}
                   onChange={() => {
                     handleOptionClick(option)
-                    setSliderValue(0 as any)
+                    //setSliderValue(1 as any)
                   }}
                 />
                 {option.label}

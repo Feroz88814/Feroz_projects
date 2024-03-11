@@ -3,7 +3,7 @@ import Image from 'next/image'
 import DashboardLayout from '../../Companydashboard'
 import HeadingComponent from '../Common/Title'
 import styles from './dashboard.module.scss'
-import dashboardIcon from '../../../public/images/dashboard/dashboard-icon.png'
+import dashboardIcon from '../../../public/images/dashboard/search_Logo.png'
 import Link from 'next/link'
 
 const Dashboard = () => {
@@ -18,12 +18,12 @@ const Dashboard = () => {
         </div>
 
         <div className="search-content">
-          <div className={`d-flex justify-content-center m-3`}>
+          <div className={`d-flex justify-content-center m-5`}>
             <Image
               src={dashboardIcon}
               alt="dashboardIcon"
-              width={318}
-              height={318}
+              width={316}
+              height={279}
             />
           </div>
           <span className={`d-flex justify-content-center fw-medium fs-24`}>

@@ -2,7 +2,7 @@ import axios from 'axios'
 import { base_url_app } from './base'
 import Cookies from 'js-cookie'
 
-const getAuthTokenHeader = () => {
+export const getAuthTokenHeader = () => {
   const token = Cookies.get('authToken')
   const config = {
     headers: {
@@ -11,7 +11,7 @@ const getAuthTokenHeader = () => {
   }
   return config
 }
-const getUserToken = () => {
+export const getUserToken = () => {
   const token = Cookies.get('token')
   const config = {
     headers: { Authorization: `Bearer ${token}` },
@@ -23,8 +23,10 @@ const setUserType = (val: string) => {
   return
 }
 export const getUserType = (key: string) => {
-  const user = sessionStorage.getItem(key)
-  return user
+  if (typeof window !== 'undefined') {
+    const user = sessionStorage.getItem(key)
+    return user
+  }
 }
 export const clearSession = () => {
   sessionStorage.clear()

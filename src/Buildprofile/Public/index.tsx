@@ -3,7 +3,7 @@ import { useRouter } from 'next/router'
 import Link from 'next/link'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import ProgressBar from '../../Onboarding/Common/ProgressBar'
-import Step from '../../Onboarding/Common/StepComponent'
+// import Step from '../../Onboarding/Common/StepComponent'
 import Commonpage from '../../Buildprofile/commonpages/common1'
 import Commonpage2 from '../../Buildprofile/commonpages/common2'
 import Commonpage3 from '../../Buildprofile/commonpages/common3'
@@ -15,7 +15,7 @@ import Step5 from '../../Buildprofile/Steps/step5'
 import Step6 from '../../Buildprofile/Steps/step6'
 import Step7 from '../../Buildprofile/Steps/step7'
 import ThanksPage from '../../Buildprofile/Steps/thankspage'
-import { VideoTypeProps } from '../../Components/Common/commonTypes'
+// import { VideoTypeProps } from '../../Components/Common/commonTypes'
 import Datafetch from '../../Buildprofile/DataFetching'
 import Image from 'next/image'
 import ThanksImage from '../../../public/images/Companies/thanks.gif'
@@ -68,10 +68,10 @@ const PublicPage = () => {
           </div>
         ) : currentStep === 15 ? (
           <Image
-            src={ThanksImage} // Specify the path to your image
+            src={ThanksImage}
             alt="Description of the image"
-            width={200} // Set the width of the image
-            height={200} // Set the height of the image
+            width={200}
+            height={200}
           />
         ) : (
           ''

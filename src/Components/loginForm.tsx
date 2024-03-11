@@ -32,7 +32,7 @@ const LoginForm = () => {
       .then((res) => {
         setLoading(false)
         if (res.data.token) {
-          localStorage.setItem('token', res.data.token)
+          localStorage.setItem('actu_token', res.data.token)
           localStorage.setItem(
             'userDetails',
             JSON.stringify(res.data.userdetails[0]),

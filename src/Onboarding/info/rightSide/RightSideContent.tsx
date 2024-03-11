@@ -1,5 +1,5 @@
 import { useRouter } from 'next/router'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import styles from '../../Common/Onboarding.module.scss'
 import ProgressBar from '../../Common/ProgressBar'
 import Step from '../../Common/StepComponent/step'
@@ -18,7 +18,7 @@ import ComingSoonWithInput from '../ComingSoonWithInput'
 import CapturedValues from '../CapturedValues'
 import SuccessMsgPage from '../SuccessMsgPage'
 import BackIcon from '../../../Components/Common/BackIcon'
-import { saveData, clearSession } from '../../../pages/api/onboarding'
+import { saveData } from '../../../pages/api/onboarding'
 
 const RightSideContent = ({ setIsVideoSmall }: any) => {
   const router = useRouter()
@@ -34,6 +34,52 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     key_attribute: '',
     sec_data: '',
   })
+  const [industry, setIndustry] = useState<any>()
+    // we need to change it in later stage
+    const [data, setData] = React.useState<any[]>([])
+
+    const pageSlugs = [
+      ...data.map((item) => item.keyAttr),
+      'all-values',
+      'ready-to-go',
+    ]
+  
+    console.log('rajs:', alldata)
+  
+    React.useEffect(() => {
+      const pageIndex = pageSlugs.findIndex((x) => x === router.query.info)
+      setCurrentStep(pageIndex + 1)
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [data, router.query.info])
+
+
+  useEffect(() => {
+    const fromIndustry: any = sessionStorage.getItem("industry"); 
+    setIndustry(JSON.parse(fromIndustry))
+  },[])
+
+  // React.useEffect(() => {
+  //   localStorage.setItem('80%data', JSON.stringify(alldata))
+  // }, [alldata])
+
+  // console.log("industry" , industry?.data?.answer[0] , industry?.data[0]?.answer[0])  ceo 
+  console.log("industry" , industry?.data[0]?.answer[0]) // clevelsuccessor
+  React.useEffect(() => {
+    let storedData = ''
+    if (typeof window !== 'undefined') {
+      storedData =
+        localStorage.getItem('80%data') &&
+        JSON.parse(localStorage.getItem('80%data') || '')
+      console.log('raj', storedData)
+    }
+    if (storedData) {
+      const pageIndex = pageSlugs.findIndex((x) => x === router.query.info)
+      setCurrentStep(pageIndex + 1)
+      setAllData(storedData)
+    } else router.push(`/onboarding/${router.query.role}/${pageSlugs[0]}`)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data, router.query.info, currentStep])
+
   const handleNextStep = () => {
     if (
       (typeof question.answer !== 'object' &&
@@ -54,11 +100,16 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
         ...question,
       }
       setLoading(true)
+      console.log('raj', pageSlugs[currentStep])
       saveData(reqBody)
         .then(() => {
           setLoading(false)
           if (currentStep < totalSteps) {
             setCurrentStep(currentStep + 1)
+            router.push(
+              `/onboarding/${router.query.role}/${pageSlugs[currentStep]}`,
+            )
+            localStorage.setItem('80%data', JSON.stringify(alldata))
           } else {
             router.push('/registration')
           }
@@ -66,6 +117,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
         .catch((error) => {
           setLoading(false)
           console.log('error', error)
+          alert('error ' + error.message)
         })
     } else {
       setshowError('This field is required')
@@ -74,13 +126,15 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
   const handlePrevStep = () => {
     if (currentStep > 1) {
       setCurrentStep(currentStep - 1)
+      router.push(
+        `/onboarding/${router.query.role}/${pageSlugs[currentStep - 2]}`,
+      )
     } else {
-      router.back()
+      router.push(`/onboarding/${router.query.role}`)
     }
   }
 
-  const [data, setData] = React.useState<any[]>([])
-
+  
   const [annualCashBonus, setAnnualCashBonus] = React.useState([
     { individual_perfomance: '', company_performance: '' },
   ])
@@ -123,16 +177,26 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
       })
       .then((res) => setData(res.data.data))
       .catch((err) => alert(err.message))
-    clearSession()
+    // clearSession()
   }, [])
-  console.log('raj', data.length)
 
   const skippablePages = [21, 22, 24, 25, 26, 27, 28, 29, 30]
   const handleSkipStep = () => {
     if (currentStep > 1) {
       setCurrentStep(currentStep + 1)
+      router.push(`/onboarding/${router.query.role}/${pageSlugs[currentStep]}`)
     }
   }
+
+  if (pageSlugs.length > 2 && !pageSlugs.includes(router.query.info)) {
+    return (
+      <div className="mx-auto mt-5 text-center">
+        <h1>Not Found</h1>
+        <Link href="/">Go to Home</Link>
+      </div>
+    )
+  }
+
   return (
     <>
       {data.length > 0 ? (
@@ -172,6 +236,8 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 handleChangeQut={handleChangeQut}
                 answerType="revenueGrowth"
                 alldata={alldata}
+                // industryName={industry?.data[0]?.answer[0]}
+                industryName={industry?.data?.answer?.[0] || industry?.data[0]?.answer[0]}
               />
             </Step>
             <Step stepNumber={2} currentStep={currentStep}>
@@ -182,6 +248,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 handleChangeQut={handleChangeQut}
                 answerType="grossMargin"
                 alldata={alldata}
+                industryName={industry?.data?.answer?.[0] || industry?.data[0]?.answer[0]}
               />
             </Step>
             <Step stepNumber={3} currentStep={currentStep}>
@@ -192,6 +259,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 handleChangeQut={handleChangeQut}
                 answerType="epsGrowth"
                 alldata={alldata}
+                industryName={industry?.data?.answer?.[0] || industry?.data[0]?.answer[0]}
               />
             </Step>
             <Step stepNumber={4} currentStep={currentStep}>
@@ -335,6 +403,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 handleChangeQut={handleChangeQut}
                 answerType="annualbasesalary"
                 alldata={alldata}
+                industryName={industry?.data?.answer?.[0] || industry?.data[0]?.answer[0]}
               />
             </Step>
             <Step stepNumber={20} currentStep={currentStep}>
@@ -345,6 +414,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 handleChangeQut={handleChangeQut}
                 answerType="targetBonus"
                 alldata={alldata}
+                industryName={industry?.data?.answer?.[0] || industry?.data[0]?.answer[0]}
               />
             </Step>
             <Step stepNumber={21} currentStep={currentStep}>
@@ -373,6 +443,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 handleChangeQut={handleChangeQut}
                 answerType="annualvalueofstock"
                 alldata={alldata}
+                industryName={industry?.data?.answer?.[0] || industry?.data[0]?.answer[0]}
               />
             </Step>
             <Step stepNumber={24} currentStep={currentStep}>
@@ -470,8 +541,9 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 <div>
                   <button
                     className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
-                    onClick={() => setCurrentStep(currentStep + 1)}
                     style={{ pointerEvents: loading ? 'none' : 'unset' }}
+                  onClick={handleNextStep}
+
                   >
                     Continue
                   </button>

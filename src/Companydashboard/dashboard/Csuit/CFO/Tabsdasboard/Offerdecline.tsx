@@ -1,26 +1,45 @@
-import React from 'react'
+import React, { useState } from 'react'
+import CustomTabs from '../../../../Common/customTabs'
 import styles from './tabsdashboard.module.scss'
-import Content1 from '../Tabscontent/Profile/Profile1'
-import DismissibleAlert from '../../../../Common/dismisbox'
-import WarningIcon from '../../../../../../public/images/svg/warning.svg'
+import Content2 from '../Tabscontent/Profile/Profile2'
+import Ana from '../../../../../../public/images/CFO/ana.png'
 
-const Selected = (props: any) => {
-  console.log('--6---', props.data)
+const tabsData = [
+  {
+    title: 'Ana Alvarez',
+    description: 'CFO at Atlantic Skills',
+    imageUrl: Ana,
+  },
+]
+
+// Tab components
+
+const Tab2Content: React.FC = () => (
+  <div>
+    <Content2 />
+  </div>
+)
+
+const tabComponents = [Tab2Content]
+
+const OfferDeclined = (props: any) => {
+  console.log('---Interview--', props.data)
+  const [activeTab, setActiveTab] = useState(0)
+  const TabContentComponent = tabComponents[activeTab]
+
+  const handleTabSelect = (index: number) => {
+    console.log(`Selected tab index: ${index}`)
+    setActiveTab(index)
+  }
 
   return (
-    <>
-      <DismissibleAlert
-        title="To close your search,"
-        title2="enter salary details and make the payment to initiate a new search."
-        icon={WarningIcon}
-      />
-      <div className={`${styles['act-interview-grid']} col-md-12`}>
-        <div className={`${styles['act-cardtab-content']}`}>
-          <Content1 />
-        </div>
+    <div className={`${styles['act-tabs-grid']}`}>
+      <CustomTabs tabsData={tabsData} onTabSelect={handleTabSelect} />
+      {/* tabs cntent */}
+      <div className={`${styles['act-cardtab-content']} col-md-8`}>
+        {TabContentComponent && <TabContentComponent />}
       </div>
-    </>
+    </div>
   )
 }
-
-export default Selected
+export default OfferDeclined
