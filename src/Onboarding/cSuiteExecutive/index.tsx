@@ -44,7 +44,7 @@ const CsuiteExecutive = (props: VideoTypeProps) => {
           if(res?.data?.data[0]?.key_attribute === "industry-group-of-my-company-2"){
             sessionStorage.setItem("industry" , JSON.stringify(res.data))         
           }
-          if(res?.data?.data[0]?.answer_type === "Crevenue"){
+          if(res?.data?.data[0]?.answer_type === "Crevenue" || res?.data?.data[0]?.answer_type === "revenue"){
             sessionStorage.setItem("revenue" , res?.data?.data[0]?.answer[0])         
           }
           if (currentStep < totalSteps) {
