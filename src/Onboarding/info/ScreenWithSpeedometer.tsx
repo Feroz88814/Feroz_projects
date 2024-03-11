@@ -50,29 +50,27 @@ const ScreenWithSpeedometer = ({
     handleChangeQut && handleChangeQut(qutParam)
   }, [sliderValue])
   const [silderData, setSliderData] = useState<any>()
-  const [activeUnit, setActiveUnit] = useState<any>()
+  
 
 
   useEffect(() => {
     handleAfterChange(sliderValue)
-  }, [activeUnit])
+  }, [])
 
 
   const handleAfterChange = (value: any) => {
-    const convertValue = value + (activeUnit === 'Mn' ? '000000' : '000000000')
-    console.log("convertValue" , convertValue , value)
     const reqBodyForExecSalaryComp = {
       industry: industryName,
       revenue: revenue,
       designation: getUserType("user"),
-      salary: convertValue,
+      salary: value,
     }
 
     const reqBodyForAnnualStockComp = {
       industry: industryName,
       revenue: revenue,
       designation: getUserType("user"),
-      AnnualStockGrandVal: convertValue,
+      AnnualStockGrandVal: value,
     }
 
 
@@ -97,8 +95,6 @@ const ScreenWithSpeedometer = ({
       })
     } 
   }
-
-  console.log("answerType" , setActiveUnit)
 
   return (
     <div className={`${styles.act_stepsgrid} `}>

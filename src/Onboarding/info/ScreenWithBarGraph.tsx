@@ -89,7 +89,7 @@ const ScreenWithBarGraph = ({
       industry: industryName,  
       revenue: revenue,
       designation: getUserType("user"),
-      CashBonusVal: parseInt(annualCash) || 1415411,     // need to relook 
+      CashBonusVal: parseInt(annualCash) || 0,     // need to relook 
     }
 
     if(answerType === "revenueGrowth"){
@@ -138,7 +138,7 @@ const ScreenWithBarGraph = ({
     }    
   }
 
-  console.log("annualCash" ,annualCash , parseInt(annualCash))
+  // console.log("annualCash" ,annualCash , parseInt(annualCash))
 
   return (
     <div className={`${styles.act_stepsgrid} `}>
