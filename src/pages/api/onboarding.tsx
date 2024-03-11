@@ -18,6 +18,14 @@ export const getUserToken = () => {
   }
   return config
 }
+
+export const getAuthToken = () => {
+  const token = localStorage.getItem('actu_token')
+  const config = {
+    headers: { Authorization: `Bearer ${token}` },
+  }
+  return config
+}
 const setUserType = (val: string) => {
   sessionStorage.setItem('user', val)
   return
@@ -140,6 +148,18 @@ export const createAccount = async (params: any) => {
       base_url_app + '/token/create-account',
       params,
       getUserToken(),
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
+
+export const getUserdetails = async () => {
+  try {
+    const response = await axios.get(
+      base_url_app + '/token/get-user-details',
+      getAuthToken(),
     )
     return response
   } catch (err: any) {

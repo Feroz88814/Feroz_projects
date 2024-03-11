@@ -14,56 +14,58 @@ import { calculatePercentages } from '../../../Common/Methods'
 const SalaryContent = ({ dashData }: any) => {
   const [salaryReve, setSalaryReve] = useState([])
   //const [empsalaryReve, setEmpsalaryReve] = useState([])
+  console.log(dashData, 'dashData')
   const [profitRatio, setProfitRatio] = useState([])
 
-  const getIndustry: any = Object.values(dashData).filter(
-    (value: any) =>
-      value?.answer_type === 'userType' ||
-      value?.answer_type === 'cIndustry' ||
-      value?.answer_type === 'cLIndustry',
-  )
-  const industry = getIndustry.slice(-1)?.[0]?.answer?.[0]
+  useEffect(() => {
+    const getIndustry: any = Object.values(dashData).filter(
+      (value: any) =>
+        value?.answer_type === 'userType' ||
+        value?.answer_type === 'cIndustry' ||
+        value?.answer_type === 'cLIndustry',
+    )
+    const industry = getIndustry.slice(-1)?.[0]?.answer?.[0]
 
-  const getRevenue: any = Object.values(dashData).filter(
-    (value: any) =>
-      value?.answer_type === 'revenue' ||
-      value?.answer_type === 'cLRevenue' ||
-      value?.answer_type === 'Crevenue',
-  )
-  const revenue = getRevenue.slice(-1)?.[0]?.answer?.[0]
+    const getRevenue: any = Object.values(dashData).filter(
+      (value: any) =>
+        value?.answer_type === 'revenue' ||
+        value?.answer_type === 'cLRevenue' ||
+        value?.answer_type === 'Crevenue',
+    )
+    const revenue = getRevenue.slice(-1)?.[0]?.answer?.[0]
 
-  const getGrossProfit: any = Object.values(dashData).filter(
-    (value: any) => value?.answer_type === 'grossMargin',
-  )
-  const grossProfit = getGrossProfit.slice(-1)?.[0]?.answer?.[0]
-  //console.log(grossProfit, 'grossProfitgrossProfit')
-  //Total Comp
-  const data: any = dashData
-  let total: number = 0
-  const getValues: any = []
-  const getArrayValues = [
-    'annualbasesalary',
-    'targetBonus',
-    'annualvalueofstock',
-    'valueofstockoptions',
-  ]
-  for (const key in data) {
-    if (
-      data.hasOwnProperty(key) &&
-      getArrayValues.includes(data[key].answer_type)
-    ) {
-      getValues[data[key].answer_type] = data[key].answer
-      if (data[key].answer !== 'targetBonus') {
-        total = total + Number(data[key].answer)
+    const getGrossProfit: any = Object.values(dashData).filter(
+      (value: any) => value?.answer_type === 'grossMargin',
+    )
+    const grossProfit = getGrossProfit.slice(-1)?.[0]?.answer?.[0]
+    //console.log(grossProfit, 'grossProfitgrossProfit')
+    //Total Comp
+    const data: any = dashData
+    let total: number = 0
+    const getValues: any = []
+    const getArrayValues = [
+      'annualbasesalary',
+      'targetBonus',
+      'annualvalueofstock',
+      'valueofstockoptions',
+    ]
+    for (const key in data) {
+      if (
+        data.hasOwnProperty(key) &&
+        getArrayValues.includes(data[key].answer_type)
+      ) {
+        getValues[data[key].answer_type] = data[key].answer
+        if (data[key].answer !== 'targetBonus') {
+          total = total + Number(data[key].answer)
+        }
       }
     }
-  }
-  const annualBonus = calculatePercentages(
-    getValues?.annualbasesalary,
-    getValues?.targetBonus,
-  )
-  const totalComp = Math.round(total + Number(annualBonus))
-  useEffect(() => {
+    const annualBonus = calculatePercentages(
+      getValues?.annualbasesalary,
+      getValues?.targetBonus,
+    )
+    const totalComp = Math.round(total + Number(annualBonus))
+
     const loggedInuser: any = getLoggedInUser()
     if (loggedInuser) {
       const userType = JSON.parse(loggedInuser).user_type
@@ -104,7 +106,7 @@ const SalaryContent = ({ dashData }: any) => {
         })
         .catch((err: any) => console.log(err))
     }
-  }, [])
+  }, [dashData])
 
   const panelCardData = [
     {
@@ -128,27 +130,25 @@ const SalaryContent = ({ dashData }: any) => {
   ]
   return (
     <div>
-      {salaryReve && (
-        <div className="act-border-rec">
-          <div className="act-flexVr justify-content-lg-between">
-            <HeadingComponent title="Salary Ratios" subTitle={true} />
-            <NavBarGroup />
-          </div>
-          <div className={styles['act-panelcards-group']}>
-            {panelCardData.map((card, index) => {
-              return (
-                <PanelCard
-                  key={index}
-                  title={card.title}
-                  number={card.number}
-                  value={card.value}
-                  containerId={card.containerId}
-                />
-              )
-            })}
-          </div>
+      <div className="act-border-rec">
+        <div className="act-flexVr justify-content-lg-between">
+          <HeadingComponent title="Salary Ratios" subTitle={true} />
+          <NavBarGroup />
         </div>
-      )}
+        <div className={styles['act-panelcards-group']}>
+          {panelCardData.map((card, index) => {
+            return (
+              <PanelCard
+                key={index}
+                title={card.title}
+                number={card.number}
+                value={card.value}
+                containerId={card.containerId}
+              />
+            )
+          })}
+        </div>
+      </div>
     </div>
   )
 }
