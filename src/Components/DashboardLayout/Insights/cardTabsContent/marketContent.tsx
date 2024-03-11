@@ -6,7 +6,8 @@ const BarChart = dynamic(() => import('../../../Common/BarGraph/BarChart'), {
   ssr: false,
 })
 
-const MarketContent = () => {
+const MarketContent = ({ dashData }: any) => {
+  console.log(dashData, 'Market Comp')
   return (
     <div className={Insights['act-thumbnail-group']}>
       <div className="act-border-rec">
