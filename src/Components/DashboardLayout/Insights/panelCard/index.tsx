@@ -7,13 +7,14 @@ const BarChart = dynamic(() => import('../../../Common/BarGraph/BarChart'), {
 })
 
 const PanelCard = ({ title, number, value, containerId }: any) => {
+  console.log(number, 'number')
   return (
     <div className={`${styles['act-panelcard']} act-border-rec p-0`}>
       <div className={`${styles['act-panelcard__head']} act-flexVr`}>
         <h4 className={`mb-0 ${styles['act-panelcard__title']} fs-18`}>
           {title}
         </h4>
-        <span className="fw-semibold txt-blue-40">{number}</span>
+        {/* <span className="fw-semibold txt-blue-40">{number}</span> */}
       </div>
       <div className={styles['act-panelcard__body']}>
         <BarChart containerId={containerId} value={value} min={0} max={100} />

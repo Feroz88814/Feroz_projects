@@ -9,6 +9,7 @@ import {
   //getEmpsalaryRatio,
   getProfitRatio,
 } from '../../../../pages/api/dashboard'
+import { calculatePercentages } from '../../../Common/Methods'
 
 const SalaryContent = ({ dashData }: any) => {
   const [salaryReve, setSalaryReve] = useState([])
@@ -31,6 +32,37 @@ const SalaryContent = ({ dashData }: any) => {
   )
   const revenue = getRevenue.slice(-1)?.[0]?.answer?.[0]
 
+  const getGrossProfit: any = Object.values(dashData).filter(
+    (value: any) => value?.answer_type === 'grossMargin',
+  )
+  const grossProfit = getGrossProfit.slice(-1)?.[0]?.answer?.[0]
+  //console.log(grossProfit, 'grossProfitgrossProfit')
+  //Total Comp
+  const data: any = dashData
+  let total: number = 0
+  const getValues: any = []
+  const getArrayValues = [
+    'annualbasesalary',
+    'targetBonus',
+    'annualvalueofstock',
+    'valueofstockoptions',
+  ]
+  for (const key in data) {
+    if (
+      data.hasOwnProperty(key) &&
+      getArrayValues.includes(data[key].answer_type)
+    ) {
+      getValues[data[key].answer_type] = data[key].answer
+      if (data[key].answer !== 'targetBonus') {
+        total = total + Number(data[key].answer)
+      }
+    }
+  }
+  const annualBonus = calculatePercentages(
+    getValues?.annualbasesalary,
+    getValues?.targetBonus,
+  )
+  const totalComp = Math.round(total + Number(annualBonus))
   useEffect(() => {
     const loggedInuser: any = getLoggedInUser()
     if (loggedInuser) {
@@ -39,7 +71,7 @@ const SalaryContent = ({ dashData }: any) => {
         industry: industry,
         in_revenue: revenue,
         designation: userType,
-        total_comp: 1,
+        total_comp: totalComp,
       }
       getSalaryRatio(reqBody)
         .then((res: any) => {
@@ -63,8 +95,8 @@ const SalaryContent = ({ dashData }: any) => {
         industry: industry,
         revenue: revenue,
         designation: userType,
-        GrossProfitPercent: 23,
-        total_comp: 1,
+        GrossProfitPercent: grossProfit,
+        total_comp: totalComp,
       }
       getProfitRatio(profitreqBody)
         .then((res: any) => {

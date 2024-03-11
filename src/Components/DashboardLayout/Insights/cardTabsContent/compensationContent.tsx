@@ -9,6 +9,7 @@ import {
   getBonusToTotSalRatio,
   getAnualStockGrant2TotSalRatio,
 } from '../../../../pages/api/dashboard'
+import { calculatePercentages } from '../../../Common/Methods'
 
 const CompensationContent = ({ dashData }: any) => {
   const [baseSalary, setBaseSalary] = useState()
@@ -44,6 +45,32 @@ const CompensationContent = ({ dashData }: any) => {
     (value: any) => value?.answer_type === 'annualStockGrant',
   )
   const annualStock = getAnualStockGrant.slice(-1)?.answer?.[0]
+  //Total Comp
+  const data: any = dashData
+  let total: number = 0
+  const getValues: any = []
+  const getArrayValues = [
+    'annualbasesalary',
+    'targetBonus',
+    'annualvalueofstock',
+    'valueofstockoptions',
+  ]
+  for (const key in data) {
+    if (
+      data.hasOwnProperty(key) &&
+      getArrayValues.includes(data[key].answer_type)
+    ) {
+      getValues[data[key].answer_type] = data[key].answer
+      if (data[key].answer !== 'targetBonus') {
+        total = total + Number(data[key].answer)
+      }
+    }
+  }
+  const annualBonus = calculatePercentages(
+    getValues?.annualbasesalary,
+    getValues?.targetBonus,
+  )
+  const totalComp = Math.round(total + Number(annualBonus))
 
   useEffect(() => {
     const loggedInuser: any = getLoggedInUser()
@@ -67,7 +94,7 @@ const CompensationContent = ({ dashData }: any) => {
         revenue: revenue,
         CashBonusVal: bonusVal,
         designation: userType,
-        total_comp: 1,
+        total_comp: totalComp,
       }
       getBonusToTotSalRatio(getBonusreq)
         .then((res: any) => {
@@ -80,7 +107,7 @@ const CompensationContent = ({ dashData }: any) => {
         revenue: revenue,
         AnnualStockGrandVal: annualStock || 0,
         designation: userType,
-        total_comp: 1,
+        total_comp: totalComp,
       }
       getAnualStockGrant2TotSalRatio(getStockreq)
         .then((res: any) => {
@@ -89,6 +116,7 @@ const CompensationContent = ({ dashData }: any) => {
         .catch((err: any) => console.log(err))
     }
   }, [])
+  console.log(baseSalary, 'baseSalary')
   const panelCardData = [
     {
       title: 'Base/Total Compensation',
@@ -121,6 +149,7 @@ const CompensationContent = ({ dashData }: any) => {
             key={index}
             title={card.title}
             number={card.number}
+            value={card.value}
             containerId={card.containerId}
           />
         ))}
