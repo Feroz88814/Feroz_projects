@@ -113,6 +113,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
         .then(() => {
           setLoading(false)
           if (currentStep < totalSteps) {
+            console.log(currentStep, 'currentStepcurrentStep')
             setCurrentStep(currentStep + 1)
             router.push(`/onboarding/${userType}/${pageSlugs[currentStep]}`)
             localStorage.setItem('80%data', JSON.stringify(alldata))

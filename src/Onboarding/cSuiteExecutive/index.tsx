@@ -40,12 +40,20 @@ const CsuiteExecutive = (props: VideoTypeProps) => {
       }
       saveData(reqBody)
         .then((res: any) => {
-          // console.log('fromcsuite', res?.data?.data[0]?.key_attribute)
-          if(res?.data?.data[0]?.key_attribute === "industry-group-of-my-company-2"){
-            sessionStorage.setItem("industry" , JSON.stringify(res.data))         
+          console.log('fromcsuite', res?.data?.data?.key_attribute)
+          if (
+            res?.data?.data?.key_attribute ===
+              'industry-group-of-my-company-2' ||
+            res?.data?.data[0]?.key_attribute ===
+              'industry-group-of-my-company-2'
+          ) {
+            sessionStorage.setItem('industry', JSON.stringify(res.data))
           }
-          if(res?.data?.data[0]?.answer_type === "Crevenue" || res?.data?.data[0]?.answer_type === "revenue"){
-            sessionStorage.setItem("revenue" , res?.data?.data[0]?.answer[0])         
+          if (
+            res?.data?.data[0]?.answer_type === 'Crevenue' ||
+            res?.data?.data[0]?.answer_type === 'revenue'
+          ) {
+            sessionStorage.setItem('revenue', res?.data?.data[0]?.answer[0])
           }
           if (currentStep < totalSteps) {
             setCurrentStep(currentStep + 1)
