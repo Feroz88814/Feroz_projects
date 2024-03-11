@@ -6,8 +6,7 @@ import { useRouter } from 'next/router'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import '../styles/main.scss'
 import Head from 'next/head'
-// import Modal from 'react-modal';
-
+import GlobalContext from '../Components/Common/GlobalContext'
 
 const epilogue = Epilogue({
   subsets: ['latin'],
@@ -15,20 +14,22 @@ const epilogue = Epilogue({
   variable: '--Epilogue-font',
 })
 
-// pathname
 
 const MyApp: React.FC<AppProps> = ({ Component, pageProps }) => {
   const {} = useRouter()
+  
   return (
-    <main className={`${epilogue.className}`} is="root">
+    <main className={`${epilogue.className}`}>
       <Head>
         <title>Actualized</title>
         <meta name="description" content="Actualised" />
         <link rel="icon" href="/blueLogo.svg" />
       </Head>
-      <Layout>
+      <GlobalContext>
+        <Layout>
           <Component {...pageProps} />
-      </Layout>
+        </Layout>
+      </GlobalContext>
     </main>
   )
 }

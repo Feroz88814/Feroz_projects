@@ -39,20 +39,17 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     // we need to change it in later stage
     const [data, setData] = React.useState<any[]>([])
 
-    const pageSlugs = [
-      ...data.map((item) => item.keyAttr),
-      'all-values',
-      'ready-to-go',
-    ]
-  
-    console.log('rajs:', alldata)
-  
-    React.useEffect(() => {
-      const pageIndex = pageSlugs.findIndex((x) => x === router.query.info)
-      setCurrentStep(pageIndex + 1)
-      // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [data, router.query.info])
+  const pageSlugs = [
+    ...data.map((item) => item.keyAttr),
+    'all-values',
+    'ready-to-go',
+  ]
 
+  React.useEffect(() => {
+    const pageIndex = pageSlugs.findIndex((x) => x === router.query.info)
+    setCurrentStep(pageIndex + 1)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data, router.query.info])
 
   useEffect(() => {
     const fromIndustry: any = sessionStorage.getItem("industry"); 
@@ -62,21 +59,23 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     // console.log("fromRevenue" , fromRevenue)
   },[])
 
-  // React.useEffect(() => {
-  //   localStorage.setItem('80%data', JSON.stringify(alldata))
-  // }, [alldata])
-
-  // console.log("industry" , industry?.data?.answer[0] , industry?.data[0]?.answer[0])  ceo 
-  console.log("industry" , industry?.data[0]?.answer[0]) // clevelsuccessor
   React.useEffect(() => {
     let storedData = ''
     if (typeof window !== 'undefined') {
       storedData =
         localStorage.getItem('80%data') &&
         JSON.parse(localStorage.getItem('80%data') || '')
-      console.log('raj', storedData)
     }
     if (storedData) {
+      const isURLValueStored = Object.values(storedData).some(
+        (obj: any) => obj.key_attribute === router.query.info,
+      )
+      console.log('raj', isURLValueStored)
+      if (data.length > 2 && !isURLValueStored) {
+        router.push(`/onboarding/${router.query.role}/${pageSlugs[0]}`)
+        console.log('raj done')
+        return
+      }
       const pageIndex = pageSlugs.findIndex((x) => x === router.query.info)
       setCurrentStep(pageIndex + 1)
       setAllData(storedData)
@@ -94,6 +93,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
           question.answer_type === 'topAcheivement')) ||
       (question?.answer !== null &&
         Array.isArray(question.answer) &&
+        question.answer?.[0] &&
         Object.values(question.answer?.[0]).every((v) => v !== '') &&
         (question.answer_type === 'annualCashbonus' ||
           question.answer_type === 'companyPerformance' ||
@@ -104,7 +104,6 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
         ...question,
       }
       setLoading(true)
-      console.log('raj', pageSlugs[currentStep])
       saveData(reqBody)
         .then(() => {
           setLoading(false)
@@ -138,7 +137,6 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     }
   }
 
-  
   const [annualCashBonus, setAnnualCashBonus] = React.useState([
     { individual_perfomance: '', company_performance: '' },
   ])
@@ -233,7 +231,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 <BackIcon />
               </div>
             )}
-       
+
             <Step stepNumber={1} currentStep={currentStep}>
               <ScreenWithBarGraph
                 data={data[0]}
@@ -243,7 +241,9 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 answerType="revenueGrowth"
                 alldata={alldata}
                 // industryName={industry?.data[0]?.answer[0]}
-                industryName={industry?.data?.answer?.[0] || industry?.data[0]?.answer[0]}
+                industryName={
+                  industry?.data?.answer?.[0] || industry?.data[0]?.answer[0]
+                }
               />
             </Step>
             <Step stepNumber={2} currentStep={currentStep}>
@@ -254,7 +254,9 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 handleChangeQut={handleChangeQut}
                 answerType="grossMargin"
                 alldata={alldata}
-                industryName={industry?.data?.answer?.[0] || industry?.data[0]?.answer[0]}
+                industryName={
+                  industry?.data?.answer?.[0] || industry?.data[0]?.answer[0]
+                }
               />
             </Step>
             <Step stepNumber={3} currentStep={currentStep}>
@@ -265,7 +267,9 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 handleChangeQut={handleChangeQut}
                 answerType="epsGrowth"
                 alldata={alldata}
-                industryName={industry?.data?.answer?.[0] || industry?.data[0]?.answer[0]}
+                industryName={
+                  industry?.data?.answer?.[0] || industry?.data[0]?.answer[0]
+                }
               />
             </Step>
             <Step stepNumber={4} currentStep={currentStep}>
@@ -551,8 +555,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                   <button
                     className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
                     style={{ pointerEvents: loading ? 'none' : 'unset' }}
-                  onClick={handleNextStep}
-
+                    onClick={handleNextStep}
                   >
                     Continue
                   </button>
