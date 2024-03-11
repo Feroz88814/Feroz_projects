@@ -102,10 +102,10 @@ const Dashboard = () => {
               <span>Filter</span>
             </Link>
             {!isCloseSearchVisible && (
-              <Link className="act-btn act-border act-border-gray" href={''}>
+              <button className="act-btn act-border act-border-gray">
                 <Image src={settingsIcon} alt="download icon" />
                 <span>Preferences</span>
-              </Link>
+              </button>
             )}
           </div>
         </div>
