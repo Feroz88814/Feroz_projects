@@ -8,9 +8,11 @@ import Brandlogo from '../../../public/images/svg/mobile-logo.svg'
 import * as Yup from 'yup'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
 import Link from 'next/link'
-import { getUserTempToken } from '../api/onboarding'
 import { useRemoveBodyBorder } from '../../Components/Common/Methods'
-import { createCompany } from '../api/companiesOnboarding'
+import {
+  createCompany,
+  getCompaniesTempToken,
+} from '../api/companiesOnboarding'
 const Leftvideo = dynamic(() => import('../../Onboarding/Common/leftVideo'), {
   ssr: false,
 })
@@ -31,7 +33,7 @@ const PrifileIndexPage: React.FC = () => {
   const router = useRouter()
   useRemoveBodyBorder()
   useEffect(() => {
-    getUserTempToken().catch((error) => alert('Error:' + error))
+    getCompaniesTempToken().catch((error) => alert('Error:' + error))
   }, [])
 
   const handleOptionClick = (option: string) => {

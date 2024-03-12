@@ -51,13 +51,13 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
         </div>
       ) : (
         <div
-        className={`${
-          layout === 'buttonTabs'
-            ? styles['act-buttonTabs-container']
-            : layout === 'horizontal'
-            ? styles['act-cardtab-list-horizontal']
-            : styles['act-cardtab-list']
-        }`}
+          className={`${
+            layout === 'buttonTabs'
+              ? styles['act-buttonTabs-container']
+              : layout === 'horizontal'
+                ? styles['act-cardtab-list-horizontal']
+                : styles['act-cardtab-list']
+          }`}
         >
           {tabsData.map((tab, index) => (
             <div
@@ -71,6 +71,7 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
                 <button
                   className={`act-btn act-border-gray py-2 ${styles['act-btntab-item']}`}
                   onClick={() => onTabSelect(index)}
+                  disabled={tab.title === 'History' ? true : false}
                 >
                   {tab.title}
                   {tab.title === 'Current' && (
@@ -85,25 +86,24 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
                   )}
                 </button>
               ) : layout === 'horizontal' ? (
-                    <CustomCard
-                      title={tab.title}
-                      description={tab.description || ''}
-                      cardType='insights'
-                    />
+                <CustomCard
+                  title={tab.title}
+                  description={tab.description || ''}
+                  cardType="insights"
+                />
               ) : (
                 /* 'normal' layout option */
-                  <CustomCard
-                    title={tab.title}
-                    description={tab.description || ''}
-                    number={tab.number || ''}
-                    cardType='dashboard'
-                  />
+                <CustomCard
+                  title={tab.title}
+                  description={tab.description || ''}
+                  number={tab.number || ''}
+                  cardType="dashboard"
+                />
               )}
             </div>
           ))}
         </div>
       )}
-      
     </div>
   )
 }

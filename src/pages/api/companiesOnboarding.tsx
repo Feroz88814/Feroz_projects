@@ -3,6 +3,21 @@ import { base_url_app } from './base'
 import { getAuthTokenHeader, getUserToken } from './onboarding'
 import Cookies from 'js-cookie'
 
+export const getCompaniesTempToken = async () => {
+  try {
+    const response = await axios.get(
+      base_url_app + '/company/generate-uniquetoken',
+    )
+    if (response?.data?.data[0]?.jwtToken) {
+      Cookies.set('authToken', response?.data?.data[0]?.jwtToken)
+    }
+    return response
+  } catch (err: any) {
+    return err.response
+    //alert('something went wrong')
+  }
+}
+
 export const createCompany = async (params: any) => {
   try {
     const response = await axios.post(
