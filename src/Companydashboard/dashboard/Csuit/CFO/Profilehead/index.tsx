@@ -91,7 +91,13 @@ const ProfileHead = ({ title, subTitle, email, showButtons = true }: any) => {
             <p className={`${styles.act_recCard_des}`}>{subTitle}</p>
           </div>
           <div
-            className={`${styles.act_heading_btns} d-flex gap-3 position-absolute mb-3`}
+            className={
+              tabkey !== 'Selected'
+                ? `${styles.act_heading_btns} d-flex gap-3 position-absolute mb-3`
+                : tabkey === 'Selected'
+                  ? styles.act_heading_position
+                  : ''
+            }
           >
             {showButtons &&
               tabkey !== 'Selected' &&
@@ -121,7 +127,7 @@ const ProfileHead = ({ title, subTitle, email, showButtons = true }: any) => {
             )}
             {showButtons && tabkey === 'Selected' && (
               <Link href="/companieslite/completesearch">
-                <button type="submit" className="act-btn act-btn-primary py-2 ">
+                <button type="submit" className="act-btn act-btn-primary py-2">
                   Complete Search
                 </button>
               </Link>

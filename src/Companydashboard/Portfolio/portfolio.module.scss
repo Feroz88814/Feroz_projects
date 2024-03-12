@@ -1,0 +1,40 @@
+@import '../../styles/0-base/functions';
+@import '../../styles/utilities/text';
+$gap-inline: 25px;
+
+.act-portfolio-container {
+  display: grid;
+  gap: $gap-inline;
+  padding-inline: 2.5rem;
+  padding-block: 2.5rem;
+}
+
+.act-panelheading {
+  font-size: rem(28px);
+  line-height: 140%;
+}
+
+.act-grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $gap-inline;
+}
+
+.act-panelhead-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.act-experience {
+  @extend .fs-32;
+  display: inline-block;
+  letter-spacing: var(--spacing1);
+  b {
+    letter-spacing: var(--spacing1);
+  }
+}
+.company-icons {
+  border: 1px solid rgba(228, 228, 229, 1);
+  border-radius: 8px;
+}

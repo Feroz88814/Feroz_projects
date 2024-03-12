@@ -21,7 +21,7 @@ const CustomCard: React.FC<CustomCardProps> = ({
       </span>
       <div className={`${styles.act_recCard__left}`}>
         <h1 className={`${styles.act_recCard__head} fw-semibold`}>{title}</h1>
-        <p className={`${styles.act_recCard_des}`}>{description}</p>
+        <p className={`${styles.act_recCard_title}`}>{description}</p>
       </div>
     </div>
   )

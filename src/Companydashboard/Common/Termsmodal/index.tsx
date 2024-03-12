@@ -71,7 +71,7 @@ const TermsModal: React.FC<TermsModalProps> = ({
       return
     }
 
-    onClose(selectedRadioOption)
+    onClose('')
   }
   return (
     <Modal

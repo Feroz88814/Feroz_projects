@@ -80,7 +80,16 @@ const Executive = () => {
               {currentStep === 2 && <PageContent2 data2={data[1]} />}
               {currentStep === 3 && <PageContent3 data2={data[1]} />}
 
-              <div className={`${styles.act_stepsBtn}`}>
+              <div className={`${styles.act_stepsBtn} gap-3`}>
+                {currentStep !== 1 && (
+                  <button
+                    className={`act-btn act-border-pri-info d-flex gap-2 `}
+                    onClick={handlePrevStep}
+                  >
+                    Back
+                  </button>
+                )}
+
                 <button
                   type="submit"
                   className={`${styles.act_stepNext} act-btn act-btn-primary fs-16 mt-0`}
