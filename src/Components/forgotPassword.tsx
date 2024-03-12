@@ -19,72 +19,196 @@ const ForgotPassword = () => {
   const router = useRouter()
   React.useEffect(() => {
     if (isuserLoggedIn()) {
-      router.push('dashboard')
+      router.push('/')
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-
+  const [token, setToken] = React.useState('')
+  const [step, setstep] = React.useState(1)
   const onSubmit = (values: any) => {
-    // alert("")
     setLoading(true)
     axios
-      .post(base_url_app + '/token/login', values)
+      .post(base_url_app + '/token/forgot-password-send-otp', values)
       .then((res) => {
         setLoading(false)
         if (res.data.token) {
-          localStorage.setItem('token', res.data.token)
-          router.push('dashboard')
-        } else {
-            alert('something went wrong')
-            router.push('/Login/passwordSubmit');
-        }
+          setToken(res.data.token)
+          setstep(2)
+        } else alert('something went wrong')
       })
-      .catch(() => {
+      .catch((err) => {
         setLoading(false)
-        router.push('/Login/passwordSubmit');
+        alert(err.message)
       })
   }
 
-
-
   const handleClick = () => {
-    router.push('/Login'); // Navigate to another page
-  };
+    router.push('/login')
+  }
 
+  const [arrayValue, setArrayValue] = React.useState<(string | number)[]>([
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+  ])
+  const [showError, setshowError] = React.useState(false)
+  const inputRefs = React.useRef<(HTMLInputElement | null)[]>([])
+
+  const onPaste = (e: React.ClipboardEvent, index: number) => {
+    e.preventDefault()
+    const paste = e.clipboardData.getData('text/plain').split('')
+    if (paste.every((item) => !isNaN(Number(item)))) {
+      let newInputValue = [...arrayValue]
+      for (let i = 0; i < paste.length; i++) {
+        if (index + i < arrayValue.length) {
+          newInputValue[index + i] = paste[i]
+        }
+      }
+      setArrayValue(newInputValue)
+    }
+  }
+
+  const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    const keyCode = parseInt(e.key)
+    if (
+      e.key !== 'Backspace' &&
+      e.key !== 'Delete' &&
+      e.key !== 'Tab' &&
+      !(e.metaKey && e.key === 'v') &&
+      !(keyCode >= 0 && keyCode <= 9)
+    ) {
+      e.preventDefault()
+      arrayValue.join('').length === 6
+        ? setshowError(false)
+        : setshowError(true)
+    }
+  }
+
+  const onChange = (e: React.BaseSyntheticEvent, index: number) => {
+    const input = e.target.value
+    setshowError(false)
+    if (!isNaN(input)) {
+      setArrayValue((preValue: (string | number)[]) => {
+        const newArray = [...preValue]
+        newArray[index] = input
+        return newArray
+      })
+      if (input !== '' && index < arrayValue.length - 1) {
+        inputRefs.current[index + 1]?.focus()
+      }
+    }
+  }
+
+  const onKeyUp = (e: React.KeyboardEvent<HTMLInputElement>, index: number) => {
+    if (e.key === 'Backspace' || e.key === 'Delete') {
+      setArrayValue((prevValue: (string | number)[]) => {
+        const newArray = [...prevValue]
+        newArray[index] = ''
+        return newArray
+      })
+      if (index > 0) {
+        inputRefs.current[index - 1]?.focus()
+      }
+    }
+  }
+  // console.log('raju', arrayValue)
+  const verifyOTP = () => {
+    if (arrayValue.join('').length !== 6) {
+      setshowError(true)
+      return
+    }
+    setLoading(true)
+    axios
+      .post(
+        base_url_app + '/token/forgot-password-verify-otp',
+        {
+          otp: arrayValue.join(''),
+        },
+        {
+          headers: { Authorization: `Bearer ${token}` },
+        },
+      )
+      .then((res) => {
+        setLoading(false)
+        if (res.data.token) {
+          router.push(
+            {
+              pathname: `/login/change-password`,
+              query: { token: res.data.token },
+            },
+            `/login/change-password`,
+          )
+        } else alert('technical error, please try again')
+      })
+      .catch((err) => {
+        setLoading(false)
+        alert(err.message)
+      })
+  }
   return (
     <Formik
       initialValues={{
         email: '',
-        password: '',
       }}
-      validationSchema={validationSchema}
-      onSubmit={(values)=>onSubmit(values)}
+      validationSchema={step === 1 ? validationSchema : undefined}
+      onSubmit={(values) => {
+        step === 1 ? onSubmit(values) : verifyOTP()
+      }}
     >
       <Form className={`${styles['act-login-wrap']} ${styles.passwordSubmit}`}>
         <div className={styles.act_formconatiner}>
-          {/* <h1 className="fs-26 fw-semibold act-textgradient--slide d-inline-block mb-3 mb-md-4 pb-md-3">
-            Welcome back!
-          </h1> */}
           <StepComponent heading="Forgot your Password" />
-          <p>Please enter the email address to reset the password</p>
+          {step === 1 ? (
+            <p>Please enter the email address to reset the password</p>
+          ) : (
+            <p>Please Enter otp recceived on your registered mail</p>
+          )}
           <div className={styles.act_fieldsgroup}>
-            <div className="form-floating form-group act-bgtransparent my-3">
-              <Field
-                type="email"
-                className="form-control  fs-20"
-                name="email"
-                id="email"
-                autoComplete="off"
-                placeholder=" "
-              />
-              <label htmlFor="email" className="form-label fs-20">
-                Email Address <sup>*</sup>
-              </label>
-              <ErrorMessage className="error" name="email" component="div" />
-            </div>
-
-            
+            {step === 1 ? (
+              <div className="form-floating form-group act-bgtransparent my-3">
+                <Field
+                  type="email"
+                  className="form-control fs-20"
+                  name="email"
+                  id="email"
+                  placeholder=" "
+                />
+                <label htmlFor="email" className="form-label fs-20">
+                  Email Address <sup>*</sup>
+                </label>
+                <ErrorMessage className="error" name="email" component="div" />
+              </div>
+            ) : (
+              <div className="act-otp-inputgroup my-2">
+                {arrayValue.map((value: string | number, index: number) => (
+                  <input
+                    key={`index-${index}`}
+                    ref={(el) => el && (inputRefs.current[index] = el)}
+                    inputMode="numeric"
+                    maxLength={1}
+                    name="otp"
+                    type="text"
+                    value={String(value)}
+                    onChange={(e) => onChange(e, index)}
+                    onKeyUp={(e) => onKeyUp(e, index)}
+                    onKeyDown={(e) => onKeyDown(e)}
+                    onPaste={(e) => onPaste(e, index)}
+                    className="form-control border-bottom-0 act-otpinput"
+                    autoComplete="off"
+                    accessKey={String(index)}
+                  />
+                ))}
+              </div>
+            )}
           </div>
+          {showError && (
+            <div style={{ color: 'red' }}>
+              <div>Invalid OTP</div>
+            </div>
+          )}
         </div>
         <div className={styles.frgt_btngrp}>
           <button
@@ -92,16 +216,18 @@ const ForgotPassword = () => {
             type="submit"
             style={{ pointerEvents: loading ? 'none' : 'unset' }}
           >
-            Reset
+            {step === 1 ? 'Reset' : 'Submit'}
             {loading && <span className={`${styles.loader} spinner-border`} />}
           </button>
-          <button
-            type="reset"
-            onClick={handleClick}
-            className={`act-btn act-border-pri-info bg-transparent ${styles.forgot}`}
-          >
-            Back to Login
-          </button>
+          {step === 1 && (
+            <button
+              type="reset"
+              onClick={handleClick}
+              className={`act-btn act-border-pri-info bg-transparent mt-5 ${styles.forgot}`}
+            >
+              Back to Login
+            </button>
+          )}
         </div>
       </Form>
     </Formik>

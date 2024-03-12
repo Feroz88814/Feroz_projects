@@ -12,3 +12,21 @@ const nextConfig = {
 }
 
 module.exports = nextConfig
+//code for preventing storing cache
+
+// module.exports = {
+//   ...nextConfig,
+//   async headers() {
+//     return [
+//       {
+//         source: '/(.*)',
+//         headers: [
+//           {
+//             key: 'Cache-Control',
+//             value: 'public, max-age=3600, must-revalidate',
+//           },
+//         ],
+//       },
+//     ];
+//   },
+// };

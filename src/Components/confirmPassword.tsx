@@ -6,102 +6,122 @@ import StepComponent from '../Onboarding/Common/StepComponent'
 import axios from 'axios'
 import { base_url_app } from '../pages/api/base'
 import { useRouter } from 'next/router'
-import { isuserLoggedIn } from './Common/Methods'
 
-const ConfirmPassword = () => {
+const ConfirmPassword = ({ token }: any) => {
   const validationSchema = Yup.object({
-    password: Yup.string()
-    .required('Password is required'),
-  confirmpassword: Yup.string()
-    .oneOf([Yup.ref('password')], 'Passwords must match')
-    .required('Confirm Password is required'),
+    password: Yup.string().required('Password is required'),
+    confirmpassword: Yup.string()
+      .oneOf([Yup.ref('password')], 'Passwords must match')
+      .required('Confirm Password is required'),
   })
   const [loading, setLoading] = React.useState(false)
 
   const router = useRouter()
-  React.useEffect(() => {
-    if (isuserLoggedIn()) {
-      router.push('dashboard')
-    }
-  }, [])
+
+  const [paswordChanged, setPaswordChanged] = React.useState(false)
 
   const onSubmit = (values: any) => {
     setLoading(true)
+    const data = { newpwd: values.password, confirmpwd: values.confirmpassword }
     axios
-      .post(base_url_app + '/token/login', values)
-      .then((res) => {
-        setLoading(false)
-        if (res.data.token) {
-          localStorage.setItem('token', res.data.token)
-          router.push('dashboard')
-        } else {
-            router.push('/Login/passwordSuccess');
-        }
+      .post(base_url_app + '/token/reset-password', data, {
+        headers: { Authorization: `Bearer ${token}` },
       })
-      .catch(() => {
+      .then(() => {
         setLoading(false)
-        router.push('/Login/passwordSuccess');
-        // alert(err.message)
+        setPaswordChanged(true)
+      })
+      .catch((err) => {
+        setLoading(false)
+        alert(err.message)
       })
   }
 
-
   return (
-    <Formik
-      initialValues={{
-        // email: '',
-        password: '',
-        confirmpassword: '',
-      }}
-      validationSchema={validationSchema}
-      onSubmit={onSubmit}
-    >
-      <Form className={`${styles['act-login-wrap']} ${styles.passwordSubmit}`}>
-        <div className={styles.act_formconatiner}>
-          <StepComponent heading="Enter New Password" />
-          <div className="form-floating form-group act-bgtransparent my-3">
-              <Field
-                type="password"
-                className="form-control fs-20"
-                name="password"
-                id="password"
-                autoComplete="off"
-                placeholder=" "
-              />
-              <label htmlFor="password" className="form-label fs-20">
-                New Password<sup>*</sup>
-              </label>
-              <ErrorMessage className="error" name="password" component="div" />
-            </div>
+    <>
+      {!paswordChanged ? (
+        <Formik
+          initialValues={{
+            password: '',
+            confirmpassword: '',
+          }}
+          validationSchema={validationSchema}
+          onSubmit={onSubmit}
+        >
+          <Form
+            className={`${styles['act-login-wrap']} ${styles.passwordSubmit}`}
+          >
+            <div className={styles.act_formconatiner}>
+              <StepComponent heading="Enter New Password" />
+              <div className="form-floating form-group act-bgtransparent my-3">
+                <Field
+                  type="password"
+                  className="form-control fs-20"
+                  name="password"
+                  id="password"
+                  autoComplete="off"
+                  placeholder=" "
+                />
+                <label htmlFor="password" className="form-label fs-20">
+                  New Password<sup>*</sup>
+                </label>
+                <ErrorMessage
+                  className="error"
+                  name="password"
+                  component="div"
+                />
+              </div>
 
-            <div className="form-floating form-group act-bgtransparent my-3">
-              <Field
-                type="password"
-                className="form-control fs-20"
-                name="confirmpassword"
-                id="confirmpassword"
-                autoComplete="off"
-                placeholder=" "
-              />
-              <label htmlFor="confirmpassword" className="form-label fs-20">
-                Confirm Password<sup>*</sup>
-              </label>
-              <ErrorMessage className="error" name="confirmpassword" component="div" />
+              <div className="form-floating form-group act-bgtransparent my-3">
+                <Field
+                  type="password"
+                  className="form-control fs-20"
+                  name="confirmpassword"
+                  id="confirmpassword"
+                  autoComplete="off"
+                  placeholder=" "
+                />
+                <label htmlFor="confirmpassword" className="form-label fs-20">
+                  Confirm Password<sup>*</sup>
+                </label>
+                <ErrorMessage
+                  className="error"
+                  name="confirmpassword"
+                  component="div"
+                />
+              </div>
             </div>
-        </div>
+            <div>
+              <button
+                className={`act-btn act-btn-primary ${styles['act-btnsm']}`}
+                type="submit"
+                style={{ pointerEvents: loading ? 'none' : 'unset' }}
+              >
+                Confirm
+                {loading && (
+                  <span className={`${styles.loader} spinner-border`} />
+                )}
+              </button>
+            </div>
+          </Form>
+        </Formik>
+      ) : (
         <div>
+          <div className={styles.act_formconatiner}>
+            <StepComponent heading="Password Changed" />
+            <p>Your Password has been changed successfully</p>
+          </div>
           <button
             className={`act-btn act-btn-primary ${styles['act-btnsm']}`}
             type="submit"
-            // onClick={handleClick}
+            onClick={() => router.push('/login')}
             style={{ pointerEvents: loading ? 'none' : 'unset' }}
           >
-            Confirm
-            {loading && <span className={`${styles.loader} spinner-border`} />}
+            Login
           </button>
         </div>
-      </Form>
-    </Formik>
+      )}
+    </>
   )
 }
 

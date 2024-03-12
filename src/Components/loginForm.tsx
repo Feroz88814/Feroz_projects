@@ -47,7 +47,7 @@ const LoginForm = () => {
   }
 
   const handleClick = () => {
-    router.push('/login/forgotPassword') // Navigate to another page
+    router.push('/login/forgot-password') // Navigate to another page
   }
 
   return (
