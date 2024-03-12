@@ -17,7 +17,7 @@ const CompensationContent = ({ dashData }: any) => {
   const [stockBonus, setStockbonus] = useState()
   const getIndustry: any = Object.values(dashData).filter(
     (value: any) =>
-      value?.answer_type === 'userType' ||
+      value?.answer_type === 'industry' ||
       value?.answer_type === 'cIndustry' ||
       value?.answer_type === 'cLIndustry',
   )

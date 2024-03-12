@@ -27,7 +27,7 @@ const SecondStep = (props: any) => {
   React.useEffect(() => {
     const qutParam = {
       question_id: data?.postID || 1,
-      answer_type: 'cIndustry',
+      answer_type: 'industry',
       answer: role?.[0]?.value,
       key_attribute: data?.keyAttr,
       sec_data: '',

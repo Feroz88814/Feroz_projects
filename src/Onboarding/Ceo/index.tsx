@@ -50,11 +50,11 @@ const CEOPage = (props: VideoTypeProps) => {
             res?.data?.data?.key_attribute === 'industry-group-of-my-company' ||
             res?.data?.data[0]?.key_attribute === 'industry-group-of-my-company'
           ) {
-            sessionStorage.setItem('industry', JSON.stringify(res.data))
+            localStorage.setItem('industry', JSON.stringify(res.data))
           }
           // console.log("res" , res?.data?.data[0]?.answer[0])
           if (res?.data?.data[0]?.answer_type === 'revenue') {
-            sessionStorage.setItem('revenue', res?.data?.data[0]?.answer[0])
+            localStorage.setItem('revenue', res?.data?.data[0]?.answer[0])
           }
           if (currentStep < totalSteps) {
             setCurrentStep(currentStep + 1)

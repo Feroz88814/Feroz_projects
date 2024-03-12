@@ -40,7 +40,6 @@ const Step2 = (props: any) => {
     setSliderValue(value)
   }
 
-
   const handleOptionClick = (option: any) => {
     setSelectedOption(option.label)
     setSelectedRange(option)
@@ -48,7 +47,8 @@ const Step2 = (props: any) => {
     setActiveUnit(option.unit_for_min)
   }
   const getSelectCompany: any = Object.entries(alldata).filter(
-    (k: any) => k[1].answer_type === 'userType',
+    (k: any) =>
+      k[1].answer_type === 'userType' || k[1].answer_type === 'industry',
   )?.[0][1]
 
   const [silderData, setSliderData] = useState<any>(0)
@@ -75,7 +75,7 @@ const Step2 = (props: any) => {
       industry: getSelectCompany?.answer,
       revenue: Number(convertValue),
     }
-    
+
     getRevenueComparisonData(reqBody)
       .then((res: any) => {
         setSliderData(res?.data as number)

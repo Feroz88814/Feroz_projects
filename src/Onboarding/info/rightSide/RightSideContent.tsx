@@ -57,8 +57,8 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
   }, [data, router.query.info])
 
   useEffect(() => {
-    const fromIndustry: any = sessionStorage.getItem('industry')
-    const fromRevenue: any = sessionStorage.getItem('revenue')
+    const fromIndustry: any = localStorage.getItem('industry')
+    const fromRevenue: any = localStorage.getItem('revenue')
     setIndustry(JSON.parse(fromIndustry))
     setRevenue(fromRevenue)
     // console.log("fromRevenue" , fromRevenue)
@@ -201,7 +201,6 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     )
   }
   const gotoDashboard = () => {
-    alert('Welcome.....')
     getUserdetails()
       .then((res) => {
         localStorage.setItem(

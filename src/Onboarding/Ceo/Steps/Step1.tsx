@@ -23,7 +23,7 @@ const Step1 = (props: any) => {
   React.useEffect(() => {
     const qutParam = {
       question_id: data?.postID || 1,
-      answer_type: 'userType',
+      answer_type: 'industry',
       answer: industry?.[0]?.value,
       key_attribute: data?.keyAttr,
       sec_data: '',

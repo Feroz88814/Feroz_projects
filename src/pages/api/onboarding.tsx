@@ -27,17 +27,17 @@ export const getAuthToken = () => {
   return config
 }
 const setUserType = (val: string) => {
-  sessionStorage.setItem('user', val)
+  localStorage.setItem('user', val)
   return
 }
 export const getUserType = (key: string) => {
   if (typeof window !== 'undefined') {
-    const user = sessionStorage.getItem(key)
+    const user = localStorage.getItem(key)
     return user
   }
 }
 export const clearSession = () => {
-  sessionStorage.clear()
+  localStorage.clear()
 }
 export const getUserTempToken = async () => {
   try {

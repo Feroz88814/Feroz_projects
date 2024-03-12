@@ -80,7 +80,7 @@ const Header: React.FC = () => {
     if (typeof window !== 'undefined') {
       localStorage.removeItem('actu_token')
       localStorage.removeItem('userDetails')
-      sessionStorage.clear()
+      localStorage.clear()
     }
   }
   return (

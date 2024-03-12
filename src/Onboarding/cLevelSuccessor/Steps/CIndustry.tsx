@@ -8,7 +8,7 @@ const CIndustry = (props: any) => {
 
   const options = data?.onboardingOption[0]?.onboading_dropdown?.map(
     (el: any) => ({
-      value: el.items.trim("").replaceAll(',', '').replaceAll(' ', '_'),
+      value: el.items.trim('').replaceAll(',', '').replaceAll(' ', '_'),
       label: el.items,
     }),
   )
@@ -26,7 +26,7 @@ const CIndustry = (props: any) => {
   React.useEffect(() => {
     const qutParam = {
       question_id: data?.postID || 1,
-      answer_type: 'cLIndustry',
+      answer_type: 'industry',
       answer: industry?.[0]?.value,
       key_attribute: data?.keyAttr,
       sec_data: '',
