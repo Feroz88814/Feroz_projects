@@ -45,7 +45,7 @@ const CapturedValues = ({ setIsVideoSmall, alldata }: any) => {
       <div className={styles['value-container']}>
         <div className="row">
           <div className={`${styles.submit_value} col-6 m-2`}>
-            <div style={{ width: '300px' }}>
+            <div style={{ width: '279px' }}>
               <h4>Annual Base Salary</h4>
               <h3>
                 {getValues && currencyConverter(getValues?.annualbasesalary)}
@@ -53,7 +53,7 @@ const CapturedValues = ({ setIsVideoSmall, alldata }: any) => {
             </div>
           </div>
           <div className={`${styles.submit_value} col-6 m-2`}>
-            <div style={{ width: '300px' }}>
+            <div style={{ width: '279px' }}>
               <h4>Annual Bonus</h4>
               <h3>{getValues && currencyConverter(annualBonus)}</h3>
             </div>
@@ -61,7 +61,7 @@ const CapturedValues = ({ setIsVideoSmall, alldata }: any) => {
         </div>
         <div className="row">
           <div className={`${styles.submit_value} col-6 m-2`}>
-            <div style={{ width: '300px' }}>
+            <div style={{ width: '279px' }}>
               <h4>Annual Stock Grant</h4>
               <h3>
                 {' '}
@@ -71,7 +71,7 @@ const CapturedValues = ({ setIsVideoSmall, alldata }: any) => {
             </div>
           </div>
           <div className={`${styles.submit_value} col-6 m-2`}>
-            <div style={{ width: '300px' }}>
+            <div style={{ width: '279px' }}>
               <h4>Value of stock options</h4>
               <h3>
                 {' '}

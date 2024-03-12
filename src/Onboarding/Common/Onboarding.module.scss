@@ -290,7 +290,7 @@
   }
   .submit_value {
     @extend .blur-border;
-    width: 100%;
+    width: 303px;
     padding: 10px;
     @include respond(medium) {
       width: fit-content;
@@ -317,6 +317,13 @@
         font-weight: 600;
       }
     }
+  }
+}
+@media screen and (max-width: 653px) {
+  .value-container {
+    width: 305px;
+    margin-left: auto;
+    margin-right: auto;
   }
 }
 .web_chart {

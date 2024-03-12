@@ -121,7 +121,7 @@ const ScreenWithSpeedometer = ({
             </span>
           </div> */}
           <p
-            className="fs-14 mt-3"
+            className="fs-14 mt-5"
             style={{ fontStyle: 'italic', color: 'rgba(50, 50, 50, 0.75)' }}
           >
             Slide to change numbers

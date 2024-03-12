@@ -46,7 +46,7 @@ const RangeSliderComponent = (props: props) => {
         </div>
       )}
       <p
-        className="fs-14 mt-3"
+        className="fs-14 mt-4"
         style={{ fontStyle: 'italic', color: 'rgba(50, 50, 50, 0.75)' }}
       >
         Slide to change {unit_for_min}

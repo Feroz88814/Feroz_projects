@@ -568,7 +568,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 </button>
               )}
               {currentStep === 31 && (
-                <div>
+                <div className='d-flex'>
                   <button
                     className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
                     style={{ pointerEvents: loading ? 'none' : 'unset' }}
