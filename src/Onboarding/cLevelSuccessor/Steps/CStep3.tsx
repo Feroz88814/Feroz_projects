@@ -43,7 +43,8 @@ const CStep3 = (props: any) => {
   }
 
   const getSelectCompany: any = Object.entries(alldata).filter(
-    (k: any) => k[1].answer_type === 'cLIndustry',
+    (k: any) =>
+      k[1].answer_type === 'cLIndustry' || k[1].answer_type === 'industry',
   )?.[0][1]
 
   const handleOptionClick = (option: any) => {
@@ -69,14 +70,14 @@ const CStep3 = (props: any) => {
   React.useEffect(() => {
     handleAfterChange(sliderValue)
   }, [activeUnit])
-  
+
   const handleAfterChange = (value: any) => {
     const convertValue = value + (activeUnit === 'Mn' ? '000000' : '000000000')
     const reqBody = {
       industry: getSelectCompany?.answer,
       revenue: Number(convertValue),
     }
-    
+
     getRevenueComparisonData(reqBody)
       .then((res: any) => {
         setSliderData(res?.data as number)

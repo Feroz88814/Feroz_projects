@@ -1,18 +1,22 @@
 .act-maincontent-wrap {
-    padding-inline: var(--space-inline);
-    display: grid;
-    gap: 25px;
+  padding-inline: var(--space-inline);
+  display: grid;
+  gap: 25px;
 }
 
 // Main Content with graphs
 
 .act-graph-container {
-    display: grid;
-    gap: 20px;
+  display: grid;
+  gap: 20px;
 }
 
 .act-thumbnail-group {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 22px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.act-market-title {
+  min-height: 80px;
 }

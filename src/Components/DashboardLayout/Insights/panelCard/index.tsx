@@ -8,6 +8,11 @@ const BarChart = dynamic(() => import('../../../Common/BarGraph/BarChart'), {
 
 const PanelCard = ({ title, number, value, containerId }: any) => {
   console.log(number, 'number')
+  const chartValue = {
+    median: 50,
+    Yours: value?.Yours,
+    '90th_Percentile': 90,
+  }
   return (
     <div className={`${styles['act-panelcard']} act-border-rec p-0`}>
       <div className={`${styles['act-panelcard__head']} act-flexVr`}>
@@ -17,7 +22,13 @@ const PanelCard = ({ title, number, value, containerId }: any) => {
         {/* <span className="fw-semibold txt-blue-40">{number}</span> */}
       </div>
       <div className={styles['act-panelcard__body']}>
-        <BarChart containerId={containerId} value={value} min={0} max={100} />
+        <BarChart
+          containerId={containerId}
+          value={chartValue}
+          min={0}
+          max={100}
+          units={'%'}
+        />
       </div>
     </div>
   )

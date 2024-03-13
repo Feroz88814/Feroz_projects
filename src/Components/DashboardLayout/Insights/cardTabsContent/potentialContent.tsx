@@ -23,7 +23,13 @@ const PotentialContent = ({ dashData }: any) => {
               <p className="fs-18 fw-semibold">
                 Your estimated cumulative salary at the end of 10 years
               </p>
-              <BarChart containerId="chart3" value={10} min={0} max={100} />
+              <BarChart
+                containerId="chart3"
+                value={10}
+                min={0}
+                max={100}
+                units={'%'}
+              />
               <span className="act-chart-tagline">
                 Based on data of public companies
               </span>

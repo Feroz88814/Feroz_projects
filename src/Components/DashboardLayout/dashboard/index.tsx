@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import Button from 'react-bootstrap/Button'
+//import Button from 'react-bootstrap/Button'
 import Image from 'next/image'
 import DashboardLayout from '../DashboardLayout'
 import HeadingComponent from '../Common/Title'
@@ -38,10 +38,13 @@ const Dashboard = () => {
               <span>Download</span>
               <Image src={downloadIcon} alt="download icon" />
             </Link>
-            <Button className="act-btn act-border act-border-gray" disabled>
+            <Link
+              className="act-btn act-border act-border-gray act-flexVr d-flex gap-2"
+              href={'/onboarding'}
+            >
               <span>Update My Profile </span>
               <Image src={plusIcon} alt="download icon" />
-            </Button>
+            </Link>
           </div>
         </div>
         {dashData && <TabsDasboard data={dashData} />}

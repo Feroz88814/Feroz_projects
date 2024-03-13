@@ -20,12 +20,13 @@ const SalaryContent = ({ dashData }: any) => {
   useEffect(() => {
     const getIndustry: any = Object.values(dashData).filter(
       (value: any) =>
+        value?.answer_type === 'userType' ||
         value?.answer_type === 'industry' ||
         value?.answer_type === 'cIndustry' ||
         value?.answer_type === 'cLIndustry',
     )
     const industry = getIndustry.slice(-1)?.[0]?.answer?.[0]
-
+    console.log(getIndustry, 'getIndustrygetIndustry')
     const getRevenue: any =
       dashData &&
       Object.values(dashData).filter(
@@ -109,7 +110,6 @@ const SalaryContent = ({ dashData }: any) => {
         .catch((err: any) => console.log(err))
     }
   }, [dashData])
-
   const panelCardData = [
     {
       title: 'Revenue/Salary',

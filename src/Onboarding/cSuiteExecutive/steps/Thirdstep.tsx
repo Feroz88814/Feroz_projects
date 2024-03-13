@@ -49,7 +49,8 @@ const ThirdStep = (props: any) => {
     setSliderValue(option.min)
   }
   const getSelectCompany: any = Object.entries(alldata).filter(
-    (k: any) => k[1].answer_type === 'cIndustry',
+    (k: any) =>
+      k[1].answer_type === 'cIndustry' || k[1].answer_type === 'industry',
   )?.[0][1]
 
   const [silderData, setSliderData] = useState<any>(0)
