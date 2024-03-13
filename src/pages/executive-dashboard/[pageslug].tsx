@@ -9,16 +9,16 @@ import News from '../../Components/DashboardLayout/News'
 import Dashboard from '../../Components/DashboardLayout/dashboard'
 import Jobs from '../../Components/DashboardLayout/Jobs'
 import MyAccountExecutive from '../../Components/MyAccount/Executive'
-// import { isuserLoggedIn } from '../../Components/Common/Methods'
+import { isuserLoggedIn } from '../../Components/Common/Methods'
 
 const DashboardPage = () => {
   const router = useRouter()
   const { pageslug } = router.query
 
   React.useEffect(() => {
-    // if (!isuserLoggedIn()) {
-    //   router.push('/')
-    // }
+    if (!isuserLoggedIn()) {
+      router.push('/')
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 

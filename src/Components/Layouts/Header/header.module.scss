@@ -42,8 +42,6 @@
       color: var(--white);
     }
   }
-
-
 }
 
 .nav-link {
@@ -122,10 +120,9 @@
   padding-block: 0.95rem !important;
   line-height: 110% !important;
   width: 8.2rem !important;
-  &.scroll_down{
+  &.scroll_down {
     background: var(--primary-blue-600) !important;
     color: var(--white);
-
   }
 }
 
@@ -198,5 +195,33 @@
     padding: rem(20px);
     width: 100%;
     text-align: center;
+  }
+}
+.profile_info {
+  position: relative;
+
+  .user {
+    padding: 5px;
+    background-color: var(--grey-100);
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  ul {
+    background-color: #fff;
+    width: 100%;
+    position: absolute;
+    top: 101%;
+    border-radius: 3px;
+    li {
+      color: #4e4e54;
+      padding: 10px !important;
+      cursor: pointer;
+      &:hover {
+        background: #f3f3fa;
+      }
+      &:first-child {
+        border-bottom: 1px solid #f3f3fa;
+      }
+    }
   }
 }
