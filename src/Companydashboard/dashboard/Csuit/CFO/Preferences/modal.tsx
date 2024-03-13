@@ -1,12 +1,12 @@
-import React, { lazy } from 'react'
+import React, {  } from 'react'
 import { Offcanvas } from 'react-bootstrap'
 import styles from './modal.module.scss'
 // import MyTabsComponent from '../../../../../Components/Common/navTabs'
 // import MyTabsComponent from '../../../../Common/navTabs';
 
-const CurrentPreferences = lazy(() => import('./TabsContent/CurrentPreferences'))
-const TargetCompanies = lazy(() => import('./TabsContent/TargetCompanies'))
-const RoleInformation = lazy(() => import('./TabsContent/RoleInformation'))  
+// const CurrentPreferences = lazy(() => import('./TabsContent/CurrentPreferences'))
+// const TargetCompanies = lazy(() => import('./TabsContent/TargetCompanies'))
+// const RoleInformation = lazy(() => import('./TabsContent/RoleInformation'))  
 
 
 function Modal({show, handleClose} : any)  {

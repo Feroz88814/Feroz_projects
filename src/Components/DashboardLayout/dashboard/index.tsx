@@ -51,13 +51,8 @@ const Dashboard = () => {
             >
               <span>Update My Profile </span>
               <Image src={plusIcon} alt="download icon" />
-<<<<<<< Updated upstream
             </Link>
-          </div>
-=======
-            </Button>
-          </div>)}
->>>>>>> Stashed changes
+          </div> )}
         </div>
         {dashData && <TabsDasboard data={dashData} />}
       </DashboardLayout>
