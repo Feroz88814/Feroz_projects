@@ -82,7 +82,10 @@
 .progressBarArrow > :nth-child(1) {
   position: absolute;
   top: -21px;
-  left: 11.5%;
+  left: 13%;
+  @media(min-width: 992px){
+    left: 11.5%;
+  }
 }
 .progressBarArrow > :nth-child(2) {
   position: absolute;
