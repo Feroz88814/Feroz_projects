@@ -68,8 +68,8 @@ const ProfileHead = ({ title, subTitle, email, showButtons = true }: any) => {
       <span className={`${styles.act_recCard__number} fw-medium`}>
         <Image src={mainIcon} alt="download icon" width={109} height={109} />
       </span>
-      <div className={`${styles.act_recCard__left} `}>
-        <div className="d-flex align-items-center justify-content-between">
+      <div className={`${styles.act_recCard__left} w-100`}>
+        <div className="d-flex flex-wrap align-items-center justify-content-between">
           <div>
             <h1 className={`${styles.act_recCard__head} fw-semibold mb-1`}>
               {title}
@@ -93,7 +93,7 @@ const ProfileHead = ({ title, subTitle, email, showButtons = true }: any) => {
           <div
             className={
               tabkey !== 'Selected'
-                ? `${styles.act_heading_btns} d-flex gap-3 position-absolute mb-3`
+                ? `${styles.act_heading_btns} d-flex gap-3 mb-3`
                 : tabkey === 'Selected'
                   ? styles.act_heading_position
                   : ''
