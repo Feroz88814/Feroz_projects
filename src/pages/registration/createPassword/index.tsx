@@ -42,19 +42,19 @@ const CreatePassword = () => {
     const errors: string[] = []
 
     if (!/[a-z]/.test(value)) {
-      errors.push('Password must contain at least one lowercase letter')
+      errors.push('must contain at least one lowercase letter')
     }
 
     if (!/[A-Z]/.test(value)) {
-      errors.push('Password must contain at least one uppercase letter')
+      errors.push('must contain at least one uppercase letter')
     }
 
     if (!/\d/.test(value)) {
-      errors.push('Password must contain at least one number')
+      errors.push('must contain at least one number')
     }
 
     if (value.length < 8) {
-      errors.push('Password must be at least 8 characters long')
+      errors.push('must be at least 8 characters long')
     }
 
     const validCriteria: { criterion: string; valid: boolean }[] = [

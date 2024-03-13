@@ -86,6 +86,8 @@ const Step2 = (props: any) => {
       })
   }
 
+  
+
   return (
     <div className={`${styles.act_stepsgrid} `}>
       <div>

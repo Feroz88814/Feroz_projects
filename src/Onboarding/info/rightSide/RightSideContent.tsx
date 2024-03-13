@@ -236,6 +236,10 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
               </ul>
             </>
           )}
+        <div className={styles.progressBarArrow}>
+          <p>{'>'}</p>
+          <p>{'>'}</p>
+        </div>
           <div className={`${styles.act_stepscontainer}`}>
             {currentStep > 0 && currentStep !== 32 && currentStep !== 31 && (
               <div className={styles.act_backBtn} onClick={handlePrevStep}>
@@ -568,9 +572,9 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 </button>
               )}
               {currentStep === 31 && (
-                <div className='d-flex'>
+                <div className="d-flex">
                   <button
-                    className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
+                    className={`${styles.act_stepNext} act-btn act-btn-primary fs-16 `}
                     style={{ pointerEvents: loading ? 'none' : 'unset' }}
                     onClick={handleNextStep}
                   >
@@ -600,7 +604,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                   className="act-btn act-border act-border-pri-info"
                   onClick={handleSkipStep}
                 >
-                  Skip if it does not apply
+                  Skip 
                 </button>
               )}
             </div>

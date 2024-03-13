@@ -44,7 +44,7 @@ const EverLedAnIpo = ({ data, handleChangeQut, answerType, alldata }: any) => {
           values={leadStatus}
         />
       </div>
-      <Image src={ComingSoon} alt="chart" />
+      <Image src={ComingSoon} alt="chart" className={styles.act_chartBox}/>
     </div>
   )
 }
