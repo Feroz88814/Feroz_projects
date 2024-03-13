@@ -72,7 +72,7 @@ const AllCfo = (props: any) => {
     <div className={`${styles['act-tabs-grid']}`}>
       <CustomTabs tabsData={tabsData} onTabSelect={handleTabSelect} />
       {/* tabs cntent */}
-      <div className={`${styles['act-cardtab-content']} col-md-8`}>
+      <div className={`${styles['act-cardtab-content']} col-md-9`}>
         {TabContentComponent && <TabContentComponent />}
       </div>
     </div>
