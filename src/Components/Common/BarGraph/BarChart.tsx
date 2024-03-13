@@ -5,7 +5,8 @@ import am4themes_animated from '@amcharts/amcharts4/themes/animated'
 
 am4core.useTheme(am4themes_animated)
 
-function BarChart({ containerId, value, min, max }: any) {
+function BarChart({ containerId, value, min, max, units }: any) {
+  const unitsvalue = units === undefined ? '' : units
   const chartRef = useRef<any>(null)
 
   useEffect(() => {
@@ -14,15 +15,17 @@ function BarChart({ containerId, value, min, max }: any) {
     chart.data = [
       {
         category: 'Median',
-        value: value?.median,
+        value: value?.median ? (value?.median).toFixed(2) : 50,
       },
       {
         category: 'Yours',
-        value: value?.Yours,   
+        value: value?.Yours ? (value?.Yours).toFixed(2) : 0,
       },
       {
         category: '90th',
-        value: value?.["90th_Percentile"],
+        value: value?.['90th_Percentile']
+          ? value?.['90th_Percentile'].toFixed(2)
+          : 90,
         // value: parseInt(max) - 10,
       },
     ]
@@ -38,7 +41,7 @@ function BarChart({ containerId, value, min, max }: any) {
     valueAxis.min = parseInt(min)
     valueAxis.max = parseInt(max)
     valueAxis.renderer.labels.template.adapter.add('text', function (text) {
-      return text
+      return text + unitsvalue
     })
     valueAxis.renderer.grid.template.stroke = am4core.color('E4E4E5')
     valueAxis.renderer.grid.template.strokeDasharray = '5,3'
@@ -72,7 +75,8 @@ function BarChart({ containerId, value, min, max }: any) {
     series.dataFields.valueY = 'value'
     series.dataFields.categoryX = 'category'
     series.name = 'Value'
-    // series.columns.template.tooltipText = '{categoryX}: [bold]{valueY}[/]'
+    //series.columns.template.tooltipText = '{categoryX}: [bold]{valueY}[/]'
+    series.columns.template.tooltipText = '[bold]{valueY}[/]'
     series.columns.template.fillOpacity = 1
     series.columns.template.adapter.add('fill', function (fill, target: any) {
       let gradient1 = new am4core.LinearGradient()
@@ -107,7 +111,7 @@ function BarChart({ containerId, value, min, max }: any) {
     range.grid.strokeDasharray = '7,8'
     range.grid.strokeOpacity = 1
     range.label.inside = false
-    // range.label.text = value + '%'
+    range.label.text = value
     range.label.fill = range.grid.stroke
     range.label.fontSize = 14
     range.label.fill = am4core.color('white')
@@ -125,20 +129,20 @@ function BarChart({ containerId, value, min, max }: any) {
     if (chartRef.current) {
       let chart = chartRef.current
 
-      chart.data[1].value = value?.Yours || 0 // i don't have any idea i did this as per chatGpt
+      //chart.data[1].value = value?.Yours || 0 // i don't have any idea i did this as per chatGpt
       // chart.data[1].value = value;
 
       chart.invalidateRawData()
 
       let range = chart.yAxes.getIndex(0).axisRanges.getIndex(0)
-      range.value = value
+      range.value = value?.Yours
       range.label.text = value?.Yours
-        ? (value?.Yours).toFixed(2) + '%'
-        : 0 + '%'
+        ? (value?.Yours).toFixed(2) + unitsvalue
+        : 0
 
       range.axis?.invalidate()
     }
-  }, [value])
+  }, [value, min, max, unitsvalue])
 
   return <div id={containerId} style={{ width: '100%', height: '300px' }}></div>
 }

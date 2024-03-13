@@ -65,8 +65,9 @@ const CapturedValues = ({ setIsVideoSmall, alldata }: any) => {
               <h4>Annual Stock Grant</h4>
               <h3>
                 {' '}
-                {getValues &&
-                  '$' + currencyConverter(getValues?.annualvalueofstock)}
+                {getValues?.annualvalueofstock
+                  ? '$' + currencyConverter(getValues?.annualvalueofstock)
+                  : '--'}
               </h3>
             </div>
           </div>
@@ -75,8 +76,9 @@ const CapturedValues = ({ setIsVideoSmall, alldata }: any) => {
               <h4>Value of stock options</h4>
               <h3>
                 {' '}
-                {getValues &&
-                  '$' + currencyConverter(getValues?.valueofstockoptions)}
+                {getValues?.valueofstockoptions
+                  ? '$' + currencyConverter(getValues?.valueofstockoptions)
+                  : '--'}
               </h3>
             </div>
           </div>

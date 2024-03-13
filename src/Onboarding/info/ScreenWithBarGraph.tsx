@@ -7,7 +7,12 @@ import {
   calculatePercentages,
   currencyConverter,
 } from '../../Components/Common/Methods'
-import { getEPSGrowthData, getExecutiveBonusComparisonData, getGrossMarginValue, getRevenueGrowthData } from '../../pages/api/onboardingSec'
+import {
+  getEPSGrowthData,
+  getExecutiveBonusComparisonData,
+  getGrossMarginValue,
+  getRevenueGrowthData,
+} from '../../pages/api/onboardingSec'
 import { getUserType } from '../../pages/api/onboarding'
 
 const ScreenWithBarGraph = ({
@@ -18,13 +23,12 @@ const ScreenWithBarGraph = ({
   answerType,
   alldata,
   industryName,
-  revenue
+  revenue,
 }: any) => {
   const rcsliderOptions = data?.onboardingOption || []
   const rcOption = rcsliderOptions[0]
   const defaultValue = alldata && (alldata[data?.postID]?.answer as number)
   const [silderData, setSliderData] = React.useState<any>(0)
-  
 
   const [sliderValue, setSliderValue] = React.useState<any>(
     defaultValue || rcOption?.min,
@@ -60,86 +64,87 @@ const ScreenWithBarGraph = ({
       }
       handleChangeQut && handleChangeQut(qutParam)
     }
-  }, [sliderValue, data?.postID , silderData])
-
-  
+  }, [sliderValue, data?.postID, silderData])
 
   React.useEffect(() => {
     handleAfterChange(sliderValue)
   }, [])
 
   const handleAfterChange = (value: any) => {
-    
     const reqBodyforGrowthData = {
-      industry: industryName,  
+      industry: industryName,
       revenueGrowthprct: value,
     }
 
     const reqBodyForMarginValue = {
-      industry: industryName,  
+      industry: industryName,
       grossMarginPercent: value,
     }
 
     const reqBodyForEpsGrowthData = {
-      industry: industryName,  
+      industry: industryName,
       epsGrowthprct: value,
     }
 
     const reqBodyForExecBonusComp = {
-      industry: industryName,  
+      industry: industryName,
       revenue: revenue,
-      designation: getUserType("user"),
-      CashBonusVal: parseInt(annualCash) || 0,     // need to relook 
+      designation: getUserType('user'),
+      CashBonusVal: parseInt(annualCash) || 0, // need to relook
     }
 
-    if(answerType === "revenueGrowth"){
+    if (answerType === 'revenueGrowth') {
       getRevenueGrowthData(reqBodyforGrowthData)
-      .then((res: any) => {
-        setSliderData(res?.data as number)
-    })
-      .catch((error: any) => {
-        console.log('error', error)
-        setSliderData(null)
-    })
-    }
-    else if(answerType === "grossMargin"){
+        .then((res: any) => {
+          setSliderData(res?.data as number)
+        })
+        .catch((error: any) => {
+          console.log('error', error)
+          setSliderData(null)
+        })
+    } else if (answerType === 'grossMargin') {
       getGrossMarginValue(reqBodyForMarginValue)
-      .then((res: any) => {
-        setSliderData(res?.data as number)
-    })
-      .catch((error: any) => {
-        console.log('error', error)
-        setSliderData(null)
-    })
-    }
-    else if(answerType === "epsGrowth"){
+        .then((res: any) => {
+          setSliderData(res?.data as number)
+        })
+        .catch((error: any) => {
+          console.log('error', error)
+          setSliderData(null)
+        })
+    } else if (answerType === 'epsGrowth') {
       getEPSGrowthData(reqBodyForEpsGrowthData)
-      .then((res: any) => {
-        setSliderData(res?.data as number)
-    })
-      .catch((error: any) => {
-        console.log('error', error)
-        setSliderData(null)
-    })
-    }    
-    else if(answerType === "targetBonus"){
-      getExecutiveBonusComparisonData(reqBodyForExecBonusComp)
-      .then((res: any) => {
-        if(res === null){
-          setSliderData(0)
-          return;
+        .then((res: any) => {
+          setSliderData(res?.data as number)
+        })
+        .catch((error: any) => {
+          console.log('error', error)
+          setSliderData(null)
+        })
+    } else if (answerType === 'targetBonus') {
+      const test: any = Object.values(alldata).filter((itm: any) => {
+        if (itm.answer_type === 'annualbasesalary') {
+          return itm
         }
-        setSliderData(res?.data as number)
-    })
-      .catch((error: any) => {
-        console.log('error', error)
-        setSliderData(null)
-    })
-    }    
+      })
+      const cashBonus = calculatePercentages(test[0]?.answer, value)
+      const reqBody = {
+        ...reqBodyForExecBonusComp,
+        CashBonusVal: Math.round(cashBonus),
+      }
+      getExecutiveBonusComparisonData(reqBody)
+        .then((res: any) => {
+          if (res === null) {
+            setSliderData(0)
+            return
+          }
+          setSliderData(res?.data as number)
+        })
+        .catch((error: any) => {
+          console.log('error', error)
+          setSliderData(null)
+        })
+    }
   }
-
-  // console.log("annualCash" ,annualCash , parseInt(annualCash))
-
   return (
     <div className={`${styles.act_stepsgrid} `}>
       <div>
@@ -173,6 +178,7 @@ const ScreenWithBarGraph = ({
         min={rcOption.min}
         max={rcOption.max}
         heading={chartHeading}
+        units={rcOption.unit_for_max}
       />
     </div>
   )

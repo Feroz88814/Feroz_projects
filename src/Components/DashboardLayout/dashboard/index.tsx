@@ -39,7 +39,7 @@ const Dashboard = () => {
               <Image src={downloadIcon} alt="download icon" />
             </Link>
             <Button className="act-btn act-border act-border-gray" disabled>
-              <span>Add new update </span>
+              <span>Update My Profile </span>
               <Image src={plusIcon} alt="download icon" />
             </Button>
           </div>

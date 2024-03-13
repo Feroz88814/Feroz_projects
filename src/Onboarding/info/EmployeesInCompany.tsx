@@ -30,8 +30,8 @@ const EmployeesInCompany = ({
   const [sliderValue, setSliderValue] = useState<any>()
 
   const [silderData, setSliderData] = React.useState(0)
-  const handleAfterChange = () => {
-    setSliderData(sliderValue)
+  const handleAfterChange = (value: any) => {
+    setSliderData(value)
   }
 
   React.useEffect(() => {
@@ -100,9 +100,10 @@ const EmployeesInCompany = ({
       </div>
       <BarGraph
         value={silderData}
-        min={selectedRange.unit_for_min}
-        max={selectedRange.unit_for_max}
+        min={selectedRange.min}
+        max={selectedRange.max}
         heading="Team Size"
+        units={selectedRange.unit_for_min}
       />
     </div>
   )

@@ -26,12 +26,14 @@ const SalaryContent = ({ dashData }: any) => {
     )
     const industry = getIndustry.slice(-1)?.[0]?.answer?.[0]
 
-    const getRevenue: any = Object.values(dashData).filter(
-      (value: any) =>
-        value?.answer_type === 'revenue' ||
-        value?.answer_type === 'cLRevenue' ||
-        value?.answer_type === 'Crevenue',
-    )
+    const getRevenue: any =
+      dashData &&
+      Object.values(dashData).filter(
+        (value: any) =>
+          value?.answer_type === 'revenue' ||
+          value?.answer_type === 'cLRevenue' ||
+          value?.answer_type === 'Crevenue',
+      )
     const revenue = getRevenue.slice(-1)?.[0]?.answer?.[0]
 
     const getGrossProfit: any = Object.values(dashData).filter(

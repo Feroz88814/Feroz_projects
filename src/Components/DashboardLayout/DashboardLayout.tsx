@@ -9,7 +9,7 @@ import insightsIcon from '../../../public/images/svg/dashboard/insights.svg'
 import newsIcon from '../../../public/images/svg/dashboard/news.svg'
 import portfolioIcon from '../../../public/images/svg/dashboard/portfolio.svg'
 import jobsIcon from '../../../public/images/svg/dashboard/jobs.svg'
-// import AuthorFig from "../../../../public/images/dashboard/admin-profile.png"
+import accounts from '../../../public/images/svg/dashboard/accounts.svg'
 
 interface DashboardLayoutProps {
   children?: ReactNode
@@ -28,6 +28,7 @@ const dashboardPages = [
   { icon: newsIcon, name: 'News', slug: 'news' },
   { icon: portfolioIcon, name: 'Portfolio', slug: 'portfolio' },
   { icon: jobsIcon, name: 'Jobs', slug: 'jobs' },
+  { icon: accounts, name: 'My Account', slug: 'account' },
 ]
 
 const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
@@ -37,7 +38,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
     user?.first_name + (user?.last_name ? user?.last_name : '') || 'John Doe'
   const authorDesignation = user?.user_type || 'Chief Executive Officer'
   const crole = 'dashboard'
-const profileimg= user?.user_profile
+  const profileimg = user?.user_profile
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const userDetails: any = localStorage.getItem('userDetails')
@@ -49,7 +50,7 @@ const profileimg= user?.user_profile
     authorName,
     authorDesignation,
     crole,
-    profileimg
+    profileimg,
   }
 
   return (

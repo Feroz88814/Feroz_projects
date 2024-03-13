@@ -36,14 +36,16 @@ const ComingSoonScreenSlider = ({
     marks[rcsliderOptions.min] = currencyConverter(rcsliderOptions.min)
     marks[rcsliderOptions.max] = currencyConverter(rcsliderOptions.max)
   }
-  const [sliderValue, setSliderValue] = React.useState<any>()
+  const [sliderValue, setSliderValue] = React.useState<any>(
+    defaultValue || rcsliderOptions.min,
+  )
 
   const handleSliderChange = (value: number | number[]) => {
     setSliderValue(value as [number, number])
   }
-  React.useEffect(() => {
-    setSliderValue(defaultValue)
-  }, [])
+  // React.useEffect(() => {
+  //   setSliderValue(defaultValue)
+  // }, [])
 
   React.useEffect(() => {
     const qutParam = {
@@ -53,7 +55,7 @@ const ComingSoonScreenSlider = ({
       key_attribute: data?.keyAttr,
       sec_data: sliderValue,
     }
-    handleChangeQut && handleChangeQut(qutParam)
+    handleChangeQut(qutParam)
   }, [sliderValue, data])
 
   return (

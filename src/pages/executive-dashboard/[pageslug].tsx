@@ -8,6 +8,7 @@ import Portfolio from '../../Components/DashboardLayout/Portfolio'
 import News from '../../Components/DashboardLayout/News'
 import Dashboard from '../../Components/DashboardLayout/dashboard'
 import Jobs from '../../Components/DashboardLayout/Jobs'
+import MyAccountExecutive from '../../Components/MyAccount/Executive'
 // import { isuserLoggedIn } from '../../Components/Common/Methods'
 
 const DashboardPage = () => {
@@ -20,7 +21,7 @@ const DashboardPage = () => {
     // }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  
+
   const getPageContent = () => {
     switch (pageslug) {
       case 'insights':
@@ -31,6 +32,8 @@ const DashboardPage = () => {
         return <News />
       case 'jobs':
         return <Jobs />
+      case 'account':
+        return <MyAccountExecutive />
       default:
         return <Dashboard />
     }
