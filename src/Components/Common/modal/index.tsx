@@ -16,7 +16,7 @@ const CustomModal: React.FC<CustomModalProps> = ({ isOpen, closeModal, content, 
   return (
     <Modal className={dynamicClass} show={isOpen} onHide={closeModal} size={size} centered>
         <Modal.Title className={styles['act-modal-overide-title']}>{title}</Modal.Title>
-      <Modal.Body>{content}</Modal.Body>
+      <Modal.Body className='p-0'>{content}</Modal.Body>
     </Modal>
   );
 };

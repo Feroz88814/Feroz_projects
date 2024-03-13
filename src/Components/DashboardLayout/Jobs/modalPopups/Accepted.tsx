@@ -3,30 +3,69 @@ import styles from './modalpops.module.scss'
 import Image from 'next/image'
 import bellIcon from '../../../../../public/images/svg/dashboard/jobs/bell.svg'
 
-
 interface AcceptedProps {
-    onCloseModal: () => void;
-  }
-  
+  onCloseModal: () => void
+  onSureClick: () => void
+  type: 'Accept' | 'Decline'
+}
 
-  const Accepted: React.FC<AcceptedProps> = ({ onCloseModal }) => {
-    const handleLaterClick = () => {
-        onCloseModal();
-      };
-    
+const Accepted: React.FC<AcceptedProps> = ({ onCloseModal, onSureClick, type }) => {
+  const handleLaterClick = () => {
+    onCloseModal()
+  }
+
+  const handleSureClick = () => {
+    if (type === 'Accept') {
+      onSureClick(); // Call the onSureClick prop
+    } else if (type === 'Decline') {
+      onSureClick();
+    }
+
+    onCloseModal();
+  };
+
+  const getContent = () => {
+    if (type === 'Accept') {
+      return (
+        <>
+          <h4 className="fs-18 fw-semibold mt-4 pt-2">
+            We’ll notify Tesla that you’ve accepted the offer!
+          </h4>
+        </>
+      )
+    } else if (type === 'Decline') {
+      return (
+        <>
+          <h4 className="fs-18 fw-semibold mt-4 pt-2">
+            We’ll notify Tesla that you’ve accepted the offer!123
+          </h4>
+        </>
+      )
+    }
+    return null
+  }
+
   return (
     <div className={`${styles['act-modal-bodycnt']} text-center`}>
       <Image src={bellIcon} alt="bell icon" />
-      <h4 className="fs-18 fw-semibold mt-4 pt-2">
-        We’ll notify Tesla that you’ve accepted the offer!
-      </h4>
+      {getContent()}
       <p className={`${styles['act-modal-bodycnt__des']} fs-12 mx-auto`}>
         Kindly complete the feedback form to aid our continuous improvement
         efforts.
       </p>
-      <div className={`${styles['act-modal-btncontainer']} mt-4`}>
-        <button className={`act-btn act-border-pri-info ${styles['']}`} onClick={handleLaterClick}>Later</button>
-        <button className='act-btn act-btn-primary'>Sure</button>
+      <div className={`${styles['act-modal-btncontainer']} mt-4 mb-2`}>
+        <button
+          className={`act-btn act-border-pri-info ${styles['act-modal-btn']}`}
+          onClick={handleLaterClick}
+        >
+          Later
+        </button>
+        <button
+          className={`act-btn act-btn-primary ${styles['act-modal-btn']}`}
+          onClick={handleSureClick}
+        >
+          Sure
+        </button>
       </div>
     </div>
   )

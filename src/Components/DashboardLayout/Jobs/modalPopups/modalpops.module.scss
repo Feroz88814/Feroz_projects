@@ -16,4 +16,9 @@
     display: flex;
     justify-content: center;
     gap: 18px;
+
+    .act-modal-btn {
+        padding-block: .8rem !important;
+        padding-inline: 1.5rem !important;
+    }
 }

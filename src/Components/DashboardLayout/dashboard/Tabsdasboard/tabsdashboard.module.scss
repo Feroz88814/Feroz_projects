@@ -1,7 +1,12 @@
+@import "../../../../styles/0-base/functions";
+@import "../../../../styles/utilities/text";
+
 .act-tabs-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 440px) 1fr;
-    gap: 25px;
+    @include respond(small) {
+        display: grid;
+        grid-template-columns: minmax(0, 440px) 1fr;
+        gap: 25px;
+    }
 }
 
 .act-cardtab {

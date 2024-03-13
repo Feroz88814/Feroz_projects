@@ -30,12 +30,17 @@
 }
 
 .act-dashboard-heading {
-    font-size: rem(28px);
+    font-size: rem(24px);
     line-height: 140%;
     letter-spacing: var(--spacing1);
     color: var(--primary-blue-700);
     display: flex;
     gap: rem(10px);
+    text-transform: capitalize;
+    @include respond(small) {
+        font-size: rem(28px);
+        line-height: 140%;
+    }
 }
 
 .act-btnContainer {

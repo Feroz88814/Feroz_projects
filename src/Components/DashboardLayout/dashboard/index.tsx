@@ -9,6 +9,7 @@ import downloadIcon from '../../../../public/images/svg/dashboard/download.svg'
 import plusIcon from '../../../../public/images/svg/dashboard/plus.svg'
 import TabsDasboard from './Tabsdasboard'
 import { getDashboarddata, getLoggedInUser } from '../../../pages/api/dashboard'
+import { useWindowSize } from '../../Common/Methods'
 
 const Dashboard = () => {
   const [dashData, setDashdata] = useState()
@@ -24,13 +25,19 @@ const Dashboard = () => {
       setName(JSON.parse(loggedInuser).first_name)
     }
   }, [])
+
+  const { width } = useWindowSize();
+
+  const desktopWidthThreshold = 768;
+  const isDesktop = width >= desktopWidthThreshold;
+
   return (
     <div>
       <DashboardLayout>
         {/* main head */}
         <div className={`${styles['act-dashboard-head']} py-md-2 mt-3 mt-md-3`}>
           <HeadingComponent title={`${name} 's Dashboard`} />
-          <div className="act-btnContainer">
+          {isDesktop && ( <div className="act-btnContainer">
             <Link
               className="act-btn act-border act-border-gray act-flexVr d-flex gap-2"
               href={''}
@@ -44,8 +51,13 @@ const Dashboard = () => {
             >
               <span>Update My Profile </span>
               <Image src={plusIcon} alt="download icon" />
+<<<<<<< Updated upstream
             </Link>
           </div>
+=======
+            </Button>
+          </div>)}
+>>>>>>> Stashed changes
         </div>
         {dashData && <TabsDasboard data={dashData} />}
       </DashboardLayout>

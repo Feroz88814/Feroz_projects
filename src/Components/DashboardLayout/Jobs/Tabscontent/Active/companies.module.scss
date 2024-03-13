@@ -1,6 +1,7 @@
 @import '../../../../../styles/0-base/functions';
 @import '../../../../../styles/utilities/text';
 
+
 .act-cardlg {
     &__header {
         padding-inline: 1.5rem;
@@ -34,5 +35,17 @@
 }
 
 .act-modaloveride-btn {
-    padding-block: .8rem !important;
+    padding-block: .7rem !important;
+}
+
+
+.act-accepted-sucess {
+    background: rgba($color: #00CF00, $alpha: .3);
+    color: #013901;
+    border: 1px solid var(--sucesss);
+}
+
+.act-decline {
+  background-color:rgba($color: #ff5b5a , $alpha: .3);
+  color: var(--darkred) !important;
 }

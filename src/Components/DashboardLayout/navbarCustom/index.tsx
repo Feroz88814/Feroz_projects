@@ -6,6 +6,7 @@ import NavbarLogo from '../../../../public/images/svg/mobile-logo.svg'
 import Link from 'next/link'
 import AuthorFig2 from '../../../../public/images/dashboard/profile_img.png'
 import { NavbarCustomProps } from '../DashboardLayout'
+import { useWindowSize } from '../../Common/Methods'
 
 const NavbarCustom: React.FC<NavbarCustomProps> = ({
   authorName,
@@ -13,6 +14,11 @@ const NavbarCustom: React.FC<NavbarCustomProps> = ({
   crole,
   profileimg,
 }) => {
+  const { width } = useWindowSize();
+  
+  const desktopWidthThreshold = 768;
+  const isDesktop = width >= desktopWidthThreshold;
+
   return (
     <header className={`${styles.headersticky} act-sideexpand`}>
       <div className={`${styles['act-navbarcustom']}`}>
@@ -23,13 +29,13 @@ const NavbarCustom: React.FC<NavbarCustomProps> = ({
               width={185}
               src={NavbarLogo}
               alt="Logo"
-              className={styles.logo}
+              className={`${styles['act-logo']}`}
             />
           </Link>
         </div>
         <div className={`${styles['act-navbarcustom__right']}`}>
           {crole === 'dashboard' && (
-            <Link className="act-link act-link--info fs-16" href={''}>
+            <Link className={`${styles['act-navlink']} act-link act-link--info fs-16`} href={''}>
               Update Job Preferences
             </Link>
           )}
@@ -42,12 +48,12 @@ const NavbarCustom: React.FC<NavbarCustomProps> = ({
               alt=""
               priority
             />
-            <div>
+            {isDesktop && (<div className={`${styles['act-auther-cnt']}`}>
               <h6 className="fs-16 mb-0">{authorName}</h6>
               <span className={`fs-12 txt-blue-50 ${styles.authorDesignation}`}>
                 {authorDesignation}
               </span>
-            </div>
+            </div> )}
           </div>
         </div>
       </div>

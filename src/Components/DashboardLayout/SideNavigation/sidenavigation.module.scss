@@ -1,17 +1,25 @@
 @import '../../../styles/0-base/functions';
+@import '../../../styles/utilities/text';
 
 // $bg-gradient-info: linear-gradient(88deg, #214B9C 100%, #214B9C 100%);
 
 .act-leftside-menu {
   position: fixed;
-  top: 0;
   bottom: 0;
   left: 0;
-  width: var(--leftbar-width-sm);
-  min-width: var(--leftbar-width-sm);
   background-color: var(--primary-blue-700);
   z-index: 100;
   transition: all 0.25s ease-in-out;
+
+  @include respond(mobile) {
+    right: 0;
+  }
+
+  @include respond(small) {
+    width: var(--leftbar-width-sm);
+    min-width: var(--leftbar-width-sm);
+    top: 0;
+  }
 }
 
 .act-leftside-back {
@@ -28,13 +36,26 @@
 
 .sidemenu_list {
   display: flex;
-  flex-direction: column;
-  gap: rem(15px);
-  padding-inline: 1rem !important;
+  padding-inline: .65rem !important;
   text-align: center;
+
+  @include respond(mobile) {
+    justify-content: space-between;
+  }
+  @include respond(small) {
+    gap: rem(15px);
+    flex-direction: column;
+  }
+
   &__item {
     padding-block: 0.5rem !important;
+    @include respond(mobile) {
+      width: 20%;
+    }
     &.active {
+      @include respond(mobile) {
+        font-weight: 600;
+      }
       .sidemenulink {
         transition: all 0.25s ease-in-out;
         background: var(--bg-gradient-info);
@@ -45,24 +66,49 @@
 }
 
 .sidemenulink {
-  display: inline-flex;
-  align-items: center;
-  padding: 1.2rem 1.25rem;
   border-radius: var(--bs-brrd-8);
-  gap: rem(10px);
+  gap: rem(5px);
   width: 100%;
   color: var(--white);
   text-decoration: none;
   transition: none;
   white-space: nowrap;
   cursor: pointer;
+  padding: .8rem .2rem;
+  
+  @include respond(mobile) {
+    gap: rem(10px);
+    display: flex;
+    flex-direction: column;
+  }
+  
+  @include respond(small) {
+    padding: 1.2rem 1.25rem;
+    display: inline-flex;
+    align-items: center;
+  }
 
   & > span {
-    display: inline-block;
-    visibility: hidden;
+    display: block;
     letter-spacing: var(--spacing1);
     line-height: rem(25px) !important;
+
+    @include respond(mobile) {
+      font-size: rem(12px) !important;
+      line-height: rem(16px) !important;
+    }
+
+    @include respond(small) {
+      visibility: hidden;
+      display: inline-block;
+    }
   }
+  & > img {
+    @include respond(mobile) {
+      margin: 0 auto;
+    }
+  }
+
 }
 
 .act-logout {

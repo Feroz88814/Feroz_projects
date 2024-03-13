@@ -1,0 +1,10 @@
+@import '../../../../styles/0-base/functions';
+@import '../../../../styles/utilities/text';
+
+.act-feedback-wraper {
+    height: 100vh;
+    display: grid;
+    padding-block: 3rem;
+    padding-inline: var(--space-inline);
+    grid-template-columns: minmax(0, 420px) 1fr;
+}

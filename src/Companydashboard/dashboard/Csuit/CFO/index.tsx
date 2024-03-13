@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 // import Button from 'react-bootstrap/Button'
+import { useRouter } from 'next/router'
 import Image from 'next/image'
 import DashboardLayout from '../../../../Companydashboard'
 import HeadingComponent from '../../../Common/Title'
@@ -10,19 +11,16 @@ import settingsIcon from '../../../../../public/images/svg/dashboard/settings.sv
 import TabsDasboard from './Tabsdasboard'
 import TermsModal from '../../../../Companydashboard/Common/Termsmodal'
 // import CompleteSearch from '../../../../pages/companieslite/completesearch'
-import { useRouter } from 'next/router'
 
 import Modal from './Preferences/modal'
 
 const Dashboard = () => {
 
   const [show, setShow] = useState(false);
-  // const handleShow = () => setShow(true);
-  const handleClose = () => setShow(false);
   
-  const handleShow = () => {
-    // Your code to handle showing preferences
-  };
+  const handleShow = () => setShow(true);
+  const handleClose = () => setShow(false);
+
 
   const router = useRouter()
 
@@ -67,8 +65,9 @@ const Dashboard = () => {
     setSelectedRadioOption(selectedOption)
     setShowCloseSearchModal(false)
     console.log('Selected Radio Option:', selectedRadioOption)
-    router.push('/companieslite/feedback')
+    // router.push('/companieslite/feedback')
   }
+
   const handleRadioChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSelectedRadioOption(event.target.id)
   }
