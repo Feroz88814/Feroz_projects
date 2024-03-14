@@ -12,21 +12,21 @@ am4core.useTheme(am4themes_animated)
 
 function AnimatedGaugeChart({ dataSet, containerId }: any) {
   const [hand, setHand] = useState<any>(null)
-   const [isDesktop, setIsDesktop] = useState(true)
+  //  const [isDesktop, setIsDesktop] = useState(true)
 
-  useEffect(() => {
-    const handleResize = () => {
-      setIsDesktop(window.innerWidth >= 767)
-    }
+  // useEffect(() => {
+  //   const handleResize = () => {
+  //     setIsDesktop(window.innerWidth >= 767)
+  //   }
 
-    // Initial check
-    handleResize()
+  //   // Initial check
+  //   handleResize()
 
-    window.addEventListener('resize', handleResize)
-    return () => {
-      window.removeEventListener('resize', handleResize)
-    }
-  }, [])
+  //   window.addEventListener('resize', handleResize)
+  //   return () => {
+  //     window.removeEventListener('resize', handleResize)
+  //   }
+  // }, [])
 
   useEffect(() => {
     let chart: any = am4core.create(containerId, am4charts.GaugeChart)
@@ -41,7 +41,7 @@ function AnimatedGaugeChart({ dataSet, containerId }: any) {
     axis.renderer.inside = true
 
     axis.renderer.radius = am4core.percent(92)
-    if (isDesktop) {
+    if (window.innerWidth >= 767) {
       axis.renderer.innerRadius = 107
     }
     else {
@@ -71,7 +71,7 @@ function AnimatedGaugeChart({ dataSet, containerId }: any) {
     )
     axis2.min = 0
     axis2.max = 100
-    if (isDesktop) {
+    if (window.innerWidth >= 767) {
       axis2.renderer.innerRadius = 150}
     else {
       axis2.renderer.innerRadius = 115
@@ -129,7 +129,7 @@ function AnimatedGaugeChart({ dataSet, containerId }: any) {
     label0.horizontalCenter = 'right'
     label0.verticalCenter = 'middle'
     label0.text = 'Bottom'
-    if (isDesktop) {
+    if (window.innerWidth >= 767) {
     label0.fontSize = 18
     }else {
       label0.fontSize = 14 
@@ -144,13 +144,13 @@ function AnimatedGaugeChart({ dataSet, containerId }: any) {
 
     var label1 = chart.radarContainer.createChild(am4core.Label)
     label1.isMeasured = false
-    if (isDesktop) {label1.y = -175} else {
+    if (window.innerWidth >= 767) {label1.y = -175} else {
       label1.y = -135
     }
     label1.horizontalCenter = 'middle'
     label1.verticalCenter = 'top'
     label1.text = 'Median'
-    if (isDesktop) {
+    if (window.innerWidth >= 767) {
     label1.fontSize = 18
   }else {
       label1.fontSize = 14
@@ -162,7 +162,7 @@ function AnimatedGaugeChart({ dataSet, containerId }: any) {
     label2.horizontalCenter = 'left'
     label2.verticalCenter = 'middle'
     label2.text = 'Top'
-    if (isDesktop) {
+    if (window.innerWidth >= 767) {
     label2.fontSize = 18
     }else {
       label2.fontSize = 14
@@ -171,7 +171,7 @@ function AnimatedGaugeChart({ dataSet, containerId }: any) {
     label2.x = 0 // Set initial position
 
     
-    if (isDesktop) {
+    if (window.innerWidth >= 767) {
         const translateXValue = 125
         label2.animate(
           { property: 'x', to: translateXValue },
