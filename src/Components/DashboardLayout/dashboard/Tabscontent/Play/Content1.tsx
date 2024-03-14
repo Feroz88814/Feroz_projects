@@ -31,7 +31,9 @@ const Content1 = ({ chartData }: any) => {
       </div>
 
       {/* Tabs content */}
-      <div className={`${styles['act-tchart-maincontent']} mx-auto py-md-4`}>
+      <div
+        className={`${styles['act-tchart-maincontent']} act-panelcard-highlight mx-auto py-md-4`}
+      >
         {activeTab === 0 && (
           <>
             <HeadingComponent

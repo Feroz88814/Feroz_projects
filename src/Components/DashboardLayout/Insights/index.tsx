@@ -29,7 +29,7 @@ const Insights = () => {
             <Image src={downloadIcon} alt="download icon" />
           </button>
         </div>
-        <CardTabs dashData={dashData} />
+        {dashData && <CardTabs dashData={dashData} />}
       </div>
     </DashboardLayout>
   )

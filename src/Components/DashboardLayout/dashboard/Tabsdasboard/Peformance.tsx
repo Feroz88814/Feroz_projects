@@ -20,16 +20,15 @@ const PeformanceContent = ({ dataset }: any) => {
     (value: any) => value?.answer_type === 'revenueGrowth',
   )
   const revenueValue =
-    revenue_growth.length > 0 ? revenue_growth[0]?.answer[0] + '%' : '-'
-  const profit_growth =
-    companyPerformance.length > 0
-      ? companyPerformance[0]?.answer[0]?.profit_growth + '%'
-      : '-'
+    revenue_growth.length > 0 ? revenue_growth[0]?.answer + '%' : '-'
+  const profit_growth = companyPerformance[0]?.answer?.profit_growth
+    ? companyPerformance[0]?.answer?.profit_growth + '%'
+    : '-'
   const getvalueGrowth: any = Object.values(dataset).filter(
     (value: any) => value?.answer_type === 'tsrGrowth',
   )
   const valueGrowth =
-    getvalueGrowth.length > 0 ? getvalueGrowth[0]?.answer[0] + '%' : ''
+    getvalueGrowth.length > 0 ? getvalueGrowth[0]?.answer + '%' : ''
 
   // Tab components
   const Tab1Content: React.FC = () => (

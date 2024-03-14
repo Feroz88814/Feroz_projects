@@ -17,7 +17,7 @@ const PlayContent = ({ dataset }: any) => {
   )
   const revenue =
     sizeOfRevenue.length > 0
-      ? '$' + currencyConverter(sizeOfRevenue[0]?.answer[0])
+      ? '$' + currencyConverter(sizeOfRevenue[0]?.answer)
       : '-'
   const sizeOfEmp: any = Object.values(dataset).filter(
     (value: any) =>
@@ -26,7 +26,7 @@ const PlayContent = ({ dataset }: any) => {
       value?.answer_type === 'cEmployees',
   )
   const emp =
-    sizeOfEmp.length > 0 ? currencyConverter(sizeOfEmp[0]?.answer[0]) : '-'
+    sizeOfEmp.length > 0 ? currencyConverter(sizeOfEmp[0]?.answer) : '-'
   const timeOfRole: any = Object.values(dataset).filter(
     (value: any) =>
       value?.answer_type === 'noofyears' ||
@@ -35,7 +35,7 @@ const PlayContent = ({ dataset }: any) => {
   )
   const role =
     timeOfRole.length > 0
-      ? currencyConverter(timeOfRole[0]?.answer[0]) + 'Yrs'
+      ? currencyConverter(timeOfRole[0]?.answer) + 'Yrs'
       : '-'
   const tabsData = [
     {

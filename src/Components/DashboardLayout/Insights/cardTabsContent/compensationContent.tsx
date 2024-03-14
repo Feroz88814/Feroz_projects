@@ -22,7 +22,9 @@ const CompensationContent = ({ dashData }: any) => {
       value?.answer_type === 'cIndustry' ||
       value?.answer_type === 'cLIndustry',
   )
-  const industry = getIndustry.slice(-1)?.[0]?.answer?.[0]
+  const industryValue = getIndustry.slice(-1)?.[0]?.answer
+  const industry =
+    typeof industryValue === 'object' ? industryValue[0] : industryValue
 
   const getRevenue: any = Object.values(dashData).filter(
     (value: any) =>
@@ -30,22 +32,25 @@ const CompensationContent = ({ dashData }: any) => {
       value?.answer_type === 'cLRevenue' ||
       value?.answer_type === 'Crevenue',
   )
-  const revenue = getRevenue.slice(-1)?.[0]?.answer?.[0]
+  const revenueVal = getRevenue.slice(-1)?.[0]?.answer
+  const revenue = typeof revenueVal === 'object' ? revenueVal[0] : revenueVal
 
   const getSalary: any = Object.values(dashData).filter(
     (value: any) => value?.answer_type === 'annualbasesalary',
   )
-  const salary = getSalary.slice(-1)?.[0]?.answer?.[0]
+  const salaryVal = getSalary.slice(-1)?.[0]?.answer
+  const salary = typeof salaryVal === 'object' ? salaryVal[0] : salaryVal
 
   const getBonus: any = Object.values(dashData).filter(
     (value: any) => value?.answer_type === 'targetBonus',
   )
-  const bonusVal = getBonus.slice(-1)?.[0].answer?.[0]
+  const bonusVals = getBonus.slice(-1)?.[0]?.answer
+  const bonusVal = typeof bonusVals === 'object' ? bonusVals[0] : bonusVals
 
   const getAnualStockGrant: any = Object.values(dashData).filter(
     (value: any) => value?.answer_type === 'annualStockGrant',
   )
-  const annualStock = getAnualStockGrant.slice(-1)?.answer?.[0]
+  const annualStock = getAnualStockGrant.slice(-1)?.answer
   //Total Comp
   const data: any = dashData
   let total: number = 0
@@ -81,8 +86,8 @@ const CompensationContent = ({ dashData }: any) => {
         industry: industry,
         revenue: revenue,
         designation: userType,
-        salary: salary,
-        total_comp: 1,
+        salary: salary || 0,
+        total_comp: totalComp || 0,
       }
       getBaseSalToTotSalRatio(reqBody)
         .then((res: any) => {
@@ -93,9 +98,9 @@ const CompensationContent = ({ dashData }: any) => {
       const getBonusreq = {
         industry: industry,
         revenue: revenue,
-        CashBonusVal: bonusVal,
+        CashBonusVal: bonusVal || 0,
         designation: userType,
-        total_comp: totalComp,
+        total_comp: totalComp || 0,
       }
       getBonusToTotSalRatio(getBonusreq)
         .then((res: any) => {
@@ -108,7 +113,7 @@ const CompensationContent = ({ dashData }: any) => {
         revenue: revenue,
         AnnualStockGrandVal: annualStock || 0,
         designation: userType,
-        total_comp: totalComp,
+        total_comp: totalComp || 0,
       }
       getAnualStockGrant2TotSalRatio(getStockreq)
         .then((res: any) => {
@@ -117,25 +122,27 @@ const CompensationContent = ({ dashData }: any) => {
         .catch((err: any) => console.log(err))
     }
   }, [])
-  console.log(baseSalary, 'baseSalary')
   const panelCardData = [
     {
       title: 'Base/Total Compensation',
       number: 4.5,
       value: baseSalary,
       containerId: 'chartCompen1',
+      highlight: 'yes',
     },
     {
       title: 'Bonus/Total Compensation',
       number: 8.2,
       value: cashBonus,
       containerId: 'chartCompen2',
+      highlight: 'yes',
     },
     {
       title: 'Stock/Total Compensations',
       number: 8.2,
       value: stockBonus,
       containerId: 'chartCompen3',
+      highlight: 'yes',
     },
   ]
   return (
@@ -152,6 +159,7 @@ const CompensationContent = ({ dashData }: any) => {
             number={card.number}
             value={card.value}
             containerId={card.containerId}
+            highlight={card.highlight}
           />
         ))}
       </div>

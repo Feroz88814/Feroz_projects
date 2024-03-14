@@ -57,7 +57,9 @@ export const useWindowSize = (): WindowSize => {
 }
 
 export const currencyConverter = (number: any) => {
-  if (number >= 1000000) {
+  if (number >= 1000000000) {
+    return (number / 1000000000).toFixed() + 'B'
+  } else if (number >= 1000000) {
     return (number / 1000000).toFixed() + 'M'
   } else if (number >= 1000) {
     return (number / 1000).toFixed() + 'k'

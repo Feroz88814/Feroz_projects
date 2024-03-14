@@ -1,9 +1,12 @@
 .act-panel {
-    padding-inline: 2.4rem;
-    padding-block: 2rem;
-    background: var(--white);
-    border-radius: var(--bs-brrd-8);
-    &--shadow {
-        box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.1);
-    }
+  padding-inline: 2.4rem;
+  padding-block: 2rem;
+  background: var(--white);
+  border-radius: var(--bs-brrd-8);
+  &--shadow {
+    box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.1);
+  }
+}
+.act-panelcard-highlight {
+  border: 2px solid lightgreen;
 }
