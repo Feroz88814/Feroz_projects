@@ -7,7 +7,7 @@
         grid-template-columns: minmax(0, 440px) 1fr;
         gap: 25px;
     }
-}
+}   
 
 .act-cardtab {
     &-list {
@@ -26,15 +26,22 @@
 
 .act-buttonTabs-container {
     display: flex;
-    gap: 15px;
+    gap: 12px;
+    @include respond(small) {
+        gap: 15px;
+    }
 } 
 
 .act-btntab-item {
     display: flex;
     align-items: center;
     gap: 6px;
-    padding-inline: 1rem;
-    padding-block: .45rem !important;
+    padding-inline: .6rem;
+    padding-block: .6rem !important;
+    @include respond(small) {
+        padding-block: .45rem !important;
+        padding-inline: 1rem;
+    }
 }
 
 .act-flex-inline {
@@ -49,7 +56,10 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 60px;
+    gap: 30px;
+    @include respond(small) {
+        gap: 60px;
+    }
 }
 
 .act-barchart-wrap {

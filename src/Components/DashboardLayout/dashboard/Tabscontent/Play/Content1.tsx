@@ -21,7 +21,7 @@ const Content1 = ({ chartData }: any) => {
   const chartValue = parseInt(chartData?.[0]?.sec_data)
   return (
     <div>
-      <div className={`${styles['act-flex-inline']} mb-md-4`}>
+      <div className={`${styles['act-flex-inline']} mb-4`}>
         <HeadingComponent title="Size by Revenue" subTitle={true} />
         <CustomTabs
           tabsData={tabsData}
