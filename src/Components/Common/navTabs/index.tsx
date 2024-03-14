@@ -23,7 +23,7 @@ const MyTabsComponent: React.FC<MyTabsComponentProps> = ({ tabs, dataset }) => {
 
   return (
     <Tabs
-      className={`${styles.navTabs} act-nav-tablines`}
+      className={`${styles.navTabs} act-nav-tablines `}
       activeKey={activeKey}
       onSelect={handleTabSelect}
     >

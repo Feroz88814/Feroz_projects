@@ -67,7 +67,7 @@ const Executive = () => {
             </>
           )}
         </div>
-        {currentStep === 4 && <PageContent4 data={data[0]} />}
+        {currentStep === 4 && <PageContent4 />}
         {currentStep !== 4 && (
           <div className={` d-flex justify-content-around gap-3 p-4`}>
             <div className={`${styles['squareBox']} border`}>

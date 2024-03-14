@@ -36,13 +36,13 @@ const RolesList = () => {
         {/* main head */}
         <div className={`${styles['act-list-head']} px-5`}>
           <div className={styles['act-dashboard-content']}>
-            <HeadingComponent title="Current Search" />
+            <HeadingComponent title="Current Searches" />
           </div>
 
           <div className="btn-drop-down d-flex gap-3 ">
             <Link
               className={`${styles['act-btn-history']} act-btn act-border d-flex align-items-center gap-2 act-border-pri-info`}
-              href={''}
+              href="/companieslite/history"
             >
               <Image
                 src={historyIcon}
@@ -60,15 +60,15 @@ const RolesList = () => {
           </div>
         </div>
 
-        <div className={`d-flex flex-wrap justify-content-around  p-4 gap-3`}>
+        <div className={`d-flex flex-wrap justify-content-around p-5 gap-3`}>
           {ViewsearchLists.map((item) => (
             <div
               key={item.id}
-              className={`${styles['view-search-item']} fs-20 fw-semibold position-relative mb-2`}
+              className={`${styles['view-search-item']} fs-20 fw-semibold d-flex justify-content-between mb-2`}
             >
               {item.label}
               <div
-                className={`${styles['view-list']} position-absolute fs-18`}
+                className={`${styles['view-list']} fs-18`}
                 onClick={() => onViewListClick(item.value)}
               >
                 View List

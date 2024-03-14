@@ -1,6 +1,7 @@
 import React from 'react'
-import styles from '../modal.module.scss'
-
+import styles from '../ModalContent/modal.module.scss'
+import EditIcon from '../../../../../../../public/images/svg/EditIcon.svg'
+import Image from 'next/image'
 function CurrentPreferences() {
   const preferencesData = [
     {
@@ -38,9 +39,10 @@ function CurrentPreferences() {
           <div className="d-flex justify-content-between mb-4">
             <p className="fs-18 fw-medium txt-blue-70">{section.title}</p>
             <button
-              className={`${styles.btn_edit} fs-16 fw-medium txt-blue-50 border-0`}
+              className={`${styles.btn_edit} fs-16 fw-medium txt-blue-50 border-0 d-flex gap-2`}
             >
               {section.buttonText}{' '}
+              <Image src={EditIcon} alt="" className="mt-1" />
             </button>
           </div>
           <div className="d-flex flex-wrap">

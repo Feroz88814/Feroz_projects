@@ -3,7 +3,6 @@ import Modal from 'react-bootstrap/Modal'
 import Image from 'next/image'
 import PropTypes from 'prop-types'
 import styles from '../../../Companydashboard/dashboard/dashboard.module.scss'
-import Link from 'next/link'
 import { Form } from 'react-bootstrap'
 
 interface TermsModalProps {
@@ -71,7 +70,7 @@ const TermsModal: React.FC<TermsModalProps> = ({
       return
     }
 
-    onClose('')
+    onClose(selectedRadioOption)
   }
   return (
     <Modal
@@ -114,9 +113,12 @@ const TermsModal: React.FC<TermsModalProps> = ({
 
       <Modal.Footer className={`${styles['footer-content']} gap-4`}>
         {showCloseSearchButton && (
-          <Link className="act-btn act-border-pri-info px-5" href="#">
-            <span onClick={() => onClose('')}>Cancel</span>
-          </Link>
+          <button
+            className="act-btn act-border-pri-info px-5"
+            onClick={() => onClose('')}
+          >
+            Cancel
+          </button>
         )}
         <button
           className={`act-btn act-btn-primary fs-16 mt-0 px-5`}

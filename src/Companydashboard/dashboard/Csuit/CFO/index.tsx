@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 // import Button from 'react-bootstrap/Button'
-import { useRouter } from 'next/router'
 import Image from 'next/image'
 import DashboardLayout from '../../../../Companydashboard'
 import HeadingComponent from '../../../Common/Title'
@@ -11,17 +10,13 @@ import settingsIcon from '../../../../../public/images/svg/dashboard/settings.sv
 import TabsDasboard from './Tabsdasboard'
 import TermsModal from '../../../../Companydashboard/Common/Termsmodal'
 // import CompleteSearch from '../../../../pages/companieslite/completesearch'
-
-import Modal from './Preferences/modal'
+import { useRouter } from 'next/router'
+import Modal from './Preferences/ModalContent'
 
 const Dashboard = () => {
-
-  const [show, setShow] = useState(false);
-  
-  const handleShow = () => setShow(true);
-  const handleClose = () => setShow(false);
-
-
+  const [show, setShow] = useState(false)
+  const handleShow = () => setShow(true)
+  const handleClose = () => setShow(false)
   const router = useRouter()
 
   const [activeKey, setActiveKey] = useState<string>('')
@@ -65,9 +60,8 @@ const Dashboard = () => {
     setSelectedRadioOption(selectedOption)
     setShowCloseSearchModal(false)
     console.log('Selected Radio Option:', selectedRadioOption)
-    // router.push('/companieslite/feedback')
+    router.push('/companieslite/feedback')
   }
-
   const handleRadioChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSelectedRadioOption(event.target.id)
   }
@@ -106,22 +100,25 @@ const Dashboard = () => {
                   ? 'act-btn act-border act-border-gray p-2'
                   : 'act-btn act-border act-border-gray'
               }
-              href={''}
+              href={`/companieslite/officers/${croles}`}
             >
               <Image src={filterIcon} alt="download icon" />
               <span>Filter</span>
             </Link>
             {!isCloseSearchVisible && (
-              <button className="act-btn act-border act-border-gray"  onClick={handleShow}>
+              <Link
+                className="act-btn act-border act-border-gray"
+                href={`/companieslite/officers/${croles}`}
+                onClick={handleShow}
+              >
                 <Image src={settingsIcon} alt="download icon" />
                 <span>Preferences</span>
-              </button>
+              </Link>
             )}
           </div>
         </div>
         <TabsDasboard onTabChange={handleTabChange} />
       </DashboardLayout>
-      <Modal show={show} handleClose={handleClose}/>
 
       {showCloseSearchModal && (
         <TermsModal
@@ -137,9 +134,10 @@ const Dashboard = () => {
           handleRadioChange={handleRadioChange}
         />
       )}
+
+      {show && <Modal show={show} handleClose={handleClose} />}
     </div>
   )
 }
-
 
 export default Dashboard

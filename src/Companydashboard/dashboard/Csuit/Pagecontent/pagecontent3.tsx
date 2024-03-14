@@ -63,7 +63,7 @@ const PageContent2 = (props: any) => {
               <p
                 className={`${styles['slide-range-1']} m-2  mt-4 fs-16 fw-medium`}
               >
-                1.&nbsp;&nbsp;Minimum years of work experience at a VP level
+                1.Minimum years of work experience at a VP level
               </p>
               <div className="orm-floating form-group act-bgtransparent my-5 me-xl-8 pe-xl-8">
                 <RangeSlider
@@ -81,13 +81,7 @@ const PageContent2 = (props: any) => {
                     {selectedRange.max} {selectedRange.unit_for_max}
                   </span>
                 </div>
-                <p
-                  className="fs-14 mt-3"
-                  style={{
-                    fontStyle: 'italic',
-                    color: 'rgba(50, 50, 50, 0.75)',
-                  }}
-                >
+                <p className="fs-14 mt-3 fst-italic text-light-emphasis">
                   Slide to change value
                 </p>
               </div>
@@ -96,7 +90,7 @@ const PageContent2 = (props: any) => {
               <p
                 className={`${styles['slide-range-1']} m-2  mt-4 fs-16 fw-medium`}
               >
-                2.&nbsp;&nbsp;Minimum years of work experience as a CFO
+                2.Minimum years of work experience as a CFO
               </p>
               <div className="orm-floating form-group act-bgtransparent my-5 me-xl-8 pe-xl-8">
                 <RangeSlider
@@ -129,8 +123,8 @@ const PageContent2 = (props: any) => {
               <p
                 className={`${styles['slide-range-1']} m-2 mt-4 fs-16 fw-medium`}
               >
-                3.&nbsp;&nbsp;Minimum years of work experience as a CFO in a
-                public <br /> company
+                3.Minimum years of work experience as a CFO in a public <br />
+                company
               </p>
               <div className="orm-floating form-group act-bgtransparent my-5 me-xl-8 pe-xl-8">
                 <RangeSlider
@@ -163,7 +157,7 @@ const PageContent2 = (props: any) => {
               <p
                 className={`${styles['slide-range-1']} m-2  mt-4 fs-16 fw-medium`}
               >
-                4.&nbsp;Total Compensation Range
+                4.Total Compensation Range
               </p>
               <div className={`d-flex justify-content-around`}>
                 <div

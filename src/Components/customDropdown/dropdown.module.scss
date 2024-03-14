@@ -1,11 +1,8 @@
-@import "../../styles/0-base/functions";
+@import '../../styles/0-base/functions';
 
 .floating-label-select {
   position: relative;
   margin-bottom: 20px;
-  .label {
-  
-  }
 
   input {
     margin-top: 10px;
