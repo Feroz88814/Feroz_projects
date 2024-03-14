@@ -6,6 +6,7 @@ import StepComponent from '../Onboarding/Common/StepComponent'
 import axios from 'axios'
 import { base_url_app } from '../pages/api/base'
 import { useRouter } from 'next/router'
+import { showToast } from './Common/Methods'
 
 const ConfirmPassword = ({ token }: any) => {
   const validationSchema = Yup.object({
@@ -27,13 +28,14 @@ const ConfirmPassword = ({ token }: any) => {
       .post(base_url_app + '/token/reset-password', data, {
         headers: { Authorization: `Bearer ${token}` },
       })
-      .then(() => {
+      .then((res) => {
         setLoading(false)
-        setPaswordChanged(true)
+        if (res.data.success) setPaswordChanged(true)
+        else showToast(res.data.message)
       })
       .catch((err) => {
         setLoading(false)
-        alert(err.message)
+        showToast(err.message)
       })
   }
 

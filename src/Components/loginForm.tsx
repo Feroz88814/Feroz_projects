@@ -6,7 +6,7 @@ import StepComponent from '../Onboarding/Common/StepComponent'
 import axios from 'axios'
 import { base_url_app } from '../pages/api/base'
 import { useRouter } from 'next/router'
-import { isuserLoggedIn } from './Common/Methods'
+import { isuserLoggedIn, showToast } from './Common/Methods'
 
 const LoginForm = () => {
   const validationSchema = Yup.object({
@@ -38,7 +38,7 @@ const LoginForm = () => {
             JSON.stringify(res.data.userdetails[0]),
           )
           router.push('/executive-dashboard/dashboard')
-        } else alert('something went wrong')
+        } else showToast(res.data.message)
       })
       .catch((err) => {
         setLoading(false)
@@ -47,7 +47,7 @@ const LoginForm = () => {
   }
 
   const handleClick = () => {
-    router.push('/login/forgot-password') // Navigate to another page
+    router.push('/login/forgot-password') 
   }
 
   return (

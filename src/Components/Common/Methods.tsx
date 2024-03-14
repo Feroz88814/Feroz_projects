@@ -89,3 +89,28 @@ export const convertToNumber = (str: string) => {
 export const calculatePercentages = (values: number, percentage: number) => {
   return (values * percentage) / 100
 }
+
+export const showToast = (message: string, duration = 2000) => {
+  const toast = document.createElement('div')
+  toast.classList.add('toasted')
+  toast.innerText = message
+  document.body.appendChild(toast)
+
+  setTimeout(() => {
+    toast.classList.add('hidden')
+    setTimeout(() => {
+      document.body.removeChild(toast)
+    }, 300)
+  }, duration)
+}
+// const messageElement = document.createElement('span');
+//   messageElement.innerText = message;
+  
+//   const iconElement = document.createElement('span');
+//   iconElement.classList.add('icon');
+//   iconElement.innerHTML = error ? "<img src='error_icon.png' alt='Error'>" : "<img src='success_icon.png' alt='Success'>";
+  
+//   toast.appendChild(iconElement);
+//   toast.appendChild(messageElement);
+  
+//   document.body.appendChild(toast);
