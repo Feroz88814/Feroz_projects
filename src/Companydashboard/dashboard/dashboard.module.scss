@@ -201,3 +201,78 @@
 .history_headings {
   border-radius: 12px;
 }
+
+
+.history-table{
+  padding-top: 40px ;
+
+  .history-table-head{
+    border: var(--bs-border-width) var(--bs-border-style) var(--bs-border-color) !important;
+    border-radius: 12px;
+    padding: 24px 14px;
+    margin-bottom: 24px;
+    p{
+      color: var(--grey-700);
+    }
+  }
+  .history-table-body{
+    padding: 24px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--primary-blue-200);
+    background: #EEF0F9;
+    box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.10);
+    margin-top: 12px;
+    p{
+      color: var(--grey-700);
+      &.accepted{
+        border-radius: 24px;
+        background: #CDF7C3;
+        padding: 8px !important;
+        color: #007D00;
+        max-width: 118px;
+        width: 100%;
+        text-align: center;
+      }
+      &.declined{
+        background: #FFD9D9;
+        color: var(--form-error);
+        border-radius: 24px;
+        padding: 8px !important;
+        max-width: 118px;
+        width: 100%;
+        text-align: center;
+      }
+    }
+  }
+  .col_3{
+    padding: 0 10px;
+    flex: 0 0 auto;
+    width: 15%;
+  }
+  .col_4{
+    padding: 0 10px;
+    flex: 0 0 auto;
+    width: 16%;
+  }
+  .col_5{
+    padding: 0 10px;
+    flex: 0 0 auto;
+    width: 33%;
+  }
+  .col_2{
+    padding: 0 10px;
+    flex: 0 0 auto;
+    width: 13%;
+  }
+  .col_1{
+    padding: 0 10px;
+    flex: 0 0 auto;
+    width: 11%;
+  }
+  
+  .col_6{
+    padding: 0 10px;
+    flex: 0 0 auto;
+    width: 12%;
+  }
+}
