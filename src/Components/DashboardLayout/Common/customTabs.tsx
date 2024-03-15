@@ -9,7 +9,7 @@ import { Nav } from 'react-bootstrap'
 import { useWindowSize } from '../../Common/Methods'
 
 interface TabData {
-  content: ReactNode
+  content?: ReactNode
   title: string
   description?: string
   number?: any

@@ -2,7 +2,7 @@ import React from 'react'
 import DashboardLayout from '../../Companydashboard'
 import HeadingComponent from '../../Companydashboard/Common/Title'
 import styles from '../../Companydashboard/dashboard/dashboard.module.scss'
-import { Dropdown, Table } from 'react-bootstrap'
+import { Dropdown } from 'react-bootstrap'
 
 const data = [
   {
