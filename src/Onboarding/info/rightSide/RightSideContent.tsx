@@ -1,7 +1,8 @@
 import { useRouter } from 'next/router'
 import React, { useEffect, useState } from 'react'
 import styles from '../../Common/Onboarding.module.scss'
-import ProgressBar from '../../Common/ProgressBar'
+//import ProgressBar from '../../Common/ProgressBar'
+import CustomProgressBar from '../../Common/ProgressBar/CustomProgressBar'
 import Step from '../../Common/StepComponent/step'
 import Link from 'next/link'
 import ScreenWithBarGraph from '../ScreenWithBarGraph'
@@ -221,25 +222,43 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
         >
           {currentStep !== 32 && currentStep !== 31 && (
             <>
-              <ProgressBar totalSteps={totalSteps} currentStep={currentStep} />
-              <ul
-                className={`d-flex justify-content-around
-       ${styles.stepper_label}`}
-              >
-                <li className={styles.active}>Company</li>
-                <li className={currentStep > 4 ? styles.active : ''}>
-                  CFO Role
-                </li>
-                <li className={currentStep > 18 ? styles.active : ''}>
-                  Salary
-                </li>
-              </ul>
+              <div className={`${styles.progress_div} row`}>
+                <div className={`${styles.progress_prece} col-6`}>
+                  <CustomProgressBar
+                    totalSteps={4}
+                    currentStep={currentStep < 4 ? currentStep : 4}
+                  />
+                  <div className={`d-flex justify-content-around`}>Company</div>
+                </div>
+                <div className={`${styles.progress_prece} col-6`}>
+                  <CustomProgressBar
+                    totalSteps={19}
+                    currentStep={
+                      currentStep > 4 && currentStep < 19
+                        ? currentStep
+                        : currentStep >= 19
+                          ? 19
+                          : 0
+                    }
+                  />
+                  <div className={`d-flex justify-content-around`}>
+                    CFO Role
+                  </div>
+                </div>
+                <div className={`${styles.progress_prece} col-6`}>
+                  <CustomProgressBar
+                    totalSteps={30}
+                    currentStep={currentStep > 18 ? currentStep : 0}
+                  />
+                  <div className={`d-flex justify-content-around`}>Salary</div>
+                </div>
+              </div>
             </>
           )}
-        <div className={styles.progressBarArrow}>
-          <p>{'>'}</p>
-          <p>{'>'}</p>
-        </div>
+          <div className={styles.progressBarArrow}>
+            <p>{'>'}</p>
+            <p>{'>'}</p>
+          </div>
           <div className={`${styles.act_stepscontainer}`}>
             {currentStep > 0 && currentStep !== 32 && currentStep !== 31 && (
               <div className={styles.act_backBtn} onClick={handlePrevStep}>
@@ -604,7 +623,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                   className="act-btn act-border act-border-pri-info"
                   onClick={handleSkipStep}
                 >
-                  Skip 
+                  Skip
                 </button>
               )}
             </div>
