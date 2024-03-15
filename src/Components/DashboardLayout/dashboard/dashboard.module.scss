@@ -10,7 +10,10 @@
 }
 
 .act-charts-heading {
-    font-size: rem(22px);
-    letter-spacing: var(--spacing1);
+    font-size: rem(14px);
     color: var(--gray-500);
+    @include respond(small) {
+        letter-spacing: var(--spacing1);
+        font-size: rem(22px);
+    }
 }

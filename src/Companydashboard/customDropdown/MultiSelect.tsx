@@ -1,0 +1,85 @@
+import { useState } from 'react'
+import Select, { components } from 'react-select'
+
+const InputOption = ({
+  getStyles,
+  isDisabled,
+  isFocused,
+  isSelected,
+  children,
+  innerProps,
+  ...rest
+}: any) => {
+  const [isActive, setIsActive] = useState(false)
+  const onMouseDown = () => setIsActive(true)
+  const onMouseUp = () => setIsActive(false)
+  const onMouseLeave = () => setIsActive(false)
+
+  let bg = 'transparent'
+  if (isFocused) bg = '#eee'
+  if (isActive) bg = '#B2D4FF'
+
+  const style = {
+    alignItems: 'center',
+    backgroundColor: bg,
+    display: 'flex ',
+    gap: 12,
+    color: '#04102B',
+    fontWeight: 500,
+    fontSize: 20,
+    borderTop: '1px solid #EAEAEA',
+  }
+
+  const props = {
+    ...innerProps,
+    onMouseDown,
+    onMouseUp,
+    onMouseLeave,
+    style,
+  }
+
+  return (
+    <components.Option
+      {...rest}
+      isDisabled={isDisabled}
+      isFocused={isFocused}
+      isSelected={isSelected}
+      getStyles={getStyles}
+      innerProps={props}
+    >
+      <input
+        type="checkbox"
+        checked={isSelected}
+        style={{ width: '20px', height: '20px' }}
+      />
+      {children}
+    </components.Option>
+  )
+}
+
+export default function MultiSelect({
+  options,
+  setSelectedvalues,
+  selectedvalues,
+}: any) {
+  return (
+    <Select
+      placeholder="Select Options"
+      classNamePrefix="multi-select"
+      value={selectedvalues}
+      isMulti
+      closeMenuOnSelect={false}
+      hideSelectedOptions={false}
+      onChange={(options) => {
+        if (Array.isArray(options)) {
+          setSelectedvalues(options)
+        }
+      }}
+      // defaultValue={defaultSelected}
+      options={options}
+      components={{
+        Option: InputOption,
+      }}
+    />
+  )
+}

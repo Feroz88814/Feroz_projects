@@ -90,15 +90,7 @@ const ProfileHead = ({ title, subTitle, email, showButtons = true }: any) => {
             </h1>
             <p className={`${styles.act_recCard_des}`}>{subTitle}</p>
           </div>
-          <div
-            className={
-              tabkey !== 'Selected'
-                ? `${styles.act_heading_btns} d-flex gap-3 mb-3`
-                : tabkey === 'Selected'
-                  ? styles.act_heading_position
-                  : ''
-            }
-          >
+          <div className={`${styles.act_heading_btns} d-flex gap-3 mb-3`}>
             {showButtons &&
               tabkey !== 'Selected' &&
               tabkey !== 'Offer Declined' && (
@@ -112,7 +104,7 @@ const ProfileHead = ({ title, subTitle, email, showButtons = true }: any) => {
             {showButtons && tabkey === 'Shortlisted' && (
               <button
                 type="submit"
-                className="act-btn act-btn-primary py-2 d-flex gap-2 align-items-center"
+                className="act-btn act-btn-primary py-2 fs-16 d-flex gap-2 align-items-center"
               >
                 Move to Interview
               </button>

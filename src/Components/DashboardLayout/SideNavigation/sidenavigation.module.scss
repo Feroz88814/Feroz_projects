@@ -1,8 +1,6 @@
 @import '../../../styles/0-base/functions';
 @import '../../../styles/utilities/text';
 
-// $bg-gradient-info: linear-gradient(88deg, #214B9C 100%, #214B9C 100%);
-
 .act-leftside-menu {
   position: fixed;
   bottom: 0;
@@ -38,11 +36,12 @@
   display: flex;
   padding-inline: .65rem !important;
   text-align: center;
-
+  
   @include respond(mobile) {
     justify-content: space-between;
   }
   @include respond(small) {
+    padding-inline: 1rem !important;
     gap: rem(15px);
     flex-direction: column;
   }
@@ -74,15 +73,15 @@
   transition: none;
   white-space: nowrap;
   cursor: pointer;
-  padding: .8rem .2rem;
+  padding: .7rem .35rem;
   
   @include respond(mobile) {
-    gap: rem(10px);
     display: flex;
     flex-direction: column;
   }
   
   @include respond(small) {
+    gap: rem(10px);
     padding: 1.2rem 1.25rem;
     display: inline-flex;
     align-items: center;
@@ -106,6 +105,7 @@
   & > img {
     @include respond(mobile) {
       margin: 0 auto;
+      height: rem(20px);
     }
   }
 

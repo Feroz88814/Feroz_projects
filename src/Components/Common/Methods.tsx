@@ -91,3 +91,22 @@ export const convertToNumber = (str: string) => {
 export const calculatePercentages = (values: number, percentage: number) => {
   return (values * percentage) / 100
 }
+
+export const showToast = (message: string,type='error', duration = 3000) => {
+  const toast = document.createElement('div')
+  toast.classList.add('toasted')
+  toast.innerText = message
+  setTimeout(() => {
+    document.body.appendChild(toast)
+    void toast.offsetWidth;
+    toast.classList.add('visible');
+    toast.classList.add(type);
+  }, 100);
+
+  setTimeout(() => {
+    toast.classList.add('hidden')
+    setTimeout(() => {
+      document.body.removeChild(toast)
+    }, 300)
+  }, duration)
+}

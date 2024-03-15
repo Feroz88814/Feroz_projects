@@ -8,6 +8,7 @@ import RangeSlider from '../../Components/Common/rangeInput'
 import MultiSelect from '../../Components/customDropdown/MultiSelect'
 import Step from '../../Onboarding/Common/StepComponent/step'
 import BackIcon from '../../Components/Common/BackIcon'
+import JobRolesCard from './JobRolesCard'
 
 const options = [
   {
@@ -79,15 +80,15 @@ const Question = () => {
     sliderOptions[0].value,
   ])
 
-  const handleSliderChange = (newValue: number | number[]) => {
-    setValue(newValue as unknown as any)
+  const handleSliderChange = (newValue: any) => {
+    setValue(newValue )
   }
 
   return (
     <div className={` ${style.job_questions} position-relative`}>
       <Step currentStep={step} stepNumber={1}>
         <form onSubmit={handleSubmit} className={style.glbl_stepfrm}>
-          <Row>
+          <Row className='justify-content-between'>
             <Col md={6}>
               <div className={style.frm_sp}>
                 <div>
@@ -106,8 +107,9 @@ const Question = () => {
                 </div>
               </div>
             </Col>
-            <Col md={6}>
-              <Image src={CEOImg} alt="Ceo-img" className="img-fluid" />
+            <Col md={5}>
+              {/* <Image src={CEOImg} alt="Ceo-img" className="img-fluid" /> */}
+              <JobRolesCard/>
             </Col>
           </Row>
         </form>

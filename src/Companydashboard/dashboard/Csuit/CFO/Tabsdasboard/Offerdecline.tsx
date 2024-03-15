@@ -36,7 +36,7 @@ const OfferDeclined = (props: any) => {
     <div className={`${styles['act-tabs-grid']}`}>
       <CustomTabs tabsData={tabsData} onTabSelect={handleTabSelect} />
       {/* tabs cntent */}
-      <div className={`${styles['act-cardtab-content']} col-md-9`}>
+      <div className={`${styles['act-cardtab-content']} col-md-8`}>
         {TabContentComponent && <TabContentComponent />}
       </div>
     </div>

@@ -76,31 +76,6 @@
     line-height: 26px;
   }
 }
-// .nav-underline {
-//   .nav-link {
-//     padding-right: 10px;
-//     padding-left: 0;
-//     @extend .txt-gray-40;
-//     @extend .fs-18;
-//     font-weight: 500;
-//   }
-
-//   .nav-link.active,
-//   .show > .nav-link {
-//     @extend .act-textgradient--sec;
-//     border-bottom-color: transparent;
-//   }
-//   .nav-link::after {
-//     content: '';
-//     position: absolute;
-//     left: 0;
-//     width: 0;
-//     bottom: 0;
-//     height: 3px;
-//     transition: all 0.3s ease-in-out;
-//     background: var(--bg-linegradient);
-//   }
-//}
 
 // Dashboard tabs
 
@@ -117,7 +92,7 @@
     @extend .fs-18;
     padding-inline: 0;
     padding-bottom: .5rem;
-    margin-inline-end: rem(20px);
+    margin-inline-end: rem(30px);
     color: var(--gray-500);
     font-weight: var(--fw-500);
     
@@ -158,6 +133,9 @@
 
 .act-tabswrap {
   padding-block-start: 0.5rem !important;
+  @include respond(mobile) {
+    padding-bottom: 5rem;
+  }
 
   .tab-content {
     padding-block: 1.5rem;

@@ -2,26 +2,45 @@
 @import "../../../styles/utilities/text";
 .act_recCard {
     padding-inline: 1rem;
-    padding-block: 1.4rem;
+    padding-block: 1rem;
     border-radius: var(--bs-brrd-12);
-    gap: rem(40px);
+    gap: rem(10px);
     background: var(--white);
     height: 100%;
+    @include respond(small) {
+        padding-block: 1.4rem;
+        gap: rem(40px);
+    }
     
     &_inline {
         display: flex;
-        align-items: center;
+        @include respond(mobile) {
+            flex-direction: column-reverse;
+        }
+        @include respond(small) {
+            align-items: center;
+        }
     }
 
     &_des {
         @extend .fs-14;
         @extend .fw-medium;
         color: var(--gray-500);
+
+        @include respond(mobile) {
+            width: rem(274px);
+            max-width: 100%;
+        }
     }
     &__number {
-        font-size: rem(32px);
+        font-size: rem(22px);
         line-height: 140%;
         color: var(--primary-blue-700);
+        letter-spacing: var(--spacing1);
+
+        @include respond(small) {
+            font-size: rem(32px);
+        }
     }
 }
 

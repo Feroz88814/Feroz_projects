@@ -30,7 +30,7 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
   }
 
   return (
-    <div className="custom-tabs col-md-3">
+    <div className="custom-tabs col-md-4">
       <div
         className={`${
           layout === 'buttonTabs'

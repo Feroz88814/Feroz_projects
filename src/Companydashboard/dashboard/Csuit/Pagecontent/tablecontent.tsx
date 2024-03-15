@@ -1,191 +1,175 @@
 import React from 'react'
-import styles from './MyTable.module.scss'
 import Image from 'next/image'
 import profile from '../../../../../public/images/dashboard/profile_icon.png'
-const TableContent = (props: any) => {
-  const { data } = props
-  console.log(data)
+import styles from './MyTable.module.scss'
+
+const TableContent = () => {
+  const data = {
+    profile: profile,
+    columns: [
+      { heading: 'Years in Current Role', value: '3 Years' },
+      { heading: 'Years as CFO', value: '6 Years' },
+      { heading: 'Total Work Experience', value: '10 Years' },
+      { heading: 'Company’s Annual Revenue', value: '$400Mn' },
+      { heading: 'Employee Size', value: '10,1000' },
+    ],
+  }
 
   return (
     <>
-      {/* First Instance */}
-      <div className={`${styles['customBox']} m-4 w-auto `}>
-        <div>
-          <Image src={profile} alt="download icon" width={80} height={80} />
-        </div>
-        <div className={`${styles['column']} ${styles.rightBorder} p-3 px-4`}>
-          <div className={`${styles['textHeading']} fs-14`}>
-            Years in Current Role
+      <div className="container">
+        <div className={`${styles.customBox} mt-4`}>
+          <div>
+            <Image
+              src={data.profile}
+              alt="download icon"
+              width={80}
+              height={80}
+            />
           </div>
-          <p className="fw-semibold my-2">3 Years</p>
-        </div>
-
-        <div className={`${styles['column']}  ${styles.rightBorder} p-3`}>
-          <div className={`${styles['textHeading']} fs-14`}>Years as CFO</div>
-          <p className="fw-semibold my-2">6 Years</p>
-        </div>
-
-        <div className={`${styles['column']}  ${styles.rightBorder} p-3`}>
-          <div className={`${styles['textHeading']} fs-14`}>
-            Total Work Experience
+          {data.columns.map((column, index) => (
+            <div
+              key={index}
+              className={`${styles.column} ${styles.rightBorder} p-3 px-3`}
+            >
+              <div className={`${styles.textHeading} fs-14`}>
+                {column.heading}
+              </div>
+              <p className="fw-semibold my-2">{column.value}</p>
+            </div>
+          ))}
+          <div>
+            <button
+              type="submit"
+              className="act-btn act-btn-primary fs-12 m-3 w-100"
+            >
+              Connect
+            </button>
           </div>
-          <p className="fw-semibold my-2">10 Years</p>
-        </div>
-
-        <div className={`${styles['column']}  ${styles.rightBorder} p-3`}>
-          <div className={`${styles['textHeading']} fs-14`}>
-            Company’s Annual Revenue
-          </div>
-          <p className="fw-semibold my-2">$400Mn</p>
-        </div>
-
-        <div className="p-3">
-          <div className={`${styles['textHeading']} fs-14`}>Employee Size</div>
-          <p className="fw-semibold my-2">10,1000</p>
-        </div>
-        <div>
-          <button
-            type="submit"
-            className="act-btn act-btn-primary fs-12  m-3 w-100"
-            // onClick={handleNextStep}
-          >
-            Connect
-          </button>
         </div>
       </div>
-      {/* Second Instance */}
-      <div className={`${styles['customBox']} m-4 w-auto `}>
-        <div>
-          <Image src={profile} alt="download icon" width={80} height={80} />
-        </div>
-        <div className={`${styles['column']} ${styles.rightBorder} p-3 px-4`}>
-          <div className={`${styles['textHeading']} fs-14`}>
-            Years in Current Role
+      <div className="container">
+        <div className={`${styles.customBox} mt-4`}>
+          <div>
+            <Image
+              src={data.profile}
+              alt="download icon"
+              width={80}
+              height={80}
+            />
           </div>
-          <p className="fw-semibold my-2">2 Years</p>
-        </div>
-
-        <div className={`${styles['column']}  ${styles.rightBorder} p-3`}>
-          <div className={`${styles['textHeading']} fs-14`}>Years as CFO</div>
-          <p className="fw-semibold my-2">4 Years</p>
-        </div>
-
-        <div className={`${styles['column']}  ${styles.rightBorder} p-3`}>
-          <div className={`${styles['textHeading']} fs-14`}>
-            Total Work Experience
+          {data.columns.map((column, index) => (
+            <div
+              key={index}
+              className={`${styles.column} ${styles.rightBorder} p-3 px-3`}
+            >
+              <div className={`${styles.textHeading} fs-14`}>
+                {column.heading}
+              </div>
+              <p className="fw-semibold my-2">{column.value}</p>
+            </div>
+          ))}
+          <div>
+            <button
+              type="submit"
+              className="act-btn act-btn-primary fs-12 m-3 w-100"
+            >
+              Connect
+            </button>
           </div>
-          <p className="fw-semibold my-2">14 Years</p>
-        </div>
-
-        <div className={`${styles['column']}  ${styles.rightBorder} p-3`}>
-          <div className={`${styles['textHeading']} fs-14`}>
-            Company’s Annual Revenue
-          </div>
-          <p className="fw-semibold my-2">$900MM</p>
-        </div>
-
-        <div className="p-3">
-          <div className={`${styles['textHeading']} fs-14`}>Employee Size</div>
-          <p className="fw-semibold my-2">120,000</p>
-        </div>
-        <div>
-          <button
-            type="submit"
-            className="act-btn act-btn-primary fs-12  m-3 w-100"
-            // onClick={handleNextStep}
-          >
-            Connect
-          </button>
         </div>
       </div>
-      {/* Third Instance */}
-      <div className={`${styles['customBox']} m-4 w-auto `}>
-        <div>
-          <Image src={profile} alt="download icon" width={80} height={80} />
-        </div>
-        <div className={`${styles['column']} ${styles.rightBorder} p-3 px-4`}>
-          <div className={`${styles['textHeading']} fs-14`}>
-            Years in Current Role
+      <div className="container">
+        <div className={`${styles.customBox} mt-4`}>
+          <div>
+            <Image
+              src={data.profile}
+              alt="download icon"
+              width={80}
+              height={80}
+            />
           </div>
-          <p className="fw-semibold my-2">5 Years</p>
-        </div>
-
-        <div className={`${styles['column']}  ${styles.rightBorder} p-3`}>
-          <div className={`${styles['textHeading']} fs-14`}>Years as CFO</div>
-          <p className="fw-semibold my-2">8 Years</p>
-        </div>
-
-        <div className={`${styles['column']}  ${styles.rightBorder} p-3`}>
-          <div className={`${styles['textHeading']} fs-14`}>
-            Total Work Experience
+          {data.columns.map((column, index) => (
+            <div
+              key={index}
+              className={`${styles.column} ${styles.rightBorder} p-3 px-3`}
+            >
+              <div className={`${styles.textHeading} fs-14`}>
+                {column.heading}
+              </div>
+              <p className="fw-semibold my-2">{column.value}</p>
+            </div>
+          ))}
+          <div>
+            <button
+              type="submit"
+              className="act-btn act-btn-primary fs-12 m-3 w-100"
+            >
+              Connect
+            </button>
           </div>
-          <p className="fw-semibold my-2">18 Years</p>
-        </div>
-
-        <div className={`${styles['column']}  ${styles.rightBorder} p-3`}>
-          <div className={`${styles['textHeading']} fs-14`}>
-            Company’s Annual Revenue
-          </div>
-          <p className="fw-semibold my-2">$300Mn</p>
-        </div>
-
-        <div className="p-3">
-          <div className={`${styles['textHeading']} fs-14`}>Employee Size</div>
-          <p className="fw-semibold my-2">20,000</p>
-        </div>
-        <div>
-          <button
-            type="submit"
-            className="act-btn act-btn-primary fs-12  m-3 w-100"
-            // onClick={handleNextStep}
-          >
-            Connect
-          </button>
         </div>
       </div>
-      {/* Fourth Instance */}
-      <div className={`${styles['customBox']} m-4 w-auto `}>
-        <div>
-          <Image src={profile} alt="download icon" width={80} height={80} />
-        </div>
-        <div className={`${styles['column']} ${styles.rightBorder} p-3 px-4`}>
-          <div className={`${styles['textHeading']} fs-14`}>
-            Years in Current Role
+      <div className="container">
+        <div className={`${styles.customBox} mt-4`}>
+          <div>
+            <Image
+              src={data.profile}
+              alt="download icon"
+              width={80}
+              height={80}
+            />
           </div>
-          <p className="fw-semibold my-2">7 Years</p>
-        </div>
-
-        <div className={`${styles['column']}  ${styles.rightBorder} p-3`}>
-          <div className={`${styles['textHeading']} fs-14`}>Years as CFO</div>
-          <p className="fw-semibold my-2">9 Years</p>
-        </div>
-
-        <div className={`${styles['column']}  ${styles.rightBorder} p-3`}>
-          <div className={`${styles['textHeading']} fs-14`}>
-            Total Work Experience
+          {data.columns.map((column, index) => (
+            <div
+              key={index}
+              className={`${styles.column} ${styles.rightBorder} p-3 px-3`}
+            >
+              <div className={`${styles.textHeading} fs-14`}>
+                {column.heading}
+              </div>
+              <p className="fw-semibold my-2">{column.value}</p>
+            </div>
+          ))}
+          <div>
+            <button
+              type="submit"
+              className="act-btn act-btn-primary fs-12 m-3 w-100"
+            >
+              Connect
+            </button>
           </div>
-          <p className="fw-semibold my-2">16 Years</p>
         </div>
-
-        <div className={`${styles['column']}  ${styles.rightBorder} p-3`}>
-          <div className={`${styles['textHeading']} fs-14`}>
-            Company’s Annual Revenue
+      </div>
+      <div className="container">
+        <div className={`${styles.customBox} mt-4`}>
+          <div>
+            <Image
+              src={data.profile}
+              alt="download icon"
+              width={80}
+              height={80}
+            />
           </div>
-          <p className="fw-semibold my-2">$600Mn</p>
-        </div>
-
-        <div className="p-3">
-          <div className={`${styles['textHeading']} fs-14`}>Employee Size</div>
-          <p className="fw-semibold my-2">40,000</p>
-        </div>
-        <div>
-          <button
-            type="submit"
-            className="act-btn act-btn-primary fs-12  m-3 w-100"
-            // onClick={handleNextStep}
-          >
-            Connect
-          </button>
+          {data.columns.map((column, index) => (
+            <div
+              key={index}
+              className={`${styles.column} ${styles.rightBorder} p-3 px-3`}
+            >
+              <div className={`${styles.textHeading} fs-14`}>
+                {column.heading}
+              </div>
+              <p className="fw-semibold my-2">{column.value}</p>
+            </div>
+          ))}
+          <div>
+            <button
+              type="submit"
+              className="act-btn act-btn-primary fs-12 m-3 w-100"
+            >
+              Connect
+            </button>
+          </div>
         </div>
       </div>
     </>

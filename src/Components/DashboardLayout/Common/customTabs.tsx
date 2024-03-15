@@ -6,6 +6,7 @@ import styles from '../dashboard/Tabsdasboard/tabsdashboard.module.scss'
 import ChartIcon from '../dashboard/Svg/chartIcon'
 import TimeCircleIcon from '../dashboard/Svg/timeCircle'
 import { Nav } from 'react-bootstrap'
+import { useWindowSize } from '../../Common/Methods'
 
 interface TabData {
   title: string
@@ -26,11 +27,15 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
   layout = 'vertical',
 }) => {
   const [activeTab, setActiveTab] = useState(0)
-
   const handleTabSelect = (index: number) => {
     setActiveTab(index)
     onTabSelect(index)
   }
+
+  const { width } = useWindowSize()
+
+  const desktopWidthThreshold = 768
+  const isDesktop = width >= desktopWidthThreshold
 
   return (
     <div className="custom-tabs">
@@ -73,7 +78,8 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
                   onClick={() => onTabSelect(index)}
                   disabled={tab.title === 'History' ? true : false}
                 >
-                  {tab.title}
+                  {isDesktop && <span>{tab.title}</span>}
+
                   {tab.title === 'Current' && (
                     <ChartIcon
                       color={activeTab === index ? '#ffffff' : '#111113'}
