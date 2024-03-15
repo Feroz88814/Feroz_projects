@@ -143,7 +143,7 @@ const CStep3 = (props: any) => {
           </p>
         </div>
       </div>
-      <div className="">
+      <div className="act-panelcard-highlight">
         <SpeedoMeter
           dataSet={silderData}
           title={`Size of your company by Revenue`}

@@ -212,7 +212,6 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
       })
       .catch((err) => alert(err.message))
   }
-  console.log(industry?.data?.answer, 'ddadasd')
   return (
     <>
       {data.length > 0 ? (
@@ -253,8 +252,8 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 </div>
                 <div className={`${styles.progress_prece} col-6`}>
                   <CustomProgressBar
-                    totalSteps={30}
-                    currentStep={currentStep > 18 ? currentStep : 0}
+                    totalSteps={13}
+                    currentStep={currentStep > 18 ? currentStep - 18 : 0}
                   />
                   <div
                     className={` ${styles.progress_stage} d-flex justify-content-around`}
