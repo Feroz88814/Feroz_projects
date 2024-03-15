@@ -6,7 +6,7 @@ const BarChart = dynamic(() => import('../../../Common/BarGraph/BarChart'), {
   ssr: false,
 })
 
-const PanelCard = ({ title, number, value, containerId }: any) => {
+const PanelCard = ({ title, number, value, containerId, highlight }: any) => {
   console.log(number, 'number')
   const chartValue = {
     median: 50,
@@ -21,7 +21,11 @@ const PanelCard = ({ title, number, value, containerId }: any) => {
         </h4>
         {/* <span className="fw-semibold txt-blue-40">{number}</span> */}
       </div>
-      <div className={styles['act-panelcard__body']}>
+      <div
+        className={`${styles['act-panelcard__body']} ${
+          highlight ? 'act-panelcard-highlight' : ''
+        }`}
+      >
         <BarChart
           containerId={containerId}
           value={chartValue}

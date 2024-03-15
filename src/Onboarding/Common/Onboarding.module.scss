@@ -74,24 +74,46 @@
     }
   }
 }
-.progressBarArrow{
+
+.progress_div {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  left: 0;
+}
+
+.progress_div div {
+  padding: 0;
+}
+.progress_prece {
+  width: 33.3%;
+}
+.progress_stage {
+  margin-top: 5px;
+}
+.progress_rightarrow {
+  border-top: 10px solid transparent; /* Adjust the size of the arrow as needed */
+  border-bottom: 10px solid transparent;
+  border-left: 15px solid #000; /* Adjust the color of the arrow as needed */
+}
+
+.progressBarArrow {
   font-size: 35px;
   font-weight: 700;
   color: #f5f5f5;
 }
 .progressBarArrow > :nth-child(1) {
   position: absolute;
-  top: -21px;
-  left: 13%;
-  @media(min-width: 992px){
-    left: 11.5%;
+  top: -20px;
+  left: 31%;
+  @media (min-width: 992px) {
+    left: 32%;
   }
 }
 .progressBarArrow > :nth-child(2) {
   position: absolute;
-  top: -21px;
-  left: 55.1%;
-  
+  top: -20px;
+  left: 65%;
 }
 
 .act_onboardheading {
@@ -188,7 +210,7 @@
 }
 
 .act_stepNext {
-  @media(min-width: 425px){
+  @media (min-width: 425px) {
     padding-inline: rem(60px);
   }
   @include respond(mobile) {

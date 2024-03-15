@@ -57,7 +57,9 @@ export const useWindowSize = (): WindowSize => {
 }
 
 export const currencyConverter = (number: any) => {
-  if (number >= 1000000) {
+  if (number >= 1000000000) {
+    return (number / 1000000000).toFixed() + 'B'
+  } else if (number >= 1000000) {
     return (number / 1000000).toFixed() + 'M'
   } else if (number >= 1000) {
     return (number / 1000).toFixed() + 'k'
@@ -90,11 +92,16 @@ export const calculatePercentages = (values: number, percentage: number) => {
   return (values * percentage) / 100
 }
 
-export const showToast = (message: string, duration = 2000) => {
+export const showToast = (message: string,type='error', duration = 3000) => {
   const toast = document.createElement('div')
   toast.classList.add('toasted')
   toast.innerText = message
-  document.body.appendChild(toast)
+  setTimeout(() => {
+    document.body.appendChild(toast)
+    void toast.offsetWidth;
+    toast.classList.add('visible');
+    toast.classList.add(type);
+  }, 100);
 
   setTimeout(() => {
     toast.classList.add('hidden')
@@ -103,14 +110,3 @@ export const showToast = (message: string, duration = 2000) => {
     }, 300)
   }, duration)
 }
-// const messageElement = document.createElement('span');
-//   messageElement.innerText = message;
-  
-//   const iconElement = document.createElement('span');
-//   iconElement.classList.add('icon');
-//   iconElement.innerHTML = error ? "<img src='error_icon.png' alt='Error'>" : "<img src='success_icon.png' alt='Success'>";
-  
-//   toast.appendChild(iconElement);
-//   toast.appendChild(messageElement);
-  
-//   document.body.appendChild(toast);

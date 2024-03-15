@@ -25,8 +25,10 @@ const SalaryContent = ({ dashData }: any) => {
         value?.answer_type === 'cIndustry' ||
         value?.answer_type === 'cLIndustry',
     )
-    const industry = getIndustry.slice(-1)?.[0]?.answer?.[0]
-    console.log(getIndustry, 'getIndustrygetIndustry')
+    const industryValue = getIndustry.slice(-1)?.[0]?.answer
+    const industry =
+      typeof industryValue === 'object' ? industryValue[0] : industryValue
+
     const getRevenue: any =
       dashData &&
       Object.values(dashData).filter(
@@ -35,12 +37,15 @@ const SalaryContent = ({ dashData }: any) => {
           value?.answer_type === 'cLRevenue' ||
           value?.answer_type === 'Crevenue',
       )
-    const revenue = getRevenue.slice(-1)?.[0]?.answer?.[0]
+    const revenueVal = getRevenue.slice(-1)?.[0]?.answer
+    const revenue = typeof revenueVal === 'object' ? revenueVal[0] : revenueVal
 
     const getGrossProfit: any = Object.values(dashData).filter(
       (value: any) => value?.answer_type === 'grossMargin',
     )
-    const grossProfit = getGrossProfit.slice(-1)?.[0]?.answer?.[0]
+    const grossProfitval = getGrossProfit.slice(-1)?.[0]?.answer
+    const grossProfit =
+      typeof grossProfitval === 'object' ? grossProfitval[0] : grossProfitval
     //console.log(grossProfit, 'grossProfitgrossProfit')
     //Total Comp
     const data: any = dashData
@@ -116,18 +121,21 @@ const SalaryContent = ({ dashData }: any) => {
       number: 4.5,
       value: salaryReve,
       containerId: 'chartdiv1',
+      highlight: 'yes',
     },
     {
       title: 'Employee/Salary',
       number: 8.2,
       value: '',
       containerId: 'chartdiv2',
+      highlight: '',
     },
     {
       title: 'Profit/Salary',
       number: 8.2,
       value: profitRatio,
       containerId: 'chartdiv3',
+      highlight: 'yes',
     },
   ]
   return (
@@ -146,6 +154,7 @@ const SalaryContent = ({ dashData }: any) => {
                 number={card.number}
                 value={card.value}
                 containerId={card.containerId}
+                highlight={card.highlight}
               />
             )
           })}
