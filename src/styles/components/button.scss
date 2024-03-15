@@ -58,10 +58,10 @@
         color: var(--white);
     }
     &:disabled {
-        background: transparent;
-        color: var(--primary-blue-700);
-        border: 1px solid var(--primary-blue-700);
-        opacity: .5;
+        background: transparent !important;
+        color: var(--primary-blue-700) !important;
+        border: 1px solid var(--primary-blue-700) !important;
+        opacity: .5 !important;
     }
 }
 

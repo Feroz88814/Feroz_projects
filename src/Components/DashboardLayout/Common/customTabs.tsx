@@ -1,6 +1,6 @@
 /* eslint-disable no-unused-vars */
 // components/CustomTabs.tsx
-import React, { useState } from 'react'
+import React, { ReactNode, useState } from 'react'
 import CustomCard from '../../Common/Cards'
 import styles from '../dashboard/Tabsdasboard/tabsdashboard.module.scss'
 import ChartIcon from '../dashboard/Svg/chartIcon'
@@ -9,6 +9,7 @@ import { Nav } from 'react-bootstrap'
 import { useWindowSize } from '../../Common/Methods'
 
 interface TabData {
+  content: ReactNode
   title: string
   description?: string
   number?: any
@@ -99,12 +100,21 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
                 />
               ) : (
                 /* 'normal' layout option */
-                <CustomCard
+                isDesktop ? <CustomCard
                   title={tab.title}
                   description={tab.description || ''}
                   number={tab.number || ''}
                   cardType="dashboard"
-                />
+                /> : <CustomCard
+                title={tab.title}
+                description={tab.description || ''}
+                number={tab.number || ''}
+                cardType="dashboard"
+                collapsible
+                isOpen={activeTab === index}
+                onClick={() => setActiveTab(activeTab === index ? -1 : index)}
+                content={tab.content}
+              />
               )}
             </div>
           ))}

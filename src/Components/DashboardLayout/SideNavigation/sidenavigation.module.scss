@@ -42,7 +42,7 @@
   }
   @include respond(small) {
     padding-inline: 1rem !important;
-    gap: rem(15px);
+    gap: rem(10px);
     flex-direction: column;
   }
 

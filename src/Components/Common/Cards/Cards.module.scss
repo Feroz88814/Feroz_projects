@@ -49,3 +49,13 @@
     line-height: 140%;
     letter-spacing: var(--spacing1);
 }
+
+// Mobile
+
+.act-mob-arrow {
+    @include respond(mobile) {
+        position: absolute;
+        top: 1rem;
+        right: 1.5rem;
+    }
+}

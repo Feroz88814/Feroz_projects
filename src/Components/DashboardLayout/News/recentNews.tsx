@@ -17,7 +17,7 @@ interface NewsCardProps {
 const RecentNews: React.FC<NewsCardProps> = ({cardData}) => {
   return (
     <div className={`act-panel act-panel--shadow ${styles['act-panelcard-group']}`}>
-      <h4 className='txt-blue-50 fs-20 mb-3 pb-md-1'>Recent News</h4>
+      <h4 className='txt-blue-50 fs-20 mb-md-3 pb-md-1'>Recent News</h4>
       {cardData.map((card, index) => (
         <>
         <div key={index} className={styles['act-panel-card']}>

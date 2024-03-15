@@ -1,8 +1,17 @@
+@import "../../styles/0-base/functions";
+@import "../../styles/utilities/text";
+
 .act-panel {
-    padding-inline: 2.4rem;
-    padding-block: 2rem;
+    padding-block: 1rem;
+    padding-inline: 1rem;
     background: var(--white);
     border-radius: var(--bs-brrd-8);
+    
+    @include respond(small) {
+        padding-block: 2rem;
+        padding-inline: 2.4rem;
+    }
+    
     &--shadow {
         box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.1);
     }

@@ -2,22 +2,36 @@
 
 .act-news-container {
     background: rgb(#DEE3FB, .2);
-    padding-inline: var(--space-inline);
+    padding-inline: 1rem;
+    @include respond(small) {
+        padding-inline: var(--space-inline);
+    }
 }
 
 .act-blockgrid {
     display: grid;
-    gap: 25px
+    gap: 20px;
+    @include respond(small) {
+        gap: 25px;
+    }
 }
 
 .act-paneldate {
-    letter-spacing: var(--spacing1);
+    @include respond(mobile) {
+        font-size: rem(14px) !important;
+    }
+    @include respond(small) {
+        letter-spacing: var(--spacing1);
+    }
 }
 
 .act-panel-leadtxt {
-    font-size: rem(28px);
+    font-size: rem(24px);
     line-height: 140%;
     letter-spacing: var(--spacing1);
+    @include respond(small) {
+        font-size: rem(28px);
+    }
 }
 
 // Media 
@@ -28,13 +42,15 @@
 }
 
 .act-panel-card {
-    display: grid;
-    grid-template-columns: 1fr minmax(0, 234px);
     align-items: center;
-    background: #F8FAFF;
     border-radius: var(--bs-brrd-8);
-    padding: 1.2rem;
-    gap: 20px;
+    @include respond(small) {
+        display: grid;
+        grid-template-columns: 1fr minmax(0, 234px);
+        padding: 1.2rem;
+        gap: 20px;
+        background: #F8FAFF;
+    }
     @include respond(large) {
         gap: 30px;
     }
@@ -43,6 +59,14 @@
     }
     &__des {
         color: var(--gray-400);
+        @include respond(mobile) {
+            font-size: rem(12px) !important;
+        }
+    }
+    .act-link{
+        @include respond(mobile) {
+            
+        }
     }
 }
 
@@ -50,7 +74,10 @@
     display: grid;
     grid-template-columns: minmax(0, 56px) 1fr;
     width: 100%;
-    gap: 15px;
+    gap: 10px;
+    @include respond(small) {
+        gap: 15px;
+    }
 }
 
 .act-icon-sqr {

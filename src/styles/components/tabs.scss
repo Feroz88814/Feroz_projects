@@ -133,9 +133,6 @@
 
 .act-tabswrap {
   padding-block-start: 0.5rem !important;
-  @include respond(mobile) {
-    padding-bottom: 5rem;
-  }
 
   .tab-content {
     padding-block: 1.5rem;
