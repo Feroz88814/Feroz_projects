@@ -7,7 +7,10 @@ import {
   convertToNumber,
   currencyConverter,
 } from '../../Components/Common/Methods'
-import { getAnnualStockGrantComparisonData, getExecutiveSalaryComparisonData } from '../../pages/api/onboardingSec'
+import {
+  getAnnualStockGrantComparisonData,
+  getExecutiveSalaryComparisonData,
+} from '../../pages/api/onboardingSec'
 import { getUserType } from '../../pages/api/onboarding'
 
 const ScreenWithSpeedometer = ({
@@ -50,50 +53,45 @@ const ScreenWithSpeedometer = ({
     handleChangeQut && handleChangeQut(qutParam)
   }, [sliderValue])
   const [silderData, setSliderData] = useState<any>()
-  
-
 
   useEffect(() => {
     handleAfterChange(sliderValue)
   }, [])
 
-
   const handleAfterChange = (value: any) => {
     const reqBodyForExecSalaryComp = {
       industry: industryName,
       revenue: revenue,
-      designation: getUserType("user"),
+      designation: getUserType('user'),
       salary: value,
     }
 
     const reqBodyForAnnualStockComp = {
       industry: industryName,
       revenue: revenue,
-      designation: getUserType("user"),
+      designation: getUserType('user'),
       AnnualStockGrandVal: value,
     }
 
-
-    if(answerType === "annualbasesalary"){
+    if (answerType === 'annualbasesalary') {
       getExecutiveSalaryComparisonData(reqBodyForExecSalaryComp)
-      .then((res: any) => {
-        setSliderData(res?.data as number)
-      })
-      .catch((error: any) => {
-        console.log('error', error)
-        setSliderData(null)
-      })
-    }
-    else if(answerType === "annualvalueofstock"){
+        .then((res: any) => {
+          setSliderData(res?.data as number)
+        })
+        .catch((error: any) => {
+          console.log('error', error)
+          setSliderData(null)
+        })
+    } else if (answerType === 'annualvalueofstock') {
       getAnnualStockGrantComparisonData(reqBodyForAnnualStockComp)
-      .then((res: any) => {
-        setSliderData(res?.data as number)
-      })
-      .catch((error: any) => {
-        console.log('error', error)
-        setSliderData(null)
-      })
-    } 
+        .then((res: any) => {
+          setSliderData(res?.data as number)
+        })
+        .catch((error: any) => {
+          console.log('error', error)
+          setSliderData(null)
+        })
+    }
   }
 
   return (
@@ -128,7 +126,7 @@ const ScreenWithSpeedometer = ({
           </p>
         </div>
       </div>
-      <div className="">
+      <div className={`${industryName ? 'act-panelcard-highlight' : ''}`}>
         <SpeedoMeter
           dataSet={silderData}
           title={`Your tenure compared to your peers`}

@@ -49,12 +49,15 @@ const CsuiteExecutive = (props: VideoTypeProps) => {
           ) {
             localStorage.setItem('industry', JSON.stringify(res.data))
           }
+
           if (
-            res?.data?.data[0]?.answer_type === 'Crevenue' ||
-            res?.data?.data[0]?.answer_type === 'revenue'
+            res?.data?.data[0]?.answer_type === 'revenue' ||
+            res?.data?.data?.answer_type === 'revenue' ||
+            res?.data?.data?.answer_type === 'Crevenue'
           ) {
-            localStorage.setItem('revenue', res?.data?.data[0]?.answer[0])
+            localStorage.setItem('revenue', res?.data?.data?.answer)
           }
+
           if (currentStep < totalSteps) {
             setCurrentStep(currentStep + 1)
           } else {

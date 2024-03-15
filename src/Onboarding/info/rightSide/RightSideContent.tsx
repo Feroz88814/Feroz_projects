@@ -212,7 +212,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
       })
       .catch((err) => alert(err.message))
   }
-
+  console.log(industry?.data?.answer, 'ddadasd')
   return (
     <>
       {data.length > 0 ? (
@@ -228,7 +228,11 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                     totalSteps={4}
                     currentStep={currentStep < 4 ? currentStep : 4}
                   />
-                  <div className={`d-flex justify-content-around`}>Company</div>
+                  <div
+                    className={`${styles.progress_stage} d-flex justify-content-around`}
+                  >
+                    Company
+                  </div>
                 </div>
                 <div className={`${styles.progress_prece} col-6`}>
                   <CustomProgressBar
@@ -241,7 +245,9 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                           : 0
                     }
                   />
-                  <div className={`d-flex justify-content-around`}>
+                  <div
+                    className={` ${styles.progress_stage} d-flex justify-content-around`}
+                  >
                     CFO Role
                   </div>
                 </div>
@@ -250,7 +256,11 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                     totalSteps={30}
                     currentStep={currentStep > 18 ? currentStep : 0}
                   />
-                  <div className={`d-flex justify-content-around`}>Salary</div>
+                  <div
+                    className={` ${styles.progress_stage} d-flex justify-content-around`}
+                  >
+                    Salary
+                  </div>
                 </div>
               </div>
             </>
@@ -276,7 +286,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 alldata={alldata}
                 // industryName={industry?.data[0]?.answer[0]}
                 industryName={
-                  industry?.data?.answer?.[0] || industry?.data[0]?.answer[0]
+                  industry?.data?.answer || industry?.data[0]?.answer
                 }
               />
             </Step>
@@ -289,7 +299,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 answerType="grossMargin"
                 alldata={alldata}
                 industryName={
-                  industry?.data?.answer?.[0] || industry?.data[0]?.answer[0]
+                  industry?.data?.answer || industry?.data[0]?.answer
                 }
               />
             </Step>
@@ -302,7 +312,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 answerType="epsGrowth"
                 alldata={alldata}
                 industryName={
-                  industry?.data?.answer?.[0] || industry?.data[0]?.answer[0]
+                  industry?.data?.answer || industry?.data[0]?.answer
                 }
               />
             </Step>
@@ -448,7 +458,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 answerType="annualbasesalary"
                 alldata={alldata}
                 industryName={
-                  industry?.data?.answer?.[0] || industry?.data[0]?.answer[0]
+                  industry?.data?.answer || industry?.data[0]?.answer
                 }
                 revenue={revenue}
               />
@@ -462,7 +472,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 answerType="targetBonus"
                 alldata={alldata}
                 industryName={
-                  industry?.data?.answer?.[0] || industry?.data[0]?.answer[0]
+                  industry?.data?.answer || industry?.data[0]?.answer
                 }
                 revenue={revenue}
               />
@@ -494,7 +504,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 answerType="annualvalueofstock"
                 alldata={alldata}
                 industryName={
-                  industry?.data?.answer?.[0] || industry?.data[0]?.answer[0]
+                  industry?.data?.answer || industry?.data[0]?.answer
                 }
                 revenue={revenue}
               />

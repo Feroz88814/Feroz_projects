@@ -32,7 +32,7 @@ const SeeAllIndex = ({ dataset }: any) => {
   )
   const emp =
     sizeOfEmp.length > 0 ? currencyConverter(sizeOfEmp[0]?.answer) : '-'
-  const empChart = parseInt(sizeOfEmp?.[0]?.sec_data || 0)
+  // const empChart = parseInt(sizeOfEmp?.[0]?.sec_data || 0)
 
   const timeOfRole: any = Object.values(dataset).filter(
     (value: any) =>
@@ -44,7 +44,7 @@ const SeeAllIndex = ({ dataset }: any) => {
     timeOfRole.length > 0
       ? currencyConverter(timeOfRole[0]?.answer) + 'Yrs'
       : '-'
-  const roleChart = parseInt(timeOfRole?.[0]?.sec_data || 0)
+  //const roleChart = parseInt(timeOfRole?.[0]?.sec_data || 0)
 
   //Peformance
   const companyPerformance: any = Object.values(dataset).filter(
@@ -59,20 +59,20 @@ const SeeAllIndex = ({ dataset }: any) => {
   )
   const revenueValue =
     revenue_growth.length > 0 ? revenue_growth[0]?.answer + '%' : '-'
-  const revenueGrowthChart = parseInt(revenue_growth?.[0]?.sec_data?.Yours)
+  // const revenueGrowthChart = parseInt(revenue_growth?.[0]?.sec_data?.Yours)
   const profit_growth =
     companyPerformance.length > 0
       ? companyPerformance[0]?.answer[0]?.profit_growth + '%'
       : '-'
 
-  const profitGrowthChart = parseInt(companyPerformance?.[0]?.sec_data?.Yours)
+  // const profitGrowthChart = parseInt(companyPerformance?.[0]?.sec_data?.Yours)
   const getvalueGrowth: any = Object.values(dataset).filter(
     (value: any) => value?.answer_type === 'tsrGrowth',
   )
   const valueGrowth =
     getvalueGrowth.length > 0 ? getvalueGrowth[0]?.answer + '%' : ''
 
-  const valueGrowthChart = parseInt(getvalueGrowth?.[0]?.sec_data || 0)
+  //const valueGrowthChart = parseInt(getvalueGrowth?.[0]?.sec_data || 0)
   console.log(revenue_growth, 'revenueGrowthChart')
   const data = [
     {
@@ -87,13 +87,13 @@ const SeeAllIndex = ({ dataset }: any) => {
         {
           name: 'Employee Size',
           value: emp,
-          dataSet: empChart,
+          dataSet: 0,
           containerId: 'employeeSize',
         },
         {
           name: 'Time In Role',
           value: role,
-          dataSet: roleChart,
+          dataSet: 0,
           containerId: 'timeRole',
         },
       ],
@@ -104,19 +104,19 @@ const SeeAllIndex = ({ dataset }: any) => {
         {
           name: 'Revenue Growth',
           value: revenueValue,
-          dataSet: revenueGrowthChart,
+          dataSet: 0,
           containerId: 'revenueGrowth',
         },
         {
           name: 'Profit Growth',
           value: profit_growth,
-          dataSet: profitGrowthChart,
+          dataSet: 0,
           containerId: 'profitGrowth',
         },
         {
           name: 'Value Growth',
           value: valueGrowth,
-          dataSet: valueGrowthChart,
+          dataSet: 0,
           containerId: 'valueRevenue',
         },
       ],
