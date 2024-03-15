@@ -83,7 +83,7 @@ const Header: React.FC = () => {
       localStorage.removeItem('userDetails')
       localStorage.clear()
     }
-    showToast('Logged out successfully')
+    showToast('Logged out successfully','success')
   }
 
   const [user, setUser] = useState<any>(null)

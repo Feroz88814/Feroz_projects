@@ -22,7 +22,7 @@ const LoginForm = () => {
     if (isuserLoggedIn()) {
       router.push('/executive-dashboard/dashboard')
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const onSubmit = (values: any) => {
@@ -47,7 +47,7 @@ const LoginForm = () => {
   }
 
   const handleClick = () => {
-    router.push('/login/forgot-password') 
+    router.push('/login/forgot-password')
   }
 
   return (
@@ -72,7 +72,6 @@ const LoginForm = () => {
                 className="form-control  fs-20"
                 name="email"
                 id="email"
-                autoComplete="off"
                 placeholder=" "
               />
               <label htmlFor="email" className="form-label fs-20">

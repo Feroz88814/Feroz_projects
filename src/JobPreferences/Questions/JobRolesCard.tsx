@@ -19,7 +19,16 @@ const JobRolesCard = () => {
     'CGO',
   ]
 
-  return <div className={styles.card}>{wordsArray.map(word=><p className='fs-40' key={word}>{word}</p>)}</div>
+  return (
+    <div className={styles.card}>
+      {wordsArray.map((word) => (
+        <div key={word}>
+          {' '}
+          <p className="fs-40">{word}</p>{' '}
+        </div> 
+      ))}
+    </div>
+  )
 }
 
 export default JobRolesCard
