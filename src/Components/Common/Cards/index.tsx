@@ -25,7 +25,7 @@ const CustomCard: React.FC<CustomCardProps> = ({
 }) => {
   
   return (
-    <div>
+    <div className='h-100'>
       {cardType && (
         <>
           {cardType === 'dashboard' && (
