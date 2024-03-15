@@ -42,9 +42,7 @@ const Executive = () => {
   const stepLabels = ['Role', 'Target Companies', 'Role Information']
 
   useEffect(() => {
-    // Check if the route is '/executive' and if the modal query parameter is present
     const isModalQueryParamPresent = router.query.modal === 'true'
-
     if (
       router.pathname === '/companieslite/executive' &&
       isModalQueryParamPresent
@@ -100,7 +98,7 @@ const Executive = () => {
             <ProgressBar
               currentStep={1}
               stepLabels={stepLabels}
-              textAlign={false}
+              textAlign={true}
             />
             <div className={`${styles.act_radiogroup} `}>
               {onboardingOptions.map((option) => (
