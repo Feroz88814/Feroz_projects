@@ -11,7 +11,7 @@ const JobRolesCard = ({ options, selectedOptions }: any) => {
 
 
   selected.length > 0
-    ? filteredWordsArray.splice(index, 1, null)
+    ? filteredWordsArray.splice(index, 0, null)
     : filteredWordsArray.splice(index, 0)
 
   return (
