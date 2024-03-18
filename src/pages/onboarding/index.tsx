@@ -36,12 +36,13 @@ const OnboardingIndexPage: React.FC = () => {
     if (typeof window !== 'undefined') {
       const userDetails: any = localStorage.getItem('userDetails')
       setUser(JSON.parse(userDetails))
+    } else {
+      const fetchData = async () => {
+        const tempToken = await getUserTempToken()
+        setUserTemp(tempToken?.data?.user_temp_id)
+      }
+      fetchData()
     }
-    const fetchData = async () => {
-      const tempToken = await getUserTempToken()
-      setUserTemp(tempToken?.data?.user_temp_id)
-    }
-    fetchData()
   }, [])
   const handleOptionClick = async (option: string) => {
     const reqBody = {
