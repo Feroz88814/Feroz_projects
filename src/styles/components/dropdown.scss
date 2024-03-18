@@ -141,3 +141,36 @@
     left: 0;
   }
 }
+
+
+
+// Mobile Dropdown 
+
+.act-mob-dropdown {
+  .dropdown-menu {
+    box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.1);
+    border: none;
+    width: rem(230px);
+    border-radius: var( --bs-brrd-12);
+    padding-inline: rem(4px);
+    padding-block: rem(2px);
+  }
+  .dropdown-item {
+    font-size: rem(16px);
+    font-weight: var(--fw-600);
+    color: var(--primary-blue-600);
+    padding-block: rem(8px);
+    &.active {
+      background: transparent;
+    }
+  }
+}
+
+.act-dropdow-overide {
+  background: transparent !important;
+  padding: 0 !important;
+  border: none !important;
+  &::after {
+    display: none !important;
+  }
+}

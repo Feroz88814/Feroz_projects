@@ -9,7 +9,7 @@ import styles from './header.module.scss'
 import { usePathname } from 'next/navigation'
 import logoImg from '../../../../public/images/svg/mobile-logo.svg'
 import ScrollUp from '../../ScrollUp'
-import { useWindowSize } from '../../Common/Methods'
+import { showToast, useWindowSize } from '../../Common/Methods'
 import { CommonContext } from '../../Common/GlobalContext'
 import UserInfo from '../../Common/UserInfo'
 import Logo from './Logo'
@@ -83,6 +83,7 @@ const Header: React.FC = () => {
       localStorage.removeItem('userDetails')
       localStorage.clear()
     }
+    showToast('Logged out successfully','success')
   }
 
   const [user, setUser] = useState<any>(null)

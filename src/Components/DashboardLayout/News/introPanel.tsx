@@ -37,7 +37,7 @@ const IntroPanel: React.FC<IntroPanelProps> = ({ apiUrl, mockData}) => {
   return (
     <div className='act-panel act-panel--shadow'>
       <span className={`${styles['act-paneldate']} fs-20 txt-blue-50 fw-medium`}>{panelContent.date}</span>
-      <h4 className={`${styles['act-panel-leadtxt']} fw-semibold mt-2 mb-0`}>{panelContent.greeting}</h4>
+      <h4 className={`${styles['act-panel-leadtxt']} fw-semibold mt-md-2 mb-0`}>{panelContent.greeting}</h4>
     </div>
   );
 };

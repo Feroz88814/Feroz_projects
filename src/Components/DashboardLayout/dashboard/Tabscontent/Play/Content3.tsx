@@ -23,7 +23,7 @@ const Content1 = ({ chartData }: any) => {
 
   return (
     <div>
-      <div className={`${styles['act-flex-inline']} mb-md-4`}>
+      <div className={`${styles['act-flex-inline']} mb-4`}>
         <HeadingComponent title="Time in role" subTitle={true} />
         <CustomTabs
           tabsData={tabsData}

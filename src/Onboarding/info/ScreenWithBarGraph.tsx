@@ -172,14 +172,15 @@ const ScreenWithBarGraph = ({
           </div>
         )}
       </div>
-
-      <BarGraph
-        value={silderData}
-        min={rcOption.min}
-        max={rcOption.max}
-        heading={chartHeading}
-        units={rcOption.unit_for_max}
-      />
+      <div className={`${industryName ? 'act-panelcard-highlight' : ''}`}>
+        <BarGraph
+          value={silderData}
+          min={rcOption.min}
+          max={rcOption.max}
+          heading={chartHeading}
+          units={rcOption.unit_for_max}
+        />
+      </div>
     </div>
   )
 }

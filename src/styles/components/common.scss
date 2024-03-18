@@ -1,4 +1,5 @@
-@import "../0-base/variables.scss";
+@import "../0-base/functions";
+@import "../0-base/variables";
 
 .act-pos-rel {
     position: relative;
@@ -63,8 +64,15 @@ video.act-thumbnailvideo {
     border-radius: rem(10px);
 }
 
-
-
 circle {
     transition: all 0.7s ease-in-out;
+}
+
+// Speedo meter 
+
+.act-anim-speedmeter {
+    @include respond(mobile) {
+        height: 220px !important;
+        width: 280px !important;
+    }
 }

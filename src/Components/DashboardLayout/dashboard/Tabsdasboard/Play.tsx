@@ -1,14 +1,18 @@
 import React, { useState } from 'react'
 import CustomTabs from '../../Common/customTabs'
-// import CustomCard from '../../../Common/Cards';
 import styles from './tabsdashboard.module.scss'
 import Content1 from '../Tabscontent/Play/Content1'
 import Content2 from '../Tabscontent/Play/Content2'
 import Content3 from '../Tabscontent/Play/Content3'
-import { currencyConverter } from '../../../Common/Methods'
+import { currencyConverter, useWindowSize } from '../../../Common/Methods'
 
 const PlayContent = ({ dataset }: any) => {
   const [activeTab, setActiveTab] = useState(0)
+  const { width } = useWindowSize()
+
+  const desktopWidthThreshold = 768
+  const isDesktop = width >= desktopWidthThreshold
+
   const sizeOfRevenue: any = Object.values(dataset).filter(
     (value: any) =>
       value?.answer_type === 'revenue' ||
@@ -17,8 +21,9 @@ const PlayContent = ({ dataset }: any) => {
   )
   const revenue =
     sizeOfRevenue.length > 0
-      ? '$' + currencyConverter(sizeOfRevenue[0]?.answer[0])
+      ? '$' + currencyConverter(sizeOfRevenue[0]?.answer)
       : '-'
+
   const sizeOfEmp: any = Object.values(dataset).filter(
     (value: any) =>
       value?.answer_type === 'employees' ||
@@ -26,7 +31,7 @@ const PlayContent = ({ dataset }: any) => {
       value?.answer_type === 'cEmployees',
   )
   const emp =
-    sizeOfEmp.length > 0 ? currencyConverter(sizeOfEmp[0]?.answer[0]) : '-'
+    sizeOfEmp.length > 0 ? currencyConverter(sizeOfEmp[0]?.answer) : '-'
   const timeOfRole: any = Object.values(dataset).filter(
     (value: any) =>
       value?.answer_type === 'noofyears' ||
@@ -35,7 +40,7 @@ const PlayContent = ({ dataset }: any) => {
   )
   const role =
     timeOfRole.length > 0
-      ? currencyConverter(timeOfRole[0]?.answer[0]) + 'Yrs'
+      ? currencyConverter(timeOfRole[0]?.answer) + 'Yrs'
       : '-'
   const tabsData = [
     {
@@ -43,41 +48,23 @@ const PlayContent = ({ dataset }: any) => {
       description:
         'Your company revenue, compared to companies in your sector.',
       number: `${revenue}`,
+      content: <Content1 chartData={sizeOfRevenue} />,
     },
     {
       title: 'Size by Employees',
       description:
         'Your company employees, compared to companies in your sector.',
       number: `${emp}`,
+      content: <Content2 chartData={sizeOfEmp} />,
     },
     {
       title: 'Time in role',
       description:
         'Your time in role compared to your peers in companies similar to yours in revenue.',
       number: `${role}`,
+      content: <Content3 chartData={timeOfRole} />,
     },
   ]
-
-  // Tab components
-  const Tab1Content: React.FC = () => (
-    <div>
-      <Content1 chartData={sizeOfRevenue} />
-    </div>
-  )
-  const Tab2Content: React.FC = () => (
-    <div>
-      <Content2 chartData={sizeOfEmp} />
-    </div>
-  )
-  const Tab3Content: React.FC = () => (
-    <div>
-      <Content3 chartData={timeOfRole} />
-    </div>
-  )
-
-  const tabComponents = [Tab1Content, Tab2Content, Tab3Content]
-
-  const TabContentComponent = tabComponents[activeTab]
 
   const handleTabSelect = (index: number) => {
     setActiveTab(index)
@@ -86,11 +73,23 @@ const PlayContent = ({ dataset }: any) => {
   return (
     <div className={`${styles['act-tabs-grid']}`}>
       <CustomTabs tabsData={tabsData} onTabSelect={handleTabSelect} />
-      {/* tabs cntent */}
-      <div className={`${styles['act-cardtab-content']} act-border-rec`}>
-        {TabContentComponent && <TabContentComponent />}
-      </div>
+      {/* tabs content */}
+      {isDesktop ? (
+        <div className={`${styles['act-cardtab-content']} act-border-rec`}>
+          {tabsData.map((tab, index) => (
+            <div
+              key={index}
+              className={`${styles.tabContent} ${
+                activeTab === index ? styles.active : ''
+              }`}
+            >
+              {activeTab === index && <>{tab.content}</>}
+            </div>
+          ))}
+        </div>
+      ) : null}
     </div>
   )
 }
+
 export default PlayContent

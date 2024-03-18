@@ -7,6 +7,10 @@ interface CustomCardProps {
   description?: string
   number?: any
   cardType?: 'insights' | 'jobs' | 'dashboard'
+  collapsible?: boolean
+  isOpen?: boolean
+  onClick?: () => void
+  content?: React.ReactNode // Define content prop
 }
 
 const CustomCard: React.FC<CustomCardProps> = ({
@@ -14,26 +18,88 @@ const CustomCard: React.FC<CustomCardProps> = ({
   description,
   number,
   cardType,
+  collapsible,
+  isOpen,
+  onClick,
+  content, // Destructure content prop
 }) => {
+  
   return (
-    <div className="act-card-gradient h-100">
+    <div className='h-100'>
       {cardType && (
         <>
           {cardType === 'dashboard' && (
-            <div className={`${styles.act_recCard} ${styles.act_recCard_inline} act-cardrec`}>
-              <div className={`${styles.act_recCard__left}`}>
-                <h4 className="fs-18 fw-semibold">{title}</h4>
-                <p className={`${styles.act_recCard_des}`}>{description}</p>
-              </div>
-              <span className={`${styles.act_recCard__number} fw-medium`}>
-                {number}
-              </span>
-            </div>
+            <>
+              {collapsible ? (
+                <div className="act-card-gradient h-100">
+                  <div
+                    className={`${styles.act_recCard} ${styles.act_recCard_inline} act-cardrec position-relative`}
+                    onClick={onClick}
+                  >
+                    <div className={`${styles.act_recCard__left}`}>
+                      <h4 className="fs-18 fw-semibold">{title}</h4>
+                      <p className={`${styles.act_recCard_des}`}>
+                        {description}
+                      </p>
+                    </div>
+                    <span className={`${styles.act_recCard__number} fw-medium`}>
+                      {number}
+                    </span>
+                    <div className={`${styles['act-mob-arrow']} act-mobile-accordian`}>
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="14"
+                          height="8"
+                          viewBox="0 0 14 8"
+                          fill="none"
+                        >
+                          <path
+                            d="M1 7L7 1L13 7"
+                            stroke="black"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="act-card-gradient h-100">
+                  <div
+                    className={`${styles.act_recCard} ${styles.act_recCard_inline} act-cardrec`}
+                  >
+                    <div className={`${styles.act_recCard__left}`}>
+                      <h4 className="fs-18 fw-semibold">{title}</h4>
+                      <p className={`${styles.act_recCard_des}`}>
+                        {description}
+                      </p>
+                    </div>
+                    <span className={`${styles.act_recCard__number} fw-medium`}>
+                      {number}
+                    </span>
+                  </div>
+                </div>
+              )}
+              {isOpen && (
+                <div
+                  className={`${styles.act_recCard__content} act-border-rec mt-2 mt-md-0`}
+                >
+                  {content}
+                </div>
+              )}
+            </>
           )}
           {cardType === 'insights' && (
-            <div className={`${styles.act_recCard} act-cardrec`}>
-              <h3 className={`fw-semibold ${styles['act_recCard-title']}`}>{title}</h3>
-              <p className={`${styles.act_recCard_des} txt-blue-70 fw-reg`}>{description}</p>
+            <div className="act-card-gradient h-100">
+              <div className={`${styles.act_recCard} act-cardrec`}>
+                <h3 className={`fw-semibold ${styles['act_recCard-title']}`}>
+                  {title}
+                </h3>
+                <p className={`${styles.act_recCard_des} txt-blue-70 fw-reg`}>
+                  {description}
+                </p>
+              </div>
             </div>
           )}
           {cardType === 'jobs' && <p>Jobs content</p>}

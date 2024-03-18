@@ -12,6 +12,21 @@ am4core.useTheme(am4themes_animated)
 
 function AnimatedGaugeChart({ dataSet, containerId }: any) {
   const [hand, setHand] = useState<any>(null)
+  //  const [isDesktop, setIsDesktop] = useState(true)
+
+  // useEffect(() => {
+  //   const handleResize = () => {
+  //     setIsDesktop(window.innerWidth >= 767)
+  //   }
+
+  //   // Initial check
+  //   handleResize()
+
+  //   window.addEventListener('resize', handleResize)
+  //   return () => {
+  //     window.removeEventListener('resize', handleResize)
+  //   }
+  // }, [])
 
   useEffect(() => {
     let chart: any = am4core.create(containerId, am4charts.GaugeChart)
@@ -24,8 +39,16 @@ function AnimatedGaugeChart({ dataSet, containerId }: any) {
     axis.max = 100
     axis.strictMinMax = true
     axis.renderer.inside = true
+
     axis.renderer.radius = am4core.percent(92)
-    axis.renderer.innerRadius = 107
+    if ((window.innerWidth >= 767)) {
+      axis.renderer.innerRadius = 107
+    }
+    else {
+      axis.renderer.radius = am4core.percent(92);
+      axis.renderer.innerRadius = 82;
+    }
+
     axis.renderer.line.strokeOpacity = 0.1
     axis.renderer.line.strokeWidth = 2
     axis.renderer.labels.template.disabled = true
@@ -48,7 +71,11 @@ function AnimatedGaugeChart({ dataSet, containerId }: any) {
     )
     axis2.min = 0
     axis2.max = 100
-    axis2.renderer.innerRadius = 150
+    if ((window.innerWidth >= 767)) {
+      axis2.renderer.innerRadius = 150}
+    else {
+      axis2.renderer.innerRadius = 115
+  }
     axis2.strictMinMax = true
     axis2.renderer.labels.template.disabled = true
     axis2.renderer.ticks.template.disabled = true
@@ -102,7 +129,11 @@ function AnimatedGaugeChart({ dataSet, containerId }: any) {
     label0.horizontalCenter = 'right'
     label0.verticalCenter = 'middle'
     label0.text = 'Bottom'
+    if ((window.innerWidth >= 767)) {
     label0.fontSize = 18
+    }else {
+      label0.fontSize = 14 
+    }
 
     label0.adapter.add('x', function () {
       return -(
@@ -113,11 +144,17 @@ function AnimatedGaugeChart({ dataSet, containerId }: any) {
 
     var label1 = chart.radarContainer.createChild(am4core.Label)
     label1.isMeasured = false
-    label1.y = -175
+    if ((window.innerWidth >= 767)) {label1.y = -175} else {
+      label1.y = -135
+    }
     label1.horizontalCenter = 'middle'
     label1.verticalCenter = 'top'
     label1.text = 'Median'
+    if ((window.innerWidth >= 767)) {
     label1.fontSize = 18
+  }else {
+      label1.fontSize = 14
+    }
 
     var label2 = chart.radarContainer.createChild(am4core.Label)
     label2.isMeasured = false
@@ -125,16 +162,30 @@ function AnimatedGaugeChart({ dataSet, containerId }: any) {
     label2.horizontalCenter = 'left'
     label2.verticalCenter = 'middle'
     label2.text = 'Top'
+    if ((window.innerWidth >= 767)) {
     label2.fontSize = 18
+    }else {
+      label2.fontSize = 14
+    }
 
     label2.x = 0 // Set initial position
 
-    const translateXValue = 125
-    label2.animate(
-      { property: 'x', to: translateXValue },
-      1000, // duration in milliseconds
-      am4core.ease.cubicOut,
-    )
+    
+    if ((window.innerWidth >= 767)) {
+        const translateXValue = 125
+        label2.animate(
+          { property: 'x', to: translateXValue },
+          1000, // duration in milliseconds
+          am4core.ease.cubicOut,
+        )
+      }else {
+        const translateXValue = 95
+        label2.animate(
+          { property: 'x', to: translateXValue },
+          1000, // duration in milliseconds
+          am4core.ease.cubicOut,
+        )
+    }
 
     return () => {
       //clearInterval(interval)
@@ -154,7 +205,7 @@ function AnimatedGaugeChart({ dataSet, containerId }: any) {
 
   return (
     <div>
-      <div id={containerId} style={{ width: '350px', height: '300px' }}></div>
+      <div className='act-anim-speedmeter' id={containerId} style={{ width: '350px', height: '300px' }}></div>
     </div>
   )
 }

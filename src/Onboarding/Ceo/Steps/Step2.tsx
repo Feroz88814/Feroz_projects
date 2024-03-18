@@ -86,8 +86,6 @@ const Step2 = (props: any) => {
       })
   }
 
-  
-
   return (
     <div className={`${styles.act_stepsgrid} `}>
       <div>
@@ -142,7 +140,7 @@ const Step2 = (props: any) => {
           </p>
         </div>
       </div>
-      <div className="">
+      <div className="act-panelcard-highlight">
         <SpeedoMeter
           dataSet={silderData}
           title={`Size of your company By Revenue`}

@@ -2,6 +2,9 @@
 
 .act_dashboard_contentpage {
     transition: all .25s ease-in-out;
+    @include respond(mobile) {
+        padding-bottom: 6rem;
+    }
     // padding-block: 1rem;
     @include respond(small) {
         margin-left: var(--leftbar-width-sm);

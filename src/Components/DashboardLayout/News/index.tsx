@@ -79,8 +79,8 @@ const News = () => {
   return (
     <DashboardLayout>
       <div className={styles['act-news-container']}>
-        <Container fluid>
-          <Row>
+        <Container className='px-0' fluid>
+          <Row className='pt-4'>
             <Col md={7} xl={8}>
               <div className={styles['act-blockgrid']}>
                 <IntroPanel apiUrl={apiUrl} mockData={introPanelData} />

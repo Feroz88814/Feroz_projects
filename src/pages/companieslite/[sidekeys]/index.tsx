@@ -2,6 +2,7 @@ import React from 'react'
 import { useRouter } from 'next/router'
 import Dashboard from '../../../Companydashboard/dashboard'
 import Portfolio from '../../../Companydashboard/Portfolio'
+import News from '../../../Companydashboard/News'
 const DashboardPage = () => {
   const router = useRouter()
   const { sidekeys } = router.query
@@ -16,6 +17,8 @@ const DashboardPage = () => {
         return <Dashboard />
       case 'portfolio':
         return <Portfolio />
+      case 'news':
+        return <News />
 
       default:
         return <Dashboard />

@@ -5,4 +5,31 @@
 @import './pages/pages.scss';
 @import './utilities/utilities.scss';
 @import '../styles/components/tabs.scss';
-//dropdown css
+
+//toast css
+.toasted {
+  position: fixed;
+  z-index: 100;
+  top: -100px;
+  left: 50%;
+  color: white !important;
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+  scale: 0;
+  &.visible {
+    top: 100px;
+    scale: 1;
+  }
+  &.hidden {
+    opacity: 0;
+    scale: 0;
+  }
+  &.success {
+    background-color: #2ecc71;
+  }
+  &.error {
+    background-color: #e74c3c;
+  }
+}

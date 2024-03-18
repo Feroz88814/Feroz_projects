@@ -15,7 +15,7 @@ function BarChart({ containerId, value, min, max, units }: any) {
     chart.data = [
       {
         category: 'Median',
-        value: value?.median ? (value?.median).toFixed(2) : 50,
+        value: value?.Yours > 0 ? 50 : 0,
       },
       {
         category: 'Yours',
@@ -23,9 +23,7 @@ function BarChart({ containerId, value, min, max, units }: any) {
       },
       {
         category: '90th',
-        value: value?.['90th_Percentile']
-          ? value?.['90th_Percentile'].toFixed(2)
-          : 90,
+        value: value?.Yours > 0 ? 90 : 0,
         // value: parseInt(max) - 10,
       },
     ]

@@ -58,6 +58,10 @@
     padding-block: .7rem;
 }
 
+.act-mobile-accordian {
+    transform: rotate(180deg);
+}
+
 .act-cardtab-container {
     &.active {
         .act-card-gradient {
@@ -69,6 +73,9 @@
         .act-btn {
             background: var(--primary-blue-600);
             color: var(--white);
+        }
+        .act-mobile-accordian {
+            transform: rotate(0deg);
         }
     }
 }

@@ -50,17 +50,14 @@ const CLevelSuccessor = (props: VideoTypeProps) => {
           ) {
             localStorage.setItem('industry', JSON.stringify(res.data))
           }
-          console.log(
-            'fromclevel',
-            res?.data?.data[0].answer[0],
-            res?.data?.data[0]?.answer_type,
-          )
           if (
-            res?.data?.data[0]?.answer_type === 'cLRevenue' ||
-            res?.data?.data[0]?.answer_type === 'revenue'
+            res?.data?.data[0]?.answer_type === 'revenue' ||
+            res?.data?.data?.answer_type === 'revenue' ||
+            res?.data?.data?.answer_type === 'cLRevenue'
           ) {
-            localStorage.setItem('revenue', res?.data?.data[0]?.answer[0])
+            localStorage.setItem('revenue', res?.data?.data?.answer)
           }
+
           if (currentStep < totalSteps) {
             setCurrentStep(currentStep + 1)
           } else {

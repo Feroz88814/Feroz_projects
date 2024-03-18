@@ -1,6 +1,10 @@
-@import "../../../styles/0-base/functions";
+@import '../../../styles/0-base/functions';
 
-$progressbar-gardient: linear-gradient(90deg, #3A7DFF 0%, #093386 100.02%) !important;
+$progressbar-gardient: linear-gradient(
+  90deg,
+  #3a7dff 0%,
+  #093386 100.02%
+) !important;
 
 .progressContainer {
   position: absolute;
@@ -8,7 +12,7 @@ $progressbar-gardient: linear-gradient(90deg, #3A7DFF 0%, #093386 100.02%) !impo
   left: 0;
   width: calc(100% - 40px);
   height: rem(12px);
-  background: var(--primary-blue-100, #DEE3FB);
+  background: var(--primary-blue-100, #dee3fb);
   @include respond(mobile) {
     margin: 0 auto;
     right: 0;
@@ -24,4 +28,27 @@ $progressbar-gardient: linear-gradient(90deg, #3A7DFF 0%, #093386 100.02%) !impo
   transition: width 0.3s;
   border-radius: 0px 16px 16px 0px;
 }
+//New
+.progressContainer1 {
+  position: relative;
+  //height: 30px;
+  height: rem(12px);
+  background: var(--primary-blue-100, #dee3fb);
+  border-radius: 0px;
+}
 
+.progressBar1 {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  transition: width 0.3s;
+  background: $progressbar-gardient;
+  text-align: center;
+  border-radius: 0px 16px 16px 0px;
+}
+
+.progress-bar.completed {
+  background-color: #28a745; /* Green color for completed steps */
+  color: white; /* Text color */
+  font-weight: bold; /* Bold text */
+}

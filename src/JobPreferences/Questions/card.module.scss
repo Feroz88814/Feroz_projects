@@ -1,0 +1,17 @@
+.card {
+  background-color: #04102b;
+  max-height: 700px;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+  padding: 40px;
+  p {
+    color: #ffffff;
+    opacity: 0.2;
+    font-weight: 600;
+  }
+}

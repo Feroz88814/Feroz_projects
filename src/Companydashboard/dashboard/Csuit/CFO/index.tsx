@@ -12,13 +12,13 @@ import TermsModal from '../../../../Companydashboard/Common/Termsmodal'
 // import CompleteSearch from '../../../../pages/companieslite/completesearch'
 import { useRouter } from 'next/router'
 import Modal from './Preferences/ModalContent'
-
+import FilterModal from '../CFO/FilterModal'
 const Dashboard = () => {
   const [show, setShow] = useState(false)
   const handleShow = () => setShow(true)
   const handleClose = () => setShow(false)
   const router = useRouter()
-
+  const [showFilterModal, setShowFilterModal] = useState(false)
   const [activeKey, setActiveKey] = useState<string>('')
   const [radioOptions, setRadioOptions] = useState<
     { id: number; value: number; label: string }[]
@@ -65,7 +65,9 @@ const Dashboard = () => {
   const handleRadioChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSelectedRadioOption(event.target.id)
   }
-
+  const toggleFilterModal = () => {
+    setShowFilterModal((prevState) => !prevState)
+  }
   const { croles } = router.query
   let Role = ''
   if (croles === 'CFO') {
@@ -101,10 +103,12 @@ const Dashboard = () => {
                   : 'act-btn act-border act-border-gray'
               }
               href={`/companieslite/officers/${croles}`}
+              onClick={toggleFilterModal}
             >
               <Image src={filterIcon} alt="download icon" />
               <span>Filter</span>
             </Link>
+            <FilterModal isOpen={showFilterModal} />
             {!isCloseSearchVisible && (
               <Link
                 className="act-btn act-border act-border-gray"
