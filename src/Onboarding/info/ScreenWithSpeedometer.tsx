@@ -15,6 +15,7 @@ import { getUserType } from '../../pages/api/onboarding'
 
 const ScreenWithSpeedometer = ({
   data,
+  chartHeading,
   handleChangeQut,
   alldata,
   answerType,
@@ -129,7 +130,9 @@ const ScreenWithSpeedometer = ({
       <div className={`${industryName ? 'act-panelcard-highlight' : ''}`}>
         <SpeedoMeter
           dataSet={silderData}
-          title={`Your tenure compared to your peers`}
+          title={
+            chartHeading ? chartHeading : `Your tenure compared to your peers`
+          }
         />
       </div>
     </div>
