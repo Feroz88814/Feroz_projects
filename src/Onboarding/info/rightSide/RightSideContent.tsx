@@ -51,9 +51,18 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     'ready-to-go',
   ]
 
+  const scroll = () => {
+    let target = document.getElementById('scroll')
+    document.getElementById('div')?.scroll({
+      top: target?.offsetTop,
+      behavior: 'smooth',
+    })
+  }
+
   React.useEffect(() => {
     const pageIndex = pageSlugs.findIndex((x) => x === router.query.info)
     setCurrentStep(pageIndex + 1)
+    scroll()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, router.query.info])
 
@@ -216,6 +225,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     <>
       {data.length > 0 ? (
         <div
+          id="div"
           className={`${styles.act_onboardContent}
        ${styles.act_onboardContent__steps} position-relative`}
         >
@@ -233,7 +243,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                     Company
                   </div>
                 </div>
-                <div className={`${styles.progress_prece} col-6`}>
+                <div id="scroll" className={`${styles.progress_prece} col-6`}>
                   <CustomProgressBar
                     totalSteps={19}
                     currentStep={

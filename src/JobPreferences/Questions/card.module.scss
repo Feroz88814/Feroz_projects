@@ -13,5 +13,21 @@
     color: #ffffff;
     opacity: 0.2;
     font-weight: 600;
+    cursor: pointer;
   }
+}
+.selected {
+  opacity: 1;
+}
+
+.act-overlay {
+  position: absolute;
+  top: 0;
+  background: rgb(4 16 43 / 20%);
+  height: 100%;
+  width: 100%;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  display: block;
 }
