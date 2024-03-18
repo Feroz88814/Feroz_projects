@@ -13,7 +13,8 @@ const AllSet = () => {
   const handleSubmit = () => {
     const userType = getUserType('user')
 
-    const formUrl = '/onboarding/' + userType + '/revenue-growth-over-the-past-three-years'
+    const formUrl =
+      '/onboarding/' + userType + '/revenue-growth-over-the-past-three-years'
     if (userType) {
       //router.push('/myaccount')
       window.location.href = formUrl
