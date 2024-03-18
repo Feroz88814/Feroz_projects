@@ -1,5 +1,5 @@
 // pages/onboarding/ceo.tsx
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
@@ -11,10 +11,12 @@ import ThirdStep from '../cSuiteExecutive/steps/Thirdstep'
 import FourthStep from '../cSuiteExecutive/steps/FourthStep'
 import FifthStep from '../cSuiteExecutive/steps/FifthStep'
 import { VideoTypeProps } from '../../Components/Common/commonTypes'
+import { getDashboarddata } from '../../pages/api/dashboard'
 import Datafetch from '../DataFetching'
 import { saveData } from '../../pages/api/onboarding'
 import BackIcon from '../../Components/Common/BackIcon'
-
+import { isuserLoggedIn } from '../../Components/Common/Methods'
+import UserProfile from '../../Components/Common/UserProfile'
 const CsuiteExecutive = (props: VideoTypeProps) => {
   const { setIsVideoSmall } = props
 
@@ -31,7 +33,38 @@ const CsuiteExecutive = (props: VideoTypeProps) => {
     key_attribute: '',
     sec_data: '',
   })
-
+  useEffect(() => {
+    getDashboarddata()
+      .then((res: any) => {
+        if (
+          res &&
+          res.data &&
+          res.data.answersdata &&
+          res.data.answersdata.length > 0
+        ) {
+          const newData: { [key: string]: any } = {}
+          res.data.answersdata.forEach((answer: any) => {
+            newData[answer.question_id] = {
+              _id: answer._id,
+              user_id: answer.user_id,
+              question_id: answer.question_id,
+              key_attribute: answer.key_attribute,
+              answer_type: answer.answer_type,
+              answer: answer.answer,
+              sec_data: answer.sec_data,
+              user_token: answer.user_token,
+              createdAt: answer.createdAt,
+              updatedAt: answer.updatedAt,
+              __v: answer.__v,
+            }
+          })
+          setAllData(newData)
+        } else {
+          console.log('No data found')
+        }
+      })
+      .catch((err) => console.error('Error fetching dashboard data:', err))
+  }, [])
   const handleNextStep = () => {
     if (question.answer && typeof question.answer !== 'object') {
       const reqBody = {
@@ -61,19 +94,23 @@ const CsuiteExecutive = (props: VideoTypeProps) => {
           if (currentStep < totalSteps) {
             setCurrentStep(currentStep + 1)
           } else {
-            // If on the last step, navigate to the registration page
-            //router.push('/registration')
-            router.push(
-              {
-                pathname: `/registration`,
-                query: {
-                  uId: tempUserId,
-                  data: JSON.stringify(alldata),
-                  userType: 'CSuiteExecutive',
+            if (!isuserLoggedIn()) {
+              router.push(
+                {
+                  pathname: `/registration`,
+                  query: {
+                    uId: tempUserId,
+                    data: JSON.stringify(alldata),
+                    userType: 'CSuiteExecutive',
+                  },
                 },
-              },
-              `/registration`,
-            )
+                `/registration`,
+              )
+            } else {
+              router.push({
+                pathname: `/registration/createAccount`,
+              })
+            }
           }
         })
         .catch((error) => console.log('error', error))
@@ -109,8 +146,11 @@ const CsuiteExecutive = (props: VideoTypeProps) => {
 
       <div className={`${styles.act_stepscontainer}`}>
         {currentStep > 0 && (
-          <div className={styles.act_backBtn} onClick={handlePrevStep}>
-            <BackIcon />
+          <div className="d-flex justify-content-between  align-items-center">
+            <div className={styles.act_backBtn} onClick={handlePrevStep}>
+              <BackIcon />
+            </div>
+            <UserProfile />
           </div>
         )}
 

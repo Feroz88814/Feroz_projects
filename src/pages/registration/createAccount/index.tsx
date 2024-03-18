@@ -8,7 +8,8 @@ import StepComponent from '../../../Onboarding/Common/StepComponent'
 import Link from 'next/link'
 import { createAccount } from '../../api/onboarding'
 import { useRemoveBodyBorder } from '../../../Components/Common/Methods'
-
+import { getUserType } from '../../api/onboarding'
+import { isuserLoggedIn } from '../../../Components/Common/Methods'
 const CreateAccountSchema = Yup.object().shape({
   fullName: Yup.string().required('Full Name is required'),
   company: Yup.string().required('Company Name is required'),
@@ -25,24 +26,32 @@ const CreateAccount = () => {
   }, [userType, router])
 
   const handleSubmit = (values: any) => {
+    const userType = getUserType('user')
     createAccount({
       full_name: values.fullName,
       company_name: values.company,
     }).then((res: any) => {
       if (res.data.success) {
-        router.push(
-          {
-            pathname: `/registration/allSet`,
-            query: { userType: userType },
-          },
-          `/registration/allSet`,
-        )
+        if (!isuserLoggedIn()) {
+          router.push(
+            {
+              pathname: `/registration/allSet`,
+              query: { userType: userType },
+            },
+            `/registration/allSet`,
+          )
+        } else {
+          const formUrl =
+            '/onboarding/' +
+            userType +
+            '/revenue-growth-over-the-past-three-years'
+
+          window.location.href = formUrl
+        }
       } else {
         alert(`Error: ${res?.data?.message}`)
       }
     })
-    // You can add your navigation logic here
-    // router.push('/registration/allSet')
   }
 
   return (

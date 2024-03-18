@@ -1,0 +1,83 @@
+.preferencesModal {
+  max-width: 627px;
+  width: 100% !important;
+  border-radius: 16px 0px 0px 16px;
+  padding-bottom: 20px;
+}
+.preferencesModal .preferencesModalHead {
+  border-bottom: 1px solid var(--border-gray100);
+}
+.preferencesModal .preferencesModalHead button {
+  opacity: 1;
+  padding: 0;
+  margin: 0;
+}
+.preferencesModal .preferencesModalHead button:focus {
+  outline: 0;
+  box-shadow: none;
+}
+.preferencesModal .preferenceType {
+  border-bottom: 1px solid var(--border-gray100);
+}
+.preferencesModal .preferenceType:last-child {
+  border-bottom: 0;
+}
+.preferencesModal .preferenceType .btn_edit {
+  background-color: transparent;
+  letter-spacing: -1px;
+}
+.preferencesModal .preferenceType .preference_list {
+  margin-right: 24px;
+}
+.preferencesModal .preferenceType .preference_list p {
+  color: var(--gray-500);
+  letter-spacing: -1px;
+}
+.preferencesModal .preferenceType .preference_list ul {
+  padding: 0 !important;
+}
+.preferencesModal .preferenceType .preference_list ul li {
+  border-radius: 12px;
+  background: var(--bg-linegradient);
+  padding: 1px !important;
+}
+.preferencesModal .preferenceType .preference_list ul li .grdient_bg {
+  padding: 11px 20px !important;
+  background-color: white;
+  border-radius: 12px;
+}
+.preferencesModal .preferenceType .preference_list ul li p {
+  letter-spacing: 0;
+  text-transform: capitalize;
+  background: var(--text-gradient-page);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.preferencesTabs ul {
+  padding: 0 10px !important;
+}
+.preferencesTabs ul button {
+  padding: 26px 0px !important;
+}
+
+.targetCompanies {
+  border-bottom: 1px solid var(--border-gray100);
+  height: 75vh;
+}
+
+.checkbox_border_primary .form-check-input {
+  border-color: blue !important;
+}
+
+.checkbox_border_primary {
+  height: 20px;
+  width: 20px;
+}
+
+.accordion-button:not(.collapsed) {
+  color: none; /* or specify your desired color */
+  background-color: none !important; /* or specify your desired background color */
+  box-shadow: none; /* remove the box shadow */
+}/*# sourceMappingURL=modal.module.css.map */

@@ -1,0 +1,7 @@
+.act_slideheading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}/*# sourceMappingURL=Sections.module.css.map */

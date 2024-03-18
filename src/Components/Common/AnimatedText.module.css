@@ -1,0 +1,40 @@
+.animatedText {
+  overflow: hidden;
+  margin-right: auto;
+  width: 400px;
+  max-width: 100%;
+}
+@media (min-width: 768px) {
+  .animatedText {
+    text-align: left;
+  }
+}
+
+.textItem {
+  position: relative;
+  color: #000;
+  top: 30%;
+  margin-left: 5px;
+}
+
+.textItem::after {
+  content: " ";
+  position: absolute;
+  padding-left: 30px;
+  color: #fff;
+  width: 450px;
+  animation: textrotate 8s linear infinite;
+  -webkit-animation: textrotate 8s linear infinite;
+}
+
+@keyframes textrotate {
+  0% {
+    content: "Developer";
+  }
+  50% {
+    content: "Designer";
+  }
+  100% {
+    content: "Animator";
+  }
+}/*# sourceMappingURL=AnimatedText.module.css.map */

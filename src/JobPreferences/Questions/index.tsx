@@ -81,14 +81,14 @@ const Question = () => {
   ])
 
   const handleSliderChange = (newValue: any) => {
-    setValue(newValue )
+    setValue(newValue)
   }
 
   return (
     <div className={` ${style.job_questions} position-relative`}>
       <Step currentStep={step} stepNumber={1}>
         <form onSubmit={handleSubmit} className={style.glbl_stepfrm}>
-          <Row className='justify-content-between'>
+          <Row className="justify-content-between">
             <Col md={6}>
               <div className={style.frm_sp}>
                 <div>
@@ -109,7 +109,7 @@ const Question = () => {
             </Col>
             <Col md={5}>
               {/* <Image src={CEOImg} alt="Ceo-img" className="img-fluid" /> */}
-              <JobRolesCard/>
+              <JobRolesCard />
             </Col>
           </Row>
         </form>

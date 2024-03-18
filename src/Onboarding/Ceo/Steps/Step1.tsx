@@ -19,8 +19,13 @@ const Step1 = (props: any) => {
   const defaultValues = options?.filter(
     (va: any) => va.value === alldata[data?.postID]?.answer,
   )
+
+  console.log('--ceo-1--', defaultValues)
   const [industry, setIndustry] = React.useState<any>(defaultValues)
   React.useEffect(() => {
+    if (defaultValues?.length) {
+      setIndustry(defaultValues)
+    }
     const qutParam = {
       question_id: data?.postID || 1,
       answer_type: 'industry',

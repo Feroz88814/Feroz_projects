@@ -15,7 +15,7 @@ const SecondStep = (props: any) => {
   const defaultValues = options?.filter(
     (va: any) => va.value === alldata[data?.postID]?.answer,
   )
-
+  console.log('==suit==2', defaultValues)
   const [role, setRole] = React.useState<any>()
   React.useEffect(() => {
     setIsVideoSmall(false)
