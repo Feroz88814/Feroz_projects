@@ -1,82 +1,36 @@
-import React, { useState } from 'react'
+import React from 'react'
 import styles from './card.module.scss'
 
-const JobRolesCard = () => {
-  const [selectedValues, setSelectedValues] = useState<any[]>([])
+const JobRolesCard = ({ options, selectedOptions }: any) => {
+  const wordsArray = options.map((option: any) => option.value)
+  const selected = selectedOptions.map((el: any) => el.value)
+  const filteredWordsArray = wordsArray.filter(
+    (word:any) => !selected.includes(word),
+  )
+  const index = Math.floor(wordsArray.length / 2)
 
-  const wordsArray = [
-    'CTO',
-    'GC',
-    'CXO',
-    'CDO',
-    'CHRO',
-    'CSO',
-    'CDO',
-    'CEO',
-    'CIO',
-    'CFO',
-    'CMO',
-    'CCO',
-    'CPO',
-    'CAO',
-    'CGO',
-  ]
 
-  const toggleSelection = (word: any) => {
-    if (selectedValues.includes(word)) {
-      setSelectedValues(selectedValues.filter((item) => item !== word))
-    } else {
-      setSelectedValues([...selectedValues, word])
-    }
-  }
-  const options = [
-    {
-      value: 'CTO',
-      label: 'Chief Technology Officer (CTO)',
-    },
-    {
-      value: 'CFO',
-      label: 'Chief Financial Officer (CFO)',
-    },
-    {
-      value: 'COO',
-      label: 'Chief Operating Officer',
-    },
-    {
-      value: 'CMO',
-      label: 'Chief Marketing Officer',
-    },
-    {
-      value: 'CHRO',
-      label: 'Chief Human Resources Officer',
-    },
-    {
-      value: 'CDO',
-      label: 'Chief Data Officer',
-    },
-  ]
-  
+  selected.length > 0
+    ? filteredWordsArray.splice(index, 1, null)
+    : filteredWordsArray.splice(index, 0)
+
   return (
-    <>
+    <div className="position-relative">
       <div className={styles.card}>
-        {wordsArray.map((word) => (
-          <p
-            className={`fs-40 ${
-              selectedValues.includes(word) ? styles.selected : ''
-            } ${styles.p}`}
-            key={word}
-            onClick={() => toggleSelection(word)}
-          >
+        {filteredWordsArray.map((word: any) => (
+          <p className="fs-40" key={word}>
             {word}
           </p>
         ))}
       </div>
-      <div className={styles['act-overlay']}>
-        {options?.map((el:any) => (
-          <p className='fs-40' key={el.value}>{el.value}</p>
+      {selected.length>0&& <div className={styles.selected}>
+        {selected.map((item: any) => (
+          <p className="fs-40" key={item}>
+            {item}
+          </p>
         ))}
-      </div>
-    </>
+      </div>}
+    </div>
   )
 }
 
