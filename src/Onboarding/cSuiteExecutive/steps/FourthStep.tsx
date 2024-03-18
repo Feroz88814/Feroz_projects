@@ -34,7 +34,7 @@ const FourthStep = ({ data, handleChangeQut, alldata }: any) => {
       answer_type: 'cEmployees',
       answer: Number(sliderValue),
       key_attribute: data?.keyAttr,
-      sec_data: sliderValue,
+      sec_data: 0,
     }
     handleChangeQut(qutParam)
   }, [sliderValue])
@@ -43,7 +43,7 @@ const FourthStep = ({ data, handleChangeQut, alldata }: any) => {
   const handleAfterChange = () => {
     setSliderData(sliderValue)
   }
-
+  console.log(silderData, 'silderData')
   return (
     <div className={`${styles.act_stepsgrid} `}>
       <div>
@@ -100,7 +100,7 @@ const FourthStep = ({ data, handleChangeQut, alldata }: any) => {
         </div>
       </div>
       <div className="">
-        <SpeedoMeter dataSet={silderData} />
+        <SpeedoMeter dataSet={0} />
       </div>
     </div>
   )

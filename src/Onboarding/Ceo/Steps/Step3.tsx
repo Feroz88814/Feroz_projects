@@ -34,7 +34,7 @@ const Step3 = ({ data, handleChangeQut, alldata }: any) => {
       answer_type: 'employees',
       answer: sliderValue,
       key_attribute: data?.keyAttr,
-      sec_data: sliderValue,
+      sec_data: 0,
     }
     handleChangeQut(qutParam)
   }, [sliderValue])
@@ -43,6 +43,7 @@ const Step3 = ({ data, handleChangeQut, alldata }: any) => {
   const handleAfterChange = () => {
     setSliderData(sliderValue)
   }
+  console.log(silderData, 'pass to chart..')
   return (
     <div className={`${styles.act_stepsgrid} `}>
       <div>
@@ -99,10 +100,7 @@ const Step3 = ({ data, handleChangeQut, alldata }: any) => {
         </div>
       </div>
       <div className="">
-        <SpeedoMeter
-          dataSet={silderData}
-          title={`Size of your company by Employees`}
-        />
+        <SpeedoMeter dataSet={0} title={`Size of your company by Employees`} />
       </div>
     </div>
   )

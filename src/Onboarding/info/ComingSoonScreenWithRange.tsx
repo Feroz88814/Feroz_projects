@@ -66,7 +66,6 @@ const ComingSoonScreenSlider = ({
           max={rcsliderOptions?.max}
           value={sliderValue}
           onChange={handleSliderChange}
-          format={'dollars'}
           unit_for_min={rcsliderOptions?.unit_for_min}
           unit_for_max={rcsliderOptions?.unit_for_max}
           marks={Object.keys(marks).length > 0 ? marks : null}
