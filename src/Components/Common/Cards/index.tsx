@@ -85,7 +85,7 @@ const CustomCard: React.FC<CustomCardProps> = ({
               )}
               {isOpen && (
                 <div
-                  className={`${styles.act_recCard__content} mt-2 mt-md-0`}
+                  className={`${styles.act_recCard__content} act-border-rec mt-2 mt-md-0`}
                 >
                   {content}
                 </div>
