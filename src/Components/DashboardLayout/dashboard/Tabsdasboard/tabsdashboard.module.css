@@ -1,0 +1,226 @@
+.fs-64 {
+  font-size: 2.25rem;
+  line-height: 120%;
+  letter-spacing: -2px;
+}
+@media (min-width: 768px) {
+  .fs-64 {
+    font-size: 3rem;
+    letter-spacing: -4px;
+  }
+}
+@media (min-width: 992px) {
+  .fs-64 {
+    font-size: 4rem;
+  }
+}
+
+.fs-40 {
+  font-size: 1.25rem;
+  letter-spacing: -1px;
+}
+@media (min-width: 768px) {
+  .fs-40 {
+    font-size: 1.875rem;
+  }
+}
+@media (min-width: 992px) {
+  .fs-40 {
+    font-size: 2.5rem;
+  }
+}
+
+.fs-36 {
+  font-size: 1.25rem;
+  letter-spacing: -1px;
+}
+@media (min-width: 768px) {
+  .fs-36 {
+    font-size: 1.625rem;
+  }
+}
+@media (min-width: 992px) {
+  .fs-36 {
+    font-size: 2.25rem;
+  }
+}
+
+.fs-32 {
+  font-size: 1.25rem;
+  line-height: 140%;
+  letter-spacing: var(--spacing1);
+}
+@media (min-width: 768px) {
+  .fs-32 {
+    font-size: 1.625rem;
+  }
+}
+@media (min-width: 992px) {
+  .fs-32 {
+    font-size: 2rem;
+  }
+}
+
+.fs-26 {
+  font-size: 1.25rem;
+  line-height: 146%;
+}
+@media (min-width: 768px) {
+  .fs-26 {
+    font-size: 1.875rem;
+  }
+}
+@media (min-width: 992px) {
+  .fs-26 {
+    font-size: 1.625rem;
+  }
+}
+
+.fs-24 {
+  font-size: 1.125rem;
+}
+@media (min-width: 992px) {
+  .fs-24 {
+    font-size: 1.5rem;
+  }
+}
+
+.fs-20 {
+  font-size: 1rem;
+}
+@media (min-width: 768px) {
+  .fs-20 {
+    font-size: 1.125rem;
+  }
+}
+@media (min-width: 992px) {
+  .fs-20 {
+    font-size: 1.25rem;
+  }
+}
+
+.fs-18 {
+  font-size: 1rem;
+}
+@media (min-width: 992px) {
+  .fs-18 {
+    font-size: 1.125rem;
+  }
+}
+
+.fs-16 {
+  font-size: 0.875rem;
+}
+@media (min-width: 992px) {
+  .fs-16 {
+    font-size: 1rem;
+  }
+}
+
+.fs-14 {
+  font-size: 0.75rem;
+}
+@media (min-width: 992px) {
+  .fs-14 {
+    font-size: 0.875rem;
+  }
+}
+
+.fs-12 {
+  font-size: 0.625rem;
+  line-height: 16px;
+}
+@media (min-width: 992px) {
+  .fs-12 {
+    font-size: 0.75rem;
+  }
+}
+
+:is(.fs-40, .fs-24, .fs-20, .fs-18, .fs-16) {
+  line-height: 140%;
+}
+
+.act-lettrspace1 {
+  letter-spacing: var(--spacing1);
+}
+
+.fw-semibold {
+  font-weight: var(--fw-600);
+}
+
+.fw-medium {
+  font-weight: var(--fw-500);
+}
+
+.fw-reg {
+  font-weight: var(--fw-400) !important;
+}
+
+@media (min-width: 768px) {
+  .act-tabs-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 440px) 1fr;
+    gap: 25px;
+  }
+}
+
+.act-cardtab-list {
+  display: grid;
+  gap: 20px;
+}
+.act-cardtab-list-horizontal {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.act-buttonTabs-container {
+  display: flex;
+  gap: 12px;
+}
+@media (min-width: 768px) {
+  .act-buttonTabs-container {
+    gap: 15px;
+  }
+}
+
+.act-btntab-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-inline: 0.6rem;
+  padding-block: 0.6rem !important;
+}
+@media (min-width: 768px) {
+  .act-btntab-item {
+    padding-block: 0.45rem !important;
+    padding-inline: 1rem;
+  }
+}
+
+.act-flex-inline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.act-tchart-maincontent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+@media (min-width: 768px) {
+  .act-tchart-maincontent {
+    gap: 60px;
+  }
+}
+
+.act-barchart-wrap {
+  width: 423px;
+  max-width: 100%;
+}
+
+.more_btn {
+  margin-top: 20px;
+  padding: 1.24rem 1.25rem;
+}/*# sourceMappingURL=tabsdashboard.module.css.map */

@@ -22,7 +22,7 @@ const Insights = () => {
     <DashboardLayout>
       <div className={`${insights['act-maincontent-wrap']} pt-md-3`}>
         {/* Header */}
-        <div className="act-flexVr justify-content-between">
+        <div className="act-flexVr justify-content-between mb-3 mb-md-0">
           <HeadingComponent title="More Insights" backButton={true} />
           <button className="act-btn act-border act-border-gray act-btndownload">
             <span>Download</span>

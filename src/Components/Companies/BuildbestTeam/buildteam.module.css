@@ -1,0 +1,250 @@
+.fs-64 {
+  font-size: 2.25rem;
+  line-height: 120%;
+  letter-spacing: -2px;
+}
+@media (min-width: 768px) {
+  .fs-64 {
+    font-size: 3rem;
+    letter-spacing: -4px;
+  }
+}
+@media (min-width: 992px) {
+  .fs-64 {
+    font-size: 4rem;
+  }
+}
+
+.fs-40 {
+  font-size: 1.25rem;
+  letter-spacing: -1px;
+}
+@media (min-width: 768px) {
+  .fs-40 {
+    font-size: 1.875rem;
+  }
+}
+@media (min-width: 992px) {
+  .fs-40 {
+    font-size: 2.5rem;
+  }
+}
+
+.fs-36 {
+  font-size: 1.25rem;
+  letter-spacing: -1px;
+}
+@media (min-width: 768px) {
+  .fs-36 {
+    font-size: 1.625rem;
+  }
+}
+@media (min-width: 992px) {
+  .fs-36 {
+    font-size: 2.25rem;
+  }
+}
+
+.fs-32 {
+  font-size: 1.25rem;
+  line-height: 140%;
+  letter-spacing: var(--spacing1);
+}
+@media (min-width: 768px) {
+  .fs-32 {
+    font-size: 1.625rem;
+  }
+}
+@media (min-width: 992px) {
+  .fs-32 {
+    font-size: 2rem;
+  }
+}
+
+.fs-26 {
+  font-size: 1.25rem;
+  line-height: 146%;
+}
+@media (min-width: 768px) {
+  .fs-26 {
+    font-size: 1.875rem;
+  }
+}
+@media (min-width: 992px) {
+  .fs-26 {
+    font-size: 1.625rem;
+  }
+}
+
+.fs-24 {
+  font-size: 1.125rem;
+}
+@media (min-width: 992px) {
+  .fs-24 {
+    font-size: 1.5rem;
+  }
+}
+
+.fs-20 {
+  font-size: 1rem;
+}
+@media (min-width: 768px) {
+  .fs-20 {
+    font-size: 1.125rem;
+  }
+}
+@media (min-width: 992px) {
+  .fs-20 {
+    font-size: 1.25rem;
+  }
+}
+
+.fs-18 {
+  font-size: 1rem;
+}
+@media (min-width: 992px) {
+  .fs-18 {
+    font-size: 1.125rem;
+  }
+}
+
+.fs-16 {
+  font-size: 0.875rem;
+}
+@media (min-width: 992px) {
+  .fs-16 {
+    font-size: 1rem;
+  }
+}
+
+.fs-14 {
+  font-size: 0.75rem;
+}
+@media (min-width: 992px) {
+  .fs-14 {
+    font-size: 0.875rem;
+  }
+}
+
+.fs-12 {
+  font-size: 0.625rem;
+  line-height: 16px;
+}
+@media (min-width: 992px) {
+  .fs-12 {
+    font-size: 0.75rem;
+  }
+}
+
+:is(.fs-40, .fs-24, .fs-20, .fs-18, .fs-16) {
+  line-height: 140%;
+}
+
+.act-lettrspace1 {
+  letter-spacing: var(--spacing1);
+}
+
+.fw-semibold {
+  font-weight: var(--fw-600);
+}
+
+.fw-medium, .act_verticalScroll__cntItem_des {
+  font-weight: var(--fw-500);
+}
+
+.fw-reg {
+  font-weight: var(--fw-400) !important;
+}
+
+.act_secgap {
+  display: grid;
+  gap: 3.5rem;
+}
+
+.act_sectionheading span {
+  display: block;
+}
+
+.act_gridrow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+}
+
+.act-scrollFigright {
+  position: relative;
+}
+
+.act-scrollFigright img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.act-scrollFigright img.active {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 1;
+}
+
+.act_projectlink {
+  position: absolute;
+  top: 0px;
+  height: 100vh;
+  width: 100%;
+  display: block;
+}
+.act_projectlink_figwrap {
+  height: 100%;
+  width: 100%;
+  padding-inline: 3rem;
+}
+
+.act_figinfo {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+}
+
+.act_pos_rel {
+  position: relative;
+}
+
+.act_verticalScroll__cntItemheading {
+  display: inline-block;
+}
+.act_verticalScroll__cntItemheading > span {
+  display: block;
+}
+.act_verticalScroll__cntItem_des {
+  color: var(--grey-700);
+}
+
+.act_btngroup {
+  display: flex;
+  margin-top: 2.5rem;
+}
+@media (max-width: 767px) {
+  .act_btngroup {
+    flex-direction: column;
+  }
+  .act_btngroup .act-btn-auto {
+    width: 100% !important;
+  }
+}
+@media (min-width: 768px) {
+  .act_btngroup {
+    gap: 26px;
+  }
+}
+
+@media (max-width: 767px) {
+  .mobileAccordionOpen {
+    opacity: 1;
+    height: auto;
+    max-height: none;
+  }
+}/*# sourceMappingURL=buildteam.module.css.map */

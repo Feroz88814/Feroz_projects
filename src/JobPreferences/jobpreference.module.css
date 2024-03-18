@@ -1,0 +1,127 @@
+.job_banner {
+  background-image: url(../../public/images/JobPreference/job_bg.svg);
+  background-repeat: no-repeat;
+  background-position: center right;
+  height: calc(100vh - 45px);
+}
+.job_banner a {
+  display: flex;
+  justify-content: center;
+}
+.job_banner .container {
+  height: 100%;
+}
+
+.job_banner_txt {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: -1;
+}
+.job_banner_txt h1 {
+  min-width: 1200px;
+  transition: 0.5s;
+}
+.job_banner_txt h1 span {
+  background: linear-gradient(267deg, #2968e4 15.55%, #d74afe 85.89%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.thrd_txt {
+  position: absolute;
+  bottom: -20%;
+  right: 0;
+  transform: translateY(20%);
+  max-width: 467px;
+  text-align: right;
+  z-index: 1;
+}
+.thrd_txt p {
+  font-size: 24px;
+  font-weight: var(--fw-500);
+  color: var(--gray-400);
+  margin-bottom: 24px !important;
+}
+
+.job_questions {
+  justify-content: center !important;
+  background-color: #fff;
+  padding: 38px;
+  display: flex;
+  flex-direction: column;
+}
+.job_questions h2 {
+  font-size: 32px;
+  color: #04102b;
+  font-weight: 600;
+}
+
+.glbl_stepfrm h2 {
+  margin-bottom: 40px;
+}
+.glbl_stepfrm .back_img {
+  margin-bottom: 40px;
+  width: -moz-fit-content;
+  width: fit-content;
+  cursor: pointer;
+}
+.glbl_stepfrm .frm_sp {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.react-dropdown-select-content span {
+  background: transparent !important;
+}
+
+.all_set_sec {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 90px);
+  justify-content: center;
+}
+.all_set_sec figure {
+  margin-bottom: 24px;
+}
+.all_set_sec h2 {
+  font-size: 32px;
+  font-weight: var(--fw-600);
+  background: linear-gradient(90deg, #2968e4 0.17%, #d74afe 100.17%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 12px;
+}
+.all_set_sec p {
+  font-size: 24px;
+  font-weight: var(--fw-500);
+  line-height: 1.33;
+  letter-spacing: -1px;
+  color: var(--gray-400);
+  margin-bottom: 40px !important;
+}
+
+.banner_txt {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.scrollable_list {
+  height: 200px;
+  overflow: auto;
+}
+.scrollable_list li {
+  padding: 10px;
+  margin: 0 5px;
+  cursor: pointer;
+}
+.scrollable_list li.active {
+  font-weight: bold;
+}/*# sourceMappingURL=jobpreference.module.css.map */

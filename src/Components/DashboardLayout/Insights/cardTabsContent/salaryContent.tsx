@@ -140,8 +140,8 @@ const SalaryContent = ({ dashData }: any) => {
   ]
   return (
     <div>
-      <div className="act-border-rec">
-        <div className="act-flexVr justify-content-lg-between">
+      <div className="act-border-rec no-border-mobile">
+        <div className="act-flexVr justify-content-lg-between act-mob-flexVr">
           <HeadingComponent title="Salary Ratios" subTitle={true} />
           <NavBarGroup />
         </div>

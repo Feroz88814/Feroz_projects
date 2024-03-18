@@ -1,0 +1,300 @@
+.fs-64 {
+  font-size: 2.25rem;
+  line-height: 120%;
+  letter-spacing: -2px;
+}
+@media (min-width: 768px) {
+  .fs-64 {
+    font-size: 3rem;
+    letter-spacing: -4px;
+  }
+}
+@media (min-width: 992px) {
+  .fs-64 {
+    font-size: 4rem;
+  }
+}
+
+.fs-40 {
+  font-size: 1.25rem;
+  letter-spacing: -1px;
+}
+@media (min-width: 768px) {
+  .fs-40 {
+    font-size: 1.875rem;
+  }
+}
+@media (min-width: 992px) {
+  .fs-40 {
+    font-size: 2.5rem;
+  }
+}
+
+.fs-36 {
+  font-size: 1.25rem;
+  letter-spacing: -1px;
+}
+@media (min-width: 768px) {
+  .fs-36 {
+    font-size: 1.625rem;
+  }
+}
+@media (min-width: 992px) {
+  .fs-36 {
+    font-size: 2.25rem;
+  }
+}
+
+.fs-32 {
+  font-size: 1.25rem;
+  line-height: 140%;
+  letter-spacing: var(--spacing1);
+}
+@media (min-width: 768px) {
+  .fs-32 {
+    font-size: 1.625rem;
+  }
+}
+@media (min-width: 992px) {
+  .fs-32 {
+    font-size: 2rem;
+  }
+}
+
+.fs-26 {
+  font-size: 1.25rem;
+  line-height: 146%;
+}
+@media (min-width: 768px) {
+  .fs-26 {
+    font-size: 1.875rem;
+  }
+}
+@media (min-width: 992px) {
+  .fs-26 {
+    font-size: 1.625rem;
+  }
+}
+
+.fs-24 {
+  font-size: 1.125rem;
+}
+@media (min-width: 992px) {
+  .fs-24 {
+    font-size: 1.5rem;
+  }
+}
+
+.fs-20 {
+  font-size: 1rem;
+}
+@media (min-width: 768px) {
+  .fs-20 {
+    font-size: 1.125rem;
+  }
+}
+@media (min-width: 992px) {
+  .fs-20 {
+    font-size: 1.25rem;
+  }
+}
+
+.fs-18 {
+  font-size: 1rem;
+}
+@media (min-width: 992px) {
+  .fs-18 {
+    font-size: 1.125rem;
+  }
+}
+
+.fs-16 {
+  font-size: 0.875rem;
+}
+@media (min-width: 992px) {
+  .fs-16 {
+    font-size: 1rem;
+  }
+}
+
+.fs-14 {
+  font-size: 0.75rem;
+}
+@media (min-width: 992px) {
+  .fs-14 {
+    font-size: 0.875rem;
+  }
+}
+
+.fs-12 {
+  font-size: 0.625rem;
+  line-height: 16px;
+}
+@media (min-width: 992px) {
+  .fs-12 {
+    font-size: 0.75rem;
+  }
+}
+
+:is(.fs-40, .fs-24, .fs-20, .fs-18, .fs-16) {
+  line-height: 140%;
+}
+
+.act-lettrspace1 {
+  letter-spacing: var(--spacing1);
+}
+
+.fw-semibold {
+  font-weight: var(--fw-600);
+}
+
+.fw-medium {
+  font-weight: var(--fw-500);
+}
+
+.fw-reg {
+  font-weight: var(--fw-400) !important;
+}
+
+.act-leftside-menu {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  background-color: var(--primary-blue-700);
+  z-index: 100;
+  transition: all 0.25s ease-in-out;
+}
+@media (max-width: 767px) {
+  .act-leftside-menu {
+    right: 0;
+  }
+}
+@media (min-width: 768px) {
+  .act-leftside-menu {
+    width: var(--leftbar-width-sm);
+    min-width: var(--leftbar-width-sm);
+    top: 0;
+  }
+}
+
+.act-leftside-back {
+  padding-inline: 1rem;
+  padding-block: 1.7rem;
+  cursor: pointer;
+}
+.act-leftside-back > img {
+  position: relative;
+  transform: rotate(180deg) translateX(50%);
+  left: 50%;
+}
+
+.sidemenu_list {
+  display: flex;
+  padding-inline: 0.65rem !important;
+  text-align: center;
+}
+@media (max-width: 767px) {
+  .sidemenu_list {
+    justify-content: space-between;
+  }
+}
+@media (min-width: 768px) {
+  .sidemenu_list {
+    padding-inline: 1rem !important;
+    gap: 0.625rem;
+    flex-direction: column;
+  }
+}
+.sidemenu_list__item {
+  padding-block: 0.5rem !important;
+}
+@media (max-width: 767px) {
+  .sidemenu_list__item {
+    width: 20%;
+  }
+}
+@media (max-width: 767px) {
+  .sidemenu_list__item.active {
+    font-weight: 600;
+  }
+}
+.sidemenu_list__item.active .sidemenulink {
+  transition: all 0.25s ease-in-out;
+  background: var(--bg-gradient-info);
+  box-shadow: inset 0px 4px 8px 0px rgba(255, 255, 255, 0.2);
+}
+
+.sidemenulink {
+  border-radius: var(--bs-brrd-8);
+  gap: 0.3125rem;
+  width: 100%;
+  color: var(--white);
+  text-decoration: none;
+  transition: none;
+  white-space: nowrap;
+  cursor: pointer;
+  padding: 0.7rem 0.35rem;
+}
+@media (max-width: 767px) {
+  .sidemenulink {
+    display: flex;
+    flex-direction: column;
+  }
+}
+@media (min-width: 768px) {
+  .sidemenulink {
+    gap: 0.625rem;
+    padding: 1.2rem 1.25rem;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+.sidemenulink > span {
+  display: block;
+  letter-spacing: var(--spacing1);
+  line-height: 1.5625rem !important;
+}
+@media (max-width: 767px) {
+  .sidemenulink > span {
+    font-size: 0.75rem !important;
+    line-height: 1rem !important;
+  }
+}
+@media (min-width: 768px) {
+  .sidemenulink > span {
+    visibility: hidden;
+    display: inline-block;
+  }
+}
+@media (max-width: 767px) {
+  .sidemenulink > img {
+    margin: 0 auto;
+    height: 1.25rem;
+  }
+}
+
+.act-logout {
+  position: fixed;
+  bottom: 2rem;
+  left: 2rem;
+  display: flex;
+  gap: 0.625rem;
+  cursor: pointer;
+}
+.act-logout > span {
+  display: inline-block;
+  visibility: hidden;
+  letter-spacing: var(--spacing1);
+  line-height: 1.5625rem !important;
+  color: var(--white);
+}
+
+.act-expanedMenu .sidemenulink span,
+.act-expanedMenu .act-logout span {
+  visibility: visible;
+  transition: all 0.25s ease-in-out;
+}
+.act-expanedMenu .act-leftside-back > img {
+  left: 0;
+  transform: rotate(0deg) translateX(0%);
+}/*# sourceMappingURL=sidenavigation.module.css.map */

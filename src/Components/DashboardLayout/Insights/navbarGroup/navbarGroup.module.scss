@@ -1,6 +1,12 @@
+@import "../../../../styles/0-base/functions";
+@import "../../../../styles/utilities/text";
+
 .act-navbarbox-list {
     display: flex;
-    gap: 15px;
+    gap: 10px;
+    @include respond(small) {
+        gap: 15px;
+    }
     &__item {
         display: flex;
         gap: 5px;
@@ -14,11 +20,15 @@
 }
 
 .act-recbox {
-    width: 56px;
-    height: 21px;
+    width: 36px;
+    height: 16px;
     border-radius: 5px;
     background: linear-gradient(to right, #DEE3FB 0%, #C2CCFF 100%);
     box-shadow: inset 0 2.57 5.146 0 rgba(255, 255, 255, 0.2);
+    @include respond(small) {
+        width: 56px;
+        height: 21px;
+    }
     &--sec {
         background: linear-gradient(to right, #214B9C 0%, #15387D 100%);  
     }

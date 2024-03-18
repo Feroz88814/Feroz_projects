@@ -57,6 +57,14 @@ li, p {
   justify-content: center;
 }
 
+.act-mob-flexVr {
+  @include respond(mobile) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
 
 .act-overflow { 
   overflow: hidden;

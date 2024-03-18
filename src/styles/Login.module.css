@@ -1,0 +1,74 @@
+.act-login-wrap {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: auto;
+}
+
+@media (min-width: 768px) {
+  .act_formconatiner {
+    width: 33.125rem;
+    max-width: 100%;
+    padding-bottom: 5rem;
+  }
+}
+
+.act_fieldsgroup {
+  margin-top: 2.5rem;
+  display: grid;
+  gap: 5px;
+}
+
+.act-btnsm {
+  width: 100%;
+}
+@media (min-width: 992px) {
+  .act-btnsm {
+    width: 12.625rem;
+  }
+}
+
+.act-btngroup {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+@media (min-width: 768px) {
+  .act-btngroup {
+    position: relative;
+    bottom: 0;
+    height: 100%;
+  }
+}
+
+.act_passStar {
+  position: absolute;
+  top: 1.75rem;
+  background: var(--grey-50);
+}
+
+.forgot {
+  width: 100%;
+}
+@media (min-width: 992px) {
+  .forgot {
+    width: -moz-fit-content;
+    width: fit-content;
+  }
+}
+
+.loader {
+  width: 1em;
+  height: 1em;
+  border-width: 0.15em;
+  margin-left: 7px;
+}
+
+.frgt_btngrp button {
+  margin-right: 15px;
+}
+
+.passwordSubmit {
+  justify-content: center;
+}/*# sourceMappingURL=Login.module.css.map */

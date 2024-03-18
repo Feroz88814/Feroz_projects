@@ -1,0 +1,215 @@
+.fs-64 {
+  font-size: 2.25rem;
+  line-height: 120%;
+  letter-spacing: -2px;
+}
+@media (min-width: 768px) {
+  .fs-64 {
+    font-size: 3rem;
+    letter-spacing: -4px;
+  }
+}
+@media (min-width: 992px) {
+  .fs-64 {
+    font-size: 4rem;
+  }
+}
+
+.fs-40 {
+  font-size: 1.25rem;
+  letter-spacing: -1px;
+}
+@media (min-width: 768px) {
+  .fs-40 {
+    font-size: 1.875rem;
+  }
+}
+@media (min-width: 992px) {
+  .fs-40 {
+    font-size: 2.5rem;
+  }
+}
+
+.fs-36 {
+  font-size: 1.25rem;
+  letter-spacing: -1px;
+}
+@media (min-width: 768px) {
+  .fs-36 {
+    font-size: 1.625rem;
+  }
+}
+@media (min-width: 992px) {
+  .fs-36 {
+    font-size: 2.25rem;
+  }
+}
+
+.fs-32, .act-experience {
+  font-size: 1.25rem;
+  line-height: 140%;
+  letter-spacing: var(--spacing1);
+}
+@media (min-width: 768px) {
+  .fs-32, .act-experience {
+    font-size: 1.625rem;
+  }
+}
+@media (min-width: 992px) {
+  .fs-32, .act-experience {
+    font-size: 2rem;
+  }
+}
+
+.fs-26 {
+  font-size: 1.25rem;
+  line-height: 146%;
+}
+@media (min-width: 768px) {
+  .fs-26 {
+    font-size: 1.875rem;
+  }
+}
+@media (min-width: 992px) {
+  .fs-26 {
+    font-size: 1.625rem;
+  }
+}
+
+.fs-24 {
+  font-size: 1.125rem;
+}
+@media (min-width: 992px) {
+  .fs-24 {
+    font-size: 1.5rem;
+  }
+}
+
+.fs-20 {
+  font-size: 1rem;
+}
+@media (min-width: 768px) {
+  .fs-20 {
+    font-size: 1.125rem;
+  }
+}
+@media (min-width: 992px) {
+  .fs-20 {
+    font-size: 1.25rem;
+  }
+}
+
+.fs-18 {
+  font-size: 1rem;
+}
+@media (min-width: 992px) {
+  .fs-18 {
+    font-size: 1.125rem;
+  }
+}
+
+.fs-16 {
+  font-size: 0.875rem;
+}
+@media (min-width: 992px) {
+  .fs-16 {
+    font-size: 1rem;
+  }
+}
+
+.fs-14 {
+  font-size: 0.75rem;
+}
+@media (min-width: 992px) {
+  .fs-14 {
+    font-size: 0.875rem;
+  }
+}
+
+.fs-12 {
+  font-size: 0.625rem;
+  line-height: 16px;
+}
+@media (min-width: 992px) {
+  .fs-12 {
+    font-size: 0.75rem;
+  }
+}
+
+:is(.fs-40, .fs-24, .fs-20, .fs-18, .fs-16) {
+  line-height: 140%;
+}
+
+.act-lettrspace1 {
+  letter-spacing: var(--spacing1);
+}
+
+.fw-semibold {
+  font-weight: var(--fw-600);
+}
+
+.fw-medium {
+  font-weight: var(--fw-500);
+}
+
+.fw-reg {
+  font-weight: var(--fw-400) !important;
+}
+
+.act-portfolio-container {
+  display: grid;
+  gap: 25px;
+  padding-inline: 2.5rem;
+  padding-block: 2.5rem;
+}
+
+.act-panelheading {
+  font-size: 1.75rem;
+  line-height: 140%;
+}
+
+.act-grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.act-panelhead-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.act-experience {
+  display: inline-block;
+  letter-spacing: var(--spacing1);
+}
+.act-experience b {
+  letter-spacing: var(--spacing1);
+}
+
+.act-companies-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  -moz-column-gap: 100px;
+       column-gap: 100px;
+  row-gap: 40px;
+}
+.act-companies-list__item {
+  position: relative;
+  padding-left: 1.2rem !important;
+}
+.act-companies-list__item span {
+  display: block;
+  color: var(--gray-500);
+  font-weight: var(--fw-500);
+}
+
+.act-gradient-circle {
+  height: 0.75rem;
+  width: 0.75rem;
+  border-radius: 50%;
+  position: absolute;
+  top: 6px;
+  left: 0;
+}/*# sourceMappingURL=portfolio.module.css.map */
