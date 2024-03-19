@@ -53,7 +53,6 @@ const PeformanceContent = ({ dataset }: any) => {
       .then((res: any) => setRevGrow(res.data))
       .catch((err: any) => console.log(err))
   }, [])
-  console.log(revGrow, 'revGrow')
   // Tab components
   const Tab1Content: React.FC = () => (
     <div>

@@ -101,7 +101,10 @@ const SeeAllIndex = ({ dataset }: any) => {
 
     getRevenueGrowthData({
       industry: industry,
-      revenueGrowthprct: revenue_growth[0]?.answer,
+      revenueGrowthprct:
+        typeof revenue_growth[0]?.answer === 'object'
+          ? revenue_growth[0]?.answer[0]
+          : revenue_growth[0]?.answer,
     })
       .then((res: any) => setRevGrow(res.data?.Yours))
       .catch((err: any) => console.log(err))
