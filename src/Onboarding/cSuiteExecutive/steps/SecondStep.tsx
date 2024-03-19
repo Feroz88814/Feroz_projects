@@ -22,6 +22,7 @@ const SecondStep = (props: any) => {
     if (defaultValues?.length) {
       setRole(defaultValues)
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   React.useEffect(() => {
@@ -33,6 +34,7 @@ const SecondStep = (props: any) => {
       sec_data: '',
     }
     handleChangeQut(qutParam)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [role])
 
   return (

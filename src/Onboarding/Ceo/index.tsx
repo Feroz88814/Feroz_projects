@@ -59,6 +59,7 @@ const CEOPage = (props: VideoTypeProps) => {
               createdAt: answer.createdAt,
               updatedAt: answer.updatedAt,
               __v: answer.__v,
+              user_profile_id: answer.user_profile_id,
             }
           })
 

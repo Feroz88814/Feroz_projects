@@ -10,14 +10,14 @@ const FirstStep = ({ data, handleChangeQut, alldata }: any) => {
   const defaultValues = options?.filter(
     (va: any) => va.value === alldata[data?.postID]?.answer,
   )
-  console.log('set1', defaultValues)
-  console.log('all', alldata)
-  const [role, setRole] = React.useState<any>(defaultValues)
-
+  const [role, setRole] = React.useState<any>()
   React.useEffect(() => {
     if (defaultValues?.length) {
       setRole(defaultValues)
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  React.useEffect(() => {
     const qutParam = {
       question_id: data?.postID || 1,
       answer_type: 'cRole',
@@ -26,6 +26,7 @@ const FirstStep = ({ data, handleChangeQut, alldata }: any) => {
       sec_data: '',
     }
     handleChangeQut(qutParam)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [role])
 
   return (
