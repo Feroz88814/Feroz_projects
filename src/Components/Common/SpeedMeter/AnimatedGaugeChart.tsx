@@ -10,7 +10,7 @@ import '@amcharts/amcharts4/themes/animated'
 
 am4core.useTheme(am4themes_animated)
 
-function AnimatedGaugeChart({ dataSet, containerId }: any) {
+function AnimatedGaugeChart({ dataSet, containerId, min, max }: any) {
   const [hand, setHand] = useState<any>(null)
   //  const [isDesktop, setIsDesktop] = useState(true)
 
@@ -35,8 +35,8 @@ function AnimatedGaugeChart({ dataSet, containerId }: any) {
       new am4charts.ValueAxis<am4charts.AxisRendererCircular>(),
     )
 
-    axis.min = 0
-    axis.max = 100
+    axis.min = min || 0
+    axis.max = max || 100
     axis.strictMinMax = true
     axis.renderer.inside = true
 
@@ -68,8 +68,8 @@ function AnimatedGaugeChart({ dataSet, containerId }: any) {
     let axis2 = chart.xAxes.push(
       new am4charts.ValueAxis<am4charts.AxisRendererCircular>(),
     )
-    axis2.min = 0
-    axis2.max = 100
+    axis2.min = min || 0
+    axis2.max = max || 100
     if (window.innerWidth >= 767) {
       axis2.renderer.innerRadius = 150
     } else {

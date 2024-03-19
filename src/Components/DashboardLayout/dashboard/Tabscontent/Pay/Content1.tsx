@@ -1,24 +1,36 @@
-import React, { useState } from 'react';
-import dynamic from 'next/dynamic';
-import HeadingComponent from '../../../Common/Title';
-import CustomTabs from '../../../Common/customTabs';
-import styles from '../../Tabsdasboard/tabsdashboard.module.scss';
+import React, { useState } from 'react'
+import dynamic from 'next/dynamic'
+import HeadingComponent from '../../../Common/Title'
+import CustomTabs from '../../../Common/customTabs'
+import styles from '../../Tabsdasboard/tabsdashboard.module.scss'
 
-const AnimatedGaugeChart = dynamic(() => import('../../../../Common/SpeedMeter/AnimatedGaugeChart'), { ssr: false });
-const BarChart = dynamic(() => import('../../../../Common/BarGraph/BarChart'), { ssr: false });
+const AnimatedGaugeChart = dynamic(
+  () => import('../../../../Common/SpeedMeter/AnimatedGaugeChart'),
+  { ssr: false },
+)
+const BarChart = dynamic(() => import('../../../../Common/BarGraph/BarChart'), {
+  ssr: false,
+})
 
-const Content1 = () => {
-  const [activeTab, setActiveTab] = useState(0);
+const Content1 = ({ chartData }: any) => {
+  const [activeTab, setActiveTab] = useState(0)
 
   const handleTabSelect = (index: number) => {
-    console.log(`Button ${index + 1} selected: ${tabsData[index].title}`);
-    setActiveTab(index);
-  };
-
+    console.log(`Button ${index + 1} selected: ${tabsData[index].title}`)
+    setActiveTab(index)
+  }
   const tabsData = [
-    { title: 'Current', content: <AnimatedGaugeChart dataSet={0} containerId="sizeRevenue" /> },
-    { title: 'History', content: <BarChart value={30} min={0} max={100} containerId="playbar" /> }
-  ];
+    {
+      title: 'Current',
+      content: <AnimatedGaugeChart dataSet={30} containerId="sizeRevenue1" />,
+    },
+    {
+      title: 'History',
+      content: (
+        <BarChart value={30} min={0.5} max={1.6} containerId="playbar" />
+      ),
+    },
+  ]
 
   return (
     <div>
@@ -32,25 +44,36 @@ const Content1 = () => {
       </div>
 
       {/* Tabs content */}
-      <div className={`${styles['act-tchart-maincontent']} mx-auto py-md-4`}>
+      <div
+        className={`${styles['act-tchart-maincontent']} act-panelcard-highlight mx-auto py-md-4`}
+      >
         {activeTab === 0 && (
           <>
             <HeadingComponent title="Market Attractiveness" chartTitle={true} />
-            <AnimatedGaugeChart dataSet={0} containerId="sizeRevenue" />
+            <AnimatedGaugeChart
+              dataSet={chartData}
+              min={0}
+              max={1.5}
+              containerId="sizeRevenue1"
+            />
           </>
         )}
         {activeTab === 1 && (
-          <div className={`${styles['act-tchart-maincontent']} mx-auto py-md-4`}>
+          <div
+            className={`${styles['act-tchart-maincontent']} mx-auto py-md-4`}
+          >
             <HeadingComponent title="Market Attractiveness" chartTitle={true} />
             <div className={styles['act-barchart-wrap']}>
               <BarChart value={30} min={0} max={100} containerId="playbar" />
             </div>
           </div>
         )}
-        <span className="act-chart-tagline">Based on data of public companies</span>
+        <span className="act-chart-tagline">
+          Based on data of public companies
+        </span>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default Content1;
+export default Content1
