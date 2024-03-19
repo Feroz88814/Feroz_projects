@@ -9,6 +9,9 @@ import {
 } from '../../../../pages/api/onboardingSec'
 import { getLoggedInUser } from '../../../../pages/api/dashboard'
 import { calculatePercentages } from '../../../Common/Methods'
+const BarChart = dynamic(() => import('../../../Common/BarGraph/BarChart'), {
+  ssr: false,
+})
 const AnimatedGaugeChart = dynamic(
   () => import('../../../Common/SpeedMeter/AnimatedGaugeChart'),
   { ssr: false },
@@ -73,7 +76,12 @@ const MarketContent = ({ dashData }: any) => {
       }
       getExecutiveBonusComparisonData(reqBodyCash)
         .then((res: any) => {
-          setTargetbouns(res.data?.Yours || 0)
+          const salChart = {
+            median: 40,
+            Yours: res.data?.Yours || 0,
+            '90th_Percentile': 90,
+          }
+          setTargetbouns(salChart)
         })
         .catch((error: any) => {
           console.log('error', error)
@@ -131,9 +139,12 @@ const MarketContent = ({ dashData }: any) => {
         >
           <p className="fs-18 fw-semibold">Target Bonus %</p>
 
-          <AnimatedGaugeChart
-            dataSet={targetBonus}
-            containerId={'targetchartdiv2'}
+          <BarChart
+            containerId="targetchartdiv2"
+            value={targetBonus}
+            min={10}
+            max={100}
+            units={'%'}
           />
           <span className="act-chart-tagline">
             Based on data of public companies
