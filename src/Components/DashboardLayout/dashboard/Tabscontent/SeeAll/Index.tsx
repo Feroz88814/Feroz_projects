@@ -1,9 +1,13 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
 import info from '../../../../../../public/images/info-circle.svg'
 import styles from './SeeAll.module.scss'
 import dynamic from 'next/dynamic'
 import { currencyConverter } from '../../../../Common/Methods'
+import {
+  getRevenueComparisonData,
+  getRevenueGrowthData,
+} from '../../../../../pages/api/onboardingSec'
 const AnimatedGaugeChart = dynamic(
   () => import('../../../../Common/SpeedMeter/AnimatedGaugeChart'),
   {
@@ -23,7 +27,7 @@ const SeeAllIndex = ({ dataset }: any) => {
     sizeOfRevenue.length > 0
       ? '$' + currencyConverter(sizeOfRevenue[0]?.answer)
       : '-'
-  const revenueChart = parseInt(sizeOfRevenue?.[0]?.sec_data)
+  //const revenueChart = parseInt(sizeOfRevenue?.[0]?.sec_data)
   const sizeOfEmp: any = Object.values(dataset).filter(
     (value: any) =>
       value?.answer_type === 'employees' ||
@@ -73,7 +77,35 @@ const SeeAllIndex = ({ dataset }: any) => {
     getvalueGrowth.length > 0 ? getvalueGrowth[0]?.answer + '%' : ''
 
   //const valueGrowthChart = parseInt(getvalueGrowth?.[0]?.sec_data || 0)
-  console.log(revenue_growth, 'revenueGrowthChart')
+  //console.log(revenue_growth, 'revenueGrowthChart')
+
+  const getIndustry: any = Object.values(dataset).filter(
+    (value: any) =>
+      value?.answer_type === 'userType' ||
+      value?.answer_type === 'industry' ||
+      value?.answer_type === 'cIndustry' ||
+      value?.answer_type === 'cLIndustry',
+  )
+  const industryValue = getIndustry.slice(-1)?.[0]?.answer
+  const industry =
+    typeof industryValue === 'object' ? industryValue[0] : industryValue
+  const [revChart, setRevChart] = useState(0)
+  const [revGrow, setRevGrow] = useState(0)
+  useEffect(() => {
+    getRevenueComparisonData({
+      industry: industry,
+      revenue: Number(sizeOfRevenue[0]?.answer),
+    })
+      .then((res: any) => setRevChart(res.data))
+      .catch((err: any) => console.log(err))
+
+    getRevenueGrowthData({
+      industry: industry,
+      revenueGrowthprct: revenue_growth[0]?.answer,
+    })
+      .then((res: any) => setRevGrow(res.data?.Yours))
+      .catch((err: any) => console.log(err))
+  }, [])
   const data = [
     {
       category: 'Play',
@@ -81,7 +113,7 @@ const SeeAllIndex = ({ dataset }: any) => {
         {
           name: 'Revenue Size',
           value: revenue,
-          dataSet: revenueChart,
+          dataSet: revChart,
           containerId: 'revenue_size',
         },
         {
@@ -104,7 +136,7 @@ const SeeAllIndex = ({ dataset }: any) => {
         {
           name: 'Revenue Growth',
           value: revenueValue,
-          dataSet: 0,
+          dataSet: revGrow,
           containerId: 'revenueGrowth',
         },
         {

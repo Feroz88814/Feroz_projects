@@ -182,7 +182,6 @@ function AnimatedGaugeChart({ dataSet, containerId }: any) {
         am4core.ease.cubicOut,
       )
     }
-    console.log(dataSet, 'dataSetdataSetdataSet')
     if (dataSet === 0 || dataSet === undefined) {
       const noDataMessagecontainer = chart.chartContainer.createChild(
         am4core.Container,
