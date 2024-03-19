@@ -8,6 +8,7 @@ import Brandlogo from '../../../public/images/svg/mobile-logo.svg'
 import { getUserTempToken, updateUserType } from '../api/onboarding'
 import { useRemoveBodyBorder } from '../../Components/Common/Methods'
 import UserProfile from '../../Components/Common/UserProfile'
+import { getLoggedInUser } from '../api/dashboard'
 
 const Leftvideo = dynamic(() => import('../../Onboarding/Common/leftVideo'), {
   ssr: false,
@@ -33,7 +34,8 @@ const OnboardingIndexPage: React.FC = () => {
   useRemoveBodyBorder()
   const [user, setUser] = useState<any>(null)
   useEffect(() => {
-    if (typeof window !== 'undefined') {
+    const loggedInuser: any = getLoggedInUser()
+    if (loggedInuser) {
       const userDetails: any = localStorage.getItem('userDetails')
       setUser(JSON.parse(userDetails))
     } else {

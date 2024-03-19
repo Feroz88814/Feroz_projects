@@ -11,30 +11,21 @@ import BackIcon from '../../Components/Common/BackIcon'
 import JobRolesCard from './JobRolesCard'
 
 const options = [
-  {
-    value: 'CTO',
-    label: 'Chief Technology Officer (CTO)',
-  },
-  {
-    value: 'CFO',
-    label: 'Chief Financial Officer (CFO)',
-  },
-  {
-    value: 'COO',
-    label: 'Chief Operating Officer',
-  },
-  {
-    value: 'CMO',
-    label: 'Chief Marketing Officer',
-  },
-  {
-    value: 'CHRO',
-    label: 'Chief Human Resources Officer',
-  },
-  {
-    value: 'CDO',
-    label: 'Chief Data Officer',
-  },
+  { label: 'CTO', value: 'CTO' },
+  { label: 'GC', value: 'GC' },
+  { label: 'CXO', value: 'CXO' },
+  { label: 'CDO', value: 'CDO' },
+  { label: 'CHRO', value: 'CHRO' },
+  { label: 'CSO', value: 'CSO' },
+  { label: 'CDO', value: 'CzO' },
+  { label: 'CEO', value: 'CEO' },
+  { label: 'CIO', value: 'CIO' },
+  { label: 'CFO', value: 'CFO' },
+  { label: 'CMO', value: 'CMO' },
+  { label: 'CCO', value: 'CCO' },
+  { label: 'CPO', value: 'CPO' },
+  { label: 'CAO', value: 'CAO' },
+  { label: 'CGO', value: 'CGO' },
 ]
 
 const sliderOptions = [
@@ -103,13 +94,12 @@ const Question = () => {
                   />
                 </div>
                 <div>
-                  <Button>Continue</Button>
+                  <Button className='mb-3'>Continue</Button>
                 </div>
               </div>
             </Col>
             <Col md={5}>
-              {/* <Image src={CEOImg} alt="Ceo-img" className="img-fluid" /> */}
-              <JobRolesCard />
+              <JobRolesCard options={options} selectedOptions={jobRoles} />
             </Col>
           </Row>
         </form>
