@@ -42,7 +42,7 @@ const LoginForm = () => {
       })
       .catch((err) => {
         setLoading(false)
-        alert(err.message)
+        showToast(err.message)
       })
   }
 
