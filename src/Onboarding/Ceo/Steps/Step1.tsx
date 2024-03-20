@@ -32,7 +32,7 @@ const Step1 = (props: any) => {
       answer_type: 'industry',
       answer: industry?.[0]?.value,
       key_attribute: data?.keyAttr,
-      sec_data: '',
+      sec_data: 0,
     }
     handleChangeQut(qutParam)
     // eslint-disable-next-line react-hooks/exhaustive-deps

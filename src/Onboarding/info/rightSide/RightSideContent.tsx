@@ -501,6 +501,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
             <Step stepNumber={19} currentStep={currentStep}>
               <ScreenWithSpeedometer
                 data={data[18]}
+                chartHeading="Annual Base Salary"
                 handleChangeQut={handleChangeQut}
                 answerType="annualbasesalary"
                 alldata={alldata}
@@ -547,6 +548,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
             <Step stepNumber={23} currentStep={currentStep}>
               <ScreenWithSpeedometer
                 data={data[22]}
+                chartHeading="Annual Value of Stock Grant"
                 handleChangeQut={handleChangeQut}
                 answerType="annualvalueofstock"
                 alldata={alldata}

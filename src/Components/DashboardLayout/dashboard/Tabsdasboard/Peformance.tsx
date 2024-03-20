@@ -1,10 +1,11 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import CustomTabs from '../../Common/customTabs'
 // import CustomCard from '../../../Common/Cards';
 import styles from './tabsdashboard.module.scss'
 import Content1 from '../Tabscontent/Performance/Content1'
 import Content2 from '../Tabscontent/Performance/Content2'
 import Content3 from '../Tabscontent/Performance/Content3'
+import { getRevenueGrowthData } from '../../../../pages/api/onboardingSec'
 
 const PeformanceContent = ({ dataset }: any) => {
   const [activeTab, setActiveTab] = useState(0)
@@ -30,10 +31,32 @@ const PeformanceContent = ({ dataset }: any) => {
   const valueGrowth =
     getvalueGrowth.length > 0 ? getvalueGrowth[0]?.answer + '%' : ''
 
+  const getIndustry: any = Object.values(dataset).filter(
+    (value: any) =>
+      value?.answer_type === 'userType' ||
+      value?.answer_type === 'industry' ||
+      value?.answer_type === 'cIndustry' ||
+      value?.answer_type === 'cLIndustry',
+  )
+  const industryValue = getIndustry.slice(-1)?.[0]?.answer
+  const industry =
+    typeof industryValue === 'object' ? industryValue[0] : industryValue
+  const [revGrow, setRevGrow] = useState()
+  useEffect(() => {
+    getRevenueGrowthData({
+      industry: industry,
+      revenueGrowthprct:
+        typeof revenue_growth[0]?.answer === 'object'
+          ? revenue_growth[0]?.answer[0]
+          : revenue_growth[0]?.answer,
+    })
+      .then((res: any) => setRevGrow(res.data))
+      .catch((err: any) => console.log(err))
+  }, [])
   // Tab components
   const Tab1Content: React.FC = () => (
     <div>
-      <Content1 chartData={revenue_growth} />
+      <Content1 chartData={revGrow} />
     </div>
   )
   const Tab2Content: React.FC = () => (

@@ -19,8 +19,8 @@ const Content2 = ({ chartData }: any) => {
   const handleTabSelect = (index: number) => {
     setActiveTab(index)
   }
-  const gaugeChart = parseInt(chartData?.[0]?.sec_data?.Yours || 0)
-  const barChart = chartData?.[0]?.sec_data
+  const gaugeChart = parseInt(chartData?.Yours || 0)
+  const barChart = chartData
   return (
     <div>
       <div className={`${styles['act-flex-inline']} mb-md-4`}>

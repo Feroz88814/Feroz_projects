@@ -48,14 +48,20 @@ const CapturedValues = ({ setIsVideoSmall, alldata }: any) => {
             <div style={{ width: '279px' }}>
               <h4>Annual Base Salary</h4>
               <h3>
-                {getValues && currencyConverter(getValues?.annualbasesalary)}
+                {' '}
+                {getValues?.annualbasesalary
+                  ? '$' + currencyConverter(getValues?.annualbasesalary)
+                  : '--'}
               </h3>
             </div>
           </div>
           <div className={`${styles.submit_value} col-6 m-2`}>
             <div style={{ width: '279px' }}>
               <h4>Annual Bonus</h4>
-              <h3>{getValues && currencyConverter(annualBonus)}</h3>
+              <h3>
+                {' '}
+                {annualBonus ? '$' + currencyConverter(annualBonus) : '--'}
+              </h3>
             </div>
           </div>
         </div>

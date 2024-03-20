@@ -4,7 +4,7 @@ import SpeedoMeter from '../../../Components/Common/SpeedMeter'
 import styles from '../../Common/Onboarding.module.scss'
 import RangeSlider from '../../../Components/Common/rangeInput'
 
-const Step4 = ({ data, handleChangeQut, alldata,answerType }: any) => {
+const Step4 = ({ data, handleChangeQut, alldata, answerType }: any) => {
   const rcsliderOptions = data?.onboardingOption
 
   const defaultValue = alldata[data.postID]?.answer as number
@@ -24,7 +24,7 @@ const Step4 = ({ data, handleChangeQut, alldata,answerType }: any) => {
       answer_type: answerType,
       answer: Number(sliderValue),
       key_attribute: data?.keyAttr,
-      sec_data: Number(sliderValue),
+      sec_data: 0,
     }
     handleChangeQut && handleChangeQut(qutParam)
   }, [sliderValue])
@@ -32,7 +32,7 @@ const Step4 = ({ data, handleChangeQut, alldata,answerType }: any) => {
   const handleAfterChange = () => {
     setSliderData(sliderValue)
   }
-
+  console.log(silderData, 'pass to chart..')
   return (
     <div className={`${styles.act_stepsgrid} `}>
       <div>
@@ -64,10 +64,7 @@ const Step4 = ({ data, handleChangeQut, alldata,answerType }: any) => {
         </div>
       </div>
       <div className="">
-        <SpeedoMeter
-          dataSet={silderData}
-          title={`Your tenure compared to your peers`}
-        />
+        <SpeedoMeter dataSet={0} title={`Your tenure compared to your peers`} />
       </div>
     </div>
   )
