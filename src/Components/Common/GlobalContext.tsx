@@ -1,14 +1,15 @@
-import { useRouter } from 'next/router';
+import { useRouter } from 'next/router'
 import React from 'react'
 export const CommonContext = React.createContext<any>({})
 
 const GlobalContext = ({ children }: { children: React.ReactNode }) => {
   const [userLoggedIn, setUserLoggedIn] = React.useState(false)
-  const router = useRouter();
+  const router = useRouter()
   React.useEffect(() => {
     if (typeof window !== 'undefined') {
       const token = localStorage.getItem('actu_token')
-      setUserLoggedIn(!!token)
+      const userDetails = localStorage.getItem('userDetails')
+      setUserLoggedIn(!!token && !!userDetails)
     }
   }, [router.pathname])
 

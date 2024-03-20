@@ -98,7 +98,7 @@ const CStep4 = ({ data, handleChangeQut, alldata }: any) => {
         </div>
       </div>
       <div className="">
-        <SpeedoMeter dataSet={0} />
+        <SpeedoMeter dataSet={0} title={`Size of your company by Employees`} />
       </div>
     </div>
   )
