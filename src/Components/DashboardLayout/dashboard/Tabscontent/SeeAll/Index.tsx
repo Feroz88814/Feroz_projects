@@ -70,7 +70,10 @@ const SeeAllIndex = ({ dataset }: any) => {
   )
   const revenueValue =
     revenue_growth.length > 0 ? revenue_growth[0]?.answer + '%' : '-'
-  const revenueGrow = revenue_growth[0]?.answer
+
+  const revenueGrowVal = revenue_growth[0]?.answer
+  const revenueGrow =
+    typeof revenueGrowVal === 'object' ? revenueGrowVal[0] : revenueGrowVal
   // const revenueGrowthChart = parseInt(revenue_growth?.[0]?.sec_data?.Yours)
   const profit_growth =
     companyPerformance.length > 0
@@ -100,7 +103,9 @@ const SeeAllIndex = ({ dataset }: any) => {
   const grossMarginpre: any = Object.values(dataset).filter(
     (value: any) => value?.answer_type === 'grossMargin',
   )
-  const grossMargin = grossMarginpre[0]?.answer
+  const grossMarginVal = grossMarginpre[0]?.answer
+  const grossMargin =
+    typeof grossMarginVal === 'object' ? grossMarginVal[0] : grossMarginVal
 
   //Total Comp
   let total: number = 0
@@ -158,24 +163,30 @@ const SeeAllIndex = ({ dataset }: any) => {
         industry: industry,
         revenue: revenueVa,
         designation: userType,
-        revenueGrowthprct: revenueGrow,
-        total_comp: totalComp,
-      }).then((res: any) => setMaindex(res.data))
+        revenueGrowthprct: revenueGrow || 0,
+        total_comp: totalComp || 0,
+      }).then((res: any) =>
+        setMaindex(
+          res?.data?.[
+            'dial moves by scale across the semi circle of speedometer'
+          ] || 0,
+        ),
+      )
 
       getPVIndex({
         industry: industry,
         revenue: revenueVa,
         designation: userType,
-        revenueGrowthprct: revenueGrow,
-        GrossMarginPercent: grossMargin,
-        total_comp: totalComp,
+        revenueGrowthprct: revenueGrow || 0,
+        GrossMarginPercent: grossMargin || 0,
+        total_comp: totalComp || 0,
       }).then((res: any) => setPvindex(res.data))
 
       getPMIndex({
         industry: industry,
         revenue: revenueVa,
         designation: userType,
-        total_comp: totalComp,
+        total_comp: totalComp || 0,
       }).then((res: any) => setPmindex(res.data))
     }
   }, [])

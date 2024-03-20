@@ -17,9 +17,9 @@ import { calculatePercentages } from '../../../Common/Methods'
 
 const PayContent = ({ dataset }: any) => {
   const [activeTab, setActiveTab] = useState(0)
-  const [maIndex, setMaindex] = useState()
-  const [pvIndex, setPvindex] = useState()
-  const [pmIndex, setPmindex] = useState()
+  const [maIndex, setMaindex] = useState(0)
+  const [pvIndex, setPvindex] = useState(0)
+  const [pmIndex, setPmindex] = useState(0)
 
   React.useEffect(() => {
     const loggedInuser: any = getLoggedInUser()
@@ -42,17 +42,23 @@ const PayContent = ({ dataset }: any) => {
           value?.answer_type === 'cLRevenue' ||
           value?.answer_type === 'Crevenue',
       )
-      const revenue = sizeOfRevenue[0]?.answer
+      const revenueValue = sizeOfRevenue[0]?.answer
+      const revenue =
+        typeof revenueValue === 'object' ? revenueValue[0] : revenueValue
 
       const revenueGrowth: any = Object.values(dataset).filter(
         (value: any) => value?.answer_type === 'revenueGrowth',
       )
-      const revenueGrow = revenueGrowth[0]?.answer
+      const revenueGrowVal = revenueGrowth[0]?.answer
+      const revenueGrow =
+        typeof revenueGrowVal === 'object' ? revenueGrowVal[0] : revenueGrowVal
 
       const grossMarginpre: any = Object.values(dataset).filter(
         (value: any) => value?.answer_type === 'grossMargin',
       )
-      const grossMargin = grossMarginpre[0]?.answer
+      const grossMarginVal = grossMarginpre[0]?.answer
+      const grossMargin =
+        typeof grossMarginVal === 'object' ? grossMarginVal[0] : grossMarginVal
 
       //Total Comp
       const data: any = dataset
@@ -84,24 +90,30 @@ const PayContent = ({ dataset }: any) => {
         industry: industry,
         revenue: revenue,
         designation: userType,
-        revenueGrowthprct: revenueGrow,
-        total_comp: totalComp,
-      }).then((res: any) => setMaindex(res.data))
+        revenueGrowthprct: revenueGrow || 0,
+        total_comp: totalComp || 0,
+      }).then((res: any) =>
+        setMaindex(
+          res?.data?.[
+            'dial moves by scale across the semi circle of speedometer'
+          ] || 0,
+        ),
+      )
 
       getPVIndex({
         industry: industry,
         revenue: revenue,
         designation: userType,
-        revenueGrowthprct: revenueGrow,
-        GrossMarginPercent: grossMargin,
-        total_comp: totalComp,
+        revenueGrowthprct: revenueGrow || 0,
+        GrossMarginPercent: grossMargin || 0,
+        total_comp: totalComp || 0,
       }).then((res: any) => setPvindex(res.data))
 
       getPMIndex({
         industry: industry,
         revenue: revenue,
         designation: userType,
-        total_comp: totalComp,
+        total_comp: totalComp || 0,
       }).then((res: any) => setPmindex(res.data))
     }
   }, [])

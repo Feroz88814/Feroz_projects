@@ -65,6 +65,7 @@ const ComingSoonScreenSlider = ({
           min={rcsliderOptions?.min}
           max={rcsliderOptions?.max}
           value={sliderValue}
+          format={answerType === 'totalvalueofm&adeals' ? 'dollars' : ''}
           onChange={handleSliderChange}
           unit_for_min={rcsliderOptions?.unit_for_min}
           unit_for_max={rcsliderOptions?.unit_for_max}

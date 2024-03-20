@@ -109,7 +109,7 @@ const MarketContent = ({ dashData }: any) => {
   return (
     <div className={`${Insights['act-thumbnail-group']} row`}>
       <div className="act-border-rec">
-        <div className={`${Insights['act-market-title']} mb-md-3`}>
+        <div className={`${Insights['act-market-title']}`}>
           <HeadingComponent title="Your Annual Base Salary" subTitle={true} />
         </div>
         <div
@@ -128,7 +128,7 @@ const MarketContent = ({ dashData }: any) => {
       </div>
 
       <div className="act-border-rec">
-        <div className={`${Insights['act-market-title']} mb-md-3`}>
+        <div className={`${Insights['act-market-title']}`}>
           <HeadingComponent
             title="Your target annual cash bonus as % of salary?"
             subTitle={true}
@@ -138,21 +138,22 @@ const MarketContent = ({ dashData }: any) => {
           className={`${Insights['act-graph-container']} text-center act-panelcard-highlight`}
         >
           <p className="fs-18 fw-semibold">Target Bonus %</p>
-
-          <BarChart
-            containerId="targetchartdiv2"
-            value={targetBonus}
-            min={10}
-            max={100}
-            units={'%'}
-          />
+          <div>
+            <BarChart
+              containerId="targetchartdiv2"
+              value={targetBonus}
+              min={10}
+              max={100}
+              units={'%'}
+            />
+          </div>
           <span className="act-chart-tagline">
             Based on data of public companies
           </span>
         </div>
       </div>
       <div className="act-border-rec">
-        <div className={`${Insights['act-market-title']} mb-md-3`}>
+        <div className={`${Insights['act-market-title']}`}>
           <HeadingComponent
             title="Annual Value of Stock Grant"
             subTitle={true}

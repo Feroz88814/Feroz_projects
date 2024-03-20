@@ -15,7 +15,7 @@ const UserProfile = () => {
     if (typeof window !== 'undefined') {
       localStorage.removeItem('actu_token')
       localStorage.removeItem('userDetails')
-      showToast('Logged out successfully','success')
+      showToast('Logged out successfully', 'success')
       router.push('/')
     }
   }
@@ -25,7 +25,7 @@ const UserProfile = () => {
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const userDetails: any = localStorage.getItem('userDetails')
-      setUser(JSON.parse(userDetails))
+      setUser(userDetails ? JSON.parse(userDetails) : '')
     }
   }, [router])
 

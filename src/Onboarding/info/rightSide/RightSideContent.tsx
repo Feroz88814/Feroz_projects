@@ -21,6 +21,8 @@ import SuccessMsgPage from '../SuccessMsgPage'
 import BackIcon from '../../../Components/Common/BackIcon'
 import UserProfile from '../../../Components/Common/UserProfile'
 import { getDashboarddata } from '../../../pages/api/dashboard'
+import Image from 'next/image'
+import rightArrow from '../../../../public/images/svg/rightArrow.svg'
 import {
   getUserType,
   getUserdetails,
@@ -229,6 +231,20 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     // clearSession()
   }, [])
 
+  React.useEffect(() => {
+    const userType = getUserType('user')
+    if (userType) {
+      getUserdetails()
+        .then((res) => {
+          localStorage.setItem(
+            'userDetails',
+            JSON.stringify(res?.data?.data?.[0]),
+          )
+        })
+        .catch((err) => alert(err.message))
+    }
+  }, [])
+
   const skippablePages = [21, 22, 24, 25, 26, 27, 28, 29, 30]
   const handleSkipStep = () => {
     if (currentStep > 1) {
@@ -245,16 +261,18 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
       </div>
     )
   }
+
   const gotoDashboard = () => {
-    getUserdetails()
-      .then((res) => {
-        localStorage.setItem(
-          'userDetails',
-          JSON.stringify(res?.data?.data?.[0]),
-        )
-        router.push('/executive-dashboard/dashboard')
-      })
-      .catch((err) => alert(err.message))
+    // getUserdetails()
+    //   .then((res) => {
+    //     localStorage.setItem(
+    //       'userDetails',
+    //       JSON.stringify(res?.data?.data?.[0]),
+    //     )
+    //     router.push('/executive-dashboard/dashboard')
+    //   })
+    //   .catch((err) => alert(err.message))
+    router.push('/executive-dashboard/dashboard')
   }
   return (
     <>
@@ -310,8 +328,12 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
             </>
           )}
           <div className={styles.progressBarArrow}>
-            <p>{'>'}</p>
-            <p>{'>'}</p>
+            <p>
+              <Image src={rightArrow} alt="arrow" />
+            </p>
+            <p>
+              <Image src={rightArrow} alt="arrow" />
+            </p>
           </div>
           <div className={`${styles.act_stepscontainer}`}>
             {currentStep > 0 && currentStep !== 32 && currentStep !== 31 && (

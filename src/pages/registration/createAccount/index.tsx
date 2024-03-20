@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { useRouter } from 'next/router'
 import { Formik, Field, Form, ErrorMessage } from 'formik'
 import * as Yup from 'yup'
@@ -9,7 +9,6 @@ import Link from 'next/link'
 import { createAccount } from '../../api/onboarding'
 import { useRemoveBodyBorder } from '../../../Components/Common/Methods'
 import { getUserType } from '../../api/onboarding'
-import { isuserLoggedIn } from '../../../Components/Common/Methods'
 const CreateAccountSchema = Yup.object().shape({
   fullName: Yup.string().required('Full Name is required'),
   company: Yup.string().required('Company Name is required'),
@@ -17,22 +16,32 @@ const CreateAccountSchema = Yup.object().shape({
 
 const CreateAccount = () => {
   const router = useRouter()
-  const userType = router?.query?.userType
-  console.log(userType, 'CreateAccount')
+  const [userType, setUserType] = useState<any>()
+  const [userDetails, setUserDetails] = useState<any>()
+  React.useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const user = getUserType('user')
+      const userDetails: any = getUserType('userDetails')
+      setUserType(user)
+      setUserDetails(userDetails ? JSON.parse(userDetails) : '')
+    }
+  }, [])
+
   useRemoveBodyBorder()
 
-  React.useEffect(() => {
-    //if (!userType) router.push('/onboarding')
-  }, [userType, router])
-
   const handleSubmit = (values: any) => {
-    const userType = getUserType('user')
     createAccount({
       full_name: values.fullName,
       company_name: values.company,
     }).then((res: any) => {
       if (res.data.success) {
-        if (!isuserLoggedIn()) {
+        if (userType && userDetails) {
+          const formUrl =
+            '/onboarding/' +
+            userType +
+            '/revenue-growth-over-the-past-three-years'
+          window.location.href = formUrl
+        } else {
           router.push(
             {
               pathname: `/registration/allSet`,
@@ -40,28 +49,21 @@ const CreateAccount = () => {
             },
             `/registration/allSet`,
           )
-        } else {
-          const formUrl =
-            '/onboarding/' +
-            userType +
-            '/revenue-growth-over-the-past-three-years'
-
-          window.location.href = formUrl
         }
       } else {
         alert(`Error: ${res?.data?.message}`)
       }
     })
   }
-
   return (
     <div className={`${styles.act_gridsplit} act-createaccount`}>
       <Leftvideo />
       {/* Formik form */}
       <Formik
+        enableReinitialize={true}
         initialValues={{
-          fullName: '',
-          company: '',
+          fullName: userDetails?.first_name || '',
+          company: userDetails?.name_of_the_company || '',
         }}
         validationSchema={CreateAccountSchema}
         onSubmit={handleSubmit}
