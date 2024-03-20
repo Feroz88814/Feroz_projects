@@ -17,7 +17,7 @@ const tabsData = [
   { eventKey: 'See All', title: 'See All', component: SeeAllContent },
 ]
 
-const TabsDasboard = ({ data }: any) => {
+const TabsDasboard = ({ data  }: any) => {
   return (
     <div className="act-tabswrap">
       <MyTabsComponent tabs={tabsData} dataset={data} />
