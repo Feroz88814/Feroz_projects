@@ -166,3 +166,16 @@ export const getUserdetails = async () => {
     return err.response
   }
 }
+export const updateRole = async (option: string) => {
+  try {
+    const response = await axios.put(
+      base_url_app + '/token/update-usertype',
+      { user_type: option },
+      getAuthToken(),
+    )
+    setUserType(option)
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}

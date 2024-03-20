@@ -13,7 +13,7 @@ import Datafetch from '../DataFetching'
 import { saveData } from '../../pages/api/onboarding'
 import { getDashboarddata } from '../../pages/api/dashboard'
 import BackIcon from '../../Components/Common/BackIcon'
-import { isuserLoggedIn } from '../../Components/Common/Methods'
+import { isuserLoggedIn, showToast } from '../../Components/Common/Methods'
 import UserProfile from '../../Components/Common/UserProfile'
 const CEOPage = (props: VideoTypeProps) => {
   const { setIsVideoSmall } = props
@@ -59,6 +59,7 @@ const CEOPage = (props: VideoTypeProps) => {
               createdAt: answer.createdAt,
               updatedAt: answer.updatedAt,
               __v: answer.__v,
+              user_profile_id: answer.user_profile_id,
             }
           })
 
@@ -79,17 +80,12 @@ const CEOPage = (props: VideoTypeProps) => {
 
       saveData(reqBody)
         .then((res: any) => {
-          console.log(
-            res?.data?.data[0]?.key_attribute,
-            'res?.data?.data[0]?.key_attribute',
-          )
           if (
             res?.data?.data?.key_attribute === 'industry-group-of-my-company' ||
             res?.data?.data[0]?.key_attribute === 'industry-group-of-my-company'
           ) {
             localStorage.setItem('industry', JSON.stringify(res.data))
           }
-          // console.log("res" , res?.data?.data[0]?.answer[0])
           if (
             res?.data?.data[0]?.answer_type === 'revenue' ||
             res?.data?.data?.answer_type === 'revenue'
@@ -118,7 +114,7 @@ const CEOPage = (props: VideoTypeProps) => {
             }
           }
         })
-        .catch((error) => console.log('error', error))
+        .catch((error) => showToast(error.message))
     } else {
       setshowError('This field is required')
     }
@@ -143,8 +139,7 @@ const CEOPage = (props: VideoTypeProps) => {
     setQuestion(quesData)
     setshowError('')
   }
-  console.log(alldata, 'aaaaa')
-  console.log('cominghere')
+
   return (
     <div
       className={`${styles.act_onboardContent} ${styles.act_onboardContent__steps} position-relative`}

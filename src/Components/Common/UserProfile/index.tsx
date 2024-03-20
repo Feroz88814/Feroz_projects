@@ -1,30 +1,33 @@
 import React, { useState, useEffect } from 'react'
-import { CommonContext } from '../../../Components/Common/GlobalContext'
+import { CommonContext } from '../GlobalContext'
 import { useRouter } from 'next/router'
-import UserInfo from '../../../Components/Common/UserInfo'
-import styles from '../../../Components/Common/UserProfile/Userprofile.module.scss'
-import { showToast } from '../../../Components/Common/Methods'
+import UserInfo from '../UserInfo'
+import styles from './Userprofile.module.scss'
+import { showToast } from '../Methods'
 
 const UserProfile = () => {
   const { userLoggedIn, setUserLoggedIn } = React.useContext(CommonContext)
   const [isOpen, setIsOpen] = useState(false)
   const router = useRouter()
+
   const handleLogout = () => {
     setUserLoggedIn(false)
     if (typeof window !== 'undefined') {
       localStorage.removeItem('actu_token')
       localStorage.removeItem('userDetails')
-      localStorage.clear()
+      showToast('Logged out successfully','success')
+      router.push('/')
     }
-    showToast('Logged out successfully')
   }
+
   const [user, setUser] = useState<any>(null)
+
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const userDetails: any = localStorage.getItem('userDetails')
       setUser(JSON.parse(userDetails))
     }
-  }, [])
+  }, [router])
 
   return (
     <div className={styles.mContainer}>
