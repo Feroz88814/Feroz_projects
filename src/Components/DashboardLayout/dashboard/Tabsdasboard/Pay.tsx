@@ -13,13 +13,18 @@ import {
   getPMIndex,
   getPVIndex,
 } from '../../../../pages/api/onboardingSec'
-import { calculatePercentages } from '../../../Common/Methods'
+import { calculatePercentages, useWindowSize } from '../../../Common/Methods'
 
 const PayContent = ({ dataset }: any) => {
   const [activeTab, setActiveTab] = useState(0)
   const [maIndex, setMaindex] = useState(0)
   const [pvIndex, setPvindex] = useState(0)
   const [pmIndex, setPmindex] = useState(0)
+
+  const { width } = useWindowSize()
+
+  const desktopWidthThreshold = 768
+  const isDesktop = width >= desktopWidthThreshold
 
   React.useEffect(() => {
     const loggedInuser: any = getLoggedInUser()
@@ -123,38 +128,21 @@ const PayContent = ({ dataset }: any) => {
       description: `Your Market Attractiveness based on pay, 
         performance and size of your current role..`,
       number: `${maIndex}`,
+      content:  <Content1 chartData={maIndex} />,
     },
     {
       title: 'PV Index',
       description: 'Your pay matched with performance in your sector.',
       number: `${pvIndex}`,
+      content: <Content2 chartData={pvIndex} />,
     },
     {
       title: 'PM Index',
       description: `Your pay matched with companies similar in size to your company.`,
       number: `${pmIndex}`,
+      content:  <Content3 chartData={pmIndex} />,
     },
   ]
-
-  // Tab components
-  const Tab1Content: React.FC = () => (
-    <div>
-      <Content1 chartData={maIndex} />
-    </div>
-  )
-  const Tab2Content: React.FC = () => (
-    <div>
-      <Content2 chartData={pvIndex} />
-    </div>
-  )
-  const Tab3Content: React.FC = () => (
-    <div>
-      <Content3 chartData={pmIndex} />
-    </div>
-  )
-
-  const tabComponents = [Tab1Content, Tab2Content, Tab3Content]
-  const TabContentComponent = tabComponents[activeTab]
 
   const handleTabSelect = (index: number) => {
     setActiveTab(index)
@@ -164,9 +152,24 @@ const PayContent = ({ dataset }: any) => {
     <div className={`${styles['act-tabs-grid']}`}>
       <CustomTabs tabsData={tabsData} onTabSelect={handleTabSelect} />
       {/* tabs cntent */}
-      <div className={`${styles['act-cardtab-content']} act-border-rec`}>
+      {/* <div className={`${styles['act-cardtab-content']} act-border-rec`}>
         {TabContentComponent && <TabContentComponent />}
-      </div>
+      </div> */}
+          {/* tabs content */}
+      {isDesktop ? (
+        <div className={`${styles['act-cardtab-content']} act-border-rec`}>
+          {tabsData.map((tab, index) => (
+            <div
+              key={index}
+              className={`${styles.tabContent} ${
+                activeTab === index ? styles.active : ''
+              }`}
+            >
+              {activeTab === index && <>{tab.content}</>}
+            </div>
+          ))}
+        </div>
+      ) : null}
     </div>
   )
 }

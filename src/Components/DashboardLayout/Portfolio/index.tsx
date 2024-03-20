@@ -10,9 +10,16 @@ import styles from './portfolio.module.scss'
 const Portfolio = () => {
  console.log('Rendering Insights')
 
- const companiesData = [
+ const companiesData12 = [
   { name: 'CityBase', companyType: 'Fintech', location: 'Buffalo, New York', experience: 0 },
-  { name: 'Tesla', companyType: 'Consulting', location: 'Buffalo, New York', experience:  4},
+  { name: 'Tesla', companyType: 'Consulting', location: 'Buffalo, New York', experience:  1},
+  { name: 'Accenture', companyType: 'Auto Manufacture', location: 'Buffalo, New York', experience: 3},
+  { name: 'IBM', companyType: 'Technology', location: 'Buffalo, New York', experience: 2 },
+];
+
+const companiesData = [
+  { name: 'CityBase', companyType: 'Fintech', location: 'Buffalo, New York', experience: 0 },
+  { name: 'Tesla', companyType: 'Consulting', location: 'Buffalo, New York', experience:  5},
   { name: 'Accenture', companyType: 'Auto Manufacture', location: 'Buffalo, New York', experience: 3},
   { name: 'IBM', companyType: 'Technology', location: 'Buffalo, New York', experience: 2 },
 ];
@@ -23,7 +30,7 @@ const Portfolio = () => {
         <div className="act-bgasgray">
           <div className={`${styles['act-portfolio-container']}`}>
             <AuthorPanel />
-            <TotalExprience expereience="9" />
+            <TotalExprience companiesData12={companiesData12}   />
             <CompanySize />
             <div className={styles['act-grid2']}>
               <WorkExprience companiesData={companiesData}  />

@@ -37,7 +37,7 @@ const MyTabsComponent: React.FC<MyTabsComponentProps> = ({ tabs, dataset }) => {
         >
           <Suspense fallback={<div>Loading...</div>}>
             {tab.component && (     
-              <div id={index === tabs.length - 1 ? "download" : " "} className='tab-content'>
+              <div id={index === tabs.length - 1 ? "download" : " "}>
                 <tab.component data={tab.eventKey} dataset={dataset} />
               </div>
             )}
