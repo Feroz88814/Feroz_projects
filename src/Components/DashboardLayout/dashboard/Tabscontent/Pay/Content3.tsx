@@ -40,7 +40,7 @@ const Content1 = ({ chartData }: any) => {
             <AnimatedGaugeChart
               dataSet={chartData}
               min={0}
-              max={1.5}
+              max={100}
               containerId="pmplayguage3"
             />
           </>

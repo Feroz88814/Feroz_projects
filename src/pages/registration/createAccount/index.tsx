@@ -9,6 +9,7 @@ import Link from 'next/link'
 import { createAccount } from '../../api/onboarding'
 import { useRemoveBodyBorder } from '../../../Components/Common/Methods'
 import { getUserType } from '../../api/onboarding'
+import UserProfile from '../../../Components/Common/UserProfile'
 const CreateAccountSchema = Yup.object().shape({
   fullName: Yup.string().required('Full Name is required'),
   company: Yup.string().required('Company Name is required'),
@@ -58,6 +59,7 @@ const CreateAccount = () => {
   return (
     <div className={`${styles.act_gridsplit} act-createaccount`}>
       <Leftvideo />
+
       {/* Formik form */}
       <Formik
         enableReinitialize={true}
@@ -73,6 +75,9 @@ const CreateAccount = () => {
             className={`${styles.act_onboardContent} onboardContentbetween h-100`}
           >
             <div className="act-createaccount__body pt-md-5">
+              <div className="d-flex justify-content-end align-items-end">
+                <UserProfile />
+              </div>
               <StepComponent
                 heading="Let's create your account"
                 description="Share your name and the name of your company"

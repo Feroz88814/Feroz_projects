@@ -112,14 +112,20 @@ const PayContent = ({ dataset }: any) => {
         revenueGrowthprct: revenueGrow || 0,
         GrossMarginPercent: grossMargin || 0,
         total_comp: totalComp || 0,
-      }).then((res: any) => setPvindex(res.data))
+      }).then((res: any) =>
+        setPvindex(
+          res?.data?.[
+            'dial moves by scale across the semi circle of speedometer'
+          ] || 0,
+        ),
+      )
 
       getPMIndex({
         industry: industry,
         revenue: revenue,
         designation: userType,
         total_comp: totalComp || 0,
-      }).then((res: any) => setPmindex(res.data))
+      }).then((res: any) => setPmindex(res?.data?.Yours || 0))
     }
   }, [])
   const tabsData = [
