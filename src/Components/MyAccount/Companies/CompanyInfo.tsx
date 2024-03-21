@@ -5,6 +5,7 @@ import { ErrorMessage, Field, Form, Formik } from 'formik'
 import { CustomDropdown } from '../../customDropdown'
 import Datafetch from '../../../Onboarding/DataFetching'
 import styles from '../Myaccount.module.scss'
+import ImageDropZone from '../../Common/imageDropZone'
 
 //import axios from 'axios'
 
@@ -73,6 +74,8 @@ const CompanyInfo = ({ companydata }: any) => {
     //   formData,
     // )
   }
+
+  const [image, setImage] = useState<any>()
 
   return (
     <div>
@@ -219,6 +222,11 @@ const CompanyInfo = ({ companydata }: any) => {
           </Formik>
         </Card.Body>
       </Card>
+      <ImageDropZone
+        image={image}
+        setImage={setImage}
+        title="Upload Company Logo"
+      />
     </div>
   )
 }
