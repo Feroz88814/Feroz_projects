@@ -4,6 +4,7 @@ import * as Yup from 'yup'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
 import { CustomDropdown } from '../../customDropdown'
 import styles from '../Myaccount.module.scss'
+import ImageDropZone from '../../Common/imageDropZone'
 //import axios from 'axios'
 
 const PersonalInfo = ({ data }: any) => {
@@ -13,7 +14,9 @@ const PersonalInfo = ({ data }: any) => {
       label: 'Chief Exectutive Officer',
     },
   ])
-  console.log(roles, 'roles')
+  const [image, setImage] = useState<any>()
+
+
   const initialValues = {
     firstname: data?.firstname,
     lastname: data?.lastname,
@@ -42,10 +45,6 @@ const PersonalInfo = ({ data }: any) => {
     formData.append('lookingfor', values.selectedOption)
     formData.append('company', values.company)
     console.log(formData)
-    // axios.post(
-    //   'https://terra-cms.irepo.in/actualized-cms/wp-json/contact-form-7/v1/contact-forms/6/feedback',
-    //   formData,
-    // )
   }
 
   return (
@@ -132,6 +131,7 @@ const PersonalInfo = ({ data }: any) => {
                 <p>{data?.email}</p>
               </div>
 
+
               <div className="col-md-12">
                 <button type="submit" className="act-btn act-btn-primary">
                   Save Changes
@@ -141,6 +141,8 @@ const PersonalInfo = ({ data }: any) => {
           </Formik>
         </Card.Body>
       </Card>
+      <ImageDropZone image={image} setImage={setImage} />
+
     </div>
   )
 }

@@ -1,0 +1,55 @@
+@import '../../../styles//0-base/functions';
+.drag_drop {
+    background-color: #dee3fb80;
+    padding: 48px;
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    border: 1px dashed #717176;
+    text-align: center;
+    width: 100%;
+    cursor: pointer;
+    @include respond(mobile) {
+      padding: 24px;
+    }
+    h3 {
+      display: block;
+      margin-top: 12px;
+      font-weight: 500;
+      color: #4e4e54;
+      span {
+        color: #112c61;
+        text-decoration: underline;
+      }
+    }
+  }
+  .chosen_pic {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 12px;
+    border-radius: 4px;
+    border: 1px solid #717176;
+    p {
+      color: #112c61;
+      text-decoration: underline;
+      font-weight: 500;
+    }
+    svg{
+      cursor: pointer;
+    }
+  }
+  .upload-btn {
+    background: transparent;
+    padding: 14px 40px;
+    border-radius: 12px;
+    border: 1px solid #112c61;
+    color: #112c61;
+    font-weight: 600;
+    margin-top: 40px;
+    @include respond(mobile) {
+      margin-top: 28px;
+      width: 100%;
+    }
+  }
+  

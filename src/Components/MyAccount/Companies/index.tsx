@@ -57,30 +57,14 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
     },
   ]
   // Tab components
-  const Tab1Content: React.FC = () => (
-    <div>
-      <PersonalInfo data={myaccount?.personalInfo} />
-    </div>
+  const Tab1Content = () => <PersonalInfo data={myaccount?.personalInfo} />
+  const Tab2Content = () => <CompanyInfo companydata={myaccount?.companyInfo} />
+  const Tab3Content = () => (
+    <SecurityInfo companydata={myaccount?.companyInfo} />
   )
-  const Tab2Content: React.FC = () => (
-    <div>
-      <CompanyInfo companydata={myaccount?.companyInfo} />
-    </div>
-  )
-  const Tab3Content: React.FC = () => (
-    <div>
-      <SecurityInfo companydata={myaccount?.companyInfo} />
-    </div>
-  )
-  const Tab4Content: React.FC = () => (
-    <div>
-      <MemberShip companydata={myaccount?.companyInfo} />
-    </div>
-  )
-  const Tab5Content: React.FC = () => (
-    <div>
-      <CommunicationsPref companydata={myaccount?.companyInfo} />
-    </div>
+  const Tab4Content = () => <MemberShip companydata={myaccount?.companyInfo} />
+  const Tab5Content = () => (
+    <CommunicationsPref companydata={myaccount?.companyInfo} />
   )
 
   const tabComponents = [
@@ -115,7 +99,7 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
                 layout="navLink"
               />
             </Card>
-            <div>{TabContentComponent && <TabContentComponent />}</div>
+            {TabContentComponent && <TabContentComponent />}
           </Tab.Container>
         </div>
       </DashboardLayout>
