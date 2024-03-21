@@ -4,11 +4,6 @@ import Image from 'next/image'
 import styles from './News.module.scss'
 
 interface BlogCardProps {
-  // blogsData: {
-  //   heading: string
-  //   image: any
-  //   link: any
-  // }[]
   blogsData: any
 }
 
