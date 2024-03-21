@@ -11,7 +11,7 @@ const Step1 = ({ data, handleSelectedvalues, alldata }: any) => {
   const silderDefault: any =
     defaultUnit === 'Bn' ? defaultValue / 1000000000 : defaultValue / 1000000
   const sliderValuedefault = isNaN(silderDefault)
-    ? rcsliderOptions[0]?.min
+    ? rcsliderOptions?.[0]?.min
     : silderDefault
   const defaultOptions = rcsliderOptions.filter(
     (va: any) => va.unit_for_min === defaultUnit,

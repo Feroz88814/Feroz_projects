@@ -13,7 +13,9 @@ const Commonpage2 = (props: any) => {
     const selectedVal = options?.filter(
       (va: any) => va.value === alldata?.industry_group,
     )
-    setIndustry(selectedVal)
+    if (selectedVal?.length) {
+      setIndustry(selectedVal)
+    }
   }, [])
 
   useEffect(() => {

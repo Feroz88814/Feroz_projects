@@ -89,7 +89,8 @@ const PrivatePage = () => {
     setCurrentStep(steps)
     setOwneremail(val)
   }
-
+  console.log(currentStep, 'currentStep')
+  console.log(alldata, 'alldata')
   const { data, postdata } = Datafetch('private')
   const skipback = [3, 6, 5, 14]
   return (
