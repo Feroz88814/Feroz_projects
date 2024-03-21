@@ -4,19 +4,21 @@ import { useRouter } from 'next/router'
 import UserInfo from '../UserInfo'
 import styles from './Userprofile.module.scss'
 import { showToast } from '../Methods'
+import { authLogout } from '../../../pages/api/auth'
 
 const UserProfile = () => {
   const { userLoggedIn, setUserLoggedIn } = React.useContext(CommonContext)
   const [isOpen, setIsOpen] = useState(false)
   const router = useRouter()
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     setUserLoggedIn(false)
-    if (typeof window !== 'undefined') {
-      localStorage.removeItem('actu_token')
-      localStorage.removeItem('userDetails')
+    const logout = await authLogout()
+    if (logout) {
       showToast('Logged out successfully', 'success')
       router.push('/')
+    } else {
+      showToast('Some things went wrong')
     }
   }
 

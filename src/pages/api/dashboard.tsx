@@ -1,5 +1,6 @@
 import axios from 'axios'
 import { base_url_app, base_url_sec } from './base'
+import api from './authActions'
 
 export const getSessionToken = () => {
   const token = localStorage.getItem('actu_token')
@@ -10,15 +11,8 @@ export const getLoggedInUser = () => {
   return userDetails
 }
 export const getDashboarddata = async () => {
-  const config = {
-    headers: { Authorization: `Bearer ` + getSessionToken() },
-  }
-  console.log(config, 'config')
   try {
-    const response = await axios.get(
-      base_url_app + '/token/get-my-data',
-      config,
-    )
+    const response = await api.get(base_url_app + '/token/get-my-data')
     return response
   } catch (err: any) {
     return err.response

@@ -3,10 +3,9 @@ import { Formik, Form, Field, ErrorMessage } from 'formik'
 import * as Yup from 'yup'
 import styles from '../styles/pages/Login.module.scss'
 import StepComponent from '../Onboarding/Common/StepComponent'
-import axios from 'axios'
-import { base_url_app } from '../pages/api/base'
 import { useRouter } from 'next/router'
 import { isuserLoggedIn, showToast } from './Common/Methods'
+import { authLogin } from '../pages/api/auth'
 
 const LoginForm = () => {
   const validationSchema = Yup.object({
@@ -27,23 +26,15 @@ const LoginForm = () => {
 
   const onSubmit = (values: any) => {
     setLoading(true)
-    axios
-      .post(base_url_app + '/token/login', values)
-      .then((res) => {
+    authLogin(values).then((res: any) => {
+      setLoading(false)
+      if (res?.data?.success) {
+        router.push('/executive-dashboard/dashboard')
+      } else {
         setLoading(false)
-        if (res.data.token) {
-          localStorage.setItem('actu_token', res.data.token)
-          localStorage.setItem(
-            'userDetails',
-            JSON.stringify(res.data.userdetails[0]),
-          )
-          router.push('/executive-dashboard/dashboard')
-        } else showToast(res.data.message)
-      })
-      .catch((err) => {
-        setLoading(false)
-        showToast(err.message)
-      })
+        showToast(res.data.message)
+      }
+    })
   }
 
   const handleClick = () => {
