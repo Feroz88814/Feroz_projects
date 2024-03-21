@@ -7,7 +7,7 @@ import IntroPanel from './introPanel'
 import RecentNews from './recentNews'
 import tickIcon from '../../../../public/images/svg/dashboard/news/tick.svg'
 import oppturnityIcon from '../../../../public/images/svg/dashboard/news/oppturnity.svg'
-import blogImg from '../../../../public/images/dashboard/blog.png'
+import { news } from '../../../pages/api/cms-api'
 
 const News = () => {
   const apiUrl = '/api/introPanel'
@@ -37,31 +37,11 @@ const News = () => {
     },
   ]
 
-  const blogsData = [
-    {
-      link: 'View outreach details',
-      heading:
-        'High Performance Organizations: Are they good for High Performers?',
-      image: blogImg,
-    },
-    {
-      link: 'View outreach details',
-      heading:
-        'High Performance Organizations: Are they good for High Performers?',
-      image: blogImg,
-    },
-    {
-      link: 'View outreach details',
-      heading:
-        'High Performance Organizations: Are they good for High Performers?',
-      image: blogImg,
-    },
-  ]
-
   const [introPanelData, setIntroPanelData] = useState({
     date: 'Monday, 24th December ',
     greeting: 'Good evening, Alex!',
   })
+  const [blogsData, setBlogsData]= useState<any>()
 
   useEffect(() => {
     const fetchData = async () => {
@@ -72,9 +52,17 @@ const News = () => {
         console.error('Error fetching data:', error)
       }
     }
-
     fetchData()
   }, [apiUrl])
+
+  useEffect(() => {
+    const fetchNews = async() => {
+      const newsData = await news();
+      setBlogsData(newsData)
+    }
+    fetchNews()
+  },[])
+
 
   return (
     <DashboardLayout>
