@@ -12,6 +12,9 @@ interface CompanyCardProps {
   ceo?: string
   headquarters?: string
   logoUrl: any
+  id?: any,
+  activeTab? : any,
+  fetchActiveTab?: any,
 }
 
 const CompanyCard: React.FC<CompanyCardProps> = ({
@@ -23,6 +26,9 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
   ceo,
   headquarters,
   logoUrl,
+  activeTab,
+  id,
+  fetchActiveTab,
 }) => {
   const getStatusColorClass = () => {
     if (status === 'Declined') {
@@ -38,8 +44,8 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
       {companycard && (
         <>
           {companycard === 'vertical' && (
-            <div className="act-card-gradient h-100">
-              <div className={styles['act-card-info']}>
+            <div className="act-card-gradient h-auto" onClick={() => fetchActiveTab(id)}>
+              <div className={`${activeTab === id ? `${styles['act-card-info-active']}` : `${styles['act-card-info']}`}`}>
                 <div className={styles['act-card-gradient__head']}>
                   <div className={styles['act-cardmedia']}>
                     <div

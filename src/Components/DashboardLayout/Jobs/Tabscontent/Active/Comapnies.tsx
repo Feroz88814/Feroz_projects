@@ -6,31 +6,19 @@ import CustomModal from '../../../../Common/modal'
 import Accepted from '../../modalPopups/Accepted'
 
 interface CompaniesProps {
-  listItems?: string[]
-  heading?: string
+  data? : any
 }
 
-const Comapnies: React.FC<CompaniesProps> = ({ listItems, heading }) => {
+const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
   const [status, setStatus] = useState<string>('Accept Offer')
   const [modalContent, setModalContent] = useState<'Accept' | 'Decline'>(
     'Accept',
   )
   const [modalIsOpen, setModalIsOpen] = useState(false)
   
-  heading = 'You’ll be expected to take over the following responsibilities:'
-  listItems = [
-    'Develop and implement the companys technology strategy and roadmap.',
-    'Identify and evaluate new technologies and solutions that align with our business goals.',
-    'Lead the technology team and manage their performance to deliver high-quality work.',
-    'Collaborate with cross-functional teams to ensure our technology solutions meet the needs of our customers and align with our business goals',
-    'Ensure the security and reliability of our technology solutions.',
-    'Oversee the development and maintenance of our technology infrastructure and systems.',
-    'Manage the technology budget and ensure it supports our business objectives.',
-    'Provide leadership and guidance to the technology team and promote a culture of innovation and collaboration.',
-  ]
 
-  const generateListHtml = () => {
-    const itemsToUse = listItems
+  const generateListHtml = (param : any , heading : any) => {
+    const itemsToUse = param
 
     if (Array.isArray(itemsToUse)) {
       const listItemsHtml = itemsToUse
@@ -68,6 +56,8 @@ const Comapnies: React.FC<CompaniesProps> = ({ listItems, heading }) => {
   const handleLaterClick = () => {
     closeModal() // Close the modal
   }
+
+  // console.log("data" , data)
 
   return (
     <div>
@@ -120,7 +110,9 @@ const Comapnies: React.FC<CompaniesProps> = ({ listItems, heading }) => {
 
         {/* Body */}
         <div className={styles['act-cardlg__body']}>
-          <div dangerouslySetInnerHTML={{ __html: generateListHtml() }} />
+          <div
+              dangerouslySetInnerHTML={{ __html: `${generateListHtml(data[0].listItems , data[0].heading)}` }}
+            />
         </div>
       </div>
     </div>

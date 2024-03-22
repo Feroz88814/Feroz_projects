@@ -15,11 +15,11 @@ const jobData = [
   },
   {
     status: 'Declined',
-    companyname: 'Mastercard',
-    location: 'New York',
+    companyname: 'Tesla',
+    location: 'Texas',
     jobposition: 'Chief Financial Officer',
     ceo: 'Elon Musk',
-    headquarters: 'Purchase, New York, USA',
+    headquarters: 'Austin, Texas, USA',
     logoUrl: teslaIcon,
   },
   // Add more job data objects as needed
