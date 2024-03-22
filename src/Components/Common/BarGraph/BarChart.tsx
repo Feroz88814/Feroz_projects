@@ -162,7 +162,7 @@ function BarChart({ containerId, value, min, max, units }: any) {
     }
   }, [value, min, max, unitsvalue])
 
-  return <div id={containerId} style={{ width: '100%', height: '300px' }}></div>
+  return <div id={containerId} style={{ height: '300px' }}></div>
 }
 
 export default BarChart
