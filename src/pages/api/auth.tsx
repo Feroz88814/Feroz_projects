@@ -34,3 +34,25 @@ export const authLogout = () => {
     // Handle login error
   }
 }
+
+export const companyAuthLogin = async (credentials: any) => {
+  try {
+    const response = await axios.post(
+      base_url_app + '/company/login',
+      credentials,
+    )
+    const { token, refreshToken, userdetails, success } = response.data
+    if (token && refreshToken && userdetails && success === true) {
+      localStorage.setItem('actu_token', token)
+      localStorage.setItem('userDetails', JSON.stringify(userdetails[0]))
+      localStorage.setItem('refreshToken', refreshToken)
+      return response
+    } else {
+      return response
+    }
+    // Redirect or perform other actions upon successful login
+  } catch (error) {
+    return error
+    // Handle login error
+  }
+}

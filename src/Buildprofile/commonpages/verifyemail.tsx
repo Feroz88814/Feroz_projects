@@ -10,7 +10,10 @@ import eyeClose from '../../../public/images/svg/password/closeEye.svg'
 import checkIocn from '../../../public/images/svg/password/check.svg'
 import uncheckIocn from '../../../public/images/svg/password/invaild.svg'
 import { useRemoveBodyBorder } from '../../Components/Common/Methods'
-import { registerCompany } from '../../pages/api/companiesOnboarding'
+import {
+  getUserdetails,
+  registerCompany,
+} from '../../pages/api/companiesOnboarding'
 
 interface FormValues {
   password: string
@@ -57,21 +60,26 @@ const CreatePassword = ({ customNextStep, ownerEmail, companyType }: any) => {
 
     return { errors, validCriteria }
   }
-  console.log(ownerEmail, 'ownerEmail')
   const handleSubmit = (values: FormValues) => {
     const reqBody = {
-      owner_email: ownerEmail,
+      email: ownerEmail,
       password: values.password,
     }
     //Temp Move customNextStep(7, '')
     registerCompany(reqBody)
       .then((res: any) => {
         if (res.data.success) {
-          if (!companyType) {
-            customNextStep(6, '')
-          } else {
-            customNextStep(7, '')
-          }
+          getUserdetails().then((res: any) => {
+            if (res.data.succes) {
+              if (!companyType) {
+                customNextStep(6, '')
+              } else {
+                customNextStep(7, '')
+              }
+            } else {
+              alert(`Error: ${res?.data?.message}`)
+            }
+          })
         } else {
           alert(`Error: ${res?.data?.message}`)
         }

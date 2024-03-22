@@ -28,16 +28,16 @@ import {
   createCompany,
   updateCompany,
 } from '../../pages/api/companiesOnboarding'
+import CompanyProfile from '../../Components/Common/UserProfile/CompanyProfile'
 
 const PublicPage = () => {
   const router = useRouter()
   const totalSteps = 15 // Update this based on the total number of steps
-  const [currentStep, setCurrentStep] = useState(1)
+  const [currentStep, setCurrentStep] = useState(7)
   const [alldata, setAllData] = useState<any>()
   const [dataset, setDataset] = useState<any>()
   const [showError, setshowError] = useState<any>()
   const [ownerEmail, setOwneremail] = useState('')
-  console.log(currentStep, 'currentStep')
   const handleNextStep = () => {
     if (currentStep === 7) {
       setCurrentStep(currentStep + 1)
@@ -93,8 +93,7 @@ const PublicPage = () => {
     setOwneremail(val)
   }
 
-  const { data } = Datafetch('public')
-
+  const { data, postdata } = Datafetch('public')
   return (
     <div
       className={`${styles.act_onboardContent} ${styles.act_onboardContent__steps} position-relative`}
@@ -110,8 +109,11 @@ const PublicPage = () => {
       {/* steps */}
       <div className={`${styles.act_stepscontainer}`}>
         {currentStep !== 15 && currentStep !== 7 ? (
-          <div className={styles.act_backBtn} onClick={handlePrevStep}>
-            <BackIcon />
+          <div className="d-flex justify-content-between align-items-center">
+            <div className={styles.act_backBtn} onClick={handlePrevStep}>
+              <BackIcon />
+            </div>
+            {currentStep > 8 && <CompanyProfile />}
           </div>
         ) : currentStep === 15 ? (
           <Image
@@ -163,12 +165,14 @@ const PublicPage = () => {
         {currentStep === 7 && <AllSet />}
         {currentStep === 8 && (
           <Step1
+            data={postdata[6]}
             handleSelectedvalues={handleSelectedvalues}
             alldata={alldata}
           />
         )}
         {currentStep === 9 && (
           <Step2
+            data={postdata[5]}
             handleSelectedvalues={handleSelectedvalues}
             alldata={alldata}
           />
@@ -181,24 +185,28 @@ const PublicPage = () => {
         )}
         {currentStep === 11 && (
           <Step4
+            data={postdata[3]}
             handleSelectedvalues={handleSelectedvalues}
             alldata={alldata}
           />
         )}
         {currentStep === 12 && (
           <Step5
+            data={postdata[2]}
             handleSelectedvalues={handleSelectedvalues}
             alldata={alldata}
           />
         )}
         {currentStep === 13 && (
           <Step6
+            data={postdata[1]}
             handleSelectedvalues={handleSelectedvalues}
             alldata={alldata}
           />
         )}
         {currentStep === 14 && (
           <Step7
+            data={postdata[0]}
             handleSelectedvalues={handleSelectedvalues}
             alldata={alldata}
           />
@@ -210,12 +218,13 @@ const PublicPage = () => {
           </div>
         )}
       </div>
-      {currentStep !== 1 && currentStep !== 4 && (
+      {currentStep !== 1 && currentStep !== 4 && currentStep !== 6 && (
         <div className={styles.act_stepsFooter}>
           {currentStep === 15 ? (
             <button
               className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
               //onClick={handleNextStep}
+              onClick={() => alert('Your done...')}
               // disabled={currentStep === totalSteps}
             >
               Go to Portfolio

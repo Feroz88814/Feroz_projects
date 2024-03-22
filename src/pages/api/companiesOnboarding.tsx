@@ -16,7 +16,6 @@ export const getCompaniesTempToken = async () => {
     return err.response
   }
 }
-
 export const createCompany = async (params: any) => {
   try {
     const response = await axios.post(
@@ -29,7 +28,6 @@ export const createCompany = async (params: any) => {
     return err.response
   }
 }
-
 export const registerCompany = async (params: any) => {
   try {
     const response = await axios.post(
@@ -37,7 +35,6 @@ export const registerCompany = async (params: any) => {
       params,
       getAuthTokenHeader(),
     )
-    console.log(response, 'response')
     if (response?.data?.token) {
       localStorage.setItem('actu_token', response?.data?.token)
     }
@@ -76,7 +73,6 @@ export const resendOTP = async (params: any) => {
     return err.response
   }
 }
-
 export const updateCompany = async (params: any) => {
   const token = localStorage.getItem('actu_token')
   try {
@@ -85,6 +81,26 @@ export const updateCompany = async (params: any) => {
       { params },
       { headers: { Authorization: `Bearer ${token}` } },
     )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
+export const getUserdetails = async () => {
+  const token = localStorage.getItem('actu_token')
+  try {
+    const response: any = await axios.get(
+      base_url_app + '/company/get-user-details',
+      {
+        headers: { Authorization: `Bearer ${token}` },
+      },
+    )
+    if (response?.data?.success) {
+      localStorage.setItem(
+        'userDetails',
+        JSON.stringify(response?.data?.data?.[0]),
+      )
+    }
     return response
   } catch (err: any) {
     return err.response

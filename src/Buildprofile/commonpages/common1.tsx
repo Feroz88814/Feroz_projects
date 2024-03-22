@@ -14,7 +14,10 @@ const Commonpage = (props: any) => {
   return (
     <div>
       <Formik
-        initialValues={{ company_name: '', company_website: '' }}
+        initialValues={{
+          company_name: alldata?.company_name || '',
+          company_website: alldata?.company_website || '',
+        }}
         validationSchema={() => {
           return Yup.object().shape({
             company_name: Yup.string().required('Company Name is required'),
@@ -33,7 +36,6 @@ const Commonpage = (props: any) => {
               }
             })
             .catch(() => alert('Error while saving data'))
-          console.log(values, 'sadsadsadsadsadsa')
           setSubmitting(false)
           //handleChange(values) // Proceed to the next step
         }}
