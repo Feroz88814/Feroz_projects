@@ -28,12 +28,12 @@ import {
   createCompany,
   updateCompany,
 } from '../../pages/api/companiesOnboarding'
-import CompanyProfile from '../../Components/Common/UserProfile/CompanyProfile'
+//import CompanyProfile from '../../Components/Common/UserProfile/CompanyProfile'
 
 const PublicPage = () => {
   const router = useRouter()
   const totalSteps = 15 // Update this based on the total number of steps
-  const [currentStep, setCurrentStep] = useState(7)
+  const [currentStep, setCurrentStep] = useState(1)
   const [alldata, setAllData] = useState<any>()
   const [dataset, setDataset] = useState<any>()
   const [showError, setshowError] = useState<any>()
@@ -113,7 +113,7 @@ const PublicPage = () => {
             <div className={styles.act_backBtn} onClick={handlePrevStep}>
               <BackIcon />
             </div>
-            {currentStep > 8 && <CompanyProfile />}
+            {/* {currentStep > 8 && <CompanyProfile />} */}
           </div>
         ) : currentStep === 15 ? (
           <Image
