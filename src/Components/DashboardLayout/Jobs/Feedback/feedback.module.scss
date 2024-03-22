@@ -2,9 +2,24 @@
 @import '../../../../styles/utilities/text';
 
 .act-feedback-wraper {
-    height: 100vh;
-    display: grid;
-    padding-block: 3rem;
-    padding-inline: var(--space-inline);
-    grid-template-columns: minmax(0, 420px) 1fr;
+  height: 100vh;
+  display: grid;
+  padding-block: 3rem;
+  padding-inline: var(--space-inline);
+  grid-template-columns: minmax(0, 420px) 1fr;
+}
+
+.textContent {
+  position: relative;
+  margin: 150px 0px;
+
+  h2 {
+    background: linear-gradient(90deg, #2968e4 0.17%, #d74afe 100.17%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0;
+  }
+  p {
+    color: #717176;
+  }
 }

@@ -10,6 +10,8 @@ interface AcceptedProps {
 }
 
 const Accepted: React.FC<AcceptedProps> = ({ onCloseModal, onSureClick, type }) => {
+
+
   const handleLaterClick = () => {
     onCloseModal()
   }
@@ -37,7 +39,7 @@ const Accepted: React.FC<AcceptedProps> = ({ onCloseModal, onSureClick, type }) 
       return (
         <>
           <h4 className="fs-18 fw-semibold mt-4 pt-2">
-            We’ll notify Tesla that you’ve accepted the offer!123
+          We’ll notify Tesla that you’ve declined the offer!
           </h4>
         </>
       )
@@ -62,11 +64,13 @@ const Accepted: React.FC<AcceptedProps> = ({ onCloseModal, onSureClick, type }) 
         </button>
         <button
           className={`act-btn act-btn-primary ${styles['act-modal-btn']}`}
-          onClick={handleSureClick}
+          onClick={handleSureClick}          
         >
           Sure
         </button>
       </div>
+
+
     </div>
   )
 }

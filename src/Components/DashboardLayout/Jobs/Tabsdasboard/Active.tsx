@@ -14,6 +14,7 @@ const jobData = [
     ceo: 'Elon Musk',
     headquarters: 'Austin, Texas, USA',
     logoUrl: teslaIcon,
+    jobstatus: "Offer Made",
     heading:'You’ll be expected to take over the following responsibilities:',
     listItems: [
       'Develop and implement the companys technology strategy and roadmap.',
@@ -35,6 +36,7 @@ const jobData = [
     ceo: 'Elon Musk',
     headquarters: 'Denver, Texas, USA',
     logoUrl: teslaIcon,
+    jobstatus: "In process",
     heading:'You’ll be expected to take over the following responsibilities:',
     listItems: [
       'Ensure the security and reliability of our technology solutions.',

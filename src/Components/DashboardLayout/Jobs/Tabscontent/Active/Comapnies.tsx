@@ -4,20 +4,24 @@ import CompanyCard from '../../jobCard'
 import teslaIcon from '../../../../../../public/images/dashboard/Jobs/tesla.png'
 import CustomModal from '../../../../Common/modal'
 import Accepted from '../../modalPopups/Accepted'
+import CustomProgressBar from '../../../../../Onboarding/Common/ProgressBar/CustomProgressBar'
+import { useRouter } from 'next/router'
+import Feedback from '../../Feedback'
 
 interface CompaniesProps {
-  data? : any
+  data?: any
 }
 
 const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
-  const [status, setStatus] = useState<string>('Accept Offer')
+  const [status, setStatus] = useState<string>("Accept Offer")
   const [modalContent, setModalContent] = useState<'Accept' | 'Decline'>(
     'Accept',
   )
+  const[withdrawn, setWithdrawn] = useState("Withdraw Connection")
   const [modalIsOpen, setModalIsOpen] = useState(false)
-  
+  const router = useRouter()
 
-  const generateListHtml = (param : any , heading : any) => {
+  const generateListHtml = (param: any, heading: any) => {
     const itemsToUse = param
 
     if (Array.isArray(itemsToUse)) {
@@ -35,8 +39,9 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
   }
 
   const toggleModal = (content: 'Accept' | 'Decline') => {
-    setModalContent(content)
-    setModalIsOpen(true)
+    if(status === "Offer Accepted" || status === "Declined") return;  // it will help preventing rolling back to old state
+      setModalContent(content)
+      setModalIsOpen(true)
   }
 
   const closeModal = () => {
@@ -45,6 +50,7 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
 
   const handleSureClick = () => {
     if (modalContent === 'Accept') {
+      router.push(`/${<Feedback />}`)
       setStatus('Offer Accepted')
     } else if (modalContent === 'Decline') {
       setStatus('Declined')
@@ -57,7 +63,7 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
     closeModal() // Close the modal
   }
 
-  // console.log("data" , data)
+  console.log('data', data[0].jobstatus , withdrawn)
 
   return (
     <div>
@@ -74,7 +80,9 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
           />
           <div className={styles['act-cardlg__header-right']}>
             {/* decline  */}
-            {status !== 'Offer Accepted' && status !== 'Declined' && (
+            {data[0].jobstatus === 'Offer Made' && status !== "Offer Accepted" &&
+            status !== "Declined"
+            && (
               <span
                 className="fs-18 fw-semibold txt-red"
                 onClick={() => toggleModal('Decline')}
@@ -83,16 +91,35 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
               </span>
             )}
             {/* accepted */}
-            <button
+            {data[0].jobstatus === 'Offer Made' ? (
+              <button
+                className={`act-btn act-btn-primary ${
+                  styles['act-modaloveride-btn']
+                } ${
+                  status === 'Offer Accepted'
+                    ? styles['act-accepted-sucess']
+                    : status === 'Declined'
+                      ? styles['act-decline']
+                      : ''
+                }`}
+                
+                onClick={() => toggleModal('Accept')}
+              >
+                {status}
+              </button>
+            ) : (
+              <button
               className={`act-btn act-btn-primary ${
-                styles['act-modaloveride-btn']
-              } ${
-                status === 'Offer Accepted' ? styles['act-accepted-sucess'] : status === 'Declined' ? styles['act-decline'] : ''
+                withdrawn === 'Withdraw Connection'
+                  ? `${styles['act_withdraw_connection']}`
+                  : `${styles['act-withdrawn']}`
               }`}
-              onClick={() => toggleModal('Accept')}
-            >
-              {status}
-            </button>
+                onClick={() => setWithdrawn('Withdrawn')}
+              >
+                {withdrawn}
+              </button>
+            )}
+
             <CustomModal
               dynamicClass="act-modal-sm"
               isOpen={modalIsOpen}
@@ -110,9 +137,12 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
 
         {/* Body */}
         <div className={styles['act-cardlg__body']}>
+          <CustomProgressBar totalSteps={5} currentStep={3 < 5 ? 3 : 5} />
           <div
-              dangerouslySetInnerHTML={{ __html: `${generateListHtml(data[0].listItems , data[0].heading)}` }}
-            />
+            dangerouslySetInnerHTML={{
+              __html: `${generateListHtml(data[0].listItems, data[0].heading)}`,
+            }}
+          />
         </div>
       </div>
     </div>
