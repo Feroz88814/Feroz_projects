@@ -16,12 +16,13 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
+
   // transform-origin: center center;
   text-align: center;
   z-index: -1;
   h1 {
     min-width: 1200px;
-    transition: 0.5s;
+    transition: 0.2s;
     // opacity: 0;
     span {
       background: linear-gradient(267deg, #2968e4 15.55%, #d74afe 85.89%);
@@ -127,7 +128,9 @@
     }
   }
 }
-
+.slider_range {
+  padding: 50px 80px 0px 0px;
+}
 // .banner_new_txt{
 //     display: flex;
 //     flex-direction: column;

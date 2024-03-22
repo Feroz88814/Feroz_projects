@@ -7,7 +7,7 @@ import Portfolio_Img from '../../../public/images/portfolio/portfolio.png'
 import Coming_Img from '../../../public/images/portfolio/cmng_soon.png'
 
 interface PortfolioBannersProps {
-  onViewCompanyPortfolio: () => void
+  newSearchPage: () => void
 }
 
 const PortData = [
@@ -21,7 +21,7 @@ const PortData = [
     icon: Portfolio_Img,
     title: 'Your company portfolio is ready',
     button: 'View Company Portfolio',
-    action: 'viewCompanyPortfolio',
+    action: '/companieslite/portfolio',
   },
   {
     icon: Coming_Img,
@@ -33,13 +33,13 @@ const PortData = [
 ]
 
 const PortfolioBanners: React.FC<PortfolioBannersProps> = ({
-  onViewCompanyPortfolio,
+  newSearchPage,
 }) => {
   const router = useRouter()
 
   const handleButtonClick = (button: string, action: string, disabled: any) => {
-    if (button === 'View Company Portfolio') {
-      onViewCompanyPortfolio()
+    if (button === 'Acquire New Talent') {
+      newSearchPage()
     } else if (!disabled) {
       router.push(action)
     }
@@ -52,7 +52,7 @@ const PortfolioBanners: React.FC<PortfolioBannersProps> = ({
           <div
             key={index}
             className="d-flex justify-content-end flex-column"
-            style={{ height: '70vh' }}
+            style={{ height: '68vh' }}
           >
             <div className="act-portfolio-grid">
               <Image

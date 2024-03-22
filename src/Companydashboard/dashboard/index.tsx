@@ -1,47 +1,29 @@
 import React from 'react'
-import Image from 'next/image'
 import DashboardLayout from '../../Companydashboard'
 import HeadingComponent from '../Common/Title'
 import styles from './dashboard.module.scss'
-import dashboardIcon from '../../../public/images/dashboard/search_Logo.png'
-import Link from 'next/link'
-
+import PortfolioBanners from '../../Companydashboard/Portfolio/portfolioBanners'
+import NewSearch from './newsearch'
 const Dashboard = () => {
+  const [showCompanyPortfolio, setShowCompanyPortfolio] = React.useState(false)
+  const handleViewCompanyPortfolio = () => {
+    setShowCompanyPortfolio(true)
+  }
   return (
     <div>
       <DashboardLayout>
-        {/* main head */}
-        <div className={`${styles['act-list-head']} px-5`}>
-          <div className={styles['act-dashboard-content']}>
-            <HeadingComponent title="Current Search" />
-          </div>
-        </div>
-
-        <div className="search-content">
-          <div className={`d-flex justify-content-center m-5`}>
-            <Image
-              src={dashboardIcon}
-              alt="dashboardIcon"
-              width={316}
-              height={279}
-            />
-          </div>
-          <span className={`d-flex justify-content-center fw-medium fs-24`}>
-            No active searches
-          </span>
-          <div className={`d-flex justify-content-center mt-3`}>
-            <Link href="/companieslite/executive?modal=true">
-              {' '}
-              <button
-                type="submit"
-                className="act-btn act-btn-primary "
-                // onClick={handleStartSearch}
-              >
-                Start New Search
-              </button>
-            </Link>
-          </div>
-        </div>
+        {showCompanyPortfolio ? (
+          <>
+            <div className={`${styles['act-list-head']} px-5`}>
+              <div className={styles['act-dashboard-content']}>
+                <HeadingComponent title="Current Search" />
+              </div>
+            </div>
+            <NewSearch />
+          </>
+        ) : (
+          <PortfolioBanners newSearchPage={handleViewCompanyPortfolio} />
+        )}
       </DashboardLayout>
     </div>
   )
