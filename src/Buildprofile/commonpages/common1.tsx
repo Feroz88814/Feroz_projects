@@ -10,18 +10,17 @@ import { createCompany } from '../../pages/api/companiesOnboarding'
 const Commonpage = (props: any) => {
   const { data, handleSelectedvalues, customNextStep, alldata } = props
   useRemoveBodyBorder()
-  console.log(alldata, 'alldata')
   return (
     <div>
       <Formik
         initialValues={{
           company_name: alldata?.company_name || '',
-          company_website: alldata?.company_website || '',
+          website_url: alldata?.website_url || '',
         }}
         validationSchema={() => {
           return Yup.object().shape({
             company_name: Yup.string().required('Company Name is required'),
-            company_website: Yup.string()
+            website_url: Yup.string()
               .url('Invalid URL format')
               .required('Company Website is required'),
           })
@@ -79,8 +78,8 @@ const Commonpage = (props: any) => {
                 <Field
                   type="text"
                   className="form-control fs-20"
-                  name="company_website"
-                  id="company_website"
+                  name="website_url"
+                  id="website_url"
                   autoComplete="off"
                   placeholder=" "
                 />
@@ -89,7 +88,7 @@ const Commonpage = (props: any) => {
                 </label>
                 <ErrorMessage
                   className="error"
-                  name="company_website"
+                  name="website_url"
                   component="div"
                 />
               </div>

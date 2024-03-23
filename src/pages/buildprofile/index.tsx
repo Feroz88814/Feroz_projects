@@ -50,7 +50,7 @@ const PrifileIndexPage: React.FC = () => {
         : {
             company_type: selectedOption,
             company_name: values?.company_name,
-            company_website: values?.company_website,
+            website_url: values?.website_url,
           }
     createCompany(reqBody)
       .then((res: any) => {
@@ -85,7 +85,7 @@ const PrifileIndexPage: React.FC = () => {
           initialValues={{
             ticket_symbol: '',
             company_name: '',
-            company_website: '',
+            website_url: '',
           }}
           validationSchema={() => {
             if (selectedOption === 'Public') {
@@ -97,7 +97,7 @@ const PrifileIndexPage: React.FC = () => {
             } else if (selectedOption === 'Private') {
               return Yup.object().shape({
                 company_name: Yup.string().required('Company Name is required'),
-                company_website: Yup.string()
+                website_url: Yup.string()
                   .url('Invalid URL format')
                   .required('Company Website is required'),
               })
@@ -187,22 +187,19 @@ const PrifileIndexPage: React.FC = () => {
                 {selectedOption === 'Private' && (
                   <div className="form-floating form-group act-bgtransparent my-3 me-xl-12 pe-xl-12">
                     <Field
-                      type="company_website"
+                      type="website_url"
                       className="form-control fs-20"
-                      name="company_website"
-                      id="company_website"
+                      name="website_url"
+                      id="website_url"
                       autoComplete="off"
                       placeholder=" "
                     />
-                    <label
-                      htmlFor="company_website"
-                      className="form-label fs-20"
-                    >
+                    <label htmlFor="website_url" className="form-label fs-20">
                       Company Website *
                     </label>
                     <ErrorMessage
                       className="error"
-                      name="company_website"
+                      name="website_url"
                       component="div"
                     />
                   </div>

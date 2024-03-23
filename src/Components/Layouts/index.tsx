@@ -23,7 +23,7 @@ export const Layout = ({ children }: Props) => {
     '/styleguide',
     '/executive-dashboard',
     '/companies/buildcompany',
-    '/companies/Login',
+    '/companies/login',
     '/buildprofile',
     '/jobPreference',
     '/myaccount',
