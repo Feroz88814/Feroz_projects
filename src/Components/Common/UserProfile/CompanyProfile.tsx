@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { CommonContext } from '../GlobalContext'
+//import { CommonContext } from '../GlobalContext'
 import { useRouter } from 'next/router'
 import UserInfo from '../UserInfo'
 import styles from './Userprofile.module.scss'
@@ -7,7 +7,8 @@ import { showToast } from '../Methods'
 import { authLogout } from '../../../pages/api/auth'
 
 const CompanyProfile = () => {
-  const { userLoggedIn, setUserLoggedIn } = React.useContext(CommonContext)
+  //const { userLoggedIn, setUserLoggedIn } = (React.useContext(CommonContext))
+  const [userLoggedIn, setUserLoggedIn] = useState(false)
   const [isOpen, setIsOpen] = useState(false)
   const router = useRouter()
 
@@ -23,14 +24,14 @@ const CompanyProfile = () => {
   }
 
   const [user, setUser] = useState<any>(null)
-
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const userDetails: any = localStorage.getItem('userDetails')
-      setUser(userDetails ? JSON.parse(userDetails) : '')
-    }
+    const token = localStorage.getItem('actu_token')
+    const userDetails: any = localStorage.getItem('userDetails')
+    setUser(userDetails ? JSON.parse(userDetails) : '')
+    setUserLoggedIn(token && userDetails ? true : false)
   }, [router])
 
+  console.log(userLoggedIn, 'userLoggedIn')
   return (
     <div className={styles.mContainer}>
       {userLoggedIn && (
@@ -42,12 +43,9 @@ const CompanyProfile = () => {
           >
             <div className={styles.user}>
               <UserInfo
-                name={
-                  user?.first_name +
-                  (user?.last_name ? ' ' + user?.last_name : '')
-                }
+                name={user?.company_name}
                 image={user?.user_profile}
-                role={user?.user_type}
+                role={user?.designation}
               />
             </div>
             {isOpen && (

@@ -28,7 +28,7 @@ import {
   createCompany,
   updateCompany,
 } from '../../pages/api/companiesOnboarding'
-//import CompanyProfile from '../../Components/Common/UserProfile/CompanyProfile'
+import CompanyProfile from '../../Components/Common/UserProfile/CompanyProfile'
 
 const PublicPage = () => {
   const router = useRouter()
@@ -92,7 +92,10 @@ const PublicPage = () => {
     setCurrentStep(steps)
     setOwneremail(val)
   }
-
+  const goToPortfolio = () => {
+    alert('Your done...')
+    router.push('/companieslite/portfolio')
+  }
   const { data, postdata } = Datafetch('public')
   return (
     <div
@@ -113,7 +116,7 @@ const PublicPage = () => {
             <div className={styles.act_backBtn} onClick={handlePrevStep}>
               <BackIcon />
             </div>
-            {/* {currentStep > 8 && <CompanyProfile />} */}
+            {currentStep > 7 && <CompanyProfile />}
           </div>
         ) : currentStep === 15 ? (
           <Image
@@ -223,8 +226,7 @@ const PublicPage = () => {
           {currentStep === 15 ? (
             <button
               className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
-              //onClick={handleNextStep}
-              onClick={() => alert('Your done...')}
+              onClick={goToPortfolio}
               // disabled={currentStep === totalSteps}
             >
               Go to Portfolio

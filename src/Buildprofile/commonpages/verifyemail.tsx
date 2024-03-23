@@ -69,8 +69,8 @@ const CreatePassword = ({ customNextStep, ownerEmail, companyType }: any) => {
     registerCompany(reqBody)
       .then((res: any) => {
         if (res.data.success) {
-          getUserdetails().then((res: any) => {
-            if (res.data.succes) {
+          getUserdetails().then((res1: any) => {
+            if (res1.data.success) {
               if (!companyType) {
                 customNextStep(6, '')
               } else {
