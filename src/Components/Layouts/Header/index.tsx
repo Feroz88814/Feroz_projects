@@ -29,7 +29,8 @@ const Header: React.FC = () => {
 
   const handleLogin = () => {
     setCollapseOpen(false)
-    router.push('/login')
+    const loginPath = pathname === '/companies' ? '/companies/login' : '/login'
+    router.push(loginPath)
   }
 
   useEffect(() => {

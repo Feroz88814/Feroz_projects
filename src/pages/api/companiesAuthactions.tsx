@@ -43,7 +43,7 @@ api.interceptors.response.use(
         localStorage.removeItem('userDetails')
         localStorage.removeItem('refreshToken')
         // Handle refresh token error or redirect to login
-        window.location.href = '/login'
+        window.location.href = '/companies/login'
       }
     }
 

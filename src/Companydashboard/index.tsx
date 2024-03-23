@@ -24,10 +24,9 @@ const dashboardPages = [
 // const crole = 'companieslite'
 const Companydashboard: React.FC<DashboardLayoutProps> = ({ children }) => {
   const [user, setUser] = useState<any>(null)
-  const authorName =
-    user?.first_name + (user?.last_name ? user?.last_name : '') || 'John Doe'
-  const authorDesignation = user?.user_type || 'Chief Executive Officer'
-  const crole = 'dashboard'
+  const authorName = user?.company_name || 'No data'
+  const authorDesignation = user?.designation || 'Chief Executive Officer'
+  const crole = 'companieslite'
   const profileimg = user?.user_profile
 
   useEffect(() => {
@@ -44,7 +43,6 @@ const Companydashboard: React.FC<DashboardLayoutProps> = ({ children }) => {
     crole,
     profileimg,
   }
-
   return (
     <div className={styles.act_dashboardwraper}>
       <NavbarCustom {...navbarCustomProps} />
