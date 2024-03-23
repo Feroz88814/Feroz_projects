@@ -16,7 +16,6 @@ interface companyDataItem {
 
 export const CompanyCards = (props: any) => {
   const { data } = props
-
   const companyData: companyDataItem[] = [
     {
       icon: company,

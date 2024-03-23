@@ -78,7 +78,7 @@ export const updateCompany = async (params: any) => {
   try {
     const response = await axios.post(
       base_url_app + '/company/update-company',
-      { params },
+      params,
       { headers: { Authorization: `Bearer ${token}` } },
     )
     return response
