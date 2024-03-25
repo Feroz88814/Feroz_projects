@@ -128,6 +128,7 @@ function ContactUs({ heading, faqheading }: any) {
                       {...field}
                       placeholder="I am looking for"
                       options={options}
+                      values={form.fieldValue}
                       onChange={(selected: any) => {
                         form.setFieldValue(
                           'selectedOption',

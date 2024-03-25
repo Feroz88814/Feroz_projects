@@ -704,7 +704,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                   className="act-btn act-border act-border-pri-info"
                   onClick={handleSkipStep}
                 >
-                  Skip
+                  Skip if it does not apply
                 </button>
               )}
             </div>

@@ -22,7 +22,6 @@ const EverLedAnIpo = ({ data, handleChangeQut, answerType, alldata }: any) => {
   }, [defaultValue])
 
   React.useEffect(() => {
-    console.log('raj', leadStatus?.[0])
     const qutParam = {
       question_id: data?.postID,
       answer_type: answerType,

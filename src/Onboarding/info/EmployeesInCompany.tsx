@@ -27,13 +27,13 @@ const EmployeesInCompany = ({
   }
   const [selectedRange, setSelectedRange] = useState(options[0])
 
-  const [sliderValue, setSliderValue] = useState<any>()
+  const [sliderValue, setSliderValue] = useState<any>(0)
 
   const [silderData, setSliderData] = React.useState(0)
   const handleAfterChange = (value: any) => {
     setSliderData(value)
   }
-
+console.log('raj',options[0].min)
   React.useEffect(() => {
     const selectedOptions =
       defaultValue <= 100

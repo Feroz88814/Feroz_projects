@@ -52,7 +52,7 @@ const Step4 = ({ data, handleChangeQut, alldata }: any) => {
               {rcOption.min} {rcOption.unit_for_min}{' '}
             </span>
             <span>
-              {rcOption.max} {rcOption.unit_for_max}
+              {rcOption.max} {rcOption.unit_for_max}s
             </span>
           </div>
           <p
