@@ -90,7 +90,10 @@ const ThirdStep = (props: any) => {
   return (
     <div className={`${styles.act_stepsgrid} act-rangesliderinfo`}>
       <div>
-        <StepComponent heading={data?.title} description={data?.subContent} />
+        <StepComponent
+          heading={data?.title + ' :'}
+          description={data?.subContent}
+        />
 
         <div className={`${styles.act_radiogroup} align-items-md-start`}>
           {rcsliderOptions.map((option: any) => (

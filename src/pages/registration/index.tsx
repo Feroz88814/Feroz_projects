@@ -218,7 +218,7 @@ const Registration = () => {
                 <StepComponent heading="Secured environment ahead" />
                 <div>
                   <h3 className="h3 act-textgradient--sec">
-                    Your data is your's alone.
+                    Your data is your’s alone.
                   </h3>
                   <p className="fs-20 fw-medium">
                     Unlock personalized market insights and job access securely.{' '}

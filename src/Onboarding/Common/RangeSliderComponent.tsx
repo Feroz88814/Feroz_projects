@@ -37,12 +37,25 @@ const RangeSliderComponent = (props: props) => {
       />
       {!marks && (
         <div className="d-flex justify-content-between mt-1">
-          <span>
-            {min} {unit_for_min}{' '}
-          </span>
-          <span>
-            {max} {unit_for_max}
-          </span>
+          {unit_for_min && unit_for_max === '$' ? (
+            <>
+              <span>
+                {unit_for_min} {min}
+              </span>
+              <span>
+                {unit_for_max} {max}
+              </span>
+            </>
+          ) : (
+            <>
+              <span>
+                {min} {unit_for_min}
+              </span>
+              <span>
+                {max} {unit_for_max}
+              </span>
+            </>
+          )}
         </div>
       )}
       <p

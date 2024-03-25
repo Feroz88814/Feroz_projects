@@ -9,16 +9,26 @@ import Link from 'next/link'
 import { createAccount } from '../../api/onboarding'
 import { useRemoveBodyBorder } from '../../../Components/Common/Methods'
 import { getUserType } from '../../api/onboarding'
-import UserProfile from '../../../Components/Common/UserProfile'
+// import UserProfile from '../../../Components/Common/UserProfile'
 const CreateAccountSchema = Yup.object().shape({
   fullName: Yup.string().required('Full Name is required'),
   company: Yup.string().required('Company Name is required'),
 })
+interface profileOption {
+  id: any
+  value: string
+  label: string
+}
 
+const profileOptions: profileOption[] = [
+  { id: 1, value: 'Public', label: 'Public' },
+  { id: 2, value: 'Private', label: 'Private' },
+]
 const CreateAccount = () => {
   const router = useRouter()
   const [userType, setUserType] = useState<any>()
   const [userDetails, setUserDetails] = useState<any>()
+  const [selectedOption, setSelectedOption] = useState<string | null>('Public')
   React.useEffect(() => {
     if (typeof window !== 'undefined') {
       const user = getUserType('user')
@@ -29,7 +39,9 @@ const CreateAccount = () => {
   }, [])
 
   useRemoveBodyBorder()
-
+  const handleOptionClick = (option: string) => {
+    setSelectedOption(option)
+  }
   const handleSubmit = (values: any) => {
     createAccount({
       full_name: values.fullName,
@@ -71,13 +83,11 @@ const CreateAccount = () => {
         onSubmit={handleSubmit}
       >
         <Form>
-          <div
-            className={`${styles.act_onboardContent} onboardContentbetween h-100`}
-          >
-            <div className="act-createaccount__body pt-md-5">
-              <div className="d-flex justify-content-end align-items-end">
+          <div className={` onboardContentbetween p-5`}>
+            <div className="act-createaccount__body ">
+              {/* <div className="d-flex justify-content-end align-items-end">
                 <UserProfile />
-              </div>
+              </div> */}
               <StepComponent
                 heading="Let's create your account"
                 description="Share your name and the name of your company"
@@ -109,7 +119,7 @@ const CreateAccount = () => {
                   placeholder=" "
                 />
                 <label htmlFor="company" className="form-label fs-20">
-                Name of Company
+                  Name of Company
                 </label>
                 <ErrorMessage
                   name="company"
@@ -118,7 +128,31 @@ const CreateAccount = () => {
                 />
               </div>
             </div>
-
+            <div
+              className={`${styles.act_radiogroup} act-custom-radio text-center flex-column col-md-4`}
+            >
+              {profileOptions.map((option) => (
+                <label
+                  className={`${styles.act_selectionlabel} act-radiolabel ${
+                    selectedOption === option.value
+                      ? 'act-selectionlabel-checked'
+                      : ''
+                  }`}
+                  key={option.value}
+                >
+                  <input
+                    type="radio"
+                    name="onboardingOption"
+                    id={option.id}
+                    value={option.value}
+                    defaultChecked={selectedOption === option.value}
+                    checked={selectedOption === option.value}
+                    onChange={() => handleOptionClick(option.value)}
+                  />
+                  {option.label}
+                </label>
+              ))}
+            </div>
             {/* Footer content */}
             <div className={`${styles.act_stepsFooter} justify-content-end`}>
               <button

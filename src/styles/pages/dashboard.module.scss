@@ -1,94 +1,93 @@
 .act-sidebar-enable {
-    .act-gb-dashboard {
-        transition: all .25s ease-in-out;
-        width: var(--leftbar-width);
-        min-width: var(--leftbar-width);
-    }
-    .act-sideexpand {
-        transition: all .25s ease-in-out;
-        margin-left: var(--leftbar-width);
-    }
+  .act-gb-dashboard {
+    transition: all 0.25s ease-in-out;
+    width: var(--leftbar-width);
+    min-width: var(--leftbar-width);
+  }
+  .act-sideexpand {
+    transition: all 0.25s ease-in-out;
+    margin-left: var(--leftbar-width);
+  }
 }
 
 .act-border-rec {
-    border: 1px solid var(--tab-border-color);
-    border-radius: var(--bs-brrd-12);
-    padding: 1.2rem 1rem;
-    background: var(--white);
+  border: 1px solid var(--tab-border-color);
+  border-radius: var(--bs-brrd-12);
+  padding: 1.2rem 1rem;
+  background: var(--white);
 
-    &--space {
-        padding: 2.4rem 2.5rem
-    }
+  &--space {
+    padding: 2.4rem 2.5rem;
+  }
 }
 
 .no-border-mobile {
-    @include respond(mobile) {
-        // border: none !important;
-        padding: .8rem !important;
-    }
+  @include respond(mobile) {
+    // border: none !important;
+    padding: 0.8rem !important;
+  }
 }
-
 
 // Main content here
 
 .act-leadtitle {
-    letter-spacing: var(--spacing1);
+  letter-spacing: var(--spacing1);
 }
 
 .act-dashboard-heading {
-    font-size: rem(24px);
+  font-size: rem(24px);
+  line-height: 140%;
+  letter-spacing: var(--spacing1);
+  color: var(--primary-blue-700);
+  display: flex;
+  gap: rem(10px);
+  // text-transform: capitalize;
+  @include respond(small) {
+    font-size: rem(28px);
     line-height: 140%;
-    letter-spacing: var(--spacing1);
-    color: var(--primary-blue-700);
-    display: flex;
-    gap: rem(10px);
-    text-transform: capitalize;
-    @include respond(small) {
-        font-size: rem(28px);
-        line-height: 140%;
-    }
+  }
 }
 
 .act-btnContainer {
-    display: flex;
-    gap: rem(20px);
-    .act-btn {
-        padding-block: .7rem;
-    }
+  display: flex;
+  gap: rem(20px);
+  .act-btn {
+    padding-block: 0.7rem;
+  }
 }
 
 .act-btndownload {
-    display: inline-flex;
-    align-items: center;
-    gap: rem(10px);
-    padding-block: .6rem;
-    @include respond(mobile) {
-        font-size: rem(14px) !important;
-        padding-inline: 1rem;
-    }
-    @include respond(small) {
-        padding-block: .7rem;
-    }
+  display: inline-flex;
+  align-items: center;
+  gap: rem(10px);
+  padding-block: 0.6rem;
+  @include respond(mobile) {
+    font-size: rem(14px) !important;
+    padding-inline: 1rem;
+  }
+  @include respond(small) {
+    padding-block: 0.7rem;
+  }
 }
 
 .act-mobile-accordian {
-    transform: rotate(180deg);
+  transform: rotate(180deg);
 }
 
 .act-cardtab-container {
-    &.active {
-        .act-card-gradient {
-            background: var(--bg-linegradient-trans) !important;
-        }
-        .act-cardrec {
-            background: transparent;
-        }  
-        .act-btn {
-            background: var(--primary-blue-600);
-            color: var(--white);
-        }
-        .act-mobile-accordian {
-            transform: rotate(0deg);
-        }
+  &.active {
+    .act-card-gradient {
+      background: var(--bg-linegradient-trans) !important;
     }
+    .act-cardrec {
+      background: transparent;
+    }
+    .act-btn {
+      background: var(--primary-blue-600);
+      color: var(--white);
+    }
+    .act-mobile-accordian {
+      transform: rotate(0deg);
+    }
+  }
 }

@@ -33,7 +33,7 @@ function JobQuestions() {
       tl.to(textRef1.current, {
         opacity: 1,
         duration: 1, // Duration of the fade-in animation
-        // transformOrigin: 'center ',
+        // transformOrigin: 'center center',
         // top: '50%',
         // left: '50%',
         // y: '-50%',
@@ -45,8 +45,13 @@ function JobQuestions() {
         opacity: 0,
         duration: 1, // Duration of the fade-out animation
       }).to(textRef2.current, {
+        left: -40,
+        top: 0,
+        x: 0,
+        y: 0,
         opacity: 1,
-        duration: 0.2, // Duration of the fade-in animation
+        duration: 1,
+        ease: 'power2.inOut', // Duration of the fade-in animation
       })
 
       // Move text 2 to top left and fade in text 3
