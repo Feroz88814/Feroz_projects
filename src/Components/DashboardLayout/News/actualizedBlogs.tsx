@@ -4,11 +4,7 @@ import Image from 'next/image'
 import styles from './News.module.scss'
 
 interface BlogCardProps {
-  blogsData: {
-    heading: string
-    image: any
-    link: any
-  }[]
+  blogsData: any
 }
 
 const ActualizedBlogs: React.FC<BlogCardProps> = ({ blogsData }) => {
@@ -17,18 +13,21 @@ const ActualizedBlogs: React.FC<BlogCardProps> = ({ blogsData }) => {
       <h3 className="fs-24 mb-3">From Actualized</h3>
       <p className="fs-14">Read latest from our medium blog</p>
       <div className={`${styles['act-cardgroup']} mt-3`}>
-        {blogsData.map((blogcard, index) => (
+        {blogsData && blogsData.map((blogcard: any) => (
           <Link
-            key={index}
+            key={blogcard.id}
             className={`${styles['act-thumbnial-card']} act-link act-link--info`}
-            href={blogcard.link}
+            href={blogcard.url}
+            target="_blank"
           >
-            <h6 className="mb-1 fs-16">{blogcard.heading}</h6>
+            <h6 className="mb-1 fs-16">{blogcard.title}</h6>
             <Image
               height={172}
+              width={280}
               className="act-imgfit"
-              src={blogcard.image}
+              src={blogcard.featured_image.large}
               alt="icon"
+              style={{ "objectPosition" : "top"}}
             />
           </Link>
         ))}

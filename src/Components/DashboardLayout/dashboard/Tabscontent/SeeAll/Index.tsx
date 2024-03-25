@@ -1,9 +1,20 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
 import info from '../../../../../../public/images/info-circle.svg'
 import styles from './SeeAll.module.scss'
 import dynamic from 'next/dynamic'
-import { currencyConverter } from '../../../../Common/Methods'
+import {
+  calculatePercentages,
+  currencyConverter,
+} from '../../../../Common/Methods'
+import {
+  getMAIndex,
+  getPMIndex,
+  getPVIndex,
+  getRevenueComparisonData,
+  getRevenueGrowthData,
+} from '../../../../../pages/api/onboardingSec'
+import { getLoggedInUser } from '../../../../../pages/api/dashboard'
 const AnimatedGaugeChart = dynamic(
   () => import('../../../../Common/SpeedMeter/AnimatedGaugeChart'),
   {
@@ -23,7 +34,7 @@ const SeeAllIndex = ({ dataset }: any) => {
     sizeOfRevenue.length > 0
       ? '$' + currencyConverter(sizeOfRevenue[0]?.answer)
       : '-'
-  const revenueChart = parseInt(sizeOfRevenue?.[0]?.sec_data)
+  const revenueVa = parseInt(sizeOfRevenue?.[0]?.answer)
   const sizeOfEmp: any = Object.values(dataset).filter(
     (value: any) =>
       value?.answer_type === 'employees' ||
@@ -59,6 +70,10 @@ const SeeAllIndex = ({ dataset }: any) => {
   )
   const revenueValue =
     revenue_growth.length > 0 ? revenue_growth[0]?.answer + '%' : '-'
+
+  const revenueGrowVal = revenue_growth[0]?.answer
+  const revenueGrow =
+    typeof revenueGrowVal === 'object' ? revenueGrowVal[0] : revenueGrowVal
   // const revenueGrowthChart = parseInt(revenue_growth?.[0]?.sec_data?.Yours)
   const profit_growth =
     companyPerformance.length > 0
@@ -73,7 +88,108 @@ const SeeAllIndex = ({ dataset }: any) => {
     getvalueGrowth.length > 0 ? getvalueGrowth[0]?.answer + '%' : ''
 
   //const valueGrowthChart = parseInt(getvalueGrowth?.[0]?.sec_data || 0)
-  console.log(revenue_growth, 'revenueGrowthChart')
+  //console.log(revenue_growth, 'revenueGrowthChart')
+
+  const getIndustry: any = Object.values(dataset).filter(
+    (value: any) =>
+      value?.answer_type === 'userType' ||
+      value?.answer_type === 'industry' ||
+      value?.answer_type === 'cIndustry' ||
+      value?.answer_type === 'cLIndustry',
+  )
+  const industryValue = getIndustry.slice(-1)?.[0]?.answer
+  const industry =
+    typeof industryValue === 'object' ? industryValue[0] : industryValue
+  const grossMarginpre: any = Object.values(dataset).filter(
+    (value: any) => value?.answer_type === 'grossMargin',
+  )
+  const grossMarginVal = grossMarginpre[0]?.answer
+  const grossMargin =
+    typeof grossMarginVal === 'object' ? grossMarginVal[0] : grossMarginVal
+
+  //Total Comp
+  let total: number = 0
+  const getValues: any = []
+  const getArrayValues = [
+    'annualbasesalary',
+    'targetBonus',
+    'annualvalueofstock',
+    'valueofstockoptions',
+  ]
+  for (const key in dataset) {
+    if (
+      dataset.hasOwnProperty(key) &&
+      getArrayValues.includes(dataset[key].answer_type)
+    ) {
+      getValues[dataset[key].answer_type] = dataset[key].answer
+      if (dataset[key].answer !== 'targetBonus') {
+        total = total + Number(dataset[key].answer)
+      }
+    }
+  }
+  const annualBonus = calculatePercentages(
+    getValues?.annualbasesalary,
+    getValues?.targetBonus,
+  )
+  const totalComp = Math.round(total + Number(annualBonus))
+
+  const [revChart, setRevChart] = useState(0)
+  const [revGrow, setRevGrow] = useState(0)
+  const [maIndex, setMaindex] = useState(0)
+  const [pvIndex, setPvindex] = useState(0)
+  const [pmIndex, setPmindex] = useState(0)
+  useEffect(() => {
+    const loggedInuser: any = getLoggedInUser()
+    if (loggedInuser) {
+      const userType = JSON.parse(loggedInuser).user_type
+      getRevenueComparisonData({
+        industry: industry,
+        revenue: Number(sizeOfRevenue[0]?.answer),
+      })
+        .then((res: any) => setRevChart(res.data))
+        .catch((err: any) => console.log(err))
+
+      getRevenueGrowthData({
+        industry: industry,
+        revenueGrowthprct:
+          typeof revenue_growth[0]?.answer === 'object'
+            ? revenue_growth[0]?.answer[0]
+            : revenue_growth[0]?.answer,
+      })
+        .then((res: any) => setRevGrow(res.data?.Yours))
+        .catch((err: any) => console.log(err))
+
+      getMAIndex({
+        industry: industry,
+        revenue: revenueVa,
+        designation: userType,
+        revenueGrowthprct: revenueGrow || 0,
+        total_comp: totalComp || 0,
+      }).then((res: any) =>
+        setMaindex(
+          res?.data?.[
+            'dial moves by scale across the semi circle of speedometer'
+          ] || 0,
+        ),
+      )
+
+      getPVIndex({
+        industry: industry,
+        revenue: revenueVa,
+        designation: userType,
+        revenueGrowthprct: revenueGrow || 0,
+        GrossMarginPercent: grossMargin || 0,
+        total_comp: totalComp || 0,
+      }).then((res: any) => setPvindex(res.data))
+
+      getPMIndex({
+        industry: industry,
+        revenue: revenueVa,
+        designation: userType,
+        total_comp: totalComp || 0,
+      }).then((res: any) => setPmindex(res.data))
+    }
+  }, [])
   const data = [
     {
       category: 'Play',
@@ -81,7 +197,7 @@ const SeeAllIndex = ({ dataset }: any) => {
         {
           name: 'Revenue Size',
           value: revenue,
-          dataSet: revenueChart,
+          dataSet: revChart,
           containerId: 'revenue_size',
         },
         {
@@ -104,7 +220,7 @@ const SeeAllIndex = ({ dataset }: any) => {
         {
           name: 'Revenue Growth',
           value: revenueValue,
-          dataSet: 0,
+          dataSet: revGrow,
           containerId: 'revenueGrowth',
         },
         {
@@ -126,20 +242,20 @@ const SeeAllIndex = ({ dataset }: any) => {
       metrics: [
         {
           name: 'PV Index',
-          value: '--',
-          dataSet: 0,
+          value: `${pvIndex}`,
+          dataSet: pvIndex,
           containerId: 'pvIndex',
         },
         {
           name: 'PM Index',
-          value: '--',
-          dataSet: 0,
+          value: `${pmIndex}`,
+          dataSet: pmIndex,
           containerId: 'pmIndex',
         },
         {
           name: 'MA Index',
-          value: '--',
-          dataSet: 0,
+          value: `${maIndex}`,
+          dataSet: maIndex,
           containerId: 'maIndex',
         },
       ],
@@ -178,12 +294,16 @@ const SeeAllIndex = ({ dataset }: any) => {
                     </div>
                     <div
                       className={`${styles['act-barchart-wrap']} ${
-                        metric.dataSet > 0 && 'act-panelcard-highlight'
+                        (metric.dataSet > 0 ||
+                          categoryData.category === 'Pay') &&
+                        'act-panelcard-highlight'
                       } `}
                     >
                       <AnimatedGaugeChart
                         dataSet={metric.dataSet}
                         containerId={metric.containerId}
+                        min={categoryData.category === 'Pay' ? 0 : 0}
+                        max={categoryData.category === 'Pay' ? 1.5 : 100}
                       />
                     </div>
                   </div>

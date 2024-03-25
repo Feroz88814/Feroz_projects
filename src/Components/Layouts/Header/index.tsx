@@ -13,6 +13,7 @@ import { showToast, useWindowSize } from '../../Common/Methods'
 import { CommonContext } from '../../Common/GlobalContext'
 import UserInfo from '../../Common/UserInfo'
 import Logo from './Logo'
+import { authLogout } from '../../../pages/api/auth'
 
 const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -28,7 +29,8 @@ const Header: React.FC = () => {
 
   const handleLogin = () => {
     setCollapseOpen(false)
-    router.push('/login')
+    const loginPath = pathname === '/companies' ? '/companies/login' : '/login'
+    router.push(loginPath)
   }
 
   useEffect(() => {
@@ -76,14 +78,15 @@ const Header: React.FC = () => {
     }
   }, [isMobile])
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     setUserLoggedIn(false)
-    if (typeof window !== 'undefined') {
-      localStorage.removeItem('actu_token')
-      localStorage.removeItem('userDetails')
-      localStorage.clear()
+    const logout = await authLogout()
+    if (logout) {
+      showToast('Logged out successfully', 'success')
+      router.push('/')
+    } else {
+      showToast('Some things went wrong')
     }
-    showToast('Logged out successfully','success')
   }
 
   const [user, setUser] = useState<any>(null)

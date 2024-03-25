@@ -15,6 +15,7 @@ const Step2 = (props: any) => {
     setIsVideoSmall(true)
   }, [])
   const defaultValue = alldata[data.postID]?.answer as number
+  console.log('==18--', defaultValue)
   const defaultUnit = defaultValue > 1000000000 ? 'Bn' : 'Mn'
   const silderDefault: any =
     defaultUnit === 'Bn' ? defaultValue / 1000000000 : defaultValue / 1000000

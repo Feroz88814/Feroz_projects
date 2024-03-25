@@ -1,0 +1,70 @@
+@import "../0-base/functions.scss";
+
+.act-login-wrap {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: auto;
+}
+
+.act_formconatiner {
+  @include respond(small) {
+    width: rem(530px);
+    max-width: 100%;
+    padding-bottom: rem(80px);
+  }
+}
+
+.act_fieldsgroup {
+ margin-top: rem(40px);
+ display: grid;
+ gap: 5px;
+}
+
+.act-btnsm {
+  width: 100%;
+  @include respond(medium) {
+    width: rem(202px);
+  }
+}
+
+.act-btngroup {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  @include respond(small) {
+    position: relative;
+    bottom: 0;
+    height: 100%;
+  }
+}
+
+// Password
+
+.act_passStar {
+  position: absolute;
+  top: rem(28px);
+  background: var(--grey-50);
+} 
+.forgot{
+  width: 100%;
+  @include respond(medium) {
+    width: fit-content;
+  }
+}
+.loader{
+  width: 1em;
+  height: 1em;
+  border-width: 0.15em;
+  margin-left: 7px;
+}
+
+.frgt_btngrp{
+  button{
+    margin-right: 15px;
+  }
+}
+.passwordSubmit{
+  justify-content: center;
+}

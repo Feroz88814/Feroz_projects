@@ -57,7 +57,6 @@ const ComingSoonScreenSlider = ({
     }
     handleChangeQut(qutParam)
   }, [sliderValue, data])
-
   return (
     <div className={`${styles.act_stepsgrid} `}>
       <div>
@@ -66,15 +65,16 @@ const ComingSoonScreenSlider = ({
           min={rcsliderOptions?.min}
           max={rcsliderOptions?.max}
           value={sliderValue}
+          format={answerType === 'totalvalueofm&adeals' ? 'dollars' : ''}
           onChange={handleSliderChange}
-          format={'dollars'}
           unit_for_min={rcsliderOptions?.unit_for_min}
           unit_for_max={rcsliderOptions?.unit_for_max}
           marks={Object.keys(marks).length > 0 ? marks : null}
         />
       </div>
-
-      <Image src={ComingSoon} alt="chart" className={styles.act_chartBox} />
+      <div className={'act-panelcard-highlight'}>
+        <Image src={ComingSoon} alt="chart" className={styles.act_chartBox} />
+      </div>
     </div>
   )
 }

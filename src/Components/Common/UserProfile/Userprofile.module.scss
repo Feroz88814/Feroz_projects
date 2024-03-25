@@ -1,0 +1,45 @@
+@import '../../../styles/0-base/functions';
+@import '../../../styles/utilities/text';
+
+.mContainer {
+  @include respond(mobile) {
+    background: linear-gradient(
+        0deg,
+        rgba(222, 227, 251, 0.3) 0%,
+        rgba(222, 227, 251, 0.3) 100%
+      ),
+      #fff;
+    padding: rem(20px);
+    width: 100%;
+    text-align: center;
+  }
+}
+.profile_info {
+  position: relative;
+
+  .user {
+    // padding: 5px;
+    // background-color: var(--grey-100);
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  ul {
+    background-color: #fff;
+    width: 100%;
+    position: absolute;
+    top: 101%;
+    border-radius: 3px;
+    text-align: center;
+    li {
+      color: #4e4e54;
+      padding: 10px !important;
+      cursor: pointer;
+      //   &:hover {
+      //     background: #f3f3fa;
+      //   }
+      &:first-child {
+        border-bottom: 1px solid #f3f3fa;
+      }
+    }
+  }
+}

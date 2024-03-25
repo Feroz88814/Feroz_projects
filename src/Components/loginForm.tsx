@@ -1,14 +1,14 @@
 import React from 'react'
 import { Formik, Form, Field, ErrorMessage } from 'formik'
 import * as Yup from 'yup'
-import styles from '../styles/Login.module.scss'
+import styles from '../styles/pages/Login.module.scss'
 import StepComponent from '../Onboarding/Common/StepComponent'
-import axios from 'axios'
-import { base_url_app } from '../pages/api/base'
 import { useRouter } from 'next/router'
 import { isuserLoggedIn, showToast } from './Common/Methods'
+import { authLogin, companyAuthLogin } from '../pages/api/auth'
 
-const LoginForm = () => {
+const LoginForm = (props: any) => {
+  const { title, type } = props
   const validationSchema = Yup.object({
     email: Yup.string()
       .email('Invalid email address')
@@ -27,23 +27,27 @@ const LoginForm = () => {
 
   const onSubmit = (values: any) => {
     setLoading(true)
-    axios
-      .post(base_url_app + '/token/login', values)
-      .then((res) => {
+    if (type === 'executive') {
+      authLogin(values).then((res: any) => {
         setLoading(false)
-        if (res.data.token) {
-          localStorage.setItem('actu_token', res.data.token)
-          localStorage.setItem(
-            'userDetails',
-            JSON.stringify(res.data.userdetails[0]),
-          )
+        if (res?.data?.success) {
           router.push('/executive-dashboard/dashboard')
-        } else showToast(res.data.message)
+        } else {
+          setLoading(false)
+          showToast(res.data.message)
+        }
       })
-      .catch((err) => {
+    } else {
+      companyAuthLogin(values).then((res: any) => {
         setLoading(false)
-        alert(err.message)
+        if (res?.data?.success) {
+          router.push('/companieslite/dashboard')
+        } else {
+          setLoading(false)
+          showToast(res.data.message)
+        }
       })
+    }
   }
 
   const handleClick = () => {
@@ -64,7 +68,7 @@ const LoginForm = () => {
           <h1 className="fs-26 fw-semibold act-textgradient--slide d-inline-block mb-3 mb-md-4 pb-md-3">
             Welcome back!
           </h1>
-          <StepComponent heading="Login to access your personalized Dashboard" />
+          <StepComponent heading={title} />
           <div className={styles.act_fieldsgroup}>
             <div className="form-floating form-group act-bgtransparent my-3">
               <Field

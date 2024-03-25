@@ -17,7 +17,10 @@ const CustomProgressBar: React.FC<ProgressBarProps> = ({
     <div className={styles.progressContainer1}>
       <div
         className={styles.progressBar1}
-        style={{ width: `${progressPercentage}%` }}
+        style={{
+          width: `${progressPercentage}%`,
+          borderRadius: progressPercentage === 100 ? '0' : '0px 16px 16px 0px',
+        }}
       ></div>
     </div>
   )

@@ -1,17 +1,89 @@
+@import '../../styles/0-base/functions';
 .card {
   background-color: #04102b;
   max-height: 700px;
   width: 100%;
   height: 100%;
   border-radius: 16px;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 40px;
-  padding: 40px;
+  padding: 25px;
+  @include respond(large) {
+    min-height: 55vh;
+  }
   p {
     color: #ffffff;
     opacity: 0.2;
     font-weight: 600;
+    filter: blur(2px);
   }
+}
+.selected {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  color: #ffffff;
+  background-color: #04102b;
+  padding: 5px 20px;
+  border-radius: 10px;
+  p {
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+}
+.sliderCard {
+  background-color: #04102b;
+  max-height: 700px;
+  width: 100%;
+  color: #fff;
+  height: 100%;
+  border-radius: 16px;
+  @include respond(large) {
+    min-height: 55vh;
+  }
+
+  p:nth-child(1) {
+    font-size: 50px;
+    font-weight: bold;
+    // Apply linear gradient background color
+    background-image: linear-gradient(to right, rgba(4, 16, 43, 1), #fff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+.centerValue {
+  font-size: 100px !important;
+  font-weight: bold !important;
+  color: rgba(255, 91, 90, 1) !important;
+  position: relative;
+  bottom: 32px;
+}
+@keyframes fadeIn {
+  from {
+    transform: translate3d(0, 40px, 0);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+.textContent {
+  transition: opacity 0.5s ease;
+  animation-name: fadeIn;
+  animation-duration: 1s;
+  animation-delay: 0.5s; /* Adjust delay as needed */
+  animation-fill-mode: forwards; /* Keeps the element at the final state after animation */
+}
+.swiper-slide-prev {
+  height: 75px !important;
+}
+.transition {
+  transition: all 0.5s ease; /* Adjust the duration and timing function as needed */
 }

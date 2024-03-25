@@ -1,6 +1,6 @@
 import axios from 'axios'
 import { base_url_app } from './base'
-import { getAuthTokenHeader, getUserToken } from './onboarding'
+import { getAuthTokenHeader } from './onboarding'
 import Cookies from 'js-cookie'
 
 export const getCompaniesTempToken = async () => {
@@ -14,10 +14,8 @@ export const getCompaniesTempToken = async () => {
     return response
   } catch (err: any) {
     return err.response
-    //alert('something went wrong')
   }
 }
-
 export const createCompany = async (params: any) => {
   try {
     const response = await axios.post(
@@ -25,16 +23,26 @@ export const createCompany = async (params: any) => {
       params,
       getAuthTokenHeader(),
     )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
+export const registerCompany = async (params: any) => {
+  try {
+    const response = await axios.post(
+      base_url_app + '/company/register',
+      params,
+      getAuthTokenHeader(),
+    )
     if (response?.data?.token) {
-      Cookies.set('token', response?.data?.token)
+      localStorage.setItem('actu_token', response?.data?.token)
     }
     return response
   } catch (err: any) {
     return err.response
-    //alert('something went wrong')
   }
 }
-
 export const otpVerify = async (params: any) => {
   const config = {
     headers: { Authorization: `Bearer ${params.token}` },
@@ -48,7 +56,6 @@ export const otpVerify = async (params: any) => {
     return response
   } catch (err: any) {
     return err.response
-    //alert('something went wrong')
   }
 }
 export const resendOTP = async (params: any) => {
@@ -66,17 +73,36 @@ export const resendOTP = async (params: any) => {
     return err.response
   }
 }
-
 export const updateCompany = async (params: any) => {
+  const token = localStorage.getItem('actu_token')
   try {
     const response = await axios.post(
       base_url_app + '/company/update-company',
-      { params },
-      getUserToken(),
+      params,
+      { headers: { Authorization: `Bearer ${token}` } },
     )
     return response
   } catch (err: any) {
     return err.response
-    //alert('something went wrong')
+  }
+}
+export const getUserdetails = async () => {
+  const token = localStorage.getItem('actu_token')
+  try {
+    const response: any = await axios.get(
+      base_url_app + '/company/get-user-details',
+      {
+        headers: { Authorization: `Bearer ${token}` },
+      },
+    )
+    if (response?.data?.success) {
+      localStorage.setItem(
+        'userDetails',
+        JSON.stringify(response?.data?.data?.[0]),
+      )
+    }
+    return response
+  } catch (err: any) {
+    return err.response
   }
 }

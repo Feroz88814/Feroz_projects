@@ -13,7 +13,7 @@
 .act-border-rec {
     border: 1px solid var(--tab-border-color);
     border-radius: var(--bs-brrd-12);
-    padding: 1.4rem 1.2rem;
+    padding: 1.2rem 1rem;
     background: var(--white);
 
     &--space {
@@ -21,6 +21,12 @@
     }
 }
 
+.no-border-mobile {
+    @include respond(mobile) {
+        // border: none !important;
+        padding: .8rem !important;
+    }
+}
 
 
 // Main content here
@@ -55,7 +61,14 @@
     display: inline-flex;
     align-items: center;
     gap: rem(10px);
-    padding-block: .7rem;
+    padding-block: .6rem;
+    @include respond(mobile) {
+        font-size: rem(14px) !important;
+        padding-inline: 1rem;
+    }
+    @include respond(small) {
+        padding-block: .7rem;
+    }
 }
 
 .act-mobile-accordian {

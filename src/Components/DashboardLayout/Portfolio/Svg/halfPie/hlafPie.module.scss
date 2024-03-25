@@ -1,0 +1,15 @@
+.semicircle {
+	position:relative;
+	margin: 0 auto;
+	text-align:center;
+	display: flex;
+	justify-content:center;
+	align-items:center;
+	
+	svg {
+		height: 100%;
+		max-width: 368px;
+		width: 100%;
+		display:block;
+	}
+}

@@ -1,5 +1,7 @@
 import axios from 'axios'
 import { base_url_app, base_url_sec } from './base'
+import api from './authActions'
+import { getAuthToken } from './onboarding'
 
 export const getSessionToken = () => {
   const token = localStorage.getItem('actu_token')
@@ -10,15 +12,8 @@ export const getLoggedInUser = () => {
   return userDetails
 }
 export const getDashboarddata = async () => {
-  const config = {
-    headers: { Authorization: `Bearer ` + getSessionToken() },
-  }
-  console.log(config, 'config')
   try {
-    const response = await axios.get(
-      base_url_app + '/token/get-my-data',
-      config,
-    )
+    const response = await api.get(base_url_app + '/token/get-my-data')
     return response
   } catch (err: any) {
     return err.response
@@ -89,6 +84,18 @@ export const getAnualStockGrant2TotSalRatio = async (params: any) => {
     const response = await axios.get(
       base_url_sec + '/getAnualStockGrant2TotSalRatio', // api path changed
       { params },
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
+export const changeCurPassword = async (params: any) => {
+  try {
+    const response = await axios.post(
+      base_url_app + '/token/change-password',
+      params,
+      getAuthToken(),
     )
     return response
   } catch (err: any) {

@@ -27,16 +27,19 @@ const MyTabsComponent: React.FC<MyTabsComponentProps> = ({ tabs, dataset }) => {
       activeKey={activeKey}
       onSelect={handleTabSelect}
     >
-      {tabs.map((tab) => (
+      {tabs.map((tab , index) => (
         <Tab
           className="hello"
           key={tab.eventKey}
           eventKey={tab.eventKey}
           title={tab.title}
+          // ref={index === tabs.length - 1 ? reference : null} // Add ref to last tab
         >
           <Suspense fallback={<div>Loading...</div>}>
-            {tab.component && (
-              <tab.component data={tab.eventKey} dataset={dataset} />
+            {tab.component && (     
+              <div id={index === tabs.length - 1 ? "download" : " "}>
+                <tab.component data={tab.eventKey} dataset={dataset} />
+              </div>
             )}
           </Suspense>
         </Tab>

@@ -64,7 +64,9 @@ const NetImpact = ({ data, handleChangeQut, answerType, alldata }: any) => {
           ))}
         </div>
       </div>
-      <Image src={ComingSoon} alt="chart" className={styles.act_chartBox} />
+      <div className={'act-panelcard-highlight'}>
+        <Image src={ComingSoon} alt="chart" className={styles.act_chartBox} />
+      </div>
     </div>
   )
 }

@@ -1,0 +1,5 @@
+.act_dashboard_contentpage {
+  transition: all 0.25s ease-in-out;
+  margin-left: var(--leftbar-width-sm);
+  padding-block: 1rem;
+}/*# sourceMappingURL=dashboardLayout.module.css.map */

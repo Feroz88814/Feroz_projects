@@ -93,11 +93,19 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
                   )}
                 </button>
               ) : layout === 'horizontal' ? (
-                <CustomCard
+                isDesktop ?  <CustomCard
                   title={tab.title}
                   description={tab.description || ''}
                   cardType="insights"
-                />
+                /> : <CustomCard
+                title={tab.title}
+                description={tab.description || ''}
+                cardType="insights"
+                collapsible
+                isOpen={activeTab === index}
+                onClick={() => setActiveTab(activeTab === index ? -1 : index)}
+                content={tab.content}
+              />
               ) : (
                 /* 'normal' layout option */
                 isDesktop ? <CustomCard

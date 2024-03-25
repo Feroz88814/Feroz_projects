@@ -13,9 +13,12 @@ import plusIcon from '../../../../public/images/svg/dashboard/plus.svg'
 import TabsDasboard from './Tabsdasboard'
 import dotIcon from "../../../../public/images/svg/dashboard/dots-icon.svg"
 
+
 const Dashboard = () => {
   const [dashData, setDashdata] = useState()
   const [name, setName] = useState()
+  
+
   useEffect(() => {
     getDashboarddata()
       .then((res: any) => {
@@ -33,6 +36,10 @@ const Dashboard = () => {
   const desktopWidthThreshold = 768;
   const isDesktop = width >= desktopWidthThreshold;
 
+  const download = async() => {
+    window.print()
+  }
+
   return (
     <div>
       <DashboardLayout>
@@ -40,13 +47,16 @@ const Dashboard = () => {
         <div className={`${styles['act-dashboard-head']} py-2 py-md-2 mt-3 mt-md-3`}>
           <HeadingComponent title={`${name} 's Dashboard`} />
           {isDesktop ? ( <div className="act-btnContainer">
-            <Link
+            <div
               className="act-btn act-border act-border-gray act-flexVr d-flex gap-2"
-              href={''}
+              // href={'/executive-dashboard/dashboard#download'}
+              // target='_blank'
+              // title='document'
+              onClick={download}
             >
               <span>Download</span>
               <Image src={downloadIcon} alt="download icon" />
-            </Link>
+            </div>
             <Link
               className="act-btn act-border act-border-gray act-flexVr d-flex gap-2"
               href={'/onboarding'}
@@ -61,7 +71,7 @@ const Dashboard = () => {
                 </Dropdown.Toggle>
           
                 <Dropdown.Menu>
-                  <Dropdown.Item href="#/action-1">Download</Dropdown.Item>
+                  <Dropdown.Item href="#/action-1" onClick={download}>Download</Dropdown.Item>
                   <Dropdown.Item href="#/action-2">Update My Profile</Dropdown.Item>
                 </Dropdown.Menu>
             </Dropdown>

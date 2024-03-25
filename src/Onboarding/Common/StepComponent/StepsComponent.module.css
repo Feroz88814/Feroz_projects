@@ -1,0 +1,18 @@
+.act_stepsContent_des {
+  font-weight: var(--fw-500);
+  letter-spacing: var(--spacing1);
+  color: var(--gray-400);
+}
+@media (max-width: 767px) {
+  .act_stepsContent_des {
+    font-size: 14px !important;
+    letter-spacing: 0;
+  }
+}
+
+.act_stepsContentContainer {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  height: 45vh;
+}/*# sourceMappingURL=StepsComponent.module.css.map */

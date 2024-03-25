@@ -19,6 +19,10 @@ import ComingSoonWithInput from '../ComingSoonWithInput'
 import CapturedValues from '../CapturedValues'
 import SuccessMsgPage from '../SuccessMsgPage'
 import BackIcon from '../../../Components/Common/BackIcon'
+import UserProfile from '../../../Components/Common/UserProfile'
+import { getDashboarddata } from '../../../pages/api/dashboard'
+import Image from 'next/image'
+import rightArrow from '../../../../public/images/svg/rightArrow.svg'
 import {
   getUserType,
   getUserdetails,
@@ -51,9 +55,18 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     'ready-to-go',
   ]
 
+  const scroll = () => {
+    let target = document.getElementById('scroll')
+    document.getElementById('div')?.scroll({
+      top: target?.offsetTop,
+      behavior: 'smooth',
+    })
+  }
+
   React.useEffect(() => {
     const pageIndex = pageSlugs.findIndex((x) => x === router.query.info)
     setCurrentStep(pageIndex + 1)
+    scroll()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, router.query.info])
 
@@ -88,6 +101,39 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     } else router.push(`/onboarding/${userType}/${pageSlugs[0]}`)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, router.query.info, currentStep])
+
+  useEffect(() => {
+    getDashboarddata()
+      .then((res: any) => {
+        if (
+          res &&
+          res.data &&
+          res.data.answersdata &&
+          res.data.answersdata.length > 0
+        ) {
+          const newData: { [key: string]: any } = {}
+          res.data.answersdata.forEach((answer: any) => {
+            newData[answer.question_id] = {
+              _id: answer._id,
+              user_id: answer.user_id,
+              question_id: answer.question_id,
+              key_attribute: answer.key_attribute,
+              answer_type: answer.answer_type,
+              answer: answer.answer,
+              sec_data: answer.sec_data,
+              user_token: answer.user_token,
+              createdAt: answer.createdAt,
+              updatedAt: answer.updatedAt,
+              __v: answer.__v,
+            }
+          })
+          setAllData(newData)
+        } else {
+          console.log('No data found')
+        }
+      })
+      .catch((err) => console.error('Error fetching dashboard data:', err))
+  }, [])
 
   const handleNextStep = () => {
     if (
@@ -185,6 +231,20 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     // clearSession()
   }, [])
 
+  React.useEffect(() => {
+    const userType = getUserType('user')
+    if (userType) {
+      getUserdetails()
+        .then((res) => {
+          localStorage.setItem(
+            'userDetails',
+            JSON.stringify(res?.data?.data?.[0]),
+          )
+        })
+        .catch((err) => alert(err.message))
+    }
+  }, [])
+
   const skippablePages = [21, 22, 24, 25, 26, 27, 28, 29, 30]
   const handleSkipStep = () => {
     if (currentStep > 1) {
@@ -201,21 +261,24 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
       </div>
     )
   }
+
   const gotoDashboard = () => {
-    getUserdetails()
-      .then((res) => {
-        localStorage.setItem(
-          'userDetails',
-          JSON.stringify(res?.data?.data?.[0]),
-        )
-        router.push('/executive-dashboard/dashboard')
-      })
-      .catch((err) => alert(err.message))
+    // getUserdetails()
+    //   .then((res) => {
+    //     localStorage.setItem(
+    //       'userDetails',
+    //       JSON.stringify(res?.data?.data?.[0]),
+    //     )
+    //     router.push('/executive-dashboard/dashboard')
+    //   })
+    //   .catch((err) => alert(err.message))
+    router.push('/executive-dashboard/dashboard')
   }
   return (
     <>
       {data.length > 0 ? (
         <div
+          id="div"
           className={`${styles.act_onboardContent}
        ${styles.act_onboardContent__steps} position-relative`}
         >
@@ -233,7 +296,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                     Company
                   </div>
                 </div>
-                <div className={`${styles.progress_prece} col-6`}>
+                <div id="scroll" className={`${styles.progress_prece} col-6`}>
                   <CustomProgressBar
                     totalSteps={19}
                     currentStep={
@@ -265,13 +328,20 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
             </>
           )}
           <div className={styles.progressBarArrow}>
-            <p>{'>'}</p>
-            <p>{'>'}</p>
+            <p>
+              <Image src={rightArrow} alt="arrow" />
+            </p>
+            <p>
+              <Image src={rightArrow} alt="arrow" />
+            </p>
           </div>
           <div className={`${styles.act_stepscontainer}`}>
             {currentStep > 0 && currentStep !== 32 && currentStep !== 31 && (
-              <div className={styles.act_backBtn} onClick={handlePrevStep}>
-                <BackIcon />
+              <div className="d-flex justify-content-between align-items-center">
+                <div className={styles.act_backBtn} onClick={handlePrevStep}>
+                  <BackIcon />
+                </div>
+                <UserProfile />
               </div>
             )}
 
@@ -453,6 +523,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
             <Step stepNumber={19} currentStep={currentStep}>
               <ScreenWithSpeedometer
                 data={data[18]}
+                chartHeading="Annual Base Salary"
                 handleChangeQut={handleChangeQut}
                 answerType="annualbasesalary"
                 alldata={alldata}
@@ -499,6 +570,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
             <Step stepNumber={23} currentStep={currentStep}>
               <ScreenWithSpeedometer
                 data={data[22]}
+                chartHeading="Annual Value of Stock Grant"
                 handleChangeQut={handleChangeQut}
                 answerType="annualvalueofstock"
                 alldata={alldata}

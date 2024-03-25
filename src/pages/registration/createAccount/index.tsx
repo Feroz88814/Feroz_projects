@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { useRouter } from 'next/router'
 import { Formik, Field, Form, ErrorMessage } from 'formik'
 import * as Yup from 'yup'
@@ -8,7 +8,8 @@ import StepComponent from '../../../Onboarding/Common/StepComponent'
 import Link from 'next/link'
 import { createAccount } from '../../api/onboarding'
 import { useRemoveBodyBorder } from '../../../Components/Common/Methods'
-
+import { getUserType } from '../../api/onboarding'
+import UserProfile from '../../../Components/Common/UserProfile'
 const CreateAccountSchema = Yup.object().shape({
   fullName: Yup.string().required('Full Name is required'),
   company: Yup.string().required('Company Name is required'),
@@ -16,13 +17,18 @@ const CreateAccountSchema = Yup.object().shape({
 
 const CreateAccount = () => {
   const router = useRouter()
-  const userType = router?.query?.userType
-  console.log(userType, 'CreateAccount')
-  useRemoveBodyBorder()
-
+  const [userType, setUserType] = useState<any>()
+  const [userDetails, setUserDetails] = useState<any>()
   React.useEffect(() => {
-    //if (!userType) router.push('/onboarding')
-  }, [userType, router])
+    if (typeof window !== 'undefined') {
+      const user = getUserType('user')
+      const userDetails: any = getUserType('userDetails')
+      setUserType(user)
+      setUserDetails(userDetails ? JSON.parse(userDetails) : '')
+    }
+  }, [])
+
+  useRemoveBodyBorder()
 
   const handleSubmit = (values: any) => {
     createAccount({
@@ -30,29 +36,36 @@ const CreateAccount = () => {
       company_name: values.company,
     }).then((res: any) => {
       if (res.data.success) {
-        router.push(
-          {
-            pathname: `/registration/allSet`,
-            query: { userType: userType },
-          },
-          `/registration/allSet`,
-        )
+        if (userType && userDetails) {
+          const formUrl =
+            '/onboarding/' +
+            userType +
+            '/revenue-growth-over-the-past-three-years'
+          window.location.href = formUrl
+        } else {
+          router.push(
+            {
+              pathname: `/registration/allSet`,
+              query: { userType: userType },
+            },
+            `/registration/allSet`,
+          )
+        }
       } else {
         alert(`Error: ${res?.data?.message}`)
       }
     })
-    // You can add your navigation logic here
-    // router.push('/registration/allSet')
   }
-
   return (
     <div className={`${styles.act_gridsplit} act-createaccount`}>
       <Leftvideo />
+
       {/* Formik form */}
       <Formik
+        enableReinitialize={true}
         initialValues={{
-          fullName: '',
-          company: '',
+          fullName: userDetails?.first_name || '',
+          company: userDetails?.name_of_the_company || '',
         }}
         validationSchema={CreateAccountSchema}
         onSubmit={handleSubmit}
@@ -62,6 +75,9 @@ const CreateAccount = () => {
             className={`${styles.act_onboardContent} onboardContentbetween h-100`}
           >
             <div className="act-createaccount__body pt-md-5">
+              <div className="d-flex justify-content-end align-items-end">
+                <UserProfile />
+              </div>
               <StepComponent
                 heading="Let's create your account"
                 description="Share your name and the name of your company"

@@ -14,35 +14,41 @@ interface companyDataItem {
   icon: any
 }
 
-const companyData: companyDataItem[] = [
-  {
-    icon: company,
-    heading: 'Public Company',
-    text: 'Since June 29, 2010',
-  },
-  {
-    icon: Dollar,
-    heading: '$500,000 Dollars',
-    text: 'Net Income',
-  },
-  {
-    icon: Location,
-    heading: '10 Countries',
-    text: 'Locations',
-  },
-  {
-    icon: GroupIcon,
-    heading: '300,000',
-    text: 'Total Employees',
-  },
-  {
-    icon: Profile,
-    heading: '14',
-    text: 'Employees who report to CEO',
-  },
-]
+export const CompanyCards = (props: any) => {
+  const { data } = props
+  const companyData: companyDataItem[] = [
+    {
+      icon: company,
+      heading: data?.company_type ? data?.company_type + ' Company' : '--',
+      text: 'Since June 29, 2010',
+    },
+    {
+      icon: Dollar,
+      heading: data?.net_income ? '$' + data?.net_income : '--',
+      text: 'Net Income',
+    },
+    {
+      icon: Location,
+      heading: data?.company_operates_in
+        ? data?.company_operates_in + ' Countries'
+        : '--',
+      text: 'Locations',
+    },
+    {
+      icon: GroupIcon,
+      //heading: '300,000',
+      heading: data?.employee_count ? data?.employee_count : '--',
+      text: 'Total Employees',
+    },
+    {
+      icon: Profile,
+      heading: data?.employee_reporting_ceo
+        ? data?.employee_reporting_ceo
+        : '--',
+      text: 'Employees who report to CEO',
+    },
+  ]
 
-export const CompanyCards = () => {
   return (
     <>
       <div className="act-panel act-panel--shadow">

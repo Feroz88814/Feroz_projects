@@ -1,0 +1,69 @@
+import React, { useState, useEffect } from 'react'
+import { CommonContext } from '../GlobalContext'
+import { useRouter } from 'next/router'
+import UserInfo from '../UserInfo'
+import styles from './Userprofile.module.scss'
+import { showToast } from '../Methods'
+import { authLogout } from '../../../pages/api/auth'
+
+const UserProfile = () => {
+  const { userLoggedIn, setUserLoggedIn } = React.useContext(CommonContext)
+  const [isOpen, setIsOpen] = useState(false)
+  const router = useRouter()
+
+  const handleLogout = async () => {
+    setUserLoggedIn(false)
+    const logout = await authLogout()
+    if (logout) {
+      showToast('Logged out successfully', 'success')
+      router.push('/')
+    } else {
+      showToast('Some things went wrong')
+    }
+  }
+
+  const [user, setUser] = useState<any>(null)
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const userDetails: any = localStorage.getItem('userDetails')
+      setUser(userDetails ? JSON.parse(userDetails) : '')
+    }
+  }, [router])
+
+  return (
+    <div className={styles.mContainer}>
+      {userLoggedIn && (
+        <div className={styles.profile_info}>
+          <div
+            className="position-relative"
+            onMouseEnter={() => setIsOpen(true)}
+            onMouseLeave={() => setIsOpen(false)}
+          >
+            <div className={styles.user}>
+              <UserInfo
+                name={
+                  user?.first_name +
+                  (user?.last_name ? ' ' + user?.last_name : '')
+                }
+                image={user?.user_profile}
+                role={user?.user_type}
+              />
+            </div>
+            {isOpen && (
+              <ul className={styles.user_profile}>
+                <li
+                  onClick={() => router.push('/executive-dashboard/dashboard')}
+                >
+                  Dashboard
+                </li>
+                <li onClick={handleLogout}>Logout</li>
+              </ul>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+export default UserProfile

@@ -4,15 +4,21 @@
 .act-panelcard {
   &__head {
     border-bottom: 1px solid #e4e4e5;
-    padding: 1rem 1.5rem;
+    padding: 1rem 1.2rem;
     justify-content: space-between;
     @extend .fs-18;
     @extend .fw-medium;
+    @include respond(small) {
+      padding: 1rem 1.5rem;
+    }
   }
   &__title {
     letter-spacing: var(--spacing1);
   }
   &__body {
-    padding: 5rem 1.5rem;
+    padding: 1.5rem 1rem;
+    @include respond(small) {
+      padding: 5rem 1.5rem;
+    }
   }
 }

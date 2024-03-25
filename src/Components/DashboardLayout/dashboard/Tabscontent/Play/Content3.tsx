@@ -19,7 +19,7 @@ const Content1 = ({ chartData }: any) => {
   const handleTabSelect = (index: number) => {
     setActiveTab(index)
   }
-  const chartValue = parseInt(chartData?.[0]?.sec_data || 0)
+  const chartValue = parseInt(chartData)
 
   return (
     <div>

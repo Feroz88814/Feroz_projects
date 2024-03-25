@@ -12,7 +12,7 @@ const PotentialContent = ({ dashData }: any) => {
   console.log(dashData, 'Potential Comp')
   return (
     <div className="act-border-rec">
-      <div className="act-flexVr justify-content-lg-between">
+      <div className={`${Insights['act-mob-flexVr']} act-flexVr justify-content-lg-between mb-4 mb-md-0`}>
         <HeadingComponent title="Potential Career Earnings" subTitle={true} />
         <NavBarGroup />
       </div>

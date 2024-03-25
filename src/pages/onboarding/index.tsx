@@ -1,12 +1,20 @@
-// pages/onboarding/index.tsx
 import React, { useState, useEffect } from 'react'
 import dynamic from 'next/dynamic'
 import Image from 'next/image'
 import { useRouter } from 'next/router'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import Brandlogo from '../../../public/images/svg/mobile-logo.svg'
-import { getUserTempToken, updateUserType } from '../api/onboarding'
-import { useRemoveBodyBorder } from '../../Components/Common/Methods'
+import {
+  getUserTempToken,
+  getUserdetails,
+  updateRole,
+  updateUserType,
+} from '../api/onboarding'
+import { showToast, useRemoveBodyBorder } from '../../Components/Common/Methods'
+import UserProfile from '../../Components/Common/UserProfile'
+import { getLoggedInUser } from '../api/dashboard'
+import { CommonContext } from '../../Components/Common/GlobalContext'
+import ModalOverlay from '../../Onboarding/Common/screenOverlay'
 
 const Leftvideo = dynamic(() => import('../../Onboarding/Common/leftVideo'), {
   ssr: false,
@@ -29,34 +37,77 @@ const OnboardingIndexPage: React.FC = () => {
   const [userTemp, setUserTemp] = useState(null)
   const router = useRouter()
 
+  const { userLoggedIn } = React.useContext(CommonContext)
+
   useRemoveBodyBorder()
+  const [user, setUser] = useState<any>(null)
 
   useEffect(() => {
-    const fetchData = async () => {
-      const tempToken = await getUserTempToken()
-      setUserTemp(tempToken?.data?.user_temp_id)
+    const loggedInuser: any = getLoggedInUser()
+    if (loggedInuser) {
+      const userDetails: any = localStorage.getItem('userDetails')
+      setUser(JSON.parse(userDetails))
+    } else {
+      const fetchData = async () => {
+        const tempToken = await getUserTempToken()
+        setUserTemp(tempToken?.data?.user_temp_id)
+      }
+      fetchData()
     }
-    fetchData()
   }, [])
 
-  const handleOptionClick = async (option: string) => {
-    const reqBody = {
-      user_id: userTemp,
-      user_type: option,
-    }
-    setSelectedOption(option)
-    updateUserType(reqBody)
-      .then((res: any) => {
-        console.log('res', res.data)
-        router.push(
-          {
-            pathname: `/onboarding/${option}`,
-            query: { uId: userTemp },
-          },
-          `/onboarding/${option}`,
+  const [loading, setLoading] = useState(false)
+
+  const navigateToSelection = (option: string) => {
+    router.push(
+      {
+        pathname: `/onboarding/${option}`,
+        query: { uId: userTemp },
+      },
+      `/onboarding/${option}`,
+    )
+  }
+
+  const modifyUserRole = (option: string) => {
+    localStorage.removeItem('userDetails')
+    getUserdetails()
+      .then((res) => {
+        localStorage.setItem(
+          'userDetails',
+          JSON.stringify(res?.data?.data?.[0]),
         )
+        setLoading(false)
+        navigateToSelection(option)
       })
-      .catch((error) => console.log('error', error))
+      .catch((err) => {
+        setLoading(false)
+        showToast(err.message)
+        localStorage.removeItem('actu_token')
+      })
+  }
+
+  const handleOptionClick = async (option: string) => {
+    setLoading(true)
+    setSelectedOption(option)
+    if (userLoggedIn) {
+      updateRole(option)
+        .then(() => modifyUserRole(option))
+        .catch((error) => showToast(error.message))
+    } else {
+      const reqBody = {
+        user_id: userTemp,
+        user_type: option,
+      }
+      updateUserType(reqBody)
+        .then(() => {
+          setLoading(false)
+          navigateToSelection(option)
+        })
+        .catch((error) => {
+          setLoading(false)
+          showToast('error', error)
+        })
+    }
   }
 
   return (
@@ -66,24 +117,26 @@ const OnboardingIndexPage: React.FC = () => {
         <div className={styles.act_mobileLogo}>
           <Image src={Brandlogo} alt="brand logo" />
         </div>
-        <h1
-          className={`${styles.act_onboardheading} fs-26 fw-semibold act-textgradient--slide d-inline-block`}
-        >
-          Let’s get started
-        </h1>
+        <div className="d-flex justify-content-between">
+          <h1
+            className={`${styles.act_onboardheading} fs-26 fw-semibold act-textgradient--slide d-inline-block`}
+          >
+            Let’s get started
+          </h1>
+          <UserProfile />
+        </div>
         <span
           className={`${styles.act_onboardtitle} fw-semibold d-block fs-32`}
         >
           I am a:
         </span>
-
         <div
           className={`${styles.act_radiogroup} act-custom-radio text-center flex-column`}
         >
           {onboardingOptions.map((option) => (
             <label
               className={`${styles.act_selectionlabel} act-radiolabel ${
-                selectedOption === option.value
+                user?.user_type === option.value
                   ? 'act-selectionlabel-checked'
                   : ''
               }`}
@@ -102,6 +155,7 @@ const OnboardingIndexPage: React.FC = () => {
             </label>
           ))}
         </div>
+        {loading && <ModalOverlay />}
       </div>
     </div>
   )

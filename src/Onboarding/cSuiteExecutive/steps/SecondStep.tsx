@@ -15,13 +15,14 @@ const SecondStep = (props: any) => {
   const defaultValues = options?.filter(
     (va: any) => va.value === alldata[data?.postID]?.answer,
   )
-
+  console.log('==suit==2', defaultValues)
   const [role, setRole] = React.useState<any>()
   React.useEffect(() => {
     setIsVideoSmall(false)
     if (defaultValues?.length) {
       setRole(defaultValues)
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   React.useEffect(() => {
@@ -33,6 +34,7 @@ const SecondStep = (props: any) => {
       sec_data: '',
     }
     handleChangeQut(qutParam)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [role])
 
   return (

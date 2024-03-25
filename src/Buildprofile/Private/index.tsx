@@ -27,6 +27,7 @@ import {
   createCompany,
   updateCompany,
 } from '../../pages/api/companiesOnboarding'
+import CompanyProfile from '../../Components/Common/UserProfile/CompanyProfile'
 const PrivatePage = () => {
   const router = useRouter()
   const totalSteps = 14 // Update this based on the total number of steps
@@ -89,7 +90,10 @@ const PrivatePage = () => {
     setCurrentStep(steps)
     setOwneremail(val)
   }
-
+  const goToPortfolio = () => {
+    alert('Your done...')
+    router.push('/companieslite/portfolio')
+  }
   const { data, postdata } = Datafetch('private')
   const skipback = [3, 6, 5, 14]
   return (
@@ -107,8 +111,14 @@ const PrivatePage = () => {
       {/* steps */}
       <div className={`${styles.act_stepscontainer}`}>
         {!skipback.includes(currentStep) ? (
-          <div className={styles.act_backBtn} onClick={handlePrevStep}>
-            <BackIcon />
+          // <div className={styles.act_backBtn} onClick={handlePrevStep}>
+          //   <BackIcon />
+          // </div>
+          <div className="d-flex justify-content-between align-items-center">
+            <div className={styles.act_backBtn} onClick={handlePrevStep}>
+              <BackIcon />
+            </div>
+            {currentStep > 6 && <CompanyProfile />}
           </div>
         ) : currentStep === 14 ? (
           <Image
@@ -205,7 +215,7 @@ const PrivatePage = () => {
           {currentStep === 14 ? (
             <button
               className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
-              onClick={() => alert('Your done...')}
+              onClick={goToPortfolio}
               // disabled={currentStep === totalSteps}
             >
               Go to Portfolio

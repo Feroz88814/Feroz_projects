@@ -10,13 +10,16 @@ import eyeClose from '../../../public/images/svg/password/closeEye.svg'
 import checkIocn from '../../../public/images/svg/password/check.svg'
 import uncheckIocn from '../../../public/images/svg/password/invaild.svg'
 import { useRemoveBodyBorder } from '../../Components/Common/Methods'
-import { createCompany } from '../../pages/api/companiesOnboarding'
+import {
+  getUserdetails,
+  registerCompany,
+} from '../../pages/api/companiesOnboarding'
 
 interface FormValues {
   password: string
 }
 
-const CreatePassword = ({ customNextStep }: any) => {
+const CreatePassword = ({ customNextStep, ownerEmail, companyType }: any) => {
   const [showPassword, setShowPassword] = useState(false)
   //const router = useRouter()
   useRemoveBodyBorder()
@@ -57,16 +60,26 @@ const CreatePassword = ({ customNextStep }: any) => {
 
     return { errors, validCriteria }
   }
-
   const handleSubmit = (values: FormValues) => {
     const reqBody = {
-      // owner_email: ownerEmail,
+      email: ownerEmail,
       password: values.password,
     }
-    createCompany(reqBody)
+    //Temp Move customNextStep(7, '')
+    registerCompany(reqBody)
       .then((res: any) => {
         if (res.data.success) {
-          customNextStep(6, '')
+          getUserdetails().then((res1: any) => {
+            if (res1.data.success) {
+              if (!companyType) {
+                customNextStep(6, '')
+              } else {
+                customNextStep(7, '')
+              }
+            } else {
+              alert(`Error: ${res?.data?.message}`)
+            }
+          })
         } else {
           alert(`Error: ${res?.data?.message}`)
         }
@@ -87,7 +100,7 @@ const CreatePassword = ({ customNextStep }: any) => {
           return (
             <Form>
               <div
-                className={`${styles.act_onboardContent} onboardContentbetween h-100`}
+                className={`contact_form mt-0 onboardbodyContent onboardContentbetween h-100`}
               >
                 <div className="act-createpassword__body">
                   <StepComponent

@@ -32,7 +32,7 @@ const CStep4 = ({ data, handleChangeQut, alldata }: any) => {
       answer_type: 'cLEmployees',
       answer: Number(sliderValue),
       key_attribute: data?.keyAttr,
-      sec_data: sliderValue,
+      sec_data: 0,
     }
     handleChangeQut(qutParam)
   }, [sliderValue])
@@ -41,7 +41,7 @@ const CStep4 = ({ data, handleChangeQut, alldata }: any) => {
   const handleAfterChange = () => {
     setSliderData(sliderValue)
   }
-
+  console.log(silderData)
   return (
     <div className={`${styles.act_stepsgrid} `}>
       <div>
@@ -98,7 +98,7 @@ const CStep4 = ({ data, handleChangeQut, alldata }: any) => {
         </div>
       </div>
       <div className="">
-        <SpeedoMeter dataSet={silderData} />
+        <SpeedoMeter dataSet={0} title={`Size of your company by Employees`} />
       </div>
     </div>
   )

@@ -118,6 +118,26 @@ function BarChart({ containerId, value, min, max, units }: any) {
     range.label.margin(0, 10, 0, 0)
     chartRef.current = chart
 
+    if (value?.Yours === 0 || value?.Yours === undefined) {
+      const noDataMessagecontainer = chart.chartContainer.createChild(
+        am4core.Container,
+      )
+      noDataMessagecontainer.align = 'center'
+      noDataMessagecontainer.isMeasured = false
+      noDataMessagecontainer.x = am4core.percent(62)
+      noDataMessagecontainer.horizontalCenter = 'middle'
+      noDataMessagecontainer.y = am4core.percent(50)
+      noDataMessagecontainer.verticalCenter = 'middle'
+      noDataMessagecontainer.layout = 'vertical'
+      const messageLabel = noDataMessagecontainer.createChild(am4core.Label)
+      messageLabel.text = 'Not enough results to compare'
+      //messageLabel.textAlign = 'middle'
+      messageLabel.wrap = true
+      //messageLabel.background.fill = am4core.color('white')
+      //messageLabel.padding(10, 10, 5, 10)
+      messageLabel.fill = am4core.color('red')
+    }
+
     return () => {
       chart.dispose()
     }

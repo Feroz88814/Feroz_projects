@@ -23,7 +23,7 @@ interface RegistrationFormValues {
 }
 
 const Registration = (props: any) => {
-  const { customNextStep, ownerEmail } = props
+  const { customNextStep, ownerEmail, companyType } = props
   useRemoveBodyBorder()
   //const router = useRouter()
   const [currentStep, setCurrentStep] = useState(1)
@@ -42,7 +42,11 @@ const Registration = (props: any) => {
   const inputRefs = useRef<(HTMLInputElement | null)[]>([])
 
   React.useEffect(() => {
-    customNextStep(3, '')
+    if (!companyType) {
+      customNextStep(3, '')
+    } else {
+      customNextStep(4, '')
+    }
     inputRefs.current[0]?.focus()
   }, [])
   const onPaste = (e: React.ClipboardEvent, index: number) => {
@@ -116,10 +120,13 @@ const Registration = (props: any) => {
       })
     } else if (currentStep === 2) {
       const otpValues = arrayValue
+      // Temp move customNextStep(6, submittedEmail)
       otpVerify({ token: userToken, otp: otpValues.join('') }).then(
         (res: any) => {
           if (res?.data?.success) {
-            customNextStep(5, submittedEmail)
+            companyType
+              ? customNextStep(6, submittedEmail)
+              : customNextStep(5, submittedEmail)
           } else {
             alert(`Error: ${res?.data?.message}`)
           }
@@ -144,7 +151,7 @@ const Registration = (props: any) => {
       <Formik
         initialValues={{ email: '', otp: '' }}
         validationSchema={
-          currentStep === 3
+          currentStep === 3 || companyType
             ? Yup.object({
                 email: Yup.string()
                   .matches(
@@ -156,7 +163,6 @@ const Registration = (props: any) => {
             : null
         }
         onSubmit={(values) => {
-          console.log(currentStep, 'currentStepcurrentStep')
           if (currentStep !== 2) {
             handleContinue(values) // Proceed to the next step
           } else {

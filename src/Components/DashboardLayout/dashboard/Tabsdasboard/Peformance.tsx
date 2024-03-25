@@ -1,13 +1,20 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import CustomTabs from '../../Common/customTabs'
 // import CustomCard from '../../../Common/Cards';
 import styles from './tabsdashboard.module.scss'
 import Content1 from '../Tabscontent/Performance/Content1'
 import Content2 from '../Tabscontent/Performance/Content2'
 import Content3 from '../Tabscontent/Performance/Content3'
+import { getRevenueGrowthData } from '../../../../pages/api/onboardingSec'
+import { useWindowSize } from '../../../Common/Methods'
 
 const PeformanceContent = ({ dataset }: any) => {
   const [activeTab, setActiveTab] = useState(0)
+
+  const { width } = useWindowSize()
+
+  const desktopWidthThreshold = 768
+  const isDesktop = width >= desktopWidthThreshold
 
   const companyPerformance: any = Object.values(dataset).filter(
     (value: any) => value?.answer_type === 'companyPerformance',
@@ -30,43 +37,53 @@ const PeformanceContent = ({ dataset }: any) => {
   const valueGrowth =
     getvalueGrowth.length > 0 ? getvalueGrowth[0]?.answer + '%' : ''
 
-  // Tab components
-  const Tab1Content: React.FC = () => (
-    <div>
-      <Content1 chartData={revenue_growth} />
-    </div>
+  const getIndustry: any = Object.values(dataset).filter(
+    (value: any) =>
+      value?.answer_type === 'userType' ||
+      value?.answer_type === 'industry' ||
+      value?.answer_type === 'cIndustry' ||
+      value?.answer_type === 'cLIndustry',
   )
-  const Tab2Content: React.FC = () => (
-    <div>
-      <Content2 chartData={profit_growth} />
-    </div>
-  )
-  const Tab3Content: React.FC = () => (
-    <div>
-      <Content3 chartData={getvalueGrowth} />
-    </div>
-  )
+  const industryValue = getIndustry.slice(-1)?.[0]?.answer
+  const industry =
+    typeof industryValue === 'object' ? industryValue[0] : industryValue
+  const [revGrow, setRevGrow] = useState()
+  useEffect(() => {
+    getRevenueGrowthData({
+      industry: industry,
+      revenueGrowthprct:
+        typeof revenue_growth[0]?.answer === 'object'
+          ? revenue_growth[0]?.answer[0]
+          : revenue_growth[0]?.answer,
+    })
+      .then((res: any) => setRevGrow(res.data))
+      .catch((err: any) => console.log(err))
+  }, [])
+  
 
-  const tabComponents = [Tab1Content, Tab2Content, Tab3Content]
 
   const tabsData = [
     {
       title: 'Revenue Growth',
       description: `Your company's revenue growth, compared to peers in the industry group.`,
       number: `${revenueValue}`,
+      content: <Content1 chartData={revGrow} />,
     },
     {
       title: 'Profit Growth',
       description: `Your company's profit growth, compared to peers in the industry group.`,
       number: `${profit_growth}`,
+      content: <Content2 chartData={profit_growth} />,
+      
     },
     {
       title: 'Value Growth',
       description: `Your company's TSR growth, compared to peers in the industry group.`,
       number: `${valueGrowth}`,
+      content: <Content3 chartData={getvalueGrowth} />,
     },
   ]
-  const TabContentComponent = tabComponents[activeTab]
+  // const TabContentComponent = tabComponents[activeTab]
 
   const handleTabSelect = (index: number) => {
     setActiveTab(index)
@@ -76,9 +93,24 @@ const PeformanceContent = ({ dataset }: any) => {
     <div className={`${styles['act-tabs-grid']}`}>
       <CustomTabs tabsData={tabsData} onTabSelect={handleTabSelect} />
       {/* tabs cntent */}
-      <div className={`${styles['act-cardtab-content']} act-border-rec`}>
+      {/* <div className={`${styles['act-cardtab-content']} act-border-rec`}>
         {TabContentComponent && <TabContentComponent />}
-      </div>
+      </div> */}
+
+      {isDesktop ? (
+        <div className={`${styles['act-cardtab-content']} act-border-rec`}>
+          {tabsData.map((tab, index) => (
+            <div
+              key={index}
+              className={`${styles.tabContent} ${
+                activeTab === index ? styles.active : ''
+              }`}
+            >
+              {activeTab === index && <>{tab.content}</>}
+            </div>
+          ))}
+        </div>
+      ) : null}
     </div>
   )
 }

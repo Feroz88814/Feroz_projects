@@ -4,18 +4,19 @@ import HeadingComponent from '../../../Common/Title'
 import CustomTabs from '../../../Common/customTabs'
 import styles from '../../Tabsdasboard/tabsdashboard.module.scss'
 const AnimatedGaugeChart = dynamic(
-  () => import('../../../../Common/SpeedMeter/AnimatedGaugeChart'), { ssr: false }
-);const BarChart = dynamic(() => import('../../../../Common/BarGraph/BarChart'), {
+  () => import('../../../../Common/SpeedMeter/AnimatedGaugeChart'),
+  { ssr: false },
+)
+const BarChart = dynamic(() => import('../../../../Common/BarGraph/BarChart'), {
   ssr: false,
 })
 
 const tabsData = [{ title: 'Current' }, { title: 'History' }]
 
-const Content2 = () => {
+const Content2 = ({ chartData }: any) => {
   const [activeTab, setActiveTab] = useState(0)
 
   const handleTabSelect = (index: number) => {
-    console.log(`Button ${index + 1} selected: ${tabsData[index].title}`)
     setActiveTab(index)
   }
   return (
@@ -29,24 +30,25 @@ const Content2 = () => {
         />
       </div>
       {/* Tab's content */}
-      <div className={`${styles['act-tchart-maincontent']} mx-auto py-md-4`}>
+      <div
+        className={`${styles['act-tchart-maincontent']} act-panelcard-highlight mx-auto py-md-4`}
+      >
         {activeTab === 0 && (
           <>
-            <HeadingComponent
-              title="PV Index"
-              chartTitle={true}
+            <HeadingComponent title="PV Index" chartTitle={true} />
+            <AnimatedGaugeChart
+              dataSet={chartData}
+              min={0}
+              max={1.5}
+              containerId="pvplayguage2"
             />
-            <AnimatedGaugeChart containerId="playguage2"  />
           </>
         )}
         {activeTab === 1 && (
           <div
             className={`${styles['act-tchart-maincontent']} mx-auto py-md-4`}
           >
-            <HeadingComponent
-              title="PV Index"
-              chartTitle={true}
-            />
+            <HeadingComponent title="PV Index" chartTitle={true} />
             <div className={styles['act-barchart-wrap']}>
               <BarChart value={30} min={0} max={100} containerId="playbar2" />
             </div>

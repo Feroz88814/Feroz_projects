@@ -12,6 +12,10 @@ import { calculatePercentages } from '../../../Common/Methods'
 const BarChart = dynamic(() => import('../../../Common/BarGraph/BarChart'), {
   ssr: false,
 })
+const AnimatedGaugeChart = dynamic(
+  () => import('../../../Common/SpeedMeter/AnimatedGaugeChart'),
+  { ssr: false },
+)
 
 const MarketContent = ({ dashData }: any) => {
   const [baseSalary, setBaseSalary] = useState<any>()
@@ -52,12 +56,7 @@ const MarketContent = ({ dashData }: any) => {
       }
       getExecutiveSalaryComparisonData(reqBody)
         .then((res: any) => {
-          const salChart = {
-            median: res.data?.Yours ? 40 : 0,
-            Yours: res.data?.Yours,
-            '90th_Percentile': res.data?.Yours ? 90 : 0,
-          }
-          setBaseSalary(salChart)
+          setBaseSalary(res.data?.Yours || 0)
         })
         .catch((err: any) => console.log(err))
 
@@ -100,12 +99,7 @@ const MarketContent = ({ dashData }: any) => {
       }
       getAnnualStockGrantComparisonData(reqBodyStock)
         .then((res: any) => {
-          const salChart = {
-            median: 40,
-            Yours: res.data?.Yours || 0,
-            '90th_Percentile': 90,
-          }
-          setAnnualstock(salChart)
+          setAnnualstock(res.data?.Yours || 0)
         })
         .catch((error: any) => {
           console.log('error', error)
@@ -115,19 +109,17 @@ const MarketContent = ({ dashData }: any) => {
   return (
     <div className={`${Insights['act-thumbnail-group']} row`}>
       <div className="act-border-rec">
-        <div className={`${Insights['act-market-title']} mb-md-3`}>
+        <div className={`${Insights['act-market-title']}`}>
           <HeadingComponent title="Your Annual Base Salary" subTitle={true} />
         </div>
         <div
           className={`${Insights['act-graph-container']} text-center act-panelcard-highlight`}
         >
           <p className="fs-18 fw-semibold">Annual Base Salary</p>
-          <BarChart
-            containerId="chartdiv1"
-            value={baseSalary}
-            min={10}
-            max={100}
-            units={'%'}
+
+          <AnimatedGaugeChart
+            dataSet={baseSalary}
+            containerId={'annualchartdiv1'}
           />
           <span className="act-chart-tagline">
             Based on data of public companies
@@ -136,7 +128,7 @@ const MarketContent = ({ dashData }: any) => {
       </div>
 
       <div className="act-border-rec">
-        <div className={`${Insights['act-market-title']} mb-md-3`}>
+        <div className={`${Insights['act-market-title']}`}>
           <HeadingComponent
             title="Your target annual cash bonus as % of salary?"
             subTitle={true}
@@ -146,20 +138,22 @@ const MarketContent = ({ dashData }: any) => {
           className={`${Insights['act-graph-container']} text-center act-panelcard-highlight`}
         >
           <p className="fs-18 fw-semibold">Target Bonus %</p>
-          <BarChart
-            containerId="chartdiv2"
-            value={targetBonus}
-            min={10}
-            max={100}
-            units={'%'}
-          />
+          <div>
+            <BarChart
+              containerId="targetchartdiv2"
+              value={targetBonus}
+              min={10}
+              max={100}
+              units={'%'}
+            />
+          </div>
           <span className="act-chart-tagline">
             Based on data of public companies
           </span>
         </div>
       </div>
       <div className="act-border-rec">
-        <div className={`${Insights['act-market-title']} mb-md-3`}>
+        <div className={`${Insights['act-market-title']}`}>
           <HeadingComponent
             title="Annual Value of Stock Grant"
             subTitle={true}
@@ -169,12 +163,9 @@ const MarketContent = ({ dashData }: any) => {
           className={`${Insights['act-graph-container']} text-center act-panelcard-highlight`}
         >
           <p className="fs-18 fw-semibold"></p>
-          <BarChart
-            containerId="chartdiv3"
-            value={annualStock}
-            min={10}
-            max={100}
-            units={'%'}
+          <AnimatedGaugeChart
+            dataSet={annualStock}
+            containerId={'stockchartdiv3'}
           />
           <span className="act-chart-tagline">
             Based on data of public companies

@@ -1,35 +1,28 @@
-import React, { useState } from 'react'
+import React from 'react'
 import DashboardLayout from '../../Companydashboard'
 import ProfileCard from './profileCard'
 import AboutNetwork from './aboutNetwork'
 import CompanyDetails from '../../Companydashboard/Portfolio/companyDetails'
-import PortfolioBanners from '../../Companydashboard/Portfolio/portfolioBanners'
 import styles from './portfolio.module.scss'
+import { getPortfolio } from '../../pages/api/companiesLite'
 
 const Portfolio = () => {
-  const [showCompanyPortfolio, setShowCompanyPortfolio] = useState(false)
-
-  const handleViewCompanyPortfolio = () => {
-    // Set the state to hide PortfolioBanners and show CompanyPortfolio
-    setShowCompanyPortfolio(true)
-  }
-
+  const [proData, setProddata] = React.useState()
+  React.useEffect(() => {
+    getPortfolio().then((res: any) => {
+      setProddata(res?.data?.data?.[0])
+    })
+  }, [])
   return (
     <div>
       <DashboardLayout>
-        {showCompanyPortfolio ? (
-          <div className="act-bgasgray">
-            <div className={`${styles['act-portfolio-container']}`}>
-              <ProfileCard />
-              <AboutNetwork />
-              <CompanyDetails />
-            </div>
+        <div className="act-bgasgray">
+          <div className={`${styles['act-portfolio-container']}`}>
+            <ProfileCard data={proData} />
+            <AboutNetwork data={proData} />
+            <CompanyDetails data={proData} />
           </div>
-        ) : (
-          <PortfolioBanners
-            onViewCompanyPortfolio={handleViewCompanyPortfolio}
-          />
-        )}
+        </div>
       </DashboardLayout>
     </div>
   )

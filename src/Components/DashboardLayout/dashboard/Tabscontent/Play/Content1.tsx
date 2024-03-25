@@ -18,7 +18,7 @@ const Content1 = ({ chartData }: any) => {
   const handleTabSelect = (index: number) => {
     setActiveTab(index)
   }
-  const chartValue = parseInt(chartData?.[0]?.sec_data)
+  const chartValue = parseInt(chartData)
   return (
     <div>
       <div className={`${styles['act-flex-inline']} mb-4`}>

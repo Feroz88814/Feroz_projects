@@ -1,5 +1,3 @@
-@import "./0-base/functions";
-
 .act-login-wrap {
   height: 100%;
   display: flex;
@@ -8,24 +6,26 @@
   overflow: auto;
 }
 
-.act_formconatiner {
-  @include respond(small) {
-    width: rem(530px);
+@media (min-width: 768px) {
+  .act_formconatiner {
+    width: 33.125rem;
     max-width: 100%;
-    padding-bottom: rem(80px);
+    padding-bottom: 5rem;
   }
 }
 
 .act_fieldsgroup {
- margin-top: rem(40px);
- display: grid;
- gap: 5px;
+  margin-top: 2.5rem;
+  display: grid;
+  gap: 5px;
 }
 
 .act-btnsm {
   width: 100%;
-  @include respond(medium) {
-    width: rem(202px);
+}
+@media (min-width: 992px) {
+  .act-btnsm {
+    width: 12.625rem;
   }
 }
 
@@ -33,38 +33,42 @@
   display: flex;
   align-items: center;
   gap: 20px;
-  @include respond(small) {
+}
+@media (min-width: 768px) {
+  .act-btngroup {
     position: relative;
     bottom: 0;
     height: 100%;
   }
 }
 
-// Password
-
 .act_passStar {
   position: absolute;
-  top: rem(28px);
+  top: 1.75rem;
   background: var(--grey-50);
-} 
-.forgot{
+}
+
+.forgot {
   width: 100%;
-  @include respond(medium) {
+}
+@media (min-width: 992px) {
+  .forgot {
+    width: -moz-fit-content;
     width: fit-content;
   }
 }
-.loader{
+
+.loader {
   width: 1em;
   height: 1em;
   border-width: 0.15em;
   margin-left: 7px;
 }
 
-.frgt_btngrp{
-  button{
-    margin-right: 15px;
-  }
+.frgt_btngrp button {
+  margin-right: 15px;
 }
-.passwordSubmit{
+
+.passwordSubmit {
   justify-content: center;
-}
+}/*# sourceMappingURL=Login.module.css.map */

@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react'
+import React, { ReactNode, useEffect, useState } from 'react'
 // import SideNavigation from './SideNavigation';
 import styles from '../Companydashboard/dashboardLayout.module.scss'
 import SideNavigation from '../Components/DashboardLayout/SideNavigation'
@@ -14,24 +14,35 @@ interface DashboardLayoutProps {
   children?: ReactNode
 }
 
-
 const dashboardPages = [
   { icon: dashboardIcon, name: 'Acquire Talent', slug: 'dashboard' },
   { icon: portfolioIcon, name: 'Portfolio', slug: 'portfolio' },
   { icon: newsIcon, name: 'News', slug: 'news' },
 ]
-const authorName = 'Christie Rose'
-const authorDesignation = 'Chief Executive Officer'
-const crole = 'companieslite'
+// const authorName = 'Christie Rose'
+// const authorDesignation = 'Chief Executive Officer'
+// const crole = 'companieslite'
 const Companydashboard: React.FC<DashboardLayoutProps> = ({ children }) => {
+  const [user, setUser] = useState<any>(null)
+  const authorName = user?.company_name || 'No data'
+  const authorDesignation = user?.designation || 'Chief Executive Officer'
+  const crole = 'companieslite'
+  const profileimg = user?.user_profile
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const userDetails: any = localStorage.getItem('userDetails')
+      setUser(JSON.parse(userDetails))
+    }
+  }, [])
   useRemoveBodyBorder()
 
   const navbarCustomProps: NavbarCustomProps = {
     authorName,
     authorDesignation,
     crole,
+    profileimg,
   }
-
   return (
     <div className={styles.act_dashboardwraper}>
       <NavbarCustom {...navbarCustomProps} />

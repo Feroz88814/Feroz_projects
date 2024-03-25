@@ -6,7 +6,8 @@ import { useRouter } from 'next/router'
 import styles from '../SideNavigation/sidenavigation.module.scss'
 import backarrowIcon from '../../../../public/images/svg/dashboard/double-arrow.svg'
 import logoutIcon from '../../../../public/images/svg/dashboard/logout.svg'
-import { useWindowSize } from '../../Common/Methods'
+import { showToast, useWindowSize } from '../../Common/Methods'
+import { authLogout } from '../../../pages/api/auth'
 
 interface Page {
   icon: string
@@ -20,12 +21,12 @@ interface SideNavigationProps {
 }
 
 const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
-  const { width } = useWindowSize();
+  const { width } = useWindowSize()
   const [isExpanded, setExpanded] = useState(false)
   const router = useRouter()
 
-  const desktopWidthThreshold = 768;
-  const isDesktop = width >= desktopWidthThreshold;
+  const desktopWidthThreshold = 768
+  const isDesktop = width >= desktopWidthThreshold
 
   const handleExpandToggle = () => {
     setExpanded(!isExpanded)
@@ -43,11 +44,13 @@ const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
     }
   }, [isExpanded])
 
-  const handleLogout = () => {
-    router.push('/')
-    if (typeof window !== 'undefined') {
-      localStorage.removeItem('actu_token')
-      localStorage.removeItem('userDetails')
+  const handleLogout = async () => {
+    const logout = await authLogout()
+    if (logout) {
+      showToast('Logged out successfully', 'success')
+      router.push('/')
+    } else {
+      showToast('Some things went wrong')
     }
   }
 
@@ -57,12 +60,14 @@ const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
         isExpanded ? styles['act-expanedMenu'] : null
       } act-gb-dashboard`}
     >
-       {isDesktop && (<div
-        className={`${styles['act-leftside-back']}`}
-        onClick={handleExpandToggle}
-      >
-        <Image height={18} width={18} src={backarrowIcon} alt="back arrow" />
-      </div>)}
+      {isDesktop && (
+        <div
+          className={`${styles['act-leftside-back']}`}
+          onClick={handleExpandToggle}
+        >
+          <Image height={18} width={18} src={backarrowIcon} alt="back arrow" />
+        </div>
+      )}
       <nav>
         <ul className={styles.sidemenu_list}>
           {pages.map((page) => (
@@ -85,10 +90,12 @@ const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
           ))}
         </ul>
       </nav>
-      {isDesktop && (<div className={styles['act-logout']} onClick={handleLogout}>
-        <Image height={22} width={22} src={logoutIcon} alt="back arrow" />
-        <span>Logout</span>
-      </div>)}
+      {isDesktop && (
+        <div className={styles['act-logout']} onClick={handleLogout}>
+          <Image height={22} width={22} src={logoutIcon} alt="back arrow" />
+          <span>Logout</span>
+        </div>
+      )}
     </div>
   )
 }

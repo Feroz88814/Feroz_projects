@@ -10,7 +10,7 @@ import '@amcharts/amcharts4/themes/animated'
 
 am4core.useTheme(am4themes_animated)
 
-function AnimatedGaugeChart({ dataSet, containerId }: any) {
+function AnimatedGaugeChart({ dataSet, containerId, min, max }: any) {
   const [hand, setHand] = useState<any>(null)
   //  const [isDesktop, setIsDesktop] = useState(true)
 
@@ -35,18 +35,17 @@ function AnimatedGaugeChart({ dataSet, containerId }: any) {
       new am4charts.ValueAxis<am4charts.AxisRendererCircular>(),
     )
 
-    axis.min = 0
-    axis.max = 100
+    axis.min = min || 0
+    axis.max = max || 100
     axis.strictMinMax = true
     axis.renderer.inside = true
 
     axis.renderer.radius = am4core.percent(92)
-    if ((window.innerWidth >= 767)) {
+    if (window.innerWidth >= 767) {
       axis.renderer.innerRadius = 107
-    }
-    else {
-      axis.renderer.radius = am4core.percent(92);
-      axis.renderer.innerRadius = 82;
+    } else {
+      axis.renderer.radius = am4core.percent(92)
+      axis.renderer.innerRadius = 82
     }
 
     axis.renderer.line.strokeOpacity = 0.1
@@ -69,13 +68,13 @@ function AnimatedGaugeChart({ dataSet, containerId }: any) {
     let axis2 = chart.xAxes.push(
       new am4charts.ValueAxis<am4charts.AxisRendererCircular>(),
     )
-    axis2.min = 0
-    axis2.max = 100
-    if ((window.innerWidth >= 767)) {
-      axis2.renderer.innerRadius = 150}
-    else {
+    axis2.min = min || 0
+    axis2.max = max || 100
+    if (window.innerWidth >= 767) {
+      axis2.renderer.innerRadius = 150
+    } else {
       axis2.renderer.innerRadius = 115
-  }
+    }
     axis2.strictMinMax = true
     axis2.renderer.labels.template.disabled = true
     axis2.renderer.ticks.template.disabled = true
@@ -119,20 +118,16 @@ function AnimatedGaugeChart({ dataSet, containerId }: any) {
       )
       axis2.invalidate()
     })
-    // const interval = setInterval(() => {
-    //   hand.showValue(Math.random() * 100, 100)
-    // }, 2000)
-
     var label0 = chart.radarContainer.createChild(am4core.Label)
     label0.isMeasured = false
     label0.y = 18
     label0.horizontalCenter = 'right'
     label0.verticalCenter = 'middle'
     label0.text = 'Bottom'
-    if ((window.innerWidth >= 767)) {
-    label0.fontSize = 18
-    }else {
-      label0.fontSize = 14 
+    if (window.innerWidth >= 767) {
+      label0.fontSize = 18
+    } else {
+      label0.fontSize = 14
     }
 
     label0.adapter.add('x', function () {
@@ -144,15 +139,17 @@ function AnimatedGaugeChart({ dataSet, containerId }: any) {
 
     var label1 = chart.radarContainer.createChild(am4core.Label)
     label1.isMeasured = false
-    if ((window.innerWidth >= 767)) {label1.y = -175} else {
+    if (window.innerWidth >= 767) {
+      label1.y = -175
+    } else {
       label1.y = -135
     }
     label1.horizontalCenter = 'middle'
     label1.verticalCenter = 'top'
     label1.text = 'Median'
-    if ((window.innerWidth >= 767)) {
-    label1.fontSize = 18
-  }else {
+    if (window.innerWidth >= 767) {
+      label1.fontSize = 18
+    } else {
       label1.fontSize = 14
     }
 
@@ -162,31 +159,48 @@ function AnimatedGaugeChart({ dataSet, containerId }: any) {
     label2.horizontalCenter = 'left'
     label2.verticalCenter = 'middle'
     label2.text = 'Top'
-    if ((window.innerWidth >= 767)) {
-    label2.fontSize = 18
-    }else {
+    if (window.innerWidth >= 767) {
+      label2.fontSize = 18
+    } else {
       label2.fontSize = 14
     }
 
     label2.x = 0 // Set initial position
 
-    
-    if ((window.innerWidth >= 767)) {
-        const translateXValue = 125
-        label2.animate(
-          { property: 'x', to: translateXValue },
-          1000, // duration in milliseconds
-          am4core.ease.cubicOut,
-        )
-      }else {
-        const translateXValue = 95
-        label2.animate(
-          { property: 'x', to: translateXValue },
-          1000, // duration in milliseconds
-          am4core.ease.cubicOut,
-        )
+    if (window.innerWidth >= 767) {
+      const translateXValue = 125
+      label2.animate(
+        { property: 'x', to: translateXValue },
+        1000, // duration in milliseconds
+        am4core.ease.cubicOut,
+      )
+    } else {
+      const translateXValue = 95
+      label2.animate(
+        { property: 'x', to: translateXValue },
+        1000, // duration in milliseconds
+        am4core.ease.cubicOut,
+      )
     }
+    if (dataSet === 0 || dataSet === undefined) {
+      const noDataMessagecontainer = chart.chartContainer.createChild(
+        am4core.Container,
+      )
+      noDataMessagecontainer.align = 'center'
+      noDataMessagecontainer.isMeasured = false
+      noDataMessagecontainer.x = am4core.percent(50)
+      noDataMessagecontainer.horizontalCenter = 'middle'
+      noDataMessagecontainer.y = am4core.percent(50)
+      noDataMessagecontainer.verticalCenter = 'middle'
+      noDataMessagecontainer.layout = 'vertical'
 
+      const messageLabel = noDataMessagecontainer.createChild(am4core.Label)
+      messageLabel.text = 'Not enough results to compare'
+      messageLabel.textAlign = 'middle'
+      messageLabel.maxWidth = 300
+      messageLabel.wrap = true
+      messageLabel.fill = am4core.color('red')
+    }
     return () => {
       //clearInterval(interval)
       chart.dispose()
@@ -199,13 +213,18 @@ function AnimatedGaugeChart({ dataSet, containerId }: any) {
         hand.showValue(dataSet, 1000)
       } else {
         //hand.showValue(Math.random() * 100, 100)
+        hand.showValue(0, 0)
       }
     }
   }, [dataSet, hand])
 
   return (
     <div>
-      <div className='act-anim-speedmeter' id={containerId} style={{ width: '350px', height: '300px' }}></div>
+      <div
+        className="act-anim-speedmeter"
+        id={containerId}
+        style={{ width: '350px', height: '300px' }}
+      ></div>
     </div>
   )
 }

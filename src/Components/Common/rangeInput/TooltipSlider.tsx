@@ -82,14 +82,14 @@ const TooltipSlider: React.FC<TooltipSliderProps> = ({
   const tipHandleRender: SliderProps['handleRender'] = (node, handleProps) => (
     <HandleTooltip
       value={handleProps.value}
-      visible={handleProps.dragging}
+      visible={true}
       tipFormatter={tipFormatter}
       {...tipProps}
     >
       {node}
     </HandleTooltip>
   )
-  console.log(marks, 'marksmarks')
+
   return (
     <Slider
       {...props}

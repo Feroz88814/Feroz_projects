@@ -1,0 +1,28 @@
+.act-navbarbox-list {
+  display: flex;
+  gap: 15px;
+}
+.act-navbarbox-list__item {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+.act-navbarbox-list__txt {
+  font-size: 12px;
+  line-height: 120%;
+  display: inline-block;
+}
+
+.act-recbox {
+  width: 56px;
+  height: 21px;
+  border-radius: 5px;
+  background: linear-gradient(to right, #DEE3FB 0%, #C2CCFF 100%);
+  box-shadow: inset 0 2.57 5.146 0 rgba(255, 255, 255, 0.2);
+}
+.act-recbox--sec {
+  background: linear-gradient(to right, #214B9C 0%, #15387D 100%);
+}
+.act-recbox--thric {
+  background: linear-gradient(to right, #326DE0 0%, #2D6ADE 100%);
+}/*# sourceMappingURL=navbarGroup.module.css.map */

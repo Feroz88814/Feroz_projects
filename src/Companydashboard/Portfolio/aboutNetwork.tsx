@@ -1,7 +1,8 @@
 import React from 'react'
 import styles from './portfolio.module.scss'
 
-const AuthorPanel = () => {
+const AuthorPanel = (props: any) => {
+  const { data } = props
   return (
     <>
       {' '}
@@ -9,13 +10,10 @@ const AuthorPanel = () => {
         <h4
           className={`act-lettrspace1 ${styles['act-panelheading']} mb-1 fw-semibold`}
         >
-          About Redback Networks
+          About {data?.company_name}
         </h4>
         <p className="fs-18 txt-gray-40 fw-medium act-lettrspace1 mt-4">
-          Redback Networks provided hardware and software used by Internet
-          service providers to manage broadband services. The company&spos;s
-          products included the SMS, SmartEdge, and SmartMetro product lines. In
-          January 2007, the company was acquired by Ericsson
+          {data?.company_about ? data?.company_about : '---'}
         </p>
       </div>
     </>

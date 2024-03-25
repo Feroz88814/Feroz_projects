@@ -16,8 +16,10 @@
     }
     &-list-horizontal {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
         gap: 20px;
+        @include respond(small) {
+            grid-template-columns: repeat(4, 1fr);
+        }
     }
 }
 
