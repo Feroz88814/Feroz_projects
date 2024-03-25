@@ -8,7 +8,8 @@ import { base_url_app } from '../pages/api/base'
 import { useRouter } from 'next/router'
 import { isuserLoggedIn } from './Common/Methods'
 
-const ForgotPassword = () => {
+const ForgotPassword = (props: any) => {
+  const { type } = props
   const validationSchema = Yup.object({
     email: Yup.string()
       .email('Invalid email address')
@@ -27,23 +28,43 @@ const ForgotPassword = () => {
   const [step, setstep] = React.useState(1)
   const onSubmit = (values: any) => {
     setLoading(true)
-    axios
-      .post(base_url_app + '/token/forgot-password-send-otp', values)
-      .then((res) => {
-        setLoading(false)
-        if (res.data.token) {
-          setToken(res.data.token)
-          setstep(2)
-        } else alert('something went wrong')
-      })
-      .catch((err) => {
-        setLoading(false)
-        alert(err.message)
-      })
+    if (type === 'company') {
+      axios
+        .post(base_url_app + '/company/forgot-password-send-otp', values)
+        .then((res) => {
+          setLoading(false)
+          if (res.data.token) {
+            setToken(res.data.token)
+            setstep(2)
+          } else alert('something went wrong')
+        })
+        .catch((err) => {
+          setLoading(false)
+          alert(err.message)
+        })
+    } else {
+      axios
+        .post(base_url_app + '/token/forgot-password-send-otp', values)
+        .then((res) => {
+          setLoading(false)
+          if (res.data.token) {
+            setToken(res.data.token)
+            setstep(2)
+          } else alert('something went wrong')
+        })
+        .catch((err) => {
+          setLoading(false)
+          alert(err.message)
+        })
+    }
   }
 
   const handleClick = () => {
-    router.push('/login')
+    if (type === 'company') {
+      router.push('/companies/login')
+    } else {
+      router.push('/login')
+    }
   }
 
   const [arrayValue, setArrayValue] = React.useState<(string | number)[]>([
@@ -121,32 +142,61 @@ const ForgotPassword = () => {
       return
     }
     setLoading(true)
-    axios
-      .post(
-        base_url_app + '/token/forgot-password-verify-otp',
-        {
-          otp: arrayValue.join(''),
-        },
-        {
-          headers: { Authorization: `Bearer ${token}` },
-        },
-      )
-      .then((res) => {
-        setLoading(false)
-        if (res.data.token) {
-          router.push(
-            {
-              pathname: `/login/change-password`,
-              query: { token: res.data.token },
-            },
-            `/login/change-password`,
-          )
-        } else alert('technical error, please try again')
-      })
-      .catch((err) => {
-        setLoading(false)
-        alert(err.message)
-      })
+    if (type === 'company') {
+      axios
+        .post(
+          base_url_app + '/company/forgot-password-verify-otp',
+          {
+            otp: arrayValue.join(''),
+          },
+          {
+            headers: { Authorization: `Bearer ${token}` },
+          },
+        )
+        .then((res) => {
+          setLoading(false)
+          if (res.data.token) {
+            router.push(
+              {
+                pathname: `/companies/login/change-password`,
+                query: { token: res.data.token },
+              },
+              `/companies/login/change-password`,
+            )
+          } else alert('technical error, please try again')
+        })
+        .catch((err) => {
+          setLoading(false)
+          alert(err.message)
+        })
+    } else {
+      axios
+        .post(
+          base_url_app + '/token/forgot-password-verify-otp',
+          {
+            otp: arrayValue.join(''),
+          },
+          {
+            headers: { Authorization: `Bearer ${token}` },
+          },
+        )
+        .then((res) => {
+          setLoading(false)
+          if (res.data.token) {
+            router.push(
+              {
+                pathname: `/login/change-password`,
+                query: { token: res.data.token },
+              },
+              `/login/change-password`,
+            )
+          } else alert('technical error, please try again')
+        })
+        .catch((err) => {
+          setLoading(false)
+          alert(err.message)
+        })
+    }
   }
   return (
     <Formik
