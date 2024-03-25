@@ -39,17 +39,4 @@
       cursor: pointer;
     }
   }
-  .upload-btn {
-    background: transparent;
-    padding: 14px 40px;
-    border-radius: 12px;
-    border: 1px solid #112c61;
-    color: #112c61;
-    font-weight: 600;
-    margin-top: 40px;
-    @include respond(mobile) {
-      margin-top: 28px;
-      width: 100%;
-    }
-  }
   

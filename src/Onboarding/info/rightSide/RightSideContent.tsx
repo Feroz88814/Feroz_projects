@@ -678,7 +678,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                     style={{ pointerEvents: loading ? 'none' : 'unset' }}
                     onClick={handleNextStep}
                   >
-                    Continue
+                    Yes Correct
                   </button>
                   <button
                     className="act-btn act-border act-border-pri-info ms-3"
@@ -704,7 +704,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                   className="act-btn act-border act-border-pri-info"
                   onClick={handleSkipStep}
                 >
-                  Skip
+                  Skip if it does not apply
                 </button>
               )}
             </div>

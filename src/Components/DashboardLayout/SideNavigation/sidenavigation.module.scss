@@ -36,7 +36,10 @@
   display: flex;
   padding-inline: .65rem !important;
   text-align: center;
-  
+  height: 70vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+
   @include respond(mobile) {
     justify-content: space-between;
   }

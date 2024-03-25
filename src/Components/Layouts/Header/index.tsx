@@ -94,7 +94,12 @@ const Header: React.FC = () => {
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const userDetails: any = localStorage.getItem('userDetails')
-      setUser(JSON.parse(userDetails))
+      if (userDetails === 'undefined') {
+        localStorage.removeItem('userDetails')
+        localStorage.removeItem('actu_token')
+        return
+      } else if (typeof userDetails !== 'undefined')
+        setUser(JSON.parse(userDetails))
     }
   }, [])
 

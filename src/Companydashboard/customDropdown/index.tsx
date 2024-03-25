@@ -26,7 +26,6 @@ export const CustomDropdown = (props: any) => {
       } ${props?.className} ${isFocused ? styles.active : ''} cust-drop`}
     >
       <div className="position-absolute ">
-        {/* Add your search icon here */}
         <Image
           src={searchImg}
           alt="Search Icon"

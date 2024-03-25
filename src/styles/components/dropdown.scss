@@ -31,7 +31,7 @@
     font-size: 20px;
     font-weight: var(--fw-500);
     color: var(--gray-600);
-    margin-left: 15px;
+    // margin-left: 15px;
     @include respond(mobile) {
       font-size: 18px;
     }
@@ -142,16 +142,14 @@
   }
 }
 
-
-
-// Mobile Dropdown 
+// Mobile Dropdown
 
 .act-mob-dropdown {
   .dropdown-menu {
     box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.1);
     border: none;
     width: rem(230px);
-    border-radius: var( --bs-brrd-12);
+    border-radius: var(--bs-brrd-12);
     padding-inline: rem(4px);
     padding-block: rem(2px);
   }
