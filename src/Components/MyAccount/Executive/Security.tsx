@@ -3,6 +3,9 @@ import { Card } from 'react-bootstrap'
 import * as Yup from 'yup'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
 import styles from '../Myaccount.module.scss'
+import { changeCurPassword } from '../../../pages/api/dashboard'
+import { showToast } from '../../Common/Methods'
+import { useRouter } from 'next/router'
 
 const SecurityInfo = ({ data }: any) => {
   const changePassword = {
@@ -10,15 +13,46 @@ const SecurityInfo = ({ data }: any) => {
     newPass: '',
     retypePass: '',
   }
+  const router = useRouter()
 
-  const passwordSchema = Yup.object({
+  const passwordSchema = Yup.object().shape({
     oldPass: Yup.string().required('Enter current password'),
-    newPass: Yup.string().required('Enter new password'),
-    retypePass: Yup.string().required('Enter retype your password'),
+    newPass: Yup.string()
+      .required('Enter new password')
+      .test(
+        'passwords-match',
+        'New password must not match old password',
+        function (value) {
+          const oldPassword = this.parent.oldPass
+          return oldPassword && value !== oldPassword
+        },
+      )
+      .matches(
+        /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
+        'New password must contain at least 8 characters, one letter, one number, and one special character',
+      ),
+    retypePass: Yup.string()
+      .required('Enter retype your password')
+      .oneOf(
+        [Yup.ref('newPass'), ''],
+        'Retyped password must match the new password',
+      ),
   })
 
-  const handleChangePassword = () => {}
-  console.log(data, 'data')
+  const handleChangePassword = (data: any) => {
+    const pwdData = {
+      current_password: data.oldPass,
+      new_password: data.newPass,
+      confirm_password: data.retypePass,
+    }
+    changeCurPassword(pwdData)
+      .then(() => {
+        localStorage.removeItem('actu_token')
+        localStorage.removeItem('userDetails')
+        router.push('/login')
+      })
+      .catch((err) => showToast(err.message))
+  }
 
   return (
     <div>
@@ -92,7 +126,7 @@ const SecurityInfo = ({ data }: any) => {
                 </div>
                 <div className="form-floating col-md-4">
                   <Field
-                    type="text"
+                    type="password"
                     className="form-control act-border-gray fs-20"
                     name="retypePass"
                     id="retypePass"
@@ -115,7 +149,11 @@ const SecurityInfo = ({ data }: any) => {
                     </button>
                   </div>
                   <div className="col-md-3">
-                    <button type="button" className="act-btn act-border-gray">
+                    <button
+                      onClick={() => router.push('/login/forgot-password')}
+                      type="button"
+                      className="act-btn act-border-gray"
+                    >
                       Forgot password
                     </button>
                   </div>

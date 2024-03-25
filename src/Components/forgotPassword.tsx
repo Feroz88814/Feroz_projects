@@ -6,7 +6,8 @@ import StepComponent from '../Onboarding/Common/StepComponent'
 import axios from 'axios'
 import { base_url_app } from '../pages/api/base'
 import { useRouter } from 'next/router'
-import { isuserLoggedIn } from './Common/Methods'
+import { showToast } from './Common/Methods'
+import { authLogout } from '../pages/api/auth'
 
 const ForgotPassword = () => {
   const validationSchema = Yup.object({
@@ -17,12 +18,7 @@ const ForgotPassword = () => {
   const [loading, setLoading] = React.useState(false)
 
   const router = useRouter()
-  React.useEffect(() => {
-    if (isuserLoggedIn()) {
-      router.push('/')
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+ 
   const [token, setToken] = React.useState('')
   const [step, setstep] = React.useState(1)
   const onSubmit = (values: any) => {
@@ -34,11 +30,11 @@ const ForgotPassword = () => {
         if (res.data.token) {
           setToken(res.data.token)
           setstep(2)
-        } else alert('something went wrong')
+        } else showToast('something went wrong')
       })
       .catch((err) => {
         setLoading(false)
-        alert(err.message)
+        showToast(err.message)
       })
   }
 
@@ -114,7 +110,7 @@ const ForgotPassword = () => {
       }
     }
   }
-  // console.log('raju', arrayValue)
+
   const verifyOTP = () => {
     if (arrayValue.join('').length !== 6) {
       setshowError(true)
@@ -134,6 +130,7 @@ const ForgotPassword = () => {
       .then((res) => {
         setLoading(false)
         if (res.data.token) {
+          authLogout()
           router.push(
             {
               pathname: `/login/change-password`,
@@ -141,11 +138,11 @@ const ForgotPassword = () => {
             },
             `/login/change-password`,
           )
-        } else alert('technical error, please try again')
+        } else showToast('technical error, please try again')
       })
       .catch((err) => {
         setLoading(false)
-        alert(err.message)
+        showToast(err.message)
       })
   }
   return (

@@ -17,7 +17,6 @@ interface DashboardLayoutProps {
 const MyAccountExecutive: React.FC<DashboardLayoutProps> = () => {
   useRemoveBodyBorder()
   const { data } = Datafetch('c-suite-executive')
-  console.log(data, 'data')
 
   const roles = data[0]?.onboardingOption[0]?.onboading_dropdown?.map(
     (el: any) => ({ value: el.items, label: el.items }),

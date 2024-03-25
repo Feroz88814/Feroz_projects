@@ -48,7 +48,6 @@ const ImageDropZone = ({
         ) : (
           <label
             className={styles.drag_drop}
-            htmlFor="drop"
             onDrop={handleDrop}
             onDragOver={(e) => e.preventDefault()}
           >
@@ -59,13 +58,11 @@ const ImageDropZone = ({
             <input
               hidden
               type="file"
-              id="drop"
               accept="image/*"
               onChange={imageOnChange}
             />
           </label>
         )}
-        {image && <button className={styles['upload-btn']}>Upload</button>}
       </Card.Body>
     </Card>
   )
