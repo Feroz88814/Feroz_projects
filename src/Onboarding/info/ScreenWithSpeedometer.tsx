@@ -42,7 +42,12 @@ const ScreenWithSpeedometer = ({
   const handleSliderChange = (value: number | number[]) => {
     setSliderValue(value)
   }
-
+  const getrole: any = Object.values(alldata).filter(
+    (value: any) =>
+      value?.answer_type === 'cRole' || value?.answer_type === 'myManager',
+  )
+  const mystring = getrole?.[0]?.answer
+  const getTitle = mystring?.match(/\((.*?)\)/)
   React.useEffect(() => {
     const qutParam = {
       question_id: data?.postID || 5,
@@ -60,17 +65,18 @@ const ScreenWithSpeedometer = ({
   }, [])
 
   const handleAfterChange = (value: any) => {
+    const getUser = getUserType('user')
     const reqBodyForExecSalaryComp = {
       industry: industryName,
       revenue: revenue,
-      designation: getUserType('user'),
+      designation: getUser !== 'CEO' ? getTitle?.[1] : getUser,
       salary: value,
     }
 
     const reqBodyForAnnualStockComp = {
       industry: industryName,
       revenue: revenue,
-      designation: getUserType('user'),
+      designation: getUser !== 'CEO' ? getTitle?.[1] : getUser,
       AnnualStockGrandVal: value,
     }
 
