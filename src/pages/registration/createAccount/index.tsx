@@ -109,7 +109,7 @@ const CreateAccount = () => {
                   placeholder=" "
                 />
                 <label htmlFor="company" className="form-label fs-20">
-                  Company
+                Name of Company
                 </label>
                 <ErrorMessage
                   name="company"

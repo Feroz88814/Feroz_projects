@@ -38,7 +38,7 @@ const RangeSlider: React.FC<RangeSliderProps> = ({
   }
 
   function dynamicFormatter(v: number) {
-    return `${formatNumber(v)} ${unit}`
+    return `${unit} ${formatNumber(v)} `
   }
   function currencyFormatter(v: number) {
     return `${currencyConverter(v)}`
