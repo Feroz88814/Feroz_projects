@@ -4,9 +4,10 @@ import CompanyCard from '../../jobCard'
 import teslaIcon from '../../../../../../public/images/dashboard/Jobs/tesla.png'
 import CustomModal from '../../../../Common/modal'
 import Accepted from '../../modalPopups/Accepted'
+// import ProgressBar from '../../../../../Onboarding/Common/ProgressBar'
 import CustomProgressBar from '../../../../../Onboarding/Common/ProgressBar/CustomProgressBar'
-import { useRouter } from 'next/router'
-import Feedback from '../../Feedback'
+// import { useRouter } from 'next/router'
+// import Feedback from '../../Feedback'
 
 interface CompaniesProps {
   data?: any
@@ -19,7 +20,8 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
   )
   const[withdrawn, setWithdrawn] = useState("Withdraw Connection")
   const [modalIsOpen, setModalIsOpen] = useState(false)
-  const router = useRouter()
+  const [currentStep, setCurrentStep] = useState(data[0].step)
+  // const router = useRouter()
 
   const generateListHtml = (param: any, heading: any) => {
     const itemsToUse = param
@@ -50,7 +52,7 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
 
   const handleSureClick = () => {
     if (modalContent === 'Accept') {
-      router.push(`/${<Feedback />}`)
+      // router.push(`/${<Feedback />}`)
       setStatus('Offer Accepted')
     } else if (modalContent === 'Decline') {
       setStatus('Declined')
@@ -63,7 +65,11 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
     closeModal() // Close the modal
   }
 
-  console.log('data', data[0].jobstatus , withdrawn)
+  // const incrementClick = () => {
+  //   setCurrentStep(currentStep + 1)
+  // }
+
+  console.log('data', data[0].jobstatus , withdrawn , setCurrentStep)
 
   return (
     <div>
@@ -91,7 +97,24 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
               </span>
             )}
             {/* accepted */}
-            {data[0].jobstatus === 'Offer Made' ? (
+            {data[0].jobstatus === "Need to Apply" && (
+              <button
+              className={`act-btn act-btn-primary ${
+                styles['act-modaloveride-btn']
+              } ${
+                status === 'Need to Apply'
+                  ? styles['act-accepted-sucess']
+                  : status === 'Declined'
+                    ? styles['act-decline']
+                    : ''
+              }`}
+              
+              onClick={() => toggleModal('Accept')}
+            >
+              Apply
+            </button>
+            )}
+            {data[0].jobstatus === 'Offer Made' && (
               <button
                 className={`act-btn act-btn-primary ${
                   styles['act-modaloveride-btn']
@@ -107,7 +130,10 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
               >
                 {status}
               </button>
-            ) : (
+            )}
+            
+             {data[0].jobstatus === "In process" && 
+             (
               <button
               className={`act-btn act-btn-primary ${
                 withdrawn === 'Withdraw Connection'
@@ -137,7 +163,7 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
 
         {/* Body */}
         <div className={styles['act-cardlg__body']}>
-          <CustomProgressBar totalSteps={5} currentStep={3 < 5 ? 3 : 5} />
+        <CustomProgressBar totalSteps={5} currentStep={currentStep} />
           <div
             dangerouslySetInnerHTML={{
               __html: `${generateListHtml(data[0].listItems, data[0].heading)}`,

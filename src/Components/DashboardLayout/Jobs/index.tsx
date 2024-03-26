@@ -3,7 +3,6 @@ import DashboardLayout from '../DashboardLayout'
 import styles from './jobs.module.scss'
 import HeadingComponent from '../Common/Title'
 import TabsDasboard from './Tabsdasboard'
-// import Feedback from './Feedback'
 
 const Jobs = () => {
   // const [showFeedback, setShowFeedback] = useState(true)
@@ -25,7 +24,6 @@ const Jobs = () => {
         </div>
         {/* dashboard cards */}
         <TabsDasboard />
-        {/* <Feedback /> */}
         
       </div>
       {/* )} */}

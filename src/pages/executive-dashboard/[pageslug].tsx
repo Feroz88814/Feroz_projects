@@ -10,6 +10,7 @@ import Dashboard from '../../Components/DashboardLayout/dashboard'
 import Jobs from '../../Components/DashboardLayout/Jobs'
 import MyAccountExecutive from '../../Components/MyAccount/Executive'
 import { isuserLoggedIn } from '../../Components/Common/Methods'
+import Feedback from '../../Components/DashboardLayout/Jobs/Feedback'
 
 const DashboardPage = () => {
   const router = useRouter()
@@ -34,6 +35,8 @@ const DashboardPage = () => {
         return <Jobs />
       case 'account':
         return <MyAccountExecutive />
+      case 'feedback':
+        return <Feedback />
       default:
         return <Dashboard />
     }

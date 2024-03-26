@@ -2,6 +2,7 @@ import React from 'react'
 import styles from './modalpops.module.scss'
 import Image from 'next/image'
 import bellIcon from '../../../../../public/images/svg/dashboard/jobs/bell.svg'
+import { useRouter } from 'next/router'
 
 interface AcceptedProps {
   onCloseModal: () => void
@@ -11,6 +12,8 @@ interface AcceptedProps {
 
 const Accepted: React.FC<AcceptedProps> = ({ onCloseModal, onSureClick, type }) => {
 
+  const router = useRouter()
+
 
   const handleLaterClick = () => {
     onCloseModal()
@@ -19,6 +22,7 @@ const Accepted: React.FC<AcceptedProps> = ({ onCloseModal, onSureClick, type }) 
   const handleSureClick = () => {
     if (type === 'Accept') {
       onSureClick(); // Call the onSureClick prop
+      router.push('/executive-dashboard/Feedback')
     } else if (type === 'Decline') {
       onSureClick();
     }
