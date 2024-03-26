@@ -31,7 +31,7 @@ const FirstStep = ({ data, handleChangeQut, alldata }: any) => {
 
   return (
     <div>
-      <StepComponent heading={data?.title || 'Loading...'} />
+      <StepComponent heading={data?.title } />
       <div className="mt-3 mt-md-4">
         <CustomDropdown
           placeholder="Select Role"

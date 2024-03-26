@@ -12,38 +12,25 @@ import { useRemoveBodyBorder } from '../../../Components/Common/Methods'
 function JobPreference() {
   useRemoveBodyBorder()
 
-  React.useEffect(() => {
-    setIsVideoSmall(true)
-  }, [])
-  const totalSteps = 3 // Update this based on the total number of steps
+  const totalSteps = 3
   const [currentStep, setCurrentStep] = useState(1)
-  const [isVideoSmall, setIsVideoSmall] = React.useState(false)
+
   const router = useRouter()
 
   const handleNextStep = () => {
-    if (currentStep < totalSteps) {
-      setCurrentStep(currentStep + 1)
-    } else {
-      // If on the last step, navigate to the registration page
-      router.push('/jobPreference/Success')
-    }
+    if (currentStep < totalSteps) setCurrentStep(currentStep + 1)
+    else router.push('/jobPreference/Success')
   }
+
   const handleBack = () => {
-    if (currentStep > 1) {
-      setCurrentStep(currentStep - 1)
-    } else {
-      router.push('/jobPreference')
-    }
+    if (currentStep > 1) setCurrentStep(currentStep - 1)
+    else router.push('/jobPreference')
   }
 
   return (
-    <div
-      className={`${styles.act_gridsplit} ${
-        isVideoSmall ? styles['split-small'] : ''
-      }`}
-    >
+    <div className={`${styles.act_gridsplit} ${styles['split-small']}`}>
       <Leftvideo />
-      {/* <Questions /> */}
+
       <div className={style.glbl_stepfrm}>
         <div className={` ${style.job_questions}`}>
           <div className={style.back_img} onClick={handleBack}>
@@ -54,7 +41,6 @@ function JobPreference() {
             {currentStep === 2 && <Step2 />}
             {currentStep === 3 && <Step3 />}
 
-            {/* Render Allset component after all steps */}
             <div>
               <button
                 className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}

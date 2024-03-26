@@ -35,7 +35,7 @@ const CEOPage = (props: VideoTypeProps) => {
     setCurrentStep(4)
     setAllData(router.query.data ? JSON.parse(router.query.data as any) : '')
   }
-  // const [formattedData, setFormattedData] = useState<{ [key: string]: any }>({})
+
   useEffect(() => {
     if (isuserLoggedIn()) {
       getDashboarddata()
@@ -73,7 +73,10 @@ const CEOPage = (props: VideoTypeProps) => {
     }
   }, [])
 
+  const [loading, setLoading] = useState(false)
+
   const handleNextStep = () => {
+    setLoading(true)
     if (question.answer && typeof question.answer !== 'object') {
       const reqBody = {
         user_id: tempUserId,
@@ -82,6 +85,7 @@ const CEOPage = (props: VideoTypeProps) => {
 
       saveData(reqBody)
         .then((res: any) => {
+          setLoading(false)
           if (
             res?.data?.data?.key_attribute === 'industry-group-of-my-company' ||
             res?.data?.data[0]?.key_attribute === 'industry-group-of-my-company'
@@ -116,7 +120,10 @@ const CEOPage = (props: VideoTypeProps) => {
             }
           }
         })
-        .catch((error) => showToast(error.message))
+        .catch((error) => {
+          setLoading(false)
+          showToast(error.message)
+        })
     } else {
       setshowError('This field is required')
     }
@@ -143,80 +150,94 @@ const CEOPage = (props: VideoTypeProps) => {
   }
 
   return (
-    <div
-      className={`${styles.act_onboardContent} ${styles.act_onboardContent__steps} position-relative`}
-    >
-      {/* Steps container */}
-      <ProgressBar totalSteps={totalSteps} currentStep={currentStep} />
-
-      {/* steps */}
-      <div className={`${styles.act_stepscontainer}`}>
-        {currentStep > 0 && (
-          <div className="d-flex justify-content-between align-items-center">
-            <div className={styles.act_backBtn} onClick={handlePrevStep}>
-              <BackIcon />
-            </div>
-            <UserProfile />
-          </div>
-        )}
-
-        <Step stepNumber={1} currentStep={currentStep}>
-          <Step1
-            setIsVideoSmall={setIsVideoSmall}
-            data={data[0]}
-            handleChangeQut={handleChangeQut}
-            alldata={alldata}
-          />
-        </Step>
-
-        <Step stepNumber={2} currentStep={currentStep}>
-          <Step2
-            setIsVideoSmall={setIsVideoSmall}
-            data={data[1]}
-            handleChangeQut={handleChangeQut}
-            alldata={alldata}
-          />
-        </Step>
-
-        <Step stepNumber={3} currentStep={currentStep}>
-          <Step3
-            data={data[2]}
-            handleChangeQut={handleChangeQut}
-            alldata={alldata}
-          />
-        </Step>
-
-        <Step stepNumber={4} currentStep={currentStep}>
-          <Step4
-            data={data[3]}
-            handleChangeQut={handleChangeQut}
-            alldata={alldata}
-            answerType="noofyears"
-          />
-        </Step>
-        {showError && (
-          <div style={{ color: 'red', marginTop: '-2rem' }}>
-            <div>{showError}</div>
-          </div>
-        )}
-      </div>
-      <div className={styles.act_stepsFooter}>
-        <button
-          className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
-          onClick={handleNextStep}
-          // disabled={currentStep === totalSteps}
+    <>
+      {data.length > 0 ? (
+        <div
+          className={`${styles.act_onboardContent} ${styles.act_onboardContent__steps} position-relative`}
         >
-          Continue
-        </button>
-        <p className="fs-18">
-          Not sure how Actualized works?{' '}
-          <Link className="act-link act-link--pri text-capitalize" href={'/'}>
-            {' '}
-            Explore here
-          </Link>
-        </p>
-      </div>
-    </div>
+          {/* Steps container */}
+          <ProgressBar totalSteps={totalSteps} currentStep={currentStep} />
+
+          {/* steps */}
+          <div className={`${styles.act_stepscontainer}`}>
+            {currentStep > 0 && (
+              <div className="d-flex justify-content-between align-items-center">
+                <div className={styles.act_backBtn} onClick={handlePrevStep}>
+                  <BackIcon />
+                </div>
+                <UserProfile />
+              </div>
+            )}
+
+            <Step stepNumber={1} currentStep={currentStep}>
+              <Step1
+                setIsVideoSmall={setIsVideoSmall}
+                data={data[0]}
+                handleChangeQut={handleChangeQut}
+                alldata={alldata}
+              />
+            </Step>
+
+            <Step stepNumber={2} currentStep={currentStep}>
+              <Step2
+                setIsVideoSmall={setIsVideoSmall}
+                data={data[1]}
+                handleChangeQut={handleChangeQut}
+                alldata={alldata}
+              />
+            </Step>
+
+            <Step stepNumber={3} currentStep={currentStep}>
+              <Step3
+                data={data[2]}
+                handleChangeQut={handleChangeQut}
+                alldata={alldata}
+              />
+            </Step>
+
+            <Step stepNumber={4} currentStep={currentStep}>
+              <Step4
+                data={data[3]}
+                handleChangeQut={handleChangeQut}
+                alldata={alldata}
+                answerType="noofyears"
+              />
+            </Step>
+            {showError && (
+              <div style={{ color: 'red', marginTop: '-2rem' }}>
+                <div>{showError}</div>
+              </div>
+            )}
+          </div>
+          <div className={styles.act_stepsFooter}>
+            <button
+              className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
+              onClick={handleNextStep}
+              style={{ pointerEvents: `${loading ? 'none' : 'unset'}` }}
+            >
+              {loading ? 'Loading...' : 'Continue'}
+            </button>
+            <p className="fs-18">
+              Not sure how Actualized works?{' '}
+              <Link
+                className="act-link act-link--pri text-capitalize"
+                href={'/'}
+              >
+                {' '}
+                Explore here
+              </Link>
+            </p>
+          </div>
+        </div>
+      ) : (
+        <h1
+          style={{ width: 'fit-content' }}
+          className="act-textgradient--slide mx-auto mt-5"
+        >
+          Loading...
+        </h1>
+      )}
+    </>
   )
 }
 
