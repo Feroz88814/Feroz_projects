@@ -333,7 +333,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                     }
                   />
                   <div
-                    className={` ${styles.progress_stage} d-flex justify-content-around`}
+                    className={`${styles.progress_stage} d-flex justify-content-around ${currentStep > 4 ? `` : `${styles.progress_div_disabled}`}`}
                   >
                     CFO Role
                   </div>
@@ -344,7 +344,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                     currentStep={currentStep > 18 ? currentStep - 18 : 0}
                   />
                   <div
-                    className={` ${styles.progress_stage} d-flex justify-content-around`}
+                    className={` ${styles.progress_stage} d-flex justify-content-around ${currentStep > 18 ? `` : `${styles.progress_div_disabled}`}`}
                   >
                     Salary
                   </div>

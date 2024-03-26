@@ -31,9 +31,10 @@ $progressbar-gardient: linear-gradient(
 //New
 .progressContainer1 {
   position: relative;
-  //height: 30px;
+  // height: 30px;
   height: rem(12px);
-  background: var(--primary-blue-100, #dee3fb);
+  // background: var(--primary-blue-100, #dee3fb);
+  background-color:#E4E4E5;
   border-radius: 0px;
 }
 
