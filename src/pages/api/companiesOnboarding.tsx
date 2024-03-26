@@ -95,7 +95,7 @@ export const getUserdetails = async () => {
         headers: { Authorization: `Bearer ${token}` },
       },
     )
-    if (response?.data?.success) {
+    if (token && response?.data?.success) {
       localStorage.setItem(
         'userDetails',
         JSON.stringify(response?.data?.data?.[0]),
