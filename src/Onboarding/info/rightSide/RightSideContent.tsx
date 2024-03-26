@@ -688,20 +688,20 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
           )}
           <div className={styles.act_stepsFooter}>
             <div className="d-flex gap-3 gap-md-4">
-              {currentStep != 31 && currentStep != 32 && (
+              {currentStep != 31 - 1 && currentStep != 32 - 1 && (
                 <button
                   className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
                   onClick={handleNextStep}
                   style={{ pointerEvents: loading ? 'none' : 'unset' }}
                 >
-                  {currentStep !== 32 && currentStep != 31
+                  {currentStep !== 32 - 1 && currentStep != 31 - 1
                     ? `${loading ? 'Loading...' : 'Continue'}`
-                    : currentStep === 31
+                    : currentStep === 31 - 1
                       ? `${loading ? 'Loading...' : 'Yes,Correct'}`
                       : 'Go to Dashboard'}
                 </button>
               )}
-              {currentStep === 31 && (
+              {currentStep === 31 - 1 && (
                 <div className="d-flex">
                   <button
                     className={`${styles.act_stepNext} act-btn act-btn-primary fs-16 `}
@@ -718,7 +718,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                   </button>
                 </div>
               )}
-              {currentStep === 32 && (
+              {currentStep === 32 - 1 && (
                 <div>
                   <button
                     className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
@@ -738,7 +738,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 </button>
               )}
             </div>
-            {currentStep < 31 && (
+            {currentStep < 31 - 1 && (
               <p className="fs-18">
                 Not sure how Actualized works?{' '}
                 <Link
