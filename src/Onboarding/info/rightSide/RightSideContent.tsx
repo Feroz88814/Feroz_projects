@@ -137,7 +137,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
   }, [])
 
   const [percentShare, setPercentShare] = useState<any>(null)
-console.log('raj',percentShare)
+  console.log('raj', percentShare)
   const handleNextStep = () => {
     if (percentShare) {
       const num: any = Object.values(percentShare[0]).reduce(
@@ -160,13 +160,12 @@ console.log('raj',percentShare)
       (question?.answer !== null &&
         Array.isArray(question.answer) &&
         question.answer?.[0] &&
-        Object.values(question.answer?.[0]).every((v) => v !== '') 
-        // &&
-        // (question.answer_type === 'annualCashbonus' ||
-        //   question.answer_type === 'companyPerformance' ||
-        //   question.answer_type === 'annualStockGrant' ||
-        //   question.answer_type === 'performanceBasedStock')
-          )
+        Object.values(question.answer?.[0]).every((v) => v !== ''))
+      // &&
+      // (question.answer_type === 'annualCashbonus' ||
+      //   question.answer_type === 'companyPerformance' ||
+      //   question.answer_type === 'annualStockGrant' ||
+      //   question.answer_type === 'performanceBasedStock')
     ) {
       const reqBody = {
         ...question,
@@ -334,7 +333,7 @@ console.log('raj',percentShare)
                     }
                   />
                   <div
-                    className={` ${styles.progress_stage} d-flex justify-content-around`}
+                    className={`${styles.progress_stage} d-flex justify-content-around ${currentStep > 4 ? `` : `${styles.progress_div_disabled}`}`}
                   >
                     CFO Role
                   </div>
@@ -345,7 +344,7 @@ console.log('raj',percentShare)
                     currentStep={currentStep > 18 ? currentStep - 18 : 0}
                   />
                   <div
-                    className={` ${styles.progress_stage} d-flex justify-content-around`}
+                    className={` ${styles.progress_stage} d-flex justify-content-around ${currentStep > 18 ? `` : `${styles.progress_div_disabled}`}`}
                   >
                     Salary
                   </div>
@@ -552,6 +551,7 @@ console.log('raj',percentShare)
                 chartHeading="Annual Base Salary"
                 handleChangeQut={handleChangeQut}
                 answerType="annualbasesalary"
+                dollarIcon="$"
                 alldata={alldata}
                 industryName={
                   industry?.data?.answer || industry?.data[0]?.answer
@@ -688,20 +688,20 @@ console.log('raj',percentShare)
           )}
           <div className={styles.act_stepsFooter}>
             <div className="d-flex gap-3 gap-md-4">
-              {currentStep != 31 && currentStep != 32 && (
+              {currentStep != 31 - 1 && currentStep != 32 - 1 && (
                 <button
                   className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
                   onClick={handleNextStep}
                   style={{ pointerEvents: loading ? 'none' : 'unset' }}
                 >
-                  {currentStep !== 32 && currentStep != 31
+                  {currentStep !== 32 - 1 && currentStep != 31 - 1
                     ? `${loading ? 'Loading...' : 'Continue'}`
-                    : currentStep === 31
+                    : currentStep === 31 - 1
                       ? `${loading ? 'Loading...' : 'Yes,Correct'}`
                       : 'Go to Dashboard'}
                 </button>
               )}
-              {currentStep === 31 && (
+              {currentStep === 31 - 1 && (
                 <div className="d-flex">
                   <button
                     className={`${styles.act_stepNext} act-btn act-btn-primary fs-16 `}
@@ -718,7 +718,7 @@ console.log('raj',percentShare)
                   </button>
                 </div>
               )}
-              {currentStep === 32 && (
+              {currentStep === 32 - 1 && (
                 <div>
                   <button
                     className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
@@ -738,7 +738,7 @@ console.log('raj',percentShare)
                 </button>
               )}
             </div>
-            {currentStep < 31 && (
+            {currentStep < 31 - 1 && (
               <p className="fs-18">
                 Not sure how Actualized works?{' '}
                 <Link

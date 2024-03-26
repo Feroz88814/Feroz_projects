@@ -1,9 +1,8 @@
 import React, { useState } from 'react'
 import Select from 'react-dropdown-select'
 import styles from './dropdown.module.scss'
-import Image from 'next/image'
-
-import searchImg from '../../../public/images/dashboard/search_icon.png'
+// import Image from 'next/image'
+// import searchImg from '../../../public/images/dashboard/search_icon.png'
 export const CustomDropdown = (props: any) => {
   const [isFocused, setIsFocused] = useState(false)
 
@@ -25,7 +24,7 @@ export const CustomDropdown = (props: any) => {
         styles['act-dropdownlg']
       } ${props?.className} ${isFocused ? styles.active : ''} cust-drop`}
     >
-      <div className="position-absolute ">
+      {/* <div className="position-absolute ">
         <Image
           src={searchImg}
           alt="Search Icon"
@@ -33,7 +32,7 @@ export const CustomDropdown = (props: any) => {
           width={20}
           height={20}
         />
-      </div>
+      </div> */}
       <Select
         {...props}
         placeholder=" "

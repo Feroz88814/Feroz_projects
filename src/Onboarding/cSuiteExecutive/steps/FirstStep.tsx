@@ -17,7 +17,7 @@ const FirstStep = ({ data, handleChangeQut, alldata }: any) => {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  React.useEffect(() => {
+  React.useEffect(() => {   
     const qutParam = {
       question_id: data?.postID || 1,
       answer_type: 'cRole',
@@ -31,12 +31,17 @@ const FirstStep = ({ data, handleChangeQut, alldata }: any) => {
 
   return (
     <div>
-      <StepComponent heading={data?.title || 'Loading...'} />
+      <StepComponent heading={data?.title } />
       <div className="mt-3 mt-md-4">
         <CustomDropdown
           placeholder="Select Role"
           values={role}
-          onChange={(selected: any) => setRole(selected)}
+          onChange={(selected: any) => {
+            const matches = selected[0].value.match(/\((.*?)\)/);
+            const role= matches ? matches[1] : null
+            localStorage.setItem("user",role)
+            setRole(selected)
+          }}
           options={options}
         />
       </div>

@@ -97,9 +97,11 @@ const ScreenWithBarGraph = ({
     const reqBodyForExecBonusComp = {
       industry: industryName,
       revenue: revenue,
-      designation: getUser !== 'CEO' ? getTitle?.[1] : getUser,
+      designation: getUser != 'CEO' ?  getUser : getTitle?.[1],
       CashBonusVal: parseInt(annualCash) || 0, // need to relook
     }
+
+    
 
     if (answerType === 'revenueGrowth') {
       getRevenueGrowthData(reqBodyforGrowthData)
@@ -139,6 +141,7 @@ const ScreenWithBarGraph = ({
         ...reqBodyForExecBonusComp,
         CashBonusVal: Math.round(cashBonus),
       }
+      
       getExecutiveBonusComparisonData(reqBody)
         .then((res: any) => {
           if (res === null) {

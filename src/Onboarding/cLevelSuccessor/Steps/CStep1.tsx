@@ -24,6 +24,7 @@ const CStep1 = (props: any) => {
     if (defaultValues?.length) {
       setManager(defaultValues)
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [setIsVideoSmall])
 
   React.useEffect(() => {
@@ -35,11 +36,12 @@ const CStep1 = (props: any) => {
       sec_data: '',
     }
     handleChangeQut(qutParam)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [manager])
 
   return (
     <div>
-      <StepComponent heading={data?.title || 'Loading...'} />
+      <StepComponent heading={data?.title} />
       <div className="mt-md-4">
         <CustomDropdown
           placeholder="My Manger is"

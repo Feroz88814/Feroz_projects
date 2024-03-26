@@ -23,15 +23,6 @@ const ComingSoonWithInput = ({
       })
     })
   }
-  // React.useEffect(() => {
-  //   const num: any = Object.values(inputFields[0]).reduce(
-  //     (acc: any, cum: any) => +acc + +cum,
-  //     0,
-  //   )
-  //   if (num > 100 )
-  //     showToast('percentage share must be equal to 100')
-  //     setPercentShare
-  // }, [inputFields])
 
   React.useEffect(() => {
     setPercentShare(inputFields)

@@ -15,6 +15,7 @@
 }
 
 .seeAllCard{
+  
     .seeAllCardHead{
         border-radius: 12px 12px 0px 0px;
         background: var(--bg-linegradient);
@@ -36,6 +37,8 @@
     .seeAllCardBody{
         border: 1px solid #E3E3E4;
         padding: 24px 24px 0px 24px;
+        border-bottom-left-radius: 12px;
+        border-bottom-right-radius: 12px;
     }
 }
 
