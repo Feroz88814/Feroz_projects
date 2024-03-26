@@ -1,8 +1,8 @@
 import React, { useState } from 'react'
 import Select from 'react-dropdown-select'
 import styles from './dropdown.module.scss'
-import Image from 'next/image'
-import searchImg from '../../../public/images/dashboard/search_icon.png'
+// import Image from 'next/image'
+// import searchImg from '../../../public/images/dashboard/search_icon.png'
 export const CustomDropdown = (props: any) => {
   const [isFocused, setIsFocused] = useState(false)
 
