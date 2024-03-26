@@ -178,6 +178,7 @@ const CsuiteExecutive = (props: VideoTypeProps) => {
           <ThirdStep
             setIsVideoSmall={setIsVideoSmall}
             data={data[2]}
+            dollarIcon="$"
             handleChangeQut={handleChangeQut}
             alldata={alldata}
           />

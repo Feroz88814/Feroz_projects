@@ -7,7 +7,7 @@ import RangeSlider from '../../../Components/Common/rangeInput'
 import { getRevenueComparisonData } from '../../../pages/api/onboardingSec'
 
 const ThirdStep = (props: any) => {
-  const { setIsVideoSmall, data, handleChangeQut, alldata } = props
+  const { setIsVideoSmall, data, handleChangeQut, alldata, dollarIcon } = props
 
   const rcsliderOptions = data?.onboardingOption
 
@@ -126,13 +126,17 @@ const ThirdStep = (props: any) => {
             value={sliderValue}
             onChange={handleSliderChange}
             onChangeComplete={handleAfterChange}
+            format={'dollars'}
             unit={selectedRange.unit_for_min}
+            dollarIcon={dollarIcon}
           />
           <div className="d-flex justify-content-between mt-1">
             <span>
+              {dollarIcon}
               {selectedRange.min} {selectedRange.unit_for_min}{' '}
             </span>
             <span>
+              {dollarIcon}
               {selectedRange.max} {selectedRange.unit_for_max}
             </span>
           </div>
