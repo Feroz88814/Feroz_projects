@@ -107,6 +107,13 @@ const SeeAllIndex = ({ dataset }: any) => {
   const grossMargin =
     typeof grossMarginVal === 'object' ? grossMarginVal[0] : grossMarginVal
 
+  const getrole: any = Object.values(dataset).filter(
+    (value: any) =>
+      value?.answer_type === 'cRole' || value?.answer_type === 'myManager',
+  )
+  const mystring = getrole?.[0]?.answer
+  const getTitle = mystring?.match(/\((.*?)\)/)
+
   //Total Comp
   let total: number = 0
   const getValues: any = []
@@ -162,7 +169,7 @@ const SeeAllIndex = ({ dataset }: any) => {
       getMAIndex({
         industry: industry,
         revenue: revenueVa,
-        designation: userType,
+        designation: userType != 'CEO' ? getTitle?.[1] : userType,
         revenueGrowthprct: revenueGrow || 0,
         total_comp: totalComp || 0,
       }).then((res: any) =>
@@ -176,7 +183,7 @@ const SeeAllIndex = ({ dataset }: any) => {
       getPVIndex({
         industry: industry,
         revenue: revenueVa,
-        designation: userType,
+        designation: userType != 'CEO' ? getTitle?.[1] : userType,
         revenueGrowthprct: revenueGrow || 0,
         GrossMarginPercent: grossMargin || 0,
         total_comp: totalComp || 0,
@@ -185,7 +192,7 @@ const SeeAllIndex = ({ dataset }: any) => {
       getPMIndex({
         industry: industry,
         revenue: revenueVa,
-        designation: userType,
+        designation: userType != 'CEO' ? getTitle?.[1] : userType,
         total_comp: totalComp || 0,
       }).then((res: any) => setPmindex(res.data))
     }

@@ -51,7 +51,11 @@ const LoginForm = (props: any) => {
   }
 
   const handleClick = () => {
-    router.push('/login/forgot-password')
+    if (type === 'company') {
+      router.push('/companies/login/forgot-password')
+    } else {
+      router.push('/login/forgot-password')
+    }
   }
 
   return (

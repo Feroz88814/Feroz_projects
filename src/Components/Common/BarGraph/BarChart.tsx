@@ -128,7 +128,7 @@ function BarChart({ containerId, value, min, max, units }: any) {
       noDataMessagecontainer.horizontalCenter = 'middle'
       noDataMessagecontainer.y = am4core.percent(50)
       noDataMessagecontainer.verticalCenter = 'middle'
-      noDataMessagecontainer.layout = 'vertical'
+      // noDataMessagecontainer.layout = 'vertical'
       const messageLabel = noDataMessagecontainer.createChild(am4core.Label)
       messageLabel.text = 'Not enough results to compare'
       //messageLabel.textAlign = 'middle'

@@ -25,6 +25,13 @@ const MarketContent = ({ dashData }: any) => {
     const loggedInuser: any = getLoggedInUser()
     if (loggedInuser) {
       const userType = JSON.parse(loggedInuser).user_type
+      const getrole: any = Object.values(dashData).filter(
+        (value: any) =>
+          value?.answer_type === 'cRole' || value?.answer_type === 'myManager',
+      )
+      const mystring = getrole?.[0]?.answer
+      const getTitle = mystring?.match(/\((.*?)\)/)
+
       const getIndustry: any = Object.values(dashData).filter(
         (value: any) =>
           value?.answer_type === 'userType' ||
@@ -51,7 +58,7 @@ const MarketContent = ({ dashData }: any) => {
           typeof industryValue === 'object' ? industryValue[0] : industryValue,
         revenue:
           typeof revenueValue === 'object' ? revenueValue[0] : revenueValue,
-        designation: userType,
+        designation: userType != 'CEO' ? getTitle?.[1] : userType,
         salary: typeof salValue === 'object' ? salValue[0] : salValue,
       }
       getExecutiveSalaryComparisonData(reqBody)
@@ -72,7 +79,7 @@ const MarketContent = ({ dashData }: any) => {
       )
       const reqBodyCash = {
         ...reqBody,
-        CashBonusVal: Math.round(cashBonus),
+        CashBonusVal: Math.round(cashBonus) || 0,
       }
       getExecutiveBonusComparisonData(reqBodyCash)
         .then((res: any) => {

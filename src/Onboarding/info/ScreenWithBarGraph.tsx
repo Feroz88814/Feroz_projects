@@ -70,7 +70,15 @@ const ScreenWithBarGraph = ({
     handleAfterChange(sliderValue)
   }, [])
 
+  const getrole: any = Object.values(alldata).filter(
+    (value: any) =>
+      value?.answer_type === 'cRole' || value?.answer_type === 'myManager',
+  )
+  const mystring = getrole?.[0]?.answer
+  const getTitle = mystring?.match(/\((.*?)\)/)
+
   const handleAfterChange = (value: any) => {
+    const getUser = getUserType('user')
     const reqBodyforGrowthData = {
       industry: industryName,
       revenueGrowthprct: value,
@@ -89,7 +97,7 @@ const ScreenWithBarGraph = ({
     const reqBodyForExecBonusComp = {
       industry: industryName,
       revenue: revenue,
-      designation: getUserType('user'),
+      designation: getUser !== 'CEO' ? getTitle?.[1] : getUser,
       CashBonusVal: parseInt(annualCash) || 0, // need to relook
     }
 

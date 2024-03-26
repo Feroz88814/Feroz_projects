@@ -56,7 +56,7 @@ const RangeSlider: React.FC<RangeSliderProps> = ({
         min={min}
         max={max}
         value={value}
-        marks={marks}
+        marks={marks} 
       />
     </div>
   )
