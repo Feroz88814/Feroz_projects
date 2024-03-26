@@ -80,6 +80,10 @@ export default function MultiSelect({
       components={{
         Option: InputOption,
       }}
+      styles={{
+        // Fixes the overlapping problem of the component
+        menu: (provided) => ({ ...provided, zIndex: 9999 }),
+      }}
     />
   )
 }

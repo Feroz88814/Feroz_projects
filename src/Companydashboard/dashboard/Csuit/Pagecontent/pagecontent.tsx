@@ -2,15 +2,18 @@ import React from 'react'
 // import Image from 'next/image'
 import { CustomDropdown } from '../../../../Companydashboard/customDropdown'
 import styles from '../../../../Companydashboard/dashboard/dashboard.module.scss'
+
 // import searchImg from '../../../../../public/images/dashboard/search_icon.png'
 const PageContent = (props: any) => {
-  const { data } = props
+  const { data, handleChange, selected } = props
 
   const options = data?.onboardingOption[0]?.onboading_dropdown?.map(
     (el: any) => ({ value: el.items, label: el.items }),
   )
 
-  const [industry, setIndustry] = React.useState<any>()
+  const [industry, setIndustry] = React.useState<any>(
+    selected ? selected : undefined,
+  )
 
   return (
     <>
@@ -31,6 +34,7 @@ const PageContent = (props: any) => {
           // }
           onChange={(selected: any) => {
             setIndustry(selected)
+            handleChange(selected)
           }}
           options={options}
         />
