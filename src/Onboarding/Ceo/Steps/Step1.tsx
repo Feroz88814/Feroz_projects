@@ -41,8 +41,8 @@ const Step1 = (props: any) => {
   return (
     <div>
       <StepComponent
-        heading={data?.title || 'Loading...'}
-        description={data?.subContent || 'Loading...'}
+        heading={data?.title}
+        description={data?.subContent}
       />
 
       <div className="mt-md-4">

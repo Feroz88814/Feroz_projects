@@ -1,11 +1,10 @@
 import axios from 'axios'
 import React from 'react'
 import { base_url } from '../pages/api/base'
+import { showToast } from '../Components/Common/Methods'
 
 const Datafetch = (parameter: string) => {
   const [data, setData] = React.useState<any>([])
-
-  const [error, setError] = React.useState(null)
 
   React.useEffect(() => {
     const fetchData = async () => {
@@ -15,16 +14,14 @@ const Datafetch = (parameter: string) => {
         })
         setData(response.data.data)
       } catch (err: any) {
-        setError(err.message)
-
-        alert('something went wrong')
+        showToast('something went wrong, please try again')
       }
     }
 
     fetchData()
   }, [parameter])
 
-  return { data, error }
+  return { data }
 }
 
 export default Datafetch
