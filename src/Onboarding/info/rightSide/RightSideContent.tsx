@@ -9,7 +9,7 @@ import ScreenWithBarGraph from '../ScreenWithBarGraph'
 import axios from 'axios'
 import { base_url } from '../../../pages/api/base'
 import IndustriesInCareer from '../IndustriesInCareer'
-import EmployeesInCompany from '../EmployeesInCompany'
+// import EmployeesInCompany from '../EmployeesInCompany'
 import TopAcheivements from '../TopAcheivements'
 import ComingSoonScreenSlider from '../ComingSoonScreenWithRange'
 import EverLedAnIpo from '../EverLedAnIpo'
@@ -28,6 +28,7 @@ import {
   getUserdetails,
   saveData,
 } from '../../../pages/api/onboarding'
+import { showToast } from '../../../Components/Common/Methods'
 
 const RightSideContent = ({ setIsVideoSmall }: any) => {
   const router = useRouter()
@@ -135,7 +136,20 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
       .catch((err) => console.error('Error fetching dashboard data:', err))
   }, [])
 
+  const [percentShare, setPercentShare] = useState<any>(null)
+console.log('raj',percentShare)
   const handleNextStep = () => {
+    if (percentShare) {
+      const num: any = Object.values(percentShare[0]).reduce(
+        (acc: any, cum: any) => +acc + +cum,
+        0,
+      )
+      if (num > 100 || num < 100) {
+        showToast('percentage share must be equal to 100')
+        return
+      }
+      if (num === 100) setPercentShare(null)
+    }
     if (
       (typeof question.answer !== 'object' &&
         question.answer_type !== 'workedInindustry') ||
@@ -146,11 +160,13 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
       (question?.answer !== null &&
         Array.isArray(question.answer) &&
         question.answer?.[0] &&
-        Object.values(question.answer?.[0]).every((v) => v !== '') &&
-        (question.answer_type === 'annualCashbonus' ||
-          question.answer_type === 'companyPerformance' ||
-          question.answer_type === 'annualStockGrant' ||
-          question.answer_type === 'performanceBasedStock'))
+        Object.values(question.answer?.[0]).every((v) => v !== '') 
+        // &&
+        // (question.answer_type === 'annualCashbonus' ||
+        //   question.answer_type === 'companyPerformance' ||
+        //   question.answer_type === 'annualStockGrant' ||
+        //   question.answer_type === 'performanceBasedStock')
+          )
     ) {
       const reqBody = {
         ...question,
@@ -187,7 +203,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
   }
 
   const [annualCashBonus, setAnnualCashBonus] = React.useState([
-    { individual_perfomance: '', company_performance: '' },
+    { individual_perfomance: '', company_performance: '', other: '' },
   ])
 
   const [companyPerformance, setCompanyPerformance] = useState([
@@ -195,7 +211,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
   ])
 
   const [annualStockGrant, setAnnualStockGrant] = useState([
-    { time_vested_portion: '', performance_linked_portion: '' },
+    { time_vested_portion: '', performance_linked_portion: '', other: '' },
   ])
 
   const [performanceBasedStock, setPerformanceBasedStock] = useState([
@@ -245,7 +261,17 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     }
   }, [])
 
-  const skippablePages = [21, 22, 24, 25, 26, 27, 28, 29, 30]
+  const skippablePages = [
+    21 - 1,
+    22 - 1,
+    24 - 1,
+    25 - 1,
+    26 - 1,
+    27 - 1,
+    28 - 1,
+    29 - 1,
+    30 - 1,
+  ]
   const handleSkipStep = () => {
     if (currentStep > 1) {
       setCurrentStep(currentStep + 1)
@@ -414,7 +440,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 alldata={alldata}
               />
             </Step>
-            <Step stepNumber={7} currentStep={currentStep}>
+            {/* <Step stepNumber={7} currentStep={currentStep}>
               <EmployeesInCompany
                 data={data[6]}
                 setIsVideoSmall={setIsVideoSmall}
@@ -422,66 +448,66 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 answerType="employessInCompany"
                 alldata={alldata}
               />
-            </Step>
-            <Step stepNumber={8} currentStep={currentStep}>
+            </Step> */}
+            <Step stepNumber={8 - 1} currentStep={currentStep}>
               <TopAcheivements
-                data={data[7]}
+                data={data[7 - 1]}
                 handleChangeQut={handleChangeQut}
                 answerType="topAcheivement"
                 alldata={alldata}
               />
             </Step>
-            <Step stepNumber={9} currentStep={currentStep}>
+            <Step stepNumber={9 - 1} currentStep={currentStep}>
               <ComingSoonScreenSlider
-                data={data[8]}
+                data={data[8 - 1]}
                 handleChangeQut={handleChangeQut}
                 answerType="totalvalueofm&adeals"
                 alldata={alldata}
               />
             </Step>
-            <Step stepNumber={10} currentStep={currentStep}>
+            <Step stepNumber={10 - 1} currentStep={currentStep}>
               <ComingSoonScreenSlider
-                data={data[9]}
+                data={data[9 - 1]}
                 handleChangeQut={handleChangeQut}
                 answerType="companycurrentdebt"
                 alldata={alldata}
               />
             </Step>
-            <Step stepNumber={11} currentStep={currentStep}>
+            <Step stepNumber={11 - 1} currentStep={currentStep}>
               <ComingSoonScreenSlider
-                data={data[10]}
+                data={data[10 - 1]}
                 handleChangeQut={handleChangeQut}
                 answerType="companycurrentequity"
                 alldata={alldata}
               />
             </Step>
-            <Step stepNumber={12} currentStep={currentStep}>
+            <Step stepNumber={12 - 1} currentStep={currentStep}>
               <EverLedAnIpo
-                data={data[11]}
+                data={data[11 - 1]}
                 handleChangeQut={handleChangeQut}
                 answerType="ever_led_ipo"
                 alldata={alldata}
               />
             </Step>
-            <Step stepNumber={13} currentStep={currentStep}>
+            <Step stepNumber={13 - 1} currentStep={currentStep}>
               <ComingSoonScreenSlider
-                data={data[12]}
+                data={data[12 - 1]}
                 handleChangeQut={handleChangeQut}
                 answerType="changeintaxrate"
                 alldata={alldata}
               />
             </Step>
-            <Step stepNumber={14} currentStep={currentStep}>
+            <Step stepNumber={14 - 1} currentStep={currentStep}>
               <NetImpact
-                data={data[13]}
+                data={data[13 - 1]}
                 handleChangeQut={handleChangeQut}
                 answerType="netImapact"
                 alldata={alldata}
               />
             </Step>
-            <Step stepNumber={15} currentStep={currentStep}>
+            <Step stepNumber={15 - 1} currentStep={currentStep}>
               <ScreenWithBarGraph
-                data={data[14]}
+                data={data[14 - 1]}
                 chartHeading="GM/Employee"
                 setIsVideoSmall={setIsVideoSmall}
                 handleChangeQut={handleChangeQut}
@@ -489,9 +515,9 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 alldata={alldata}
               />
             </Step>
-            <Step stepNumber={16} currentStep={currentStep}>
+            <Step stepNumber={16 - 1} currentStep={currentStep}>
               <ScreenWithBarGraph
-                data={data[15]}
+                data={data[15 - 1]}
                 chartHeading="Market Cap growth rate in your industry group"
                 setIsVideoSmall={setIsVideoSmall}
                 handleChangeQut={handleChangeQut}
@@ -499,9 +525,9 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 alldata={alldata}
               />
             </Step>
-            <Step stepNumber={17} currentStep={currentStep}>
+            <Step stepNumber={17 - 1} currentStep={currentStep}>
               <ScreenWithBarGraph
-                data={data[16]}
+                data={data[16 - 1]}
                 chartHeading="PE Growth rate in your industry group"
                 setIsVideoSmall={setIsVideoSmall}
                 handleChangeQut={handleChangeQut}
@@ -509,9 +535,9 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 alldata={alldata}
               />
             </Step>
-            <Step stepNumber={18} currentStep={currentStep}>
+            <Step stepNumber={18 - 1} currentStep={currentStep}>
               <ScreenWithBarGraph
-                data={data[17]}
+                data={data[17 - 1]}
                 chartHeading="EBITDA in your industry group"
                 setIsVideoSmall={setIsVideoSmall}
                 handleChangeQut={handleChangeQut}
@@ -520,9 +546,9 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
               />
             </Step>
             {/* salary section starts */}
-            <Step stepNumber={19} currentStep={currentStep}>
+            <Step stepNumber={19 - 1} currentStep={currentStep}>
               <ScreenWithSpeedometer
-                data={data[18]}
+                data={data[18 - 1]}
                 chartHeading="Annual Base Salary"
                 handleChangeQut={handleChangeQut}
                 answerType="annualbasesalary"
@@ -533,9 +559,9 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 revenue={revenue}
               />
             </Step>
-            <Step stepNumber={20} currentStep={currentStep}>
+            <Step stepNumber={20 - 1} currentStep={currentStep}>
               <ScreenWithBarGraph
-                data={data[19]}
+                data={data[19 - 1]}
                 chartHeading="Target Bonus %"
                 setIsVideoSmall={setIsVideoSmall}
                 handleChangeQut={handleChangeQut}
@@ -547,29 +573,31 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 revenue={revenue}
               />
             </Step>
-            <Step stepNumber={21} currentStep={currentStep}>
+            <Step stepNumber={21 - 1} currentStep={currentStep}>
               <ComingSoonWithInput
-                data={data[20]}
+                data={data[20 - 1]}
                 inputFields={annualCashBonus}
                 setInputFields={setAnnualCashBonus}
                 handleChangeQut={handleChangeQut}
                 answerType="annualCashbonus"
                 alldata={alldata}
+                setPercentShare={setPercentShare}
               />
             </Step>
-            <Step stepNumber={22} currentStep={currentStep}>
+            <Step stepNumber={22 - 1} currentStep={currentStep}>
               <ComingSoonWithInput
-                data={data[21]}
+                data={data[21 - 1]}
                 inputFields={companyPerformance}
                 setInputFields={setCompanyPerformance}
                 handleChangeQut={handleChangeQut}
                 answerType="companyPerformance"
                 alldata={alldata}
+                setPercentShare={setPercentShare}
               />
             </Step>
-            <Step stepNumber={23} currentStep={currentStep}>
+            <Step stepNumber={23 - 1} currentStep={currentStep}>
               <ScreenWithSpeedometer
-                data={data[22]}
+                data={data[22 - 1]}
                 chartHeading="Annual Value of Stock Grant"
                 handleChangeQut={handleChangeQut}
                 answerType="annualvalueofstock"
@@ -580,73 +608,75 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 revenue={revenue}
               />
             </Step>
-            <Step stepNumber={24} currentStep={currentStep}>
+            <Step stepNumber={24 - 1} currentStep={currentStep}>
               <ComingSoonWithInput
-                data={data[23]}
+                data={data[23 - 1]}
                 inputFields={annualStockGrant}
                 setInputFields={setAnnualStockGrant}
                 handleChangeQut={handleChangeQut}
                 answerType="annualStockGrant"
                 alldata={alldata}
+                setPercentShare={setPercentShare}
               />
             </Step>
-            <Step stepNumber={25} currentStep={currentStep}>
+            <Step stepNumber={25 - 1} currentStep={currentStep}>
               <ComingSoonScreenSlider
-                data={data[24]}
+                data={data[24 - 1]}
                 handleChangeQut={handleChangeQut}
                 answerType="performanceperiod"
                 alldata={alldata}
               />
             </Step>
-            <Step stepNumber={26} currentStep={currentStep}>
+            <Step stepNumber={26 - 1} currentStep={currentStep}>
               <ComingSoonWithInput
-                data={data[25]}
+                data={data[25 - 1]}
                 inputFields={performanceBasedStock}
                 setInputFields={setPerformanceBasedStock}
                 handleChangeQut={handleChangeQut}
                 answerType="performanceBasedStock"
                 alldata={alldata}
+                setPercentShare={setPercentShare}
               />
             </Step>
-            <Step stepNumber={27} currentStep={currentStep}>
+            <Step stepNumber={27 - 1} currentStep={currentStep}>
               <ComingSoonScreenSlider
-                data={data[26]}
+                data={data[26 - 1]}
                 handleChangeQut={handleChangeQut}
                 answerType="valueofstockoptions"
                 alldata={alldata}
               />
             </Step>
-            <Step stepNumber={28} currentStep={currentStep}>
+            <Step stepNumber={28 - 1} currentStep={currentStep}>
               <ComingSoonScreenSlider
-                data={data[27]}
+                data={data[27 - 1]}
                 handleChangeQut={handleChangeQut}
                 answerType="grantpriceoflatest"
                 alldata={alldata}
               />
             </Step>
-            <Step stepNumber={29} currentStep={currentStep}>
+            <Step stepNumber={29 - 1} currentStep={currentStep}>
               <ComingSoonScreenSlider
-                data={data[28]}
+                data={data[28 - 1]}
                 handleChangeQut={handleChangeQut}
                 answerType="blackscholesvalue"
                 alldata={alldata}
               />
             </Step>
-            <Step stepNumber={30} currentStep={currentStep}>
+            <Step stepNumber={30 - 1} currentStep={currentStep}>
               <ComingSoonScreenSlider
-                data={data[29]}
+                data={data[29 - 1]}
                 handleChangeQut={handleChangeQut}
                 answerType="vestingperiod"
                 alldata={alldata}
               />
             </Step>
-            <Step stepNumber={31} currentStep={currentStep}>
+            <Step stepNumber={31 - 1} currentStep={currentStep}>
               <CapturedValues
                 setIsVideoSmall={setIsVideoSmall}
                 alldata={alldata}
               />
             </Step>
-            <Step stepNumber={32} currentStep={currentStep}>
+            <Step stepNumber={32 - 1} currentStep={currentStep}>
               <SuccessMsgPage setIsVideoSmall={setIsVideoSmall} />
             </Step>
           </div>

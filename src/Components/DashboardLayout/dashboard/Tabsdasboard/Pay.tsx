@@ -91,10 +91,18 @@ const PayContent = ({ dataset }: any) => {
         getValues?.targetBonus,
       )
       const totalComp = Math.round(total + Number(annualBonus))
+
+      const getrole: any = Object.values(dataset).filter(
+        (value: any) =>
+          value?.answer_type === 'cRole' || value?.answer_type === 'myManager',
+      )
+      const mystring = getrole?.[0]?.answer
+      const getTitle = mystring?.match(/\((.*?)\)/)
+
       getMAIndex({
         industry: industry,
         revenue: revenue,
-        designation: userType,
+        designation: userType != 'CEO' ? getTitle?.[1] : userType,
         revenueGrowthprct: revenueGrow || 0,
         total_comp: totalComp || 0,
       }).then((res: any) =>
@@ -108,7 +116,7 @@ const PayContent = ({ dataset }: any) => {
       getPVIndex({
         industry: industry,
         revenue: revenue,
-        designation: userType,
+        designation: userType != 'CEO' ? getTitle?.[1] : userType,
         revenueGrowthprct: revenueGrow || 0,
         GrossMarginPercent: grossMargin || 0,
         total_comp: totalComp || 0,
@@ -123,7 +131,7 @@ const PayContent = ({ dataset }: any) => {
       getPMIndex({
         industry: industry,
         revenue: revenue,
-        designation: userType,
+        designation: userType != 'CEO' ? getTitle?.[1] : userType,
         total_comp: totalComp || 0,
       }).then((res: any) => setPmindex(res?.data?.Yours || 0))
     }
@@ -134,7 +142,7 @@ const PayContent = ({ dataset }: any) => {
       description: `Your Market Attractiveness based on pay, 
         performance and size of your current role..`,
       number: `${maIndex}`,
-      content:  <Content1 chartData={maIndex} />,
+      content: <Content1 chartData={maIndex} />,
     },
     {
       title: 'PV Index',
@@ -146,7 +154,7 @@ const PayContent = ({ dataset }: any) => {
       title: 'PM Index',
       description: `Your pay matched with companies similar in size to your company.`,
       number: `${pmIndex}`,
-      content:  <Content3 chartData={pmIndex} />,
+      content: <Content3 chartData={pmIndex} />,
     },
   ]
 
@@ -161,7 +169,7 @@ const PayContent = ({ dataset }: any) => {
       {/* <div className={`${styles['act-cardtab-content']} act-border-rec`}>
         {TabContentComponent && <TabContentComponent />}
       </div> */}
-          {/* tabs content */}
+      {/* tabs content */}
       {isDesktop ? (
         <div className={`${styles['act-cardtab-content']} act-border-rec`}>
           {tabsData.map((tab, index) => (

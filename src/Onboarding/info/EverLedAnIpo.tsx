@@ -19,6 +19,7 @@ const EverLedAnIpo = ({ data, handleChangeQut, answerType, alldata }: any) => {
     if (defaultValue) {
       setLeadStatus(selectedOptions)
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [defaultValue])
 
   React.useEffect(() => {
@@ -30,6 +31,7 @@ const EverLedAnIpo = ({ data, handleChangeQut, answerType, alldata }: any) => {
       sec_data: leadStatus?.[0]?.value || '',
     }
     handleChangeQut(qutParam)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [leadStatus, data])
 
   return (

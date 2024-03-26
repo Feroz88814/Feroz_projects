@@ -74,13 +74,20 @@ const SalaryContent = ({ dashData }: any) => {
     )
     const totalComp = Math.round(total + Number(annualBonus))
 
+    const getrole: any = Object.values(dashData).filter(
+      (value: any) =>
+        value?.answer_type === 'cRole' || value?.answer_type === 'myManager',
+    )
+    const mystring = getrole?.[0]?.answer
+    const getTitle = mystring?.match(/\((.*?)\)/)
+
     const loggedInuser: any = getLoggedInUser()
     if (loggedInuser) {
       const userType = JSON.parse(loggedInuser).user_type
       const reqBody = {
         industry: industry,
         in_revenue: revenue,
-        designation: userType,
+        designation: userType != 'CEO' ? getTitle?.[1] : userType,
         total_comp: totalComp,
       }
       getSalaryRatio(reqBody)
@@ -104,7 +111,7 @@ const SalaryContent = ({ dashData }: any) => {
       const profitreqBody = {
         industry: industry,
         revenue: revenue,
-        designation: userType,
+        designation: userType != 'CEO' ? getTitle?.[1] : userType,
         GrossProfitPercent: grossProfit,
         total_comp: totalComp,
       }

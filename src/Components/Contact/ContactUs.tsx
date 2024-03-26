@@ -35,6 +35,8 @@ function ContactUs({ heading, faqheading }: any) {
     selectedOption: Yup.string().required('Select an option'),
   })
 
+const [selected, setSelected] = React.useState()
+
   const onSubmit = (values: any) => {
     console.log(values)
     const formData = new FormData()
@@ -128,12 +130,13 @@ function ContactUs({ heading, faqheading }: any) {
                       {...field}
                       placeholder="I am looking for"
                       options={options}
-                      values={form.fieldValue}
+                      values={selected}
                       onChange={(selected: any) => {
                         form.setFieldValue(
                           'selectedOption',
                           selected[0]?.value || '',
                         )
+                        setSelected(selected[0]?.value)
                       }}
                     />
                   )}

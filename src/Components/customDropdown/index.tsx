@@ -1,7 +1,9 @@
 import React, { useState } from 'react'
 import Select from 'react-dropdown-select'
 import styles from './dropdown.module.scss'
+
 export const CustomDropdown = (props: any) => {
+
   const [isFocused, setIsFocused] = useState(false)
 
   const handleFocus = () => {
@@ -28,12 +30,14 @@ export const CustomDropdown = (props: any) => {
         onDropdownOpen={() => handleFocus()}
         onDropdownClose={() => handleBlur()}
       />
-      <label
-        htmlFor="floatingInput"
-        className={`fs-20 ${styles['act-dropdownlg__label']}  ${styles.label} customlabel`}
-      >
-        {props?.placeholder || 'Select an option'}
-      </label>
+      {(props.values === undefined || props.values?.length === 0) && (
+        <label
+          htmlFor="floatingInput"
+          className={`fs-20 ${styles['act-dropdownlg__label']}  ${styles.label} customlabel`}
+        >
+          {props?.placeholder || 'Select an option'}
+        </label>
+      )}
     </div>
   )
 }

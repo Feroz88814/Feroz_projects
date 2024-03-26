@@ -19,6 +19,7 @@ const CStep4 = ({ data, handleChangeQut, alldata }: any) => {
 
   const handleSliderChange = (value: any) => {
     setSliderValue(value)
+    setErrorLabel(true)
   }
 
   const handleOptionClick = (option: any) => {
@@ -37,6 +38,7 @@ const CStep4 = ({ data, handleChangeQut, alldata }: any) => {
     handleChangeQut(qutParam)
   }, [sliderValue])
 
+  const [errorLabel, setErrorLabel] = useState(false)
   const [silderData, setSliderData] = useState()
   const handleAfterChange = () => {
     setSliderData(sliderValue)
@@ -98,7 +100,7 @@ const CStep4 = ({ data, handleChangeQut, alldata }: any) => {
         </div>
       </div>
       <div className="">
-        <SpeedoMeter dataSet={0} title={`Size of your company by Employees`} />
+        <SpeedoMeter dataSet={0} title={`Size of your company by Employees`} errorLabel={errorLabel} />
       </div>
     </div>
   )

@@ -8,7 +8,7 @@ import { base_url_app } from '../pages/api/base'
 import { useRouter } from 'next/router'
 import { showToast } from './Common/Methods'
 
-const ConfirmPassword = ({ token }: any) => {
+const ConfirmPassword = ({ token, type }: any) => {
   const validationSchema = Yup.object({
     password: Yup.string().required('Password is required'),
     confirmpassword: Yup.string()
@@ -24,19 +24,42 @@ const ConfirmPassword = ({ token }: any) => {
   const onSubmit = (values: any) => {
     setLoading(true)
     const data = { newpwd: values.password, confirmpwd: values.confirmpassword }
-    axios
-      .post(base_url_app + '/token/reset-password', data, {
-        headers: { Authorization: `Bearer ${token}` },
-      })
-      .then((res) => {
-        setLoading(false)
-        if (res.data.success) setPaswordChanged(true)
-        else showToast(res.data.message)
-      })
-      .catch((err) => {
-        setLoading(false)
-        showToast(err.message)
-      })
+    if (type === 'company') {
+      axios
+        .post(base_url_app + '/company/reset-password', data, {
+          headers: { Authorization: `Bearer ${token}` },
+        })
+        .then((res) => {
+          setLoading(false)
+          if (res.data.success) setPaswordChanged(true)
+          else showToast(res.data.message)
+        })
+        .catch((err) => {
+          setLoading(false)
+          showToast(err.message)
+        })
+    } else {
+      axios
+        .post(base_url_app + '/token/reset-password', data, {
+          headers: { Authorization: `Bearer ${token}` },
+        })
+        .then((res) => {
+          setLoading(false)
+          if (res.data.success) setPaswordChanged(true)
+          else showToast(res.data.message)
+        })
+        .catch((err) => {
+          setLoading(false)
+          showToast(err.message)
+        })
+    }
+  }
+  const handleClick = () => {
+    if (type === 'company') {
+      router.push('/companies/login')
+    } else {
+      router.push('/login')
+    }
   }
 
   return (
@@ -116,7 +139,7 @@ const ConfirmPassword = ({ token }: any) => {
           <button
             className={`act-btn act-btn-primary ${styles['act-btnsm']}`}
             type="submit"
-            onClick={() => router.push('/login')}
+            onClick={handleClick}
             style={{ pointerEvents: loading ? 'none' : 'unset' }}
           >
             Login

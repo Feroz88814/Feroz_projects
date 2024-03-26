@@ -27,6 +27,12 @@ const UserProfile = () => {
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const userDetails: any = localStorage.getItem('userDetails')
+      if (userDetails === 'undefined') {
+        localStorage.removeItem('userDetails')
+        localStorage.removeItem('actu_token')
+        return
+      } else if (typeof userDetails !== 'undefined')
+
       setUser(userDetails ? JSON.parse(userDetails) : '')
     }
   }, [router])

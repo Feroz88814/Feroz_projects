@@ -10,7 +10,13 @@ import '@amcharts/amcharts4/themes/animated'
 
 am4core.useTheme(am4themes_animated)
 
-function AnimatedGaugeChart({ dataSet, containerId, min, max }: any) {
+function AnimatedGaugeChart({
+  dataSet,
+  containerId,
+  min,
+  max,
+  errorLabel,
+}: any) {
   const [hand, setHand] = useState<any>(null)
   //  const [isDesktop, setIsDesktop] = useState(true)
 
@@ -182,7 +188,7 @@ function AnimatedGaugeChart({ dataSet, containerId, min, max }: any) {
         am4core.ease.cubicOut,
       )
     }
-    if (dataSet === 0 || dataSet === undefined) {
+    if (errorLabel && (dataSet === 0 || dataSet === undefined)) {
       const noDataMessagecontainer = chart.chartContainer.createChild(
         am4core.Container,
       )
@@ -202,17 +208,15 @@ function AnimatedGaugeChart({ dataSet, containerId, min, max }: any) {
       messageLabel.fill = am4core.color('red')
     }
     return () => {
-      //clearInterval(interval)
       chart.dispose()
     }
-  }, [dataSet, containerId])
+  }, [dataSet, containerId, errorLabel])
 
   useEffect(() => {
     if (hand) {
       if (dataSet > 0 || dataSet !== undefined) {
         hand.showValue(dataSet, 1000)
       } else {
-        //hand.showValue(Math.random() * 100, 100)
         hand.showValue(0, 0)
       }
     }
