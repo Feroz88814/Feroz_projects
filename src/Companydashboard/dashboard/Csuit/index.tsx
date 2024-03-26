@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import DashboardLayout from '../..'
+// import DashboardLayout from '../..'
 import { useRouter } from 'next/router'
 import HeadingComponent from '../../Common/Title'
 import TableHeading from '../../Common/tableheading'
@@ -13,13 +13,20 @@ import PageContent3 from './Pagecontent/pagecontent3'
 import PageContent4 from './Pagecontent/tablecontent'
 // import * as Yup from 'yup'
 import BackIcon from '../../../Components/Common/BackIcon'
+import { companyCreateSearch } from '../../../pages/api/companiesLite'
+import dynamic from 'next/dynamic'
 
 const initialValues = {
   1: '',
   2: '',
   3: '',
 }
-
+const DashboardLayout = dynamic(
+  () => {
+    return import('../..')
+  },
+  { ssr: false },
+)
 const Executive = () => {
   const router = useRouter()
   const totalSteps = 4
@@ -27,6 +34,17 @@ const Executive = () => {
   const [formData, setFormData] = useState<any>(initialValues)
   const handleNextStep = () => {
     if (currentStep < totalSteps) {
+      if (currentStep == 3) {
+        alert('calling api')
+        companyCreateSearch({
+          ...formData,
+          type: router?.query?.exe?.includes('CSuiteLeader')
+            ? 'c-suite-executive'
+            : 'c-suite-successor',
+        })
+          .then((res) => console.log(res))
+          .catch((err) => console.log(err))
+      }
       setCurrentStep(currentStep + 1)
     }
   }
@@ -51,7 +69,7 @@ const Executive = () => {
     setFormData({ ...formData, [currentStep]: val })
   }
 
-  console.log('formdata', currentStep, formData[currentStep])
+  console.log('formdata', currentStep, formData[currentStep], formData)
 
   return (
     <div>

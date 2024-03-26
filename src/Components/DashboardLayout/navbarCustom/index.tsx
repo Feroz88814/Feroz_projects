@@ -14,10 +14,10 @@ const NavbarCustom: React.FC<NavbarCustomProps> = ({
   crole,
   profileimg,
 }) => {
-  const { width } = useWindowSize();
-  
-  const desktopWidthThreshold = 768;
-  const isDesktop = width >= desktopWidthThreshold;
+  const { width } = useWindowSize()
+
+  const desktopWidthThreshold = 768
+  const isDesktop = width >= desktopWidthThreshold
 
   return (
     <header className={`${styles.headersticky} act-sideexpand`}>
@@ -35,7 +35,10 @@ const NavbarCustom: React.FC<NavbarCustomProps> = ({
         </div>
         <div className={`${styles['act-navbarcustom__right']}`}>
           {crole === 'dashboard' && (
-            <Link className={`${styles['act-navlink']} act-link act-link--info fs-16`} href={''}>
+            <Link
+              className={`${styles['act-navlink']} act-link act-link--info fs-16`}
+              href={''}
+            >
               Update Job Preferences
             </Link>
           )}
@@ -48,12 +51,16 @@ const NavbarCustom: React.FC<NavbarCustomProps> = ({
               alt=""
               priority
             />
-            {isDesktop && (<div className={`${styles['act-auther-cnt']}`}>
-              <h6 className="fs-16 mb-0">{authorName}</h6>
-              <span className={`fs-12 txt-blue-50 ${styles.authorDesignation}`}>
-                {authorDesignation}
-              </span>
-            </div> )}
+            {isDesktop && (
+              <div className={`${styles['act-auther-cnt']}`}>
+                <h6 className="fs-16 mb-0">{authorName}</h6>
+                <span
+                  className={`fs-12 txt-blue-50 ${styles.authorDesignation}`}
+                >
+                  {authorDesignation}
+                </span>
+              </div>
+            )}
           </div>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import DashboardLayout from '../../Companydashboard'
+// import DashboardLayout from '../../Companydashboard'
 import HeadingComponent from '../../Companydashboard/Common/Title'
 import styles from '../../Companydashboard/dashboard/dashboard.module.scss'
 import ProgressBar from '../../Companydashboard/Common/ProgressBar'
@@ -8,6 +8,7 @@ import BackIcon from '../../Components/Common/BackIcon'
 import TermsModal from '../../Companydashboard/Common/Termsmodal'
 import SpecificTermsImage from '../../../public/images/dashboard/terms_img.png'
 import USAMapChart from '../../Components/Common/MapChart'
+import dynamic from 'next/dynamic'
 
 interface OnboardingOption {
   id: any
@@ -19,7 +20,12 @@ const onboardingOptions: OnboardingOption[] = [
   { id: 1, value: 'CSuiteLeader', label: 'C-Suite Leaders' },
   { id: 2, value: 'CLevelSuccessor', label: 'C-Level Successor' },
 ]
-
+const DashboardLayout = dynamic(
+  () => {
+    return import('../../Companydashboard')
+  },
+  { ssr: false },
+)
 const Executive = () => {
   const router = useRouter()
   const [selectedOption, setSelectedOption] = useState<string | null>('')
