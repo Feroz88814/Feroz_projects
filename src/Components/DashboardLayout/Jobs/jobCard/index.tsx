@@ -45,7 +45,7 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
         <>
           {companycard === 'vertical' && (
             <div className="act-card-gradient h-auto" onClick={() => fetchActiveTab(id)}>
-              <div className={`${activeTab === id ? `${styles['act-card-info-active']}` : `${styles['act-card-info']}`}`}>
+              <div className={`${activeTab === id ? `${styles['act-card-info-active']}` : `${styles['act-card-info-blank']}`}`}>
                 <div className={styles['act-card-gradient__head']}>
                   <div className={styles['act-cardmedia']}>
                     <div

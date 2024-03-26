@@ -11,6 +11,17 @@
   gap: 25px;
   border: 1px solid blueviolet;
 }
+.act-card-info-blank {
+  // background: var(--bg-linegradient-transop) !important;
+  overflow: hidden;
+  border-radius: var(--bs-brrd-12);
+  padding-inline: 1rem;
+  padding-block: 1.5rem;
+  display: grid;
+  gap: 25px;
+  border: 1px solid blueviolet;
+  background: white !important;
+}
 .act-card-info-active{
   background: var(--bg-linegradient-transop) !important;
   overflow: hidden;
