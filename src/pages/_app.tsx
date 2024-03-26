@@ -14,10 +14,18 @@ const epilogue = Epilogue({
   variable: '--Epilogue-font',
 })
 
-
 const MyApp: React.FC<AppProps> = ({ Component, pageProps }) => {
   const {} = useRouter()
-  
+  //temporary code
+  React.useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const userDetails: any = localStorage.getItem('userDetails')
+      if (userDetails === 'undefined') {
+        localStorage.removeItem('userDetails')
+      }
+    }
+  }, [])
+
   return (
     <main className={`${epilogue.className}`}>
       <Head>
