@@ -137,7 +137,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
   }, [])
 
   const [percentShare, setPercentShare] = useState<any>(null)
-
+  console.log('raj', percentShare)
   const handleNextStep = () => {
     if (percentShare) {
       const num: any = Object.values(percentShare[0]).reduce(
@@ -551,6 +551,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 chartHeading="Annual Base Salary"
                 handleChangeQut={handleChangeQut}
                 answerType="annualbasesalary"
+                dollarIcon="$"
                 alldata={alldata}
                 industryName={
                   industry?.data?.answer || industry?.data[0]?.answer

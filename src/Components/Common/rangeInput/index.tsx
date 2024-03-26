@@ -15,6 +15,7 @@ interface RangeSliderProps {
   format?: string
   marksValue?: any
   // value:number
+  dollarIcon?: string
 }
 
 const RangeSlider: React.FC<RangeSliderProps> = ({
@@ -26,6 +27,7 @@ const RangeSlider: React.FC<RangeSliderProps> = ({
   unit,
   format,
   marksValue,
+  dollarIcon,
 }) => {
   const marks = marksValue
 
@@ -43,7 +45,11 @@ const RangeSlider: React.FC<RangeSliderProps> = ({
       : `  ${formatNumber(v)} ${unit}`
   }
   function currencyFormatter(v: number) {
-    return `${currencyConverter(v)}`
+    if (dollarIcon) {
+      return `${dollarIcon}${currencyConverter(v)}`
+    } else {
+      return `${currencyConverter(v)}`
+    }
   }
 
   return (
@@ -56,7 +62,7 @@ const RangeSlider: React.FC<RangeSliderProps> = ({
         min={min}
         max={max}
         value={value}
-        marks={marks} 
+        marks={marks}
       />
     </div>
   )
