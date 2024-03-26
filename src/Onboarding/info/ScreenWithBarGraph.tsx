@@ -132,11 +132,12 @@ const ScreenWithBarGraph = ({
         })
     } else if (answerType === 'targetBonus') {
       const test: any = Object.values(alldata).filter((itm: any) => {
-        if (itm.answer_type === 'annualbasesalary') {
+        if (itm.answer_type === 'targetBonus') {
           return itm
         }
       })
       const cashBonus = calculatePercentages(test[0]?.answer, value)
+
       const reqBody = {
         ...reqBodyForExecBonusComp,
         CashBonusVal: Math.round(cashBonus),
