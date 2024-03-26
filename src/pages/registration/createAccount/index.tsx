@@ -84,7 +84,7 @@ const CreateAccount = () => {
       >
         <Form>
           <div className={` onboardContentbetween p-5`}>
-            <div className="act-createaccount__body ">
+            <div className="">
               {/* <div className="d-flex justify-content-end align-items-end">
                 <UserProfile />
               </div> */}
@@ -128,6 +128,11 @@ const CreateAccount = () => {
                 />
               </div>
             </div>
+            <span
+              className={`${styles.act_onboardtitle} fw-semibold d-block fs-32`}
+            >
+              Is your company:
+            </span>
             <div
               className={`${styles.act_radiogroup} act-custom-radio text-center flex-column col-md-4`}
             >
@@ -153,15 +158,15 @@ const CreateAccount = () => {
                 </label>
               ))}
             </div>
-            {/* Footer content */}
-            <div className={`${styles.act_stepsFooter} justify-content-end`}>
+            {/* Footer content ${styles.act_stepsFooter} */}
+            <div className={`mt-5 justify-content-end`}>
               <button
                 type="submit"
                 className={`${styles.act_stepNext} act-btn act-btn-primary fs-16 mt-0`}
               >
                 Continue
               </button>
-              <p className="fs-18">
+              <p className="fs-18 mt-4">
                 Not sure how Actualized works?{' '}
                 <Link
                   className="act-link act-link--pri text-capitalize"
