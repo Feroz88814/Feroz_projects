@@ -83,7 +83,7 @@ const ScreenWithSpeedometer = ({
     if (answerType === 'annualbasesalary') {
       getExecutiveSalaryComparisonData(reqBodyForExecSalaryComp)
         .then((res: any) => {
-          setSliderData(res?.data as number)
+          setSliderData(res?.data)
         })
         .catch((error: any) => {
           console.log('error', error)
@@ -100,6 +100,8 @@ const ScreenWithSpeedometer = ({
         })
     }
   }
+
+  // console.log("silderData" , silderData)
 
   return (
     <div className={`${styles.act_stepsgrid} `}>
@@ -136,7 +138,7 @@ const ScreenWithSpeedometer = ({
       </div>
       <div className={`${industryName ? 'act-panelcard-highlight' : ''}`}>
         <SpeedoMeter
-          dataSet={silderData}
+          dataSet={silderData?.Yours || silderData}
           title={
             chartHeading ? chartHeading : `Your tenure compared to your peers`
           }
