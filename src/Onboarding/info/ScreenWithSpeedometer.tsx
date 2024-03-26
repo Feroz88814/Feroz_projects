@@ -21,6 +21,7 @@ const ScreenWithSpeedometer = ({
   answerType,
   industryName,
   revenue,
+  dollarIcon,
 }: any) => {
   const getOptions = data?.onboardingOption[0]
   const rcsliderOptions = {
@@ -29,8 +30,13 @@ const ScreenWithSpeedometer = ({
     max: convertToNumber(getOptions.max + getOptions.unit_for_max),
   }
   const marks: any = {}
-  marks[rcsliderOptions.min] = currencyConverter(rcsliderOptions.min)
-  marks[rcsliderOptions.max] = currencyConverter(rcsliderOptions.max)
+  marks[rcsliderOptions.min] = dollarIcon
+    ? dollarIcon + currencyConverter(rcsliderOptions.min)
+    : currencyConverter(rcsliderOptions.min)
+
+  marks[rcsliderOptions.max] = dollarIcon
+    ? dollarIcon + currencyConverter(rcsliderOptions.max)
+    : currencyConverter(rcsliderOptions.max)
 
   const defaultValue = alldata[data.postID]?.answer as number
   const rcOption = rcsliderOptions
@@ -42,12 +48,7 @@ const ScreenWithSpeedometer = ({
   const handleSliderChange = (value: number | number[]) => {
     setSliderValue(value)
   }
-  const getrole: any = Object.values(alldata).filter(
-    (value: any) =>
-      value?.answer_type === 'cRole' || value?.answer_type === 'myManager',
-  )
-  const mystring = getrole?.[0]?.answer
-  const getTitle = mystring?.match(/\((.*?)\)/)
+
   React.useEffect(() => {
     const qutParam = {
       question_id: data?.postID || 5,
@@ -65,18 +66,17 @@ const ScreenWithSpeedometer = ({
   }, [])
 
   const handleAfterChange = (value: any) => {
-    const getUser = getUserType('user')
     const reqBodyForExecSalaryComp = {
       industry: industryName,
       revenue: revenue,
-      designation: getUser !== 'CEO' ? getTitle?.[1] : getUser,
+      designation: getUserType('user'),
       salary: value,
     }
 
     const reqBodyForAnnualStockComp = {
       industry: industryName,
       revenue: revenue,
-      designation: getUser !== 'CEO' ? getTitle?.[1] : getUser,
+      designation: getUserType('user'),
       AnnualStockGrandVal: value,
     }
 
@@ -115,6 +115,7 @@ const ScreenWithSpeedometer = ({
             unit={rcOption.unit_for_min + 's'}
             format={'dollars'}
             marksValue={marks}
+            dollarIcon={dollarIcon}
           />
 
           {/* <div className="d-flex justify-content-between mt-1">
