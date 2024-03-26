@@ -92,7 +92,7 @@ const ScreenWithSpeedometer = ({
     } else if (answerType === 'annualvalueofstock') {
       getAnnualStockGrantComparisonData(reqBodyForAnnualStockComp)
         .then((res: any) => {
-          setSliderData(res?.data as number)
+          setSliderData(res?.data)
         })
         .catch((error: any) => {
           console.log('error', error)
