@@ -17,7 +17,7 @@ import {
 import { calculatePercentages, useWindowSize } from '../../../Common/Methods'
 import Link from 'next/link'
 import ChartIcon from '../Svg/chartIcon'
-import { useRouter } from 'next/router'
+// import { useRouter } from 'next/router'
 
 const PayContent = ({ dataset }: any) => {
   const [activeTab, setActiveTab] = useState(0)
@@ -25,7 +25,7 @@ const PayContent = ({ dataset }: any) => {
   const [pvIndex, setPvindex] = useState(0)
   const [pmIndex, setPmindex] = useState(0)
 
-  const router = useRouter()
+  // const router = useRouter()
 
   const { width } = useWindowSize()
 
