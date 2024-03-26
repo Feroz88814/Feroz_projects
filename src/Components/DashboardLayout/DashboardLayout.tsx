@@ -3,7 +3,7 @@ import React, { ReactNode, useEffect, useState } from 'react'
 import styles from '../../Components/DashboardLayout/dashboardLayout.module.scss'
 import SideNavigation from './SideNavigation'
 import NavbarCustom from './navbarCustom'
-import { useRemoveBodyBorder } from '../Common/Methods'
+import { useRemoveBodyBorder, useWindowSize } from '../Common/Methods'
 import dashboardIcon from '../../../public/images/svg/dashboard/dashboard.svg'
 import insightsIcon from '../../../public/images/svg/dashboard/insights.svg'
 import newsIcon from '../../../public/images/svg/dashboard/news.svg'
@@ -22,16 +22,23 @@ export interface NavbarCustomProps {
   profileimg?: any
 }
 
-const dashboardPages = [
-  { icon: dashboardIcon, name: 'Dashboard', slug: 'dashboard' },
-  { icon: insightsIcon, name: 'Insights', slug: 'insights' },
-  { icon: newsIcon, name: 'News', slug: 'news' },
-  { icon: portfolioIcon, name: 'Portfolio', slug: 'portfolio' },
-  { icon: jobsIcon, name: 'Jobs', slug: 'jobs' },
-  { icon: accounts, name: 'My Account', slug: 'account' },
-]
 
 const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
+
+  const { width } = useWindowSize();
+
+  const desktopWidthThreshold = 768;
+  const isDesktop = width >= desktopWidthThreshold;
+
+
+  const dashboardPages = [
+    { icon: dashboardIcon, name: 'Dashboard', slug: 'dashboard' },
+    { icon: insightsIcon, name: 'Insights', slug: 'insights' },
+    { icon: newsIcon, name: 'News', slug: 'news' },
+    { icon: portfolioIcon, name: 'Portfolio', slug: 'portfolio' },
+    { icon: jobsIcon, name: 'Jobs', slug: 'jobs' },
+    { icon: accounts, name: 'My Account', slug: 'account' },
+  ]
   useRemoveBodyBorder()
   const [user, setUser] = useState<any>(null)
   const authorName =
@@ -56,7 +63,8 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
   return (
     <div className={styles.act_dashboardwraper}>
       <NavbarCustom {...navbarCustomProps} />
-      <SideNavigation pages={dashboardPages} module="executive-dashboard" />
+      <SideNavigation pages={isDesktop ? dashboardPages : dashboardPages.filter(page => page.slug !== 'insights') }
+        module="executive-dashboard" />
       <div className={`${styles.act_dashboard_contentpage} act-sideexpand`}>
         {children}
       </div>

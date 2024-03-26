@@ -1,0 +1,45 @@
+@import '../../../../styles/0-base/functions';
+@import '../../../../styles/utilities/text';
+
+$border-radius50: 50%;
+
+.act-circles-group {
+    position: absolute;
+    top: 49%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.act-circle {
+    border-radius: $border-radius50;
+    &-lg {
+        height: rem(146px);
+        width: rem(146px);
+        border-radius: $border-radius50;
+        border: 1px solid #DEE3FB;
+        @include respond(small) {
+            height: rem(188px);
+            width: rem(188px);
+        }
+    }
+}
+
+.act-plain-circle {
+    height: rem(78px);
+    width: rem(78px);
+    background: var(--white);
+    box-shadow: 0 4px 40px 0 rgba(0, 0, 0, 0.1);
+    @include respond(small) {
+        height: rem(118px);
+        width: rem(118px);
+    }
+}
+
+.act-dotted-circle {
+    @extend .act-circles-group;
+    @include respond(mobile) {
+        svg {
+            height: 100px;
+        }
+    }
+}

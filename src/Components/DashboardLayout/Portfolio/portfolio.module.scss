@@ -5,25 +5,41 @@ $gap-inline: 25px;
 .act-portfolio-container {
   display: grid;
   gap: $gap-inline;
-  padding-inline: 2.5rem;
-  padding-block: 2.5rem;
+  padding-inline: 1.2rem;
+  padding-block: 1.2rem;
+  @include respond(small) {
+    padding-inline: 2.5rem;
+    padding-block: 2.5rem;
+  }
 }
 
 .act-panelheading {
-  font-size: rem(28px);
+  font-size: rem(24px);
   line-height: 140%;
+  @include respond(small) {
+    font-size: rem(28px);
+  }
 }
 
 .act-grid2 {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
   gap: $gap-inline;
+  @include respond(small) {
+    grid-template-columns: repeat(2, 1fr);
+
+  }
 }
 
 .act-panelhead-row {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
+  @include respond(mobile) {
+    align-items: center;
+    h3 {
+      width: 204px;
+    }
+  }
 }
 
 .act-experience {
@@ -35,16 +51,33 @@ $gap-inline: 25px;
   }
 }
 
+.act-companyexp {
+  @include respond(mobile) {
+    font-size: rem(14px);
+    line-height: 19.6px;
+  }
+}
+
 // Exprience info
 
 .act-companies-list {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  column-gap: 100px;
-  row-gap: 40px;
+  @include respond(mobile) {
+    column-gap: 10px;
+    row-gap: 20px;
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+  @include respond(small) {
+    column-gap: 100px;
+    row-gap: 40px;
+    grid-template-columns: repeat(2, 1fr);
+  }
   &__item {
     position: relative;
-    padding-left: 1.2rem !important;
+    padding-left: .8rem !important;
+    @include respond(small) {
+      padding-left: 1.2rem !important;
+    }
     span {
         display: block;
         color: var(--gray-500);
@@ -54,10 +87,30 @@ $gap-inline: 25px;
 }
 
 .act-gradient-circle {
-    height: rem(12px);
-    width: rem(12px);
+    height: rem(8px);
+    width: rem(8px);
     border-radius: 50%;
     position: absolute;
     top: 6px;
     left: 0;
+    @include respond(small) {
+      height: rem(12px);
+       width: rem(12px);
+    }
+}
+
+// 
+
+.act-listmax {
+  width: 550px;
+  max-width: 100%;
+  margin: 0 auto !important;
+}
+
+// Mobile 
+
+.act-pieyear {
+  @include respond(mobile) {
+      font-size: 14px !important;
+  }
 }

@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+// import { Link } from 'react-router-dom';
 import CustomTabs from '../../Common/customTabs'
 // import CustomCard from '../../../Common/Cards';
 import styles from './tabsdashboard.module.scss'
@@ -14,12 +15,17 @@ import {
   getPVIndex,
 } from '../../../../pages/api/onboardingSec'
 import { calculatePercentages, useWindowSize } from '../../../Common/Methods'
+import Link from 'next/link'
+import ChartIcon from '../Svg/chartIcon'
+import { useRouter } from 'next/router'
 
 const PayContent = ({ dataset }: any) => {
   const [activeTab, setActiveTab] = useState(0)
   const [maIndex, setMaindex] = useState(0)
   const [pvIndex, setPvindex] = useState(0)
   const [pmIndex, setPmindex] = useState(0)
+
+  const router = useRouter()
 
   const { width } = useWindowSize()
 
@@ -156,7 +162,13 @@ const PayContent = ({ dataset }: any) => {
 
   return (
     <div className={`${styles['act-tabs-grid']}`}>
-      <CustomTabs tabsData={tabsData} onTabSelect={handleTabSelect} />
+      <div>
+        <CustomTabs tabsData={tabsData} onTabSelect={handleTabSelect} />
+        <Link className={`${styles['act-moressights-link']} act-btn act-btn-primary mt-md-4 w-100`}  href="/executive-dashboard/insights">
+           More Insights
+           <ChartIcon color="#fff" />
+        </Link>
+      </div>
       {/* tabs cntent */}
       {/* <div className={`${styles['act-cardtab-content']} act-border-rec`}>
         {TabContentComponent && <TabContentComponent />}

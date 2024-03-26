@@ -1,0 +1,53 @@
+@import "../../../../../styles/0-base/functions";
+@import "../../../../../styles/utilities/text";
+
+.semicircle {
+	position:relative;
+	margin: 0 auto;
+	text-align:center;
+	display: flex;
+	justify-content:center;
+	align-items:center;
+	
+	svg {
+		height: 100%;
+		max-width: 368px;
+		width: 100%;
+		display:block;
+	}
+}
+
+// mobile 
+
+.act-piesemi {
+	@include respond(mobile) {
+		height: 100% !important;
+		width: 100% !important;
+	}
+}
+
+// Pie main content
+
+.act-piedisplay-txt {
+	position: absolute;
+	bottom: 20px;
+	left: 50%;
+    transform: translateX(-50%);
+	@include respond(small) {
+		bottom: 50%;
+		padding-top: 110px;
+		transform: translate(-50%, 50%);
+	}
+	&__number {
+		font-size: 18px;
+		line-height: 26px;
+		@include respond(small) {
+			font-size: 28px;
+			line-height: 40px;
+		}
+	}
+
+	p {
+		letter-spacing: -1px;
+	}
+}

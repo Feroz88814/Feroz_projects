@@ -1,29 +1,25 @@
-import React from 'react'
-import HeadingComponent from '../Common/Title'
-import styles from './portfolio.module.scss'
-import Pie from './Svg'
+import React from 'react';
+import HeadingComponent from '../Common/Title';
+import styles from './portfolio.module.scss';
+import Pie from './Svg'; // Ensure that the correct import path is used for the Pie component
 
-const WorkExperience = ({ experience, companiesData }: any) => {
+interface GradientColor {
+  colorPair: [string, string];
+}
+
+const WorkExperience = ({ companiesData }: any) => {
   const totalExperience = Array.isArray(companiesData)
     ? companiesData.reduce((total: any, company: any) => total + company.experience, 0)
     : 0;
 
-  const gradientColors = [
-    ['#112C60', '#06132C'],
-    ['#7192F1', '#4065CE'],
-    ['#214B9C', '#214B9C'],
-    ['#DEE3FB', '#C2CCFF'],
-  ]
+  const gradientColors: GradientColor[] = [
+    { colorPair: ['#214B9C', '#15387D'] },
+    { colorPair: ['#214B9C', '#214B9C'] },
+    { colorPair: ['#7192F1', '#4065CE'] },
+    { colorPair: ['#DEE3FB', '#C2CCFF'] },
+    // { colorPair: ['#80B3FA', '#80B3FA'] },
+  ];
 
-  const calculateGradientColor = (experience: number): string[] => {
-    if (experience < 3) {
-      return gradientColors[0];
-    } else {
-      const index = (experience - 3) % (gradientColors.length - 1) + 1;
-      return gradientColors[index];
-    }
-  };
-  
   return (
     <div className="act-border-rec act-border-rec--space">
       <div className={styles['act-panelhead-row']}>
@@ -32,30 +28,28 @@ const WorkExperience = ({ experience, companiesData }: any) => {
           <b>{totalExperience} Yrs</b>
         </span>
       </div>
-      <div className="mt-md-5">
-        <Pie
-          experience={experience}
-          companiesData={companiesData}
-          gradientColors={gradientColors}
-        />
-         <ul className={styles['act-companies-list']}>
-            {companiesData.map((company: any, index: number) => (
-              <li className={styles['act-companies-list__item']} key={index}>
-            <div
+      <div className="my-md-1">
+        {/* Render the Pie component with companiesData and gradientColors */}
+        <Pie companiesData={companiesData} gradientColors={gradientColors} />
+        <ul className={`${styles['act-companies-list']} pt-3`}>
+          {companiesData.map((company: any, index: number) => (
+            <li className={styles['act-companies-list__item']} key={index}>
+              {/* Render company details */}
+              <div
                 className={styles['act-gradient-circle']}
                 style={{
-                  background: `linear-gradient(to right, ${calculateGradientColor(company.experience).join(', ')})`
+                  background: `linear-gradient(to right, ${gradientColors[index].colorPair.join(', ')})`,
                 }}
               ></div>
-                <span className='fw-semibold fs-20 txt-blue-70'>{company.name} - {company.experience} years</span>
-                <span className='fs-12'>{company.companyType}</span>
-                <span className='fs-12'>{company.location}</span>
-              </li>
-            ))}
+              <span className={`${styles['act-pieyear']} fw-semibold fs-20 txt-blue-70`}>{company.name} - {company.experience} years</span>
+              <span className="fs-12">{company.companyType}</span>
+              <span className="fs-12">{company.location}</span>
+            </li>
+          ))}
         </ul>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default WorkExperience
+export default WorkExperience;
