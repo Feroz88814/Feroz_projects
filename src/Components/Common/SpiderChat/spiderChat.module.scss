@@ -1,0 +1,50 @@
+@import '../../../styles/0-base/functions';
+@import '../../../styles/utilities/text';
+
+
+.web_chart {
+    position: relative;
+    width: fit-content;
+    min-height: 275px;
+    display: block;
+    margin: 0 auto;
+    
+    &_web {
+      width: 327px; /* Adjusted width for larger spider chart */
+      height: 327px; /* Adjusted height for larger spider chart */
+    }
+  
+    &_option {
+      position: absolute;
+      right: 0;
+      width: auto; /* Allow text to expand based on content */
+      font-size: 10px;
+      text-align: center;
+      
+      @media (min-width: 768px) {
+        font-size: 11px;
+      }
+    }
+  
+    &_center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%); /* Corrected translation syntax */
+    }
+  
+    &_pointer {
+      position: absolute;
+      top: 50%;
+      left: 1%;
+      transform-origin: center right;
+      transform: translateY(-1%);
+      width: 110px;
+      
+      @media (min-width: 768px) {
+        width: 138px;
+      }
+    }
+  }
+  
+  

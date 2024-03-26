@@ -47,7 +47,7 @@ const companyData: companyDataItem[] = [
 
 export const CompanyCards = () => {
   return (
-    <ul className={`${styles['act-recbox-list']} pt-4`}>
+    <ul className={`${styles['act-recbox-list']} pt-3 pt-md-4`}>
       {companyData.map((item, index) => (
         <li key={index} className={styles['act-recbox-list__item']}>
           <div className={`${styles['act-recbox']} ${(item.className as string) && styles[item.className as string]}`}>

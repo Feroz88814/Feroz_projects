@@ -10,18 +10,23 @@ import styles from './portfolio.module.scss'
 const Portfolio = () => {
  console.log('Rendering Insights')
 
- const companiesData12 = [
-  { name: 'CityBase', companyType: 'Fintech', location: 'Buffalo, New York', experience: 0 },
-  { name: 'Tesla', companyType: 'Consulting', location: 'Buffalo, New York', experience:  1},
-  { name: 'Accenture', companyType: 'Auto Manufacture', location: 'Buffalo, New York', experience: 3},
-  { name: 'IBM', companyType: 'Technology', location: 'Buffalo, New York', experience: 2 },
+ const totalExprienceData = [
+  { name: 'CityBase', companyType: 'Fintech, 2021-present', location: 'Buffalo, New York', experience: 1},
+  { name: 'Tesla', companyType: 'Consulting,2021-present', location: 'Buffalo, New York', experience:  3},
+  { name: 'Accenture', companyType: 'Auto Manufacture', location: 'Buffalo, New York', experience: 2},
+  { name: 'IBM', companyType: 'Technology,2021-present', location: 'Buffalo, New York', experience: 1},
+  { name: 'IBM', companyType: 'Technology,2021-present', location: 'Buffalo, New York', experience: 1},
+  { name: 'IBM', companyType: 'Technology,2021-present', location: 'Buffalo, New York', experience: 1},
+  { name: 'IBM', companyType: 'Technology,2021-present', location: 'Buffalo, New York', experience: 1},
+  { name: 'IBM', companyType: 'Technology,2021-present', location: 'Buffalo, New York', experience: 1},
 ];
 
-const companiesData = [
-  { name: 'CityBase', companyType: 'Fintech', location: 'Buffalo, New York', experience: 0 },
-  { name: 'Tesla', companyType: 'Consulting', location: 'Buffalo, New York', experience:  5},
+const workExprienceData = [
+  { name: 'CityBase', companyType: 'Fintech', location: 'Buffalo, New York', experience: 2 },
+  { name: 'Tesla', companyType: 'Consulting', location: 'Buffalo, New York', experience:  2},
   { name: 'Accenture', companyType: 'Auto Manufacture', location: 'Buffalo, New York', experience: 3},
   { name: 'IBM', companyType: 'Technology', location: 'Buffalo, New York', experience: 2 },
+  // { name: 'IBM', companyType: 'Technology', location: 'Buffalo, New York', experience: 1 },
 ];
 
   return (
@@ -30,10 +35,10 @@ const companiesData = [
         <div className="act-bgasgray">
           <div className={`${styles['act-portfolio-container']}`}>
             <AuthorPanel />
-            <TotalExprience companiesData12={companiesData12}   />
+            <TotalExprience companiesData12={totalExprienceData}   />
             <CompanySize />
             <div className={styles['act-grid2']}>
-              <WorkExprience companiesData={companiesData}  />
+              <WorkExprience companiesData={workExprienceData}  />
               <Achievements />
             </div>
           </div>

@@ -16,9 +16,12 @@
   padding: 1.2rem 1rem;
   background: var(--white);
 
-  &--space {
-    padding: 2.4rem 2.5rem;
-  }
+    &--space {
+        padding: 1.4rem 1.2rem;
+        @include respond(small) {
+            padding: 2.4rem 2.5rem;
+        }
+    }
 }
 
 .no-border-mobile {
