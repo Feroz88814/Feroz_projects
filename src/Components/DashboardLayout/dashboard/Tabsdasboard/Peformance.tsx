@@ -24,14 +24,14 @@ const PeformanceContent = ({ dataset }: any) => {
     (value: any) => value?.answer_type === 'revenueGrowth',
   )
   const revenueValue =
-    revenue_growth.length > 0 ? revenue_growth[0]?.answer + '%' : '-'
+    revenue_growth.length > 0 ? Math.round(revenue_growth[0]?.answer) + '%' : '-'
 
   const getvalueGrowth: any = Object.values(dataset).filter(
     (value: any) => value?.answer_type === 'tsrGrowth',
   )
 
   const valueGrowth =
-    getvalueGrowth.length > 0 ? getvalueGrowth[0]?.answer + '%' : ''
+    getvalueGrowth.length > 0 ? Math.round(getvalueGrowth[0]?.answer) + '%' : ''
 
   const getIndustry: any = Object.values(dataset).filter(
     (value: any) =>
@@ -72,7 +72,7 @@ const PeformanceContent = ({ dataset }: any) => {
     (value: any) => value?.answer_type === 'grossMargin',
   )
   const profit_growth = marGrow?.Yours
-    ? marGrow?.Yours + '%'
+    ? Math.round(marGrow?.Yours) + '%'
     : '-'
 
   const tabsData = [
