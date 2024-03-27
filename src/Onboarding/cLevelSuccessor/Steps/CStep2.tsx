@@ -27,10 +27,10 @@ const CStep2 = (props: any) => {
   const [industry, setIndustry] = React.useState<any>()
   React.useEffect(() => {
     const qutParam = {
-      question_id: data?.postID || 1,
+      question_id: data?.postID + '01' || 1,
       answer_type: 'myRole',
       answer: industry?.[0]?.value,
-      key_attribute: data?.keyAttr,
+      key_attribute: data?.keyAttr + 'es',
       sec_data: '',
     }
     handleChangeQut(qutParam)
