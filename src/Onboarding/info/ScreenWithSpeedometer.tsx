@@ -4,11 +4,13 @@ import SpeedoMeter from '../../Components/Common/SpeedMeter'
 import styles from '../Common/Onboarding.module.scss'
 import RangeSlider from '../../Components/Common/rangeInput'
 import {
+  calculatePercentages,
   convertToNumber,
   currencyConverter,
 } from '../../Components/Common/Methods'
 import {
   getAnnualStockGrantComparisonData,
+  getExecutiveBonusComparisonData,
   getExecutiveSalaryComparisonData,
 } from '../../pages/api/onboardingSec'
 import { getUserType } from '../../pages/api/onboarding'
@@ -60,12 +62,35 @@ const ScreenWithSpeedometer = ({
     handleChangeQut && handleChangeQut(qutParam)
   }, [sliderValue])
   const [silderData, setSliderData] = useState<any>()
+  const [annualCash, setAnnualCash] = React.useState<any>()
 
   useEffect(() => {
     handleAfterChange(sliderValue)
   }, [])
 
+  React.useEffect(() => {
+    if (answerType === 'targetBonus') {
+      const test: any = Object.values(alldata).filter((itm: any) => {
+        if (itm.answer_type === 'annualbasesalary') {
+          return itm
+        }
+      })
+      const cashBonus = calculatePercentages(test[0]?.answer, sliderValue)
+      setAnnualCash(cashBonus)
+    }
+  }, [sliderValue])
+
+  const getrole: any = Object.values(alldata).filter(
+    (value: any) =>
+      value?.answer_type === 'cRole' || value?.answer_type === 'myManager',
+  )
+  const mystring = getrole?.[0]?.answer
+  const getTitle = mystring?.match(/\((.*?)\)/)
+
   const handleAfterChange = (value: any) => {
+
+    const getUser = getUserType('user')
+
     const reqBodyForExecSalaryComp = {
       industry: industryName,
       revenue: revenue,
@@ -78,6 +103,13 @@ const ScreenWithSpeedometer = ({
       revenue: revenue,
       designation: getUserType('user'),
       AnnualStockGrandVal: value,
+    }
+
+    const reqBodyForExecBonusComp = {
+      industry: industryName,
+      revenue: revenue,
+      designation: getUser != 'CEO' ?  getUser : getTitle?.[1],
+      CashBonusVal: parseInt(annualCash) || 0, // need to relook
     }
 
     if (answerType === 'annualbasesalary') {
@@ -98,10 +130,27 @@ const ScreenWithSpeedometer = ({
           console.log('error', error)
           setSliderData(null)
         })
+    } else if (answerType === 'targetBonus') {
+
+      const reqBody = {
+        ...reqBodyForExecBonusComp,
+        CashBonusVal: value,
+      }
+      
+      getExecutiveBonusComparisonData(reqBody)
+        .then((res: any) => {
+          if (res === null) {
+            setSliderData(0)
+            return
+          }
+          setSliderData(res?.data as number)
+        })
+        .catch((error: any) => {
+          console.log('error', error)
+          setSliderData(null)
+        })
     }
   }
-
-  // console.log("silderData" , silderData)
 
   return (
     <div className={`${styles.act_stepsgrid} `}>

@@ -5,9 +5,11 @@ import am4themes_animated from '@amcharts/amcharts4/themes/animated'
 
 am4core.useTheme(am4themes_animated)
 
-function BarChart({ containerId, value, min, max, units }: any) {
+function BarChart({ containerId, value, min, max, units , errorLabel }: any) {
   const unitsvalue = units === undefined ? '' : units
   const chartRef = useRef<any>(null)
+
+  console.log("errorLabel" , errorLabel)
 
   useEffect(() => {
     let chart = am4core.create(containerId, am4charts.XYChart)
@@ -120,10 +122,11 @@ function BarChart({ containerId, value, min, max, units }: any) {
     range.label.margin(0, 10, 0, 0)
     chartRef.current = chart
 
-    if (value?.Yours === 0 || value?.Yours === undefined) {
+    if (errorLabel && (value?.Yours === 0 || value?.Yours === undefined)) {
       const noDataMessagecontainer = chart.chartContainer.createChild(
         am4core.Container,
       )
+
       noDataMessagecontainer.align = 'center'
       noDataMessagecontainer.isMeasured = false
       noDataMessagecontainer.x = am4core.percent(62)
@@ -143,7 +146,7 @@ function BarChart({ containerId, value, min, max, units }: any) {
     return () => {
       chart.dispose()
     }
-  }, [containerId, value, min, max])
+  }, [containerId, value, min, max, errorLabel])
 
   useEffect(() => {
     if (chartRef.current) {

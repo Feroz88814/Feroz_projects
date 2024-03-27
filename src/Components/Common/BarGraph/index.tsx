@@ -3,7 +3,7 @@ import styles from '.././../../Components/Common/SpeedMeter/chart.module.scss'
 import dynamic from 'next/dynamic'
 const BarChart = dynamic(() => import('./BarChart'), { ssr: false })
 
-const BarGraph = ({ value, min, max, heading, units }: any) => {
+const BarGraph = ({ value, min, max, heading, units , errorLabel }: any) => {
   return (
     <div className={styles.act_chartBox}>
       <div className={`${styles.act_chartBox__inner} text-center`}>
@@ -15,6 +15,7 @@ const BarGraph = ({ value, min, max, heading, units }: any) => {
             min={min}
             max={max}
             units={units}
+            errorLabel={errorLabel}
           />
           <p className={styles.act_chartBox__txt}>
             Based on data of public companies
