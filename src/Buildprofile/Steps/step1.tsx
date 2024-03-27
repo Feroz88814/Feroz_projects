@@ -58,11 +58,10 @@ const Step1 = ({ data, handleSelectedvalues, alldata }: any) => {
             {rcsliderOptions.map((option: any) => (
               <label
                 key={option.label}
-                className={`${styles.act_selectionlabel} act-radiolabel ${
-                  selectedOption === option.label
-                    ? 'act-selectionlabel-checked'
-                    : ''
-                }`}
+                className={`${styles.act_selectionlabel} act-radiolabel ${selectedOption === option.label
+                  ? 'act-selectionlabel-checked'
+                  : ''
+                  }`}
               >
                 <input
                   type="radio"
@@ -78,7 +77,7 @@ const Step1 = ({ data, handleSelectedvalues, alldata }: any) => {
               </label>
             ))}
           </div>
-          <div className="orm-floating form-group act-bgtransparent my-3 me-xl-5 pe-xl-5 col-md-10">
+          <div className="form-floating form-group act-bgtransparent mt-5 mb-3 me-xl-5 pe-xl-5 col-md-10">
             <RangeSlider
               min={parseInt(selectedRange.min)}
               max={
