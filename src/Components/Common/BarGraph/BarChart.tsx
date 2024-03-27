@@ -15,7 +15,7 @@ function BarChart({ containerId, value, min, max, units }: any) {
     chart.data = [
       {
         category: 'Median',
-        value: value?.Yours > 0 ? 50 : 0,
+        value: value?.median ? value?.median : 0,
       },
       {
         category: 'Yours',
@@ -23,10 +23,12 @@ function BarChart({ containerId, value, min, max, units }: any) {
       },
       {
         category: '90th',
-        value: value?.Yours > 0 ? 90 : 0,
+        value: value?.["90th_Percentile"] ? value?.["90th_Percentile"] : 0,
         // value: parseInt(max) - 10,
       },
     ]
+
+    console.log("value" , value)
 
     let categoryAxis = chart.xAxes.push(new am4charts.CategoryAxis())
     categoryAxis.dataFields.category = 'category'
