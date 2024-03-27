@@ -21,6 +21,7 @@ const Content2 = ({ chartData }: any) => {
   }
   const gaugeChart = parseInt(chartData?.Yours || 0)
   const barChart = chartData
+  console.log('anill', barChart)
   return (
     <div>
       <div className={`${styles['act-flex-inline']} mb-md-4`}>
