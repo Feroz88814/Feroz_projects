@@ -35,8 +35,8 @@ const DmbChart: React.FC<DmbChartProps> = ({ companiesData, gradientColors, cx =
 
     const scaleFactor = window.devicePixelRatio;
 
-    canvas.width = isDesktop ? radius * 6 * scaleFactor : radius * 6 * scaleFactor;
-    canvas.height = isDesktop ? radius * 6 * scaleFactor : radius * 6 * scaleFactor;
+    canvas.width = radius * 6 * scaleFactor;
+    canvas.height = radius * 6 * scaleFactor;
 
     ctx.scale(scaleFactor, scaleFactor);
 
