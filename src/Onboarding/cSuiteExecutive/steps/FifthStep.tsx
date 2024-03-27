@@ -26,12 +26,15 @@ const Step4 = ({ data, handleChangeQut, alldata }: any) => {
       sec_data: Number(sliderValue),
     }
     handleChangeQut(qutParam)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sliderValue])
 
   const [silderData, setSliderData] = useState()
   const handleAfterChange = () => {
     setSliderData(sliderValue)
   }
+
+  console.log(rcOption.unit_for_min, "hello")
 
   return (
     <div className={`${styles.act_stepsgrid} `}>
@@ -44,15 +47,16 @@ const Step4 = ({ data, handleChangeQut, alldata }: any) => {
             value={sliderValue}
             onChange={handleSliderChange}
             onChangeComplete={handleAfterChange}
-            unit={rcOption.unit_for_min + 's'}
+            unit={sliderValue > 1 ? rcOption.unit_for_min + 's' : rcOption.unit_for_min }
           />
+    
 
           <div className="d-flex justify-content-between mt-1">
-            <span>
+              <span>
               {rcOption.min} {rcOption.unit_for_min}{' '}
             </span>
             <span>
-              {rcOption.max} {rcOption.unit_for_max}s
+              {rcOption.max} {parseInt(rcOption.max) > 2 ? rcOption.unit_for_max + 's' : rcOption.unit_for_max}
             </span>
           </div>
           <p

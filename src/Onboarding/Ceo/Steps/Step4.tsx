@@ -27,7 +27,9 @@ const Step4 = ({ data, handleChangeQut, alldata, answerType }: any) => {
       sec_data: 0,
     }
     handleChangeQut && handleChangeQut(qutParam)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sliderValue])
+  
   const [silderData, setSliderData] = useState()
   const handleAfterChange = () => {
     setSliderData(sliderValue)
@@ -44,7 +46,8 @@ const Step4 = ({ data, handleChangeQut, alldata, answerType }: any) => {
             value={sliderValue}
             onChange={handleSliderChange}
             onChangeComplete={handleAfterChange}
-            unit={rcOption.unit_for_min + 's'}
+            // unit={rcOption.unit_for_min + 's'}
+            unit={sliderValue > 1 ? rcOption.unit_for_min + 's' : rcOption.unit_for_min }
           />
 
           <div className="d-flex justify-content-between mt-1">
@@ -52,7 +55,7 @@ const Step4 = ({ data, handleChangeQut, alldata, answerType }: any) => {
               {rcOption.min} {rcOption.unit_for_min}{' '}
             </span>
             <span>
-              {rcOption.max} {rcOption.unit_for_max}
+              {rcOption.max} {rcOption.unit_for_max}s
             </span>
           </div>
           <p

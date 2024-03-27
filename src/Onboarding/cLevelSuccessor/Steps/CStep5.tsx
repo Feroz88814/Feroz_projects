@@ -43,7 +43,8 @@ const CStep5 = ({ data, handleChangeQut, alldata }: any) => {
             value={sliderValue}
             onChange={handleSliderChange}
             onChangeComplete={handleAfterChange}
-            unit={rcOption.unit_for_min + 's'}
+            // unit={rcOption.unit_for_min + 's'}
+            unit={sliderValue > 1 ? rcOption.unit_for_min + 's' : rcOption.unit_for_min }
           />
 
           <div className="d-flex justify-content-between mt-1">
@@ -51,7 +52,7 @@ const CStep5 = ({ data, handleChangeQut, alldata }: any) => {
               {rcOption.min} {rcOption.unit_for_min}{' '}
             </span>
             <span>
-              {rcOption.max} {rcOption.unit_for_max}
+              {rcOption.max} {rcOption.unit_for_max}s
             </span>
           </div>
           <p

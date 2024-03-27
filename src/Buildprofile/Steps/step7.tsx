@@ -36,15 +36,17 @@ const Step7 = ({ data, handleSelectedvalues }: any) => {
               min={parseInt(selectedRange.min)}
               max={parseInt(selectedRange.max)}
               value={sliderValue}
+              dollarIcon="$"
+              format={'dollars'}
               onChange={handleSliderChange}
               unit={selectedRange.unit_for_min}
             />
             <div className="d-flex justify-content-between mt-1">
               <span>
-                {selectedRange.min} {selectedRange.unit_for_min}{' '}
+                {'$' + selectedRange.min} {selectedRange.unit_for_min}{' '}
               </span>
               <span>
-                {selectedRange.max} {selectedRange.unit_for_max}
+                {'$' + selectedRange.max} {selectedRange.unit_for_max}
               </span>
             </div>
             <p

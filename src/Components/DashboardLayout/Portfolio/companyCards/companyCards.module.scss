@@ -22,7 +22,7 @@ $opacity: .2;
         gap: 15px;
         @include respond(small) {
             gap: 25px;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
         }
         // &__item {
 
@@ -35,6 +35,9 @@ $opacity: .2;
         border-radius: var(--bs-brrd-12);
         padding-inline: 1rem;
         padding-block: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
     }
 
     &-squre {
@@ -83,4 +86,10 @@ $opacity: .2;
     &__des {
         color: var(--gray-500);
     }
+}
+
+//  link
+
+.act-linkedit {
+    cursor: pointer;
 }

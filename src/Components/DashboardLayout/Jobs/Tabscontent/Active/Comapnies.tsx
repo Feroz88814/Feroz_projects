@@ -4,8 +4,10 @@ import CompanyCard from '../../jobCard'
 import teslaIcon from '../../../../../../public/images/dashboard/Jobs/tesla.png'
 import CustomModal from '../../../../Common/modal'
 import Accepted from '../../modalPopups/Accepted'
+import CateogrieSteps from '../../cateogrieSteps'
+// import CateogrieSteps from '../../cateogrieSteps'
 // import ProgressBar from '../../../../../Onboarding/Common/ProgressBar'
-import CustomProgressBar from '../../../../../Onboarding/Common/ProgressBar/CustomProgressBar'
+// import CustomProgressBar from '../../../../../Onboarding/Common/ProgressBar/CustomProgressBar'
 // import { useRouter } from 'next/router'
 // import Feedback from '../../Feedback'
 
@@ -20,7 +22,7 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
   )
   const[withdrawn, setWithdrawn] = useState("Withdraw Connection")
   const [modalIsOpen, setModalIsOpen] = useState(false)
-  const [currentStep, setCurrentStep] = useState(data[0].step)
+  // const [currentStep, setCurrentStep] = useState(data[0].step)
   // const router = useRouter()
 
   const generateListHtml = (param: any, heading: any) => {
@@ -69,7 +71,7 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
   //   setCurrentStep(currentStep + 1)
   // }
 
-  console.log('data', data[0].jobstatus , withdrawn , setCurrentStep)
+  // console.log('data', data[0].jobstatus , withdrawn , setCurrentStep)
 
   return (
     <div>
@@ -163,7 +165,8 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
 
         {/* Body */}
         <div className={styles['act-cardlg__body']}>
-        <CustomProgressBar totalSteps={5} currentStep={currentStep} />
+        {/* <CustomProgressBar totalSteps={5} currentStep={currentStep} /> */}
+          <CateogrieSteps totalSteps={5} currentStep={2} categorySteps={1} />
           <div
             dangerouslySetInnerHTML={{
               __html: `${generateListHtml(data[0].listItems, data[0].heading)}`,

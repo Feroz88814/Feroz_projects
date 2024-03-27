@@ -137,7 +137,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
   }, [])
 
   const [percentShare, setPercentShare] = useState<any>(null)
-  console.log('raj', percentShare)
+  console.log('raj', currentStep)
   const handleNextStep = () => {
     if (percentShare) {
       const num: any = Object.values(percentShare[0]).reduce(
@@ -560,12 +560,12 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
               />
             </Step>
             <Step stepNumber={20 - 1} currentStep={currentStep}>
-              <ScreenWithBarGraph
+              <ScreenWithSpeedometer
                 data={data[19 - 1]}
                 chartHeading="Target Bonus %"
-                setIsVideoSmall={setIsVideoSmall}
                 handleChangeQut={handleChangeQut}
                 answerType="targetBonus"
+                dollarIcon="$"
                 alldata={alldata}
                 industryName={
                   industry?.data?.answer || industry?.data[0]?.answer

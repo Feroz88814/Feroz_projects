@@ -4,16 +4,11 @@ import RangeSliderComponent from '../Common/RangeSliderComponent'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import BarGraph from '../../Components/Common/BarGraph'
 import {
-  calculatePercentages,
-  currencyConverter,
-} from '../../Components/Common/Methods'
-import {
   getEPSGrowthData,
-  getExecutiveBonusComparisonData,
   getGrossMarginValue,
   getRevenueGrowthData,
 } from '../../pages/api/onboardingSec'
-import { getUserType } from '../../pages/api/onboarding'
+
 
 const ScreenWithBarGraph = ({
   data,
@@ -23,7 +18,6 @@ const ScreenWithBarGraph = ({
   answerType,
   alldata,
   industryName,
-  revenue,
 }: any) => {
   const rcsliderOptions = data?.onboardingOption || []
   const rcOption = rcsliderOptions[0]
@@ -33,21 +27,13 @@ const ScreenWithBarGraph = ({
   const [sliderValue, setSliderValue] = React.useState<any>(
     defaultValue || rcOption?.min,
   )
-  const [annualCash, setAnnualCash] = React.useState<any>()
-  React.useEffect(() => {
-    if (answerType === 'targetBonus') {
-      const test: any = Object.values(alldata).filter((itm: any) => {
-        if (itm.answer_type === 'annualbasesalary') {
-          return itm
-        }
-      })
-      const cashBonus = calculatePercentages(test[0]?.answer, sliderValue)
-      setAnnualCash(cashBonus)
-    }
-  }, [sliderValue])
+  // const [annualCash, setAnnualCash] = React.useState<any>()
+  const [errorLabel, setErrorLabel] = React.useState(false)
+
 
   const handleSliderChange = (value: number | number[]) => {
     setSliderValue(value)
+    setErrorLabel(true)
   }
 
   React.useEffect(() => {
@@ -70,15 +56,15 @@ const ScreenWithBarGraph = ({
     handleAfterChange(sliderValue)
   }, [])
 
-  const getrole: any = Object.values(alldata).filter(
-    (value: any) =>
-      value?.answer_type === 'cRole' || value?.answer_type === 'myManager',
-  )
-  const mystring = getrole?.[0]?.answer
-  const getTitle = mystring?.match(/\((.*?)\)/)
+  // const getrole: any = Object.values(alldata).filter(
+  //   (value: any) =>
+  //     value?.answer_type === 'cRole' || value?.answer_type === 'myManager',
+  // )
+  // const mystring = getrole?.[0]?.answer
+  // const getTitle = mystring?.match(/\((.*?)\)/)
 
   const handleAfterChange = (value: any) => {
-    const getUser = getUserType('user')
+    
     const reqBodyforGrowthData = {
       industry: industryName,
       revenueGrowthprct: value,
@@ -93,16 +79,7 @@ const ScreenWithBarGraph = ({
       industry: industryName,
       epsGrowthprct: value,
     }
-
-    const reqBodyForExecBonusComp = {
-      industry: industryName,
-      revenue: revenue,
-      designation: getUser != 'CEO' ?  getUser : getTitle?.[1],
-      CashBonusVal: parseInt(annualCash) || 0, // need to relook
-    }
-
-    
-
+   
     if (answerType === 'revenueGrowth') {
       getRevenueGrowthData(reqBodyforGrowthData)
         .then((res: any) => {
@@ -130,32 +107,10 @@ const ScreenWithBarGraph = ({
           console.log('error', error)
           setSliderData(null)
         })
-    } else if (answerType === 'targetBonus') {
-      const test: any = Object.values(alldata).filter((itm: any) => {
-        if (itm.answer_type === 'annualbasesalary') {
-          return itm
-        }
-      })
-      const cashBonus = calculatePercentages(test[0]?.answer, value)
-      const reqBody = {
-        ...reqBodyForExecBonusComp,
-        CashBonusVal: Math.round(cashBonus),
-      }
-      
-      getExecutiveBonusComparisonData(reqBody)
-        .then((res: any) => {
-          if (res === null) {
-            setSliderData(0)
-            return
-          }
-          setSliderData(res?.data as number)
-        })
-        .catch((error: any) => {
-          console.log('error', error)
-          setSliderData(null)
-        })
-    }
+    } 
   }
+
+  
   return (
     <div className={`${styles.act_stepsgrid} `}>
       <div>
@@ -169,7 +124,7 @@ const ScreenWithBarGraph = ({
           unit_for_min={rcOption.unit_for_min}
           unit_for_max={rcOption.unit_for_max}
         />
-        {answerType === 'targetBonus' && (
+        {/* {answerType === 'targetBonus' && (
           <div className="mt-3">
             <div className="text-primary">
               Your cash bonus is approx
@@ -181,7 +136,7 @@ const ScreenWithBarGraph = ({
               </button>
             </div>
           </div>
-        )}
+        )} */}
       </div>
       <div className={`${industryName ? 'act-panelcard-highlight' : ''}`}>
         <BarGraph
@@ -190,6 +145,7 @@ const ScreenWithBarGraph = ({
           max={rcOption.max}
           heading={chartHeading}
           units={rcOption.unit_for_max}
+          errorLabel={errorLabel}
         />
       </div>
     </div>

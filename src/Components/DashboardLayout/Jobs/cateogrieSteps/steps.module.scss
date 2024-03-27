@@ -1,0 +1,60 @@
+/* Progress.module.scss */
+
+
+$progressbar-gardient: linear-gradient(
+  90deg,
+  #3a7dff 0%,
+  #093386 100.02%
+) !important;
+
+.progressContainer1 {
+    width: 100%;
+    height: 10px; /* Adjust height as needed */
+    background-color: #E4E4E5; /* Background color of the progress bar container */
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    /* Adjust border radius as needed */
+    overflow: hidden; /* Ensure progress bars stay within the container */
+  }
+  
+  .progressBar1 {
+    height: 100%;
+    background-color: #E4E4E5; /* Default background color of the progress bar */
+    float: left; /* Ensure progress bars stack horizontally */
+    position: relative;
+
+    &::before {
+        content: "";
+        position: absolute;
+        background: url('../../../../../public/images/svg/shape-arrow.svg') no-repeat;
+        height: 10px;
+        width: 10px;
+        left: -7px;
+    }
+    &:first-child::before {
+        display: none;
+    }
+  }
+  
+  .progressBarFilled {
+    background-color: #093386;
+  }
+
+  // progressbar styles
+
+.act-progresscardText {
+    display: flex;
+    li {
+        width: 20%;
+        text-align: center;
+        font-size: 12px;
+        line-height: 14px;
+        font-weight: var(--gray-500);
+        color: #BCBCBE;
+    }
+    .active {
+        color: #4E4E54;
+      }
+}
+  
+  
