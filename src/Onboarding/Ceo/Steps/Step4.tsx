@@ -46,7 +46,8 @@ const Step4 = ({ data, handleChangeQut, alldata, answerType }: any) => {
             value={sliderValue}
             onChange={handleSliderChange}
             onChangeComplete={handleAfterChange}
-            unit={rcOption.unit_for_min + 's'}
+            // unit={rcOption.unit_for_min + 's'}
+            unit={sliderValue > 1 ? rcOption.unit_for_min + 's' : rcOption.unit_for_min }
           />
 
           <div className="d-flex justify-content-between mt-1">
