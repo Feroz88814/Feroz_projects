@@ -65,7 +65,7 @@ const PageContent2 = (props: any) => {
               >
                 1.Minimum years of work experience at a VP level
               </p>
-              <div className="orm-floating form-group act-bgtransparent my-5 me-xl-8 pe-xl-8">
+              <div className="act-bgtransparent my-5 me-xl-8 pe-xl-8">
                 <RangeSlider
                   min={parseInt(selectedRange.min)}
                   max={parseInt(selectedRange.max)}
@@ -92,7 +92,7 @@ const PageContent2 = (props: any) => {
               >
                 2.Minimum years of work experience as a CFO
               </p>
-              <div className="orm-floating form-group act-bgtransparent my-5 me-xl-8 pe-xl-8">
+              <div className=" act-bgtransparent my-5 me-xl-8 pe-xl-8">
                 <RangeSlider
                   min={parseInt(selectedRange.min)}
                   max={parseInt(selectedRange.max)}
