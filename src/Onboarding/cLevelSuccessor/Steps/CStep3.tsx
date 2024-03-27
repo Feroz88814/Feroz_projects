@@ -123,15 +123,19 @@ const CStep3 = (props: any) => {
             min={parseInt(selectedRange.min)}
             max={selectedRange.max === '1' ? 1000 : parseInt(selectedRange.max)}
             value={sliderValue}
+            format={'dollars'}
             onChange={handleSliderChange}
             onChangeComplete={handleAfterChange}
             unit={selectedRange.unit_for_min}
+            dollarIcon= "$"
           />
           <div className="d-flex justify-content-between mt-1">
-            <span>
+            <span> 
+              $
               {selectedRange.min} {selectedRange.unit_for_min}{' '}
             </span>
             <span>
+              $
               {selectedRange.max} {selectedRange.unit_for_max}
             </span>
           </div>

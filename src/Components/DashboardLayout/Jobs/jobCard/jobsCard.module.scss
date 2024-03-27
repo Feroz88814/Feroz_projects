@@ -1,6 +1,12 @@
 @import '../../../../styles/0-base/functions';
 @import '../../../../styles/utilities/text';
 
+
+.act-bgtransparent {
+  background: var(--bg-linegradient-trans) !important;
+}
+
+
 .act-card-info {
   // background: var(--bg-linegradient-transop) !important;
   overflow: hidden;
@@ -23,7 +29,7 @@
   background: white !important;
 }
 .act-card-info-active{
-  background: var(--bg-linegradient-transop) !important;
+  // background: var(--bg-linegradient-transop) !important;
   overflow: hidden;
   border-radius: var(--bs-brrd-12);
   padding-inline: 1rem;

@@ -5,7 +5,7 @@ import SideNavigation from './SideNavigation'
 import NavbarCustom from './navbarCustom'
 import { useRemoveBodyBorder, useWindowSize } from '../Common/Methods'
 import dashboardIcon from '../../../public/images/svg/dashboard/dashboard.svg'
-import insightsIcon from '../../../public/images/svg/dashboard/insights.svg'
+// import insightsIcon from '../../../public/images/svg/dashboard/insights.svg'
 import newsIcon from '../../../public/images/svg/dashboard/news.svg'
 import portfolioIcon from '../../../public/images/svg/dashboard/portfolio.svg'
 import jobsIcon from '../../../public/images/svg/dashboard/jobs.svg'
@@ -33,7 +33,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
 
   const dashboardPages = [
     { icon: dashboardIcon, name: 'Dashboard', slug: 'dashboard' },
-    { icon: insightsIcon, name: 'Insights', slug: 'insights' },
+    // { icon: insightsIcon, name: 'Insights', slug: 'insights' },
     { icon: newsIcon, name: 'News', slug: 'news' },
     { icon: portfolioIcon, name: 'Portfolio', slug: 'portfolio' },
     { icon: jobsIcon, name: 'Jobs', slug: 'jobs' },
