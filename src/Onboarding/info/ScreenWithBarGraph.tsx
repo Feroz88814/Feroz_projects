@@ -80,7 +80,6 @@ const ScreenWithBarGraph = ({
       epsGrowthprct: value,
     }
    
-
     if (answerType === 'revenueGrowth') {
       getRevenueGrowthData(reqBodyforGrowthData)
         .then((res: any) => {

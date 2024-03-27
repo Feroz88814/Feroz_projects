@@ -170,7 +170,7 @@ const Banner: React.FC<BannerProps> = ({
                   </p>
                   <div className={styles.act_btngroup}>
                     <Link
-                      href={buttonURL || '/'}
+                      href={'companies/buildcompany' || '/'}
                       className="act-btn act-btn-auto act-btn-default gsp-link"
                     >
                       {buttonText}

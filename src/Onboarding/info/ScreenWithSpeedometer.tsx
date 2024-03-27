@@ -50,6 +50,12 @@ const ScreenWithSpeedometer = ({
   const handleSliderChange = (value: number | number[]) => {
     setSliderValue(value)
   }
+  const getrole: any = Object.values(alldata).filter(
+    (value: any) =>
+      value?.answer_type === 'cRole' || value?.answer_type === 'myManager',
+  )
+  const mystring = getrole?.[0]?.answer
+  const getTitle = mystring?.match(/\((.*?)\)/)
 
   React.useEffect(() => {
     const qutParam = {
@@ -80,28 +86,19 @@ const ScreenWithSpeedometer = ({
     }
   }, [sliderValue])
 
-  const getrole: any = Object.values(alldata).filter(
-    (value: any) =>
-      value?.answer_type === 'cRole' || value?.answer_type === 'myManager',
-  )
-  const mystring = getrole?.[0]?.answer
-  const getTitle = mystring?.match(/\((.*?)\)/)
-
   const handleAfterChange = (value: any) => {
-
     const getUser = getUserType('user')
-
     const reqBodyForExecSalaryComp = {
       industry: industryName,
       revenue: revenue,
-      designation: getUserType('user'),
+      designation: getUser === 'CEO' ? getUser : getTitle?.[1],
       salary: value,
     }
 
     const reqBodyForAnnualStockComp = {
       industry: industryName,
       revenue: revenue,
-      designation: getUserType('user'),
+      designation: getUser === 'CEO' ? getUser : getTitle?.[1],
       AnnualStockGrandVal: value,
     }
 
