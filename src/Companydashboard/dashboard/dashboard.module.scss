@@ -138,8 +138,8 @@
   position: relative !important;
 }
 .multi-select-ui {
-  z-index: 1000;
-  position: relative;
+  z-index: 9999 !important;
+  position: relative !important;
 }
 
 // / terms conditions modal caa
@@ -202,39 +202,38 @@
   border-radius: 12px;
 }
 
+.history-table {
+  padding-top: 40px;
 
-.history-table{
-  padding-top: 40px ;
-
-  .history-table-head{
+  .history-table-head {
     border: var(--bs-border-width) var(--bs-border-style) var(--bs-border-color) !important;
     border-radius: 12px;
     padding: 24px 14px;
     margin-bottom: 24px;
-    p{
+    p {
       color: var(--grey-700);
     }
   }
-  .history-table-body{
+  .history-table-body {
     padding: 24px 14px;
     border-radius: 12px;
     border: 1px solid var(--primary-blue-200);
-    background: #EEF0F9;
-    box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.10);
+    background: #eef0f9;
+    box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.1);
     margin-top: 12px;
-    p{
+    p {
       color: var(--grey-700);
-      &.accepted{
+      &.accepted {
         border-radius: 24px;
-        background: #CDF7C3;
+        background: #cdf7c3;
         padding: 8px !important;
-        color: #007D00;
+        color: #007d00;
         max-width: 118px;
         width: 100%;
         text-align: center;
       }
-      &.declined{
-        background: #FFD9D9;
+      &.declined {
+        background: #ffd9d9;
         color: var(--form-error);
         border-radius: 24px;
         padding: 8px !important;
@@ -244,33 +243,33 @@
       }
     }
   }
-  .col_3{
+  .col_3 {
     padding: 0 10px;
     flex: 0 0 auto;
     width: 15%;
   }
-  .col_4{
+  .col_4 {
     padding: 0 10px;
     flex: 0 0 auto;
     width: 16%;
   }
-  .col_5{
+  .col_5 {
     padding: 0 10px;
     flex: 0 0 auto;
     width: 33%;
   }
-  .col_2{
+  .col_2 {
     padding: 0 10px;
     flex: 0 0 auto;
     width: 13%;
   }
-  .col_1{
+  .col_1 {
     padding: 0 10px;
     flex: 0 0 auto;
     width: 11%;
   }
-  
-  .col_6{
+
+  .col_6 {
     padding: 0 10px;
     flex: 0 0 auto;
     width: 12%;
