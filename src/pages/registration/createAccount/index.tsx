@@ -131,7 +131,7 @@ const CreateAccount = () => {
             <span
               className={`${styles.act_onboardtitle} fw-semibold d-block fs-32`}
             >
-              Is your company:
+              Is your company
             </span>
             <div
               className={`${styles.act_radiogroup} act-custom-radio text-center flex-column col-md-4`}

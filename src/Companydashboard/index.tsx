@@ -8,6 +8,7 @@ import { useRemoveBodyBorder } from '../Components/Common/Methods'
 import dashboardIcon from '../../public/images/svg/dashboard/dashboard.svg'
 import newsIcon from '../../public/images/svg/dashboard/news.svg'
 import portfolioIcon from '../../public/images/svg/dashboard/portfolio.svg'
+import accounts from '../../public/images/svg/dashboard/accounts.svg'
 import { NavbarCustomProps } from '../Components/DashboardLayout/DashboardLayout'
 
 interface DashboardLayoutProps {
@@ -18,6 +19,7 @@ const dashboardPages = [
   { icon: dashboardIcon, name: 'Acquire Talent', slug: 'dashboard' },
   { icon: portfolioIcon, name: 'Portfolio', slug: 'portfolio' },
   { icon: newsIcon, name: 'News', slug: 'news' },
+  { icon: accounts, name: 'My Account', slug: 'account' },
 ]
 // const authorName = 'Christie Rose'
 // const authorDesignation = 'Chief Executive Officer'
