@@ -32,7 +32,7 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
     setActiveTab(index)
     onTabSelect(index)
   }
-
+  console.log('--36--', tabsData)
   const { width } = useWindowSize()
 
   const desktopWidthThreshold = 768
@@ -93,36 +93,44 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
                   )}
                 </button>
               ) : layout === 'horizontal' ? (
-                isDesktop ?  <CustomCard
-                  title={tab.title}
-                  description={tab.description || ''}
-                  cardType="insights"
-                /> : <CustomCard
-                title={tab.title}
-                description={tab.description || ''}
-                cardType="insights"
-                collapsible
-                isOpen={activeTab === index}
-                onClick={() => setActiveTab(activeTab === index ? -1 : index)}
-                content={tab.content}
-              />
-              ) : (
-                /* 'normal' layout option */
-                isDesktop ? <CustomCard
+                isDesktop ? (
+                  <CustomCard
+                    title={tab.title}
+                    description={tab.description || ''}
+                    cardType="insights"
+                  />
+                ) : (
+                  <CustomCard
+                    title={tab.title}
+                    description={tab.description || ''}
+                    cardType="insights"
+                    collapsible
+                    isOpen={activeTab === index}
+                    onClick={() =>
+                      setActiveTab(activeTab === index ? -1 : index)
+                    }
+                    content={tab.content}
+                  />
+                )
+              ) : /* 'normal' layout option */
+              isDesktop ? (
+                <CustomCard
                   title={tab.title}
                   description={tab.description || ''}
                   number={tab.number || ''}
                   cardType="dashboard"
-                /> : <CustomCard
-                title={tab.title}
-                description={tab.description || ''}
-                number={tab.number || ''}
-                cardType="dashboard"
-                collapsible
-                isOpen={activeTab === index}
-                onClick={() => setActiveTab(activeTab === index ? -1 : index)}
-                content={tab.content}
-              />
+                />
+              ) : (
+                <CustomCard
+                  title={tab.title}
+                  description={tab.description || ''}
+                  number={tab.number || ''}
+                  cardType="dashboard"
+                  collapsible
+                  isOpen={activeTab === index}
+                  onClick={() => setActiveTab(activeTab === index ? -1 : index)}
+                  content={tab.content}
+                />
               )}
             </div>
           ))}
