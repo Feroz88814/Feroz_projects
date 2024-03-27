@@ -4,6 +4,7 @@ import { useRemoveBodyBorder } from '../../Components/Common/Methods'
 import styles from '../../Onboarding/Common/StepComponent/StepsComponent.module.scss'
 const Step5 = ({ data, handleSelectedvalues, alldata }: any) => {
   const rcsliderOptions = data?.onboardingOption
+  console.log('-step5--', rcsliderOptions)
   const selectedRange = rcsliderOptions[0]
   const [sliderValue, setSliderValue] = useState<any>(
     alldata?.employee_reporting_ceo || selectedRange.min,
@@ -39,14 +40,14 @@ const Step5 = ({ data, handleSelectedvalues, alldata }: any) => {
               }
               value={sliderValue}
               onChange={handleSliderChange}
-              unit={selectedRange.unit_for_min}
+              unit={''}
             />
             <div className="d-flex justify-content-between mt-1">
               <span>
                 {selectedRange.min} {selectedRange.unit_for_min}{' '}
               </span>
               <span>
-                {selectedRange.max} {selectedRange.unit_for_max}
+                {selectedRange.max} {selectedRange.unit_for_max + 's'}
               </span>
             </div>
             <p
