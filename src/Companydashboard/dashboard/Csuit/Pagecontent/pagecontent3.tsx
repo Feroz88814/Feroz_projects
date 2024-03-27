@@ -1,10 +1,20 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import styles from '../../../../Companydashboard/dashboard/dashboard.module.scss'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
 import RangeSlider from '../../../../Components/Common/rangeInput'
 import MultiSelect from '../../../../Components/customDropdown/MultiSelect'
+
+const intialValues = {
+  select: [],
+  inp1: null,
+  inp2: null,
+  inp3: null,
+  inp4: '',
+  inp5: '',
+}
+
 const PageContent2 = (props: any) => {
-  const { data2 } = props
+  const { data2, handleChange, selected } = props
 
   const options = data2?.onboardingOption[0]?.onboading_dropdown?.map(
     (el: any) => ({ value: el.items, label: el.items }),
@@ -22,21 +32,41 @@ const PageContent2 = (props: any) => {
 
   const rcsliderOptions = slider
   const selectedRange = rcsliderOptions[0]
-  const [selectedvalues, setSelectedvalues] = React.useState([])
-  const [sliderValue, setSliderValue] = React.useState<[number, number]>([
-    0, 100,
-  ])
+  // const [selectedvalues, setSelectedvalues] = React.useState([])
+  // const [sliderValue, setSliderValue] = React.useState<[number, number]>([
+  //   0, 100,
+  // ])
 
-  const handleSliderChange = (value: number | number[]) => {
-    setSliderValue(value as [number, number])
+  // const handleSliderChange = (value: number | number[]) => {
+  //   setSliderValue(value as [number, number])
+  // }
+
+  const [formData, setFormData] = useState(
+    Object.values(selected).every((x: any) => x != '' || x.length != 0)
+      ? selected
+      : intialValues,
+  )
+
+  const handleInput = (type: string, val: never[]) => {
+    console.log(type, val)
+    setFormData({ ...formData, [type]: val })
   }
+  useEffect(() => {
+    console.log(
+      Object.values(formData).every((x: any) => x != '' || x.length != 0),
+    )
+    // if (Object.values(formData).every((x) => x != '' || x.length != 0))
+    handleChange(formData)
+    console.log(selected)
+  }, [formData])
+
   return (
     <>
       <Formik
         initialValues={{}}
-        validationSchema={() => {
-          // Default empty schema if none of the conditions match
-        }}
+        // validationSchema={() => {
+        //   // Default empty schema if none of the conditions match
+        // }}
         onSubmit={(values, {}) => {
           // Add your form submission logic here
           console.log(values)
@@ -53,8 +83,8 @@ const PageContent2 = (props: any) => {
 
             <MultiSelect
               options={options}
-              setSelectedvalues={setSelectedvalues}
-              selectedvalues={selectedvalues}
+              setSelectedvalues={(v: never[]) => handleInput('select', v)}
+              selectedvalues={formData['select']}
             />
             <div className="work-exp-slider-1">
               <h5 className="fs-20 fw-semibold mt-4">
@@ -69,8 +99,8 @@ const PageContent2 = (props: any) => {
                 <RangeSlider
                   min={parseInt(selectedRange.min)}
                   max={parseInt(selectedRange.max)}
-                  value={sliderValue}
-                  onChange={handleSliderChange}
+                  value={formData['inp1']}
+                  onChange={(e: any) => handleInput('inp1', e)}
                   unit={selectedRange.unit_for_min}
                 />
                 <div className="d-flex justify-content-between mt-1">
@@ -96,8 +126,8 @@ const PageContent2 = (props: any) => {
                 <RangeSlider
                   min={parseInt(selectedRange.min)}
                   max={parseInt(selectedRange.max)}
-                  value={sliderValue}
-                  onChange={handleSliderChange}
+                  value={formData['inp2']}
+                  onChange={(e: any) => handleInput('inp2', e)}
                   unit={selectedRange.unit_for_min}
                 />
                 <div className="d-flex justify-content-between mt-1">
@@ -130,8 +160,8 @@ const PageContent2 = (props: any) => {
                 <RangeSlider
                   min={parseInt(selectedRange.min)}
                   max={parseInt(selectedRange.max)}
-                  value={sliderValue}
-                  onChange={handleSliderChange}
+                  value={formData['inp3']}
+                  onChange={(e: any) => handleInput('inp3', e)}
                   unit={selectedRange.unit_for_min}
                 />
                 <div className="d-flex justify-content-between mt-1">
@@ -164,12 +194,16 @@ const PageContent2 = (props: any) => {
                   className={`${styles['field-label-suit-slider']} form-floating`}
                 >
                   <Field
-                    type="ticket_symbol"
+                    type="number"
                     className="form-control"
                     name="ticket_symbol"
                     id="ticket_symbol"
                     autoComplete="off"
                     placeholder=" "
+                    value={formData['inp4']}
+                    onChange={(e: { target: { value: never[] } }) =>
+                      handleInput('inp4', e.target.value)
+                    }
                   />
                   <label htmlFor="ticket_symbol" className="form-label">
                     Min (in millions of dollars)
@@ -185,12 +219,16 @@ const PageContent2 = (props: any) => {
                   className={`${styles['field-label-suit-slider']} form-floating`}
                 >
                   <Field
-                    type="company_name"
+                    type="number"
                     className="form-control"
                     name="company_name"
                     id="company_name"
                     autoComplete="off"
                     placeholder=" "
+                    value={formData['inp5']}
+                    onChange={(e: { target: { value: never[] } }) =>
+                      handleInput('inp5', e.target.value)
+                    }
                   />
                   <label htmlFor="company_name" className="form-label">
                     Max (in millions of dollars)
