@@ -23,12 +23,12 @@ function BarChart({ containerId, value, min, max, units }: any) {
       },
       {
         category: '90th',
-        value: value?.["90th_Percentile"] ? value?.["90th_Percentile"] : 0,
+        value: value?.['90th_Percentile'] ? value?.['90th_Percentile'] : 0,
         // value: parseInt(max) - 10,
       },
     ]
 
-    console.log("value" , value)
+    console.log('value', value)
 
     let categoryAxis = chart.xAxes.push(new am4charts.CategoryAxis())
     categoryAxis.dataFields.category = 'category'
@@ -137,7 +137,7 @@ function BarChart({ containerId, value, min, max, units }: any) {
       messageLabel.wrap = true
       //messageLabel.background.fill = am4core.color('white')
       //messageLabel.padding(10, 10, 5, 10)
-      messageLabel.fill = am4core.color('red')
+      messageLabel.fill = am4core.color('#326DE0')
     }
 
     return () => {

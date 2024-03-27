@@ -205,7 +205,7 @@ function AnimatedGaugeChart({
       messageLabel.textAlign = 'middle'
       messageLabel.maxWidth = 300
       messageLabel.wrap = true
-      messageLabel.fill = am4core.color('red')
+      messageLabel.fill = am4core.color('#326DE0')
     }
     return () => {
       chart.dispose()
