@@ -91,7 +91,7 @@ const PrivatePage = () => {
     setOwneremail(val)
   }
   const goToPortfolio = () => {
-    alert('Your done...')
+    // alert('Your done...')
     router.push('/companieslite/portfolio')
   }
   const { data, postdata } = Datafetch('private')

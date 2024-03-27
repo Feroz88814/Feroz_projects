@@ -39,7 +39,7 @@ const Step2 = ({ data, handleSelectedvalues, alldata }: any) => {
             max={selectedRange.max === '1' ? 1000 : parseInt(selectedRange.max)}
             value={sliderValue}
             onChange={handleSliderChange}
-            unit={selectedRange.unit_for_min}
+            unit=""
           />
           <div className="d-flex justify-content-between mt-1">
             <span>
