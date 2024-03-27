@@ -171,42 +171,6 @@ const PersonalInfo = ({ data, hidePersonalInfo }: any) => {
                     <div className="static-text">Email</div>
                     <p className="fs-20">{data?.personalInfo?.email}</p>
                   </div>
-                  <div className="form-floating form-group col-md-6">
-                    <Field
-                      type="number"
-                      className="form-control act-border-gray fs-18"
-                      name="teamsize"
-                      id="teamsize"
-                      autocomplete="off"
-                      placeholder=" "
-                    />
-                    <label htmlFor="floatingInput" className="form-label fs-20">
-                      Team Size
-                    </label>
-                    <ErrorMessage
-                      className="error"
-                      name="team size"
-                      component="div"
-                    />
-                  </div>
-                  <div className="form-floating form-group col-md-6">
-                    <Field
-                      type="number"
-                      className="form-control act-border-gray fs-18"
-                      name="dirteamsize"
-                      id="dirteamsize"
-                      autocomplete="off"
-                      placeholder=" "
-                    />
-                    <label htmlFor="floatingInput" className="form-label fs-20">
-                      Direct Team Size
-                    </label>
-                    <ErrorMessage
-                      className="error"
-                      name="Direct team size"
-                      component="div"
-                    />
-                  </div>
                 </div>
               </Card.Body>
             </Card>
@@ -310,6 +274,42 @@ const PersonalInfo = ({ data, hidePersonalInfo }: any) => {
                         component="div"
                       />
                     </div>
+                    <div className="form-floating form-group col-md-6">
+                    <Field
+                      type="number"
+                      className="form-control act-border-gray fs-18"
+                      name="teamsize"
+                      id="teamsize"
+                      autocomplete="off"
+                      placeholder=" "
+                    />
+                    <label htmlFor="floatingInput" className="form-label fs-20">
+                      Team Size
+                    </label>
+                    <ErrorMessage
+                      className="error"
+                      name="team size"
+                      component="div"
+                    />
+                  </div>
+                  <div className="form-floating form-group col-md-6">
+                    <Field
+                      type="number"
+                      className="form-control act-border-gray fs-18"
+                      name="dirteamsize"
+                      id="dirteamsize"
+                      autocomplete="off"
+                      placeholder=" "
+                    />
+                    <label htmlFor="floatingInput" className="form-label fs-20">
+                      Direct Team Size
+                    </label>
+                    <ErrorMessage
+                      className="error"
+                      name="Direct team size"
+                      component="div"
+                    />
+                  </div>
                   </div>
                 </Card.Body>
               </Card>
