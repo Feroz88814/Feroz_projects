@@ -88,26 +88,29 @@ const ScreenWithSpeedometer = ({
 
   const handleAfterChange = (value: any) => {
     const getUser = getUserType('user')
+    console.log("getUser" , getUser)
     const reqBodyForExecSalaryComp = {
       industry: industryName,
       revenue: revenue,
-      designation: getUser === 'CEO' ? getUser : getTitle?.[1],
+      designation: getUser,
       salary: value,
     }
 
     const reqBodyForAnnualStockComp = {
       industry: industryName,
       revenue: revenue,
-      designation: getUser === 'CEO' ? getUser : getTitle?.[1],
+      designation: getUser,
       AnnualStockGrandVal: value,
     }
 
     const reqBodyForExecBonusComp = {
       industry: industryName,
       revenue: revenue,
-      designation: getUser != 'CEO' ?  getUser : getTitle?.[1],
+      designation: getUser,
       CashBonusVal: parseInt(annualCash) || 0, // need to relook
     }
+
+    console.log("getUser" , getUser , getTitle)
 
     if (answerType === 'annualbasesalary') {
       getExecutiveSalaryComparisonData(reqBodyForExecSalaryComp)

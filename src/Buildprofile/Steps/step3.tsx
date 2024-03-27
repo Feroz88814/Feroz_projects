@@ -1,20 +1,13 @@
 import React, { useEffect, useState } from 'react'
 import styles from '../../Onboarding/Common/StepComponent/StepsComponent.module.scss'
-import textbox from '../../Onboarding/Common/Onboarding.module.scss'
+// import textbox from '../../Onboarding/Common/Onboarding.module.scss'
 import { Form } from 'react-bootstrap'
 import { useRemoveBodyBorder } from '../../Components/Common/Methods'
 
 const Step3 = ({ handleSelectedvalues, alldata }: any) => {
   useRemoveBodyBorder()
   const [text, setText] = useState<any>()
-  const maxCharacters = 100
-
-  const handleChange = (event: any) => {
-    const newText = event.target.value
-    if (newText.length <= maxCharacters) {
-      setText(newText)
-    }
-  }
+  const [charCount, setCharCount] = useState<number>(0)
   const [name, setName] = useState()
   const handleChangename = (event: any) => {
     setName(event.target.value)
@@ -24,11 +17,17 @@ const Step3 = ({ handleSelectedvalues, alldata }: any) => {
     setText(alldata?.company_overview)
   }, [])
 
+  const handleChangeText = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
+    const inputText = event.target.value
+    if (inputText.length <= 100) {
+      setText(inputText)
+      setCharCount(100 - inputText.length)
+    }
+  }
   useEffect(() => {
     handleSelectedvalues({ ceo_name: name, company_overview: text })
   }, [name, text])
 
-  const remainingCharacters = text ? maxCharacters - text.length : maxCharacters
   return (
     <div>
       <div className="col-md-10">
@@ -56,20 +55,20 @@ const Step3 = ({ handleSelectedvalues, alldata }: any) => {
           A brief overview of your <br /> company’s business:
         </h1>
         <div className="form-floating form-group act-bgtransparent my-3 me-xl-12 pe-xl-5">
-          <Form.Group controlId="exampleForm.ControlTextarea1 ">
-            <Form.Control
-              as="textarea"
-              className={`${textbox.company_box_area}`}
-              placeholder="Enter your message here"
-              rows={4}
-              value={text}
-              name="company_overview"
-              onChange={handleChange}
-            />
-            <small className={remainingCharacters < 0 ? 'text-danger' : ''}>
-              {remainingCharacters} characters remaining
-            </small>
-          </Form.Group>
+          <textarea
+            rows={4}
+            className="w-100 p-3"
+            placeholder="Enter your message here"
+            style={{ borderRadius: '12px' }}
+            value={text}
+            maxLength={100}
+            onChange={handleChangeText}
+          ></textarea>
+          <div>
+            {charCount >= 0
+              ? `${charCount} characters remaining`
+              : 'Maximum characters reached'}
+          </div>
         </div>
       </div>
     </div>

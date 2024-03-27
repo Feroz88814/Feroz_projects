@@ -1,13 +1,22 @@
 // pages/onboarding/role/[role].tsx
 import React, { useState } from 'react'
 import ThanksImage from '../../../../public/images/Companies/thanks.gif'
-import DashboardLayout from '../../../Companydashboard'
+// import DashboardLayout from '../../../Companydashboard'
 import { useRouter } from 'next/router'
 import BackIcon from '../../../Components/Common/BackIcon'
 import HeadingComponent from '../../../Companydashboard/Common/Title'
 import styles from '../../../Companydashboard/dashboard/dashboard.module.scss'
 import Link from 'next/link'
 import Image from 'next/image'
+import dynamic from 'next/dynamic'
+
+const DashboardLayout = dynamic(
+  () => {
+    return import('../../../Companydashboard')
+  },
+  { ssr: false },
+)
+
 const CompleteSearch = () => {
   const router = useRouter()
 

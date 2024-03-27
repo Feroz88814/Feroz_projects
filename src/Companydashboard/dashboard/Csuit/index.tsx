@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import DashboardLayout from '../..'
+// import DashboardLayout from '../..'
 import { useRouter } from 'next/router'
 import HeadingComponent from '../../Common/Title'
 import TableHeading from '../../Common/tableheading'
@@ -13,12 +13,38 @@ import PageContent3 from './Pagecontent/pagecontent3'
 import PageContent4 from './Pagecontent/tablecontent'
 // import * as Yup from 'yup'
 import BackIcon from '../../../Components/Common/BackIcon'
+import { companyCreateSearch } from '../../../pages/api/companiesLite'
+import dynamic from 'next/dynamic'
+
+const initialValues = {
+  1: '',
+  2: '',
+  3: '',
+}
+const DashboardLayout = dynamic(
+  () => {
+    return import('../..')
+  },
+  { ssr: false },
+)
 const Executive = () => {
   const router = useRouter()
   const totalSteps = 4
   const [currentStep, setCurrentStep] = useState(1)
+  const [formData, setFormData] = useState<any>(initialValues)
   const handleNextStep = () => {
     if (currentStep < totalSteps) {
+      if (currentStep == 3) {
+        alert('calling api')
+        companyCreateSearch({
+          ...formData,
+          type: router?.query?.exe?.includes('CSuiteLeader')
+            ? 'c-suite-executive'
+            : 'c-suite-successor',
+        })
+          .then((res) => console.log(res))
+          .catch((err) => console.log(err))
+      }
       setCurrentStep(currentStep + 1)
     }
   }
@@ -27,6 +53,7 @@ const Executive = () => {
   const handlePrevStep = () => {
     if (currentStep > 1) {
       setCurrentStep(currentStep - 1)
+      setFormData({ ...formData, [currentStep]: '' })
     } else {
       router.push('/companieslite/executive')
     }
@@ -36,6 +63,13 @@ const Executive = () => {
     router.push(`/companieslite/roleslist`)
   }
   const { data } = Datafetch('c-suite-executive')
+
+  const handleFormData = (val: any) => {
+    console.log(val)
+    setFormData({ ...formData, [currentStep]: val })
+  }
+
+  console.log('formdata', currentStep, formData[currentStep], formData)
 
   return (
     <div>
@@ -76,9 +110,27 @@ const Executive = () => {
                 stepLabels={stepLabels}
                 textAlign={true}
               />
-              {currentStep === 1 && <PageContent data={data[0]} />}
-              {currentStep === 2 && <PageContent2 data2={data[1]} />}
-              {currentStep === 3 && <PageContent3 data2={data[1]} />}
+              {currentStep === 1 && (
+                <PageContent
+                  data={data[0]}
+                  selected={formData[currentStep]}
+                  handleChange={handleFormData}
+                />
+              )}
+              {currentStep === 2 && (
+                <PageContent2
+                  data2={data[1]}
+                  selected={formData[currentStep]}
+                  handleChange={handleFormData}
+                />
+              )}
+              {currentStep === 3 && (
+                <PageContent3
+                  data2={data[1]}
+                  selected={formData[currentStep]}
+                  handleChange={handleFormData}
+                />
+              )}
 
               <div className={`${styles.act_stepsBtn} gap-3`}>
                 {currentStep !== 1 && (
@@ -92,6 +144,23 @@ const Executive = () => {
 
                 <button
                   type="submit"
+                  disabled={
+                    currentStep == 1
+                      ? formData[currentStep] == ''
+                      : currentStep == 2
+                        ? formData[currentStep] == '' ||
+                          Object.values(formData[currentStep]).length != 5 ||
+                          !Object.values(formData[currentStep]).every(
+                            (x: any) => x != '' || x.length != 0,
+                          )
+                        : currentStep == 3
+                          ? formData[currentStep] == '' ||
+                            Object.values(formData[currentStep]).length != 6 ||
+                            !Object.values(formData[currentStep]).every(
+                              (x: any) => x != '' || x.length != 0,
+                            )
+                          : false
+                  }
                   className={`${styles.act_stepNext} act-btn act-btn-primary fs-16 mt-0`}
                   onClick={handleNextStep}
                 >
@@ -112,3 +181,11 @@ const Executive = () => {
 }
 
 export default Executive
+
+// currentStep === 2 || currentStep === 3
+//   ? formData[currentStep] == '' ||
+//     Object.values(formData[currentStep]).length != 5 ||
+//     !Object.values(formData[currentStep]).every(
+//       (x: any) => x != '' || x.length != 0,
+//     )
+//   : formData[currentStep] == ''

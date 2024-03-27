@@ -1,9 +1,17 @@
 import React from 'react'
-import DashboardLayout from '../../Companydashboard'
+// import DashboardLayout from '../../Companydashboard'
 import HeadingComponent from '../Common/Title'
 import styles from './dashboard.module.scss'
 import PortfolioBanners from '../../Companydashboard/Portfolio/portfolioBanners'
 import NewSearch from './newsearch'
+import dynamic from 'next/dynamic'
+
+const DashboardLayout = dynamic(
+  () => {
+    return import('../../Companydashboard')
+  },
+  { ssr: false },
+)
 const Dashboard = () => {
   const [showCompanyPortfolio, setShowCompanyPortfolio] = React.useState(false)
   const handleViewCompanyPortfolio = () => {

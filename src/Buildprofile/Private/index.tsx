@@ -221,13 +221,23 @@ const PrivatePage = () => {
               Go to Portfolio
             </button>
           ) : (
-            <button
-              className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
-              onClick={handleNextStep}
-              // disabled={currentStep === totalSteps}
-            >
-              Continue
-            </button>
+            <div className="d-flex gap-5">
+              <button
+                className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
+                onClick={handleNextStep}
+                // disabled={currentStep === totalSteps}
+              >
+                Continue
+              </button>
+              {currentStep === 9 && (
+                <button
+                  className={`${styles.act_stepNext} act-btn act-border-pri-info d-flex gap-2`}
+                  onClick={() => setCurrentStep(currentStep + 1)}
+                >
+                  Skip
+                </button>
+              )}
+            </div>
           )}
 
           <p className="fs-18">
