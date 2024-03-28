@@ -10,28 +10,39 @@ const MatchedPage = () => {
     const { match, userData } = router.query
     const [data, setData] = useState<any>(null);
     const [loading, setLoading] = useState<boolean>(true);
-    let userDataObj: any = null; // Declare userDataObj here
+    let userDataObj: any = null;
 
-console.log(loading)
-    if (userData) {
-        try {
-            const userDataString = Array.isArray(userData) ? userData.join(',') : userData.toString(); // Convert to string
-            userDataObj = JSON.parse(userDataString); // Parsing JSON string to object
-        } catch (error) {
-            console.error("Error parsing userData:", error);
+    console.log(loading, match)
+
+    React.useEffect(() => {
+        if (userData) {
+            try {
+                const userDataString = Array.isArray(userData) ? userData.join(',') : userData.toString();
+                userDataObj = JSON.parse(userDataString);
+                localStorage.setItem('userDataObj', JSON.stringify(userDataObj)); // Save userDataObj to localStorage
+            } catch (error) {
+                console.error("Error parsing userData:", error);
+            }
+        } else {
+            // If userData is null, check localStorage for previously saved userDataObj
+            const storedUserDataObj = localStorage.getItem('userDataObj');
+            if (storedUserDataObj) {
+                userDataObj = JSON.parse(storedUserDataObj);
+            }
         }
-    }
-
+    }, [userData]);
 
     React.useEffect(() => {
         const fetchData = async () => {
             try {
                 setLoading(true);
-                const response = await getConnectData(userDataObj._id);
-                if (response && response.data) {
-                    setData(response.data);
-                } else {
-                    console.error('Empty response data');
+                if (userDataObj && userDataObj._id) { // Check if userDataObj is not null and has _id property
+                    const response = await getConnectData(userDataObj._id);
+                    if (response && response.data) {
+                        setData(response.data);
+                    } else {
+                        console.error('Empty response data');
+                    }
                 }
                 setLoading(false);
             } catch (error) {
@@ -40,27 +51,19 @@ console.log(loading)
             }
         };
 
-        if (userDataObj._id) {
+        if (userDataObj && userDataObj._id) {
             fetchData();
         }
-    }, [userDataObj._id]);
+    }, [userDataObj]);
+
 
     //removing border
     useRemoveBodyBorder()
 
-  
 
-    const renderExeSpecificComponents = () => {
-        switch (match) {
-            case 'CLevelSuccessor':
-                return <MatchSuit userData={data?.data} />
 
-            default:
-                return <p>Invalid role</p>
-        }
-    }
 
-    return <div>{renderExeSpecificComponents()}</div>
+    return <div><MatchSuit userData={data?.data} /></div>
 }
 
 export default MatchedPage

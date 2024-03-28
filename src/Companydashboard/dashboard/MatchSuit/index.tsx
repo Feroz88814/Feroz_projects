@@ -11,9 +11,6 @@ const MatchSuit = (userData: any) => {
     const handleViewSearch = () => {
         router.push(`/companieslite/roleslist`)
     }
-
-
-
     return (
         <div>
             <DashboardLayout>

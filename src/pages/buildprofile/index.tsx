@@ -148,7 +148,7 @@ const PrifileIndexPage: React.FC = () => {
                     id="ticket_symbol"
                     autoComplete="off"
                     placeholder=" "
-                    
+                    maxLength={4}
                   />
                   <label htmlFor="ticket_symbol" className="form-label fs-20">
                     Ticker Symbol*
