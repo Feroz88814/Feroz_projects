@@ -29,7 +29,6 @@ import {
   saveData,
 } from '../../../pages/api/onboarding'
 import { showToast } from '../../../Components/Common/Methods'
-import EmployeesInCompany from '../EmployeesInCompany'
 
 const RightSideContent = ({ setIsVideoSmall }: any) => {
   const router = useRouter()
@@ -334,7 +333,11 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                     }
                   />
                   <div
-                    className={`${styles.progress_stage} d-flex justify-content-around ${currentStep > 4 ? `` : `${styles.progress_div_disabled}`}`}
+                    className={`${
+                      styles.progress_stage
+                    } d-flex justify-content-around ${
+                      currentStep > 4 ? `` : `${styles.progress_div_disabled}`
+                    }`}
                   >
                     CFO Role
                   </div>
@@ -345,7 +348,11 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                     currentStep={currentStep > 18 ? currentStep - 18 : 0}
                   />
                   <div
-                    className={` ${styles.progress_stage} d-flex justify-content-around ${currentStep > 18 ? `` : `${styles.progress_div_disabled}`}`}
+                    className={` ${
+                      styles.progress_stage
+                    } d-flex justify-content-around ${
+                      currentStep > 18 ? `` : `${styles.progress_div_disabled}`
+                    }`}
                   >
                     Salary
                   </div>
@@ -440,7 +447,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 alldata={alldata}
               />
             </Step>
-            <Step stepNumber={7} currentStep={currentStep}>
+            {/* <Step stepNumber={7} currentStep={currentStep}>
               <EmployeesInCompany
                 data={data[6]}
                 setIsVideoSmall={setIsVideoSmall}
@@ -565,7 +572,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
             <Step stepNumber={20 - 1} currentStep={currentStep}>
               <ScreenWithSpeedometer
                 data={data[19 - 1]}
-                chartHeading="Target Bonus %"
+                chartHeading="Annual cash bonus"
                 handleChangeQut={handleChangeQut}
                 answerType="targetBonus"
                 dollarIcon="$"
