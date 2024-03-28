@@ -10,8 +10,11 @@ import { getSearchDashboarddata } from '../api/dashboard'
 import { showToast } from '../../Components/Common/Methods'
 import dashboardIcon from '../../../public/images/dashboard/search_Logo.png'
 
+
+
+
 const RolesList = () => {
-  const [dashData, setDashdata] = useState<any>([])
+  const [dashData, setDashdata] = useState<any>([]);
   const router = useRouter()
   const onViewListClick = (selectedItem: string, userData: any) => {
     router.push(
@@ -28,75 +31,61 @@ const RolesList = () => {
       .then((res: any) => setDashdata(res.data))
       .catch((err) => showToast(err.message))
   }, [])
-  console.log('anil', dashData)
+  console.log("anil", dashData);
   return (
     <div>
       <DashboardLayout>
         {/* main head */}
 
-        {dashData.Users && dashData.Users.length > 0 ? (
-          <>
-            <div className={`${styles['act-list-head']} px-5`}>
-              <div className={styles['act-dashboard-content']}>
-                <HeadingComponent title="Current Searches" />
-              </div>
-              <div className="btn-drop-down d-flex gap-3 ">
-                <Link
-                  className={`${styles['act-btn-history']} act-btn act-border d-flex align-items-center gap-2 act-border-pri-info`}
-                  href="/companieslite/history"
-                >
-                  <Image
-                    src={historyIcon}
-                    alt="download icon"
-                    width={20}
-                    height={20}
-                  />
-                  <span>History</span>
+        {dashData.Users && dashData.Users.length > 0 ?
+
+          (<><div className={`${styles['act-list-head']} px-5`}>
+            <div className={styles['act-dashboard-content']}>
+              <HeadingComponent title="Current Searches" />
+            </div>
+            <div className="btn-drop-down d-flex gap-3 ">
+              <Link
+                className={`${styles['act-btn-history']} act-btn act-border d-flex align-items-center gap-2 act-border-pri-info`}
+                href="/companieslite/history"
+              >
+                <Image
+                  src={historyIcon}
+                  alt="download icon"
+                  width={20}
+                  height={20}
+                />
+                <span>History</span>
+              </Link>
+              <div>
+                <Link href="/companieslite/executive?modal=true">
+                  {' '}
+                  <button type="submit" className="act-btn act-btn-primary fs-14">
+                    Start New Search
+                  </button>
                 </Link>
-                <div>
-                  <Link href="/companieslite/executive?modal=true">
-                    {' '}
-                    <button
-                      type="submit"
-                      className="act-btn act-btn-primary fs-14"
-                    >
-                      Start New Search
-                    </button>
-                  </Link>
-                </div>
               </div>
             </div>
-            <div
-              className={`d-flex flex-wrap justify-content-around p-5 gap-3`}
-            >
-              {dashData?.Users &&
-                dashData?.Users?.map((item: any) => (
+          </div>
+
+            <div className={`d-flex flex-wrap justify-content-around p-5 gap-3`}>
+              {dashData?.Users && dashData?.Users?.map((item: any) => (
+                <div
+                  key={item.id}
+                  className={`${styles['view-search-item']} fs-20 fw-semibold d-flex justify-content-between mb-2`}
+                >
+                  {item.candidate_role}
                   <div
-                    key={item.id}
-                    className={`${styles['view-search-item']} fs-20 fw-semibold d-flex justify-content-between mb-2`}
+                    className={`${styles['view-list']} fs-18`}
+                    onClick={() => onViewListClick(item.candidate_type, item)}
                   >
-                    {item.candidate_role}
-                    <div className='d-flex gap-4'>
-                      <div
-                        className={`${styles['view-list']} fs-18`}
-                        onClick={() =>
-                          onViewListClick(item.candidate_type, item)
-                        }
-                      >
-                        Matched List
-                      </div>
-                      <div
-                        className={`${styles['view-list']} fs-18`}
-                      >
-                        ShortListed
-                      </div>
-                    </div>
+                    View List
                   </div>
-                ))}
-            </div>{' '}
-          </>
-        ) : (
-          <div className="search-content">
+                </div>
+              ))}
+            </div> </>)
+
+          :
+          (<div className="search-content">
             <div className={`d-flex justify-content-center m-5`}>
               <Image
                 src={dashboardIcon}
@@ -114,14 +103,14 @@ const RolesList = () => {
                 <button
                   type="submit"
                   className="act-btn act-btn-primary "
-                  // onClick={handleStartSearch}
+                // onClick={handleStartSearch}
                 >
                   Start New Search
                 </button>
               </Link>
             </div>
-          </div>
-        )}
+          </div>)
+        }
       </DashboardLayout>
     </div>
   )
