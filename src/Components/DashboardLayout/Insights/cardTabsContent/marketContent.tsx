@@ -124,10 +124,12 @@ const MarketContent = ({ dashData }: any) => {
         >
           <p className="fs-18 fw-semibold">Annual Base Salary</p>
 
-          <AnimatedGaugeChart
-            dataSet={baseSalary}
-            containerId={'annualchartdiv1'}
-          />
+          <div className='act-flexVr'>
+            <AnimatedGaugeChart
+              dataSet={baseSalary}
+              containerId={'annualchartdiv1'}
+            />
+          </div>
           <span className="act-chart-tagline">
             Based on data of public companies
           </span>
@@ -146,13 +148,19 @@ const MarketContent = ({ dashData }: any) => {
         >
           <p className="fs-18 fw-semibold">annual cash bonus %</p>
           <div>
-            <BarChart
+            {/* <BarChart
               containerId="targetchartdiv2"
               value={targetBonus}
               min={10}
               max={100}
               units={'%'}
+            /> */}
+           <div className='act-flexVr'>
+              <AnimatedGaugeChart
+                dataSet={annualStock}
+                containerId={'annualcash'}
             />
+          </div>
           </div>
           <span className="act-chart-tagline">
             Based on data of public companies
@@ -169,11 +177,13 @@ const MarketContent = ({ dashData }: any) => {
         <div
           className={`${Insights['act-graph-container']} text-center act-panelcard-highlight`}
         >
-          <p className="fs-18 fw-semibold"></p>
-          <AnimatedGaugeChart
-            dataSet={annualStock}
-            containerId={'stockchartdiv3'}
-          />
+          <p className="fs-18 fw-semibold">Annual Value of Stock Grant</p>
+          <div className='act-flexVr'>
+              <AnimatedGaugeChart
+                dataSet={annualStock}
+                containerId={'stockchartdiv3'}
+              />
+          </div>
           <span className="act-chart-tagline">
             Based on data of public companies
           </span>

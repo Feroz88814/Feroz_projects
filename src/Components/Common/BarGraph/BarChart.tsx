@@ -136,6 +136,7 @@ function BarChart({ containerId, value, min, max, units , errorLabel }: any) {
       // noDataMessagecontainer.layout = 'vertical'
       const messageLabel = noDataMessagecontainer.createChild(am4core.Label)
       messageLabel.text = 'Not enough results to compare'
+      messageLabel.padding(50, 80, 50, 80)
       //messageLabel.textAlign = 'middle'
       messageLabel.wrap = true
       //messageLabel.background.fill = am4core.color('white')
