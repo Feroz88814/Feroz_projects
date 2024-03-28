@@ -1,11 +1,11 @@
 import React, { useState } from 'react'
 import Select from 'react-dropdown-select'
 import styles from './dropdown.module.scss'
-// import Image from 'next/image'
-// import searchImg from '../../../public/images/dashboard/search_icon.png'
+import Image from 'next/image'
+import searchImg from '../../../public/images/dashboard/search_icon.png'
 export const CustomDropdown = (props: any) => {
   const [isFocused, setIsFocused] = useState(false)
-
+  const { custIcon } = props
   const handleFocus = () => {
     setIsFocused(true)
   }
@@ -22,17 +22,22 @@ export const CustomDropdown = (props: any) => {
     <div
       className={`${styles['floating-label-select']} ${
         styles['act-dropdownlg']
-      } ${props?.className} ${isFocused ? styles.active : ''} cust-drop`}
+      } ${props?.className} ${isFocused ? styles.active : ''} cust-drop ${
+        custIcon ? 'cust-icon' : ''
+      }`}
     >
-      {/* <div className="position-absolute ">
-        <Image
-          src={searchImg}
-          alt="Search Icon"
-          className="mt-4"
-          width={20}
-          height={20}
-        />
-      </div> */}
+      {custIcon && (
+        <div className="position-absolute ">
+          <Image
+            src={searchImg}
+            alt="Search Icon"
+            className="mt-4"
+            width={20}
+            height={20}
+          />
+        </div>
+      )}
+
       <Select
         {...props}
         placeholder=" "
