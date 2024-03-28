@@ -461,6 +461,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
               <TopAcheivements
                 data={data[7 - 1]}
                 handleChangeQut={handleChangeQut}
+                setIsVideoSmall={setIsVideoSmall}
                 answerType="topAcheivement"
                 alldata={alldata}
               />
@@ -493,6 +494,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
               <EverLedAnIpo
                 data={data[11 - 1]}
                 handleChangeQut={handleChangeQut}
+                setIsVideoSmall={setIsVideoSmall}
                 answerType="ever_led_ipo"
                 alldata={alldata}
               />
