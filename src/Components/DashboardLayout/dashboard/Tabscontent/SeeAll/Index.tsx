@@ -201,14 +201,14 @@ const SeeAllIndex = ({ dataset }: any) => {
         revenueGrowthprct: revenueGrow || 0,
         GrossMarginPercent: grossMargin || 0,
         total_comp: totalComp || 0,
-      }).then((res: any) => setPvindex(res.data))
+      }).then((res: any) => setPvindex(res?.data?.['dial at'] || 0))
 
       getPMIndex({
         industry: industry,
         revenue: revenueVa,
         designation: userType !== 'CEO' ? getTitle?.[1] : userType,
         total_comp: totalComp || 0,
-      }).then((res: any) => setPmindex(res.data))
+      }).then((res: any) => setPmindex(res?.data?.Yours || 0))
     }
   }, [])
   const data = [
@@ -320,10 +320,26 @@ const SeeAllIndex = ({ dataset }: any) => {
                         } `}
                     >
                       <AnimatedGaugeChart
-                        dataSet={metric.dataSet}
+                        dataSet={
+                          (metric.name === 'MA Index' ||
+                            metric.name === 'PV Index') &&
+                          metric.dataSet === 0
+                            ? 0.5
+                            : metric.dataSet
+                        }
                         containerId={metric.containerId}
-                        min={categoryData.category === 'Pay' ? 0 : 0}
-                        max={categoryData.category === 'Pay' ? 1.5 : 100}
+                        min={
+                          metric.name === 'MA Index' ||
+                          metric.name === 'PV Index'
+                            ? 0.5
+                            : 0
+                        }
+                        max={
+                          metric.name === 'MA Index' ||
+                          metric.name === 'PV Index'
+                            ? 1.5
+                            : 100
+                        }
                       />
                     </div>
                   </div>

@@ -19,6 +19,7 @@ const Content2 = ({ chartData }: any) => {
   const handleTabSelect = (index: number) => {
     setActiveTab(index)
   }
+  console.log(chartData, 'chartData')
   return (
     <div>
       <div className={`${styles['act-flex-inline']} mb-md-4`}>
@@ -37,8 +38,8 @@ const Content2 = ({ chartData }: any) => {
           <>
             <HeadingComponent title="PV Index" chartTitle={true} />
             <AnimatedGaugeChart
-              dataSet={chartData}
-              min={0}
+              dataSet={chartData === 0 ? 0.5 : chartData}
+              min={0.5}
               max={1.5}
               containerId="pvplayguage2"
             />
