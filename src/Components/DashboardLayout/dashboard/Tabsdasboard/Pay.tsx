@@ -108,21 +108,15 @@ const PayContent = ({ dataset }: any) => {
       getMAIndex({
         industry: industry,
         revenue: revenue,
-        designation: userType != 'CEO' ? getTitle?.[1] : userType,
+        designation: userType !== 'CEO' ? getTitle?.[1] : userType,
         revenueGrowthprct: revenueGrow || 0,
         total_comp: totalComp || 0,
-      }).then((res: any) =>
-        setMaindex(
-          res?.data?.[
-            'dial moves by scale across the semi circle of speedometer'
-          ] || 0,
-        ),
-      )
+      }).then((res: any) => setMaindex(res?.data?.['dial in the middle'] || 0))
 
       getPVIndex({
         industry: industry,
         revenue: revenue,
-        designation: userType != 'CEO' ? getTitle?.[1] : userType,
+        designation: userType !== 'CEO' ? getTitle?.[1] : userType,
         revenueGrowthprct: revenueGrow || 0,
         GrossMarginPercent: grossMargin || 0,
         total_comp: totalComp || 0,
@@ -137,7 +131,7 @@ const PayContent = ({ dataset }: any) => {
       getPMIndex({
         industry: industry,
         revenue: revenue,
-        designation: userType != 'CEO' ? getTitle?.[1] : userType,
+        designation: userType !== 'CEO' ? getTitle?.[1] : userType,
         total_comp: totalComp || 0,
       }).then((res: any) => setPmindex(res?.data?.Yours || 0))
     }
@@ -172,9 +166,12 @@ const PayContent = ({ dataset }: any) => {
     <div className={`${styles['act-tabs-grid']}`}>
       <div>
         <CustomTabs tabsData={tabsData} onTabSelect={handleTabSelect} />
-        <Link className={`${styles['act-moressights-link']} act-btn act-btn-primary mt-md-4 w-100`}  href="/executive-dashboard/insights">
-           More Insights
-           <ChartIcon color="#fff" />
+        <Link
+          className={`${styles['act-moressights-link']} act-btn act-btn-primary mt-md-4 w-100`}
+          href="/executive-dashboard/insights"
+        >
+          More Insights
+          <ChartIcon color="#fff" />
         </Link>
       </div>
       {/* tabs cntent */}
