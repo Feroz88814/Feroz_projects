@@ -137,14 +137,14 @@ const MarketContent = ({ dashData }: any) => {
       <div className="act-border-rec">
         <div className={`${Insights['act-market-title']}`}>
           <HeadingComponent
-            title="Your target annual cash bonus as % of salary?"
+            title="Your actual annual cash bonus"
             subTitle={true}
           />
         </div>
         <div
           className={`${Insights['act-graph-container']} text-center act-panelcard-highlight`}
         >
-          <p className="fs-18 fw-semibold">Target Bonus %</p>
+          <p className="fs-18 fw-semibold">annual cash bonus %</p>
           <div>
             <BarChart
               containerId="targetchartdiv2"

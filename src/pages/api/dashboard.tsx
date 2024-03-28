@@ -52,7 +52,7 @@ export const getConnectData = async (searchId: string) => {
 export const getSalaryRatio = async (params: any) => {
   try {
     const response = await axios.get(
-      base_url_sec + '/getSalaryToRevenueRatio', // api path changed
+      base_url_sec + '/getRevenueToTotalSalRatio?', // api path changed
       { params },
     )
     return response

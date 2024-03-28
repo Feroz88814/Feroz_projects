@@ -26,10 +26,19 @@ const PageContent2 = (props: any) => {
       : intialValues,
   )
 
-  const handleInput = (type: string, val: never[]) => {
-    console.log(type, val)
-    setFormData({ ...formData, [type]: val })
+  // const handleInput = (type: string, val: never[]) => {
+  //   console.log(type, val)
+  //   setFormData({ ...formData, [type]: val })
+  // }
+  const handleInput = (type: string, val: string | never[]) => {
+    let filteredValue = val
+    if (typeof val === 'string') {
+      filteredValue = val.replace(/[^0-9$]/g, '') // Allow only numbers and dollar sign
+    }
+    setFormData({ ...formData, [type]: filteredValue })
   }
+
+  console.log('--formData--', formData)
   useEffect(() => {
     console.log(
       Object.values(formData).every((x: any) => x != '' || x.length != 0),
@@ -72,17 +81,19 @@ const PageContent2 = (props: any) => {
           <div className="d-flex justify-content-around">
             <div className={`${styles['field-label-suit']} form-floating`}>
               <Field
-                type="number"
+                type="text"
                 className="form-control"
                 name="ticket_symbol"
                 id="ticket_symbol"
                 // autoComplete="off"
                 placeholder=" "
                 value={formData['inp1']}
-                onChange={(e: { target: { value: never[] } }) =>
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                   handleInput('inp1', e.target.value)
                 }
               />
+
+              {/* onChange={(e: { target: { value: never[] } }) => */}
               <label htmlFor="ticket_symbol" className="form-label">
                 Min (in millions of dollars)
               </label>
@@ -95,14 +106,14 @@ const PageContent2 = (props: any) => {
 
             <div className={`${styles['field-label-suit']} form-floating`}>
               <Field
-                type="number"
+                type="text"
                 className="form-control"
                 name="company_name"
                 id="company_name"
                 // autoComplete="off"
                 placeholder=" "
                 value={formData['inp2']}
-                onChange={(e: { target: { value: never[] } }) =>
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                   handleInput('inp2', e.target.value)
                 }
               />
@@ -124,14 +135,14 @@ const PageContent2 = (props: any) => {
           <div className="d-flex justify-content-around">
             <div className={`${styles['field-label-suit']} form-floating`}>
               <Field
-                type="number"
+                type="text"
                 className="form-control"
                 name="ticket_symbol"
                 id="ticket_symbol"
                 autoComplete="off"
                 placeholder=" "
                 value={formData['inp3']}
-                onChange={(e: { target: { value: never[] } }) =>
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                   handleInput('inp3', e.target.value)
                 }
               />
@@ -147,14 +158,14 @@ const PageContent2 = (props: any) => {
 
             <div className={`${styles['field-label-suit']} form-floating`}>
               <Field
-                type="number"
+                type="text"
                 className="form-control"
                 name="company_name"
                 id="company_name"
                 // autoComplete="off"
                 placeholder=" "
                 value={formData['inp4']}
-                onChange={(e: { target: { value: never[] } }) =>
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                   handleInput('inp4', e.target.value)
                 }
               />

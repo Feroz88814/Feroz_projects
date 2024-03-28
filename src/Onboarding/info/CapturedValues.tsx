@@ -2,9 +2,9 @@ import React from 'react'
 import StepComponent from '../Common/StepComponent'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import {
-  calculatePercentages,
   currencyConverter,
 } from '../../Components/Common/Methods'
+
 
 const CapturedValues = ({ setIsVideoSmall, alldata }: any) => {
   React.useEffect(() => {
@@ -32,12 +32,12 @@ const CapturedValues = ({ setIsVideoSmall, alldata }: any) => {
       }
     }
   }
-  const annualBonus = calculatePercentages(
-    getValues?.annualbasesalary,
-    getValues?.targetBonus,
-  )
+
+  const check = getValues?.annualbasesalary + getValues?.annualvalueofstock + getValues?.targetBonus + getValues?.valueofstockoptions
+
+
   const heading = `We take it that your approx annual salary is <span class="act-textgradient--slide">${
-    getValues && '$' + currencyConverter(total + annualBonus)
+    getValues && '$' + currencyConverter(check)
   }</span>`
   return (
     <div>
@@ -60,7 +60,7 @@ const CapturedValues = ({ setIsVideoSmall, alldata }: any) => {
               <h4>Annual Bonus</h4>
               <h3>
                 {' '}
-                {annualBonus ? '$' + currencyConverter(annualBonus) : '--'}
+                {getValues?.targetBonus ? '$' + currencyConverter(getValues?.targetBonus) : '--'}
               </h3>
             </div>
           </div>

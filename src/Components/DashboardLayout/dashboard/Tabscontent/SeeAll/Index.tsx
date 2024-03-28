@@ -204,7 +204,7 @@ const SeeAllIndex = ({ dataset }: any) => {
         {
           name: 'Revenue Size',
           value: revenue,
-          dataSet: revChart,
+          dataSet: revChart < 1 ? 0 : revChart,
           containerId: 'revenue_size',
         },
         {
@@ -227,7 +227,7 @@ const SeeAllIndex = ({ dataset }: any) => {
         {
           name: 'Revenue Growth',
           value: revenueValue,
-          dataSet: revGrow,
+          dataSet: revGrow < 1 ? 0 : revGrow,
           containerId: 'revenueGrowth',
         },
         {

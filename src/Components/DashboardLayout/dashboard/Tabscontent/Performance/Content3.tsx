@@ -19,7 +19,7 @@ const Content1 = ({ chartData }: any) => {
   const handleTabSelect = (index: number) => {
     setActiveTab(index)
   }
-  const gaugeChart = parseInt(chartData?.Yours || 0)
+  const gaugeChart = parseInt(chartData?.Yours < 1 ? 0 : chartData?.Yours || 0)
   const barChart = chartData
   return (
     <div>

@@ -62,7 +62,7 @@ const Executive = () => {
   const handleViewSearch = () => {
     router.push(`/companieslite/roleslist`)
   }
-  const { data } = Datafetch('c-suite-executive')
+  const { data } = Datafetch('c-level-leader')
 
   const handleFormData = (val: any) => {
     console.log(val)
