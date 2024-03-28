@@ -36,7 +36,7 @@ const MatchedPage = () => {
         const fetchData = async () => {
             try {
                 setLoading(true);
-                if (userDataObj && userDataObj._id) { // Check if userDataObj is not null and has _id property
+                if (userDataObj && userDataObj._id) { 
                     const response = await getConnectData(userDataObj._id);
                     if (response && response.data) {
                         setData(response.data);
@@ -55,14 +55,7 @@ const MatchedPage = () => {
             fetchData();
         }
     }, [userDataObj]);
-
-
-    //removing border
     useRemoveBodyBorder()
-
-
-
-
     return <div><MatchSuit userData={data?.data} /></div>
 }
 

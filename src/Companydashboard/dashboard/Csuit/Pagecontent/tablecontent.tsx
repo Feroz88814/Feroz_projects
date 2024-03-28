@@ -34,7 +34,13 @@ const TableContent = (userData: any) => {
                   <div className={`${styles.textHeading} fs-14`}>
                     {AnswerTypeMapping[column.answer_type] || column.answer_type}
                   </div>
-                  <p className="fw-semibold my-2">{column.answer}</p>
+                  {column.answer_type === 'revenue' ? (
+                    <p className="fw-semibold my-2">${column.answer}</p>
+                  ) : column.answer_type === 'yearsExp' ? (
+                    <p className="fw-semibold my-2">{column.answer} years</p>
+                  ) : (
+                    <p className="fw-semibold my-2">{column.answer}</p>
+                  )}
                 </div>
               ))}
               <div>
