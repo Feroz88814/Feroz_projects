@@ -40,8 +40,10 @@ const Step3 = ({ data, handleChangeQut, alldata }: any) => {
   }, [sliderValue])
 
   const [silderData, setSliderData] = useState()
+  const [errorLabel, setErrorLabel] = useState(false)
   const handleAfterChange = () => {
     setSliderData(sliderValue)
+    setErrorLabel(true)
   }
   console.log(silderData, 'pass to chart..')
   return (
@@ -100,7 +102,11 @@ const Step3 = ({ data, handleChangeQut, alldata }: any) => {
         </div>
       </div>
       <div className="">
-        <SpeedoMeter dataSet={0} title={`Size of your company by Employees`} />
+        <SpeedoMeter
+          dataSet={0}
+          title={`Size of your company by Employees`}
+          errorLabel={errorLabel}
+        />
       </div>
     </div>
   )
