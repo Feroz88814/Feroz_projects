@@ -47,6 +47,8 @@ const PersonalInfo = ({ data, hidePersonalInfo }: any) => {
     yearsofexp: '',
     location: '',
     industry: '',
+    teamsize: '',
+    dirteamsize: '',
   }
 
   const validationSchema = Yup.object({
@@ -56,8 +58,10 @@ const PersonalInfo = ({ data, hidePersonalInfo }: any) => {
     roles: Yup.string().required('Enter your roles'),
     company: Yup.string().required('Enter your company'),
     yearsofexp: Yup.string().required('Enter your Experience'),
-    location: Yup.string().required('Enter your Location'),
-    industry: Yup.string().required('Enter your Industry'),
+    location:Yup.string().required('Enter your Location'),
+    industry:Yup.string().required('Enter your Industry'),
+    teamsize:Yup.string().required('Enter Team size'),
+    dirteamsize:Yup.string().required('Enter Direct Team size')
   })
 
   const onSubmit = (values: any) => {
@@ -67,7 +71,9 @@ const PersonalInfo = ({ data, hidePersonalInfo }: any) => {
     formData.append('mobile', values.phone)
     formData.append('location', values.location)
     formData.append('company', values.company)
-    formData.append('user_profile', image)
+    formData.append('user_profile',image)
+    formData.append('teamsize',values.teamsize)
+    formData.append('dirteamsize',values.dirteamsize)
     console.log(formData)
   }
 
@@ -268,6 +274,42 @@ const PersonalInfo = ({ data, hidePersonalInfo }: any) => {
                         component="div"
                       />
                     </div>
+                    <div className="form-floating form-group col-md-6">
+                    <Field
+                      type="number"
+                      className="form-control act-border-gray fs-18"
+                      name="teamsize"
+                      id="teamsize"
+                      autocomplete="off"
+                      placeholder=" "
+                    />
+                    <label htmlFor="floatingInput" className="form-label fs-20">
+                      Team Size
+                    </label>
+                    <ErrorMessage
+                      className="error"
+                      name="team size"
+                      component="div"
+                    />
+                  </div>
+                  <div className="form-floating form-group col-md-6">
+                    <Field
+                      type="number"
+                      className="form-control act-border-gray fs-18"
+                      name="dirteamsize"
+                      id="dirteamsize"
+                      autocomplete="off"
+                      placeholder=" "
+                    />
+                    <label htmlFor="floatingInput" className="form-label fs-20">
+                      Direct Team Size
+                    </label>
+                    <ErrorMessage
+                      className="error"
+                      name="Direct team size"
+                      component="div"
+                    />
+                  </div>
                   </div>
                 </Card.Body>
               </Card>

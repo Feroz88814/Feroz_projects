@@ -5,7 +5,7 @@ import styles from './tabsdashboard.module.scss'
 import Content1 from '../Tabscontent/Performance/Content1'
 import Content2 from '../Tabscontent/Performance/Content2'
 import Content3 from '../Tabscontent/Performance/Content3'
-import { getRevenueGrowthData } from '../../../../pages/api/onboardingSec'
+import { getGrossMarginValue, getRevenueGrowthData } from '../../../../pages/api/onboardingSec'
 import { useWindowSize } from '../../../Common/Methods'
 
 const PeformanceContent = ({ dataset }: any) => {
@@ -16,26 +16,22 @@ const PeformanceContent = ({ dataset }: any) => {
   const desktopWidthThreshold = 768
   const isDesktop = width >= desktopWidthThreshold
 
-  const companyPerformance: any = Object.values(dataset).filter(
-    (value: any) => value?.answer_type === 'companyPerformance',
-  )
-  // const revenue_growth =
-  //   companyPerformance.length > 0
-  //     ? companyPerformance[0]?.answer[0]?.revenue_growth + '%'
-  //     : '-'
+  // const companyPerformance: any = Object.values(dataset).filter(
+  //   (value: any) => value?.answer_type === 'companyPerformance',
+  // )
+  
   const revenue_growth: any = Object.values(dataset).filter(
     (value: any) => value?.answer_type === 'revenueGrowth',
   )
   const revenueValue =
-    revenue_growth.length > 0 ? revenue_growth[0]?.answer + '%' : '-'
-  const profit_growth = companyPerformance[0]?.answer?.profit_growth
-    ? companyPerformance[0]?.answer?.profit_growth + '%'
-    : '-'
+    revenue_growth.length > 0 ? Math.round(revenue_growth[0]?.answer) + '%' : '-'
+
   const getvalueGrowth: any = Object.values(dataset).filter(
     (value: any) => value?.answer_type === 'tsrGrowth',
   )
+
   const valueGrowth =
-    getvalueGrowth.length > 0 ? getvalueGrowth[0]?.answer + '%' : ''
+    getvalueGrowth.length > 0 ? Math.round(getvalueGrowth[0]?.answer) + '%' : ''
 
   const getIndustry: any = Object.values(dataset).filter(
     (value: any) =>
@@ -48,6 +44,7 @@ const PeformanceContent = ({ dataset }: any) => {
   const industry =
     typeof industryValue === 'object' ? industryValue[0] : industryValue
   const [revGrow, setRevGrow] = useState()
+  const [marGrow, setMarGrow] = useState<any>()
   useEffect(() => {
     getRevenueGrowthData({
       industry: industry,
@@ -59,8 +56,24 @@ const PeformanceContent = ({ dataset }: any) => {
       .then((res: any) => setRevGrow(res.data))
       .catch((err: any) => console.log(err))
   }, [])
-  
+  useEffect(() => {
+    getGrossMarginValue({
+      industry: industry,
+      grossMarginPercent:
+        typeof gross_growth[0]?.answer === 'object'
+          ? gross_growth[0]?.answer[0]
+          : gross_growth[0]?.answer,
+    })
+      .then((res: any) => setMarGrow(res.data))
+      .catch((err: any) => console.log(err))
+  }, [])
 
+  const gross_growth: any = Object.values(dataset).filter(
+    (value: any) => value?.answer_type === 'grossMargin',
+  )
+  const profit_growth = marGrow?.Yours
+    ? Math.round(marGrow?.Yours) + '%'
+    : '-'
 
   const tabsData = [
     {
@@ -73,8 +86,8 @@ const PeformanceContent = ({ dataset }: any) => {
       title: 'Profit Growth',
       description: `Your company's profit growth, compared to peers in the industry group.`,
       number: `${profit_growth}`,
-      content: <Content2 chartData={profit_growth} />,
-      
+      content: <Content2 chartData={marGrow} />,
+
     },
     {
       title: 'Value Growth',
@@ -102,9 +115,8 @@ const PeformanceContent = ({ dataset }: any) => {
           {tabsData.map((tab, index) => (
             <div
               key={index}
-              className={`${styles.tabContent} ${
-                activeTab === index ? styles.active : ''
-              }`}
+              className={`${styles.tabContent} ${activeTab === index ? styles.active : ''
+                }`}
             >
               {activeTab === index && <>{tab.content}</>}
             </div>

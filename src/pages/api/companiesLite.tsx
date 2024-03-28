@@ -1,10 +1,46 @@
 import { base_url_app } from './base'
 import api from './companiesAuthactions'
+import axios from 'axios'
+import { getAuthToken } from './onboarding'
 
 export const getPortfolio = async () => {
   try {
     const response = await api.get(
       base_url_app + '/company/get-company-lite-data',
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
+
+export const companyCreateSearch = async (params: any) => {
+  const formVal = {
+    disclaimer_accept_status: true,
+    candidate_type: params.type,
+    candidate_role: params['1'][0].value,
+    target_industry: params[2].select.map((x: any) => x.value),
+    min_market_cap: params[2].inp1,
+    max_market_cap: params[2].inp2,
+    min_revenue: params[2].inp3,
+    max_revenue: params[2].inp4,
+    expected_focus_area: params[3].select.map((x: any) => x.value),
+    work_experience: params[3].inp1,
+    min_experience_in_role: params[3].inp2,
+    min_experience_in_role_public_company: params[3].inp3,
+    min_compensation: params[3].inp4,
+    max_compensation: params[3].inp5,
+    search_status: true,
+    search_closure_comment: 'Found a suitable job',
+    search_closure_reason: 'Offer accepted',
+    search_closure_time_stamp: '2024-03-23T12:00:00Z',
+  }
+  console.log('formVal', formVal)
+  try {
+    const response = await axios.post(
+      base_url_app + '/my-search/create-search',
+      formVal,
+      getAuthToken(),
     )
     return response
   } catch (err: any) {

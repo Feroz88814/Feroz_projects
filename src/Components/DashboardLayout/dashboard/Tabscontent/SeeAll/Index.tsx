@@ -169,7 +169,7 @@ const SeeAllIndex = ({ dataset }: any) => {
       getMAIndex({
         industry: industry,
         revenue: revenueVa,
-        designation: userType != 'CEO' ? getTitle?.[1] : userType,
+        designation: userType !== 'CEO' ? getTitle?.[1] : userType,
         revenueGrowthprct: revenueGrow || 0,
         total_comp: totalComp || 0,
       }).then((res: any) =>
@@ -183,7 +183,7 @@ const SeeAllIndex = ({ dataset }: any) => {
       getPVIndex({
         industry: industry,
         revenue: revenueVa,
-        designation: userType != 'CEO' ? getTitle?.[1] : userType,
+        designation: userType !== 'CEO' ? getTitle?.[1] : userType,
         revenueGrowthprct: revenueGrow || 0,
         GrossMarginPercent: grossMargin || 0,
         total_comp: totalComp || 0,
@@ -192,7 +192,7 @@ const SeeAllIndex = ({ dataset }: any) => {
       getPMIndex({
         industry: industry,
         revenue: revenueVa,
-        designation: userType != 'CEO' ? getTitle?.[1] : userType,
+        designation: userType !== 'CEO' ? getTitle?.[1] : userType,
         total_comp: totalComp || 0,
       }).then((res: any) => setPmindex(res.data))
     }

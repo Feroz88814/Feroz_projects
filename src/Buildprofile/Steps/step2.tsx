@@ -5,6 +5,7 @@ import { useRemoveBodyBorder } from '../../Components/Common/Methods'
 
 const Step2 = ({ data, handleSelectedvalues, alldata }: any) => {
   const rcsliderOptions = data?.onboardingOption
+  console.log('--8--', rcsliderOptions)
 
   const selectedRange = rcsliderOptions[0]
   const [sliderValue, setSliderValue] = useState<any>(

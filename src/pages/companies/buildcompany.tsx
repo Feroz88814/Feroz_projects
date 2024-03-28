@@ -45,7 +45,7 @@ const BuildCompany = () => {
             Are you a registered user?{' '}
             <Link
               className="act-link act-link--pri text-capitalize"
-              href={'/companies/Login'}
+              href={'/companies/login'}
             >
               {' '}
               Login

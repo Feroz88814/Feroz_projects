@@ -36,7 +36,6 @@
   display: flex;
   padding-inline: .65rem !important;
   text-align: center;
-  height: 70vh;
   overflow-y: auto;
   overflow-x: hidden;
 
@@ -47,6 +46,7 @@
     padding-inline: 1rem !important;
     gap: rem(10px);
     flex-direction: column;
+    height: 70vh;
   }
 
   &__item {

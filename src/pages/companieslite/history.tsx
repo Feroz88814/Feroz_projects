@@ -1,9 +1,10 @@
 import React from 'react'
 import DashboardLayout from '../../Companydashboard'
+import { useRouter } from 'next/router'
 import HeadingComponent from '../../Companydashboard/Common/Title'
 import styles from '../../Companydashboard/dashboard/dashboard.module.scss'
 import { Dropdown } from 'react-bootstrap'
-
+import BackIcon from '../../Components/Common/BackIcon'
 const data = [
   {
     startDate: 'Nov 01, 2023',
@@ -11,7 +12,7 @@ const data = [
     role: 'Chief Financial Officer (CFO)',
     decisionDate: 'Jan 06, 2024',
     processingDays: 67,
-    status: 'Accepted'
+    status: 'Accepted',
   },
   {
     startDate: 'Oct 20, 2023',
@@ -19,7 +20,7 @@ const data = [
     role: 'Chief Human Resources Officer (CHRO)',
     decisionDate: 'Jan 03, 2024',
     processingDays: 75,
-    status: 'Accepted'
+    status: 'Accepted',
   },
   {
     startDate: 'Nov 01, 2023',
@@ -27,43 +28,29 @@ const data = [
     role: 'Chief Operating Officer',
     decisionDate: 'Dec 23, 2023',
     processingDays: 67,
-    status: 'Declined'
-  }
-];
-
-// const HeadingsList = {
-//   columns: [
-//     { heading: 'Search Start Date' },
-//     { heading: 'Name' },
-//     { heading: 'Role' },
-//     { heading: 'Decision Date' },
-//     { heading: 'Processing days' },
-//     { heading: 'Status' },
-//   ],
-// }
-
-// const DataList = {
-//   columns: [
-//     { value: 'Nov 01, 2023' },
-//     { value: 'Ana Alvarez' },
-//     { value: 'Chief Financial Officer (CFO)' },
-//     { value: 'Jan 06, 2024' },
-//     { value: '67' },
-//     { value: 'Accepted' },
-//   ],
-// }
+    status: 'Declined',
+  },
+]
 
 const RolesList = () => {
+  const router = useRouter()
+  const handlePrevStep = () => {
+    router.push('/companieslite/roleslist')
+  }
+
   return (
     <div>
       <DashboardLayout>
         <div className={`${styles['act-list-head']} px-5`}>
+          <div className={styles.act_backBtn} onClick={handlePrevStep}>
+            <BackIcon />
+          </div>
           <div className={styles['act-dashboard-content']}>
             <HeadingComponent title="History" />
           </div>
           <div className="btn-drop-down d-flex gap-3 ">
-            <Dropdown>
-              <Dropdown.Toggle variant="" className={` border-black p-2 m-1`}>
+            <Dropdown className="d-flex">
+              <Dropdown.Toggle variant="" className={` border-black px-5 m-1`}>
                 All Time
               </Dropdown.Toggle>
               <Dropdown.Menu>
@@ -111,46 +98,57 @@ const RolesList = () => {
               </div>
             ))}
           </div> */}
-          
+
           <div className={`${styles['history-table-head']} d-flex`}>
             <div className={`${styles['col_3']} align-self-center`}>
-              <p className='fs-16 fw-semibold'>Search Start Date</p>
+              <p className="fs-16 fw-semibold">Search Start Date</p>
             </div>
             <div className={`${styles['col_4']} align-self-center`}>
-              <p className='fs-16 fw-semibold'>Name</p>
+              <p className="fs-16 fw-semibold">Name</p>
             </div>
             <div className={`${styles['col_5']} align-self-center`}>
-              <p className='fs-16 fw-semibold'>Role</p>
+              <p className="fs-16 fw-semibold">Role</p>
             </div>
             <div className={`${styles['col_6']} align-self-center`}>
-              <p className='fs-16 fw-semibold'>Decision Date</p>
+              <p className="fs-16 fw-semibold">Decision Date</p>
             </div>
             <div className={`${styles['col_2']} align-self-center`}>
-              <p className='fs-16 fw-semibold'>Processing days</p>
+              <p className="fs-16 fw-semibold">Processing days</p>
             </div>
             <div className={`${styles['col_1']} align-self-center`}>
-              <p className='fs-16 fw-semibold'>Status</p>
+              <p className="fs-16 fw-semibold">Status</p>
             </div>
           </div>
           {data.map((item, index) => (
-            <div key={index} className={`${styles['history-table-body']} d-flex`}>
+            <div
+              key={index}
+              className={`${styles['history-table-body']} d-flex`}
+            >
               <div className={`${styles['col_3']} align-self-center`}>
-                <p className='fs-16 fw-semibold'>{item.startDate}</p>
+                <p className="fs-16 fw-semibold">{item.startDate}</p>
               </div>
               <div className={`${styles['col_4']} align-self-center`}>
-                <p className='fs-16 fw-semibold'>{item.name}</p>
+                <p className="fs-16 fw-semibold">{item.name}</p>
               </div>
               <div className={`${styles['col_5']} align-self-center`}>
-                <p className='fs-16 fw-semibold'>{item.role}</p>
+                <p className="fs-16 fw-semibold">{item.role}</p>
               </div>
               <div className={`${styles['col_6']} align-self-center`}>
-                <p className='fs-16 fw-semibold'>{item.decisionDate}</p>
+                <p className="fs-16 fw-semibold">{item.decisionDate}</p>
               </div>
               <div className={`${styles['col_2']} align-self-center`}>
-                <p className='fs-16 fw-semibold'>{item.processingDays}</p>
+                <p className="fs-16 fw-semibold">{item.processingDays}</p>
               </div>
               <div className={`${styles['col_1']} align-self-center`}>
-                <p className={`${item.status === 'Accepted' ? styles['accepted'] : styles['declined']} fs-16 fw-semibold `}>{item.status}</p>
+                <p
+                  className={`${
+                    item.status === 'Accepted'
+                      ? styles['accepted']
+                      : styles['declined']
+                  } fs-16 fw-semibold `}
+                >
+                  {item.status}
+                </p>
               </div>
             </div>
           ))}

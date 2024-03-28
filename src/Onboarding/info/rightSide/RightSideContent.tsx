@@ -560,12 +560,12 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
               />
             </Step>
             <Step stepNumber={20 - 1} currentStep={currentStep}>
-              <ScreenWithBarGraph
+              <ScreenWithSpeedometer
                 data={data[19 - 1]}
                 chartHeading="Target Bonus %"
-                setIsVideoSmall={setIsVideoSmall}
                 handleChangeQut={handleChangeQut}
                 answerType="targetBonus"
+                dollarIcon="$"
                 alldata={alldata}
                 industryName={
                   industry?.data?.answer || industry?.data[0]?.answer

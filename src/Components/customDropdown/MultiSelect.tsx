@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import Select, { components } from 'react-select'
-
+import styles from '../../Companydashboard/dashboard/dashboard.module.scss'
 const InputOption = ({
   getStyles,
   isDisabled,
@@ -66,6 +66,7 @@ export default function MultiSelect({
     <Select
       placeholder="Select Options"
       classNamePrefix="multi-select"
+      className={styles['multi-select-ui']}
       value={selectedvalues}
       isMulti
       closeMenuOnSelect={false}
@@ -79,6 +80,10 @@ export default function MultiSelect({
       options={options}
       components={{
         Option: InputOption,
+      }}
+      styles={{
+        // Fixes the overlapping problem of the component
+        menu: (provided) => ({ ...provided, zIndex: 9999 }),
       }}
     />
   )

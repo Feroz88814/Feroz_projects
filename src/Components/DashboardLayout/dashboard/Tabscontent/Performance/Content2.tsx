@@ -21,10 +21,11 @@ const Content2 = ({ chartData }: any) => {
   }
   const gaugeChart = parseInt(chartData?.Yours || 0)
   const barChart = chartData
+  console.log('anill', barChart)
   return (
     <div>
       <div className={`${styles['act-flex-inline']} mb-md-4`}>
-        <HeadingComponent title="Profit Growth" subTitle={true} />
+        <HeadingComponent title="Profit" subTitle={true} />
         <CustomTabs
           tabsData={tabsData}
           onTabSelect={handleTabSelect}
@@ -35,7 +36,7 @@ const Content2 = ({ chartData }: any) => {
       <div className={`${styles['act-tchart-maincontent']} mx-auto py-md-4`}>
         {activeTab === 0 && (
           <>
-            <HeadingComponent title="Profit Growth" chartTitle={true} />
+            <HeadingComponent title="Profit" chartTitle={true} />
             <AnimatedGaugeChart dataSet={gaugeChart} containerId="playguage2" />
           </>
         )}
@@ -43,7 +44,7 @@ const Content2 = ({ chartData }: any) => {
           <div
             className={`${styles['act-tchart-maincontent']} mx-auto py-md-4`}
           >
-            <HeadingComponent title="Profit Growth" chartTitle={true} />
+            <HeadingComponent title="Profit" chartTitle={true} />
             <div className={styles['act-barchart-wrap']}>
               <BarChart
                 value={barChart}

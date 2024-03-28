@@ -5,9 +5,11 @@ import am4themes_animated from '@amcharts/amcharts4/themes/animated'
 
 am4core.useTheme(am4themes_animated)
 
-function BarChart({ containerId, value, min, max, units }: any) {
+function BarChart({ containerId, value, min, max, units , errorLabel }: any) {
   const unitsvalue = units === undefined ? '' : units
   const chartRef = useRef<any>(null)
+
+  console.log("errorLabel" , errorLabel)
 
   useEffect(() => {
     let chart = am4core.create(containerId, am4charts.XYChart)
@@ -15,7 +17,7 @@ function BarChart({ containerId, value, min, max, units }: any) {
     chart.data = [
       {
         category: 'Median',
-        value: value?.Yours > 0 ? 50 : 0,
+        value: value?.median ? value?.median : 0,
       },
       {
         category: 'Yours',
@@ -23,10 +25,12 @@ function BarChart({ containerId, value, min, max, units }: any) {
       },
       {
         category: '90th',
-        value: value?.Yours > 0 ? 90 : 0,
+        value: value?.['90th_Percentile'] ? value?.['90th_Percentile'] : 0,
         // value: parseInt(max) - 10,
       },
     ]
+
+    console.log('value', value)
 
     let categoryAxis = chart.xAxes.push(new am4charts.CategoryAxis())
     categoryAxis.dataFields.category = 'category'
@@ -118,10 +122,11 @@ function BarChart({ containerId, value, min, max, units }: any) {
     range.label.margin(0, 10, 0, 0)
     chartRef.current = chart
 
-    if (value?.Yours === 0 || value?.Yours === undefined) {
+    if (errorLabel && (value?.Yours === 0 || value?.Yours === undefined)) {
       const noDataMessagecontainer = chart.chartContainer.createChild(
         am4core.Container,
       )
+
       noDataMessagecontainer.align = 'center'
       noDataMessagecontainer.isMeasured = false
       noDataMessagecontainer.x = am4core.percent(62)
@@ -135,13 +140,13 @@ function BarChart({ containerId, value, min, max, units }: any) {
       messageLabel.wrap = true
       //messageLabel.background.fill = am4core.color('white')
       //messageLabel.padding(10, 10, 5, 10)
-      messageLabel.fill = am4core.color('red')
+      messageLabel.fill = am4core.color('#326DE0')
     }
 
     return () => {
       chart.dispose()
     }
-  }, [containerId, value, min, max])
+  }, [containerId, value, min, max, errorLabel])
 
   useEffect(() => {
     if (chartRef.current) {
