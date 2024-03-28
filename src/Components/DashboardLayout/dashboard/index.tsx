@@ -45,7 +45,9 @@ const Dashboard = () => {
       <DashboardLayout>
         {/* main head */}
         <div className={`${styles['act-dashboard-head']} py-2 py-md-2 mt-3 mt-md-3`}>
-        <HeadingComponent title={`${name}'s Dashboard`} />
+          {name && 
+            <HeadingComponent title={`${name}'s Dashboard`} />
+          }
           {isDesktop ? ( <div className="act-btnContainer">
             <div
               className="act-btn act-border act-border-gray act-flexVr d-flex gap-2"

@@ -6,7 +6,7 @@
   bottom: 0;
   left: 0;
   background-color: var(--primary-blue-700);
-  z-index: 100;
+  z-index: 99999;
   transition: all 0.25s ease-in-out;
 
   @include respond(mobile) {

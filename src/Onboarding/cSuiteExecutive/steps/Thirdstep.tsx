@@ -71,9 +71,9 @@ const ThirdStep = (props: any) => {
   React.useEffect(() => {
     handleAfterChange(sliderValue)
   }, [activeUnit])
-
+  const [errorLabel, setErrorLabel] = useState(false)
   const handleAfterChange = (value: any) => {
-    console.log(value, 'value')
+    setErrorLabel(true)
     const convertValue = value + (activeUnit === 'Mn' ? '000000' : '000000000')
     const reqBody = {
       industry: getSelectCompany?.answer,
@@ -149,6 +149,7 @@ const ThirdStep = (props: any) => {
         <SpeedoMeter
           dataSet={silderData}
           title={`Size of your company by Revenue`}
+          errorLabel={errorLabel}
         />
       </div>
     </div>

@@ -144,7 +144,8 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
         (acc: any, cum: any) => +acc + +cum,
         0,
       )
-      if (num > 100 || num < 100) {
+      if ((num > 100 || num < 100) && (currentStep === 20 || currentStep === 21 || currentStep === 23 ||
+        currentStep === 25)) {
         showToast('percentage share must be equal to 100')
         return
       }
@@ -299,6 +300,8 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     //   .catch((err) => alert(err.message))
     router.push('/executive-dashboard/dashboard')
   }
+
+  console.log("currentStep" , currentStep)
   return (
     <>
       {data.length > 0 ? (
