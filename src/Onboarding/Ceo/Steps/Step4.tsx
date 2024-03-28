@@ -27,12 +27,14 @@ const Step4 = ({ data, handleChangeQut, alldata, answerType }: any) => {
       sec_data: 0,
     }
     handleChangeQut && handleChangeQut(qutParam)
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sliderValue])
-  
+
   const [silderData, setSliderData] = useState()
+  const [errorLabel, setErrorLabel] = useState(false)
   const handleAfterChange = () => {
     setSliderData(sliderValue)
+    setErrorLabel(true)
   }
   console.log(silderData, 'pass to chart..')
   return (
@@ -47,7 +49,11 @@ const Step4 = ({ data, handleChangeQut, alldata, answerType }: any) => {
             onChange={handleSliderChange}
             onChangeComplete={handleAfterChange}
             // unit={rcOption.unit_for_min + 's'}
-            unit={sliderValue > 1 ? rcOption.unit_for_min + 's' : rcOption.unit_for_min }
+            unit={
+              sliderValue > 1
+                ? rcOption.unit_for_min + 's'
+                : rcOption.unit_for_min
+            }
           />
 
           <div className="d-flex justify-content-between mt-1">
@@ -67,7 +73,11 @@ const Step4 = ({ data, handleChangeQut, alldata, answerType }: any) => {
         </div>
       </div>
       <div className="">
-        <SpeedoMeter dataSet={0} title={`Your tenure compared to your peers`} />
+        <SpeedoMeter
+          dataSet={0}
+          title={`Your tenure compared to your peers`}
+          errorLabel={errorLabel}
+        />
       </div>
     </div>
   )

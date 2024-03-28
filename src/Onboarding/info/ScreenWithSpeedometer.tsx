@@ -69,6 +69,7 @@ const ScreenWithSpeedometer = ({
   }, [sliderValue])
   const [silderData, setSliderData] = useState<any>()
   const [annualCash, setAnnualCash] = React.useState<any>()
+  const [errorLabel, setErrorLabel] = useState(false)
 
   useEffect(() => {
     handleAfterChange(sliderValue)
@@ -87,8 +88,8 @@ const ScreenWithSpeedometer = ({
   }, [sliderValue])
 
   const handleAfterChange = (value: any) => {
+    setErrorLabel(true)
     const getUser = getUserType('user')
-    console.log("getUser" , getUser)
     const reqBodyForExecSalaryComp = {
       industry: industryName,
       revenue: revenue,
@@ -110,7 +111,7 @@ const ScreenWithSpeedometer = ({
       CashBonusVal: parseInt(annualCash) || 0, // need to relook
     }
 
-    console.log("getUser" , getUser , getTitle)
+    console.log('getUser', getUser, getTitle)
 
     if (answerType === 'annualbasesalary') {
       getExecutiveSalaryComparisonData(reqBodyForExecSalaryComp)
@@ -131,12 +132,11 @@ const ScreenWithSpeedometer = ({
           setSliderData(null)
         })
     } else if (answerType === 'targetBonus') {
-
       const reqBody = {
         ...reqBodyForExecBonusComp,
         CashBonusVal: value,
       }
-      
+
       getExecutiveBonusComparisonData(reqBody)
         .then((res: any) => {
           if (res === null) {
@@ -191,6 +191,7 @@ const ScreenWithSpeedometer = ({
           title={
             chartHeading ? chartHeading : `Your tenure compared to your peers`
           }
+          errorLabel={errorLabel}
         />
       </div>
     </div>
