@@ -80,7 +80,15 @@
     }
   }
 }
-
+.cust-icon {
+  .react-dropdown-select-input,
+  .react-dropdown-select-content {
+    padding-left: 27px;
+    @include respond(mobile) {
+      font-size: 18px;
+    }
+  }
+}
 .multi-select {
   // &__menu{
   //   padding: 10px;
