@@ -29,6 +29,7 @@ import {
   saveData,
 } from '../../../pages/api/onboarding'
 import { showToast } from '../../../Components/Common/Methods'
+import EmployeesInCompany from '../EmployeesInCompany'
 
 const RightSideContent = ({ setIsVideoSmall }: any) => {
   const router = useRouter()
@@ -439,7 +440,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 alldata={alldata}
               />
             </Step>
-            {/* <Step stepNumber={7} currentStep={currentStep}>
+            <Step stepNumber={7} currentStep={currentStep}>
               <EmployeesInCompany
                 data={data[6]}
                 setIsVideoSmall={setIsVideoSmall}
@@ -447,7 +448,8 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 answerType="employessInCompany"
                 alldata={alldata}
               />
-            </Step> */}
+            </Step>
+            {/* Top achivements */}
             <Step stepNumber={8 - 1} currentStep={currentStep}>
               <TopAcheivements
                 data={data[7 - 1]}
@@ -488,6 +490,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 alldata={alldata}
               />
             </Step>
+            {/* Led an IPO end  */}
             <Step stepNumber={13 - 1} currentStep={currentStep}>
               <ComingSoonScreenSlider
                 data={data[12 - 1]}
