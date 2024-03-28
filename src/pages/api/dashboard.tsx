@@ -19,6 +19,35 @@ export const getDashboarddata = async () => {
     return err.response
   }
 }
+export const getSearchDashboarddata = async () => {
+  try {
+    const response = await api.get(base_url_app + '/my-search/get-search-data', getAuthToken())
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
+
+export const getConnectData = async (searchId: string) => {
+  try {
+    const accessToken = getSessionToken();
+    const response = await axios.get(base_url_app + `/my-search/get-excutive-data/${searchId}`, {
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        'Content-Type': 'application/json',
+      }
+    });
+    return response;
+  } catch (error) {
+    if (axios.isAxiosError(error)) {
+      return error.response;
+    } else {
+      console.error('Error:', error);
+      return null;
+    }
+  }
+};
+
 
 export const getSalaryRatio = async (params: any) => {
   try {
