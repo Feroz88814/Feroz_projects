@@ -53,7 +53,7 @@ const Step6 = ({ data, handleSelectedvalues, alldata }: any) => {
                 color: 'rgba(50, 50, 50, 0.75)',
               }}
             >
-              Slide to change
+              Slide to change %
             </p>
           </div>
         </div>
