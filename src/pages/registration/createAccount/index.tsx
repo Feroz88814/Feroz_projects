@@ -29,6 +29,7 @@ const CreateAccount = () => {
   const [userType, setUserType] = useState<any>()
   const [userDetails, setUserDetails] = useState<any>()
   const [selectedOption, setSelectedOption] = useState<string | null>('Public')
+  
   React.useEffect(() => {
     if (typeof window !== 'undefined') {
       const user = getUserType('user')
