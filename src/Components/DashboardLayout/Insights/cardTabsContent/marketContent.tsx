@@ -109,7 +109,7 @@ const MarketContent = ({ dashData }: any) => {
           setAnnualstock(res.data?.Yours || 0)
         })
         .catch((error: any) => {
-          console.log('error', error , targetBonus)
+          console.log('error', error, targetBonus)
         })
     }
   }, [dashData])
@@ -124,7 +124,7 @@ const MarketContent = ({ dashData }: any) => {
         >
           <p className="fs-18 fw-semibold">Annual Base Salary</p>
 
-          <div className='act-flexVr'>
+          <div className="act-flexVr">
             <AnimatedGaugeChart
               dataSet={baseSalary}
               containerId={'annualchartdiv1'}
@@ -146,7 +146,7 @@ const MarketContent = ({ dashData }: any) => {
         <div
           className={`${Insights['act-graph-container']} text-center act-panelcard-highlight`}
         >
-          <p className="fs-18 fw-semibold">annual cash bonus %</p>
+          <p className="fs-18 fw-semibold">Annual cash bonus </p>
           <div>
             {/* <BarChart
               containerId="targetchartdiv2"
@@ -155,12 +155,12 @@ const MarketContent = ({ dashData }: any) => {
               max={100}
               units={'%'}
             /> */}
-           <div className='act-flexVr'>
+            <div className="act-flexVr">
               <AnimatedGaugeChart
                 dataSet={annualStock}
                 containerId={'annualcash'}
-            />
-          </div>
+              />
+            </div>
           </div>
           <span className="act-chart-tagline">
             Based on data of public companies
@@ -178,11 +178,11 @@ const MarketContent = ({ dashData }: any) => {
           className={`${Insights['act-graph-container']} text-center act-panelcard-highlight`}
         >
           <p className="fs-18 fw-semibold">Annual Value of Stock Grant</p>
-          <div className='act-flexVr'>
-              <AnimatedGaugeChart
-                dataSet={annualStock}
-                containerId={'stockchartdiv3'}
-              />
+          <div className="act-flexVr">
+            <AnimatedGaugeChart
+              dataSet={annualStock}
+              containerId={'stockchartdiv3'}
+            />
           </div>
           <span className="act-chart-tagline">
             Based on data of public companies
