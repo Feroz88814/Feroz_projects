@@ -59,9 +59,9 @@ const SeeAllIndex = ({ dataset }: any) => {
   //const roleChart = parseInt(timeOfRole?.[0]?.sec_data || 0)
 
   //Peformance
-  const companyPerformance: any = Object.values(dataset).filter(
-    (value: any) => value?.answer_type === 'companyPerformance',
-  )
+  // const companyPerformance: any = Object.values(dataset).filter(
+  //   (value: any) => value?.answer_type === 'companyPerformance',
+  // )
   // const revenue_growth =
   //   companyPerformance.length > 0
   //     ? companyPerformance[0]?.answer[0]?.revenue_growth + '%'
