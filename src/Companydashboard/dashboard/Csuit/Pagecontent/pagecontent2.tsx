@@ -38,7 +38,6 @@ const PageContent2 = (props: any) => {
     setFormData({ ...formData, [type]: filteredValue })
   }
 
-  console.log('--formData--', formData)
   useEffect(() => {
     console.log(
       Object.values(formData).every((x: any) => x != '' || x.length != 0),

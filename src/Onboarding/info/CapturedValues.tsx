@@ -33,7 +33,9 @@ const CapturedValues = ({ setIsVideoSmall, alldata }: any) => {
     }
   }
 
-  const check = getValues?.annualbasesalary + getValues?.annualvalueofstock + getValues?.targetBonus + getValues?.valueofstockoptions
+  const check = (getValues?.annualbasesalary ? getValues?.annualbasesalary : 0)   + 
+                (getValues?.annualvalueofstock ? getValues?.annualvalueofstock : 0) + (getValues?.targetBonus ? getValues?.targetBonus : 0) + (getValues?.valueofstockoptions ? getValues?.valueofstockoptions : 0)
+
 
 
   const heading = `We take it that your approx annual salary is <span class="act-textgradient--slide">${
