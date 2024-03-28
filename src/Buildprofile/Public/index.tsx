@@ -44,7 +44,7 @@ const PublicPage = () => {
     }
     if (
       dataset &&
-      Object.values(dataset).every((value) => value !== undefined)
+      Object.values(dataset).every((value) => (value !== undefined && value !== ""))
     ) {
       if (currentStep < 6) {
         createCompany(dataset)
@@ -93,7 +93,7 @@ const PublicPage = () => {
     setOwneremail(val)
   }
   const goToPortfolio = () => {
-    alert('Your done...')
+    // alert('Your done...')
     router.push('/companieslite/portfolio')
   }
   const { data, postdata } = Datafetch('public')
@@ -232,13 +232,23 @@ const PublicPage = () => {
               Go to Portfolio
             </button>
           ) : (
-            <button
-              className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
-              onClick={handleNextStep}
-              // disabled={currentStep === totalSteps}
-            >
-              Continue
-            </button>
+            <div className="d-flex gap-5">
+              <button
+                className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
+                onClick={handleNextStep}
+                // disabled={currentStep === totalSteps}
+              >
+                Continue
+              </button>
+              {currentStep === 10 && (
+                <button
+                  className={`${styles.act_stepNext} act-btn act-border-pri-info d-flex gap-2`}
+                  onClick={() => setCurrentStep(currentStep + 1)}
+                >
+                  Skip
+                </button>
+              )}
+            </div>
           )}
 
           <p className="fs-18">

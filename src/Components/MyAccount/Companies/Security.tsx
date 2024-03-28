@@ -4,8 +4,12 @@ import * as Yup from 'yup'
 import { ErrorMessage, Field, Form, Formik, FieldArray } from 'formik'
 import styles from '../Myaccount.module.scss'
 import { CustomDropdown } from '../../customDropdown'
+import { changeCompanyPassword } from '../../../pages/api/companyMyAccount'
+import { useRouter } from 'next/router'
+import { showToast } from '../../Common/Methods'
 
 const SecurityInfo = ({ data }: any) => {
+  const router = useRouter()
   const changePassword = {
     oldPass: '',
     newPass: '',
@@ -32,7 +36,20 @@ const SecurityInfo = ({ data }: any) => {
   })
 
   const [roles, setRoles] = useState()
-  const handleChangePassword = () => {}
+  const handleChangePassword = (data: any) => {
+    const pwdData = {
+      current_password: data.oldPass,
+      new_password: data.newPass,
+      confirm_password: data.retypePass,
+    }
+    changeCompanyPassword(pwdData)
+      .then(() => {
+        localStorage.removeItem('actu_token')
+        localStorage.removeItem('userDetails')
+        router.push('/login')
+      })
+      .catch((err) => showToast(err.message))
+  }
   console.log(data, 'data')
 
   return (

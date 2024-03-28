@@ -8,12 +8,18 @@ import CompanyInfo from './CompanyInfo'
 import SecurityInfo from './Security'
 import MemberShip from './MemberShip'
 import CommunicationsPref from './CommunicationPref'
-import DashboardLayout from '../../DashboardLayout/DashboardLayout'
+import dynamic from 'next/dynamic'
+// import DashboardLayout from '../../DashboardLayout/DashboardLayout'
 
 interface DashboardLayoutProps {
   children?: ReactNode
 }
-
+const DashboardLayout = dynamic(
+  () => {
+    return import('../../DashboardLayout/DashboardLayout')
+  },
+  { ssr: false },
+)
 const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
   useRemoveBodyBorder()
 

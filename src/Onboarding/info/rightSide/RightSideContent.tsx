@@ -336,7 +336,11 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                     }
                   />
                   <div
-                    className={`${styles.progress_stage} d-flex justify-content-around ${currentStep > 4 ? `` : `${styles.progress_div_disabled}`}`}
+                    className={`${
+                      styles.progress_stage
+                    } d-flex justify-content-around ${
+                      currentStep > 4 ? `` : `${styles.progress_div_disabled}`
+                    }`}
                   >
                     CFO Role
                   </div>
@@ -347,7 +351,11 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                     currentStep={currentStep > 18 ? currentStep - 18 : 0}
                   />
                   <div
-                    className={` ${styles.progress_stage} d-flex justify-content-around ${currentStep > 18 ? `` : `${styles.progress_div_disabled}`}`}
+                    className={` ${
+                      styles.progress_stage
+                    } d-flex justify-content-around ${
+                      currentStep > 18 ? `` : `${styles.progress_div_disabled}`
+                    }`}
                   >
                     Salary
                   </div>
@@ -450,7 +458,8 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 answerType="employessInCompany"
                 alldata={alldata}
               />
-            </Step> */}
+            </Step>
+            {/* Top achivements */}
             <Step stepNumber={8 - 1} currentStep={currentStep}>
               <TopAcheivements
                 data={data[7 - 1]}
@@ -491,6 +500,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 alldata={alldata}
               />
             </Step>
+            {/* Led an IPO end  */}
             <Step stepNumber={13 - 1} currentStep={currentStep}>
               <ComingSoonScreenSlider
                 data={data[12 - 1]}
@@ -565,7 +575,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
             <Step stepNumber={20 - 1} currentStep={currentStep}>
               <ScreenWithSpeedometer
                 data={data[19 - 1]}
-                chartHeading="Target Bonus %"
+                chartHeading="Annual cash bonus"
                 handleChangeQut={handleChangeQut}
                 answerType="targetBonus"
                 dollarIcon="$"
