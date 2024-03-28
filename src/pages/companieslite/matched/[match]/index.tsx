@@ -27,7 +27,7 @@ console.log(loading)
         const fetchData = async () => {
             try {
                 setLoading(true);
-                const response = await getConnectData(userDataObj._id);
+                const response = await getConnectData(userDataObj?._id);
                 if (response && response.data) {
                     setData(response.data);
                 } else {
@@ -40,10 +40,10 @@ console.log(loading)
             }
         };
 
-        if (userDataObj._id) {
+        if (userDataObj?._id) {
             fetchData();
         }
-    }, [userDataObj._id]);
+    }, [userDataObj?._id]);
 
     //removing border
     useRemoveBodyBorder()

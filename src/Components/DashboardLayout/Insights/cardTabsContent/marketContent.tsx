@@ -9,9 +9,9 @@ import {
 } from '../../../../pages/api/onboardingSec'
 import { getLoggedInUser } from '../../../../pages/api/dashboard'
 import { calculatePercentages } from '../../../Common/Methods'
-const BarChart = dynamic(() => import('../../../Common/BarGraph/BarChart'), {
-  ssr: false,
-})
+// const BarChart = dynamic(() => import('../../../Common/BarGraph/BarChart'), {
+//   ssr: false,
+// })
 const AnimatedGaugeChart = dynamic(
   () => import('../../../Common/SpeedMeter/AnimatedGaugeChart'),
   { ssr: false },
@@ -109,7 +109,7 @@ const MarketContent = ({ dashData }: any) => {
           setAnnualstock(res.data?.Yours || 0)
         })
         .catch((error: any) => {
-          console.log('error', error)
+          console.log('error', error , targetBonus)
         })
     }
   }, [dashData])
