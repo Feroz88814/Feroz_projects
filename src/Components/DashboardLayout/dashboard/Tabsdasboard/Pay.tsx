@@ -111,7 +111,7 @@ const PayContent = ({ dataset }: any) => {
         designation: userType !== 'CEO' ? getTitle?.[1] : userType,
         revenueGrowthprct: revenueGrow || 0,
         total_comp: totalComp || 0,
-      }).then((res: any) => setMaindex(res?.data?.['dial in the middle'] || 0))
+      }).then((res: any) => setMaindex(res?.data?.['dial at'] || 0))
 
       getPVIndex({
         industry: industry,
@@ -120,13 +120,7 @@ const PayContent = ({ dataset }: any) => {
         revenueGrowthprct: revenueGrow || 0,
         GrossMarginPercent: grossMargin || 0,
         total_comp: totalComp || 0,
-      }).then((res: any) =>
-        setPvindex(
-          res?.data?.[
-            'dial moves by scale across the semi circle of speedometer'
-          ] || 0,
-        ),
-      )
+      }).then((res: any) => setPvindex(res?.data?.['dial at'] || 0))
 
       getPMIndex({
         industry: industry,

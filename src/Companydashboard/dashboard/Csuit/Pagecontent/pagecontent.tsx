@@ -21,22 +21,12 @@ const PageContent = (props: any) => {
         <h4 className="fs-20 fw-semibold mt-5">C-Suite Leaders</h4>
         <CustomDropdown
           values={industry}
-          // placeholder={
-          //   <>
-          //     <Image
-          //       src={searchImg}
-          //       alt="Search Icon"
-          //       width={20}
-          //       height={20}
-          //       className="m-2"
-          //     />
-          //   </>
-          // }
           onChange={(selected: any) => {
             setIndustry(selected)
             handleChange(selected)
           }}
           options={options}
+          custIcon={true}
         />
       </div>
     </>

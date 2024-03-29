@@ -8,6 +8,7 @@ import {
   currencyConverter,
 } from '../../../../Common/Methods'
 import {
+  getGrossMarginValue,
   getMAIndex,
   getPMIndex,
   getPVIndex,
@@ -58,9 +59,9 @@ const SeeAllIndex = ({ dataset }: any) => {
   //const roleChart = parseInt(timeOfRole?.[0]?.sec_data || 0)
 
   //Peformance
-  const companyPerformance: any = Object.values(dataset).filter(
-    (value: any) => value?.answer_type === 'companyPerformance',
-  )
+  // const companyPerformance: any = Object.values(dataset).filter(
+  //   (value: any) => value?.answer_type === 'companyPerformance',
+  // )
   // const revenue_growth =
   //   companyPerformance.length > 0
   //     ? companyPerformance[0]?.answer[0]?.revenue_growth + '%'
@@ -74,11 +75,24 @@ const SeeAllIndex = ({ dataset }: any) => {
   const revenueGrowVal = revenue_growth[0]?.answer
   const revenueGrow =
     typeof revenueGrowVal === 'object' ? revenueGrowVal[0] : revenueGrowVal
-  // const revenueGrowthChart = parseInt(revenue_growth?.[0]?.sec_data?.Yours)
-  const profit_growth =
-    companyPerformance.length > 0
-      ? companyPerformance[0]?.answer[0]?.profit_growth + '%'
-      : '-'
+  const [marGrow, setMarGrow] = useState<any>()
+  const gross_growth: any = Object.values(dataset).filter(
+    (value: any) => value?.answer_type === 'grossMargin',
+  )
+  useEffect(() => {
+    getGrossMarginValue({
+      industry: industry,
+      grossMarginPercent:
+        typeof gross_growth[0]?.answer === 'object'
+          ? gross_growth[0]?.answer[0]
+          : gross_growth[0]?.answer,
+    })
+      .then((res: any) => setMarGrow(res.data))
+      .catch((err: any) => console.log(err))
+  }, [])
+  const profit_growth = marGrow?.Yours
+    ? Math.round(marGrow?.Yours) + '%'
+    : '-'
 
   // const profitGrowthChart = parseInt(companyPerformance?.[0]?.sec_data?.Yours)
   const getvalueGrowth: any = Object.values(dataset).filter(
@@ -175,7 +189,7 @@ const SeeAllIndex = ({ dataset }: any) => {
       }).then((res: any) =>
         setMaindex(
           res?.data?.[
-            'dial moves by scale across the semi circle of speedometer'
+          'dial moves by scale across the semi circle of speedometer'
           ] || 0,
         ),
       )
@@ -187,14 +201,14 @@ const SeeAllIndex = ({ dataset }: any) => {
         revenueGrowthprct: revenueGrow || 0,
         GrossMarginPercent: grossMargin || 0,
         total_comp: totalComp || 0,
-      }).then((res: any) => setPvindex(res.data))
+      }).then((res: any) => setPvindex(res?.data?.['dial at'] || 0))
 
       getPMIndex({
         industry: industry,
         revenue: revenueVa,
         designation: userType !== 'CEO' ? getTitle?.[1] : userType,
         total_comp: totalComp || 0,
-      }).then((res: any) => setPmindex(res.data))
+      }).then((res: any) => setPmindex(res?.data?.Yours || 0))
     }
   }, [])
   const data = [
@@ -233,7 +247,7 @@ const SeeAllIndex = ({ dataset }: any) => {
         {
           name: 'Profit Growth',
           value: profit_growth,
-          dataSet: 0,
+          dataSet: marGrow < 1 ? 0 : marGrow,
           containerId: 'profitGrowth',
         },
         {
@@ -300,17 +314,32 @@ const SeeAllIndex = ({ dataset }: any) => {
                       </h6>
                     </div>
                     <div
-                      className={`${styles['act-barchart-wrap']} ${
-                        (metric.dataSet > 0 ||
-                          categoryData.category === 'Pay') &&
+                      className={`${styles['act-barchart-wrap']} ${(metric.dataSet > 0 ||
+                        categoryData.category === 'Pay') &&
                         'act-panelcard-highlight'
-                      } `}
+                        } `}
                     >
                       <AnimatedGaugeChart
-                        dataSet={metric.dataSet}
+                        dataSet={
+                          (metric.name === 'MA Index' ||
+                            metric.name === 'PV Index') &&
+                          metric.dataSet === 0
+                            ? 0.5
+                            : metric.dataSet
+                        }
                         containerId={metric.containerId}
-                        min={categoryData.category === 'Pay' ? 0 : 0}
-                        max={categoryData.category === 'Pay' ? 1.5 : 100}
+                        min={
+                          metric.name === 'MA Index' ||
+                          metric.name === 'PV Index'
+                            ? 0.5
+                            : 0
+                        }
+                        max={
+                          metric.name === 'MA Index' ||
+                          metric.name === 'PV Index'
+                            ? 1.5
+                            : 100
+                        }
                       />
                     </div>
                   </div>
