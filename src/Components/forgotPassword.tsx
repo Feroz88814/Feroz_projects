@@ -32,11 +32,12 @@ const ForgotPassword = (props: any) => {
           if (res.data.token) {
             setToken(res.data.token)
             setstep(2)
-          } else alert('something went wrong')
+          } 
+          //else alert('something went wrong')
         })
-        .catch((err) => {
+        .catch(() => {
           setLoading(false)
-          alert(err.message)
+          // alert(err.message)
         })
     } else {
       axios
@@ -159,11 +160,12 @@ const ForgotPassword = (props: any) => {
               },
               `/companies/login/change-password`,
             )
-          } else alert('technical error, please try again')
+          } 
+          // else alert('technical error, please try again')
         })
-        .catch((err) => {
+        .catch(() => {
           setLoading(false)
-          alert(err.message)
+          // alert(err.message)
         })
     } else {
       axios
