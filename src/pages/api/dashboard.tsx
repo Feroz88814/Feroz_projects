@@ -46,6 +46,26 @@ export const getConnectData = async (searchId: string) => {
       return null;
     }
   }
+}
+;
+export const companySizeData = async () => {
+  try {
+    const accessToken = getSessionToken();
+    const response = await axios.get(base_url_app + `/token/get-portfolio-data`, {
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        'Content-Type': 'application/json',
+      }
+    });
+    return response;
+  } catch (error) {
+    if (axios.isAxiosError(error)) {
+      return error.response;
+    } else {
+      console.error('Error:', error);
+      return null;
+    }
+  }
 };
 
 

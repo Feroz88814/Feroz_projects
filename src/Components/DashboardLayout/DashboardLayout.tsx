@@ -35,7 +35,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
     { icon: dashboardIcon, name: 'Dashboard', slug: 'dashboard' },
     // { icon: insightsIcon, name: 'Insights', slug: 'insights' },
     { icon: newsIcon, name: 'News', slug: 'news', disabled: true },
-    { icon: portfolioIcon, name: 'Portfolio', slug: 'portfolio', disabled: true},
+    { icon: portfolioIcon, name: 'Portfolio', slug: 'portfolio', disabled: false},
     { icon: jobsIcon, name: 'Jobs', slug: 'jobs', disabled: true},
     { icon: accounts, name: 'My Account', slug: 'account', disabled: true},
   ]
