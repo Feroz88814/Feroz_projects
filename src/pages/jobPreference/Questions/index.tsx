@@ -8,8 +8,11 @@ import Step2 from '../../../JobPreferences/Questions/Steps/step2'
 import Step3 from '../../../JobPreferences/Questions/Steps/step3'
 import style from '../../../JobPreferences/jobpreference.module.css'
 import { useRemoveBodyBorder } from '../../../Components/Common/Methods'
+import axios from 'axios'
+import { base_url } from '../../api/base'
 
-function JobPreference() {
+function JobPreference({ data, error }: any) {
+  console.log(data)
   useRemoveBodyBorder()
 
   const totalSteps = 3
@@ -25,6 +28,14 @@ function JobPreference() {
   const handleBack = () => {
     if (currentStep > 1) setCurrentStep(currentStep - 1)
     else router.push('/jobPreference')
+  }
+
+  if (error) {
+    return (
+      <h1 className="text-center w-100 h-100 my-5">
+        something went wrong please refresh the page
+      </h1>
+    )
   }
 
   return (
@@ -57,3 +68,12 @@ function JobPreference() {
 }
 
 export default JobPreference
+export async function getServerSideProps() {
+  try {
+    const response = await axios.post(`${base_url}/job-preferences`)
+    const data = response.data.data[0]
+    return { props: { data } }
+  } catch (error: any) {
+    return { props: { error: error.message } }
+  }
+}

@@ -6,8 +6,10 @@ import styles from '../../JobPreferences/jobpreference.module.scss'
 import Logo from '../../../public/images/svg/full_logo.svg'
 import { useRouter } from 'next/router'
 import { Container } from 'react-bootstrap'
+import axios from 'axios'
+import { base_url } from '../api/base'
 
-function JobQuestions() {
+function JobQuestions({ data,error }: any) {
   gsap.registerPlugin(ScrollTrigger)
 
   const textRef1 = useRef(null)
@@ -76,6 +78,14 @@ function JobQuestions() {
     }
   }, [])
 
+  if (error) {
+    return (
+      <h1 className="text-center w-100 h-100 my-5">
+        something went wrong please refresh the page
+      </h1>
+    )
+  }
+
   return (
     <div>
       <section className={styles.job_banner}>
@@ -86,36 +96,47 @@ function JobQuestions() {
           </a>
 
           <div className={styles.job_banner_txt}>
-            <h1 ref={textRef1} className="h1">
-              What are your
+            <h1
+              ref={textRef1}
+              className="h1"
+              dangerouslySetInnerHTML={{ __html: data?.title }}
+            />
+            {/* What are your
               <br /> <span>desired specifications</span>
               <br /> for your upcoming job?
-            </h1>
+            </h1> */}
           </div>
 
           {/* Text 2 */}
           <div className={`${styles.job_banner_txt} ${styles.snd_txt}`}>
-            <h1 ref={textRef2} className="h1">
-              <p
+            {/* Preferences for the next job? */}
+            <h1
+              ref={textRef2}
+              className="h1"
+              dangerouslySetInnerHTML={{
+                __html: `<p
                 className="fs-20 text-black-50 p-2"
                 style={{ letterSpacing: 'normal' }}
               >
-                Preferences for the next job?
+                ${data?.subContent}
               </p>
-              Actualized will connect you to <br />{' '}
+              ${data?.onboardingOption[0]?.text_content} `,
+              }}
+            />
+            {/* Actualized will connect you to <br />{' '}
               <span>
                 opportunities that align
                 <br /> with your preferences.
-              </span>
-            </h1>
+              </span> */}
           </div>
 
           {/* Text 3 */}
           <div className={`${styles.job_banner_txt} ${styles.thrd_txt}`}>
             <div ref={textRef3}>
               <p>
-                Let us help you find opportunities that maximize the value of
-                your career.
+                {/* Let us help you find opportunities that maximize the value of
+                your career. */}
+                {data?.onboardingOption[1]?.text_content}
               </p>
               <button
                 onClick={handleClick}
@@ -133,3 +154,12 @@ function JobQuestions() {
 }
 
 export default JobQuestions
+export async function getServerSideProps() {
+  try {
+    const response = await axios.post(`${base_url}/job-preferences`)
+    const data = response.data.data[0]
+    return { props: { data } }
+  } catch (error: any) {
+    return { props: { error: error.message } }
+  }
+}
