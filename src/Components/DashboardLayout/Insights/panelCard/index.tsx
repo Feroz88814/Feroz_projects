@@ -8,11 +8,36 @@ const BarChart = dynamic(() => import('../../../Common/BarGraph/BarChart'), {
 
 const PanelCard = ({ title, number, value, containerId, highlight }: any) => {
   console.log(number, 'number')
-  const chartValue = {
-    median: 50,
-    Yours: value?.Yours,
-    '90th_Percentile': 90,
-  }
+  const chartValue =
+    title === 'Revenue/Salary' ||
+    title === 'Profit/Salary' ||
+    title === 'Base/Total Compensation' ||
+    title === 'Bonus/Total Compensation' ||
+    title === 'Stock/Total Compensations'
+      ? {
+          median: value?.median,
+          Yours: value?.Yours,
+          '90th_Percentile': value?.['90th_Percentile'],
+        }
+      : {
+          median: 50,
+          Yours: value?.Yours,
+          '90th_Percentile': 90,
+        }
+  const min =
+    title === 'Revenue/Salary' || title === 'Profit/Salary'
+      ? value?.YRange
+        ? Math.min(...value?.YRange)?.toFixed(2)
+        : 0
+      : 0
+  const max =
+    title === 'Revenue/Salary' || title === 'Profit/Salary'
+      ? value?.YRange
+        ? Math.max(...value?.YRange)?.toFixed(2)
+        : 100
+      : 100
+  const unit =
+    title === 'Revenue/Salary' || title === 'Profit/Salary' ? '' : '%'
   return (
     <div className={`${styles['act-panelcard']} act-border-rec p-0`}>
       <div className={`${styles['act-panelcard__head']} act-flexVr`}>
@@ -29,9 +54,9 @@ const PanelCard = ({ title, number, value, containerId, highlight }: any) => {
         <BarChart
           containerId={containerId}
           value={chartValue}
-          min={0}
-          max={100}
-          units={'%'}
+          min={min}
+          max={max}
+          units={unit}
         />
       </div>
     </div>

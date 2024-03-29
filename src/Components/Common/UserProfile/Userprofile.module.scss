@@ -3,6 +3,8 @@
 
 .mContainer {
   @include respond(mobile) {
+    position: absolute;
+    right: 0;
     background: linear-gradient(
         0deg,
         rgba(222, 227, 251, 0.3) 0%,
@@ -10,7 +12,7 @@
       ),
       #fff;
     padding: rem(20px);
-    width: 100%;
+    // width: 100%;
     text-align: center;
   }
 }

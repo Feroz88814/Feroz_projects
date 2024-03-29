@@ -147,7 +147,7 @@ const PayContent = ({ dataset }: any) => {
     {
       title: 'PM Index',
       description: `Your pay matched with companies similar in size to your company.`,
-      number: `${pmIndex}`,
+      number: ``,
       content: <Content3 chartData={pmIndex} />,
     },
   ]
