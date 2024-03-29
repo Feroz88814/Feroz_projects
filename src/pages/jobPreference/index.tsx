@@ -9,7 +9,7 @@ import { Container } from 'react-bootstrap'
 import axios from 'axios'
 import { base_url } from '../api/base'
 
-function JobQuestions({ data,error }: any) {
+function JobQuestions({ data, error }: any) {
   gsap.registerPlugin(ScrollTrigger)
 
   const textRef1 = useRef(null)
@@ -85,7 +85,6 @@ function JobQuestions({ data,error }: any) {
       </h1>
     )
   }
-
   return (
     <div>
       <section className={styles.job_banner}>
@@ -109,25 +108,18 @@ function JobQuestions({ data,error }: any) {
 
           {/* Text 2 */}
           <div className={`${styles.job_banner_txt} ${styles.snd_txt}`}>
-            {/* Preferences for the next job? */}
             <h1
               ref={textRef2}
               className="h1"
               dangerouslySetInnerHTML={{
-                __html: `<p
-                className="fs-20 text-black-50 p-2"
-                style={{ letterSpacing: 'normal' }}
-              >
-                ${data?.subContent}
-              </p>
-              ${data?.onboardingOption[0]?.text_content} `,
+                __html: `
+        <p class="fs-20 text-black-50 p-2" style="letter-spacing: normal;">
+          ${data?.subContent}
+        </p>
+        ${data?.onboardingOption[0]?.text_content}
+      `,
               }}
             />
-            {/* Actualized will connect you to <br />{' '}
-              <span>
-                opportunities that align
-                <br /> with your preferences.
-              </span> */}
           </div>
 
           {/* Text 3 */}

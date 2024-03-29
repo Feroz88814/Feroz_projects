@@ -12,7 +12,6 @@ import axios from 'axios'
 import { base_url } from '../../api/base'
 
 function JobPreference({ data, error }: any) {
-  console.log(data)
   useRemoveBodyBorder()
 
   const totalSteps = 3
@@ -48,9 +47,9 @@ function JobPreference({ data, error }: any) {
             <BackIcon />
           </div>
           <div className="container">
-            {currentStep === 1 && <Step1 fromStep />}
-            {currentStep === 2 && <Step2 />}
-            {currentStep === 3 && <Step3 />}
+            {currentStep === 1 && <Step1 data={data[1]} />}
+            {currentStep === 2 && <Step2 data={data[2]} />}
+            {currentStep === 3 && <Step3 data={data[3]} />}
 
             <div>
               <button
@@ -71,7 +70,7 @@ export default JobPreference
 export async function getServerSideProps() {
   try {
     const response = await axios.post(`${base_url}/job-preferences`)
-    const data = response.data.data[0]
+    const data = response.data.data
     return { props: { data } }
   } catch (error: any) {
     return { props: { error: error.message } }

@@ -3,26 +3,36 @@ import styles from '../../jobpreference.module.scss'
 import { Col, Row } from 'react-bootstrap'
 import RangeSlider from '../../../Components/Common/rangeInput'
 import JobRolesCard from '../JobRolesCard'
-
-const Step3 = () => {
-  const data = [
-    {
-      acf_fc_layout: 'range_buttons',
-      min: '10',
-      unit_for_min: '%',
-      max: '100',
-      unit_for_max: '%',
-      label: '-20  to 100',
-    },
-  ]
-
-  const rcsliderOptions = data
-  const [selectedRange, setSelectedRange] = useState(rcsliderOptions[0])
-  console.log('--21--', setSelectedRange)
-  const [sliderValue, setSliderValue] = useState<[number, number]>([10, 100])
+interface Step3Props {
+  data: {
+    title: string
+    subContent: string
+    onboardingOption: {
+      acf_fc_layout: string
+      min: string
+      unit_for_min: string
+      max: string
+      unit_for_max: string
+      label: string
+    }[]
+  }
+}
+const Step3: React.FC<Step3Props> = ({ data }) => {
+  const { title, subContent, onboardingOption } = data
+  const [selectedRange, setSelectedRange] = useState({
+    min: onboardingOption[0].min,
+    max: onboardingOption[0].max,
+    unit_for_min: onboardingOption[0].unit_for_min,
+    unit_for_max: onboardingOption[0].unit_for_max,
+  })
+  console.log('--28--', setSelectedRange)
+  const [sliderValue, setSliderValue] = useState<[number, number]>([
+    parseInt(selectedRange.min),
+    parseInt(selectedRange.max),
+  ])
   const [options, setOptions] = useState<
     Array<{ label: string; value: string }>
-  >([]) // Update the type of options
+  >([])
 
   useEffect(() => {
     const generatedOptions = []
@@ -44,11 +54,8 @@ const Step3 = () => {
       <Col md={7}>
         <div className={styles.frm_sp}>
           <div>
-            <h2>Minimum expected increase in Total compensation</h2>
-            <p>
-              We will not share this data with prospective employers. This data
-              will help Actualized match you better.
-            </p>
+            <h2>{title}</h2>
+            <p>{subContent}</p>
             <div className={styles.slider_range}>
               <RangeSlider
                 min={parseInt(selectedRange.min)}

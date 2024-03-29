@@ -1,32 +1,38 @@
-import React, { useState } from 'react'
+import React, { useState, useMemo } from 'react'
 import style from '../../jobpreference.module.scss'
 import { Col, Row } from 'react-bootstrap'
 import MultiSelect from '../../../Components/customDropdown/MultiSelect'
 import JobRolesCard from '../JobRolesCard'
 
-const options = [
-  { label: 'Google', value: 'Google' },
-  { label: 'IBM', value: 'IBM' },
-  { label: 'Amazon', value: 'Amazon' },
-  { label: 'TCS', value: 'TCS' },
-  { label: 'Terralogic', value: 'Terralogic' },
-  { label: 'Infosys', value: 'Infosys' },
-  { label: 'HCL', value: 'HCL' },
-  { label: 'Cognizant', value: 'Cognizant' },
-  { label: 'Wipro', value: 'Wipro' },
-  { label: 'Americal Express', value: 'Americal Express' },
-  { label: 'Figma', value: 'Figma' },
-  { label: 'Adobe', value: 'Adobe' },
-]
+interface Step2Props {
+  data: {
+    title: string
+    onboardingOption: {
+      acf_fc_layout: string
+      onboading_dropdown: { items: string }[]
+    }[]
+  }
+}
 
-const Step2 = () => {
+const Step2: React.FC<Step2Props> = ({ data }) => {
   const [jobRoles, setJobRoles] = useState<any[]>([])
+
+  // Memoize options array
+  const options = useMemo(
+    () =>
+      data.onboardingOption[0].onboading_dropdown.map((option) => ({
+        label: option.items,
+        value: option.items,
+      })),
+    [data.onboardingOption],
+  )
+
   return (
     <Row className="justify-content-between">
       <Col md={7}>
         <div className={style.frm_sp}>
           <div>
-            <h2>Companies I may want to work with</h2>
+            <h2>{data.title}</h2>
             <MultiSelect
               options={options}
               setSelectedvalues={setJobRoles}
@@ -39,7 +45,7 @@ const Step2 = () => {
         <JobRolesCard
           options={options}
           selectedOptions={jobRoles}
-          fromStep={false}
+          fromStep2={false}
         />
       </Col>
     </Row>

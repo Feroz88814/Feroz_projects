@@ -7,7 +7,7 @@
   border-radius: 16px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 40px;
+  gap: 10px;
   padding: 25px;
   @include respond(large) {
     min-height: 55vh;

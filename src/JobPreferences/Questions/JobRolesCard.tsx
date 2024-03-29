@@ -20,6 +20,7 @@ interface JobRolesCardProps {
   selectedOptions: SelectedOption[]
   sliderValue?: number
   fromStep?: boolean
+  fromStep2?: boolean
 }
 
 const JobRolesCard: React.FC<JobRolesCardProps> = ({
@@ -27,6 +28,7 @@ const JobRolesCard: React.FC<JobRolesCardProps> = ({
   selectedOptions,
   sliderValue,
   fromStep = true,
+  fromStep2 = true,
 }: any) => {
   const [activeSlideIndex, setActiveSlideIndex] = useState<number>(
     Math.floor(sliderValue / 10),
@@ -55,14 +57,9 @@ const JobRolesCard: React.FC<JobRolesCardProps> = ({
     let currentIndex = array.length
     let temporaryValue
     let randomIndex
-
-    // While there remain elements to shuffle...
     while (0 !== currentIndex) {
-      // Pick a remaining element...
       randomIndex = Math.floor(Math.random() * currentIndex)
       currentIndex -= 1
-
-      // And swap it with the current element.
       temporaryValue = array[currentIndex]
       array[currentIndex] = array[randomIndex]
       array[randomIndex] = temporaryValue
@@ -77,18 +74,18 @@ const JobRolesCard: React.FC<JobRolesCardProps> = ({
         <div className="cards-container">
           <div
             className={`${
-              fromStep
-                ? `${styles.card} justify-content-center`
-                : `${styles.card}`
+              !fromStep || fromStep2
+                ? `${styles.card} fs-2 gap-4`
+                : `${styles.card} fs-24 gap-4`
             }`}
           >
             {shuffleArray(options).map((option: any, index: number) => (
               <p
-                className={`fs-2 ${renderSelected ? styles.transition : ''}`}
+                className={` ${renderSelected ? styles.transition : ''}`}
                 key={index}
-                style={{
-                  marginLeft: selectedOptions.length ? '20px' : '0px',
-                }}
+                // style={{
+                //   marginLeft: selectedOptions.length ? '20px' : '0px',
+                // }}
               >
                 {option.value}
               </p>
@@ -97,7 +94,7 @@ const JobRolesCard: React.FC<JobRolesCardProps> = ({
           {selectedOptions.length > 0 && (
             <div className={styles.selected}>
               {selectedOptions.map((option: any, index: any) => (
-                <p className={`${styles.textContent} fs-40`} key={index}>
+                <p className={`${styles.textContent} fs-36`} key={index}>
                   {option.value}
                 </p>
               ))}
