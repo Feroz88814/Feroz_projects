@@ -46,10 +46,16 @@ const PageContent2 = (props: any) => {
       ? selected
       : intialValues,
   )
-
-  const handleInput = (type: string, val: never[]) => {
-    console.log(type, val)
-    setFormData({ ...formData, [type]: val })
+  // const handleInput = (type: string, val: never[]) => {
+  //   console.log(type, val)
+  //   setFormData({ ...formData, [type]: val })
+  // }
+  const handleInput = (type: string, val: string | never[]) => {
+    let filteredValue = val
+    if (typeof val === 'string') {
+      filteredValue = val.replace(/[^0-9$]/g, '') // Allow only numbers and dollar sign
+    }
+    setFormData({ ...formData, [type]: filteredValue })
   }
   useEffect(() => {
     console.log(
@@ -194,14 +200,14 @@ const PageContent2 = (props: any) => {
                   className={`${styles['field-label-suit-slider']} form-floating`}
                 >
                   <Field
-                    type="number"
+                    type="text"
                     className="form-control"
                     name="ticket_symbol"
                     id="ticket_symbol"
                     autoComplete="off"
                     placeholder=" "
                     value={formData['inp4']}
-                    onChange={(e: { target: { value: never[] } }) =>
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                       handleInput('inp4', e.target.value)
                     }
                   />
@@ -219,14 +225,14 @@ const PageContent2 = (props: any) => {
                   className={`${styles['field-label-suit-slider']} form-floating`}
                 >
                   <Field
-                    type="number"
+                    type="text"
                     className="form-control"
                     name="company_name"
                     id="company_name"
                     autoComplete="off"
                     placeholder=" "
                     value={formData['inp5']}
-                    onChange={(e: { target: { value: never[] } }) =>
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                       handleInput('inp5', e.target.value)
                     }
                   />

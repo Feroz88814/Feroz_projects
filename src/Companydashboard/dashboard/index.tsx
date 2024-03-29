@@ -1,17 +1,8 @@
 import React from 'react'
-// import DashboardLayout from '../../Companydashboard'
-import HeadingComponent from '../Common/Title'
-import styles from './dashboard.module.scss'
-import PortfolioBanners from '../../Companydashboard/Portfolio/portfolioBanners'
-import NewSearch from './newsearch'
-import dynamic from 'next/dynamic'
 
-const DashboardLayout = dynamic(
-  () => {
-    return import('../../Companydashboard')
-  },
-  { ssr: false },
-)
+import PortfolioBanners from '../../Companydashboard/Portfolio/portfolioBanners'
+import RolesList from '../../pages/companieslite/roleslist'
+import DashboardLayout from '../../Components/DashboardLayout/DashboardLayout'
 const Dashboard = () => {
   const [showCompanyPortfolio, setShowCompanyPortfolio] = React.useState(false)
   const handleViewCompanyPortfolio = () => {
@@ -19,20 +10,16 @@ const Dashboard = () => {
   }
   return (
     <div>
-      <DashboardLayout>
-        {showCompanyPortfolio ? (
-          <>
-            <div className={`${styles['act-list-head']} px-5`}>
-              <div className={styles['act-dashboard-content']}>
-                <HeadingComponent title="Current Search" />
-              </div>
-            </div>
-            <NewSearch />
-          </>
-        ) : (
+      {showCompanyPortfolio ? (
+        <>
+          <RolesList />
+        </>
+      ) : (
+        <DashboardLayout>
           <PortfolioBanners newSearchPage={handleViewCompanyPortfolio} />
-        )}
-      </DashboardLayout>
+        </DashboardLayout>
+      )}
+
     </div>
   )
 }

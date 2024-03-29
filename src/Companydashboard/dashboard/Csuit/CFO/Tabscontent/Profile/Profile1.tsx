@@ -10,10 +10,10 @@ const Profile1 = () => {
     { name: 'Tesla', companyType: 'Consulting,2021-present', location: 'Buffalo, New York', experience:  3},
     { name: 'Accenture', companyType: 'Auto Manufacture', location: 'Buffalo, New York', experience: 2},
     { name: 'IBM', companyType: 'Technology,2021-present', location: 'Buffalo, New York', experience: 1},
-    { name: 'IBM', companyType: 'Technology,2021-present', location: 'Buffalo, New York', experience: 1},
-    { name: 'IBM', companyType: 'Technology,2021-present', location: 'Buffalo, New York', experience: 1},
-    { name: 'IBM', companyType: 'Technology,2021-present', location: 'Buffalo, New York', experience: 1},
-    { name: 'IBM', companyType: 'Technology,2021-present', location: 'Buffalo, New York', experience: 1},
+    // { name: 'IBM', companyType: 'Technology,2021-present', location: 'Buffalo, New York', experience: 1},
+    // { name: 'IBM', companyType: 'Technology,2021-present', location: 'Buffalo, New York', experience: 1},
+    // { name: 'IBM', companyType: 'Technology,2021-present', location: 'Buffalo, New York', experience: 1},
+    // { name: 'IBM', companyType: 'Technology,2021-present', location: 'Buffalo, New York', experience: 1},
   ];
   console.log(totalExprienceData, "hello");
   return (

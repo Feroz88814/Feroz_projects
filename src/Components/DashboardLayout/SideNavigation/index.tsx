@@ -13,6 +13,7 @@ interface Page {
   icon: string
   name: string
   slug: string
+  disabled?: boolean
 }
 
 interface SideNavigationProps {
@@ -76,7 +77,7 @@ const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
                 router.asPath === `/${module}/${page.slug}`
                   ? styles.active
                   : null
-              }`}
+              } ${page.disabled ? styles.disabled : null}`}
               key={page.slug}
             >
               <div

@@ -1,0 +1,33 @@
+import React from 'react'
+import DashboardLayout from '../..'
+import { useRouter } from 'next/router'
+import TableHeading from '../../Common/tableheading'
+import styles from '../../../Companydashboard/dashboard/dashboard.module.scss'
+import TableContent from '../Csuit/Pagecontent/tablecontent'
+
+const MatchSuit = (userData: any) => {
+    const router = useRouter()
+    console.log("anil", userData?.userData);
+    const handleViewSearch = () => {
+        router.push(`/companieslite/roleslist`)
+    }
+    return (
+        <div>
+            <DashboardLayout>
+                <div
+                    className={styles['act-table-head']}
+                >
+                    <TableHeading
+                        title="Matched CFOs (30)"
+                        handlesearch={handleViewSearch}
+                    />
+
+                </div>
+
+                <TableContent userData={userData?.userData} />
+            </DashboardLayout>
+        </div>
+    )
+}
+
+export default MatchSuit

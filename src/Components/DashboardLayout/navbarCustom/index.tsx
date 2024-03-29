@@ -4,7 +4,7 @@ import Image from 'next/image'
 import styles from './navbarCustom.module.scss'
 import NavbarLogo from '../../../../public/images/svg/mobile-logo.svg'
 import Link from 'next/link'
-import AuthorFig2 from '../../../../public/images/dashboard/profile_img.png'
+import AuthorFig2 from '../../../../public/images/dashboard/user_profile.webp'
 import { NavbarCustomProps } from '../DashboardLayout'
 import { useWindowSize } from '../../Common/Methods'
 

@@ -1,177 +1,61 @@
 import React from 'react'
 import Image from 'next/image'
-import profile from '../../../../../public/images/dashboard/profile_icon.png'
 import styles from './MyTable.module.scss'
+const AnswerTypeMapping: Record<string, string> = {
+  "cLEmployees": 'Employee Size',
+  "yearsExp": 'Total Work Experience',
+  "myRole": 'My Role',
+  "revenue": 'Company’s Annual Revenue',
+  "cRole": 'Years in Current Role'
+};
 
-const TableContent = () => {
-  const data = {
-    profile: profile,
-    columns: [
-      { heading: 'Years in Current Role', value: '3 Years' },
-      { heading: 'Years as CFO', value: '6 Years' },
-      { heading: 'Total Work Experience', value: '10 Years' },
-      { heading: 'Company’s Annual Revenue', value: '$400Mn' },
-      { heading: 'Employee Size', value: '10,1000' },
-    ],
-  }
+const TableContent = (userData: any) => {
+
 
   return (
     <>
-      <div className="container">
-        <div className={`${styles.customBox} mt-4`}>
-          <div>
-            <Image
-              src={data.profile}
-              alt="download icon"
-              width={80}
-              height={80}
-            />
-          </div>
-          {data.columns.map((column, index) => (
-            <div
-              key={index}
-              className={`${styles.column} ${styles.rightBorder} p-3 px-3`}
-            >
-              <div className={`${styles.textHeading} fs-14`}>
-                {column.heading}
+      {userData?.userData?.map((item: any) => (
+        <div className="container" key={item.id}>
+          {item.users.map((ele: any) => (
+            <div className={`${styles.customBox} mt-4`} key={ele.id}>
+              <div>
+                <Image
+                  src={ele?.user_profile}
+                  alt="download icon"
+                  width={80}
+                  height={80}
+                />
               </div>
-              <p className="fw-semibold my-2">{column.value}</p>
+              {ele.answerdata.map((column: any, index: any) => (
+                <div
+                  key={index}
+                  className={`${styles.column} ${styles.rightBorder} p-3 px-3`}
+                >
+                  <div className={`${styles.textHeading} fs-14`}>
+                    {AnswerTypeMapping[column.answer_type] || column.answer_type}
+                  </div>
+                  {column.answer_type === 'revenue' ? (
+                    <p className="fw-semibold my-2">${column.answer}</p>
+                  ) : column.answer_type === 'yearsExp' ? (
+                    <p className="fw-semibold my-2">{column.answer} years</p>
+                  ) : (
+                    <p className="fw-semibold my-2">{column.answer}</p>
+                  )}
+                </div>
+              ))}
+              <div>
+                <button
+                  type="submit"
+                  className="act-btn act-btn-primary fs-12 m-3 w-100"
+                >
+                  Connect
+                </button>
+              </div>
             </div>
           ))}
-          <div>
-            <button
-              type="submit"
-              className="act-btn act-btn-primary fs-12 m-3 w-100"
-            >
-              Connect
-            </button>
-          </div>
         </div>
-      </div>
-      <div className="container">
-        <div className={`${styles.customBox} mt-4`}>
-          <div>
-            <Image
-              src={data.profile}
-              alt="download icon"
-              width={80}
-              height={80}
-            />
-          </div>
-          {data.columns.map((column, index) => (
-            <div
-              key={index}
-              className={`${styles.column} ${styles.rightBorder} p-3 px-3`}
-            >
-              <div className={`${styles.textHeading} fs-14`}>
-                {column.heading}
-              </div>
-              <p className="fw-semibold my-2">{column.value}</p>
-            </div>
-          ))}
-          <div>
-            <button
-              type="submit"
-              className="act-btn act-btn-primary fs-12 m-3 w-100"
-            >
-              Connect
-            </button>
-          </div>
-        </div>
-      </div>
-      <div className="container">
-        <div className={`${styles.customBox} mt-4`}>
-          <div>
-            <Image
-              src={data.profile}
-              alt="download icon"
-              width={80}
-              height={80}
-            />
-          </div>
-          {data.columns.map((column, index) => (
-            <div
-              key={index}
-              className={`${styles.column} ${styles.rightBorder} p-3 px-3`}
-            >
-              <div className={`${styles.textHeading} fs-14`}>
-                {column.heading}
-              </div>
-              <p className="fw-semibold my-2">{column.value}</p>
-            </div>
-          ))}
-          <div>
-            <button
-              type="submit"
-              className="act-btn act-btn-primary fs-12 m-3 w-100"
-            >
-              Connect
-            </button>
-          </div>
-        </div>
-      </div>
-      <div className="container">
-        <div className={`${styles.customBox} mt-4`}>
-          <div>
-            <Image
-              src={data.profile}
-              alt="download icon"
-              width={80}
-              height={80}
-            />
-          </div>
-          {data.columns.map((column, index) => (
-            <div
-              key={index}
-              className={`${styles.column} ${styles.rightBorder} p-3 px-3`}
-            >
-              <div className={`${styles.textHeading} fs-14`}>
-                {column.heading}
-              </div>
-              <p className="fw-semibold my-2">{column.value}</p>
-            </div>
-          ))}
-          <div>
-            <button
-              type="submit"
-              className="act-btn act-btn-primary fs-12 m-3 w-100"
-            >
-              Connect
-            </button>
-          </div>
-        </div>
-      </div>
-      <div className="container">
-        <div className={`${styles.customBox} mt-4`}>
-          <div>
-            <Image
-              src={data.profile}
-              alt="download icon"
-              width={80}
-              height={80}
-            />
-          </div>
-          {data.columns.map((column, index) => (
-            <div
-              key={index}
-              className={`${styles.column} ${styles.rightBorder} p-3 px-3`}
-            >
-              <div className={`${styles.textHeading} fs-14`}>
-                {column.heading}
-              </div>
-              <p className="fw-semibold my-2">{column.value}</p>
-            </div>
-          ))}
-          <div>
-            <button
-              type="submit"
-              className="act-btn act-btn-primary fs-12 m-3 w-100"
-            >
-              Connect
-            </button>
-          </div>
-        </div>
-      </div>
+      ))}
+
     </>
   )
 }

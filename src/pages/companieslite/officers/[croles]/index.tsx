@@ -2,29 +2,18 @@
 import React from 'react'
 import { useRouter } from 'next/router'
 import CFO from '../../../../Companydashboard/dashboard/Csuit/CFO'
-import CHRO from '../../../../Companydashboard/dashboard/Csuit/CFO'
+
 import { useRemoveBodyBorder } from '../../../../Components/Common/Methods'
 
 const RolesPage = () => {
   const router = useRouter()
   const { croles } = router.query
-
+  console.log(croles)
   //removing border
   useRemoveBodyBorder()
 
-  const renderRoleSpecificComponents = () => {
-    switch (croles) {
-      case 'CFO':
-        return <CFO />
-      case 'CHRO':
-        return <CHRO />
 
-      default:
-        return <p>Invalid role</p>
-    }
-  }
-
-  return <div>{renderRoleSpecificComponents()}</div>
+  return <div><CFO /></div>
 }
 
 export default RolesPage

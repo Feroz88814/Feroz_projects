@@ -51,8 +51,8 @@ const Content1 = ({ chartData }: any) => {
           <>
             <HeadingComponent title="Market Attractiveness" chartTitle={true} />
             <AnimatedGaugeChart
-              dataSet={chartData}
-              min={0}
+              dataSet={chartData === 0 ? 0.5 : chartData}
+              min={0.5}
               max={1.5}
               containerId="sizeRevenue1"
             />

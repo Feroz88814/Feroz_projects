@@ -35,13 +35,13 @@ const TotalExperience = ({ companiesData12 }: any) => {
 
   const paths = [
     { color: '#14336E', value: 1 },
-    { color: '#1B489E', value: 1 },
-    { color: '#1B66CC', value: 1 },
+    { color: '#1B489E', value: 3 },
+    { color: '#1B66CC', value: 2 },
     { color: '#4895FF', value: 1 },
-    { color: '#80B3FA', value: 1 },
-    { color: '#AFD1F6', value: 1 },
-    { color: '#E4F1FF', value: 1 },
-    { color: '#AFD1F6', value: 1 },
+    // { color: '#80B3FA', value: 1 },
+    // { color: '#AFD1F6', value: 1 },
+    // { color: '#E4F1FF', value: 1 },
+    // { color: '#AFD1F6', value: 1 },
   ]
 
   return (
