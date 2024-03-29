@@ -320,6 +320,7 @@ const SeeAllIndex = ({ dataset }: any) => {
                         } `}
                     >
                       <AnimatedGaugeChart
+                       errorLabel={true} 
                         dataSet={
                           (metric.name === 'MA Index' ||
                             metric.name === 'PV Index') &&
