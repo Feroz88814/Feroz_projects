@@ -1,90 +1,105 @@
-import React from 'react';
-import styles from "./companyCards.module.scss";
-import Image from 'next/image';
-import dollarIcon from "../../../../../public/images/svg/dashboard/portfolio/$.svg"
+import React from 'react'
+import styles from './companyCards.module.scss'
+import Image from 'next/image'
+import dollarIcon from '../../../../../public/images/svg/dashboard/portfolio/$.svg'
 // import mapIcon from "../../../../../public/images/svg/dashboard/portfolio/map-01.svg"
-import userIcon from "../../../../../public/images/svg/dashboard/portfolio/users-03.svg"
-import Link from 'next/link';
-import { currencyConverter } from '../../../Common/Methods';
+import userIcon from '../../../../../public/images/svg/dashboard/portfolio/users-03.svg'
+import Link from 'next/link'
+import { currencyConverter } from '../../../Common/Methods'
 
 interface companyDataItem {
-    text: string;
-    heading: string
-    className?: string;
-    answerType: string;
-    icon: any;
-  }
+  text: string
+  heading: string
+  className?: string
+  icon: any
+}
 
-export const CompanyCards = ({companyData : companySizeData} : any) => {
+export const CompanyCards = ({ companyData }: any) => {
+  const revenue = companyData?.filter(
+    (va: any) => va.answer_type === 'revenue',
+  )?.[0]?.answers
+  const rev = revenue ? currencyConverter(revenue) : '--'
+  const noOfemp = companyData?.filter(
+    (va: any) =>
+      va.answer_type === 'employees' || va.answer_type === 'cEmployees',
+  )?.[0]?.answers
+  const emp = noOfemp ? noOfemp : '--'
+  const teamSize = companyData?.filter((va: any) => va.user_data)?.[0]
+    ?.user_data?.[0]
+  const sizeOfteam = teamSize?.team_size ? teamSize?.team_size : '--'
 
-  const companyData: companyDataItem[] = [
+  const directTeam = teamSize?.direct_team_size
+    ? teamSize?.direct_team_size
+    : '--'
+
+  const companyDatas: companyDataItem[] = [
     {
       icon: dollarIcon,
-      heading: '5 Million',
-      answerType: "revenue",
+      heading: rev,
       text: 'Company Revenue',
     },
     {
       icon: userIcon,
-      heading: '899',
+      heading: emp,
       text: 'Employees',
-      answerType: "employees",
-      className: 'act-recbox--sec'
+      className: 'act-recbox--sec',
     },
+    // {
+    //   icon: mapIcon,
+    //   heading: '7',
+    //   text: 'Employees',
+    //   className: 'act-recbox--thric'
+    // },
     {
       icon: userIcon,
-      heading: '89',
+      heading: sizeOfteam,
       text: 'Team Size',
-      answerType: "",
-      className: 'act-recbox--fourth'
+      className: 'act-recbox--fourth',
     },
     {
       icon: userIcon,
-      heading: '14',
+      heading: directTeam,
       text: 'Direct Team Size',
-      answerType: "",
-      className: 'act-recbox--fifth'
-    }
+      className: 'act-recbox--fifth',
+    },
   ]
-
-  const mergedArray = companyData.map((item, index) => {
-    if (index === 0 || index === 1) { 
-        const answerType = index === 0 ? 'revenue' : 'employees'; 
-        const correspondingObject = companySizeData && companySizeData?.find((obj : any) => {
-         console.log("answer_type", obj.answer_type  , answerType)
-          return obj.answer_type === answerType
-        }); 
-        console.log("correspondingObject" , correspondingObject)
-        if (correspondingObject) {
-          return { ...item, heading: correspondingObject.answers[0] }; 
-        }
-    }
-    return item;
-  }); 
-
   return (
     <ul className={`${styles['act-recbox-list']} pt-3 pt-md-4`}>
-      {mergedArray && mergedArray.map((item, index) => (
+      {companyDatas.map((item: any, index: any) => (
         <li key={index} className={styles['act-recbox-list__item']}>
-          <div className={`${styles['act-recbox']} ${(item.className as string) && styles[item.className as string]}`}>
+          <div
+            className={`${styles['act-recbox']} ${
+              (item.className as string) && styles[item.className as string]
+            }`}
+          >
             <div className={`${styles['act-recbox__cntinfo']} pe-md-4`}>
               {/* left */}
               <div className={styles['act-media']}>
                 {/* left content */}
-                <div className={`${styles['act-recbox-squre']} ${styles['act-media__left']} act-flexVr`}>
-                    <Image src={item.icon} alt="icon" />
+                <div
+                  className={`${styles['act-recbox-squre']} ${styles['act-media__left']} act-flexVr`}
+                >
+                  <Image src={item.icon} alt="icon" />
                 </div>
                 {/* body content */}
                 <div className={styles['act-media__body']}>
-                  <h6 className='mb-0 fs-16 fw-semibold'>{currencyConverter(item.heading)}</h6>
-                  <span className={`${styles['act-media__des']} fs-12 fw-medium`}>{item.text}</span>
+                  <h6 className="mb-0 fs-16 fw-semibold">{item.heading}</h6>
+                  <span
+                    className={`${styles['act-media__des']} fs-12 fw-medium`}
+                  >
+                    {item.text}
+                  </span>
                 </div>
               </div>
-              
+
               {/* condition to apply*/}
 
-              {(item.text === 'Team Size' || item.text === 'Direct Team Size') && (
-                <Link className={`${styles['act-linkedit']} fs-16 act-link act-link--info`} href={'/executive-dashboard/account'}>
+              {(item.text === 'Team Size' ||
+                item.text === 'Direct Team Size') && (
+                <Link
+                  className={`${styles['act-linkedit']} fs-16 act-link act-link--info`}
+                  href={'/executive-dashboard/account'}
+                >
                   Edit
                 </Link>
               )}
@@ -96,4 +111,4 @@ export const CompanyCards = ({companyData : companySizeData} : any) => {
   )
 }
 
-export default CompanyCards;
+export default CompanyCards

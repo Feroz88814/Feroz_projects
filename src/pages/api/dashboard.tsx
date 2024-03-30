@@ -21,7 +21,10 @@ export const getDashboarddata = async () => {
 }
 export const getSearchDashboarddata = async () => {
   try {
-    const response = await api.get(base_url_app + '/my-search/get-search-data', getAuthToken())
+    const response = await api.get(
+      base_url_app + '/my-search/get-search-data',
+      getAuthToken(),
+    )
     return response
   } catch (err: any) {
     return err.response
@@ -30,44 +33,39 @@ export const getSearchDashboarddata = async () => {
 
 export const getConnectData = async (searchId: string) => {
   try {
-    const accessToken = getSessionToken();
-    const response = await axios.get(base_url_app + `/my-search/get-excutive-data/${searchId}`, {
-      headers: {
-        Authorization: `Bearer ${accessToken}`,
-        'Content-Type': 'application/json',
-      }
-    });
-    return response;
+    const accessToken = getSessionToken()
+    const response = await axios.get(
+      base_url_app + `/my-search/get-excutive-data/${searchId}`,
+      {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          'Content-Type': 'application/json',
+        },
+      },
+    )
+    return response
   } catch (error) {
     if (axios.isAxiosError(error)) {
-      return error.response;
+      return error.response
     } else {
-      console.error('Error:', error);
-      return null;
+      console.error('Error:', error)
+      return null
     }
   }
 }
-;
 export const companySizeData = async () => {
   try {
-    const accessToken = getSessionToken();
-    const response = await axios.get(base_url_app + `/token/get-portfolio-data`, {
-      headers: {
-        Authorization: `Bearer ${accessToken}`,
-        'Content-Type': 'application/json',
-      }
-    });
-    return response;
+    const response = await api.get(base_url_app + `/token/get-portfolio-data`)
+    return response
   } catch (error) {
     if (axios.isAxiosError(error)) {
-      return error.response;
+      return error.response
     } else {
-      console.error('Error:', error);
-      return null;
+      console.error('Error:', error)
+      return null
     }
   }
-};
-
+}
 
 export const getSalaryRatio = async (params: any) => {
   try {
