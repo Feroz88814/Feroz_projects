@@ -10,7 +10,7 @@ const ComingSoonWithInput = ({
   setInputFields,
   answerType,
   handleChangeQut,
-  setPercentShare
+  setPercentShare,percentShare
 }: any) => {
   const handleInputChange = (index: any, key: string, value: string) => {
     const numericValue = value.replace(/[^0-9]/g, '')
@@ -29,7 +29,7 @@ const ComingSoonWithInput = ({
     const qutParam = {
       question_id: data?.postID,
       answer_type: answerType,
-      answer: inputFields,
+      answer: percentShare,
       key_attribute: data?.keyAttr,
       sec_data: null,
     }
@@ -42,7 +42,7 @@ const ComingSoonWithInput = ({
       <div>
         <StepComponent heading={data?.title} description={data?.subContent} />
         <div className={styles['input-cont']}>
-          {inputFields?.map((item: any, index: number) =>
+          {percentShare?.map((item: any, index: number) =>
             Object.keys(item).map((key) => (
               <div key={index}>
                 <div className={styles['percent-grid']}>

@@ -137,19 +137,28 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
   }, [])
 
   const [percentShare, setPercentShare] = useState<any>(null)
-  console.log('raj', currentStep)
+
   const handleNextStep = () => {
     if (percentShare) {
-      const num: any = Object.values(percentShare[0]).reduce(
+      const enteredValues = Object.entries(percentShare[0]).map(
+        ([key, value]) => [key, value === '' ? '0' : value],
+      )
+      const modifiedObject = Object.fromEntries(enteredValues)
+      const num: any = Object.values(modifiedObject).reduce(
         (acc: any, cum: any) => +acc + +cum,
         0,
       )
-      if ((num > 100 || num < 100) && (currentStep === 20 || currentStep === 21 || currentStep === 23 ||
-        currentStep === 25)) {
+      if (num === 100) setPercentShare([modifiedObject])
+      if (
+        (num > 100 || num < 100) &&
+        (question.answer_type === 'annualCashbonus' ||
+          question.answer_type === 'companyPerformance' ||
+          question.answer_type === 'annualStockGrant' ||
+          question.answer_type === 'performanceBasedStock')
+      ) {
         showToast('percentage share must be equal to 100')
         return
       }
-      if (num === 100) setPercentShare(null)
     }
     if (
       (typeof question.answer !== 'object' &&
@@ -160,13 +169,8 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
           question.answer_type === 'topAcheivement')) ||
       (question?.answer !== null &&
         Array.isArray(question.answer) &&
-        question.answer?.[0] &&
-        Object.values(question.answer?.[0]).every((v) => v !== ''))
-      // &&
-      // (question.answer_type === 'annualCashbonus' ||
-      //   question.answer_type === 'companyPerformance' ||
-      //   question.answer_type === 'annualStockGrant' ||
-      //   question.answer_type === 'performanceBasedStock')
+        question.answer?.[0] 
+        )
     ) {
       const reqBody = {
         ...question,
@@ -272,6 +276,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     29 - 1,
     30 - 1,
   ]
+
   const handleSkipStep = () => {
     if (currentStep > 1) {
       setCurrentStep(currentStep + 1)
@@ -301,7 +306,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     router.push('/executive-dashboard/dashboard')
   }
 
-  console.log("currentStep" , currentStep)
+  console.log('currentStep', currentStep)
   return (
     <>
       {data.length > 0 ? (
@@ -597,6 +602,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 answerType="annualCashbonus"
                 alldata={alldata}
                 setPercentShare={setPercentShare}
+                percentShare={percentShare}
               />
             </Step>
             <Step stepNumber={22 - 1} currentStep={currentStep}>
@@ -608,6 +614,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 answerType="companyPerformance"
                 alldata={alldata}
                 setPercentShare={setPercentShare}
+                percentShare={percentShare}
               />
             </Step>
             <Step stepNumber={23 - 1} currentStep={currentStep}>
@@ -632,6 +639,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 answerType="annualStockGrant"
                 alldata={alldata}
                 setPercentShare={setPercentShare}
+                percentShare={percentShare}
               />
             </Step>
             <Step stepNumber={25 - 1} currentStep={currentStep}>
@@ -651,6 +659,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 answerType="performanceBasedStock"
                 alldata={alldata}
                 setPercentShare={setPercentShare}
+                percentShare={percentShare}
               />
             </Step>
             <Step stepNumber={27 - 1} currentStep={currentStep}>
