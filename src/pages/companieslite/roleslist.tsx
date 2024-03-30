@@ -25,13 +25,22 @@ const RolesList = () => {
       `/companieslite/matched/${selectedItem}`,
     )
   }
+  const onshortListClick = (selectedItem: string,) => {
+    router.push(
+      {
+        pathname: `/companieslite/officers/${selectedItem}`,
+
+      },
+      `/companieslite/officers/${selectedItem}`,
+    )
+  }
   // Access the searchValue from the query parameters
   React.useEffect(() => {
     getSearchDashboarddata()
       .then((res: any) => setDashdata(res.data))
       .catch((err) => showToast(err.message))
   }, [])
-  console.log("anil", dashData);
+
   return (
     <div>
       <DashboardLayout>
@@ -74,11 +83,21 @@ const RolesList = () => {
                   className={`${styles['view-search-item']} fs-20 fw-semibold d-flex justify-content-between mb-2`}
                 >
                   {item.candidate_role}
+                  <div className='d-flex gap-4'>
+
+                 
                   <div
                     className={`${styles['view-list']} fs-18`}
                     onClick={() => onViewListClick(item.candidate_type, item)}
                   >
-                    View List
+                    Matched List
+                  </div>
+                  <div
+                    className={`${styles['view-list']} fs-18`}
+                    onClick={() => onshortListClick(item.candidate_type)}
+                  >
+                    Searched List
+                  </div>
                   </div>
                 </div>
               ))}
