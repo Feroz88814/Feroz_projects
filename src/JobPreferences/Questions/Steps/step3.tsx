@@ -3,6 +3,7 @@ import styles from '../../jobpreference.module.scss'
 import { Col, Row } from 'react-bootstrap'
 import RangeSlider from '../../../Components/Common/rangeInput'
 import JobRolesCard from '../JobRolesCard'
+
 interface Step3Props {
   data: {
     title: string
@@ -16,36 +17,33 @@ interface Step3Props {
       label: string
     }[]
   }
+  // eslint-disable-next-line no-unused-vars
+  onSliderRangeChange: (value: [number, number]) => void // Change the type of the function parameter to [number, number]
 }
-const Step3: React.FC<Step3Props> = ({ data }) => {
+
+const Step3: React.FC<Step3Props> = ({ data, onSliderRangeChange }) => {
   const { title, subContent, onboardingOption } = data
+  // eslint-disable-next-line no-unused-vars
   const [selectedRange, setSelectedRange] = useState({
     min: onboardingOption[0].min,
     max: onboardingOption[0].max,
     unit_for_min: onboardingOption[0].unit_for_min,
     unit_for_max: onboardingOption[0].unit_for_max,
   })
-  console.log('--28--', setSelectedRange)
+
   const [sliderValue, setSliderValue] = useState<[number, number]>([
     parseInt(selectedRange.min),
     parseInt(selectedRange.max),
   ])
-  const [options, setOptions] = useState<
-    Array<{ label: string; value: string }>
-  >([])
 
   useEffect(() => {
-    const generatedOptions = []
-    for (let i = sliderValue[0]; i <= sliderValue[1]; i += 10) {
-      generatedOptions.push({ label: `${i}%`, value: `${i}%` }) // Update the format of each option
-    }
-    setOptions(generatedOptions)
-  }, [sliderValue])
+    onSliderRangeChange(sliderValue)
+  }, [sliderValue, onSliderRangeChange])
 
   const handleSliderChange = (value: number | number[]) => {
     if (typeof value === 'number') {
       const newValue = Math.ceil(value / 10) * 10
-      setSliderValue([newValue, sliderValue[1]])
+      setSliderValue([newValue, sliderValue[1]]) // Update the first value of the tuple, keep the second value unchanged
     }
   }
 
@@ -80,9 +78,9 @@ const Step3: React.FC<Step3Props> = ({ data }) => {
       </Col>
       <Col md={5}>
         <JobRolesCard
-          options={options}
-          selectedOptions={[]}
-          sliderValue={sliderValue[0]}
+          options={[]} // Pass an empty array as options since it's not being used
+          selectedOptions={[]} // Pass an empty array as selectedOptions since it's not being used
+          sliderValue={sliderValue[0]} // Pass only the first value of the tuple
           fromStep={false}
         />
       </Col>

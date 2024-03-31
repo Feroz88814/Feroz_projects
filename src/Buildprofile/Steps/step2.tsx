@@ -21,6 +21,7 @@ const Step2 = ({ data, handleSelectedvalues, alldata }: any) => {
   }
   useEffect(() => {
     handleSelectedvalues({ company_operates_in: sliderValue })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sliderValue])
 
   useRemoveBorder() // Assuming this hook sets up the body border

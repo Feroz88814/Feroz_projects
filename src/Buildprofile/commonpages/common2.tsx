@@ -16,10 +16,12 @@ const Commonpage2 = (props: any) => {
     if (selectedVal?.length) {
       setIndustry(selectedVal)
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   useEffect(() => {
     handleSelectedvalues({ industry_group: industry?.[0]?.value })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [industry])
 
   return (

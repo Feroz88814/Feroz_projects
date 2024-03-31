@@ -12,9 +12,11 @@ interface Step2Props {
       onboading_dropdown: { items: string }[]
     }[]
   }
+  // eslint-disable-next-line no-unused-vars
+  onSelectChange: (selectedValues: any[]) => void
 }
 
-const Step2: React.FC<Step2Props> = ({ data }) => {
+const Step2: React.FC<Step2Props> = ({ data, onSelectChange }) => {
   const [jobRoles, setJobRoles] = useState<any[]>([])
 
   // Memoize options array
@@ -26,7 +28,10 @@ const Step2: React.FC<Step2Props> = ({ data }) => {
       })),
     [data.onboardingOption],
   )
-
+  const handleSelectChange = (selectedValues: any[]) => {
+    onSelectChange(selectedValues)
+    setJobRoles(selectedValues) // Callback to parent component
+  }
   return (
     <Row className="justify-content-between">
       <Col md={7}>
@@ -35,7 +40,7 @@ const Step2: React.FC<Step2Props> = ({ data }) => {
             <h2>{data.title}</h2>
             <MultiSelect
               options={options}
-              setSelectedvalues={setJobRoles}
+              setSelectedvalues={handleSelectChange}
               selectedvalues={jobRoles}
             />
           </div>

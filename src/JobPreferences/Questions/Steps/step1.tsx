@@ -12,8 +12,10 @@ interface Step1Props {
       onboading_dropdown: { items: string }[]
     }[]
   }
+  // eslint-disable-next-line no-unused-vars
+  onSelectChange: (selectedValues: any[]) => void
 }
-const Step1: React.FC<Step1Props> = ({ data }) => {
+const Step1: React.FC<Step1Props> = ({ data, onSelectChange }) => {
   const [jobRoles, setJobRoles] = useState<any[]>([])
   const options = useMemo(
     () =>
@@ -26,6 +28,11 @@ const Step1: React.FC<Step1Props> = ({ data }) => {
       }),
     [data.onboardingOption],
   )
+  const handleSelectChange = (selectedValues: any[]) => {
+    console.log('--31--', selectedValues)
+    setJobRoles(selectedValues)
+    onSelectChange(selectedValues) // Pass selected values to parent component
+  }
   return (
     <Row className="justify-content-between">
       <Col md={7}>
@@ -34,7 +41,7 @@ const Step1: React.FC<Step1Props> = ({ data }) => {
             <h2>{data.title}</h2>
             <MultiSelect
               options={options}
-              setSelectedvalues={setJobRoles}
+              setSelectedvalues={handleSelectChange}
               selectedvalues={jobRoles}
             />
           </div>
