@@ -9,6 +9,7 @@ import MemberShip from './MemberShip'
 import CommunicationsPref from './CommunicationPref'
 import DashboardLayout from '../../DashboardLayout/DashboardLayout'
 import Datafetch from '../../../Onboarding/DataFetching'
+import { getUserdetails } from '../../../pages/api/onboarding'
 
 interface DashboardLayoutProps {
   children?: ReactNode
@@ -17,6 +18,7 @@ interface DashboardLayoutProps {
 const MyAccountExecutive: React.FC<DashboardLayoutProps> = () => {
   useRemoveBodyBorder()
   const { data } = Datafetch('c-suite-executive')
+  const [users, SetUsers] = React.useState<any>()
 
   const roles = data[0]?.onboardingOption[0]?.onboading_dropdown?.map(
     (el: any) => ({ value: el.items, label: el.items }),
@@ -43,14 +45,13 @@ const MyAccountExecutive: React.FC<DashboardLayoutProps> = () => {
     { value: '5', label: 'Syracuse,NY' },
     { value: '6', label: 'Albany,NY' },
   ]
-  console.log(roles, 'rolesss')
   const myaccount = {
     personalInfo: {
-      firstname: 'Christie',
-      lastname: 'Rose',
-      roles: 'Chief Exectutive Officer',
-      phone: '9899898989',
-      email: 'christie.rose@gmail.com',
+      firstname: users?.first_name,
+      lastname: users?.last_name !== null ? users?.last_name : '',
+      roles: users?.user_type,
+      phone: users?.phone,
+      email: users?.user_email,
     },
     options: {
       roles: roles,
@@ -92,6 +93,12 @@ const MyAccountExecutive: React.FC<DashboardLayoutProps> = () => {
     setActiveTab(index)
   }
 
+  React.useEffect(() => {
+    getUserdetails().then((res: any) => {
+      SetUsers(res?.data?.data?.[0])
+    })
+  }, [])
+  console.log(users, 'users')
   return (
     <div className={`${myacccountStyle.main_layout}`}>
       <DashboardLayout>

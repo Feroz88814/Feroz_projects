@@ -1,6 +1,7 @@
 import axios from 'axios'
 import { base_url_app } from './base'
 import Cookies from 'js-cookie'
+import api from './authActions'
 
 export const getAuthTokenHeader = () => {
   const token = Cookies.get('authToken')
@@ -157,10 +158,7 @@ export const createAccount = async (params: any) => {
 
 export const getUserdetails = async () => {
   try {
-    const response = await axios.get(
-      base_url_app + '/token/get-user-details',
-      getAuthToken(),
-    )
+    const response = await api.get(base_url_app + '/token/get-user-details')
     return response
   } catch (err: any) {
     return err.response

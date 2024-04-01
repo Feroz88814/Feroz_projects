@@ -6,89 +6,13 @@ import CompanySize from './companySize'
 import Achievements from './Achievements'
 import WorkExprience from './workExprience'
 import styles from './portfolio.module.scss'
-import { companySizeData } from '../../../pages/api/dashboard'
+import {
+  companySizeData,
+  getPortfolioexperience,
+} from '../../../pages/api/dashboard'
 import { getUserType } from '../../../pages/api/onboarding'
 import axios from 'axios'
 import { base_url } from '../../../pages/api/base'
-
-const totalExprienceData = [
-  {
-    name: 'CityBase',
-    companyType: 'Fintech, 2021-present',
-    location: 'Buffalo, New York',
-    experience: 1,
-  },
-  {
-    name: 'Tesla',
-    companyType: 'Consulting,2021-present',
-    location: 'Buffalo, New York',
-    experience: 3,
-  },
-  {
-    name: 'Accenture',
-    companyType: 'Auto Manufacture',
-    location: 'Buffalo, New York',
-    experience: 2,
-  },
-  {
-    name: 'IBM',
-    companyType: 'Technology,2021-present',
-    location: 'Buffalo, New York',
-    experience: 1,
-  },
-  {
-    name: 'IBM',
-    companyType: 'Technology,2021-present',
-    location: 'Buffalo, New York',
-    experience: 1,
-  },
-  {
-    name: 'IBM',
-    companyType: 'Technology,2021-present',
-    location: 'Buffalo, New York',
-    experience: 1,
-  },
-  {
-    name: 'IBM',
-    companyType: 'Technology,2021-present',
-    location: 'Buffalo, New York',
-    experience: 1,
-  },
-  {
-    name: 'IBM',
-    companyType: 'Technology,2021-present',
-    location: 'Buffalo, New York',
-    experience: 1,
-  },
-]
-
-const workExprienceData = [
-  {
-    name: 'CityBase',
-    companyType: 'Fintech',
-    location: 'Buffalo, New York',
-    experience: 2,
-  },
-  {
-    name: 'Tesla',
-    companyType: 'Consulting',
-    location: 'Buffalo, New York',
-    experience: 2,
-  },
-  {
-    name: 'Accenture',
-    companyType: 'Auto Manufacture',
-    location: 'Buffalo, New York',
-    experience: 3,
-  },
-  {
-    name: 'IBM',
-    companyType: 'Technology',
-    location: 'Buffalo, New York',
-    experience: 2,
-  },
-  // { name: 'IBM', companyType: 'Technology', location: 'Buffalo, New York', experience: 1 },
-]
 
 const Portfolio = () => {
   const userDetails = getUserType('userDetails')
@@ -97,6 +21,7 @@ const Portfolio = () => {
   const [achimentData, setAchievementData] = useState<any>()
   const [role, setRole] = useState()
   const [options, setOptions] = React.useState<any>([])
+  const [workExp, setWorkExp] = useState<any>([])
 
   useEffect(() => {
     companySizeData()
@@ -109,11 +34,15 @@ const Portfolio = () => {
           (item: any) => item.answer_type === 'topAcheivement',
         )
         setRole(role)
-        console.log(achieve_Data, 'achieve_Dataachieve_Dataachieve_Data')
         setAchievementData(achieve_Data)
         setCompanySize(res?.data?.data)
       })
       .catch((error) => console.log('error', error))
+
+    getPortfolioexperience().then((res: any) => {
+      console.log(res, 'resresres')
+      setWorkExp(res?.data?.data)
+    })
   }, [])
   React.useEffect(() => {
     axios
@@ -130,17 +59,25 @@ const Portfolio = () => {
   }, [])
 
   console.log('companySize', options)
-
+  console.log(workExp, 'workExpworkExp')
   return (
     <div>
       <DashboardLayout>
         <div className="act-bgasgray">
           <div className={`${styles['act-portfolio-container']}`}>
             <AuthorPanel data={userDetails} role={role} />
-            <TotalExprience companiesData12={totalExprienceData} />
+            {workExp && (
+              <TotalExprience
+                companiesData12={workExp?.[0]?.totalExperienceByRole?.[0]}
+              />
+            )}
             <CompanySize data={companySize} />
             <div className={styles['act-grid2']}>
-              <WorkExprience companiesData={workExprienceData} />
+              {workExp && (
+                <WorkExprience
+                  companiesData={workExp?.[0]?.totalExperienceByUserId}
+                />
+              )}
               <Achievements
                 achimentData={achimentData?.[0]?.answers}
                 data={options}
