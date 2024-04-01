@@ -58,6 +58,8 @@
   justify-content: center;
 }
 
+
+
 // Main content
 
 .act_onboardContent {
@@ -396,9 +398,10 @@
   flex-wrap: wrap;
   max-width: 700px;
   margin-top: 24px;
-  gap: 32px;
-
-  @include respond(medium) {
+  // gap: 5px;
+  
+  @include respond(small) {
+    gap: 32px;
     margin-top: 56px;
   }
 
@@ -413,15 +416,16 @@
     }
 
     div {
-      padding: 16px 54px;
+      padding: 16px 20px;
       background-color: #f5f5f5;
       border-radius: 18px;
       background: #f5f5f5;
       box-shadow: 4px 4px 22px 0px rgba(0, 0, 0, 0.1);
       text-align: center;
-      min-height: 190px;
-
+      
       @include respond(medium) {
+        padding: 16px 54px;
+        min-height: 190px;
         padding: 32px;
       }
 
@@ -441,11 +445,11 @@
 }
 
 @media screen and (max-width: 653px) {
-  .submit_value {
-    div {
-      min-height: 125px !important;
-    }
-  }
+  // .submit_value {
+  //   div {
+  //     min-height: 125px !important;
+  //   }
+  // }
 
   .value-container {
     width: 305px;
