@@ -96,7 +96,7 @@ const RolesList = () => {
                     className={`${styles['view-list']} fs-18`}
                     onClick={() => onshortListClick(item.candidate_type)}
                   >
-                    Searched List
+                    Short List
                   </div>
                   </div>
                 </div>

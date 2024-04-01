@@ -18,7 +18,7 @@ const MatchSuit = (userData: any) => {
                     className={styles['act-table-head']}
                 >
                     <TableHeading
-                        title="Matched CFOs (30)"
+                        title={`Matched ${userData?.userData && userData?.userData[0]?.searchdata?.candidate_role} (${userData?.userData && userData?.userData[0]?.users.length})`}
                         handlesearch={handleViewSearch}
                     />
 
