@@ -49,6 +49,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
   // we need to change it in later stage
   const [data, setData] = React.useState<any[]>([])
   const userType = getUserType('user')
+  const isIndustryGroup = router?.query?.info === "during-my-career-i-have-worked-in-these-industry-groups" ? true : false;
 
   const pageSlugs = [
     //slicing is for last screen is using in step 3
@@ -318,13 +319,15 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     router.push('/executive-dashboard/dashboard')
   }
 
+  console.log("router" , router)
+
   return (
     <>
       {data.length > 0 ? (
         <div
           id="div"
-          className={`${styles.act_onboardContent}
-       ${styles.act_onboardContent__steps} position-relative`}
+          className={`${styles.act_onboardContent} position-relative
+       ${isIndustryGroup ? `${styles.act_onboardContent__changes}` : `${styles.act_onboardContent__steps}`} `}
         >
           {currentStep !== 32 && currentStep !== 31 && (
             <>

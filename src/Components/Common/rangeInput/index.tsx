@@ -43,12 +43,20 @@ const RangeSlider: React.FC<RangeSliderProps> = ({
   }
 
   const pathCheck = router.asPath === "/onboarding/CEO" ? true : false
+  const isValueStockOptions = router.asPath === "/onboarding/CEO/value-of-stock-options" ? true : false
 
   function dynamicFormatter(v: number) {
     console.log("check" , v)
-    return unit === '$'
+    if(isValueStockOptions){
+      return unit === '$'
       ? ` ${unit} ${formatNumber(v)}`
       : `${currencyConverter(v)}`
+    }
+    else {
+      return unit === '$'
+      ? ` ${unit} ${formatNumber(v)}`
+      : `${formatNumber(v)} ${unit}`
+    }
   }
   
   function currencyFormatter(v: number) {
