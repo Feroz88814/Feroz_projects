@@ -35,7 +35,6 @@ const Executive = () => {
   const handleNextStep = () => {
     if (currentStep < totalSteps) {
       if (currentStep == 3) {
-        alert('calling api')
         companyCreateSearch({
           ...formData,
           type: router?.query?.exe?.includes('CSuiteLeader')

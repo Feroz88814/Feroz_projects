@@ -14,8 +14,8 @@ const Executives = ({ data, error }: any) => {
     <div>
       <Banner
         Bannervideo={true}
-        // videoUrl="video/executive.mp4"
-        videoUrl={data?.banner?.image.url}
+        videoUrl="video/executive.mp4"
+        // videoUrl={data?.banner?.image.url}
         bannerText={data?.banner?.heading}
         bannerDescription={data?.banner?.subText}
         buttonText={data?.banner?.ctaText}
@@ -29,7 +29,7 @@ const Executives = ({ data, error }: any) => {
         buttonText={data.dashboard.cta.text}
         buttonURL={data.dashboard.cta.link}
       />
-      <YourData heading={data.hero.heading} subText={data.hero.subText} />
+      <YourData className="act-secondary" heading={data.hero.heading} subText={data.hero.subText} />
       <ExecCheckMembership heading={data.hero.heroText} button={data.hero.cta} />
       <Slider cards={data.leadership.posts} />
       <FAQ

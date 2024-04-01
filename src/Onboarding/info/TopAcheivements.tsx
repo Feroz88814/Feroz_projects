@@ -6,11 +6,12 @@ import Image from 'next/image'
 import Spider from '../../../public/images/spider-chart.svg'
 import center from '../../../public/images/svg/slider-knob.svg'
 import Horizon from '../../../public/images/svg/Horizontal.svg'
+
 const TopAcheivements = ({
   data,
   handleChangeQut,
   answerType,
-  alldata,
+  alldata,setIsVideoSmall
 }: any) => {
   const options = useMemo(
     () =>
@@ -19,6 +20,11 @@ const TopAcheivements = ({
       })) || [],
     [data],
   )
+
+  React.useEffect(() => {
+    setIsVideoSmall(true)
+  }, [setIsVideoSmall])
+
 
   const initialSelectedOption = alldata[data?.postID]?.answer || []
 
@@ -57,6 +63,7 @@ const TopAcheivements = ({
       sec_data: '',
     }
     handleChangeQut(qutParam)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedOptions])
 
   React.useEffect(() => {

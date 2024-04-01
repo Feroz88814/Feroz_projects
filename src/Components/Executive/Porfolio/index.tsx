@@ -55,48 +55,53 @@ const BuildPortfolio = (props: any) => {
 
   return (
     <Container className={`${styles.portfolio} gsp-herocontent`}>
-      <h2 className="h2 fw-medium txt-primary txt mb-3">{heading}</h2>
       {/* <p className="act-lettrspace1 fs-20 txt">{subHeading}</p> */}
-      <Row className="gap-4 gap-md-5 flex-column-reverse flex-md-row mt-5 pt-md-3 gsap-row">
-        <Col md={5} className={styles.act_gridv}>
-          {sideMenu.map((item: any) => (
-            <React.Fragment key={item.title}>
-              <div className={`${styles.act_gridv_item} blockcateg`}>
-                <span
-                  className={`${styles.higlight_span} fs-16 text-uppercase fw-semibold`}
+      <Row className="gap-4 gap-md-5 flex-column-reverse flex-md-row gsap-row">
+        <Col lg={{ span: 11, offset: 1 }}>
+          <h2 className="h2 fw-medium txt-primary txt mb-4 mb-md-5 pb-md-2">{heading}</h2>
+          <Row>
+            <Col md={5} className={styles.act_gridv}>
+              {sideMenu.map((item: any) => (
+                <React.Fragment key={item.title}>
+                  <div className={`${styles.act_gridv_item} blockcateg`}>
+                    <span
+                      className={`${styles.higlight_span} fs-16 text-uppercase fw-semibold`}
+                    >
+                      {item.title}
+                    </span>
+                    <h3 className="fs-40 fw-semibold act-textgradient--sec d-inline-block mb-2">
+                      {item.heading}
+                    </h3>
+                    <p className={styles.description}>{item.subText}</p>
+                  </div>
+                </React.Fragment>
+              ))}
+              <Link
+                style={{ width: 'fit-content' }}
+                href={buttonURL}
+                className="act-btn act-btn-primary act-btn--lg blockcateg"
+              >
+                {buttonText}
+              </Link>
+            </Col>
+            <Col md={6}>
+              {/* <Image className="w-100 h-auto" src={dashboardImg} alt="" /> */}
+              <div className="act-thumbnail-videowrap gsp-fig">
+                <video
+                  className={`${styles['act_bannerFig']} act-thumbnailvideo act-imgfit`}
+                  loop
+                  muted
+                  autoPlay
+                  preload="auto"
+                  crossOrigin="anonymous"
+                  playsInline
+                  tabIndex={0}
                 >
-                  {item.title}
-                </span>
-                <h3 className="fs-40 fw-semibold act-textgradient--sec d-inline-block mb-2">
-                  {item.heading}
-                </h3>
-                <p className={styles.description}>{item.subText}</p>
+                  <source src={videoUrl} type="video/mp4" />
+                </video>
               </div>
-            </React.Fragment>
-          ))}
-          <Link style={{width:'fit-content'}}
-            href={buttonURL}
-            className="act-btn act-btn-primary act-btn--lg blockcateg"
-          >
-            {buttonText}
-          </Link>
-        </Col>
-        <Col md={6}>
-          {/* <Image className="w-100 h-auto" src={dashboardImg} alt="" /> */}
-          <div className="act-thumbnail-videowrap gsp-fig">
-            <video
-              className={`${styles['act_bannerFig']} act-thumbnailvideo act-imgfit`}
-              loop
-              muted
-              autoPlay
-              preload="auto"
-              crossOrigin="anonymous"
-              playsInline
-              tabIndex={0}
-            >
-              <source src={videoUrl} type="video/mp4" />
-            </video>
-          </div>
+            </Col>
+          </Row>
         </Col>
       </Row>
     </Container>

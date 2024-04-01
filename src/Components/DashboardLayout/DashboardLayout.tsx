@@ -46,6 +46,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
   const authorDesignation = user?.user_type || 'Chief Executive Officer'
   const crole = 'dashboard'
   const profileimg = user?.user_profile
+  
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const userDetails: any = localStorage.getItem('userDetails')
