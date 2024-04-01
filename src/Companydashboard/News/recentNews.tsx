@@ -10,6 +10,7 @@ interface NewsCardProps {
     link: string
     linktext?: string
     icon: any
+    disabled?: boolean // Add a new property to the card data to control whether the link is disabled
   }[]
 }
 
@@ -20,8 +21,8 @@ const RecentNews: React.FC<NewsCardProps> = ({ cardData }) => {
     >
       <h4 className="txt-blue-50 fs-20 mb-3 pb-md-1">Recent News</h4>
       {cardData.map((card, index) => (
-        <>
-          <div key={index} className={styles['act-panel-card']}>
+        <React.Fragment key={index}>
+          <div className={styles['act-panel-card']}>
             <div className={styles['act-media']}>
               <div className={`${styles['act-icon-sqr']} act-flexVr`}>
                 <Image height={20} width={20} src={card.icon} alt="icon" />
@@ -33,17 +34,30 @@ const RecentNews: React.FC<NewsCardProps> = ({ cardData }) => {
                 </p>
               </div>
             </div>
-            <Link
-              className="act-link act-link--pri text-center text-decoration-underline"
-              href={card.link}
-            >
-              {card.linktext}
-            </Link>
+            {/* Check if the link is disabled */}
+            {card.disabled ? (
+              <Link
+                className="act-link act-link--pri text-center text-decoration-underline"
+                href={card.link}
+                style={{ cursor: 'not-allowed' }}
+              >
+                {card.linktext}
+              </Link>
+            ) : (
+              <Link
+                className="act-link act-link--pri text-center text-decoration-underline"
+                href="#"
+                style={{ cursor: 'not-allowed' }}
+              >
+                {card.linktext}
+              </Link>
+            )}
           </div>
           <hr className={`m-0 ${styles['act-panel-hr']}`} />
-        </>
+        </React.Fragment>
       ))}
     </div>
   )
 }
+
 export default RecentNews
