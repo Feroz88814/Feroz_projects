@@ -84,7 +84,7 @@ const CreateAccount = () => {
         onSubmit={handleSubmit}
       >
         <Form>
-          <div className={`onboardContentbetween1 p-4`}>
+          <div className={`onboardContentbetween1 p-4 p-md-5`}>
             <div className={` onboardContentbetween `}>
 
 

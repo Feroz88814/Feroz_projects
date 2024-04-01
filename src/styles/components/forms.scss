@@ -49,20 +49,32 @@ input[type="number"]::-webkit-outer-spin-button {
 .act-createpassword {
   &__body {
     display: grid;
-    gap: rem(30px);
+    gap: rem(20px);
     padding-top: rem(50px);
+    @include respond(small) {
+      gap: rem(30px);
+    }
   }
 }
 
 .act-vaildlist {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: rem(15px);
+  gap: rem(5px);
+  
+  @include respond(small) {
+    gap: rem(15px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
   &__item {
     position: relative;
     display: flex;
     align-items: center;
     gap: rem(10px);
+    @include respond(mobile) {
+      font-size: rem(14px);
+      line-height: 26px;
+    }
   }
 }
 

@@ -233,7 +233,7 @@ const Registration = (props: any) => {
               {currentStep === 2 && (
                 <div>
                   <h3 className="h3 act-textgradient--sec mb-3">
-                    Please enter your codes
+                    Please enter your code
                   </h3>
                   <p className="fs-14 txt-gray-60">
                     Please enter the codes sent to {submittedEmail}

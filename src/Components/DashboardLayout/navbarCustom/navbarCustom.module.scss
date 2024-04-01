@@ -6,7 +6,7 @@
     background: var(--ct-topbar-bg);
     top: 0;
     transition: all .25s ease-in-out;
-    z-index: 99999;
+    z-index: 1000;
     background-color: var(--white);
     border-bottom: 1px solid var(--border-gray100);
     @include respond(small) {
@@ -44,11 +44,18 @@
 
 .authorInfo {
     display: flex;
-    gap: 10px;
+    gap: 5px;
+    @include respond(small) {
+        gap: 10px;
+    }
 }
 
 .act-author-profile {
     border-radius: 50%;
+    @include respond(mobile) {
+        height: rem(35px);
+        width: rem(35px);
+    }
 }
 
 .authorDesignation {
