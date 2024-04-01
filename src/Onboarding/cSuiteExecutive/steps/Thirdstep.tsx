@@ -116,7 +116,7 @@ const ThirdStep = (props: any) => {
           ))}
         </div>
 
-        <div className="mt-md-5 pt-2">
+        <div className="mt-5 pt-2">
           <RangeSlider
             min={parseInt(selectedRange.min)}
             max={selectedRange.max === '1' ? 1000 : parseInt(selectedRange.max)}

@@ -80,10 +80,10 @@ textarea.form-control:not(:placeholder-shown) {
   padding-left: 0 !important;
   color: var(--gray-600);
   @include respond(mobile) {
-    height: 100%;
-    min-height: 48px;
-    max-height: 48px;
     font-size: 18px;
+    height: 100%;
+    // min-height: 48px;
+    max-height: 48px;
   }
   &:focus {
     outline: 0;
@@ -97,6 +97,12 @@ textarea.form-control:not(:placeholder-shown) {
     font-weight: var(--fw-500);
     line-height: 140%;
     letter-spacing: -0.2px;
+  }
+}
+
+.act-otpinput{
+  @include respond(mobile) {
+    width: 48px !important;
   }
 }
 

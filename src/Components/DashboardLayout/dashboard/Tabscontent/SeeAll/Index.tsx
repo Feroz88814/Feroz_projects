@@ -245,7 +245,7 @@ const SeeAllIndex = ({ dataset }: any) => {
           containerId: 'revenueGrowth',
         },
         {
-          name: 'Profit Growth',
+          name: 'Profit',
           value: profit_growth,
           dataSet: marGrow < 1 ? 0 : marGrow,
           containerId: 'profitGrowth',

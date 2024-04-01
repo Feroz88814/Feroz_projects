@@ -5,15 +5,15 @@
   @include respond(mobile) {
     position: absolute;
     right: 0;
-    background: linear-gradient(
-        0deg,
-        rgba(222, 227, 251, 0.3) 0%,
-        rgba(222, 227, 251, 0.3) 100%
-      ),
-      #fff;
-    padding: rem(20px);
-    // width: 100%;
+    // background: linear-gradient(
+    //     0deg,
+    //     rgba(222, 227, 251, 0.3) 0%,
+    //     rgba(222, 227, 251, 0.3) 100%
+    //   ),
+    //   #fff;
+    // padding: rem(10px) rem(5px);
     text-align: center;
+    top: rem(60px);
   }
 }
 .profile_info {

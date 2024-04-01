@@ -193,7 +193,6 @@ const CreatePassword = () => {
                       ))}
                   </div>
                 </div>
-                </div>
                 {/* Footer content */}
                 <div
                   className={`${styles.act_stepsFooter} justify-content-end`}
@@ -215,6 +214,7 @@ const CreatePassword = () => {
                       Explore here
                     </Link>
                   </p>
+                </div>
                 </div>
               </div>
             </Form>
