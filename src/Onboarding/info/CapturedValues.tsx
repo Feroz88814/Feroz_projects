@@ -60,7 +60,7 @@ const CapturedValues = ({ setIsVideoSmall, alldata }: any) => {
           </div>
           <div className={`${styles.submit_value} col-6 m-2`}>
             <div style={{ width: '279px' }}>
-              <h4>Annual Bonus</h4>
+              <h4>Annual <br /> Bonus</h4>
               <h3>
                 {' '}
                 {getValues?.targetBonus ? '$' + currencyConverter(getValues?.targetBonus) : '--'}

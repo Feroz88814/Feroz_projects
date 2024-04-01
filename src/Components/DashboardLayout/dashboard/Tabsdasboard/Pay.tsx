@@ -166,7 +166,7 @@ const PayContent = ({ dataset }: any) => {
       <div>
         <CustomTabs tabsData={tabsData} onTabSelect={handleTabSelect} />
         <Link
-          className={`${styles['act-moressights-link']} act-btn act-btn-primary mt-md-4 w-100`}
+          className={`${styles['act-moressights-link']} act-btn act-btn-primary mt-4 w-100`}
           href="/executive-dashboard/insights"
         >
           More Insights

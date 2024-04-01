@@ -24,7 +24,7 @@ const RangeSliderComponent = (props: props) => {
     marks,
   } = props
   return (
-    <div className="mt-md-5 pt-2 w-100">
+    <div className="mt-5 pt-2 w-100">
       <RangeSlider
         min={parseInt(min)}
         max={parseInt(max)}
