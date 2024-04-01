@@ -83,12 +83,12 @@ const MarketContent = ({ dashData }: any) => {
       }
       getExecutiveBonusComparisonData(reqBodyCash)
         .then((res: any) => {
-          const salChart = {
-            median: 40,
-            Yours: res.data?.Yours || 0,
-            '90th_Percentile': 90,
-          }
-          setTargetbouns(salChart)
+          // const salChart = {
+          //   median: 40,
+          //   Yours: res.data?.Yours || 0,
+          //   '90th_Percentile': 90,
+          // }
+          setTargetbouns(res.data?.Yours || 0)
         })
         .catch((error: any) => {
           console.log('error', error)
@@ -157,7 +157,7 @@ const MarketContent = ({ dashData }: any) => {
             /> */}
             <div className="act-flexVr">
               <AnimatedGaugeChart
-                dataSet={annualStock}
+                dataSet={targetBonus}
                 containerId={'annualcash'}
               />
             </div>
