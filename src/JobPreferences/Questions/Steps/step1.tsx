@@ -13,7 +13,7 @@ interface Step1Props {
     }[]
   }
   selectedJobRoles: any[] // Prop to receive selected job roles from parent component
-  onSelectChange: (selectedValues: any[]) => void
+  onSelectChange: any
 }
 
 const Step1: React.FC<Step1Props> = ({
@@ -44,6 +44,7 @@ const Step1: React.FC<Step1Props> = ({
     setJobRoles(selectedValues)
     onSelectChange(selectedValues) // Pass selected values to parent component
   }
+
 
   return (
     <Row className="justify-content-between">

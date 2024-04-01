@@ -14,7 +14,7 @@ interface Step2Props {
   }
   // eslint-disable-next-line no-unused-vars
   step2Selection: any[]
-  onSelectChange: (selectedValues: any[]) => void
+  onSelectChange: any
 }
 
 const Step2: React.FC<Step2Props> = ({

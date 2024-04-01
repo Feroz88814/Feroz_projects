@@ -17,6 +17,7 @@ import { jobpreferenceQuetions } from '../../../pages/api/dashboard' // Import t
 
 function JobPreference({ data, error }: any) {
   useRemoveBodyBorder()
+  console.log(error)
 
   const totalSteps = 3
   const [currentStep, setCurrentStep] = useState(1)
