@@ -169,7 +169,7 @@
   gap: rem(42px);
   width: 100%;
   @include respond(mobile) {
-    margin-top: rem(15px);
+    margin-top: rem(32px);
   }
   @include respond(small) {
     gap: rem(40px);
