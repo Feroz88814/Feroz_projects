@@ -4,6 +4,7 @@ import 'rc-slider/assets/index.css'
 import 'rc-tooltip/assets/bootstrap.css'
 import TooltipSlider from './TooltipSlider'
 import { formatNumber, currencyConverter } from '../Methods'
+import { useRouter } from 'next/router'
 
 interface RangeSliderProps {
   min: number
@@ -31,6 +32,8 @@ const RangeSlider: React.FC<RangeSliderProps> = ({
 }) => {
   const marks = marksValue
 
+  const router = useRouter()
+
   const handleSliderChange = (newValue: number | number[]) => {
     onChange(newValue)
   }
@@ -39,19 +42,28 @@ const RangeSlider: React.FC<RangeSliderProps> = ({
     onChangeComplete && onChangeComplete(newValue)
   }
 
+  const pathCheck = router.asPath === "/onboarding/CEO" ? true : false
+
   function dynamicFormatter(v: number) {
+    console.log("check" , v)
     return unit === '$'
       ? ` ${unit} ${formatNumber(v)}`
-      : `  ${formatNumber(v)} ${unit}`
+      : `${currencyConverter(v)}`
   }
   
   function currencyFormatter(v: number) {
-    if (dollarIcon) {
+    if (dollarIcon && pathCheck) {
       return `${dollarIcon}${currencyConverter(v)} ${unit}`
-    } else {
+    } 
+    else if (dollarIcon) {
+      return `${dollarIcon}${currencyConverter(v)}`
+    } 
+    else {
       return `${currencyConverter(v)}`
     }
   }
+
+  console.log("value", value , format , unit)
 
   return (
     <div className="act-rcslider-box">
