@@ -137,6 +137,7 @@
   display: inline-flex;
   margin-top: rem(24px);
   gap: rem(16px);
+  
   @include respond(small) {
     flex-direction: column;
     margin-top: rem(35px);

@@ -76,3 +76,13 @@ circle {
         width: 280px !important;
     }
 }
+
+// Common Background Pattern
+
+.act-secondary {
+    background: var( --global);
+
+    .txt-blue-70 {
+        color: var(--white) !important;
+    }
+}

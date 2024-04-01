@@ -171,6 +171,7 @@ const PublicPage = () => {
             data={postdata[6]}
             handleSelectedvalues={handleSelectedvalues}
             alldata={alldata}
+            dollarIcon="$"
           />
         )}
         {currentStep === 9 && (

@@ -4,7 +4,7 @@ import styles from '../../Onboarding/Common/Onboarding.module.scss'
 
 import RangeSlider from '../../Components/Common/rangeInput'
 
-const Step1 = ({ data, handleSelectedvalues, alldata }: any) => {
+const Step1 = ({ data, handleSelectedvalues, dollarIcon, alldata }: any) => {
   const rcsliderOptions = data?.onboardingOption
   const defaultValue = alldata?.annual_revenue as number
   const defaultUnit = defaultValue > 1000000000 ? 'Bn' : 'Mn'
@@ -86,13 +86,15 @@ const Step1 = ({ data, handleSelectedvalues, alldata }: any) => {
               value={sliderValue}
               onChange={handleSliderChange}
               unit={selectedRange.unit_for_min}
+              format={'dollars'}
+              dollarIcon={dollarIcon}
             />
             <div className="d-flex justify-content-between mt-1">
               <span>
-                {selectedRange.min} {selectedRange.unit_for_min}{' '}
+                $ {selectedRange.min} {selectedRange.unit_for_min}{' '}
               </span>
               <span>
-                {selectedRange.max} {selectedRange.unit_for_max}
+                $ {selectedRange.max} {selectedRange.unit_for_max}
               </span>
             </div>
             <p
