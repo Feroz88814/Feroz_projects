@@ -15,6 +15,8 @@ import dashboardIcon from '../../../public/images/dashboard/search_Logo.png'
 
 const RolesList = () => {
   const [dashData, setDashdata] = useState<any>([]);
+  const [loading, setLoading] = React.useState(false)
+  console.log(loading)
   const router = useRouter()
   const onViewListClick = (selectedItem: string, userData: any) => {
     router.push(
@@ -36,8 +38,12 @@ const RolesList = () => {
   }
   // Access the searchValue from the query parameters
   React.useEffect(() => {
+    setLoading(true);
     getSearchDashboarddata()
-      .then((res: any) => setDashdata(res.data))
+      .then((res: any) => {
+        setLoading(false);
+        setDashdata(res.data)
+      })
       .catch((err) => showToast(err.message))
   }, [])
 
@@ -85,25 +91,23 @@ const RolesList = () => {
                   {item.candidate_role}
                   <div className='d-flex gap-4'>
 
-                 
-                  <div
-                    className={`${styles['view-list']} fs-18`}
-                    onClick={() => onViewListClick(item.candidate_type, item)}
-                  >
-                    Matched List
-                  </div>
-                  <div
-                    className={`${styles['view-list']} fs-18`}
-                    onClick={() => onshortListClick(item.candidate_type)}
-                  >
-                    Searched List
-                  </div>
+
+                    <div
+                      className={`${styles['view-list']} fs-18`}
+                      onClick={() => onViewListClick(item.candidate_type, item)}
+                    >
+                      Matched List
+                    </div>
+                    <div
+                      className={`${styles['view-list']} fs-18`}
+                      onClick={() => onshortListClick(item.candidate_type)}
+                    >
+                      Short List
+                    </div>
                   </div>
                 </div>
               ))}
-            </div> </>)
-
-          :
+            </div> </>) :
           (<div className="search-content">
             <div className={`d-flex justify-content-center m-5`}>
               <Image
