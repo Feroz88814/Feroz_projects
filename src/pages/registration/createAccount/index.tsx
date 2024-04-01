@@ -29,7 +29,7 @@ const CreateAccount = () => {
   const [userType, setUserType] = useState<any>()
   const [userDetails, setUserDetails] = useState<any>()
   const [selectedOption, setSelectedOption] = useState<string | null>('Public')
-  
+
   React.useEffect(() => {
     if (typeof window !== 'undefined') {
       const user = getUserType('user')
@@ -84,80 +84,83 @@ const CreateAccount = () => {
         onSubmit={handleSubmit}
       >
         <Form>
-          <div className={` onboardContentbetween p-5`}>
-            <div className="">
-              {/* <div className="d-flex justify-content-end align-items-end">
+          <div className={`onboardContentbetween1 p-4`}>
+            <div className={` onboardContentbetween `}>
+
+
+              <div className="">
+                {/* <div className="d-flex justify-content-end align-items-end">
                 <UserProfile />
               </div> */}
-              <StepComponent
-                heading="Let's create your account"
-                description="Share your name and the name of your company"
-              />
-              {/* Full Name field */}
-              <div className="form-floating form-group act-bgtransparent my-3 act-inpumax500">
-                <Field
-                  type="text"
-                  name="fullName"
-                  className="form-control pl-0"
-                  placeholder=" "
+                <StepComponent
+                  heading="Let's create your account"
+                  description="Share your name and the name of your company"
                 />
-                <label htmlFor="fullName" className="form-label fs-20">
-                  Full Name
-                </label>
-                <ErrorMessage
-                  name="fullName"
-                  component="div"
-                  className="error"
-                />
-              </div>
+                {/* Full Name field */}
+                <div className="form-floating form-group act-bgtransparent my-3 act-inpumax500">
+                  <Field
+                    type="text"
+                    name="fullName"
+                    className="form-control pl-0"
+                    placeholder=" "
+                  />
+                  <label htmlFor="fullName" className="form-label fs-20">
+                    Full Name
+                  </label>
+                  <ErrorMessage
+                    name="fullName"
+                    component="div"
+                    className="error"
+                  />
+                </div>
 
-              {/* Company field */}
-              <div className="form-floating form-group act-bgtransparent my-3 act-inpumax500">
-                <Field
-                  type="text"
-                  name="company"
-                  className="form-control pl-0"
-                  placeholder=" "
-                />
-                <label htmlFor="company" className="form-label fs-20">
-                  Name of Company
-                </label>
-                <ErrorMessage
-                  name="company"
-                  component="div"
-                  className="error"
-                />
+                {/* Company field */}
+                <div className="form-floating form-group act-bgtransparent my-3 act-inpumax500">
+                  <Field
+                    type="text"
+                    name="company"
+                    className="form-control pl-0"
+                    placeholder=" "
+                  />
+                  <label htmlFor="company" className="form-label fs-20">
+                    Name of Company
+                  </label>
+                  <ErrorMessage
+                    name="company"
+                    component="div"
+                    className="error"
+                  />
+                </div>
               </div>
-            </div>
-            <span
-              className={`${styles.act_onboardtitle} fw-semibold d-block fs-32`}
-            >
-              Is your company
-            </span>
-            <div
-              className={`${styles.act_radiogroup} act-custom-radio text-center flex-column col-md-4`}
-            >
-              {profileOptions.map((option) => (
-                <label
-                  className={`${styles.act_selectionlabel} act-radiolabel ${
-                    selectedOption === option.value
+              <span
+                className={`${styles.act_onboardtitle} fw-semibold d-block fs-32`}
+              >
+                Is your company
+              </span>
+              <div
+                className={`${styles.act_radiogroup} act-custom-radio text-center flex-column col-md-4`}
+              >
+                {profileOptions.map((option) => (
+                  <label
+                    className={`${styles.act_selectionlabel} act-radiolabel ${selectedOption === option.value
                       ? 'act-selectionlabel-checked'
                       : ''
-                  }`}
-                  key={option.value}
-                >
-                  <input
-                    type="radio"
-                    name="onboardingOption"
-                    id={option.id}
-                    value={option.value}
-                    defaultChecked={selectedOption === option.value}
-                    checked={selectedOption === option.value}
-                    onChange={() => handleOptionClick(option.value)}
-                  />
-                  {option.label}
-                </label>
-              ))}
+                      }`}
+                    key={option.value}
+                  >
+                    <input
+                      type="radio"
+                      name="onboardingOption"
+                      id={option.id}
+                      value={option.value}
+                      defaultChecked={selectedOption === option.value}
+                      checked={selectedOption === option.value}
+                      onChange={() => handleOptionClick(option.value)}
+                    />
+                    {option.label}
+                  </label>
+                ))}
+              </div>
             </div>
             {/* Footer content ${styles.act_stepsFooter} */}
             <div className={`mt-5 justify-content-end`}>

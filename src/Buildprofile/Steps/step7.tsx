@@ -43,10 +43,10 @@ const Step7 = ({ data, handleSelectedvalues }: any) => {
             />
             <div className="d-flex justify-content-between mt-1">
               <span>
-                {'$' + selectedRange.min} {selectedRange.unit_for_min}{' '}
+                {selectedRange.unit_for_min} {selectedRange.min}
               </span>
               <span>
-                {'$' + selectedRange.max} {selectedRange.unit_for_max}
+                {selectedRange.unit_for_max} {selectedRange.max}
               </span>
             </div>
             <p

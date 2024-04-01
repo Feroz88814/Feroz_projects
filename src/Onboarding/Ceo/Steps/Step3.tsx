@@ -74,7 +74,7 @@ const Step3 = ({ data, handleChangeQut, alldata }: any) => {
           ))}
         </div>
 
-        <div className="mt-md-5 pt-2">
+        <div className="mt-5 pt-4 pt-md-2">
           <RangeSlider
             min={parseInt(selectedRange.min)}
             max={parseInt(selectedRange.max)}

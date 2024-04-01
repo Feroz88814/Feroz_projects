@@ -10,7 +10,8 @@ const ComingSoonWithInput = ({
   setInputFields,
   answerType,
   handleChangeQut,
-  setPercentShare,percentShare
+  setPercentShare,
+  percentShare,
 }: any) => {
   const handleInputChange = (index: any, key: string, value: string) => {
     const numericValue = value.replace(/[^0-9]/g, '')
@@ -55,7 +56,7 @@ const ComingSoonWithInput = ({
                   <input
                     type="text"
                     key={key}
-                    value={item[key]}
+                    value={item[key] === '-' ? '' : item[key]}
                     id={'label' + index}
                     placeholder="--"
                     onChange={(e) =>

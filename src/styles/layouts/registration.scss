@@ -7,6 +7,7 @@
         width: rem(640px);
         max-width: 100%;
     }
+
     h1 {
         margin-bottom: 0;
     }
@@ -26,6 +27,13 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+}
+
+.onboardContentbetween1 {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100vh;
 }
 
 // Form fileds info

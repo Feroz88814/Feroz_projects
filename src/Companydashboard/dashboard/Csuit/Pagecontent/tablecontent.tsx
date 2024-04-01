@@ -10,14 +10,15 @@ const AnswerTypeMapping: Record<string, string> = {
 };
 
 const TableContent = (userData: any) => {
-
+  console.log("anil", userData)
 
   return (
     <>
-      {userData?.userData?.length === 0 ? <p className='d-flex justify-content-center align-items-center fw-semibold fs-14 '>NO Data FOUND</p> :
-        userData?.userData?.map((item: any) => (
-          <div className="container" key={item.id}>
-            {item.users.map((ele: any) => (
+
+      {userData?.userData?.map((item: any) => (
+        <div className="container" key={item.id}>
+          {item.users?.length === 0 ? <p className='d-flex justify-content-center align-items-center fw-semibold fs-32 mt-4 '>NO DATA FOUND</p> :
+            item.users.map((ele: any) => (
               <div className={`${styles.customBox} mt-4`} key={ele.id}>
                 <div>
                   <Image
@@ -54,9 +55,9 @@ const TableContent = (userData: any) => {
                 </div>
               </div>
             ))}
-          </div>
-        ))
-      }
+        </div>
+      ))}
+
     </>
   )
 }

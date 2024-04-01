@@ -91,3 +91,9 @@
         color: var(--primary-blue-400)
     }
 }
+
+.act-fitcnt {
+    @include respond(small) {
+        width: fit-content;
+    }
+}
