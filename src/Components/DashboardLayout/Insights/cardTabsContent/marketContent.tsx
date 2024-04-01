@@ -29,7 +29,7 @@ const MarketContent = ({ dashData }: any) => {
         (value: any) =>
           value?.answer_type === 'cRole' || value?.answer_type === 'myManager',
       )
-      const mystring = getrole?.[0]?.answer
+      const mystring = getrole?.[0]?.answer?.[0]
       const getTitle = mystring?.match(/\((.*?)\)/)
 
       const getIndustry: any = Object.values(dashData).filter(

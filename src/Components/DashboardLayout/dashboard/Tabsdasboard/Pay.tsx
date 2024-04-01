@@ -14,7 +14,7 @@ import {
   getPMIndex,
   getPVIndex,
 } from '../../../../pages/api/onboardingSec'
-import { calculatePercentages, useWindowSize } from '../../../Common/Methods'
+import { useWindowSize } from '../../../Common/Methods'
 import Link from 'next/link'
 import ChartIcon from '../Svg/chartIcon'
 // import { useRouter } from 'next/router'
@@ -87,22 +87,20 @@ const PayContent = ({ dataset }: any) => {
           getArrayValues.includes(data[key].answer_type)
         ) {
           getValues[data[key].answer_type] = data[key].answer
-          if (data[key].answer !== 'targetBonus') {
-            total = total + Number(data[key].answer)
-          }
+          //if (data[key].answer !== 'targetBonus') {
+          total = total + Number(data[key].answer)
+          // }
         }
       }
-      const annualBonus = calculatePercentages(
-        getValues?.annualbasesalary,
-        getValues?.targetBonus,
-      )
-      const totalComp = Math.round(total + Number(annualBonus))
 
+      const totalComp = Math.round(total)
       const getrole: any = Object.values(dataset).filter(
         (value: any) =>
           value?.answer_type === 'cRole' || value?.answer_type === 'myManager',
       )
-      const mystring = getrole?.[0]?.answer
+      // const mystring = getrole?.[0]?.answer
+      // const getTitle = mystring?.match(/\((.*?)\)/)
+      const mystring = getrole?.[0]?.answer?.[0]
       const getTitle = mystring?.match(/\((.*?)\)/)
 
       getMAIndex({

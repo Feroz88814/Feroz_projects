@@ -78,7 +78,7 @@ const SalaryContent = ({ dashData }: any) => {
       (value: any) =>
         value?.answer_type === 'cRole' || value?.answer_type === 'myManager',
     )
-    const mystring = getrole?.[0]?.answer
+    const mystring = getrole?.[0]?.answer?.[0]
     const getTitle = mystring?.match(/\((.*?)\)/)
 
     const loggedInuser: any = getLoggedInUser()
