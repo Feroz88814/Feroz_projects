@@ -112,7 +112,7 @@ const PayContent = ({ dataset }: any) => {
         revenueGrowthprct: revenueGrow || 0,
         total_comp: totalComp || 0,
       }).then((res: any) => {
-        const va = res?.data['dail at'] || 0
+        const va = res?.data['dial at'] || 0
         setMaindex(va)
       })
 
