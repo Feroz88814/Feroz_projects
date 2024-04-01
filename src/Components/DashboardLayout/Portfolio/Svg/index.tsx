@@ -35,8 +35,8 @@ const DmbChart: React.FC<DmbChartProps> = ({ companiesData, gradientColors, cx =
 
     const scaleFactor = window.devicePixelRatio;
 
-    canvas.width = radius * 6 * scaleFactor;
-    canvas.height = radius * 6 * scaleFactor;
+    canvas.width = isDesktop ? radius * 3 * scaleFactor : radius * 6 * scaleFactor;
+    canvas.height = isDesktop ? radius * 3 * scaleFactor : radius * 6 * scaleFactor;
 
     ctx.scale(scaleFactor, scaleFactor);
 
@@ -64,24 +64,25 @@ const DmbChart: React.FC<DmbChartProps> = ({ companiesData, gradientColors, cx =
 
       accum += cleanCompaniesData[i];
     }
-  }, [companiesData, gradientColors, cx, cy, radius, arcWidth, isDesktop]);
+  }, [companiesData, gradientColors, cx, cy, radius, arcWidth, isDesktop, width]); // Include width as a dependency
+
 
   return <div className='text-center position-relative'>
-            <canvas ref={canvasRef} style={{ width: isDesktop ? radius * 7 : radius * 5.5, height: isDesktop ? radius * 7 : radius * 5.5}} />
-              <div className={styles['act-circles-group']}>
-                  <div className={`${styles['act-circle']} ${styles['act-circle-lg']} act-flexVr`}>
-                    {/* Circle */}
-                    <div className={`${styles['act-circle']} ${styles['act-plain-circle']}`}>
-                    </div>
-                    {/* Dotted circle */}
-                    <div className={styles['act-dotted-circle']}>
-                      <svg xmlns="http://www.w3.org/2000/svg" width="141" height="140" viewBox="0 0 141 140" fill="none">
-                          <circle cx="70.5" cy="70" r="69.5" transform="rotate(-90 70.5 70)" stroke="#112C61" stroke-dasharray="5 13"/>
-                      </svg>
-                    </div>
-                  </div>
-              </div>
-          </div>;
+    <canvas ref={canvasRef} style={{ width: isDesktop ? radius * 7 : radius * 5.5, height: isDesktop ? radius * 7 : radius * 5.5 }} />
+    <div className={styles['act-circles-group']}>
+      <div className={`${styles['act-circle']} ${styles['act-circle-lg']} act-flexVr`}>
+        {/* Circle */}
+        <div className={`${styles['act-circle']} ${styles['act-plain-circle']}`}>
+        </div>
+        {/* Dotted circle */}
+        <div className={styles['act-dotted-circle']}>
+          <svg xmlns="http://www.w3.org/2000/svg" width="141" height="140" viewBox="0 0 141 140" fill="none">
+            <circle cx="70.5" cy="70" r="69.5" transform="rotate(-90 70.5 70)" stroke="#112C61" stroke-dasharray="5 13" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>;
 };
 
 export default DmbChart;
