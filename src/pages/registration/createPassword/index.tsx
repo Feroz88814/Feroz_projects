@@ -103,7 +103,7 @@ const CreatePassword = () => {
           return (
             <Form>
               <div
-                className={`onboardContentbetween1 p-4`}
+                className={`onboardContentbetween1`}
               >
                 <div className={`${styles.act_onboardContent} onboardContentbetween h-100`}>
 

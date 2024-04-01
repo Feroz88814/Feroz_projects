@@ -1,3 +1,5 @@
+// JobPreference component
+
 import React, { useState } from 'react'
 import Leftvideo from '../../../Onboarding/Common/leftVideo'
 import styles from '../../../Onboarding/Common/Onboarding.module.scss'
@@ -22,35 +24,24 @@ function JobPreference({ data, error }: any) {
   const [step2Selection, setStep2Selection] = useState<any[]>([])
   const [sliderRangeValue, setSliderRangeValue] = useState<[number, number]>([
     0, 0,
-  ]) // State for slider range value
-  const [loading, setLoading] = useState(false) // State for button loading state
+  ])
+  const [loading, setLoading] = useState(false)
   const router = useRouter()
 
-  const isButtonDisabled = () => {
-    if (currentStep === 1) {
-      return selectedJobRoles.length === 0 // Disable button if no job roles are selected
-    } else if (currentStep === 2) {
-      return step2Selection.length === 0 // Disable button if no companies are selected
-    } else {
-      return false // Enable button for step 3
-    }
-  }
-
   const handleNextStep = async () => {
-    setLoading(true) // Set loading state to true when button is clicked
+    setLoading(true)
     try {
       if (currentStep < totalSteps) setCurrentStep(currentStep + 1)
       else {
-        // If it's the last step, send the accumulated values in the API call
         const data = {
-          job_role: selectedJobRoles, // Assuming selectedJobRoles is an array of selected job roles
-          job_companies: step2Selection, // Assuming step2Selection is an array of selected companies
-          job_total_compenstion: sliderRangeValue[0], // Assuming sliderRangeValue[0] is the minimum value of compensation
+          job_role: selectedJobRoles,
+          job_companies: step2Selection,
+          job_total_compenstion: sliderRangeValue[0],
         }
 
-        // Make the API call and handle response
         const res = await jobpreferenceQuetions(data)
         if (res.data.success) {
+          showToast('Job preferences saved successfully!', 'success')
           setTimeout(() => {
             router.push('/jobPreference/Success')
           }, 2000)
@@ -62,7 +53,7 @@ function JobPreference({ data, error }: any) {
       console.error('Error:', error)
       alert(error)
     } finally {
-      setLoading(false) // Set loading state to false when API call is completed
+      setLoading(false)
     }
   }
 
@@ -71,30 +62,9 @@ function JobPreference({ data, error }: any) {
     else router.push('/jobPreference')
   }
 
-  const handleJobRoleSelectChange = (selectedValues: any[]) => {
-    setSelectedJobRoles(selectedValues)
-  }
-
-  const handleStep2SelectChange = (selectedValues: any[]) => {
-    setStep2Selection(selectedValues)
-  }
-
-  const handleSliderRangeChange = (value: [number, number]) => {
-    setSliderRangeValue(value)
-  }
-
-  if (error) {
-    return (
-      <h1 className="text-center w-100 h-100 my-5">
-        Something went wrong. Please refresh the page.
-      </h1>
-    )
-  }
-
   return (
     <div className={`${styles.act_gridsplit} ${styles['split-small']}`}>
       <Leftvideo />
-
       <div className={style.glbl_stepfrm}>
         <div className={` ${style.job_questions}`}>
           <div className={style.back_img} onClick={handleBack}>
@@ -104,30 +74,32 @@ function JobPreference({ data, error }: any) {
             {currentStep === 1 && (
               <Step1
                 data={data[1]}
-                onSelectChange={handleJobRoleSelectChange}
+                selectedJobRoles={selectedJobRoles}
+                onSelectChange={setSelectedJobRoles}
               />
             )}
             {currentStep === 2 && (
-              <Step2 data={data[2]} onSelectChange={handleStep2SelectChange} />
+              <Step2
+                data={data[2]}
+                step2Selection={step2Selection}
+                onSelectChange={setStep2Selection}
+              />
             )}
             {currentStep === 3 && (
-              <Step3
-                data={data[3]}
-                onSliderRangeChange={handleSliderRangeChange}
-              />
+              <Step3 data={data[3]} onSliderRangeChange={setSliderRangeValue} />
             )}
 
             <div>
               <button
                 className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
                 onClick={handleNextStep}
-                disabled={loading || isButtonDisabled()} // Disable button when loading state is true or required values are not selected
+                disabled={loading}
               >
                 {loading
                   ? 'Loading...'
                   : currentStep === totalSteps
                     ? 'Submit'
-                    : 'Continue'}{' '}
+                    : 'Continue'}
               </button>
             </div>
           </div>

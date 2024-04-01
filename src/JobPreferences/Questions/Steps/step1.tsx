@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react'
+import React, { useState, useMemo, useEffect } from 'react'
 import style from '../../jobpreference.module.scss'
 import { Col, Row } from 'react-bootstrap'
 import MultiSelect from '../../../Components/customDropdown/MultiSelect'
@@ -12,11 +12,21 @@ interface Step1Props {
       onboading_dropdown: { items: string }[]
     }[]
   }
-  // eslint-disable-next-line no-unused-vars
+  selectedJobRoles: any[] // Prop to receive selected job roles from parent component
   onSelectChange: (selectedValues: any[]) => void
 }
-const Step1: React.FC<Step1Props> = ({ data, onSelectChange }) => {
+
+const Step1: React.FC<Step1Props> = ({
+  data,
+  selectedJobRoles,
+  onSelectChange,
+}) => {
   const [jobRoles, setJobRoles] = useState<any[]>([])
+
+  useEffect(() => {
+    setJobRoles(selectedJobRoles) // Update local state with selected job roles from props
+  }, [selectedJobRoles])
+
   const options = useMemo(
     () =>
       data.onboardingOption[0].onboading_dropdown.map((option) => {
@@ -28,11 +38,13 @@ const Step1: React.FC<Step1Props> = ({ data, onSelectChange }) => {
       }),
     [data.onboardingOption],
   )
+
   const handleSelectChange = (selectedValues: any[]) => {
     console.log('--31--', selectedValues)
     setJobRoles(selectedValues)
     onSelectChange(selectedValues) // Pass selected values to parent component
   }
+
   return (
     <Row className="justify-content-between">
       <Col md={7}>

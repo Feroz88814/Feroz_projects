@@ -156,7 +156,7 @@ const ScreenWithSpeedometer = ({
     <div className={`${styles.act_stepsgrid} `}>
       <div>
         <StepComponent heading={data?.title} description={data?.subContent} />
-        <div className="mt-md-5 pt-2">
+        <div className="mt-5 pt-2">
           <RangeSlider
             min={parseInt(rcOption.min)}
             max={parseInt(rcOption.max)}

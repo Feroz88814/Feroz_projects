@@ -45,7 +45,7 @@ const Step1 = (props: any) => {
         description={data?.subContent}
       />
 
-      <div className="mt-md-4">
+      <div className="mt-4">
         <CustomDropdown
           placeholder="Select Industry"
           values={industry}

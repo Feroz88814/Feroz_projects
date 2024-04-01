@@ -37,7 +37,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
     { icon: newsIcon, name: 'News', slug: 'news', disabled: true },
     { icon: portfolioIcon, name: 'Portfolio', slug: 'portfolio', disabled: false},
     { icon: jobsIcon, name: 'Jobs', slug: 'jobs', disabled: true},
-    { icon: accounts, name: 'My Account', slug: 'account', disabled: true},
+    { icon: accounts, name: 'My Account', slug: 'account', disabled: false},
   ]
   useRemoveBodyBorder()
   const [user, setUser] = useState<any>(null)

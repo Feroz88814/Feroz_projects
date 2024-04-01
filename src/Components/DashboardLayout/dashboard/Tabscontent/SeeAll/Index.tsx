@@ -3,10 +3,7 @@ import Image from 'next/image'
 import info from '../../../../../../public/images/info-circle.svg'
 import styles from './SeeAll.module.scss'
 import dynamic from 'next/dynamic'
-import {
-  calculatePercentages,
-  currencyConverter,
-} from '../../../../Common/Methods'
+import { currencyConverter } from '../../../../Common/Methods'
 import {
   getGrossMarginValue,
   getMAIndex,
@@ -90,9 +87,7 @@ const SeeAllIndex = ({ dataset }: any) => {
       .then((res: any) => setMarGrow(res.data))
       .catch((err: any) => console.log(err))
   }, [])
-  const profit_growth = marGrow?.Yours
-    ? Math.round(marGrow?.Yours) + '%'
-    : '-'
+  const profit_growth = marGrow?.Yours ? Math.round(marGrow?.Yours) + '%' : '-'
 
   // const profitGrowthChart = parseInt(companyPerformance?.[0]?.sec_data?.Yours)
   const getvalueGrowth: any = Object.values(dataset).filter(
@@ -125,7 +120,7 @@ const SeeAllIndex = ({ dataset }: any) => {
     (value: any) =>
       value?.answer_type === 'cRole' || value?.answer_type === 'myManager',
   )
-  const mystring = getrole?.[0]?.answer
+  const mystring = getrole?.[0]?.answer?.[0]
   const getTitle = mystring?.match(/\((.*?)\)/)
 
   //Total Comp
@@ -143,16 +138,16 @@ const SeeAllIndex = ({ dataset }: any) => {
       getArrayValues.includes(dataset[key].answer_type)
     ) {
       getValues[dataset[key].answer_type] = dataset[key].answer
-      if (dataset[key].answer !== 'targetBonus') {
-        total = total + Number(dataset[key].answer)
-      }
+      //if (dataset[key].answer !== 'targetBonus') {
+      total = total + Number(dataset[key].answer)
+      // }
     }
   }
-  const annualBonus = calculatePercentages(
-    getValues?.annualbasesalary,
-    getValues?.targetBonus,
-  )
-  const totalComp = Math.round(total + Number(annualBonus))
+  // const annualBonus = calculatePercentages(
+  //   getValues?.annualbasesalary,
+  //   getValues?.targetBonus,
+  // )
+  const totalComp = Math.round(total)
 
   const [revChart, setRevChart] = useState(0)
   const [revGrow, setRevGrow] = useState(0)
@@ -189,7 +184,7 @@ const SeeAllIndex = ({ dataset }: any) => {
       }).then((res: any) =>
         setMaindex(
           res?.data?.[
-          'dial moves by scale across the semi circle of speedometer'
+            'dial moves by scale across the semi circle of speedometer'
           ] || 0,
         ),
       )
@@ -314,13 +309,14 @@ const SeeAllIndex = ({ dataset }: any) => {
                       </h6>
                     </div>
                     <div
-                      className={`${styles['act-barchart-wrap']} ${(metric.dataSet > 0 ||
-                        categoryData.category === 'Pay') &&
+                      className={`${styles['act-barchart-wrap']} ${
+                        (metric.dataSet > 0 ||
+                          categoryData.category === 'Pay') &&
                         'act-panelcard-highlight'
-                        } `}
+                      } `}
                     >
                       <AnimatedGaugeChart
-                       errorLabel={true} 
+                        errorLabel={true}
                         dataSet={
                           (metric.name === 'MA Index' ||
                             metric.name === 'PV Index') &&

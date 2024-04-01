@@ -5,6 +5,9 @@
     margin-bottom: 20px;
     cursor: pointer;
     overflow: hidden;
+    @include respond(mobile) {
+        margin-bottom: 0px;
+    }
     &--transparent  {
         background: var(--bg-linegradient-transop);
     }
