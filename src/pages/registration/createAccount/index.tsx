@@ -28,7 +28,7 @@ const CreateAccount = () => {
   const router = useRouter()
   const [userType, setUserType] = useState<any>()
   const [userDetails, setUserDetails] = useState<any>()
-  const [selectedOption, setSelectedOption] = useState<string | null>('Public')
+  const [selectedOption, setSelectedOption] = useState<string | null>(null)
 
   React.useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -47,6 +47,7 @@ const CreateAccount = () => {
     createAccount({
       full_name: values.fullName,
       company_name: values.company,
+      company_type:selectedOption
     }).then((res: any) => {
       if (res.data.success) {
         if (userType && userDetails) {
