@@ -162,3 +162,14 @@ export const jobpreferenceQuetions = async (params: any) => {
     return err.response
   }
 }
+
+export const getPortfolioexperience = async () => {
+  try {
+    const response = await api.get(
+      base_url_app + '/industry/portfolio-experience-data',
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}

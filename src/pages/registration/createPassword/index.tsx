@@ -103,8 +103,11 @@ const CreatePassword = () => {
           return (
             <Form>
               <div
-                className={`${styles.act_onboardContent} onboardContentbetween h-100`}
+                className={`onboardContentbetween1 p-4`}
               >
+                <div className={`${styles.act_onboardContent} onboardContentbetween h-100`}>
+
+
                 <div className="act-createpassword__body">
                   <StepComponent
                     heading="Your email is verified!"
@@ -146,9 +149,8 @@ const CreatePassword = () => {
                       {validCriteria.map((criterion, index) => (
                         <li
                           key={index}
-                          className={`act-vaildlist__item ${
-                            criterion.valid ? 'valid' : 'invalid'
-                          }`}
+                          className={`act-vaildlist__item ${criterion.valid ? 'valid' : 'invalid'
+                            }`}
                         >
                           {criterion.valid ? (
                             <Image
@@ -190,6 +192,7 @@ const CreatePassword = () => {
                         </>
                       ))}
                   </div>
+                </div>
                 </div>
                 {/* Footer content */}
                 <div
