@@ -9,7 +9,7 @@ import {
   //getEmpsalaryRatio,
   getProfitRatio,
 } from '../../../../pages/api/dashboard'
-import { calculatePercentages } from '../../../Common/Methods'
+//import { calculatePercentages } from '../../../Common/Methods'
 
 const SalaryContent = ({ dashData }: any) => {
   const [salaryReve, setSalaryReve] = useState([])
@@ -68,11 +68,8 @@ const SalaryContent = ({ dashData }: any) => {
         }
       }
     }
-    const annualBonus = calculatePercentages(
-      getValues?.annualbasesalary,
-      getValues?.targetBonus,
-    )
-    const totalComp = Math.round(total + Number(annualBonus))
+
+    const totalComp = Math.round(total)
 
     const getrole: any = Object.values(dashData).filter(
       (value: any) =>
