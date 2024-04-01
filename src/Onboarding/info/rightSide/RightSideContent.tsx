@@ -169,8 +169,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
           question.answer_type === 'topAcheivement')) ||
       (question?.answer !== null &&
         Array.isArray(question.answer) &&
-        question.answer?.[0] 
-        )
+        question.answer?.[0])
     ) {
       const reqBody = {
         ...question,
@@ -278,9 +277,30 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
   ]
 
   const handleSkipStep = () => {
-    if (currentStep > 1) {
-      setCurrentStep(currentStep + 1)
-      router.push(`/onboarding/${userType}/${pageSlugs[currentStep]}`)
+    var ansObj: any = question?.answer?.[0]
+    if (typeof question?.answer === 'object') {
+      for (let key in ansObj) {
+        if (ansObj.hasOwnProperty(key) && !ansObj[key]) {
+          ansObj[key] = '-'
+        }
+      }
+      const reqBody = {
+        ...question,
+        answer: [ansObj],
+      }
+      saveData(reqBody)
+        .then(() => {
+          if (currentStep > 1) {
+            setCurrentStep(currentStep + 1)
+            router.push(`/onboarding/${userType}/${pageSlugs[currentStep]}`)
+          }
+        })
+        .catch((err) => console.log(err))
+    } else {
+      if (currentStep > 1) {
+        setCurrentStep(currentStep + 1)
+        router.push(`/onboarding/${userType}/${pageSlugs[currentStep]}`)
+      }
     }
   }
 
@@ -294,19 +314,9 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
   }
 
   const gotoDashboard = () => {
-    // getUserdetails()
-    //   .then((res) => {
-    //     localStorage.setItem(
-    //       'userDetails',
-    //       JSON.stringify(res?.data?.data?.[0]),
-    //     )
-    //     router.push('/executive-dashboard/dashboard')
-    //   })
-    //   .catch((err) => alert(err.message))
     router.push('/executive-dashboard/dashboard')
   }
 
-  console.log('currentStep', currentStep)
   return (
     <>
       {data.length > 0 ? (
