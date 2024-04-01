@@ -28,14 +28,19 @@ const UserProfile = () => {
     if (typeof window !== 'undefined') {
       const token = localStorage.getItem('actu_token')
       const userDetails: any = localStorage.getItem('userDetails')
+      const UserRole: any = localStorage.getItem('user')
       setUserLoggedIn(!!token && !!userDetails)
       if (userDetails === 'undefined') {
         localStorage.removeItem('userDetails')
         localStorage.removeItem('actu_token')
         return
       } else if (typeof userDetails !== 'undefined')
-        setUser(userDetails ? JSON.parse(userDetails) : '')
+        setUser({
+          ...JSON.parse(userDetails),
+          UserRole: UserRole, // Adding UserRole to the user object
+        })
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [router])
 
   return (
@@ -54,7 +59,7 @@ const UserProfile = () => {
                   (user?.last_name ? ' ' + user?.last_name : '')
                 }
                 image={user?.user_profile}
-                role={user?.user_type}
+                role={user?.UserRole}
               />
             </div>
             {isOpen && (
