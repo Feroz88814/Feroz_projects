@@ -49,8 +49,6 @@ const ComingSoonScreenSlider = ({
   //   setSliderValue(roundedValue)
   // }
 
-
-
   // React.useEffect(() => {
   //   setSliderValue(defaultValue)
   // }, [])
@@ -66,7 +64,7 @@ const ComingSoonScreenSlider = ({
     handleChangeQut(qutParam)
   }, [sliderValue, data])
 
-  console.log(currencyConverter(sliderValue));
+  console.log(currencyConverter(sliderValue))
   return (
     <div className={`${styles.act_stepsgrid} `}>
       <div>
