@@ -201,7 +201,7 @@ const SeeAllIndex = ({ dataset }: any) => {
         revenue: revenueVa,
         designation: userType !== 'CEO' ? getTitle?.[1] : userType,
         total_comp: totalComp || 0,
-      }).then((res: any) => setPmindex(res?.data?.Yours || 0))
+      }).then((res: any) => setPmindex(res?.data?.Yours?.toFixed(2) || 0))
     }
   }, [])
   const data = [
