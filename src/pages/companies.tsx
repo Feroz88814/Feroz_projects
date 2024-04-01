@@ -13,22 +13,17 @@ const Companies = ({ data, error }: any) => {
   console.log('raj', data, error)
   const contentData = [
     {
-      title1: 'Real-time',
-      title2: 'Benchmarking',
-      description:
-        'Benchmark your team’s performance, price, and demographics against the market',
-    },
-    {
-      title1: 'The modern',
-      title2: 'way to hire',
-      description:
+      heading: 'The modern way to hire',
+      subText:
         'Access the full market for the C-suite talent, based on real performance and price data.',
+        buttonURL: '/'
     },
     {
-      title1: 'Create an ‘Always-ready’',
-      title2: 'Successor Bench',
-      description:
-        'Identify and engage with future C-suite talent in the market. Build your brand.',
+      heading: 'Create an ‘Always-ready’ Successor Bench',
+      subText:
+        'Identify an engage with future C-suite talent in the market. Build your brand.e market.',
+        buttonText: 'Acquire Talent',
+        buttonURL2: '/'
     },
     // Add more items as needed
   ]
@@ -49,11 +44,12 @@ const Companies = ({ data, error }: any) => {
         heading={data.dashboard.heading}
         buttonText={data.dashboard.cta.company.text}
         buttonText2={data.dashboard.cta.acquire.text}
+        videoUrl="video/companies.mp4"
         contentData={contentData}
       />
       {/* <GalleryComponent /> */}
 
-      <YourData heading={data.hero.heading} subText={data.hero.content} />
+      <YourData className="act-secondary" heading={data.hero.heading} subText={data.hero.content} />
 
       <Slider
         sliderHeading={data.industryPersp.heading}

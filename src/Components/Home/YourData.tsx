@@ -8,7 +8,7 @@ import brandLogo from '../../../public/images/svg/blueLogo.svg'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const YourData= ({ heading, subText }: any) => {
+const YourData= ({ heading, subText, className }: any) => {
   const logoRef = useRef(null)
   const textRef = useRef(null)
 
@@ -83,7 +83,7 @@ const YourData= ({ heading, subText }: any) => {
   }, [])
 
   return (
-    <section className="act-section100 act-pos-rel">
+    <section className={`act-section100 act-pos-rel ${className}`}>
       <div className={styles.overlayLogo} ref={logoRef}>
         <Image
           className={styles.overlayPanel_fig}

@@ -18,6 +18,36 @@
   gap: 60px;
 }
 
+// Best team build
+
+.act_gridv {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.act-builddescription {
+  letter-spacing: var(--spacing1);
+  font-weight: var(--fw-500);
+  padding-inline-end: 1rem !important;
+}
+
+.act-link-grid {
+  display: flex;
+  gap: 20px;
+  @include respond(mobile) {
+    flex-direction: column;
+    .act-btn {
+      width: 100% !important;
+    }
+  }
+  @include respond(small) {
+    gap: 25px;
+  }
+}
+
+
+// end
+
 .act-scrollFigright {
   position: relative;
 }
@@ -67,10 +97,7 @@
 // New updated css
 
 .act_verticalScroll {
-  // display: grid;
-  // grid-template-columns: 1fr 1fr;
-  // gap: 60px;
-  // align-items: flex-end;
+
   &__cntItemheading {
     display: inline-block;
     & > span {
