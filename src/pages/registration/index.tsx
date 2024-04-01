@@ -39,6 +39,7 @@ const Registration = () => {
     '',
   ])
   const [showError, setshowError] = useState(false)
+  const [showErrorMsg, setshowErrorMsg] = useState('')
   const inputRefs = useRef<(HTMLInputElement | null)[]>([])
 
   React.useEffect(() => {
@@ -129,8 +130,8 @@ const Registration = () => {
           setSubmittedEmail(values.email)
           setCurrentStep(2)
         } else {
+          setshowErrorMsg(res?.data?.message)
           // alert(`Error: ${res?.data?.message}`)
-         
         }
       })
     } else if (currentStep === 2) {
@@ -147,6 +148,7 @@ const Registration = () => {
             )
           } else {
             setshowError(true)
+            setshowErrorMsg(res?.data?.message)
             // alert(`Error: ${res?.data?.message}`)
           }
         },
@@ -161,7 +163,6 @@ const Registration = () => {
         alert(`Success: ${res?.data?.message}`)
       } else {
         alert(`Error: ${res?.data?.message}`)
-       
       }
     })
   }
@@ -179,7 +180,7 @@ const Registration = () => {
       )
     }
   }
-
+  console.log(showErrorMsg, 'showErrorMsg')
   return (
     <div className={styles.act_gridsplit}>
       <Leftvideo />
@@ -193,13 +194,13 @@ const Registration = () => {
           validationSchema={
             currentStep === 1
               ? Yup.object({
-                email: Yup.string()
-                  .matches(
-                    /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}$/,
-                    'Invalid email address',
-                  )
-                  .required('Enter your email address'),
-              })
+                  email: Yup.string()
+                    .matches(
+                      /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}$/,
+                      'Invalid email address',
+                    )
+                    .required('Enter your email address'),
+                })
               : null
           }
           onSubmit={(values) => {
@@ -260,6 +261,11 @@ const Registration = () => {
                           component="div"
                         />
                       </div>
+                      {showErrorMsg && (
+                        <div style={{ color: 'red' }}>
+                          <div>{showErrorMsg}</div>
+                        </div>
+                      )}
                     </div>
                   </>
                 )}
@@ -294,6 +300,7 @@ const Registration = () => {
                         ),
                       )}
                     </div>
+
                     {showError && (
                       <div style={{ color: 'red' }}>
                         <div>Invalid OTP</div>
