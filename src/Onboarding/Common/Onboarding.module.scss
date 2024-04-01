@@ -85,7 +85,18 @@
       overflow-y: auto;
     }
   }
+  &__changes {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    @include respond(mobile) {
+      height: 100%;
+      overflow-y: auto;
+    }
+  }
 }
+
 
 .progress_div {
   position: absolute;
