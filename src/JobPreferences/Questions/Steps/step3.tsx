@@ -52,7 +52,7 @@ const Step3: React.FC<Step3Props> = ({ data, onSliderRangeChange }) => {
       <Col md={7}>
         <div className={styles.frm_sp}>
           <div>
-            <h2>{title}</h2>
+            <h2>{title || 'Loading..'}</h2>
             <p>{subContent}</p>
             <div className={styles.slider_range}>
               <RangeSlider

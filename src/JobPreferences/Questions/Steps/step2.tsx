@@ -37,7 +37,7 @@ const Step2: React.FC<Step2Props> = ({ data, onSelectChange }) => {
       <Col md={7}>
         <div className={style.frm_sp}>
           <div>
-            <h2>{data.title}</h2>
+            <h2>{data.title || 'Loading..'}</h2>
             <MultiSelect
               options={options}
               setSelectedvalues={handleSelectChange}
