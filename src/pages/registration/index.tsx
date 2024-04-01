@@ -129,7 +129,8 @@ const Registration = () => {
           setSubmittedEmail(values.email)
           setCurrentStep(2)
         } else {
-          alert(`Error: ${res?.data?.message}`)
+          // alert(`Error: ${res?.data?.message}`)
+         
         }
       })
     } else if (currentStep === 2) {
@@ -145,7 +146,8 @@ const Registration = () => {
               `/registration/createPassword`,
             )
           } else {
-            alert(`Error: ${res?.data?.message}`)
+            setshowError(true)
+            // alert(`Error: ${res?.data?.message}`)
           }
         },
       )
@@ -159,6 +161,7 @@ const Registration = () => {
         alert(`Success: ${res?.data?.message}`)
       } else {
         alert(`Error: ${res?.data?.message}`)
+       
       }
     })
   }
@@ -190,13 +193,13 @@ const Registration = () => {
           validationSchema={
             currentStep === 1
               ? Yup.object({
-                  email: Yup.string()
-                    .matches(
-                      /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}$/,
-                      'Invalid email address',
-                    )
-                    .required('Enter your email address'),
-                })
+                email: Yup.string()
+                  .matches(
+                    /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}$/,
+                    'Invalid email address',
+                  )
+                  .required('Enter your email address'),
+              })
               : null
           }
           onSubmit={(values) => {
