@@ -12,7 +12,7 @@ interface PathInfo {
 interface ProgressBarProps {
   paths: PathInfo[]
   totalExperience: number // Total experience as a prop
-  role: any
+  role?: any
 }
 
 const ProgressBarComponent: React.FC<ProgressBarProps> = ({
