@@ -182,11 +182,7 @@ const SeeAllIndex = ({ dataset }: any) => {
         revenueGrowthprct: revenueGrow || 0,
         total_comp: totalComp || 0,
       }).then((res: any) =>
-        setMaindex(
-          res?.data?.[
-            'dial moves by scale across the semi circle of speedometer'
-          ] || 0,
-        ),
+        setMaindex(res?.data?.['dial at'] || res?.data?.['dail at'] || 0),
       )
 
       getPVIndex({
@@ -196,7 +192,9 @@ const SeeAllIndex = ({ dataset }: any) => {
         revenueGrowthprct: revenueGrow || 0,
         GrossMarginPercent: grossMargin || 0,
         total_comp: totalComp || 0,
-      }).then((res: any) => setPvindex(res?.data?.['dial at'] || 0))
+      }).then((res: any) =>
+        setPvindex(res?.data?.['dial at'] || res?.data?.['dail at'] || 0),
+      )
 
       getPMIndex({
         industry: industry,

@@ -9,7 +9,7 @@ import {
   getBonusToTotSalRatio,
   getAnualStockGrant2TotSalRatio,
 } from '../../../../pages/api/dashboard'
-import { calculatePercentages } from '../../../Common/Methods'
+//import { calculatePercentages } from '../../../Common/Methods'
 
 const CompensationContent = ({ dashData }: any) => {
   const [baseSalary, setBaseSalary] = useState()
@@ -72,11 +72,8 @@ const CompensationContent = ({ dashData }: any) => {
       }
     }
   }
-  const annualBonus = calculatePercentages(
-    getValues?.annualbasesalary,
-    getValues?.targetBonus,
-  )
-  const totalComp = Math.round(total + Number(annualBonus))
+
+  const totalComp = Math.round(total)
 
   useEffect(() => {
     const loggedInuser: any = getLoggedInUser()
