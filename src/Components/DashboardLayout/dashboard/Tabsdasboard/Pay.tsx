@@ -22,8 +22,8 @@ import ChartIcon from '../Svg/chartIcon'
 const PayContent = ({ dataset }: any) => {
   const [activeTab, setActiveTab] = useState(0)
   const [maIndex, setMaindex] = useState(0)
-  const [pvIndex, setPvindex] = useState(0)
-  const [pmIndex, setPmindex] = useState(0)
+  const [pvIndex, setPvindex] = useState<any>(0)
+  const [pmIndex, setPmindex] = useState<any>(0)
 
   // const router = useRouter()
 
@@ -111,7 +111,10 @@ const PayContent = ({ dataset }: any) => {
         designation: userType !== 'CEO' ? getTitle?.[1] : userType,
         revenueGrowthprct: revenueGrow || 0,
         total_comp: totalComp || 0,
-      }).then((res: any) => setMaindex(res?.data?.['dial at'] || 0))
+      }).then((res: any) => {
+        const va = res?.data['dail at'] || 0
+        setMaindex(va)
+      })
 
       getPVIndex({
         industry: industry,
@@ -120,7 +123,10 @@ const PayContent = ({ dataset }: any) => {
         revenueGrowthprct: revenueGrow || 0,
         GrossMarginPercent: grossMargin || 0,
         total_comp: totalComp || 0,
-      }).then((res: any) => setPvindex(res?.data?.['dial at'] || 0))
+      }).then((res: any) => {
+        const va = res?.data['dail at'] || 0
+        setPvindex(va)
+      })
 
       getPMIndex({
         industry: industry,
@@ -130,6 +136,7 @@ const PayContent = ({ dataset }: any) => {
       }).then((res: any) => setPmindex(res?.data?.Yours || 0))
     }
   }, [])
+  console.log(pvIndex, 'pvIndexpvIndex')
   const tabsData = [
     {
       title: 'MA Index',
