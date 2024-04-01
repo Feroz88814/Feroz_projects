@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react'
+import React, { useState, useMemo, useEffect } from 'react'
 import style from '../../jobpreference.module.scss'
 import { Col, Row } from 'react-bootstrap'
 import MultiSelect from '../../../Components/customDropdown/MultiSelect'
@@ -13,13 +13,21 @@ interface Step2Props {
     }[]
   }
   // eslint-disable-next-line no-unused-vars
+  step2Selection: any[]
   onSelectChange: (selectedValues: any[]) => void
 }
 
-const Step2: React.FC<Step2Props> = ({ data, onSelectChange }) => {
+const Step2: React.FC<Step2Props> = ({
+  data,
+  onSelectChange,
+  step2Selection,
+}) => {
   const [jobRoles, setJobRoles] = useState<any[]>([])
 
   // Memoize options array
+  useEffect(() => {
+    setJobRoles(step2Selection) // Update local state with selected job roles from props
+  }, [step2Selection])
   const options = useMemo(
     () =>
       data.onboardingOption[0].onboading_dropdown.map((option) => ({
