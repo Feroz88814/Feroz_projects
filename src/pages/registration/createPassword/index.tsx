@@ -92,9 +92,9 @@ const CreatePassword = () => {
       .catch((error) => console.log('error', error))
   }
 
-  const handlePrevStep = () => {
-    router.push('/onboarding')
-  }
+  // const handlePrevStep = () => {
+  //   router.push('/onboarding')
+  // }
 
   return (
     <div className={`${styles.act_gridsplit} act-createpassword`}>
@@ -123,10 +123,10 @@ const CreatePassword = () => {
                     </div>
                     <UserProfile />
                   </div> */}
-                    {/* only mobile */}
-      <div className={`${styles.act_mobileLogo} act-mob-logabs`}>
-          <Image src={Brandlogo} alt="brand logo" />
-        </div>
+                  {/* only mobile */}
+                  <div className={`${styles.act_mobileLogo} act-mob-logabs`}>
+                    <Image src={Brandlogo} alt="brand logo" />
+                  </div>
                   <div className="act-createpassword__body">
                     <StepComponent
                       heading="Your email is verified!"
