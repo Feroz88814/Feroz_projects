@@ -44,9 +44,10 @@ const RangeSlider: React.FC<RangeSliderProps> = ({
       ? ` ${unit} ${formatNumber(v)}`
       : `  ${formatNumber(v)} ${unit}`
   }
+  
   function currencyFormatter(v: number) {
     if (dollarIcon) {
-      return `${dollarIcon}${currencyConverter(v)}`
+      return `${dollarIcon}${currencyConverter(v)} ${unit}`
     } else {
       return `${currencyConverter(v)}`
     }
