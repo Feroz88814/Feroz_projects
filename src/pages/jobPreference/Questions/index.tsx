@@ -28,6 +28,15 @@ function JobPreference({ data, error }: any) {
   const [loading, setLoading] = useState(false)
   const router = useRouter()
 
+  const isButtonDisabled = () => {
+    if (currentStep === 1) {
+      return selectedJobRoles.length === 0 // Disable button if no job roles are selected
+    } else if (currentStep === 2) {
+      return step2Selection.length === 0 // Disable button if no companies are selected
+    } else {
+      return false // Enable button for step 3
+    }
+  }
   const handleNextStep = async () => {
     setLoading(true)
     try {
@@ -93,7 +102,7 @@ function JobPreference({ data, error }: any) {
               <button
                 className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
                 onClick={handleNextStep}
-                disabled={loading}
+                disabled={loading || isButtonDisabled()}
               >
                 {loading
                   ? 'Loading...'

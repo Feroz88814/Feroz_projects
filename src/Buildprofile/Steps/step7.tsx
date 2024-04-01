@@ -15,6 +15,7 @@ const Step7 = ({ data, handleSelectedvalues }: any) => {
   }
   useEffect(() => {
     handleSelectedvalues({ net_income: sliderValue })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sliderValue])
 
   useRemoveBodyBorder()
@@ -43,10 +44,12 @@ const Step7 = ({ data, handleSelectedvalues }: any) => {
             />
             <div className="d-flex justify-content-between mt-1">
               <span>
-                {selectedRange.unit_for_min} {selectedRange.min}
+                {selectedRange.unit_for_min ? selectedRange.unit_for_min : '$'}
+                {selectedRange.min}
               </span>
               <span>
-                {selectedRange.unit_for_max} {selectedRange.max}
+                {selectedRange.unit_for_max ? selectedRange.unit_for_max : '$'}
+                {selectedRange.max}
               </span>
             </div>
             <p
