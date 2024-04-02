@@ -71,7 +71,7 @@ const JobRolesCard: React.FC<JobRolesCardProps> = ({
   return (
     <div className="position-relative">
       {!sliderValue ? (
-        <div className="cards-container">
+        <div className={styles.roles_card}>
           <div
             className={`${
               !fromStep || fromStep2

@@ -104,11 +104,7 @@ function JobPreference({ data, error }: any) {
                 onClick={handleNextStep}
                 disabled={loading || isButtonDisabled()}
               >
-                {loading
-                  ? 'Loading...'
-                  : currentStep === totalSteps
-                    ? 'Submit'
-                    : 'Continue'}
+                {loading ? 'Loading...' : 'Continue'}
               </button>
             </div>
           </div>
