@@ -59,7 +59,7 @@ const TotalExperience = ({ companiesData12 }: any) => {
         </span>
       </div>
 
-      {paths.length > 1 && (
+      {paths.length > 0 && (
         <>
           <ProgressBarComponent
             paths={paths}
