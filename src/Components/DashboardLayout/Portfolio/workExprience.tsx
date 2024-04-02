@@ -18,6 +18,11 @@ const WorkExperience = ({ companiesData }: any) => {
     { colorPair: ['#AFD1F6', '#AFD1F6'] },
     { colorPair: ['#E4F1FF', '#E4F1FF'] },
     { colorPair: ['#AFD1F6', '#AFD1F6'] },
+    { colorPair: ['#101b6e', '#E4F1FF'] },
+    { colorPair: ['#a8aaba', '#4065CE'] },
+    { colorPair: ['#81849c', '#C2CCFF'] },
+    { colorPair: ['#373840', '#4065CE'] },
+    { colorPair: ['#484f99', '#C2CCFF'] },
   ]
 
   return (
