@@ -20,9 +20,9 @@ const PanelCard = ({ title, number, value, containerId, highlight }: any) => {
           '90th_Percentile': value?.['90th_Percentile'],
         }
       : {
-          median: 50,
-          Yours: value?.Yours,
-          '90th_Percentile': 90,
+          median: 0,
+          Yours: 0,
+          '90th_Percentile': 0,
         }
   const min =
     title === 'Revenue/Salary' || title === 'Profit/Salary'

@@ -42,20 +42,20 @@ const MarketContent = ({ dashData }: any) => {
           value?.answer_type === 'cIndustry' ||
           value?.answer_type === 'cLIndustry',
       )
-      const industryValue = getIndustry.slice(-1)?.[0]?.answer
+      const industryValue = getIndustry?.[0]?.answer
       const annualbasesalary: any =
         dashData &&
         Object.values(dashData).filter(
           (value: any) => value?.answer_type === 'annualbasesalary',
         )
-      const salValue = annualbasesalary.slice(-1)?.[0]?.answer
+      const salValue = annualbasesalary?.[0]?.answer
       const getRevenue: any = Object.values(dashData).filter(
         (value: any) =>
           value?.answer_type === 'revenue' ||
           value?.answer_type === 'cLRevenue' ||
           value?.answer_type === 'Crevenue',
       )
-      const revenueValue = getRevenue.slice(-1)?.[0]?.answer
+      const revenueValue = getRevenue?.[0]?.answer
       const reqBody = {
         industry:
           typeof industryValue === 'object' ? industryValue[0] : industryValue,
@@ -75,7 +75,7 @@ const MarketContent = ({ dashData }: any) => {
           return itm
         }
       })
-      const cashBonus = getTargetbonus.slice(-1)?.[0]?.answer
+      const cashBonus = getTargetbonus?.[0]?.answer
       // const cashBonus = calculatePercentages(
       //   typeof salValue === 'object' ? salValue?.[0] : salValue,
       //   typeof getTargetbonus === 'object' ? getPrc?.[0] : getPrc,
@@ -100,7 +100,7 @@ const MarketContent = ({ dashData }: any) => {
       const getValueofStock: any = Object.values(dashData).filter(
         (value: any) => value?.answer_type === 'annualvalueofstock',
       )
-      const stockValue = getValueofStock.slice(-1)?.[0]?.answer
+      const stockValue = getValueofStock?.[0]?.answer
 
       const reqBodyStock = {
         ...reqBody,

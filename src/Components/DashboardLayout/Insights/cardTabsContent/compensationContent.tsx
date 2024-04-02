@@ -22,7 +22,7 @@ const CompensationContent = ({ dashData }: any) => {
       value?.answer_type === 'cIndustry' ||
       value?.answer_type === 'cLIndustry',
   )
-  const industryValue = getIndustry.slice(-1)?.[0]?.answer
+  const industryValue = getIndustry?.[0]?.answer
   const industry =
     typeof industryValue === 'object' ? industryValue[0] : industryValue
 
@@ -32,25 +32,25 @@ const CompensationContent = ({ dashData }: any) => {
       value?.answer_type === 'cLRevenue' ||
       value?.answer_type === 'Crevenue',
   )
-  const revenueVal = getRevenue.slice(-1)?.[0]?.answer
+  const revenueVal = getRevenue?.[0]?.answer
   const revenue = typeof revenueVal === 'object' ? revenueVal[0] : revenueVal
 
   const getSalary: any = Object.values(dashData).filter(
     (value: any) => value?.answer_type === 'annualbasesalary',
   )
-  const salaryVal = getSalary.slice(-1)?.[0]?.answer
+  const salaryVal = getSalary?.[0]?.answer
   const salary = typeof salaryVal === 'object' ? salaryVal[0] : salaryVal
 
   const getBonus: any = Object.values(dashData).filter(
     (value: any) => value?.answer_type === 'targetBonus',
   )
-  const bonusVals = getBonus.slice(-1)?.[0]?.answer
+  const bonusVals = getBonus?.[0]?.answer
   const bonusVal = typeof bonusVals === 'object' ? bonusVals[0] : bonusVals
 
-  const getAnualStockGrant: any = Object.values(dashData).filter(
-    (value: any) => value?.answer_type === 'annualStockGrant',
+  const getValueofStock: any = Object.values(dashData).filter(
+    (value: any) => value?.answer_type === 'annualvalueofstock',
   )
-  const annualStock = getAnualStockGrant.slice(-1)?.answer
+  const annualStock = getValueofStock?.[0]?.answer
   //Total Comp
   const data: any = dashData
   let total: number = 0

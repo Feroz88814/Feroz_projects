@@ -37,13 +37,13 @@ const SalaryContent = ({ dashData }: any) => {
           value?.answer_type === 'cLRevenue' ||
           value?.answer_type === 'Crevenue',
       )
-    const revenueVal = getRevenue.slice(-1)?.[0]?.answer
+    const revenueVal = getRevenue?.[0]?.answer
     const revenue = typeof revenueVal === 'object' ? revenueVal[0] : revenueVal
 
     const getGrossProfit: any = Object.values(dashData).filter(
       (value: any) => value?.answer_type === 'grossMargin',
     )
-    const grossProfitval = getGrossProfit.slice(-1)?.[0]?.answer
+    const grossProfitval = getGrossProfit?.[0]?.answer
     const grossProfit =
       typeof grossProfitval === 'object' ? grossProfitval[0] : grossProfitval
     //console.log(grossProfit, 'grossProfitgrossProfit')
@@ -137,7 +137,7 @@ const SalaryContent = ({ dashData }: any) => {
     {
       title: 'Employee/Salary',
       number: 8.2,
-      value: '',
+      value: 0,
       containerId: 'chartdiv2',
       highlight: '',
     },
