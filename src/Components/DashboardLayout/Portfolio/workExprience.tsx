@@ -44,7 +44,7 @@ const WorkExperience = ({ companiesData }: any) => {
               <span
                 className={`${styles['act-pieyear']} fw-semibold fs-20 txt-blue-70`}
               >
-                {company.company_name} - {company.experience} {index} years
+                {company.company_name} - {company.experience} years
               </span>
               <span className="fs-12">{company.industry}</span>
               <span className="fs-12">{company.location}</span>

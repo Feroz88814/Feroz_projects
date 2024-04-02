@@ -5,7 +5,10 @@ import { ErrorMessage, Field, Form, Formik } from 'formik'
 import { CustomDropdown } from '../../customDropdown'
 import styles from '../Myaccount.module.scss'
 import ImageDropZone from '../../Common/imageDropZone'
+import { prevCompanyDetails } from '../../../pages/api/dashboard'
+import { showToast } from '../../Common/Methods'
 const PersonalInfo = ({ data, hidePersonalInfo }: any) => {
+
   const [roles, setRoles] = useState([
     {
       value: 'Chief Exectutive Officer',
@@ -14,7 +17,7 @@ const PersonalInfo = ({ data, hidePersonalInfo }: any) => {
   ])
   const [company, setCompany] = useState([
     {
-      value: '2',
+      value: 'Fint Solution',
       label: 'Fint Solution',
     },
   ])
@@ -26,7 +29,7 @@ const PersonalInfo = ({ data, hidePersonalInfo }: any) => {
   ])
   const [location, setLocation] = useState([
     {
-      value: '3',
+      value: 'Rochester, NY',
       label: 'Rochester, NY',
     },
   ])
@@ -49,21 +52,6 @@ const PersonalInfo = ({ data, hidePersonalInfo }: any) => {
     industry: '',
     teamsize: '',
     dirteamsize: '',
-  }
-
-  const prevOrgInitial = {
-    prevroles: '',
-    prevcompany: '',
-    prevyearsofexp: '',
-    prevlocation: '',
-    previndustry: '',
-  }
-  const prevOrdSchema = {
-    prevroles: Yup.string().required('Enter your roles'),
-    prevcompany: Yup.string().required('Enter your company'),
-    prevyearsofexp: Yup.string().required('Enter your Experience'),
-    prevlocation: Yup.string().required('Enter your Location'),
-    previndustry: Yup.string().required('Enter your Industry'),
   }
 
   const validationSchema = Yup.object({
@@ -93,6 +81,19 @@ const PersonalInfo = ({ data, hidePersonalInfo }: any) => {
   }
 
   const [image, setImage] = useState<any>(null)
+
+  const [prevOrgData, setPrevOrgData] = useState<any[]>([])
+  const handleChange = (index: any, key: any, value: any) => {
+    const updatedFormData = [...prevOrgData]
+    updatedFormData[index][key] = value
+    setPrevOrgData(updatedFormData)
+  }
+
+  const prevOrgSubmit = () => {
+    prevCompanyDetails(prevOrgData)
+      .then((res) => console.log(res.data))
+      .catch((err) => showToast(err.message))
+  }
 
   return (
     <div>
@@ -338,137 +339,171 @@ const PersonalInfo = ({ data, hidePersonalInfo }: any) => {
             <Card className="mt-4 p-4">
               <h3 className="fs-24">Previous Company Information</h3>
               <Card.Body className="ps-0">
-                <Formik
-                  initialValues={prevOrgInitial}
-                  onSubmit={(values) => console.log(values)}
-                  validationSchema={prevOrdSchema}
-                >
-                  <Form>
-                    <Accordion className={styles.previous}>
-                      <Accordion.Item key="1" eventKey="1">
-                        <Accordion.Header>Tesla</Accordion.Header>
-                        <Accordion.Body>
-                          <>
-                            <div className="myaccount_form row">
-                              <div
-                                className={`form-floating form-group customStyle col-md-6`}
-                              >
-                                <CustomDropdown
-                                  placeholder="Role"
-                                  className={`${styles.dropdownstyle}`}
-                                  values={roles}
-                                  // onChange={(selected: any) => {
-                                  //   setRoles(selected)
-                                  //   setFieldValue('roles', selected[0].value)
-                                  // }}
-                                  options={data?.options?.roles}
-                                />
-                                <ErrorMessage
-                                  className="error"
-                                  name="prevroles"
-                                  component="div"
-                                />
-                              </div>
-                              <div
-                                className={`form-floating form-group customStyle col-md-6`}
-                              >
-                                <CustomDropdown
-                                  placeholder="Current Company"
-                                  className={`${styles.dropdownstyle}`}
-                                  values={company}
-                                  // onChange={(selected: any) => {
-                                  //   setCompany(selected)
-                                  //   setFieldValue('company', selected[0].value)
-                                  // }}
-                                  options={data?.options?.company}
-                                />
-                                <ErrorMessage
-                                  className="error"
-                                  name="prevcompany"
-                                  component="div"
-                                />
-                              </div>
-                              <div
-                                className={`form-floating form-group customStyle col-md-6`}
-                              >
-                                <CustomDropdown
-                                  placeholder="Years of Expericence"
-                                  className={`${styles.dropdownstyle}`}
-                                  values={yearsofexp}
-                                  // onChange={(selected: any) => {
-                                  //   setYearsofexp(selected)
-                                  //   setFieldValue(
-                                  //     'yearsofexp',
-                                  //     selected[0].value,
-                                  //   )
-                                  // }}
-                                  options={data?.options?.yearsofexp}
-                                />
-                                <ErrorMessage
-                                  className="error"
-                                  name="prevyearsofexp"
-                                  component="div"
-                                />
-                              </div>
-                              <div
-                                className={`form-floating form-group customStyle col-md-6`}
-                              >
-                                <CustomDropdown
-                                  placeholder="Location"
-                                  className={`${styles.dropdownstyle}`}
-                                  values={location}
-                                  // onChange={(selected: any) => {
-                                  //   setLocation(selected)
-                                  //   setFieldValue('location', selected[0].value)
-                                  // }}
-                                  options={data?.options?.location}
-                                />
-                                <ErrorMessage
-                                  className="error"
-                                  name="prevlocation"
-                                  component="div"
-                                />
-                              </div>
-                              <div
-                                className={`form-floating form-group customStyle col-md-6`}
-                              >
-                                <CustomDropdown
-                                  placeholder="Industry"
-                                  className={`${styles.dropdownstyle}`}
-                                  values={industry}
-                                  // onChange={(selected: any) => {
-                                  //   setIndustry(selected)
-                                  //   setFieldValue('industry', selected[0].value)
-                                  // }}
-                                  options={data?.options?.industry}
-                                />
-                                <ErrorMessage
-                                  className="error"
-                                  name="previndustry"
-                                  component="div"
-                                />
-                              </div>
-                              <div>
+                {prevOrgData.map((org, index) => (
+                  <Accordion
+                    defaultActiveKey="0key"
+                    key={index}
+                    className={`${styles.previous} ${index > 0 ? 'mt-3' : ''}`}
+                  >
+                    <Accordion.Item
+                      key={index + 'key'}
+                      eventKey={index + 'key'}
+                    >
+                      <Accordion.Header>Company Info</Accordion.Header>
+                      <Accordion.Body>
+                        <>
+                          <div className="myaccount_form row">
+                            <div
+                              className={`form-floating form-group customStyle col-md-6`}
+                            >
+                              <CustomDropdown
+                                placeholder="Role"
+                                className={`${styles.dropdownstyle}`}
+                                values={data?.options?.roles?.filter(
+                                  (role: any) =>
+                                    role.value === prevOrgData[index].role,
+                                )}
+                                onChange={(selected: any) =>
+                                  handleChange(
+                                    index,
+                                    'role',
+                                    selected[0]?.value,
+                                  )
+                                }
+                                options={data?.options?.roles}
+                              />
+                            </div>
+                            <div
+                              className={`form-floating form-group customStyle col-md-6`}
+                            >
+                              <CustomDropdown
+                                placeholder="Current Company"
+                                className={`${styles.dropdownstyle}`}
+                                values={data?.options?.company?.filter(
+                                  (el: any) =>
+                                    el.value ===
+                                    prevOrgData[index].company_name,
+                                )}
+                                onChange={(selected: any) =>
+                                  handleChange(
+                                    index,
+                                    'company_name',
+                                    selected[0]?.value,
+                                  )
+                                }
+                                options={data?.options?.company}
+                              />
+                            </div>
+                            <div
+                              className={`form-floating form-group customStyle col-md-6`}
+                            >
+                              <CustomDropdown
+                                placeholder="Years of Expericence"
+                                className={`${styles.dropdownstyle}`}
+                                values={data?.options?.yearsofexp?.filter(
+                                  (exp: any) =>
+                                    exp.value === prevOrgData[index].experience,
+                                )}
+                                onChange={(selected: any) =>
+                                  handleChange(
+                                    index,
+                                    'experience',
+                                    selected[0]?.value,
+                                  )
+                                }
+                                options={data?.options?.yearsofexp}
+                              />
+                            </div>
+                            <div
+                              className={`form-floating form-group customStyle col-md-6`}
+                            >
+                              <CustomDropdown
+                                placeholder="Location"
+                                className={`${styles.dropdownstyle}`}
+                                values={data?.options?.location?.filter(
+                                  (loc: any) =>
+                                    loc.value === prevOrgData[index].location,
+                                )}
+                                onChange={(selected: any) =>
+                                  handleChange(
+                                    index,
+                                    'location',
+                                    selected[0]?.value,
+                                  )
+                                }
+                                options={data?.options?.location}
+                              />
+                            </div>
+                            <div
+                              className={`form-floating form-group customStyle col-md-6`}
+                            >
+                              <CustomDropdown
+                                placeholder="Industry"
+                                className={`${styles.dropdownstyle}`}
+                                values={data?.options?.industry?.filter(
+                                  (ind: any) =>
+                                    ind.value === prevOrgData[index].industry,
+                                )}
+                                onChange={(selected: any) =>
+                                  handleChange(
+                                    index,
+                                    'industry',
+                                    selected[0]?.value,
+                                  )
+                                }
+                                options={data?.options?.industry}
+                              />
+                            </div>
+                            <div>
+                              {prevOrgData.length - 1 === index && (
                                 <button
-                                  type="submit"
+                                  onClick={prevOrgSubmit}
+                                  type="reset"
                                   className="act-btn act-btn-primary px-5 fs-16 me-3"
                                 >
                                   Save
                                 </button>
-                                <button
-                                  type="reset"
-                                  className="act-btn px-5 fs-16 act-border-pri-info"
-                                >
-                                  Delete
-                                </button>
-                              </div>
+                              )}
+                              <button
+                                onClick={() =>
+                                  setPrevOrgData(
+                                    prevOrgData.filter(
+                                      (_, idx) => idx !== index,
+                                    ),
+                                  )
+                                }
+                                type="reset"
+                                className="act-btn px-5 fs-16 act-border-pri-info"
+                              >
+                                Delete
+                              </button>
                             </div>
-                          </>
-                        </Accordion.Body>
-                      </Accordion.Item>
-                    </Accordion>
-                  </Form>
-                </Formik>
+                          </div>
+                        </>
+                      </Accordion.Body>
+                    </Accordion.Item>
+                  </Accordion>
+                ))}
+                <button
+                  type="reset"
+                  onClick={() =>
+                    setPrevOrgData([
+                      ...prevOrgData,
+                      {
+                        company_name: '',
+                        role: '',
+                        experience: '',
+                        location: '',
+                        industry: '',
+                      },
+                    ])
+                  }
+                  className={`act-btn px-4 fs-14 act-border-pri-info ${
+                    prevOrgData.length > 0 ? 'mt-3' : ''
+                  }`}
+                >
+                  Add
+                </button>
               </Card.Body>
             </Card>
             <ImageDropZone image={image} setImage={setImage} />

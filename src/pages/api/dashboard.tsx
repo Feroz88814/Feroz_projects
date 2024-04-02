@@ -173,3 +173,16 @@ export const getPortfolioexperience = async () => {
     return err.response
   }
 }
+
+export const prevCompanyDetails = async (params: any) => {
+  try {
+    const response = await axios.post(
+      base_url_app + '/industry/create',
+      params,
+      getAuthToken(),
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
