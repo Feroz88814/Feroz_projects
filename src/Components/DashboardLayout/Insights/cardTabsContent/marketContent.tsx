@@ -8,7 +8,7 @@ import {
   getExecutiveSalaryComparisonData,
 } from '../../../../pages/api/onboardingSec'
 import { getLoggedInUser } from '../../../../pages/api/dashboard'
-import { calculatePercentages } from '../../../Common/Methods'
+//import { calculatePercentages } from '../../../Common/Methods'
 // const BarChart = dynamic(() => import('../../../Common/BarGraph/BarChart'), {
 //   ssr: false,
 // })
@@ -29,7 +29,10 @@ const MarketContent = ({ dashData }: any) => {
         (value: any) =>
           value?.answer_type === 'cRole' || value?.answer_type === 'myManager',
       )
-      const mystring = getrole?.[0]?.answer?.[0]
+      const mystring =
+        typeof getrole?.[0]?.answer === 'string'
+          ? getrole?.[0]?.answer
+          : getrole?.[0]?.answer?.[0]
       const getTitle = mystring?.match(/\((.*?)\)/)
 
       const getIndustry: any = Object.values(dashData).filter(
@@ -72,11 +75,11 @@ const MarketContent = ({ dashData }: any) => {
           return itm
         }
       })
-      const getPrc = getTargetbonus.slice(-1)?.[0]?.answer
-      const cashBonus = calculatePercentages(
-        typeof salValue === 'object' ? salValue?.[0] : salValue,
-        typeof getTargetbonus === 'object' ? getPrc?.[0] : getPrc,
-      )
+      const cashBonus = getTargetbonus.slice(-1)?.[0]?.answer
+      // const cashBonus = calculatePercentages(
+      //   typeof salValue === 'object' ? salValue?.[0] : salValue,
+      //   typeof getTargetbonus === 'object' ? getPrc?.[0] : getPrc,
+      // )
       const reqBodyCash = {
         ...reqBody,
         CashBonusVal: Math.round(cashBonus) || 0,

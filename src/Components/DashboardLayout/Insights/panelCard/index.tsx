@@ -37,7 +37,7 @@ const PanelCard = ({ title, number, value, containerId, highlight }: any) => {
         : 100
       : 100
   const unit =
-    title === 'Revenue/Salary' || title === 'Profit/Salary' ? '' : '%'
+    title === 'Revenue/Salary' || title === 'Profit/Salary' ? '$' : '%'
   return (
     <div className={`${styles['act-panelcard']} act-border-rec p-0`}>
       <div className={`${styles['act-panelcard__head']} act-flexVr`}>

@@ -120,7 +120,10 @@ const SeeAllIndex = ({ dataset }: any) => {
     (value: any) =>
       value?.answer_type === 'cRole' || value?.answer_type === 'myManager',
   )
-  const mystring = getrole?.[0]?.answer?.[0]
+  const mystring =
+    typeof getrole?.[0]?.answer === 'string'
+      ? getrole?.[0]?.answer
+      : getrole?.[0]?.answer?.[0]
   const getTitle = mystring?.match(/\((.*?)\)/)
 
   //Total Comp
@@ -143,11 +146,12 @@ const SeeAllIndex = ({ dataset }: any) => {
       // }
     }
   }
-  // const annualBonus = calculatePercentages(
-  //   getValues?.annualbasesalary,
-  //   getValues?.targetBonus,
-  // )
-  const totalComp = Math.round(total)
+  const sumof =
+    (getValues?.annualbasesalary ? getValues?.annualbasesalary : 0) +
+    (getValues?.annualvalueofstock ? getValues?.annualvalueofstock : 0) +
+    (getValues?.targetBonus ? getValues?.targetBonus : 0) +
+    (getValues?.valueofstockoptions ? getValues?.valueofstockoptions : 0)
+  const totalComp = Math.round(sumof)
 
   const [revChart, setRevChart] = useState(0)
   const [revGrow, setRevGrow] = useState(0)
@@ -201,7 +205,9 @@ const SeeAllIndex = ({ dataset }: any) => {
         revenue: revenueVa,
         designation: userType !== 'CEO' ? getTitle?.[1] : userType,
         total_comp: totalComp || 0,
-      }).then((res: any) => setPmindex(res?.data?.Yours?.toFixed(2) || 0))
+      }).then((res: any) =>
+        setPmindex(parseFloat(res?.data?.Yours?.toFixed(2)) || 0),
+      )
     }
   }, [])
   const data = [
@@ -240,7 +246,7 @@ const SeeAllIndex = ({ dataset }: any) => {
         {
           name: 'Profit',
           value: profit_growth,
-          dataSet: marGrow < 1 ? 0 : marGrow,
+          dataSet: marGrow?.Yours < 1 ? 0 : marGrow?.Yours,
           containerId: 'profitGrowth',
         },
         {

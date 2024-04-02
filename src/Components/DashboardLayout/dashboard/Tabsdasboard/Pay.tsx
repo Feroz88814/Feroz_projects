@@ -93,14 +93,24 @@ const PayContent = ({ dataset }: any) => {
         }
       }
 
-      const totalComp = Math.round(total)
+      const sumof =
+        (getValues?.annualbasesalary ? getValues?.annualbasesalary : 0) +
+        (getValues?.annualvalueofstock ? getValues?.annualvalueofstock : 0) +
+        (getValues?.targetBonus ? getValues?.targetBonus : 0) +
+        (getValues?.valueofstockoptions ? getValues?.valueofstockoptions : 0)
+      const totalComp = Math.round(sumof)
+
       const getrole: any = Object.values(dataset).filter(
         (value: any) =>
           value?.answer_type === 'cRole' || value?.answer_type === 'myManager',
       )
       // const mystring = getrole?.[0]?.answer
       // const getTitle = mystring?.match(/\((.*?)\)/)
-      const mystring = getrole?.[0]?.answer?.[0]
+      console.log(typeof getrole?.[0]?.answer, 'getrole')
+      const mystring =
+        typeof getrole?.[0]?.answer === 'string'
+          ? getrole?.[0]?.answer
+          : getrole?.[0]?.answer?.[0]
       const getTitle = mystring?.match(/\((.*?)\)/)
 
       getMAIndex({

@@ -63,19 +63,26 @@ const SalaryContent = ({ dashData }: any) => {
         getArrayValues.includes(data[key].answer_type)
       ) {
         getValues[data[key].answer_type] = data[key].answer
-        if (data[key].answer !== 'targetBonus') {
-          total = total + Number(data[key].answer)
-        }
+        //if (data[key].answer !== 'targetBonus') {
+        total = total + Number(data[key].answer)
+        //}
       }
     }
 
-    const totalComp = Math.round(total)
-
+    const sumof =
+      (getValues?.annualbasesalary ? getValues?.annualbasesalary : 0) +
+      (getValues?.annualvalueofstock ? getValues?.annualvalueofstock : 0) +
+      (getValues?.targetBonus ? getValues?.targetBonus : 0) +
+      (getValues?.valueofstockoptions ? getValues?.valueofstockoptions : 0)
+    const totalComp = Math.round(sumof)
     const getrole: any = Object.values(dashData).filter(
       (value: any) =>
         value?.answer_type === 'cRole' || value?.answer_type === 'myManager',
     )
-    const mystring = getrole?.[0]?.answer?.[0]
+    const mystring =
+      typeof getrole?.[0]?.answer === 'string'
+        ? getrole?.[0]?.answer
+        : getrole?.[0]?.answer?.[0]
     const getTitle = mystring?.match(/\((.*?)\)/)
 
     const loggedInuser: any = getLoggedInUser()
