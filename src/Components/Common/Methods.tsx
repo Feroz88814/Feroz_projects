@@ -58,11 +58,11 @@ export const useWindowSize = (): WindowSize => {
 
 export const currencyConverter = (number: any) => {
   if (number >= 1000000000) {
-    return (number / 1000000000).toFixed() + 'B'
+    return (number / 1000000000).toFixed(2) + 'B'
   } else if (number >= 1000000) {
-    return (number / 1000000).toFixed() + 'M'
+    return (number / 1000000).toFixed(2) + 'M'
   } else if (number >= 1000) {
-    return (number / 1000).toFixed() + 'k'
+    return (number / 1000).toFixed(2) + 'k'
   } else {
     return number?.toString()
   }
