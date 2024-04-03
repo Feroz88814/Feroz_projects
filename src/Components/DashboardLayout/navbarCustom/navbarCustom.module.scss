@@ -78,3 +78,9 @@
         letter-spacing: var(--spacing1);
     }
 }
+
+.act-auther-cnt{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}

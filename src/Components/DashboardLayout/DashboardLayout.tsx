@@ -18,6 +18,7 @@ interface DashboardLayoutProps {
 export interface NavbarCustomProps {
   authorName: string
   authorDesignation: string
+  companyName ? : string
   crole: string
   profileimg?: any
 }
@@ -43,13 +44,15 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
   const [user, setUser] = useState<any>(null)
   const authorName =
     user?.first_name + (user?.last_name ? user?.last_name : '') || 'John Doe'
-  const authorDesignation = user?.user_type || 'Chief Executive Officer'
+  const authorDesignation = user?.designation || 'Chief Executive Officer'
+  const companyName = user?.company_name
   const crole = 'dashboard'
   const profileimg = user?.user_profile
   
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const userDetails: any = localStorage.getItem('userDetails')
+      console.log("userDetails", userDetails)
       setUser(JSON.parse(userDetails))
     }
   }, [])
@@ -57,6 +60,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
   const navbarCustomProps: NavbarCustomProps = {
     authorName,
     authorDesignation,
+    companyName,
     crole,
     profileimg,
   }

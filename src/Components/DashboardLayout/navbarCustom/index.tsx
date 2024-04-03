@@ -11,6 +11,7 @@ import { useWindowSize } from '../../Common/Methods'
 const NavbarCustom: React.FC<NavbarCustomProps> = ({
   authorName,
   authorDesignation,
+  companyName,
   crole,
   profileimg,
 }) => {
@@ -54,11 +55,20 @@ const NavbarCustom: React.FC<NavbarCustomProps> = ({
             {isDesktop && (
               <div className={`${styles['act-auther-cnt']}`}>
                 <h6 className="fs-16 mb-0">{authorName}</h6>
+              {companyName && 
+                <p
+                  className={`fs-14 txt-blue-50 ${styles.authorDesignation}`}
+                >
+                  {companyName}
+                </p>
+              }
+                
                 <span
                   className={`fs-12 txt-blue-50 ${styles.authorDesignation}`}
                 >
                   {authorDesignation}
                 </span>
+                
               </div>
             )}
           </div>

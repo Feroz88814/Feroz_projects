@@ -6,6 +6,7 @@ import StepComponent from '../Onboarding/Common/StepComponent'
 import { useRouter } from 'next/router'
 import { isuserLoggedIn, showToast } from './Common/Methods'
 import { authLogin, companyAuthLogin } from '../pages/api/auth'
+import { getUserdetails } from '../pages/api/onboarding'
 
 const LoginForm = (props: any) => {
   const { title, type } = props
@@ -28,7 +29,10 @@ const LoginForm = (props: any) => {
   const onSubmit = (values: any) => {
     setLoading(true)
     if (type === 'executive') {
-      authLogin(values).then((res: any) => {
+      authLogin(values).then(() =>
+      getUserdetails()
+      )
+      .then((res: any) => {
         setLoading(false)
         if (res?.data?.success) {
           router.push('/executive-dashboard/dashboard')
