@@ -34,6 +34,7 @@ const IndustriesInCareer = ({
       sec_data: '',
     }
     handleChangeQut(qutParam)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedvalues])
 
   return (
@@ -43,6 +44,7 @@ const IndustriesInCareer = ({
         options={options}
         setSelectedvalues={setSelectedvalues}
         selectedvalues={selectedvalues}
+        isClearable={false}
       />
     </div>
   )
