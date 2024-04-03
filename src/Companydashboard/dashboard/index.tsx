@@ -2,7 +2,7 @@ import React from 'react'
 
 import PortfolioBanners from '../../Companydashboard/Portfolio/portfolioBanners'
 import RolesList from '../../pages/companieslite/roleslist'
-import DashboardLayout from '../../Components/DashboardLayout/DashboardLayout'
+import DashboardLayout from '../../Companydashboard'
 const Dashboard = () => {
   const [showCompanyPortfolio, setShowCompanyPortfolio] = React.useState(false)
   const handleViewCompanyPortfolio = () => {
@@ -19,7 +19,6 @@ const Dashboard = () => {
           <PortfolioBanners newSearchPage={handleViewCompanyPortfolio} />
         </DashboardLayout>
       )}
-
     </div>
   )
 }

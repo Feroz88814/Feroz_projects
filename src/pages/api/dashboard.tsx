@@ -19,17 +19,6 @@ export const getDashboarddata = async () => {
     return err.response
   }
 }
-export const getSearchDashboarddata = async () => {
-  try {
-    const response = await api.get(
-      base_url_app + '/my-search/get-search-data',
-      getAuthToken(),
-    )
-    return response
-  } catch (err: any) {
-    return err.response
-  }
-}
 
 export const getConnectData = async (searchId: string) => {
   try {
