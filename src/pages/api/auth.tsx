@@ -1,5 +1,6 @@
 import axios from 'axios'
 import { base_url_app } from './base'
+import Cookies from 'js-cookie'
 
 export const authLogin = async (credentials: any) => {
   try {
@@ -28,6 +29,8 @@ export const authLogout = () => {
     localStorage.removeItem('actu_token')
     localStorage.removeItem('userDetails')
     localStorage.removeItem('refreshToken')
+    Cookies.remove('authToken', { path: '' })
+    Cookies.remove('token', { path: '' })
     return true
   } catch (error) {
     return false

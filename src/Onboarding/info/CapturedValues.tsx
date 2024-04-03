@@ -3,9 +3,8 @@ import StepComponent from '../Common/StepComponent'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import {
   currConvPointValues,
-  currencyConverter,
+  //currencyConverter,
 } from '../../Components/Common/Methods'
-
 
 const CapturedValues = ({ setIsVideoSmall, alldata }: any) => {
   React.useEffect(() => {
@@ -34,14 +33,16 @@ const CapturedValues = ({ setIsVideoSmall, alldata }: any) => {
     }
   }
 
-  const check = (getValues?.annualbasesalary ? getValues?.annualbasesalary : 0)   + 
-                (getValues?.annualvalueofstock ? getValues?.annualvalueofstock : 0) + (getValues?.targetBonus ? getValues?.targetBonus : 0) + (getValues?.valueofstockoptions ? getValues?.valueofstockoptions : 0)
-
+  const check =
+    (getValues?.annualbasesalary ? getValues?.annualbasesalary : 0) +
+    (getValues?.annualvalueofstock ? getValues?.annualvalueofstock : 0) +
+    (getValues?.targetBonus ? getValues?.targetBonus : 0) +
+    (getValues?.valueofstockoptions ? getValues?.valueofstockoptions : 0)
 
   const heading = `We take it that your approx annual salary is <span class="act-textgradient--slide">${
     getValues && '$' + currConvPointValues(check)
   }</span>`
-  
+
   return (
     <div>
       <StepComponent heading={heading} />
@@ -53,17 +54,21 @@ const CapturedValues = ({ setIsVideoSmall, alldata }: any) => {
               <h3>
                 {' '}
                 {getValues?.annualbasesalary
-                  ? '$' + currencyConverter(getValues?.annualbasesalary)
+                  ? '$' + currConvPointValues(getValues?.annualbasesalary)
                   : '--'}
               </h3>
             </div>
           </div>
           <div className={`${styles.submit_value} col-6 m-2`}>
             <div style={{ width: '279px' }}>
-              <h4>Annual <br className='d-none d-md-block' /> Bonus</h4>
+              <h4>
+                Annual <br className="d-none d-md-block" /> Bonus
+              </h4>
               <h3>
                 {' '}
-                {getValues?.targetBonus ? '$' + currencyConverter(getValues?.targetBonus) : '--'}
+                {getValues?.targetBonus
+                  ? '$' + currConvPointValues(getValues?.targetBonus)
+                  : '--'}
               </h3>
             </div>
           </div>
@@ -75,7 +80,7 @@ const CapturedValues = ({ setIsVideoSmall, alldata }: any) => {
               <h3>
                 {' '}
                 {getValues?.annualvalueofstock
-                  ? '$' + currencyConverter(getValues?.annualvalueofstock)
+                  ? '$' + currConvPointValues(getValues?.annualvalueofstock)
                   : '--'}
               </h3>
             </div>
@@ -86,7 +91,7 @@ const CapturedValues = ({ setIsVideoSmall, alldata }: any) => {
               <h3>
                 {' '}
                 {getValues?.valueofstockoptions
-                  ? '$' + currencyConverter(getValues?.valueofstockoptions)
+                  ? '$' + currConvPointValues(getValues?.valueofstockoptions)
                   : '--'}
               </h3>
             </div>

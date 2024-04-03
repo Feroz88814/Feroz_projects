@@ -28,7 +28,7 @@ const CreateAccount = () => {
   const router = useRouter()
   const [userType, setUserType] = useState<any>()
   const [userDetails, setUserDetails] = useState<any>()
-  const [selectedOption, setSelectedOption] = useState<string | null>(null)
+  const [selectedOption, setSelectedOption] = useState<string | null>('Public')
 
   React.useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -47,7 +47,7 @@ const CreateAccount = () => {
     createAccount({
       full_name: values.fullName,
       company_name: values.company,
-      company_type:selectedOption
+      company_type: selectedOption,
     }).then((res: any) => {
       if (res.data.success) {
         if (userType && userDetails) {
@@ -87,8 +87,6 @@ const CreateAccount = () => {
         <Form>
           <div className={`onboardContentbetween1 p-4 p-md-5`}>
             <div className={` onboardContentbetween `}>
-
-
               <div className="">
                 {/* <div className="d-flex justify-content-end align-items-end">
                 <UserProfile />
@@ -143,10 +141,11 @@ const CreateAccount = () => {
               >
                 {profileOptions.map((option) => (
                   <label
-                    className={`${styles.act_selectionlabel} act-radiolabel ${selectedOption === option.value
-                      ? 'act-selectionlabel-checked'
-                      : ''
-                      }`}
+                    className={`${styles.act_selectionlabel} act-radiolabel ${
+                      selectedOption === option.value
+                        ? 'act-selectionlabel-checked'
+                        : ''
+                    }`}
                     key={option.value}
                   >
                     <input
