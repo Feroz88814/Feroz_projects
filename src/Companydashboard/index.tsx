@@ -29,9 +29,9 @@ const Companydashboard: React.FC<DashboardLayoutProps> = ({ children }) => {
   const [user, setUser] = useState<any>(null)
   // const authorName = user?.company_name || 'No data'
   // const authorDesignation = user?.designation || 'Chief Executive Officer'
-  const authorName =
-    user?.first_name + (user?.last_name ? user?.last_name : '') || 'John Doe'
-  const authorDesignation = user?.user_type || 'Chief Executive Officer'
+  const authorName = user?.company_name
+
+  const authorDesignation = user?.designation
   // const authorDesignation = user?.user_type
 
   const crole = 'companieslite'

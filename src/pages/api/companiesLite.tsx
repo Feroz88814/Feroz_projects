@@ -1,7 +1,18 @@
 import { base_url_app } from './base'
 import api from './companiesAuthactions'
-import axios from 'axios'
 import { getAuthToken } from './onboarding'
+
+export const getSearchDashboarddata = async () => {
+  try {
+    const response = await api.get(
+      base_url_app + '/my-search/get-search-data',
+      getAuthToken(),
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
 
 export const getPortfolio = async () => {
   try {
@@ -37,7 +48,7 @@ export const companyCreateSearch = async (params: any) => {
   }
   console.log('formVal', formVal)
   try {
-    const response = await axios.post(
+    const response = await api.post(
       base_url_app + '/my-search/create-search',
       formVal,
       getAuthToken(),

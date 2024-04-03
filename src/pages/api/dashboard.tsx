@@ -19,17 +19,6 @@ export const getDashboarddata = async () => {
     return err.response
   }
 }
-export const getSearchDashboarddata = async () => {
-  try {
-    const response = await api.get(
-      base_url_app + '/my-search/get-search-data',
-      getAuthToken(),
-    )
-    return response
-  } catch (err: any) {
-    return err.response
-  }
-}
 
 export const getConnectData = async (searchId: string) => {
   try {
@@ -152,7 +141,7 @@ export const changeCurPassword = async (params: any) => {
 //Job preference post api call
 export const jobpreferenceQuetions = async (params: any) => {
   try {
-    const response = await axios.post(
+    const response = await api.post(
       base_url_app + '/token/job-prefernce',
       params,
       getAuthToken(),

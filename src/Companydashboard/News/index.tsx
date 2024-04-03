@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect } from 'react'
 import DashboardLayout from '../../Companydashboard'
 import { Row, Col, Container } from 'react-bootstrap'
 import styles from './News.module.scss'
@@ -37,19 +37,19 @@ const News = () => {
     },
   ]
 
-  const [introPanelData, setIntroPanelData] = useState({
-    date: 'Monday, 24th December ',
-    greeting: 'Good evening, John!',
-  })
+  // const [introPanelData, setIntroPanelData] = useState({
+  //   date: 'Monday, 24th December ',
+  //   greeting: 'Good evening, John!',
+  // })
 
   useEffect(() => {
     const fetchData = async () => {
-      try {
-        const data = await fetch(apiUrl).then((res) => res.json())
-        setIntroPanelData(data)
-      } catch (error) {
-        console.error('Error fetching data:', error)
-      }
+      // try {
+      //   const data = await fetch(apiUrl).then((res) => res.json())
+      //   setIntroPanelData(data)
+      // } catch (error) {
+      //   console.error('Error fetching data:', error)
+      // }
     }
 
     fetchData()
@@ -62,7 +62,7 @@ const News = () => {
           <Row>
             <Col md={12} xl={12}>
               <div className={styles['act-blockgrid']}>
-                <IntroPanel apiUrl={apiUrl} mockData={introPanelData} />
+                <IntroPanel apiUrl={apiUrl} />
                 <RecentNews cardData={cardData} />
               </div>
             </Col>
