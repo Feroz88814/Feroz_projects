@@ -21,8 +21,8 @@ import SuccessMsgPage from '../SuccessMsgPage'
 import BackIcon from '../../../Components/Common/BackIcon'
 import UserProfile from '../../../Components/Common/UserProfile'
 import { getDashboarddata } from '../../../pages/api/dashboard'
-import Image from 'next/image'
-import rightArrow from '../../../../public/images/svg/rightArrow.svg'
+// import Image from 'next/image'
+// import rightArrow from '../../../../public/images/svg/rightArrow.svg'
 import {
   getUserType,
   getUserdetails,
@@ -49,7 +49,11 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
   // we need to change it in later stage
   const [data, setData] = React.useState<any[]>([])
   const userType = getUserType('user')
-  const isIndustryGroup = router?.query?.info === "during-my-career-i-have-worked-in-these-industry-groups" ? true : false;
+  const isIndustryGroup =
+    router?.query?.info ===
+    'during-my-career-i-have-worked-in-these-industry-groups'
+      ? true
+      : false
 
   const pageSlugs = [
     //slicing is for last screen is using in step 3
@@ -319,7 +323,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     router.push('/executive-dashboard/dashboard')
   }
 
-  console.log("router" , router)
+  console.log('router', router)
 
   return (
     <>
@@ -327,12 +331,33 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
         <div
           id="div"
           className={`${styles.act_onboardContent} position-relative
-       ${isIndustryGroup ? `${styles.act_onboardContent__changes}` : `${styles.act_onboardContent__steps}`} `}
+       ${
+         isIndustryGroup
+           ? `${styles.act_onboardContent__changes}`
+           : `${styles.act_onboardContent__steps}`
+       } `}
         >
           {currentStep !== 32 && currentStep !== 31 && (
             <>
               <div className={`${styles.progress_div} row`}>
-                <div className={`${styles.progress_prece} col-6`}>
+                <div className={`${styles.progress_prece} col-6 position-relative`}>
+               
+               {/* spliting arrow  */}
+                <div className={styles.progressBarArrow}>
+                      <svg
+                        width="12"
+                        height="12"
+                        viewBox="0 0 12 12"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M5.5 0H0.5L6 6L0.5 12H5.5L11.5 6L5.5 0Z"
+                          fill="white"
+                        />
+                      </svg>
+                  </div>
+                 {/* spliting arrow  */}
                   <CustomProgressBar
                     totalSteps={4}
                     currentStep={currentStep < 4 ? currentStep : 4}
@@ -343,7 +368,25 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                     Company
                   </div>
                 </div>
-                <div id="scroll" className={`${styles.progress_prece} col-6`}>
+                <div id="scroll" className={`${styles.progress_prece} col-6  position-relative`}>
+
+                   {/* spliting arrow  */}
+                <div className={styles.progressBarArrow}>
+                      <svg
+                        width="12"
+                        height="12"
+                        viewBox="0 0 12 12"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M5.5 0H0.5L6 6L0.5 12H5.5L11.5 6L5.5 0Z"
+                          fill="white"
+                        />
+                      </svg>
+                  </div>
+                 {/* spliting arrow  */}
+
                   <CustomProgressBar
                     totalSteps={19}
                     currentStep={
@@ -382,14 +425,6 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
               </div>
             </>
           )}
-          <div className={styles.progressBarArrow}>
-            <p>
-              <Image src={rightArrow} alt="arrow" />
-            </p>
-            <p>
-              <Image src={rightArrow} alt="arrow" />
-            </p>
-          </div>
           <div className={`${styles.act_stepscontainer}`}>
             {currentStep > 0 && currentStep !== 32 && currentStep !== 31 && (
               <div className="d-flex justify-content-between align-items-center">

@@ -34,9 +34,9 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
   const dashboardPages = [
     { icon: dashboardIcon, name: 'Dashboard', slug: 'dashboard' },
     // { icon: insightsIcon, name: 'Insights', slug: 'insights' },
-    { icon: newsIcon, name: 'News', slug: 'news', disabled: true },
+    { icon: newsIcon, name: 'News', slug: 'news', disabled: false },
     { icon: portfolioIcon, name: 'Portfolio', slug: 'portfolio', disabled: false},
-    { icon: jobsIcon, name: 'Jobs', slug: 'jobs', disabled: true},
+    { icon: jobsIcon, name: 'Jobs', slug: 'jobs', disabled: false},
     { icon: accounts, name: 'My Account', slug: 'account', disabled: false},
   ]
   useRemoveBodyBorder()

@@ -25,12 +25,16 @@ const ProgressBarComponent: React.FC<ProgressBarProps> = ({
 
   const desktopWidthThreshold = 768
   const isDesktop = width >= desktopWidthThreshold
+  
   useEffect(() => {
     if (canvasRef.current) {
       const canvas = canvasRef.current
       const ctx = canvas.getContext('2d')
+
       if (ctx) {
+
         const scaleFactor = window.devicePixelRatio // Get the device pixel ratio
+
         const width = canvas.clientWidth * scaleFactor
         const height = canvas.clientHeight * scaleFactor
         canvas.width = width

@@ -37,7 +37,7 @@ const IndustriesInCareer = ({
   }, [selectedvalues])
 
   return (
-    <div className={styles['multi-select']}>
+    <div className={`${styles['multi-select']} pt-2 pt-md-3`}>
       <StepComponent heading={data?.title} />
       <MultiSelect
         options={options}

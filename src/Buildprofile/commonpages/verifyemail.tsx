@@ -98,7 +98,7 @@ const CreatePassword = ({ customNextStep, ownerEmail, companyType }: any) => {
         {({ values, touched }) => {
           const { errors, validCriteria } = validatePassword(values.password)
           return (
-            <Form>
+            <Form className='h-100'>
               <div
                 className={`contact_form mt-0 onboardbodyContent onboardContentbetween h-100`}
               >
