@@ -37,7 +37,7 @@ const NavbarCustom: React.FC<NavbarCustomProps> = ({
           {crole === 'dashboard' && (
             <Link
               className={`${styles['act-navlink']} act-link act-link--info fs-16`}
-              href={''}
+              href="/jobPreference/Questions"
             >
               Update Job Preferences
             </Link>

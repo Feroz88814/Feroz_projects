@@ -83,9 +83,6 @@ const JobRolesCard: React.FC<JobRolesCardProps> = ({
               <p
                 className={` ${renderSelected ? styles.transition : ''}`}
                 key={index}
-                // style={{
-                //   marginLeft: selectedOptions.length ? '20px' : '0px',
-                // }}
               >
                 {option.value}
               </p>
