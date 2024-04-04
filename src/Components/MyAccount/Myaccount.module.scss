@@ -124,12 +124,30 @@
   // border: 1px solid #bcbcbe;
   // border-radius: 6px;
   h2 {
-    margin:  0 20px;
-    border-bottom: .5px solid #bcbcbe;
+    margin: 0 20px;
+    border-bottom: 0.5px solid #bcbcbe;
     button {
       box-shadow: none !important;
       background-color: transparent !important;
       padding: 20px 0;
+      font-weight: 600;
     }
+  }
+}
+.float_label {
+  label {
+    padding-left: 0;
+  }
+  input {
+    @extend .fs-18;
+    border-bottom: 1px solid var(--grey-200) !important;
+    border-radius: 0 !important;
+    &:focus {
+      border-image: none !important;
+    }
+    &:not(:placeholder-shown) {
+      border-image: none !important;
+    }
+
   }
 }
