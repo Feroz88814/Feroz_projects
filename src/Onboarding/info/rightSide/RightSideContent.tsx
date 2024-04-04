@@ -337,7 +337,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
            : `${styles.act_onboardContent__steps}`
        } `}
         >
-          {currentStep !== 32 && currentStep !== 31 && (
+          {currentStep !== 31 && currentStep !== 30 && (
             <>
               <div className={`${styles.progress_div} row`}>
                 <div className={`${styles.progress_prece} col-6 position-relative`}>
@@ -426,7 +426,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
             </>
           )}
           <div className={`${styles.act_stepscontainer}`}>
-            {currentStep > 0 && currentStep !== 32 && currentStep !== 31 && (
+            {currentStep > 0 && currentStep !== 31 && currentStep !== 30 && (
               <div className="d-flex justify-content-between align-items-center">
                 <div className={styles.act_backBtn} onClick={handlePrevStep}>
                   <BackIcon />
@@ -804,7 +804,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 </div>
               )}
               {currentStep === 31 - 1 && (
-                <div>
+                <div className={styles['act-getdashboard']}>
                   <button
                     className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
                     onClick={gotoDashboard}
@@ -816,10 +816,10 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
               )}
               {skippablePages.includes(currentStep) && (
                 <button
-                  className="act-btn act-border act-border-pri-info"
+                  className={`${styles['act-btnskip']} act-btn act-border act-border-pri-info`}
                   onClick={handleSkipStep}
                 >
-                  Skip if it does not apply
+                  Skip <span className='d-none d-md-block'> if it does not apply </span>
                 </button>
               )}
             </div>

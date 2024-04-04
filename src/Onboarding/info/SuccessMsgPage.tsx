@@ -1,5 +1,6 @@
 import React from 'react'
 import StepComponent from '../Common/StepComponent'
+import styles from '../Common/Onboarding.module.scss'
 
 const SuccessMsgPage = ({ setIsVideoSmall }: any) => {
   const [isUserEligible, setIsUserEligible] = React.useState(false)
@@ -12,7 +13,7 @@ const SuccessMsgPage = ({ setIsVideoSmall }: any) => {
   }, [setIsVideoSmall])
 
   return (
-    <div>
+    <div className={styles['act-eligble-container']}>
       {isUserEligible ? (
         <StepComponent
           heading="You are eligible!"

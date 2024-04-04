@@ -44,12 +44,12 @@ const CapturedValues = ({ setIsVideoSmall, alldata }: any) => {
   }</span>`
 
   return (
-    <div>
+    <div className={styles['act-final-numbers']}>
       <StepComponent heading={heading} />
-      <div className={styles['value-container']}>
-        <div className="row">
-          <div className={`${styles.submit_value} col-6 m-2`}>
-            <div style={{ width: '279px' }}>
+      <div className={`${styles['value-container']} px-3 px-md-0`}>
+        <div className="row gap-3 gap-md-3 mb-3 mb-md-0">
+          <div className={`${styles.submit_value} col-sm-6 m-md-2`}>
+            <div  className={styles['act-numbers-card']}>
               <h4>Annual Base Salary</h4>
               <h3>
                 {' '}
@@ -59,11 +59,9 @@ const CapturedValues = ({ setIsVideoSmall, alldata }: any) => {
               </h3>
             </div>
           </div>
-          <div className={`${styles.submit_value} col-6 m-2`}>
-            <div style={{ width: '279px' }}>
-              <h4>
-                Annual <br className="d-none d-md-block" /> Bonus
-              </h4>
+          <div className={`${styles.submit_value} col-sm-6 m-md-2`}>
+            <div >
+              <h4>Annual <br className='d-none d-md-block' /> Bonus</h4>
               <h3>
                 {' '}
                 {getValues?.targetBonus
@@ -73,9 +71,9 @@ const CapturedValues = ({ setIsVideoSmall, alldata }: any) => {
             </div>
           </div>
         </div>
-        <div className="row">
-          <div className={`${styles.submit_value} col-6 m-2`}>
-            <div style={{ width: '279px' }}>
+        <div className="row gap-3 gap-md-3 gap-md-0">
+          <div className={`${styles.submit_value} col-sm-6 m-md-2`}>
+            <div  className={styles['act-numbers-card']}>
               <h4>Annual Stock Grant</h4>
               <h3>
                 {' '}
@@ -85,8 +83,8 @@ const CapturedValues = ({ setIsVideoSmall, alldata }: any) => {
               </h3>
             </div>
           </div>
-          <div className={`${styles.submit_value} col-6 m-2`}>
-            <div style={{ width: '279px' }}>
+          <div className={`${styles.submit_value} col-sm-6 m-md-2`}>
+            <div  className={styles['act-numbers-card']}>
               <h4>Value of stock options</h4>
               <h3>
                 {' '}

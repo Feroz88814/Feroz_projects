@@ -198,7 +198,7 @@
   flex-direction: column;
   gap: rem(42px);
   width: 100%;
-  height: 100%;
+  // height: 100%;
 
   @include respond(mobile) {
     margin-top: rem(52px);
@@ -240,6 +240,12 @@
   flex-direction: column;
   gap: rem(25px);
   padding-top: rem(30px);
+
+  @include respond(mobile) {
+      height: 100%;
+      justify-content: flex-end;
+      width: 100%;
+  }
   
   @include respond(medium) {
     align-items: flex-start;
@@ -331,13 +337,18 @@
     8px 8px 18.2px 0px #e7e7e7 inset,
     -11px -11px 27px 0px #fff inset;
   border-radius: 1.25rem;
+
+  @include respond(mobile) { 
+      height: 275px;
+      object-fit: cover;
+      border-radius: 20px;
+  }
 }
 
 .act_chartBox {
   @extend .blur-border;
   width: 100%;
   padding: 0.75rem;
-
   @include respond(small) {
     padding: 1.25rem;
   }
@@ -392,17 +403,21 @@
   // gap: 5px;
   
   @include respond(small) {
-    gap: 32px;
+    gap: 15px;
     margin-top: 56px;
   }
 
   .submit_value {
     @extend .blur-border;
-    width: 303px;
     padding: 10px;
-
-    @include respond(medium) {
-      width: fit-content;
+    
+    @include respond(mobile) { 
+      height: auto;
+    }
+    
+    @include respond(small) {
+      width: 303px;
+      // width: fit-content;
       padding: 20px;
     }
 
@@ -430,6 +445,10 @@
         @extend .fs-36;
         color: #274bd2;
         font-weight: 600;
+        @include respond(mobile) { 
+          font-size: rem(32px);
+          line-height: rem(44px);
+        }
       }
     }
   }
@@ -442,11 +461,11 @@
   //   }
   // }
 
-  .value-container {
-    width: 305px;
-    margin-left: auto;
-    margin-right: auto;
-  }
+  // .value-container {
+  //   width: 305px;
+  //   margin-left: auto;
+  //   margin-right: auto;
+  // }
 }
 
 .web_chart {
@@ -498,5 +517,48 @@
     @include respond(medium) {
       width: 110px;
     }
+  }
+}
+
+
+// Approx annual salaray
+
+
+.act-numbers-card {
+  @include respond(small) {
+    width: 280px;
+    max-width: 100%;
+  }
+}
+
+.act-final-numbers {
+  @include respond(mobile) {
+    h1 {
+      font-size: rem(24px);
+      line-height: rem(33.6px);
+    }
+  }
+}
+
+.act-eligble-container {
+  @include respond(mobile) {
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.act-getdashboard {
+  @include respond(mobile) {
+    width: 100%;
+  }
+}
+
+.act-btnskip {
+  @include respond(mobile) {
+    width: 100% !important;
   }
 }
