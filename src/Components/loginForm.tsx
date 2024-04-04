@@ -3,10 +3,13 @@ import { Formik, Form, Field, ErrorMessage } from 'formik'
 import * as Yup from 'yup'
 import styles from '../styles/pages/Login.module.scss'
 import StepComponent from '../Onboarding/Common/StepComponent'
+import { useWindowSize } from '../Components/Common/Methods'
 import { useRouter } from 'next/router'
 import { isuserLoggedIn, showToast } from './Common/Methods'
 import { authLogin, companyAuthLogin } from '../pages/api/auth'
 import { getUserdetails } from '../pages/api/onboarding'
+import Image from 'next/image'
+import NavbarLogo from '../../public/images/svg/mobile-logo.svg'
 
 const LoginForm = (props: any) => {
   const { title, type } = props
@@ -29,18 +32,17 @@ const LoginForm = (props: any) => {
   const onSubmit = (values: any) => {
     setLoading(true)
     if (type === 'executive') {
-      authLogin(values).then(() =>
-      getUserdetails()
-      )
-      .then((res: any) => {
-        setLoading(false)
-        if (res?.data?.success) {
-          router.push('/executive-dashboard/dashboard')
-        } else {
+      authLogin(values)
+        .then(() => getUserdetails())
+        .then((res: any) => {
           setLoading(false)
-          showToast(res.data.message)
-        }
-      })
+          if (res?.data?.success) {
+            router.push('/executive-dashboard/dashboard')
+          } else {
+            setLoading(false)
+            showToast(res.data.message)
+          }
+        })
     } else {
       companyAuthLogin(values).then((res: any) => {
         setLoading(false)
@@ -61,6 +63,9 @@ const LoginForm = (props: any) => {
       router.push('/login/forgot-password')
     }
   }
+  const { width } = useWindowSize()
+  const desktopWidthThreshold = 768
+  const isDesktop = width >= desktopWidthThreshold
 
   return (
     <Formik
@@ -73,9 +78,20 @@ const LoginForm = (props: any) => {
     >
       <Form className={`${styles['act-login-wrap']}`}>
         <div className={styles.act_formconatiner}>
-          <h1 className="fs-26 fw-semibold act-textgradient--slide d-inline-block mb-3 mb-md-4 pb-md-3">
-            Welcome back!
-          </h1>
+          <div className="d-flex justify-content-between">
+            <h1 className="fs-26 fw-semibold act-textgradient--slide d-inline-block mb-3 mb-md-4 pb-md-3">
+              Welcome back!
+            </h1>
+            {!isDesktop && (
+              <Image
+                width={100}
+                src={NavbarLogo}
+                alt="Logo"
+                className={`${styles['act-logo']}`}
+              />
+            )}
+          </div>
+
           <StepComponent heading={title} />
           <div className={styles.act_fieldsgroup}>
             <div className="form-floating form-group act-bgtransparent my-3">
