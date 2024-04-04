@@ -32,17 +32,22 @@ const LoginForm = (props: any) => {
   const onSubmit = (values: any) => {
     setLoading(true)
     if (type === 'executive') {
-      authLogin(values)
-        .then(() => getUserdetails())
-        .then((res: any) => {
-          setLoading(false)
-          if (res?.data?.success) {
-            router.push('/executive-dashboard/dashboard')
-          } else {
+      authLogin(values).then((res: any) => {
+        if (res?.data?.success) {
+          getUserdetails().then((res: any) => {
             setLoading(false)
-            showToast(res.data.message)
-          }
-        })
+            if (res?.data?.success) {
+              router.push('/executive-dashboard/dashboard')
+            } else {
+              setLoading(false)
+              showToast(res.data.message)
+            }
+          })
+        } else {
+          setLoading(false)
+          showToast(res.data.message)
+        }
+      })
     } else {
       companyAuthLogin(values).then((res: any) => {
         setLoading(false)
