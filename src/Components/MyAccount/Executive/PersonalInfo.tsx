@@ -5,6 +5,7 @@ import { ErrorMessage, Field, Form, Formik } from 'formik'
 import { CustomDropdown } from '../../customDropdown'
 import styles from '../Myaccount.module.scss'
 import ImageDropZone from '../../Common/imageDropZone'
+import DatePicker from 'react-datepicker'
 import {
   deletePrevCompany,
   getPrevCompanyDetails,
@@ -26,12 +27,7 @@ const PersonalInfo = ({ data, hidePersonalInfo }: any) => {
       label: 'Fint Solution',
     },
   ])
-  const [yearsofexp, setYearsofexp] = useState([
-    {
-      value: '2',
-      label: '22',
-    },
-  ])
+
   const [location, setLocation] = useState([
     {
       value: 'Rochester, NY',
@@ -87,6 +83,22 @@ const PersonalInfo = ({ data, hidePersonalInfo }: any) => {
 
   const [image, setImage] = useState<any>(null)
 
+  const [date, setDate] = useState<any>(new Date())
+
+  const CustomDatePickerInput = (props: any) => (
+    <FloatingLabel label={props.label} className={styles.float_label}>
+      <BForm.Control {...props} />
+    </FloatingLabel>
+  )
+
+  const [rangeStart, setRangeStart] = useState<any>(new Date())
+
+  const defaultEndDate = new Date()
+
+  defaultEndDate.setDate(defaultEndDate.getDate() + 7)
+
+  const [rangeEnd, setRangeEnd] = useState<any>(defaultEndDate)
+
   const [prevOrgData, setPrevOrgData] = useState<any[]>([])
 
   const handleChange = (index: any, key: any, value: any) => {
@@ -100,7 +112,7 @@ const PersonalInfo = ({ data, hidePersonalInfo }: any) => {
   const prevOrgSubmit = () => {
     setLoading(true)
     prevCompanyDetails(prevOrgData)
-      .then((res) => showToast(res.data.message))
+      .then((res) => showToast(res.data.message,'success'))
       .catch((err) => showToast(err.message))
       .finally(() => setLoading(false))
   }
@@ -263,15 +275,13 @@ const PersonalInfo = ({ data, hidePersonalInfo }: any) => {
                     <div
                       className={`form-floating form-group customStyle col-md-6`}
                     >
-                      <CustomDropdown
-                        placeholder="Years of Expericence"
-                        className={`${styles.dropdownstyle}`}
-                        values={yearsofexp}
-                        onChange={(selected: any) => {
-                          setYearsofexp(selected)
-                          setFieldValue('yearsofexp', selected[0].value)
-                        }}
-                        options={data?.options?.yearsofexp}
+                      <DatePicker
+                        dateFormat="MM/dd/yyyy"
+                        selected={date}
+                        onChange={(e) => setDate(e)}
+                        customInput={
+                          <CustomDatePickerInput label="Started Working on" />
+                        }
                       />
                       <ErrorMessage
                         className="error"
@@ -416,22 +426,37 @@ const PersonalInfo = ({ data, hidePersonalInfo }: any) => {
                           <div
                             className={`form-floating form-group customStyle col-md-6`}
                           >
-                            <FloatingLabel
-                              label="Years of Expericence"
-                              className={styles.float_label}
-                            >
-                              <BForm.Control
-                                type="number"
-                                value={org.experience}
-                                onChange={(e) =>
-                                  handleChange(
-                                    index,
-                                    'experience',
-                                    e.target.value,
-                                  )
-                                }
-                              />
-                            </FloatingLabel>
+                            <DatePicker
+                              selectsStart
+                              selected={rangeStart}
+                              startDate={rangeStart}
+                              endDate={rangeEnd}
+                              onChange={(d) => {
+                                setRangeStart(d)
+                                handleChange(index, 'start_date', d)
+                              }}
+                              customInput={
+                                <CustomDatePickerInput label="Start Date" />
+                              }
+                            />
+                          </div>
+                          <div
+                            className={`form-floating form-group customStyle col-md-6`}
+                          >
+                            <DatePicker
+                              selectsEnd
+                              selected={rangeEnd}
+                              startDate={rangeStart}
+                              minDate={rangeStart}
+                              endDate={rangeEnd}
+                              onChange={(d) => {
+                                setRangeEnd(d)
+                                handleChange(index, 'end_date', d)
+                              }}
+                              customInput={
+                                <CustomDatePickerInput label="End Date" />
+                              }
+                            />
                           </div>
                           <div
                             className={`form-floating form-group customStyle col-md-6`}
@@ -508,6 +533,8 @@ const PersonalInfo = ({ data, hidePersonalInfo }: any) => {
                         experience: '',
                         location: '',
                         industry: '',
+                        start_date: '',
+                        end_date: '',
                       },
                     ])
                   }

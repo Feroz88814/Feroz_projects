@@ -8,6 +8,7 @@ import backarrowIcon from '../../../../public/images/svg/dashboard/double-arrow.
 import logoutIcon from '../../../../public/images/svg/dashboard/logout.svg'
 import { showToast, useWindowSize } from '../../Common/Methods'
 import { authLogout } from '../../../pages/api/auth'
+import ToolTip from '../../Common/ToolTip'
 
 interface Page {
   icon: string
@@ -84,7 +85,9 @@ const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
                 className={`${styles.sidemenulink} fs-18`}
                 onClick={() => router.push(`/${module}/${page.slug}`)}
               >
-                <Image src={page.icon} alt="icon" />
+                <ToolTip title={page.name}>
+                  <Image src={page.icon} alt="icon" />
+                </ToolTip>
                 <span>{page.name}</span>
               </div>
             </li>
@@ -93,7 +96,9 @@ const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
       </nav>
       {isDesktop && (
         <div className={styles['act-logout']} onClick={handleLogout}>
-          <Image height={22} width={22} src={logoutIcon} alt="back arrow" />
+          <ToolTip title="Logout">
+            <Image height={22} width={22} src={logoutIcon} alt="back arrow" />
+          </ToolTip>
           <span>Logout</span>
         </div>
       )}
