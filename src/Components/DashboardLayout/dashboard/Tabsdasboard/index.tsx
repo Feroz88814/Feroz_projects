@@ -18,14 +18,27 @@ const tabsData = [
   // { eventKey: 'See All', title: 'See All', component: SeeAllContent },
 ]
 
-const TabsDasboard = ({ data  }: any) => {
+const TabsDasboard = ({ data, activeTabs, setLoading }: any) => {
   const { width } = useWindowSize()
 
   const desktopWidthThreshold = 768
   const isDesktop = width >= desktopWidthThreshold
   return (
     <div className="act-tabswrap">
-      <MyTabsComponent tabs={isDesktop ? tabsData.concat({ eventKey: 'See All', title: 'See All', component: SeeAllContent }) : tabsData} dataset={data}  />
+      <MyTabsComponent
+        tabs={
+          isDesktop
+            ? tabsData.concat({
+                eventKey: 'See All',
+                title: 'See All',
+                component: SeeAllContent,
+              })
+            : tabsData
+        }
+        dataset={data}
+        activeTabs={activeTabs}
+        setLoading={setLoading}
+      />
     </div>
   )
 }

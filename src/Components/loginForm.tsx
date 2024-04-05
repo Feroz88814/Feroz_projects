@@ -40,12 +40,16 @@ const LoginForm = (props: any) => {
               router.push('/executive-dashboard/dashboard')
             } else {
               setLoading(false)
-              showToast(res.data.message)
+              showToast(
+                res?.data?.message || 'Something went wrong, please try again',
+              )
             }
           })
         } else {
           setLoading(false)
-          showToast(res.data.message)
+          showToast(
+            res?.data?.message || 'Something went wrong, please try again',
+          )
         }
       })
     } else {
@@ -55,7 +59,9 @@ const LoginForm = (props: any) => {
           router.push('/companieslite/dashboard')
         } else {
           setLoading(false)
-          showToast(res.data.message)
+          showToast(
+            res?.data?.message || 'Something went wrong, please try again',
+          )
         }
       })
     }
