@@ -11,7 +11,7 @@ const AllSet = () => {
         </h1>
 
         <p className={`${styles.act_stepsContent_des} fs-20`}>
-          The next section includes few questions about <br /> your company.
+          The next section includes few questions about your company.
         </p>
       </div>
     </div>

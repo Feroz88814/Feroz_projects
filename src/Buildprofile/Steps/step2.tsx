@@ -5,8 +5,6 @@ import { useRemoveBodyBorder } from '../../Components/Common/Methods'
 
 const Step2 = ({ data, handleSelectedvalues, alldata }: any) => {
   const rcsliderOptions = data?.onboardingOption
-  console.log('--8--', rcsliderOptions)
-
   const selectedRange = rcsliderOptions[0]
   const [sliderValue, setSliderValue] = useState<any>(
     alldata?.company_operates_in || selectedRange.min,
@@ -48,7 +46,7 @@ const Step2 = ({ data, handleSelectedvalues, alldata }: any) => {
               {selectedRange.min} {selectedRange.unit_for_min}{' '}
             </span>
             <span>
-              {selectedRange.max} {selectedRange.unit_for_max}
+              {selectedRange.max + '+'} {selectedRange.unit_for_max}
             </span>
           </div>
           <p

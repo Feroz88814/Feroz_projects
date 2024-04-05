@@ -40,7 +40,7 @@ const Commonpage = (props: any) => {
         }}
       >
         {() => (
-          <Form className="contact_form mt-0 onboardbodyContent mt-md-5">
+          <Form className="contact_form mt-0 onboardbodyContent ">
             <div>
               <h1
                 className={`${styles.act_stepsContent_heading} fw-semibold fs-32`}
@@ -69,7 +69,7 @@ const Commonpage = (props: any) => {
               </div>
 
               <h1
-                className={`${styles.act_stepsContent_heading} fw-semibold fs-32`}
+                className={`${styles.act_stepsContent_heading} fw-semibold fs-32 mt-4`}
               >
                 {data?.onboardingOption[0]?.onboading_dropdown[1]?.items ||
                   'Loading...'}
@@ -94,7 +94,7 @@ const Commonpage = (props: any) => {
               </div>
             </div>
 
-            <div className={`${styles1.act_stepsFooter} justify-content-end`}>
+            <div className={`${styles1.act_stepsFooter} `}>
               <button
                 type="submit"
                 className={`${styles1.act_stepNext} act-btn act-btn-primary fs-16 mt-0`}

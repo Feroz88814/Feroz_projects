@@ -54,14 +54,17 @@ const Step1 = ({ data, handleSelectedvalues, dollarIcon, alldata }: any) => {
             {' '}
             Your company annual revenue is:
           </h1>
-          <div className={`${styles.act_radiogroup} align-items-md-start`}>
+          <div
+            className={`${styles.act_radiogroup} align-items-md-start col-md-4`}
+          >
             {rcsliderOptions.map((option: any) => (
               <label
                 key={option.label}
-                className={`${styles.act_selectionlabel} act-radiolabel ${selectedOption === option.label
-                  ? 'act-selectionlabel-checked'
-                  : ''
-                  }`}
+                className={`${styles.act_selectionlabel} act-radiolabel ${
+                  selectedOption === option.label
+                    ? 'act-selectionlabel-checked'
+                    : ''
+                }`}
               >
                 <input
                   type="radio"
@@ -86,15 +89,15 @@ const Step1 = ({ data, handleSelectedvalues, dollarIcon, alldata }: any) => {
               value={sliderValue}
               onChange={handleSliderChange}
               unit={selectedRange.unit_for_min}
-              format={'dollars'}
+              // format={'dollars'}
               dollarIcon={dollarIcon}
             />
             <div className="d-flex justify-content-between mt-1">
               <span>
-                $ {selectedRange.min} {selectedRange.unit_for_min}{' '}
+                {selectedRange.min} {selectedRange.unit_for_min}{' '}
               </span>
               <span>
-                $ {selectedRange.max} {selectedRange.unit_for_max}
+                {selectedRange.max} {selectedRange.unit_for_max}
               </span>
             </div>
             <p

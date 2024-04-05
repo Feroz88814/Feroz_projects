@@ -15,6 +15,7 @@ import Step5 from '../../Buildprofile/Steps/step5'
 import Step6 from '../../Buildprofile/Steps/step6'
 import Step7 from '../../Buildprofile/Steps/step7'
 import ThanksPage from '../../Buildprofile/Steps/thankspage'
+import { useWindowSize } from '../../Components/Common/Methods'
 // import { VideoTypeProps } from '../../Components/Common/commonTypes'
 import Datafetch from '../../Buildprofile/DataFetching'
 import Image from 'next/image'
@@ -44,7 +45,9 @@ const PublicPage = () => {
     }
     if (
       dataset &&
-      Object.values(dataset).every((value) => (value !== undefined && value !== ""))
+      Object.values(dataset).every(
+        (value) => value !== undefined && value !== '',
+      )
     ) {
       if (currentStep < 6) {
         createCompany(dataset)
@@ -97,6 +100,10 @@ const PublicPage = () => {
     router.push('/companieslite/portfolio')
   }
   const { data, postdata } = Datafetch('public')
+  const { width } = useWindowSize()
+  const desktopWidthThreshold = 768
+  const isDesktop = width >= desktopWidthThreshold
+
   return (
     <div
       className={`${styles.act_onboardContent} ${styles.act_onboardContent__steps} position-relative`}
@@ -110,7 +117,13 @@ const PublicPage = () => {
       )}
 
       {/* steps */}
-      <div className={`${styles.act_stepscontainer}`}>
+      <div
+        className={
+          !isDesktop && currentStep === 4
+            ? 'mt-4'
+            : `${styles.act_stepscontainer}`
+        }
+      >
         {currentStep !== 15 && currentStep !== 7 ? (
           <div className="d-flex justify-content-between align-items-center">
             <div className={styles.act_backBtn} onClick={handlePrevStep}>
@@ -233,7 +246,7 @@ const PublicPage = () => {
               Go to Portfolio
             </button>
           ) : (
-            <div className="d-flex gap-5">
+            <div className="d-flex gap-3">
               <button
                 className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
                 onClick={handleNextStep}
@@ -243,7 +256,7 @@ const PublicPage = () => {
               </button>
               {currentStep === 10 && (
                 <button
-                  className={`${styles.act_stepNext} act-btn act-border-pri-info d-flex gap-2`}
+                  className={`${styles.act_stepNext} act-btn act-border-pri-info  gap-2`}
                   onClick={() => setCurrentStep(currentStep + 1)}
                 >
                   Skip

@@ -114,7 +114,7 @@ const Registration = (props: any) => {
           setUserToken(res.data?.token)
           setSubmittedEmail(values.email)
           setCurrentStep(2)
-        } 
+        }
         // else {
         //   alert(`Error: ${res?.data?.message}`)
         // }
@@ -128,10 +128,9 @@ const Registration = (props: any) => {
             companyType
               ? customNextStep(6, submittedEmail)
               : customNextStep(5, submittedEmail)
-          } 
-          else {
+          } else {
             // alert(`Error: ${res?.data?.message}`)
-            setshowError(true);
+            setshowError(true)
           }
         },
       )
@@ -139,8 +138,8 @@ const Registration = (props: any) => {
   }
 
   const handleResentOTP = () => {
-    setshowError(false);
-    setArrayValue(['', '', '', '', '', '']);
+    setshowError(false)
+    setArrayValue(['', '', '', '', '', ''])
     resendOTP({ token: userToken })
     // .then((res: any) => {
     //   if (res.data.success) {
