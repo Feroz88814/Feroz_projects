@@ -18,7 +18,7 @@ const tabsData = [
   // { eventKey: 'See All', title: 'See All', component: SeeAllContent },
 ]
 
-const TabsDasboard = ({ data, activeTabs, setLoading, setId }: any) => {
+const TabsDasboard = ({ data, activeTabs, setLoading, setId, name }: any) => {
   const { width } = useWindowSize()
 
   const desktopWidthThreshold = 768
@@ -39,6 +39,7 @@ const TabsDasboard = ({ data, activeTabs, setLoading, setId }: any) => {
         activeTabs={activeTabs}
         setLoading={setLoading}
         setId={setId}
+        name={name}
       />
     </div>
   )

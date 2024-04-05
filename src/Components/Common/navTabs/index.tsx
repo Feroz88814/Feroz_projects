@@ -16,6 +16,7 @@ interface MyTabsComponentProps {
   activeTabs?: any
   setLoading?: any
   setId?: any
+  name?: any
 }
 
 const MyTabsComponent: React.FC<MyTabsComponentProps> = ({
@@ -24,24 +25,30 @@ const MyTabsComponent: React.FC<MyTabsComponentProps> = ({
   activeTabs,
   setLoading,
   setId,
+  name,
 }) => {
   const [activeKey, setActiveKey] = useState(tabs[0]?.eventKey)
   const downloadPdfComp = () => {
     const input: any = document.getElementById(`See Allid`)
+
     return new Promise((resolve, reject) => {
       html2canvas(input, {
         width: input.offsetWidth,
         height: input.offsetHeight,
       })
         .then((canvas: any) => {
-          const imgWidth = 203
+          const imgWidth = 180
           const pageHeight = 295
           const imgHeight = (canvas.height * imgWidth) / canvas.width
           let heightLeft = imgHeight
-          let position = 5
+          let position = 12
           heightLeft -= pageHeight
-          const margin = 5
+          const margin = 12
           const doc = new jsPDF('p', 'mm')
+
+          // Adding text to the header
+          doc.text(`${name}'s Dashboard`, 10, 10)
+
           doc.addImage(
             canvas,
             'PNG',

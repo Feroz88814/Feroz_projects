@@ -95,6 +95,7 @@ const Dashboard = () => {
             activeTabs={getId}
             setLoading={setLoading}
             setId={setId}
+            name={name}
           />
         )}
       </DashboardLayout>
