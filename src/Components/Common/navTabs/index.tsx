@@ -15,6 +15,7 @@ interface MyTabsComponentProps {
   dataset?: any
   activeTabs?: any
   setLoading?: any
+  setId?: any
 }
 
 const MyTabsComponent: React.FC<MyTabsComponentProps> = ({
@@ -22,9 +23,9 @@ const MyTabsComponent: React.FC<MyTabsComponentProps> = ({
   dataset,
   activeTabs,
   setLoading,
+  setId,
 }) => {
   const [activeKey, setActiveKey] = useState(tabs[0]?.eventKey)
-
   const downloadPdfComp = () => {
     const input: any = document.getElementById(`See Allid`)
     return new Promise((resolve, reject) => {
@@ -92,13 +93,16 @@ const MyTabsComponent: React.FC<MyTabsComponentProps> = ({
   }
 
   useEffect(() => {
-    setActiveKey(activeTabs?.replace('id', ''))
-    let calldownload = setTimeout(() => {
-      downloadPdfComp().then(() => {
-        setLoading(false)
-      })
-    }, 5000)
-    return () => clearTimeout(calldownload)
+    if (activeTabs) {
+      activeKey !== 'See All' ? setActiveKey(activeTabs?.replace('id', '')) : ''
+      let calldownload = setTimeout(() => {
+        downloadPdfComp().then(() => {
+          setLoading(false)
+          setId('')
+        })
+      }, 5000)
+      return () => clearTimeout(calldownload)
+    }
   }, [activeTabs])
 
   return (

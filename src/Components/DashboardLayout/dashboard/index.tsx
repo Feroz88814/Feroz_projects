@@ -40,7 +40,6 @@ const Dashboard = () => {
     setId('See Allid')
     setLoading(true)
   }
-
   return (
     <div>
       <DashboardLayout>
@@ -95,6 +94,7 @@ const Dashboard = () => {
             data={dashData}
             activeTabs={getId}
             setLoading={setLoading}
+            setId={setId}
           />
         )}
       </DashboardLayout>
