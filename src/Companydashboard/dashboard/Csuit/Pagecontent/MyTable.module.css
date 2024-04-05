@@ -4,7 +4,9 @@
   position: relative;
   box-shadow: 0px 4px 76px 0px rgba(33, 75, 156, 0.1), 0px 4px 20px 0px rgba(33, 75, 156, 0.1);
   display: flex;
-  overflow: hidden; /* Ensure border-radius is applied to the border image */
+  overflow: hidden;
+  justify-content: space-between;
+  /* Ensure border-radius is applied to the border image */
   padding: 25px;
 }
 
@@ -18,10 +20,12 @@
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
+  z-index: -1 !important;
 }
 
 .column:last-child {
-  border-right: none; /* Remove right border for the last column */
+  border-right: none;
+  /* Remove right border for the last column */
 }
 
 .textHeading {
@@ -31,13 +35,18 @@
 .rightBorder {
   position: relative;
 }
+
 .rightBorder:after {
   content: "";
   position: absolute;
   top: 50%;
   right: 0;
-  height: 60%; /* Adjust the height as needed */
+  height: 60%;
+  /* Adjust the height as needed */
   width: 2px;
-  background-color: rgb(228, 228, 229); /* Use your preferred border color */
+  background-color: rgb(228, 228, 229);
+  /* Use your preferred border color */
   transform: translateY(-50%);
-}/*# sourceMappingURL=MyTable.module.css.map */
+}
+
+/*# sourceMappingURL=MyTable.module.css.map */

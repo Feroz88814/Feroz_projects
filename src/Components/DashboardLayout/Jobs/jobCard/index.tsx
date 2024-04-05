@@ -13,7 +13,7 @@ interface CompanyCardProps {
   headquarters?: string
   logoUrl: any
   id?: any,
-  activeTab? : any,
+  activeTab?: any,
   fetchActiveTab?: any,
 }
 
@@ -51,7 +51,7 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
                     <div
                       className={`${styles['act-cardmedia__left']} act-flexVr justify-content-center`}
                     >
-                      <Image src={logoUrl} alt={`${jobposition} Logo`} />
+                      <Image src={logoUrl} alt={`Logo`} width={100} height={100} />
                     </div>
                     <div className={styles['act-cardmedia__body']}>
                       <div className={styles['act-inline-list']}>
@@ -67,9 +67,8 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
                           {location}
                         </span>
                         <span
-                          className={`${
-                            styles['act-status']
-                          } ${getStatusColorClass()} fw-semibold`}
+                          className={`${styles['act-status']
+                            } ${getStatusColorClass()} fw-semibold`}
                         >
                           {status}
                         </span>
@@ -98,7 +97,7 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
               <div
                 className={`${styles['act-cardmedia__left']} ${styles['act-cardradius-lg']} act-flexVr justify-content-center`}
               >
-                <Image src={logoUrl} alt={`${jobposition} Logo`} />
+                <Image src={logoUrl} alt={`${jobposition} Logo`} width={100} height={100} />
               </div>
               <div className={`${styles['act-cardmedia__body']} ${styles['act-mediabody-gap']}`}>
                 <h4

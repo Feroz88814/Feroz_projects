@@ -34,12 +34,16 @@
 .act-link-grid {
   display: flex;
   gap: 20px;
+
   @include respond(mobile) {
     flex-direction: column;
+
     .act-btn {
+      cursor: pointer;
       width: 100% !important;
     }
   }
+
   @include respond(small) {
     gap: 25px;
   }
@@ -100,10 +104,12 @@
 
   &__cntItemheading {
     display: inline-block;
-    & > span {
+
+    &>span {
       display: block;
     }
   }
+
   &__cntItem_des {
     @extend .fw-medium;
     color: var(--grey-700);
@@ -113,19 +119,22 @@
 .act_btngroup {
   display: flex;
   margin-top: rem(40px);
+
   @include respond(mobile) {
     flex-direction: column;
+
     .act-btn-auto {
       width: 100% !important;
     }
   }
+
   @include respond(small) {
     gap: 26px;
   }
 }
 
 .mobileAccordionOpen {
-@include respond(mobile) {
+  @include respond(mobile) {
     // Add styles to make the content visible and apply the desired animation
     // For example:
     opacity: 1;

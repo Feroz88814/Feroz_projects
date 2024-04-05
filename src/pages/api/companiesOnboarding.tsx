@@ -106,3 +106,31 @@ export const getUserdetails = async () => {
     return err.response
   }
 }
+
+export const connectRequest = async (params: any) => {
+  const token = localStorage.getItem('actu_token')
+  try {
+    const response = await axios.post(
+      base_url_app + '/shortlisted-candidatelist/send-request',
+      params,
+      { headers: { Authorization: `Bearer ${token}` } },
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
+
+export const opportunityRequest = async (params: any) => {
+  const token = localStorage.getItem('actu_token')
+  try {
+    const response = await axios.post(
+      base_url_app + '/shortlisted-candidatelist/get-requested-data',
+      params,
+      { headers: { Authorization: `Bearer ${token}` } },
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}

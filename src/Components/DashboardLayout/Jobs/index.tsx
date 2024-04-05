@@ -11,11 +11,20 @@ const Jobs = () => {
   // const toggleFeedback = () => {
   //   setShowFeedback(!showFeedback)
   // }
+  const [user, setUser] = React.useState<any>(null);
+  React.useEffect(() => {
 
+    if (typeof window !== 'undefined') {
+      const userDetails: any = localStorage.getItem('userDetails');
+      setUser(JSON.parse(userDetails));
+
+    }
+  }, []);
+  console.log("anillll", user);
   return (
     <DashboardLayout>
       {/* {showFeedback ? ( */}
-        {/* <Feedback /> */}
+      {/* <Feedback /> */}
       {/* ) : ( */}
       <div>
         {/* main head */}
@@ -24,7 +33,7 @@ const Jobs = () => {
         </div>
         {/* dashboard cards */}
         <TabsDasboard />
-        
+
       </div>
       {/* )} */}
     </DashboardLayout>

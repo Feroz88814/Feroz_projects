@@ -44,7 +44,7 @@
   grid-template-columns: minmax(0, 85px) 1fr;
   &__left {
     background: var(--white);
-    padding-block: 0.5rem;
+    // padding-block: 0.5rem;
   }
   &-title {
     font-size: rem(22px) !important;

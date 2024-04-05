@@ -6,7 +6,8 @@ const nextConfig = {
       'terra-cms.irepo.in',
       'contour-dev-api.irepo.in',
       'actualized-uat-api.irepo.in',
-      'actualized-uat-cms.irepo.in'
+      'actualized-uat-cms.irepo.in',
+      'actualized-dev.irepo.in'
     ],
     unoptimized: false,
   },

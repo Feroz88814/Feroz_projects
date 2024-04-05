@@ -11,31 +11,38 @@
   transition: all 0.4s ease-in-out;
   padding: 0.6rem 0 !important;
   z-index: 100;
+
   @include respond(small) {
     padding: 1.5rem 0 !important;
     top: 18px;
   }
+
   &.scrolled {
     padding: 0.4rem 0 !important;
     background: #112c61;
     transform: translateY(-100%);
+
     @include respond(small) {
       padding: 1rem 0 !important;
     }
   }
+
   &.nav-up {
     transform: translateY(0%);
   }
+
   button {
     @include respond(mobile) {
       padding: 0;
       background: transparent;
       border: none;
     }
+
     &:focus {
       box-shadow: none !important;
     }
   }
+
   .act_navbtn {
     @include respond(mobile) {
       background: var(--primary-blue-600) !important;
@@ -63,16 +70,20 @@
   .act_navlink {
     color: var(--global) !important;
   }
+
   .mContainer .button {
     background-color: var(--primary-blue-600) !important;
     color: var(--white);
+
     @include respond(mobile) {
       background: none !important;
     }
   }
+
   .logoPath {
     fill: var(--primary-blue-600);
   }
+
   .ham_icon {
     path {
       stroke: black !important;
@@ -84,6 +95,7 @@
 
 .act_navlist {
   gap: 24px;
+
   @include respond(mobile) {
     width: 100%;
     gap: 0;
@@ -94,9 +106,11 @@
 .act_navlink {
   font-weight: var(--fw-500) !important;
   color: var(--white) !important;
+
   @include respond(mobile) {
     color: var(--bg-primary-600) !important;
   }
+
   &::after {
     content: '';
     transition: all ease-in-out 0.5s;
@@ -105,9 +119,11 @@
     height: 1.5px;
     width: 0;
   }
+
   &:hover,
   &.active {
     color: var(--red-300) !important;
+
     @include respond(small) {
       &::after {
         width: 100%;
@@ -120,6 +136,7 @@
   padding-block: 0.95rem !important;
   line-height: 110% !important;
   width: 8.2rem !important;
+
   &.scroll_down {
     background: var(--primary-blue-600) !important;
     color: var(--white);
@@ -144,12 +161,15 @@
     width: 93%;
     overflow: hidden;
     transition: height 150ms;
+
     .act-btn {
       background: red !important;
     }
+
     &.show {
       height: 96%;
     }
+
     &.hide {
       height: 0;
     }
@@ -186,17 +206,16 @@
 
 .mContainer {
   @include respond(mobile) {
-    background: linear-gradient(
-        0deg,
+    background: linear-gradient(0deg,
         rgba(222, 227, 251, 0.3) 0%,
-        rgba(222, 227, 251, 0.3) 100%
-      ),
+        rgba(222, 227, 251, 0.3) 100%),
       #fff;
     padding: rem(20px);
     width: 100%;
     text-align: center;
   }
 }
+
 .profile_info {
   position: relative;
 
@@ -206,19 +225,23 @@
     border-radius: 8px;
     cursor: pointer;
   }
+
   ul {
     background-color: #fff;
     width: 100%;
     position: absolute;
     top: 101%;
     border-radius: 3px;
+
     li {
       color: #4e4e54;
       padding: 10px !important;
       cursor: pointer;
+
       &:hover {
         background: #f3f3fa;
       }
+
       &:first-child {
         border-bottom: 1px solid #f3f3fa;
       }

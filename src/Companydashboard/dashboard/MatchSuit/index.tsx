@@ -3,8 +3,7 @@ import DashboardLayout from '../..'
 import { useRouter } from 'next/router'
 import TableHeading from '../../Common/tableheading'
 import styles from '../../../Companydashboard/dashboard/dashboard.module.scss'
-// import TableContent from '../Csuit/Pagecontent/tablecontent'
-import TableContent1 from '../Csuit/Pagecontent/tableContent1'
+import TableContent from '../Csuit/Pagecontent/tablecontent'
 
 const MatchSuit = (userData: any) => {
     const router = useRouter()
@@ -25,8 +24,8 @@ const MatchSuit = (userData: any) => {
 
                 </div>
 
-                {/* <TableContent userData={userData?.userData} /> */}
-                <TableContent1 />
+                <TableContent userData={userData?.userData} />
+                {/* <TableContent1 /> */}
             </DashboardLayout>
         </div>
     )
