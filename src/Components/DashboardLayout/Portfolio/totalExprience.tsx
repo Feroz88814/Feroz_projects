@@ -8,7 +8,10 @@ const ProgressBarComponent = dynamic(() => import('./Svg/halfPie'), {
 
 const TotalExperience = ({ companiesData12 }: any) => {
   const totalExperience = companiesData12?.totalExperience
-  const companyData = companiesData12?.userData || []
+  const companyData = React.useMemo(
+    () => companiesData12?.userData || [],
+    [companiesData12?.userData],
+  )
   const [numColumns, setNumColumns] = useState(4) // Initially 2 columns
 
   useEffect(() => {
@@ -56,7 +59,7 @@ const TotalExperience = ({ companiesData12 }: any) => {
         </span>
       </div>
 
-      {paths.length > 1 && (
+      {paths.length > 0 && (
         <>
           <ProgressBarComponent
             paths={paths}

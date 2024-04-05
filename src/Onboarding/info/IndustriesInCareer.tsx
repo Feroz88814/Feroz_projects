@@ -34,15 +34,17 @@ const IndustriesInCareer = ({
       sec_data: '',
     }
     handleChangeQut(qutParam)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedvalues])
 
   return (
-    <div className={styles['multi-select']}>
+    <div className={`${styles['multi-select']} pt-2 pt-md-3`}>
       <StepComponent heading={data?.title} />
       <MultiSelect
         options={options}
         setSelectedvalues={setSelectedvalues}
         selectedvalues={selectedvalues}
+        isClearable={false}
       />
     </div>
   )

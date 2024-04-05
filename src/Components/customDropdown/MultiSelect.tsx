@@ -50,7 +50,11 @@ const InputOption = ({
       <input
         type="checkbox"
         checked={isSelected}
-        style={{ width: '20px', height: '20px' }}
+        style={{
+          width: '20px',
+          height: '20px',
+          border: '2px solid blue !important',
+        }}
       />
       {children}
     </components.Option>
@@ -61,6 +65,7 @@ export default function MultiSelect({
   options,
   setSelectedvalues,
   selectedvalues,
+  isClearable,
 }: any) {
   return (
     <Select
@@ -70,6 +75,7 @@ export default function MultiSelect({
       value={selectedvalues}
       isMulti
       closeMenuOnSelect={false}
+      isClearable={isClearable}
       hideSelectedOptions={false}
       onChange={(options) => {
         if (Array.isArray(options)) {

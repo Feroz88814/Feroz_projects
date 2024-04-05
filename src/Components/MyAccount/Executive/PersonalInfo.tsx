@@ -1,10 +1,18 @@
 import React, { useState } from 'react'
-import { Card } from 'react-bootstrap'
+import { Accordion, Card, FloatingLabel, Form as BForm } from 'react-bootstrap'
 import * as Yup from 'yup'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
 import { CustomDropdown } from '../../customDropdown'
 import styles from '../Myaccount.module.scss'
 import ImageDropZone from '../../Common/imageDropZone'
+import {
+  deletePrevCompany,
+  getPrevCompanyDetails,
+  prevCompanyDetails,
+} from '../../../pages/api/dashboard'
+import { showToast } from '../../Common/Methods'
+import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
+
 const PersonalInfo = ({ data, hidePersonalInfo }: any) => {
   const [roles, setRoles] = useState([
     {
@@ -14,7 +22,7 @@ const PersonalInfo = ({ data, hidePersonalInfo }: any) => {
   ])
   const [company, setCompany] = useState([
     {
-      value: '2',
+      value: 'Fint Solution',
       label: 'Fint Solution',
     },
   ])
@@ -26,7 +34,7 @@ const PersonalInfo = ({ data, hidePersonalInfo }: any) => {
   ])
   const [location, setLocation] = useState([
     {
-      value: '3',
+      value: 'Rochester, NY',
       label: 'Rochester, NY',
     },
   ])
@@ -58,10 +66,10 @@ const PersonalInfo = ({ data, hidePersonalInfo }: any) => {
     roles: Yup.string().required('Enter your roles'),
     company: Yup.string().required('Enter your company'),
     yearsofexp: Yup.string().required('Enter your Experience'),
-    location:Yup.string().required('Enter your Location'),
-    industry:Yup.string().required('Enter your Industry'),
-    teamsize:Yup.string().required('Enter Team size'),
-    dirteamsize:Yup.string().required('Enter Direct Team size')
+    location: Yup.string().required('Enter your Location'),
+    industry: Yup.string().required('Enter your Industry'),
+    teamsize: Yup.string().required('Enter Team size'),
+    dirteamsize: Yup.string().required('Enter Direct Team size'),
   })
 
   const onSubmit = (values: any) => {
@@ -71,13 +79,48 @@ const PersonalInfo = ({ data, hidePersonalInfo }: any) => {
     formData.append('mobile', values.phone)
     formData.append('location', values.location)
     formData.append('company', values.company)
-    formData.append('user_profile',image)
-    formData.append('teamsize',values.teamsize)
-    formData.append('dirteamsize',values.dirteamsize)
+    formData.append('user_profile', image)
+    formData.append('teamsize', values.teamsize)
+    formData.append('dirteamsize', values.dirteamsize)
     console.log(formData)
   }
 
   const [image, setImage] = useState<any>(null)
+
+  const [prevOrgData, setPrevOrgData] = useState<any[]>([])
+
+  const handleChange = (index: any, key: any, value: any) => {
+    const updatedFormData = [...prevOrgData]
+    updatedFormData[index][key] = value
+    setPrevOrgData(updatedFormData)
+  }
+
+  const [loading, setLoading] = useState(false)
+
+  const prevOrgSubmit = () => {
+    setLoading(true)
+    prevCompanyDetails(prevOrgData)
+      .then((res) => showToast(res.data.message))
+      .catch((err) => showToast(err.message))
+      .finally(() => setLoading(false))
+  }
+
+  const deleteCompany = (id: string, index: number) => {
+    setLoading(true)
+    deletePrevCompany(id)
+      .then((res) => {
+        showToast(res.data.message)
+        setPrevOrgData(prevOrgData.filter((_, idx) => idx !== index))
+      })
+      .catch((err) => showToast(err.message))
+      .finally(() => setLoading(false))
+  }
+
+  React.useEffect(() => {
+    getPrevCompanyDetails()
+      .then((res) => setPrevOrgData(res.data.data))
+      .catch((err) => showToast(err.message))
+  }, [])
 
   return (
     <div>
@@ -275,46 +318,207 @@ const PersonalInfo = ({ data, hidePersonalInfo }: any) => {
                       />
                     </div>
                     <div className="form-floating form-group col-md-6">
-                    <Field
-                      type="number"
-                      className="form-control act-border-gray fs-18"
-                      name="teamsize"
-                      id="teamsize"
-                      autocomplete="off"
-                      placeholder=" "
-                    />
-                    <label htmlFor="floatingInput" className="form-label fs-20">
-                      Team Size
-                    </label>
-                    <ErrorMessage
-                      className="error"
-                      name="team size"
-                      component="div"
-                    />
-                  </div>
-                  <div className="form-floating form-group col-md-6">
-                    <Field
-                      type="number"
-                      className="form-control act-border-gray fs-18"
-                      name="dirteamsize"
-                      id="dirteamsize"
-                      autocomplete="off"
-                      placeholder=" "
-                    />
-                    <label htmlFor="floatingInput" className="form-label fs-20">
-                      Direct Team Size
-                    </label>
-                    <ErrorMessage
-                      className="error"
-                      name="Direct team size"
-                      component="div"
-                    />
-                  </div>
+                      <Field
+                        type="number"
+                        className="form-control act-border-gray fs-18"
+                        name="teamsize"
+                        id="teamsize"
+                        autocomplete="off"
+                        placeholder=" "
+                      />
+                      <label
+                        htmlFor="floatingInput"
+                        className="form-label fs-20"
+                      >
+                        Team Size
+                      </label>
+                      <ErrorMessage
+                        className="error"
+                        name="team size"
+                        component="div"
+                      />
+                    </div>
+                    <div className="form-floating form-group col-md-6">
+                      <Field
+                        type="number"
+                        className="form-control act-border-gray fs-18"
+                        name="dirteamsize"
+                        id="dirteamsize"
+                        autocomplete="off"
+                        placeholder=" "
+                      />
+                      <label
+                        htmlFor="floatingInput"
+                        className="form-label fs-20"
+                      >
+                        Direct Team Size
+                      </label>
+                      <ErrorMessage
+                        className="error"
+                        name="Direct team size"
+                        component="div"
+                      />
+                    </div>
                   </div>
                 </Card.Body>
               </Card>
             )}
-
+            <Card className="mt-4 p-4">
+              <h3 className="fs-24">Previous Company Information</h3>
+              <Card.Body className="ps-0">
+                {prevOrgData?.map((org, index) => (
+                  <Accordion
+                    defaultActiveKey={index + 'key'}
+                    key={index}
+                    className={`${styles.previous} ${index > 0 ? 'mt-3' : ''}`}
+                  >
+                    <Accordion.Item eventKey={index + 'key'}>
+                      <Accordion.Header>
+                        {prevOrgData[index].company_name || 'Company Info'}{' '}
+                      </Accordion.Header>
+                      <Accordion.Body>
+                        <div className="myaccount_form row">
+                          <div
+                            className={`form-floating form-group customStyle col-md-6`}
+                          >
+                            <CustomDropdown
+                              placeholder="Role"
+                              className={`${styles.dropdownstyle}`}
+                              values={data?.options?.roles?.filter(
+                                (role: any) =>
+                                  role.value === prevOrgData[index].role,
+                              )}
+                              onChange={(selected: any) =>
+                                handleChange(index, 'role', selected[0]?.value)
+                              }
+                              options={data?.options?.roles}
+                            />
+                          </div>
+                          <div
+                            className={`form-floating form-group customStyle col-md-6`}
+                          >
+                            <FloatingLabel
+                              label="Company"
+                              className={styles.float_label}
+                            >
+                              <BForm.Control
+                                value={org.company_name}
+                                onChange={(e) =>
+                                  handleChange(
+                                    index,
+                                    'company_name',
+                                    e.target.value,
+                                  )
+                                }
+                              />
+                            </FloatingLabel>
+                          </div>
+                          <div
+                            className={`form-floating form-group customStyle col-md-6`}
+                          >
+                            <FloatingLabel
+                              label="Years of Expericence"
+                              className={styles.float_label}
+                            >
+                              <BForm.Control
+                                type="number"
+                                value={org.experience}
+                                onChange={(e) =>
+                                  handleChange(
+                                    index,
+                                    'experience',
+                                    e.target.value,
+                                  )
+                                }
+                              />
+                            </FloatingLabel>
+                          </div>
+                          <div
+                            className={`form-floating form-group customStyle col-md-6`}
+                          >
+                            <FloatingLabel
+                              label="Location"
+                              className={styles.float_label}
+                            >
+                              <BForm.Control
+                                value={org.location}
+                                onChange={(e) =>
+                                  handleChange(
+                                    index,
+                                    'location',
+                                    e.target.value,
+                                  )
+                                }
+                              />
+                            </FloatingLabel>
+                          </div>
+                          <div
+                            className={`form-floating form-group customStyle col-md-6`}
+                          >
+                            <CustomDropdown
+                              placeholder="Industry"
+                              className={`${styles.dropdownstyle}`}
+                              values={data?.options?.industry?.filter(
+                                (ind: any) =>
+                                  ind.value === prevOrgData[index].industry,
+                              )}
+                              onChange={(selected: any) =>
+                                handleChange(
+                                  index,
+                                  'industry',
+                                  selected[0]?.value,
+                                )
+                              }
+                              options={data?.options?.industry}
+                            />
+                          </div>
+                          <div>
+                            {prevOrgData.length - 1 === index && (
+                              <button
+                                onClick={prevOrgSubmit}
+                                type="reset"
+                                className="act-btn act-btn-primary px-5 fs-16 me-3"
+                              >
+                                Save
+                              </button>
+                            )}
+                            <button
+                              onClick={() => {
+                                deleteCompany(org._id, index)
+                              }}
+                              type="reset"
+                              className="act-btn px-5 fs-16 act-border-pri-info"
+                            >
+                              Delete
+                            </button>
+                          </div>
+                        </div>
+                      </Accordion.Body>
+                    </Accordion.Item>
+                  </Accordion>
+                ))}
+                <button
+                  type="reset"
+                  onClick={() =>
+                    setPrevOrgData([
+                      ...prevOrgData,
+                      {
+                        company_name: '',
+                        role: '',
+                        experience: '',
+                        location: '',
+                        industry: '',
+                      },
+                    ])
+                  }
+                  className={`act-btn px-4 fs-14 act-border-pri-info ${
+                    prevOrgData?.length > 0 ? 'mt-3' : ''
+                  }`}
+                >
+                  Add
+                </button>
+              </Card.Body>
+            </Card>
             <ImageDropZone image={image} setImage={setImage} />
             <div className="col-12 m-4 ms-0">
               <button type="submit" className="act-btn act-btn-primary">
@@ -324,6 +528,7 @@ const PersonalInfo = ({ data, hidePersonalInfo }: any) => {
           </Form>
         )}
       </Formik>
+      {loading && <ModalOverlay />}
     </div>
   )
 }

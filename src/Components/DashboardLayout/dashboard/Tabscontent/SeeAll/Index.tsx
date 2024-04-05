@@ -3,10 +3,7 @@ import Image from 'next/image'
 import info from '../../../../../../public/images/info-circle.svg'
 import styles from './SeeAll.module.scss'
 import dynamic from 'next/dynamic'
-import {
-  calculatePercentages,
-  currencyConverter,
-} from '../../../../Common/Methods'
+import { currencyConverter } from '../../../../Common/Methods'
 import {
   getGrossMarginValue,
   getMAIndex,
@@ -90,9 +87,7 @@ const SeeAllIndex = ({ dataset }: any) => {
       .then((res: any) => setMarGrow(res.data))
       .catch((err: any) => console.log(err))
   }, [])
-  const profit_growth = marGrow?.Yours
-    ? Math.round(marGrow?.Yours) + '%'
-    : '-'
+  const profit_growth = marGrow?.Yours ? Math.round(marGrow?.Yours) + '%' : '-'
 
   // const profitGrowthChart = parseInt(companyPerformance?.[0]?.sec_data?.Yours)
   const getvalueGrowth: any = Object.values(dataset).filter(
@@ -125,7 +120,10 @@ const SeeAllIndex = ({ dataset }: any) => {
     (value: any) =>
       value?.answer_type === 'cRole' || value?.answer_type === 'myManager',
   )
-  const mystring = getrole?.[0]?.answer
+  const mystring =
+    typeof getrole?.[0]?.answer === 'string'
+      ? getrole?.[0]?.answer
+      : getrole?.[0]?.answer?.[0]
   const getTitle = mystring?.match(/\((.*?)\)/)
 
   //Total Comp
@@ -143,16 +141,17 @@ const SeeAllIndex = ({ dataset }: any) => {
       getArrayValues.includes(dataset[key].answer_type)
     ) {
       getValues[dataset[key].answer_type] = dataset[key].answer
-      if (dataset[key].answer !== 'targetBonus') {
-        total = total + Number(dataset[key].answer)
-      }
+      //if (dataset[key].answer !== 'targetBonus') {
+      total = total + Number(dataset[key].answer)
+      // }
     }
   }
-  const annualBonus = calculatePercentages(
-    getValues?.annualbasesalary,
-    getValues?.targetBonus,
-  )
-  const totalComp = Math.round(total + Number(annualBonus))
+  const sumof =
+    (getValues?.annualbasesalary ? getValues?.annualbasesalary : 0) +
+    (getValues?.annualvalueofstock ? getValues?.annualvalueofstock : 0) +
+    (getValues?.targetBonus ? getValues?.targetBonus : 0) +
+    (getValues?.valueofstockoptions ? getValues?.valueofstockoptions : 0)
+  const totalComp = Math.round(sumof)
 
   const [revChart, setRevChart] = useState(0)
   const [revGrow, setRevGrow] = useState(0)
@@ -187,11 +186,7 @@ const SeeAllIndex = ({ dataset }: any) => {
         revenueGrowthprct: revenueGrow || 0,
         total_comp: totalComp || 0,
       }).then((res: any) =>
-        setMaindex(
-          res?.data?.[
-          'dial moves by scale across the semi circle of speedometer'
-          ] || 0,
-        ),
+        setMaindex(res?.data?.['dial at'] || res?.data?.['dail at'] || 0),
       )
 
       getPVIndex({
@@ -201,14 +196,18 @@ const SeeAllIndex = ({ dataset }: any) => {
         revenueGrowthprct: revenueGrow || 0,
         GrossMarginPercent: grossMargin || 0,
         total_comp: totalComp || 0,
-      }).then((res: any) => setPvindex(res?.data?.['dial at'] || 0))
+      }).then((res: any) =>
+        setPvindex(res?.data?.['dial at'] || res?.data?.['dail at'] || 0),
+      )
 
       getPMIndex({
         industry: industry,
         revenue: revenueVa,
         designation: userType !== 'CEO' ? getTitle?.[1] : userType,
         total_comp: totalComp || 0,
-      }).then((res: any) => setPmindex(res?.data?.Yours || 0))
+      }).then((res: any) =>
+        setPmindex(parseFloat(res?.data?.Yours?.toFixed(2)) || 0),
+      )
     }
   }, [])
   const data = [
@@ -247,7 +246,7 @@ const SeeAllIndex = ({ dataset }: any) => {
         {
           name: 'Profit',
           value: profit_growth,
-          dataSet: marGrow < 1 ? 0 : marGrow,
+          dataSet: marGrow?.Yours < 1 ? 0 : marGrow?.Yours,
           containerId: 'profitGrowth',
         },
         {
@@ -314,13 +313,14 @@ const SeeAllIndex = ({ dataset }: any) => {
                       </h6>
                     </div>
                     <div
-                      className={`${styles['act-barchart-wrap']} ${(metric.dataSet > 0 ||
-                        categoryData.category === 'Pay') &&
+                      className={`${styles['act-barchart-wrap']} ${
+                        (metric.dataSet > 0 ||
+                          categoryData.category === 'Pay') &&
                         'act-panelcard-highlight'
-                        } `}
+                      } `}
                     >
                       <AnimatedGaugeChart
-                       errorLabel={true} 
+                        errorLabel={true}
                         dataSet={
                           (metric.name === 'MA Index' ||
                             metric.name === 'PV Index') &&

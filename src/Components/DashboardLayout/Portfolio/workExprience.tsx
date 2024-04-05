@@ -15,7 +15,14 @@ const WorkExperience = ({ companiesData }: any) => {
     { colorPair: ['#214B9C', '#214B9C'] },
     { colorPair: ['#7192F1', '#4065CE'] },
     { colorPair: ['#DEE3FB', '#C2CCFF'] },
-    // { colorPair: ['#80B3FA', '#80B3FA'] },
+    { colorPair: ['#AFD1F6', '#AFD1F6'] },
+    { colorPair: ['#E4F1FF', '#E4F1FF'] },
+    { colorPair: ['#AFD1F6', '#AFD1F6'] },
+    { colorPair: ['#101b6e', '#E4F1FF'] },
+    { colorPair: ['#a8aaba', '#4065CE'] },
+    { colorPair: ['#81849c', '#C2CCFF'] },
+    { colorPair: ['#373840', '#4065CE'] },
+    { colorPair: ['#484f99', '#C2CCFF'] },
   ]
 
   return (
@@ -44,7 +51,7 @@ const WorkExperience = ({ companiesData }: any) => {
               <span
                 className={`${styles['act-pieyear']} fw-semibold fs-20 txt-blue-70`}
               >
-                {company.company_name} - {company.experience} {index} years
+                {company.company_name} - {company.experience} years
               </span>
               <span className="fs-12">{company.industry}</span>
               <span className="fs-12">{company.location}</span>

@@ -58,11 +58,11 @@ export const useWindowSize = (): WindowSize => {
 
 export const currencyConverter = (number: any) => {
   if (number >= 1000000000) {
-    return (number / 1000000000).toFixed() + 'B'
+    return (number / 1000000000).toFixed(2) + 'B'
   } else if (number >= 1000000) {
-    return (number / 1000000).toFixed() + 'M'
+    return (number / 1000000).toFixed(2) + 'M'
   } else if (number >= 1000) {
-    return (number / 1000).toFixed() + 'k'
+    return (number / 1000).toFixed(2) + 'k'
   } else {
     return number?.toString()
   }
@@ -73,7 +73,7 @@ export const currConvPointValues = (number: any) => {
   } else if (number >= 1000000) {
     return (number / 1000000).toFixed(2) + 'M'
   } else if (number >= 1000) {
-    return (number / 1000).toFixed() + 'k'
+    return (number / 1000).toFixed(2) + 'k'
   } else {
     return number?.toString()
   }
@@ -103,16 +103,16 @@ export const calculatePercentages = (values: number, percentage: number) => {
   return (values * percentage) / 100
 }
 
-export const showToast = (message: string,type='error', duration = 3000) => {
+export const showToast = (message: string, type = 'error', duration = 3000) => {
   const toast = document.createElement('div')
   toast.classList.add('toasted')
   toast.innerText = message
   setTimeout(() => {
     document.body.appendChild(toast)
-    void toast.offsetWidth;
-    toast.classList.add('visible');
-    toast.classList.add(type);
-  }, 100);
+    void toast.offsetWidth
+    toast.classList.add('visible')
+    toast.classList.add(type)
+  }, 100)
 
   setTimeout(() => {
     toast.classList.add('hidden')

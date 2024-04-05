@@ -42,14 +42,15 @@ const DmbChart: React.FC<DmbChartProps> = ({
 
     const scaleFactor = window.devicePixelRatio
 
-    canvas.width = isDesktop
-      ? radius * 3 * scaleFactor
-      : radius * 6 * scaleFactor
-    canvas.height = isDesktop
-      ? radius * 3 * scaleFactor
-      : radius * 6 * scaleFactor
+    const width = canvas.clientWidth * scaleFactor
+    const height = canvas.clientHeight * scaleFactor
+    canvas.width = width
+    canvas.height = height
 
-    ctx.scale(scaleFactor, scaleFactor)
+    const radius =  29 * scaleFactor
+
+    ctx.scale(scaleFactor, scaleFactor);
+    ctx.imageSmoothingEnabled = true;
 
     const PI = Math.PI
     const PI2 = PI * 2
@@ -81,8 +82,8 @@ const DmbChart: React.FC<DmbChartProps> = ({
       const gradient = ctx.createLinearGradient(
         0,
         0,
-        radius * scaleFactor,
-        radius * scaleFactor,
+        radius,
+        radius,
       )
       gradient.addColorStop(0, gradientColors[i].colorPair[0])
       gradient.addColorStop(1, gradientColors[i].colorPair[1])
@@ -99,7 +100,6 @@ const DmbChart: React.FC<DmbChartProps> = ({
     radius,
     arcWidth,
     isDesktop,
-    width,
   ]) // Include width as a dependency
 
   return (
@@ -107,8 +107,12 @@ const DmbChart: React.FC<DmbChartProps> = ({
       <canvas
         ref={canvasRef}
         style={{
-          width: isDesktop ? radius * 7 : radius * 5.5,
-          height: isDesktop ? radius * 7 : radius * 5.5,
+          // width: isDesktopLarge ? radius * 7 : radius * 5.5,
+          // height: isDesktopLarge ? radius * 7 : radius * 5.5,
+
+          width: isDesktop ? radius * 6 : radius * 6,
+          height: isDesktop ? radius * 6 : radius * 6
+          
         }}
       />
       <div className={styles['act-circles-group']}>

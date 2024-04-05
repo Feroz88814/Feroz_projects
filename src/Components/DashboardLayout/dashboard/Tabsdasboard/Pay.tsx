@@ -14,7 +14,7 @@ import {
   getPMIndex,
   getPVIndex,
 } from '../../../../pages/api/onboardingSec'
-import { calculatePercentages, useWindowSize } from '../../../Common/Methods'
+import { useWindowSize } from '../../../Common/Methods'
 import Link from 'next/link'
 import ChartIcon from '../Svg/chartIcon'
 // import { useRouter } from 'next/router'
@@ -87,22 +87,30 @@ const PayContent = ({ dataset }: any) => {
           getArrayValues.includes(data[key].answer_type)
         ) {
           getValues[data[key].answer_type] = data[key].answer
-          if (data[key].answer !== 'targetBonus') {
-            total = total + Number(data[key].answer)
-          }
+          //if (data[key].answer !== 'targetBonus') {
+          total = total + Number(data[key].answer)
+          // }
         }
       }
-      const annualBonus = calculatePercentages(
-        getValues?.annualbasesalary,
-        getValues?.targetBonus,
-      )
-      const totalComp = Math.round(total + Number(annualBonus))
+
+      const sumof =
+        (getValues?.annualbasesalary ? getValues?.annualbasesalary : 0) +
+        (getValues?.annualvalueofstock ? getValues?.annualvalueofstock : 0) +
+        (getValues?.targetBonus ? getValues?.targetBonus : 0) +
+        (getValues?.valueofstockoptions ? getValues?.valueofstockoptions : 0)
+      const totalComp = Math.round(sumof)
 
       const getrole: any = Object.values(dataset).filter(
         (value: any) =>
           value?.answer_type === 'cRole' || value?.answer_type === 'myManager',
       )
-      const mystring = getrole?.[0]?.answer
+      // const mystring = getrole?.[0]?.answer
+      // const getTitle = mystring?.match(/\((.*?)\)/)
+      console.log(typeof getrole?.[0]?.answer, 'getrole')
+      const mystring =
+        typeof getrole?.[0]?.answer === 'string'
+          ? getrole?.[0]?.answer
+          : getrole?.[0]?.answer?.[0]
       const getTitle = mystring?.match(/\((.*?)\)/)
 
       getMAIndex({
@@ -112,7 +120,7 @@ const PayContent = ({ dataset }: any) => {
         revenueGrowthprct: revenueGrow || 0,
         total_comp: totalComp || 0,
       }).then((res: any) => {
-        const va = res?.data['dail at'] || 0
+        const va = res?.data?.['dial at'] || res?.data?.['dail at'] || 0
         setMaindex(va)
       })
 
@@ -124,7 +132,7 @@ const PayContent = ({ dataset }: any) => {
         GrossMarginPercent: grossMargin || 0,
         total_comp: totalComp || 0,
       }).then((res: any) => {
-        const va = res?.data['dail at'] || 0
+        const va = res?.data?.['dial at'] || res?.data?.['dail at'] || 0
         setPvindex(va)
       })
 
@@ -168,7 +176,7 @@ const PayContent = ({ dataset }: any) => {
       <div>
         <CustomTabs tabsData={tabsData} onTabSelect={handleTabSelect} />
         <Link
-          className={`${styles['act-moressights-link']} act-btn act-btn-primary mt-md-4 w-100`}
+          className={`${styles['act-moressights-link']} act-btn act-btn-primary mt-4 w-100`}
           href="/executive-dashboard/insights"
         >
           More Insights

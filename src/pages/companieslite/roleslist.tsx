@@ -6,15 +6,15 @@ import styles from '../../Companydashboard/dashboard/dashboard.module.scss'
 import historyIcon from '../../../public/images/dashboard/history_icon.png'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
-import { getSearchDashboarddata } from '../api/dashboard'
+
 import { showToast } from '../../Components/Common/Methods'
 import dashboardIcon from '../../../public/images/dashboard/search_Logo.png'
-
-
-
+import { getSearchDashboarddata } from '../api/companiesLite'
 
 const RolesList = () => {
-  const [dashData, setDashdata] = useState<any>([]);
+  const [dashData, setDashdata] = useState<any>([])
+  const [loading, setLoading] = React.useState(false)
+  console.log(loading)
   const router = useRouter()
   const onViewListClick = (selectedItem: string, userData: any) => {
     router.push(
@@ -25,19 +25,22 @@ const RolesList = () => {
       `/companieslite/matched/${selectedItem}`,
     )
   }
-  const onshortListClick = (selectedItem: string,) => {
+  const onshortListClick = (selectedItem: string) => {
     router.push(
       {
         pathname: `/companieslite/officers/${selectedItem}`,
-
       },
       `/companieslite/officers/${selectedItem}`,
     )
   }
   // Access the searchValue from the query parameters
   React.useEffect(() => {
+    setLoading(true)
     getSearchDashboarddata()
-      .then((res: any) => setDashdata(res.data))
+      .then((res: any) => {
+        setLoading(false)
+        setDashdata(res.data)
+      })
       .catch((err) => showToast(err.message))
   }, [])
 
@@ -122,14 +125,14 @@ const RolesList = () => {
                 <button
                   type="submit"
                   className="act-btn act-btn-primary "
-                // onClick={handleStartSearch}
+                  // onClick={handleStartSearch}
                 >
                   Start New Search
                 </button>
               </Link>
             </div>
-          </div>)
-        }
+          </div>
+        )}
       </DashboardLayout>
     </div>
   )

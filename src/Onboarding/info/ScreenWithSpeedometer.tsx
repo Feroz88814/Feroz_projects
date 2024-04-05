@@ -54,7 +54,10 @@ const ScreenWithSpeedometer = ({
     (value: any) =>
       value?.answer_type === 'cRole' || value?.answer_type === 'myManager',
   )
-  const mystring = getrole?.[0]?.answer
+  const mystring =
+    typeof getrole?.[0]?.answer === 'string'
+      ? getrole?.[0]?.answer
+      : getrole?.[0]?.answer?.[0]
   const getTitle = mystring?.match(/\((.*?)\)/)
 
   React.useEffect(() => {
@@ -89,29 +92,27 @@ const ScreenWithSpeedometer = ({
 
   const handleAfterChange = (value: any) => {
     setErrorLabel(true)
-    const getUser = getUserType('user')
+    const userType = getUserType('user')
     const reqBodyForExecSalaryComp = {
       industry: industryName,
       revenue: revenue,
-      designation: getUser,
+      designation: userType != 'CEO' ? getTitle?.[1] : userType,
       salary: value,
     }
 
     const reqBodyForAnnualStockComp = {
       industry: industryName,
       revenue: revenue,
-      designation: getUser,
+      designation: userType != 'CEO' ? getTitle?.[1] : userType,
       AnnualStockGrandVal: value,
     }
 
     const reqBodyForExecBonusComp = {
       industry: industryName,
       revenue: revenue,
-      designation: getUser,
+      designation: userType != 'CEO' ? getTitle?.[1] : userType,
       CashBonusVal: parseInt(annualCash) || 0, // need to relook
     }
-
-    console.log('getUser', getUser, getTitle)
 
     if (answerType === 'annualbasesalary') {
       getExecutiveSalaryComparisonData(reqBodyForExecSalaryComp)
@@ -156,7 +157,7 @@ const ScreenWithSpeedometer = ({
     <div className={`${styles.act_stepsgrid} `}>
       <div>
         <StepComponent heading={data?.title} description={data?.subContent} />
-        <div className="mt-md-5 pt-2">
+        <div className="mt-5 pt-2">
           <RangeSlider
             min={parseInt(rcOption.min)}
             max={parseInt(rcOption.max)}

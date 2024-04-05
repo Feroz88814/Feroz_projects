@@ -3,7 +3,7 @@ import React from 'react'
 import 'rc-slider/assets/index.css'
 import 'rc-tooltip/assets/bootstrap.css'
 import TooltipSlider from './TooltipSlider'
-import { formatNumber, currencyConverter } from '../Methods'
+import { formatNumber, currConvPointValues } from '../Methods'
 import { useRouter } from 'next/router'
 
 interface RangeSliderProps {
@@ -42,28 +42,34 @@ const RangeSlider: React.FC<RangeSliderProps> = ({
     onChangeComplete && onChangeComplete(newValue)
   }
 
-  const pathCheck = router.asPath === "/onboarding/CEO" ? true : false
+  const pathCheck = router.asPath === '/onboarding/CEO' ? true : false
+  const isValueStockOptions =
+    router.asPath === '/onboarding/CEO/value-of-stock-options' ? true : false
 
   function dynamicFormatter(v: number) {
-    console.log("check" , v)
-    return unit === '$'
-      ? ` ${unit} ${formatNumber(v)}`
-      : `${currencyConverter(v)}`
-  }
-  
-  function currencyFormatter(v: number) {
-    if (dollarIcon && pathCheck) {
-      return `${dollarIcon}${currencyConverter(v)} ${unit}`
-    } 
-    else if (dollarIcon) {
-      return `${dollarIcon}${currencyConverter(v)}`
-    } 
-    else {
-      return `${currencyConverter(v)}`
+    console.log('check', v)
+    if (isValueStockOptions) {
+      return unit === '$'
+        ? ` ${unit} ${formatNumber(v)}`
+        : `${currConvPointValues(v)}`
+    } else {
+      return unit === '$'
+        ? ` ${unit} ${formatNumber(v)}`
+        : `${formatNumber(v)} ${unit}`
     }
   }
 
-  console.log("value", value , format , unit)
+  function currencyFormatter(v: number) {
+    if (dollarIcon && pathCheck) {
+      return `${dollarIcon}${currConvPointValues(v)} ${unit}`
+    } else if (dollarIcon) {
+      return `${dollarIcon}${currConvPointValues(v)}`
+    } else {
+      return `${currConvPointValues(v)}`
+    }
+  }
+
+  console.log('value', value, format, unit)
 
   return (
     <div className="act-rcslider-box">

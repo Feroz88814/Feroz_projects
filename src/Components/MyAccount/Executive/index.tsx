@@ -27,23 +27,26 @@ const MyAccountExecutive: React.FC<DashboardLayoutProps> = () => {
     (el: any) => ({ value: el.items, label: el.items }),
   )
   const company = [
-    { value: '1', label: 'SVK Company' },
-    { value: '2', label: 'Fint Solution' },
-    { value: '3', label: 'SS Info Tech' },
+    { value: 'SVK Company', label: 'SVK Company' },
+    { value: 'Fint Solution', label: 'Fint Solution' },
+    { value: 'SS Info Tech', label: 'SS Info Tech' },
   ]
   const yearsofexp = [
     { value: '1', label: '1' },
     { value: '2', label: '2' },
     { value: '3', label: '3' },
     { value: '4', label: '4' },
+    { value: '5', label: '5' },
+    { value: '6', label: '6' },
+    { value: '7', label: '7' },
   ]
   const location = [
-    { value: '1', label: 'New York,NY' },
-    { value: '2', label: 'Buffalo, NY' },
-    { value: '3', label: 'Rochester,NY' },
-    { value: '4', label: 'Yonkers,NY' },
-    { value: '5', label: 'Syracuse,NY' },
-    { value: '6', label: 'Albany,NY' },
+    { value: 'New York,NY', label: 'New York,NY' },
+    { value: 'Buffalo, NY', label: 'Buffalo, NY' },
+    { value: 'Rochester,NY', label: 'Rochester,NY' },
+    { value: 'Yonkers,NY', label: 'Yonkers,NY' },
+    { value: 'Syracuse,NY', label: 'Syracuse,NY' },
+    { value: 'Albany,NY', label: 'Albany,NY' },
   ]
   const myaccount = {
     personalInfo: {

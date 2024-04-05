@@ -39,6 +39,7 @@ const Registration = () => {
     '',
   ])
   const [showError, setshowError] = useState(false)
+  const [showErrorMsg, setshowErrorMsg] = useState('')
   const inputRefs = useRef<(HTMLInputElement | null)[]>([])
 
   React.useEffect(() => {
@@ -129,7 +130,8 @@ const Registration = () => {
           setSubmittedEmail(values.email)
           setCurrentStep(2)
         } else {
-          alert(`Error: ${res?.data?.message}`)
+          setshowErrorMsg(res?.data?.message)
+          // alert(`Error: ${res?.data?.message}`)
         }
       })
     } else if (currentStep === 2) {
@@ -145,7 +147,9 @@ const Registration = () => {
               `/registration/createPassword`,
             )
           } else {
-            alert(`Error: ${res?.data?.message}`)
+            setshowError(true)
+            setshowErrorMsg(res?.data?.message)
+            // alert(`Error: ${res?.data?.message}`)
           }
         },
       )
@@ -176,7 +180,7 @@ const Registration = () => {
       )
     }
   }
-
+  console.log(showErrorMsg, 'showErrorMsg')
   return (
     <div className={styles.act_gridsplit}>
       <Leftvideo />
@@ -257,6 +261,11 @@ const Registration = () => {
                           component="div"
                         />
                       </div>
+                      {showErrorMsg && (
+                        <div style={{ color: 'red' }}>
+                          <div>{showErrorMsg}</div>
+                        </div>
+                      )}
                     </div>
                   </>
                 )}
@@ -291,6 +300,7 @@ const Registration = () => {
                         ),
                       )}
                     </div>
+
                     {showError && (
                       <div style={{ color: 'red' }}>
                         <div>Invalid OTP</div>

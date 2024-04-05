@@ -5,7 +5,10 @@ import styles from './tabsdashboard.module.scss'
 import Content1 from '../Tabscontent/Performance/Content1'
 import Content2 from '../Tabscontent/Performance/Content2'
 import Content3 from '../Tabscontent/Performance/Content3'
-import { getGrossMarginValue, getRevenueGrowthData } from '../../../../pages/api/onboardingSec'
+import {
+  getGrossMarginValue,
+  getRevenueGrowthData,
+} from '../../../../pages/api/onboardingSec'
 import { useWindowSize } from '../../../Common/Methods'
 
 const PeformanceContent = ({ dataset }: any) => {
@@ -19,12 +22,14 @@ const PeformanceContent = ({ dataset }: any) => {
   // const companyPerformance: any = Object.values(dataset).filter(
   //   (value: any) => value?.answer_type === 'companyPerformance',
   // )
-  
+
   const revenue_growth: any = Object.values(dataset).filter(
     (value: any) => value?.answer_type === 'revenueGrowth',
   )
   const revenueValue =
-    revenue_growth.length > 0 ? Math.round(revenue_growth[0]?.answer) + '%' : '-'
+    revenue_growth.length > 0
+      ? Math.round(revenue_growth[0]?.answer) + '%'
+      : '-'
 
   const getvalueGrowth: any = Object.values(dataset).filter(
     (value: any) => value?.answer_type === 'tsrGrowth',
@@ -55,7 +60,7 @@ const PeformanceContent = ({ dataset }: any) => {
     })
       .then((res: any) => setRevGrow(res.data))
       .catch((err: any) => console.log(err))
-  }, [])
+  }, [dataset])
   useEffect(() => {
     getGrossMarginValue({
       industry: industry,
@@ -71,9 +76,7 @@ const PeformanceContent = ({ dataset }: any) => {
   const gross_growth: any = Object.values(dataset).filter(
     (value: any) => value?.answer_type === 'grossMargin',
   )
-  const profit_growth = marGrow?.Yours
-    ? Math.round(marGrow?.Yours) + '%'
-    : '-'
+  const profit_growth = marGrow?.Yours ? Math.round(marGrow?.Yours) + '%' : '-'
 
   const tabsData = [
     {
@@ -87,7 +90,6 @@ const PeformanceContent = ({ dataset }: any) => {
       description: `Your company's profit growth, compared to peers in the industry group.`,
       number: `${profit_growth}`,
       content: <Content2 chartData={marGrow} />,
-
     },
     {
       title: 'Value Growth',
@@ -115,8 +117,9 @@ const PeformanceContent = ({ dataset }: any) => {
           {tabsData.map((tab, index) => (
             <div
               key={index}
-              className={`${styles.tabContent} ${activeTab === index ? styles.active : ''
-                }`}
+              className={`${styles.tabContent} ${
+                activeTab === index ? styles.active : ''
+              }`}
             >
               {activeTab === index && <>{tab.content}</>}
             </div>

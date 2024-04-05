@@ -10,7 +10,7 @@ import Datafetch from '../../../Onboarding/DataFetching'
 import PageContent from './Pagecontent/pagecontent'
 import PageContent2 from './Pagecontent/pagecontent2'
 import PageContent3 from './Pagecontent/pagecontent3'
-import PageContent4 from './Pagecontent/tablecontent'
+import PageContent4 from './Pagecontent/tableContent1'
 // import * as Yup from 'yup'
 import BackIcon from '../../../Components/Common/BackIcon'
 import { companyCreateSearch } from '../../../pages/api/companiesLite'
@@ -148,16 +148,16 @@ const Executive = () => {
                       ? formData[currentStep] == ''
                       : currentStep == 2
                         ? formData[currentStep] == '' ||
-                          Object.values(formData[currentStep]).length != 5 ||
+                        Object.values(formData[currentStep]).length != 5 ||
+                        !Object.values(formData[currentStep]).every(
+                          (x: any) => x != '' || x.length != 0,
+                        )
+                        : currentStep == 3
+                          ? formData[currentStep] == '' ||
+                          Object.values(formData[currentStep]).length != 6 ||
                           !Object.values(formData[currentStep]).every(
                             (x: any) => x != '' || x.length != 0,
                           )
-                        : currentStep == 3
-                          ? formData[currentStep] == '' ||
-                            Object.values(formData[currentStep]).length != 6 ||
-                            !Object.values(formData[currentStep]).every(
-                              (x: any) => x != '' || x.length != 0,
-                            )
                           : false
                   }
                   className={`${styles.act_stepNext} act-btn act-btn-primary fs-16 mt-0`}

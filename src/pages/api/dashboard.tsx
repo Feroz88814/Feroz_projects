@@ -19,17 +19,6 @@ export const getDashboarddata = async () => {
     return err.response
   }
 }
-export const getSearchDashboarddata = async () => {
-  try {
-    const response = await api.get(
-      base_url_app + '/my-search/get-search-data',
-      getAuthToken(),
-    )
-    return response
-  } catch (err: any) {
-    return err.response
-  }
-}
 
 export const getConnectData = async (searchId: string) => {
   try {
@@ -152,7 +141,7 @@ export const changeCurPassword = async (params: any) => {
 //Job preference post api call
 export const jobpreferenceQuetions = async (params: any) => {
   try {
-    const response = await axios.post(
+    const response = await api.post(
       base_url_app + '/token/job-prefernce',
       params,
       getAuthToken(),
@@ -167,6 +156,43 @@ export const getPortfolioexperience = async () => {
   try {
     const response = await api.get(
       base_url_app + '/industry/portfolio-experience-data',
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
+
+export const prevCompanyDetails = async (params: any) => {
+  try {
+    const response = await api.post(
+      base_url_app + '/industry/create',
+      params,
+      getAuthToken(),
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
+
+export const getPrevCompanyDetails = async () => {
+  try {
+    const response = await api.get(
+      base_url_app + '/industry/get-industry-data',
+      getAuthToken(),
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
+
+export const deletePrevCompany = async (id: string) => {
+  try {
+    const response = await axios.delete(
+      base_url_app + '/industry/delete-industry-data/' + id,
+      getAuthToken(),
     )
     return response
   } catch (err: any) {

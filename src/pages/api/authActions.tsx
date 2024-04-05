@@ -1,5 +1,6 @@
 import axios from 'axios'
 import { base_url_app } from './base'
+import Cookies from 'js-cookie'
 
 const api = axios.create({
   baseURL: base_url_app,
@@ -42,6 +43,7 @@ api.interceptors.response.use(
         localStorage.removeItem('actu_token')
         localStorage.removeItem('userDetails')
         localStorage.removeItem('refreshToken')
+        Cookies.remove('authToken', { path: '' })
         // Handle refresh token error or redirect to login
         window.location.href = '/login'
       }

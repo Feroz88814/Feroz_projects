@@ -44,14 +44,14 @@ const PrifileIndexPage: React.FC = () => {
     const reqBody =
       selectedOption === 'Public'
         ? {
-          company_type: selectedOption,
-          ticket_symbol: values?.ticket_symbol,
-        }
+            company_type: selectedOption,
+            ticket_symbol: values?.ticket_symbol,
+          }
         : {
-          company_type: selectedOption,
-          company_name: values?.company_name,
-          website_url: values?.website_url,
-        }
+            company_type: selectedOption,
+            company_name: values?.company_name,
+            website_url: values?.website_url,
+          }
     createCompany(reqBody)
       .then((res: any) => {
         if (res.data.success) {
@@ -119,10 +119,11 @@ const PrifileIndexPage: React.FC = () => {
             >
               {profileOptions.map((option) => (
                 <label
-                  className={`${styles.act_selectionlabel} act-radiolabel ${selectedOption === option.value
-                    ? 'act-selectionlabel-checked'
-                    : ''
-                    }`}
+                  className={`${styles.act_selectionlabel} act-radiolabel ${
+                    selectedOption === option.value
+                      ? 'act-selectionlabel-checked'
+                      : ''
+                  } px-5`}
                   key={option.value}
                 >
                   <input
@@ -138,7 +139,7 @@ const PrifileIndexPage: React.FC = () => {
                 </label>
               ))}
             </div>
-            <div className="col-md-9">
+            <div className={`col-md-9 d-flex flex-column gap-5`}>
               {selectedOption === 'Public' && (
                 <div className="form-floating form-group act-bgtransparent my-3 me-xl-12 pe-xl-12">
                   <Field
@@ -206,11 +207,11 @@ const PrifileIndexPage: React.FC = () => {
                 )}
               </div>
             </div>
-            <div className={`${styles.act_stepsFooter} justify-content-end`}>
+            <div className={`${styles.act_stepsFooter} `}>
               <button
                 type="submit"
                 className={`${styles.act_stepNext} act-btn act-btn-primary fs-16 mt-0`}
-              // onClick={handleChange}
+                // onClick={handleChange}
               >
                 Continue
               </button>

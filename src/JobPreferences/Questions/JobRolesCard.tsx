@@ -71,7 +71,7 @@ const JobRolesCard: React.FC<JobRolesCardProps> = ({
   return (
     <div className="position-relative">
       {!sliderValue ? (
-        <div className="cards-container">
+        <div className={styles.roles_card}>
           <div
             className={`${
               !fromStep || fromStep2
@@ -83,9 +83,6 @@ const JobRolesCard: React.FC<JobRolesCardProps> = ({
               <p
                 className={` ${renderSelected ? styles.transition : ''}`}
                 key={index}
-                // style={{
-                //   marginLeft: selectedOptions.length ? '20px' : '0px',
-                // }}
               >
                 {option.value}
               </p>

@@ -18,35 +18,41 @@ interface DashboardLayoutProps {
 export interface NavbarCustomProps {
   authorName: string
   authorDesignation: string
+  companyName?: string
   crole: string
   profileimg?: any
 }
 
-
 const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
+  const { width } = useWindowSize()
 
-  const { width } = useWindowSize();
-
-  const desktopWidthThreshold = 768;
-  const isDesktop = width >= desktopWidthThreshold;
-
+  const desktopWidthThreshold = 768
+  const isDesktop = width >= desktopWidthThreshold
 
   const dashboardPages = [
     { icon: dashboardIcon, name: 'Dashboard', slug: 'dashboard' },
     // { icon: insightsIcon, name: 'Insights', slug: 'insights' },
-    { icon: newsIcon, name: 'News', slug: 'news', disabled: true },
-    { icon: portfolioIcon, name: 'Portfolio', slug: 'portfolio', disabled: false},
-    { icon: jobsIcon, name: 'Jobs', slug: 'jobs', disabled: true},
-    { icon: accounts, name: 'My Account', slug: 'account', disabled: true},
+    { icon: newsIcon, name: 'News', slug: 'news', disabled: false },
+    {
+      icon: portfolioIcon,
+      name: 'Portfolio',
+      slug: 'portfolio',
+      disabled: false,
+    },
+    { icon: jobsIcon, name: 'Jobs', slug: 'jobs', disabled: false },
+    { icon: accounts, name: 'My Account', slug: 'account', disabled: false },
   ]
   useRemoveBodyBorder()
   const [user, setUser] = useState<any>(null)
   const authorName =
     user?.first_name + (user?.last_name ? user?.last_name : '') || 'John Doe'
-  const authorDesignation = user?.user_type || 'Chief Executive Officer'
+  const role = user?.user_role?.match(/\((.*?)\)/)
+  const authorDesignation = user?.user_type === 'CEO' ? 'CEO' : role?.[1]
+
+  const companyName = user?.company_name
   const crole = 'dashboard'
   const profileimg = user?.user_profile
-  
+
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const userDetails: any = localStorage.getItem('userDetails')
@@ -57,6 +63,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
   const navbarCustomProps: NavbarCustomProps = {
     authorName,
     authorDesignation,
+    companyName,
     crole,
     profileimg,
   }
@@ -64,8 +71,14 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
   return (
     <div className={styles.act_dashboardwraper}>
       <NavbarCustom {...navbarCustomProps} />
-      <SideNavigation pages={isDesktop ? dashboardPages : dashboardPages.filter(page => page.slug !== 'insights') }
-        module="executive-dashboard" />
+      <SideNavigation
+        pages={
+          isDesktop
+            ? dashboardPages
+            : dashboardPages.filter((page) => page.slug !== 'insights')
+        }
+        module="executive-dashboard"
+      />
       <div className={`${styles.act_dashboard_contentpage} act-sideexpand`}>
         {children}
       </div>

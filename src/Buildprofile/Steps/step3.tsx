@@ -40,6 +40,7 @@ const Step3 = ({ handleSelectedvalues, alldata }: any) => {
             <Form.Control
               type="text"
               className="form-control fs-20"
+              style={{ borderRadius: '0px' }}
               name="name"
               id="name"
               value={name}

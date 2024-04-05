@@ -11,13 +11,13 @@ import Link from 'next/link'
 import downloadIcon from '../../../../public/images/svg/dashboard/download.svg'
 import plusIcon from '../../../../public/images/svg/dashboard/plus.svg'
 import TabsDasboard from './Tabsdasboard'
-import dotIcon from "../../../../public/images/svg/dashboard/dots-icon.svg"
-
+import dotIcon from '../../../../public/images/svg/dashboard/dots-icon.svg'
 
 const Dashboard = () => {
   const [dashData, setDashdata] = useState()
   const [name, setName] = useState()
-  
+  const [getId, setId] = useState<any>()
+  const [loading, setLoading] = useState(false)
 
   useEffect(() => {
     getDashboarddata()
@@ -31,56 +31,72 @@ const Dashboard = () => {
     }
   }, [])
 
-  const { width } = useWindowSize();
+  const { width } = useWindowSize()
 
-  const desktopWidthThreshold = 768;
-  const isDesktop = width >= desktopWidthThreshold;
+  const desktopWidthThreshold = 768
+  const isDesktop = width >= desktopWidthThreshold
 
-  const download = async() => {
-    window.print()
+  const download = () => {
+    setId('See Allid')
+    setLoading(true)
   }
 
   return (
     <div>
       <DashboardLayout>
         {/* main head */}
-        <div className={`${styles['act-dashboard-head']} py-2 py-md-2 mt-3 mt-md-3`}>
-          {name && 
-            <HeadingComponent title={`${name}'s Dashboard`} />
-          }
-          {isDesktop ? ( <div className="act-btnContainer">
-            <div
-              className="act-btn act-border act-border-gray act-flexVr d-flex gap-2"
-              // href={'/executive-dashboard/dashboard#download'}
-              // target='_blank'
-              // title='document'
-              onClick={download}
-            >
-              <span>Download</span>
-              <Image src={downloadIcon} alt="download icon" />
+        <div
+          className={`${styles['act-dashboard-head']} py-2 py-md-2 mt-3 mt-md-3`}
+        >
+          {name && <HeadingComponent title={`${name}'s Dashboard`} />}
+          {isDesktop ? (
+            <div className="act-btnContainer">
+              <div
+                className="act-btn act-border act-border-gray act-flexVr d-flex gap-2"
+                onClick={download}
+              >
+                <span>Download</span>
+                {loading ? (
+                  <span className="spinner-border spinner-border-sm" />
+                ) : (
+                  <Image src={downloadIcon} alt="download icon" />
+                )}
+              </div>
+              <Link
+                className="act-btn act-border act-border-gray act-flexVr d-flex gap-2"
+                href={'/onboarding'}
+              >
+                <span>Update My Profile </span>
+                <Image src={plusIcon} alt="download icon" />
+              </Link>
             </div>
-            <Link
-              className="act-btn act-border act-border-gray act-flexVr d-flex gap-2"
-              href={'/onboarding'}
-            >
-              <span>Update My Profile </span>
-              <Image src={plusIcon} alt="download icon" />
-            </Link>
-          </div>)  : (
-              <Dropdown className='act-mob-dropdown' align={{ lg: 'start' }}>
-                <Dropdown.Toggle className='act-dropdow-overide' id="dropdown-basic">
-                  <Image src={dotIcon} alt="dot menu" />
-                </Dropdown.Toggle>
-          
-                <Dropdown.Menu>
-                  <Dropdown.Item href="#/action-1" onClick={download}>Download</Dropdown.Item>
-                  <Dropdown.Item href="#/action-2">Update My Profile</Dropdown.Item>
-                </Dropdown.Menu>
+          ) : (
+            <Dropdown className="act-mob-dropdown" align={{ lg: 'start' }}>
+              <Dropdown.Toggle
+                className="act-dropdow-overide"
+                id="dropdown-basic"
+              >
+                <Image src={dotIcon} alt="dot menu" />
+              </Dropdown.Toggle>
+
+              <Dropdown.Menu>
+                <Dropdown.Item href="#/action-1" onClick={download}>
+                  Download
+                </Dropdown.Item>
+                <Dropdown.Item href="#/action-2">
+                  Update My Profile
+                </Dropdown.Item>
+              </Dropdown.Menu>
             </Dropdown>
           )}
-          
         </div>
-        {dashData && <TabsDasboard data={dashData} />}
+        {dashData && (
+          <TabsDasboard
+            data={dashData}
+            activeTabs={getId}
+            setLoading={setLoading}
+          />
+        )}
       </DashboardLayout>
     </div>
   )

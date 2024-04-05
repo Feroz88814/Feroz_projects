@@ -9,7 +9,7 @@ import {
   //getEmpsalaryRatio,
   getProfitRatio,
 } from '../../../../pages/api/dashboard'
-import { calculatePercentages } from '../../../Common/Methods'
+//import { calculatePercentages } from '../../../Common/Methods'
 
 const SalaryContent = ({ dashData }: any) => {
   const [salaryReve, setSalaryReve] = useState([])
@@ -37,13 +37,13 @@ const SalaryContent = ({ dashData }: any) => {
           value?.answer_type === 'cLRevenue' ||
           value?.answer_type === 'Crevenue',
       )
-    const revenueVal = getRevenue.slice(-1)?.[0]?.answer
+    const revenueVal = getRevenue?.[0]?.answer
     const revenue = typeof revenueVal === 'object' ? revenueVal[0] : revenueVal
 
     const getGrossProfit: any = Object.values(dashData).filter(
       (value: any) => value?.answer_type === 'grossMargin',
     )
-    const grossProfitval = getGrossProfit.slice(-1)?.[0]?.answer
+    const grossProfitval = getGrossProfit?.[0]?.answer
     const grossProfit =
       typeof grossProfitval === 'object' ? grossProfitval[0] : grossProfitval
     //console.log(grossProfit, 'grossProfitgrossProfit')
@@ -63,22 +63,26 @@ const SalaryContent = ({ dashData }: any) => {
         getArrayValues.includes(data[key].answer_type)
       ) {
         getValues[data[key].answer_type] = data[key].answer
-        if (data[key].answer !== 'targetBonus') {
-          total = total + Number(data[key].answer)
-        }
+        //if (data[key].answer !== 'targetBonus') {
+        total = total + Number(data[key].answer)
+        //}
       }
     }
-    const annualBonus = calculatePercentages(
-      getValues?.annualbasesalary,
-      getValues?.targetBonus,
-    )
-    const totalComp = Math.round(total + Number(annualBonus))
 
+    const sumof =
+      (getValues?.annualbasesalary ? getValues?.annualbasesalary : 0) +
+      (getValues?.annualvalueofstock ? getValues?.annualvalueofstock : 0) +
+      (getValues?.targetBonus ? getValues?.targetBonus : 0) +
+      (getValues?.valueofstockoptions ? getValues?.valueofstockoptions : 0)
+    const totalComp = Math.round(sumof)
     const getrole: any = Object.values(dashData).filter(
       (value: any) =>
         value?.answer_type === 'cRole' || value?.answer_type === 'myManager',
     )
-    const mystring = getrole?.[0]?.answer
+    const mystring =
+      typeof getrole?.[0]?.answer === 'string'
+        ? getrole?.[0]?.answer
+        : getrole?.[0]?.answer?.[0]
     const getTitle = mystring?.match(/\((.*?)\)/)
 
     const loggedInuser: any = getLoggedInUser()
@@ -133,7 +137,7 @@ const SalaryContent = ({ dashData }: any) => {
     {
       title: 'Employee/Salary',
       number: 8.2,
-      value: '',
+      value: 0,
       containerId: 'chartdiv2',
       highlight: '',
     },

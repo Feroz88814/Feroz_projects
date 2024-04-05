@@ -3,6 +3,8 @@ import Leftvideo from '../../../Onboarding/Common/leftVideo'
 import styles from '../../../Onboarding/Common/Onboarding.module.scss'
 import StepComponent from '../../../Onboarding/Common/StepComponent'
 import Link from 'next/link'
+import Image from 'next/image'
+import Brandlogo from '../../../../public/images/svg/mobile-logo.svg'
 //import { useRouter } from 'next/router'
 import { useRemoveBodyBorder } from '../../../Components/Common/Methods'
 import { getUserType } from '../../api/onboarding'
@@ -24,6 +26,11 @@ const AllSet = () => {
   return (
     <div className={`${styles.act_gridsplit}`}>
       <Leftvideo />
+
+      {/* only mobile */}
+      <div className={`${styles.act_mobileLogo} act-mob-logabs`}>
+          <Image src={Brandlogo} alt="brand logo" />
+        </div>
       <div
         className={`${styles.act_onboardContent} onboardContentbetween h-100`}
       >
