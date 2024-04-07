@@ -31,16 +31,27 @@
   border-top-left-radius: 10px;
   display: flex;
   gap: rem(40px);
-  background: #8080801a;
+  // background: #8080801a;
+  background: linear-gradient(
+    90deg,
+    rgba(41, 104, 228, 0.08) 0.17%,
+    rgba(215, 74, 254, 0.08) 100.17%
+  );
 }
 .act_heading_btns {
   right: 45px;
 }
 
 .act_recCard_title {
-  font-family: Epilogue;
+  // font-family: Epilogue;
   font-size: 16px;
   font-weight: 400;
   letter-spacing: -1px;
   color: rgba(78, 78, 84, 1);
+}
+.offer_heading {
+  background: rgba(239, 255, 235, 1);
+}
+.__offer_text {
+  color: rgba(15, 112, 15, 1);
 }

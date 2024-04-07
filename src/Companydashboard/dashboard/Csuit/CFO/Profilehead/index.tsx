@@ -73,7 +73,8 @@ const ProfileHead = ({ title, subTitle, email, showButtons = true }: any) => {
           <div>
             <h1 className={`${styles.act_recCard__head} fw-semibold mb-1`}>
               {title}
-              <div className="float-end mx-3 bg-body-secondary px-3">
+
+              <div className={`${styles.offer_heading} float-end mx-3 px-3`}>
                 {tabkey === 'Selected' && (
                   <>
                     <Image
@@ -81,7 +82,8 @@ const ProfileHead = ({ title, subTitle, email, showButtons = true }: any) => {
                       alt="download icon"
                       className="mt-1"
                     />
-                    <span className="fs-12 mx-1 text-success">
+
+                    <span className={`${styles.__offer_text} fs-12 mx-1`}>
                       {showButtons ? 'Offer Accepted' : 'Selected'}
                     </span>
                   </>

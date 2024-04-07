@@ -1,14 +1,21 @@
 import React, { useState, useEffect } from 'react'
-// import DashboardLayout from '../../Companydashboard'
 import HeadingComponent from '../../Companydashboard/Common/Title'
 import styles from '../../Companydashboard/dashboard/dashboard.module.scss'
 import ProgressBar from '../../Companydashboard/Common/ProgressBar'
 import { useRouter } from 'next/router'
 import BackIcon from '../../Components/Common/BackIcon'
 import TermsModal from '../../Companydashboard/Common/Termsmodal'
-import SpecificTermsImage from '../../../public/images/dashboard/terms_img.png'
+// import SpecificTermsImage from '../../../public/images/dashboard/terms_img.png'
 import USAMapChart from '../../Components/Common/MapChart'
 import dynamic from 'next/dynamic'
+import { Col } from 'react-bootstrap'
+
+const DashboardLayout = dynamic(
+  () => {
+    return import('../../Companydashboard')
+  },
+  { ssr: false },
+)
 
 interface OnboardingOption {
   id: any
@@ -20,12 +27,7 @@ const onboardingOptions: OnboardingOption[] = [
   { id: 1, value: 'CSuiteLeader', label: 'C-Suite Leaders' },
   { id: 2, value: 'CLevelSuccessor', label: 'C-Level Successor' },
 ]
-const DashboardLayout = dynamic(
-  () => {
-    return import('../../Companydashboard')
-  },
-  { ssr: false },
-)
+
 const Executive = () => {
   const router = useRouter()
   const [selectedOption, setSelectedOption] = useState<string | null>('')
@@ -60,7 +62,12 @@ const Executive = () => {
   const handleRadioChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSelectedOption(event.target.value)
   }
-
+  const headingContent = (
+    <>
+      <p>Searching with Actualized is the modern way.</p>
+      <h2>Fast, Secure, Easy, and Cost-Effective</h2>
+    </>
+  )
   const specificContent = (
     <ol className={`${styles['custom-list']} fw-medium`}>
       <li className="mb-3">
@@ -84,7 +91,6 @@ const Executive = () => {
   return (
     <div>
       <DashboardLayout>
-        {/* main head */}
         <div className={styles['act-dashboard-head']} onClick={handlePrevStep}>
           <div className={styles.act_backBtn}>
             <BackIcon />
@@ -98,48 +104,52 @@ const Executive = () => {
         </div>
 
         <div
-          className={`${styles['squareBoxesContainer']} d-flex justify-content-around gap-3 p-4`}
+          className={` ${styles['squareBoxesContainer']} d-flex justify-content-around gap-3  p-4`}
         >
-          <div className={`${styles['squareBox']}  border`}>
-            <ProgressBar
-              currentStep={1}
-              stepLabels={stepLabels}
-              textAlign={true}
-            />
-            <div className={`${styles.act_radiogroup} `}>
-              {onboardingOptions.map((option) => (
-                <label
-                  className={`${styles.act_selectionlabel} act-radiolabel ${
-                    selectedOption === option.value
-                      ? 'act-selectionlabel-checked'
-                      : ''
-                  }`}
-                  key={option.value}
-                >
-                  <input
-                    type="radio"
-                    name="onboardingOption"
-                    id={option.id}
-                    value={option.value}
-                    defaultChecked={selectedOption === option.value}
-                    checked={selectedOption === option.value}
-                    onChange={() => handleOptionClick(option.value)}
-                  />
-                  {option.label}
-                </label>
-              ))}
+          <Col xs={12} md={5}>
+            <div className={`${styles['squareBox']} border h-100`}>
+              <ProgressBar
+                currentStep={1}
+                stepLabels={stepLabels}
+                textAlign={true}
+              />
+              <div className={`${styles.act_radiogroup} p-2`}>
+                {onboardingOptions.map((option) => (
+                  <label
+                    className={`${styles.act_selectionlabel} act-radiolabel ${
+                      selectedOption === option.value
+                        ? 'act-selectionlabel-checked'
+                        : ''
+                    }`}
+                    key={option.value}
+                  >
+                    <input
+                      type="radio"
+                      name="onboardingOption"
+                      id={option.id}
+                      value={option.value}
+                      defaultChecked={selectedOption === option.value}
+                      checked={selectedOption === option.value}
+                      onChange={() => handleOptionClick(option.value)}
+                    />
+                    {option.label}
+                  </label>
+                ))}
+              </div>
             </div>
-          </div>
-          <div className={`${styles['squareBox']} w-100 border`}>
-            <div className={styles.act_company_map}>
-              <USAMapChart />
+          </Col>
+          <Col xs={12} md={7} className="mt-3 mt-md-0">
+            <div className={`${styles['squareBox']} border`}>
+              <div className={styles.act_company_map}>
+                <USAMapChart />
+              </div>
             </div>
-          </div>
+          </Col>
         </div>
         {showTermsModal && (
           <TermsModal
             show={showTermsModal}
-            headingContent={SpecificTermsImage}
+            headingContent={headingContent}
             content={specificContent}
             buttonText="Accept & Start Search"
             onClose={() => setShowTermsModal(false)}

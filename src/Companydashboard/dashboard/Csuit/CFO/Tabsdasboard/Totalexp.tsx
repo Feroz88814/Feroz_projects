@@ -1,10 +1,14 @@
 import React, { useEffect, useState } from 'react'
-import HeadingComponent from '../../../../Common/Title'
+// import HeadingComponent from '../../../../Common/Title'
 import styles from '../../../../../Components/DashboardLayout/Portfolio/portfolio.module.scss'
 import dynamic from 'next/dynamic'
-const ProgressBarComponent = dynamic(() => import('../../../../../Components/DashboardLayout/Portfolio/Svg/halfPie'), {
-  ssr: false,
-})
+const ProgressBarComponent = dynamic(
+  () =>
+    import('../../../../../Components/DashboardLayout/Portfolio/Svg/halfPie'),
+  {
+    ssr: false,
+  },
+)
 
 const TotalExperience = ({ companiesData12 }: any) => {
   const [numColumns, setNumColumns] = useState(4) // Initially 2 columns
@@ -32,7 +36,6 @@ const TotalExperience = ({ companiesData12 }: any) => {
     }
   }, [companiesData12])
 
-
   const paths = [
     { color: '#14336E', value: 1 },
     { color: '#1B489E', value: 3 },
@@ -46,13 +49,19 @@ const TotalExperience = ({ companiesData12 }: any) => {
 
   return (
     <div className="act-border-rec">
-      <HeadingComponent
+      {/* <HeadingComponent
         title="Total Experience as a Chief Financial Officer"
         subTitle={true}
-      />
-      <div>
-        <b>{totalExperience} Yrs</b>
+      /> */}
+      <div className="d-flex justify-content-between">
+        <h2>
+          Total Experience as a <br /> Chief Financial Officer
+        </h2>
+        <div>
+          <b className="fs-2 text-primary fw-bold">{totalExperience} Yrs</b>
+        </div>
       </div>
+
       <div className="m-4">
         <ProgressBarComponent paths={paths} totalExperience={totalExperience} />
 
@@ -72,7 +81,7 @@ const TotalExperience = ({ companiesData12 }: any) => {
               >
                 {company?.name} - {company?.experience} years
               </span>
-              <span className="fs-12">{company?.companyType}</span> 
+              <span className="fs-12">{company?.companyType}</span>
               <span className="fs-12">{company?.location}</span>
             </li>
           ))}

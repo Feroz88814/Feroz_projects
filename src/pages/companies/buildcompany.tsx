@@ -2,7 +2,8 @@ import React, { useEffect } from 'react'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import Leftvideo from '../../Onboarding/Common/leftVideo'
 import Link from 'next/link'
-
+import Image from 'next/image'
+import Brandlogo from '../../../public/images/svg/mobile-logo.svg'
 const BuildCompany = () => {
   useEffect(() => {
     const body = document.body
@@ -21,6 +22,9 @@ const BuildCompany = () => {
         <div>
           <>
             <div>
+              <div className={styles.act_mobileLogo}>
+                <Image src={Brandlogo} alt="brand logo" />
+              </div>
               <h1
                 className={`${styles.build_heading}  fs-26 fw-semibold act-textgradient--slide d-inline-block `}
               >

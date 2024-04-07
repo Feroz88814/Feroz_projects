@@ -18,7 +18,7 @@ const Dashboard = () => {
   const handleShow = () => setShow(true)
   const handleClose = () => setShow(false)
   const router = useRouter()
-  const [showFilterModal, setShowFilterModal] = useState(false)
+  // const [showFilterModal, setShowFilterModal] = useState(false)
   const [activeKey, setActiveKey] = useState<string>('')
   const [radioOptions, setRadioOptions] = useState<
     { id: number; value: number; label: string }[]
@@ -55,7 +55,7 @@ const Dashboard = () => {
     setShowCloseSearchModal(true)
   }
   const [selectedRadioOption, setSelectedRadioOption] = useState<string>('')
-
+  const [isFilterModalOpen, setIsFilterModalOpen] = useState(false)
   const handleCloseSearch = (selectedOption: string) => {
     setSelectedRadioOption(selectedOption)
     setShowCloseSearchModal(false)
@@ -65,8 +65,8 @@ const Dashboard = () => {
   const handleRadioChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSelectedRadioOption(event.target.id)
   }
-  const toggleFilterModal = () => {
-    setShowFilterModal((prevState) => !prevState)
+  const handleCloseFilterModal = () => {
+    setIsFilterModalOpen(false)
   }
   const { croles } = router.query
   let Role = ''
@@ -77,6 +77,7 @@ const Dashboard = () => {
   } else {
     Role = 'Chief Executive Officer'
   }
+
   return (
     <div>
       <DashboardLayout>
@@ -103,12 +104,15 @@ const Dashboard = () => {
                   : 'act-btn act-border act-border-gray'
               }
               href={`/companieslite/officers/${croles}`}
-              onClick={toggleFilterModal}
+              onClick={() => setIsFilterModalOpen(true)}
             >
               <Image src={filterIcon} alt="download icon" />
               <span>Filter</span>
             </Link>
-            <FilterModal isOpen={showFilterModal} />
+            <FilterModal
+              isOpen={isFilterModalOpen}
+              onClose={handleCloseFilterModal}
+            />
             {!isCloseSearchVisible && (
               <Link
                 className="act-btn act-border act-border-gray"

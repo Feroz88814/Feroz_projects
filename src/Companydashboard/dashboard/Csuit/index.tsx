@@ -11,6 +11,7 @@ import PageContent from './Pagecontent/pagecontent'
 import PageContent2 from './Pagecontent/pagecontent2'
 import PageContent3 from './Pagecontent/pagecontent3'
 import PageContent4 from './Pagecontent/tableContent1'
+import { Col } from 'react-bootstrap'
 // import * as Yup from 'yup'
 import BackIcon from '../../../Components/Common/BackIcon'
 import { companyCreateSearch } from '../../../pages/api/companiesLite'
@@ -103,75 +104,80 @@ const Executive = () => {
         {currentStep === 4 && <PageContent4 />}
         {currentStep !== 4 && (
           <div className={` d-flex justify-content-around gap-3 p-4`}>
-            <div className={`${styles['squareBox']} border`}>
-              <ProgressBar
-                currentStep={currentStep}
-                stepLabels={stepLabels}
-                textAlign={true}
-              />
-              {currentStep === 1 && (
-                <PageContent
-                  data={data[0]}
-                  selected={formData[currentStep]}
-                  handleChange={handleFormData}
+            <Col xs={12} md={5}>
+              <div className={`${styles['squareBox']} border h-100`}>
+                <ProgressBar
+                  currentStep={currentStep}
+                  stepLabels={stepLabels}
+                  textAlign={true}
                 />
-              )}
-              {currentStep === 2 && (
-                <PageContent2
-                  data2={data[1]}
-                  selected={formData[currentStep]}
-                  handleChange={handleFormData}
-                />
-              )}
-              {currentStep === 3 && (
-                <PageContent3
-                  data2={data[1]}
-                  selected={formData[currentStep]}
-                  handleChange={handleFormData}
-                />
-              )}
-
-              <div className={`${styles.act_stepsBtn} gap-3`}>
-                {currentStep !== 1 && (
-                  <button
-                    className={`act-btn act-border-pri-info d-flex gap-2 `}
-                    onClick={handlePrevStep}
-                  >
-                    Back
-                  </button>
+                {currentStep === 1 && (
+                  <PageContent
+                    data={data[0]}
+                    selected={formData[currentStep]}
+                    handleChange={handleFormData}
+                  />
+                )}
+                {currentStep === 2 && (
+                  <PageContent2
+                    data2={data[1]}
+                    selected={formData[currentStep]}
+                    handleChange={handleFormData}
+                  />
+                )}
+                {currentStep === 3 && (
+                  <PageContent3
+                    data2={data[1]}
+                    selected={formData[currentStep]}
+                    handleChange={handleFormData}
+                  />
                 )}
 
-                <button
-                  type="submit"
-                  disabled={
-                    currentStep == 1
-                      ? formData[currentStep] == ''
-                      : currentStep == 2
-                        ? formData[currentStep] == '' ||
-                        Object.values(formData[currentStep]).length != 5 ||
-                        !Object.values(formData[currentStep]).every(
-                          (x: any) => x != '' || x.length != 0,
-                        )
-                        : currentStep == 3
+                <div className={`${styles.act_stepsBtn} gap-3`}>
+                  {currentStep !== 1 && (
+                    <button
+                      className={`act-btn act-border-pri-info d-flex gap-2 `}
+                      onClick={handlePrevStep}
+                    >
+                      Back
+                    </button>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={
+                      currentStep == 1
+                        ? formData[currentStep] == ''
+                        : currentStep == 2
                           ? formData[currentStep] == '' ||
-                          Object.values(formData[currentStep]).length != 6 ||
-                          !Object.values(formData[currentStep]).every(
-                            (x: any) => x != '' || x.length != 0,
-                          )
-                          : false
-                  }
-                  className={`${styles.act_stepNext} act-btn act-btn-primary fs-16 mt-0`}
-                  onClick={handleNextStep}
-                >
-                  Save & Next
-                </button>
+                            Object.values(formData[currentStep]).length != 5 ||
+                            !Object.values(formData[currentStep]).every(
+                              (x: any) => x != '' || x.length != 0,
+                            )
+                          : currentStep == 3
+                            ? formData[currentStep] == '' ||
+                              Object.values(formData[currentStep]).length !=
+                                6 ||
+                              !Object.values(formData[currentStep]).every(
+                                (x: any) => x != '' || x.length != 0,
+                              )
+                            : false
+                    }
+                    className={`${styles.act_stepNext} act-btn act-btn-primary fs-16 mt-0`}
+                    onClick={handleNextStep}
+                  >
+                    Save & Next
+                  </button>
+                </div>
               </div>
-            </div>
-            <div className={`${styles['squareBox']} w-100 border`}>
-              <div className={styles.act_company_map}>
-                <USAMapChart />
+            </Col>
+            <Col xs={12} md={7} className="mt-3 mt-md-0">
+              <div className={`${styles['squareBox']} w-100 border`}>
+                <div className={styles.act_company_map}>
+                  <USAMapChart />
+                </div>
               </div>
-            </div>
+            </Col>
           </div>
         )}
       </DashboardLayout>

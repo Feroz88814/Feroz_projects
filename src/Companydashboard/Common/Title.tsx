@@ -1,5 +1,5 @@
 import React from 'react'
-
+import styles from '../../Companydashboard/dashboard/dashboard.module.scss'
 const HeadingComponent = ({ title, subTitle, crole }: any) => {
   // const lines = title.split('\n')
   return (
@@ -13,12 +13,7 @@ const HeadingComponent = ({ title, subTitle, crole }: any) => {
         <div className="d-flex">
           <h1 className="act-dashboard-heading fw-semibold">{title}</h1>
           {crole && (
-            <h6
-              className="fs-16  mx-4 bg-success-subtle p-2 text-primary-emphasis"
-              style={{ borderRadius: '10px' }}
-            >
-              {crole}
-            </h6>
+            <h6 className={`${styles.__role_title} fs-16  mx-4 `}>{crole}</h6>
           )}
         </div>
       )}

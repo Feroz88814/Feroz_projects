@@ -23,6 +23,7 @@ import VerifyOTP from '../commonpages/verifyotp'
 import VerifyEmail from '../commonpages/verifyemail'
 import AllSet from '../../Buildprofile/commonpages/allset'
 import BackIcon from '../../Components/Common/BackIcon'
+import { useWindowSize } from '../../Components/Common/Methods'
 import {
   createCompany,
   updateCompany,
@@ -95,7 +96,11 @@ const PrivatePage = () => {
     router.push('/companieslite/portfolio')
   }
   const { data, postdata } = Datafetch('private')
-  const skipback = [3, 6, 5, 14]
+  const skipback = [14]
+
+  const { width } = useWindowSize()
+  const desktopWidthThreshold = 768
+  const isDesktop = width >= desktopWidthThreshold
   return (
     <div
       className={`${styles.act_onboardContent} ${styles.act_onboardContent__steps} position-relative`}
@@ -109,7 +114,13 @@ const PrivatePage = () => {
       )}
 
       {/* steps */}
-      <div className={`${styles.act_stepscontainer}`}>
+      <div
+        className={
+          (!isDesktop && currentStep === 3) || currentStep === 5
+            ? 'mt-4'
+            : `${styles.act_stepscontainer}`
+        }
+      >
         {!skipback.includes(currentStep) ? (
           // <div className={styles.act_backBtn} onClick={handlePrevStep}>
           //   <BackIcon />
@@ -221,7 +232,7 @@ const PrivatePage = () => {
               Go to Portfolio
             </button>
           ) : (
-            <div className="d-flex gap-5">
+            <div className="d-flex gap-3">
               <button
                 className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
                 onClick={handleNextStep}
@@ -231,7 +242,7 @@ const PrivatePage = () => {
               </button>
               {currentStep === 9 && (
                 <button
-                  className={`${styles.act_stepNext} act-btn act-border-pri-info d-flex gap-2`}
+                  className={`${styles.act_stepNext} act-btn act-border-pri-info gap-2`}
                   onClick={() => setCurrentStep(currentStep + 1)}
                 >
                   Skip

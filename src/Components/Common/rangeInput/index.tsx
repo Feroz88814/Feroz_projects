@@ -47,7 +47,7 @@ const RangeSlider: React.FC<RangeSliderProps> = ({
     router.asPath === '/onboarding/CEO/value-of-stock-options' ? true : false
 
   function dynamicFormatter(v: number) {
-    console.log('check', v)
+    console.log('check50', v)
     if (isValueStockOptions) {
       return unit === '$'
         ? ` ${unit} ${formatNumber(v)}`

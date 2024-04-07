@@ -8,9 +8,11 @@ const Step7 = ({ data, handleSelectedvalues }: any) => {
     max: (data?.onboardingOption[0].max as number) * 1000000,
   }
   const selectedRange = rcsliderOptions
+  console.log('--11--', data)
   const [sliderValue, setSliderValue] = useState<any>()
 
   const handleSliderChange = (value: any) => {
+    console.log('--15--', value)
     setSliderValue(value)
   }
   useEffect(() => {

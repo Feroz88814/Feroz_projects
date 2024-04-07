@@ -3,8 +3,7 @@
 import { ErrorMessage, Field, Form, Formik } from 'formik'
 import { useRemoveBodyBorder } from '../../Components/Common/Methods'
 import * as Yup from 'yup'
-import styles from '../../Onboarding/Common/StepComponent/StepsComponent.module.scss'
-import styles1 from '../../Onboarding/Common/Onboarding.module.scss'
+import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import Link from 'next/link'
 import { createCompany } from '../../pages/api/companiesOnboarding'
 const Commonpage = (props: any) => {
@@ -41,9 +40,9 @@ const Commonpage = (props: any) => {
       >
         {() => (
           <Form className="contact_form mt-0 onboardbodyContent ">
-            <div>
+            <div className={styles.act_stepsContent}>
               <h1
-                className={`${styles.act_stepsContent_heading} fw-semibold fs-32`}
+                className={`${styles.act_stepsContent_heading}  fw-semibold fs-32`}
               >
                 {data?.onboardingOption[0]?.onboading_dropdown[0]?.items ||
                   'Loading...'}
@@ -68,9 +67,7 @@ const Commonpage = (props: any) => {
                 />
               </div>
 
-              <h1
-                className={`${styles.act_stepsContent_heading} fw-semibold fs-32 mt-4`}
-              >
+              <h1 className={` fw-semibold fs-32 mt-4`}>
                 {data?.onboardingOption[0]?.onboading_dropdown[1]?.items ||
                   'Loading...'}
               </h1>
@@ -94,10 +91,10 @@ const Commonpage = (props: any) => {
               </div>
             </div>
 
-            <div className={`${styles1.act_stepsFooter} `}>
+            <div className={`${styles.act_stepsFooter} `}>
               <button
                 type="submit"
-                className={`${styles1.act_stepNext} act-btn act-btn-primary fs-16 mt-0`}
+                className={`${styles.act_stepNext} act-btn act-btn-primary fs-16 mt-0`}
               >
                 Continue
               </button>

@@ -92,13 +92,8 @@ const TermsModal: React.FC<TermsModalProps> = ({
           ))}
         </div>
       ) : (
-        <div>
-          <Image
-            src={headingContent}
-            alt="Header Image"
-            width={690}
-            height={211}
-          />
+        <div className={`${styles['terms-heading']} text-center`}>
+          {headingContent}
         </div>
       )}
 

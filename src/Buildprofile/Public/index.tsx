@@ -119,7 +119,7 @@ const PublicPage = () => {
       {/* steps */}
       <div
         className={
-          !isDesktop && currentStep === 4
+          (!isDesktop && currentStep === 4) || currentStep === 6
             ? 'mt-4'
             : `${styles.act_stepscontainer}`
         }

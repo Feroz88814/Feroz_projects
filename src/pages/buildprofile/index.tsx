@@ -139,7 +139,7 @@ const PrifileIndexPage: React.FC = () => {
                 </label>
               ))}
             </div>
-            <div className={`col-md-9 d-flex flex-column gap-5`}>
+            <div className={`col-md-9 d-flex flex-column `}>
               {selectedOption === 'Public' && (
                 <div className="form-floating form-group act-bgtransparent my-3 me-xl-12 pe-xl-12">
                   <Field
