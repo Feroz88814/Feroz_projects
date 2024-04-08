@@ -22,7 +22,7 @@
     display: grid;
     gap: rem(35px);
     @include respond(mobile) {
-        margin-top: 2rem;
+        // margin-top: 2rem;
         h3 {
             font-size: rem(20px);
             line-height: rem(28px);

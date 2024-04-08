@@ -57,7 +57,7 @@ export const CompanyCards = (props: any) => {
         >
           Company Details
         </h4>
-        <div className={`d-flex mt-4 justify-content-between`}>
+        <div className={`d-md-flex mt-4 justify-content-between`}>
           {companyData.map((item, index) => (
             <div key={index} className={styles.companyDetail}>
               <div className={`d-flex gap-3`}>

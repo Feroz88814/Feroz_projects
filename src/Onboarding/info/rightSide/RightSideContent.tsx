@@ -435,6 +435,12 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
               </div>
             )}
 
+            {currentStep > 0 && currentStep !== 32 && currentStep !== 31 && (
+              <div className="d-flex justify-content-end align-items-center">
+                <UserProfile />
+              </div>
+            )}
+
             <Step stepNumber={1} currentStep={currentStep}>
               <ScreenWithBarGraph
                 data={data[0]}

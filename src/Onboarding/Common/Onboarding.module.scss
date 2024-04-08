@@ -62,7 +62,7 @@
 
 .act_onboardContent {
   padding-block: rem(20px);
-  padding-inline: rem(20px);
+  padding-inline: rem(15px);
 
   @include respond(mobile) {
     padding-bottom: 0;
@@ -188,7 +188,7 @@
   // display: grid;
   display: flex;
   flex-direction: column;
-  gap: rem(42px);
+  gap: rem(32px);
   width: 100%;
   // height: 100%;
 
@@ -532,12 +532,13 @@
 
 .act-eligble-container {
   @include respond(mobile) {
-    height: 60vh;
+    height: 70vh;
     display: flex;
     align-items: center;
     text-align: center;
     width: 100%;
     justify-content: center;
+    padding-top: 35%;
   }
 }
 
@@ -551,4 +552,17 @@
   @include respond(mobile) {
     width: 100% !important;
   }
+}
+
+.act-success-container {
+  @include respond(mobile) {
+    position: absolute;
+    top: -30px;
+    left: 0;
+    right: 0;
+  }
+}
+
+.hello {
+  display: none !important;
 }

@@ -1,5 +1,14 @@
+@import '../styles/0-base/functions';
+
 .act_dashboard_contentpage {
   transition: all 0.25s ease-in-out;
-  margin-left: var(--leftbar-width-sm);
-  padding-block: 1rem;
+
+  // padding-block: 1rem;
+  @include respond(mobile) {
+    padding-bottom: 6rem;
+  }
+
+  @include respond(small) {
+    margin-left: var(--leftbar-width-sm);
+  }
 }

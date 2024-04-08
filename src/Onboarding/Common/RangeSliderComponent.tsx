@@ -36,7 +36,7 @@ const RangeSliderComponent = (props: props) => {
         marksValue={marks}
       />
       {!marks && (
-        <div className="d-flex justify-content-between mt-1">
+       <div className="d-flex justify-content-between mt-1">
           {unit_for_min && unit_for_max === '$' ? (
             <>
               <span>
@@ -56,14 +56,19 @@ const RangeSliderComponent = (props: props) => {
               </span>
             </>
           )}
+
         </div>
       )}
-      <p
-        className="fs-14 mt-4"
-        style={{ fontStyle: 'italic', color: 'rgba(50, 50, 50, 0.75)' }}
-      >
-        Slide to change {unit_for_min}
-      </p>
+      
+      {!marks ? (
+  <p className="fs-14 mt-4" style={{ fontStyle: 'italic', color: 'rgba(50, 50, 50, 0.75)' }}>
+    Slide to change {unit_for_min}
+  </p>
+) : (
+  <p className="fs-14 mt-5" style={{ fontStyle: 'italic', color: 'rgba(50, 50, 50, 0.75)' }}>
+    Another set to load when marks is false
+  </p>
+)}
     </div>
   )
 }
