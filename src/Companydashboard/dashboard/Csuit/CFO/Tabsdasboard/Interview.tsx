@@ -15,17 +15,17 @@ const tabsData = [
   {
     title: 'James Chapman',
     description: 'CFO at Medi Tech',
-    imageUrl: James,
+    user_profile: James,
   },
   {
     title: 'Ana Alvarez',
     description: 'CFO at Atlantic Skills',
-    imageUrl: Ana,
+    user_profile: Ana,
   },
   {
     title: 'Noah Williams',
     description: 'CFO at Alien Tech',
-    imageUrl: Noah,
+    user_profile: Noah,
   },
 ]
 

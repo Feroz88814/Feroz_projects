@@ -35,7 +35,7 @@ const tabsData = [
   {
     title: 'Oliver Olivera',
     description: 'CFO at Pro Tech',
-    imageUrl: Oliver,
+    user_profile: Oliver,
   },
 ]
 

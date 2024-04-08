@@ -7,11 +7,29 @@ import { useRemoveBodyBorder } from '../../../../Components/Common/Methods'
 
 const RolesPage = () => {
   const router = useRouter()
-  const { croles } = router.query
+  const { croles, userData } = router.query
   console.log(croles)
   //removing border
-  useRemoveBodyBorder()
+  let userDataObj: any = null;
 
+  React.useEffect(() => {
+    if (userData) {
+      try {
+        const userDataString = Array.isArray(userData) ? userData.join(',') : userData.toString();
+        userDataObj = JSON.parse(userDataString);
+        localStorage.setItem('userDataObj', JSON.stringify(userDataObj));
+      } catch (error) {
+        console.error("Error parsing userData:", error);
+      }
+    } else {
+      const storedUserDataObj = localStorage.getItem('userDataObj');
+      if (storedUserDataObj) {
+        userDataObj = JSON.parse(storedUserDataObj);
+      }
+    }
+  }, [userData]);
+  useRemoveBodyBorder()
+  console.log(userDataObj, "daaa")
 
   return <div><CFO /></div>
 }

@@ -72,7 +72,7 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
                         >
                           {
                             status === "Request Sent" ? "Request Pending" :
-                              (status === "Accept Connection" ? "In Process" :
+                              (status === "Accepted" ? "In Process" :
                                 (status === "Withdraw Connection" ? "Withdrawn" :
                                   status))
                           }

@@ -4,7 +4,7 @@ import styles from './Cards.module.scss'
 import Image from 'next/image'
 
 interface CustomCardProps {
-  title: string
+  title: any
   description: string
   imageUrl: any
 }

@@ -125,15 +125,15 @@ const Step2 = (props: any) => {
             onChangeComplete={handleAfterChange}
             format={'dollars'}
             unit={selectedRange.unit_for_min}
-            dollarIcon= "$"
+            // dollarIcon= "$"
           />
           <div className="d-flex justify-content-between mt-1">
             <span>
-              $
+              
               {selectedRange.min} {selectedRange.unit_for_min}{' '}
             </span>
             <span>
-             $
+             
               {selectedRange.max} {selectedRange.unit_for_max}
             </span>
           </div>

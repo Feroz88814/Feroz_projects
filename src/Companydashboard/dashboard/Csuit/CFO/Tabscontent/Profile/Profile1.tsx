@@ -3,30 +3,23 @@ import ProfileHead from '../../Profilehead'
 import styles from '../../Tabsdasboard/tabsdashboard.module.scss'
 import TotalExprience from '../../Tabsdasboard/Totalexp'
 
-const Profile1 = () => {
-
-  const totalExprienceData = [
-    { name: 'CityBase', companyType: 'Fintech, 2021-present', location: 'Buffalo, New York', experience: 1},
-    { name: 'Tesla', companyType: 'Consulting,2021-present', location: 'Buffalo, New York', experience:  3},
-    { name: 'Accenture', companyType: 'Auto Manufacture', location: 'Buffalo, New York', experience: 2},
-    { name: 'IBM', companyType: 'Technology,2021-present', location: 'Buffalo, New York', experience: 1},
-    // { name: 'IBM', companyType: 'Technology,2021-present', location: 'Buffalo, New York', experience: 1},
-    // { name: 'IBM', companyType: 'Technology,2021-present', location: 'Buffalo, New York', experience: 1},
-    // { name: 'IBM', companyType: 'Technology,2021-present', location: 'Buffalo, New York', experience: 1},
-    // { name: 'IBM', companyType: 'Technology,2021-present', location: 'Buffalo, New York', experience: 1},
-  ];
-  console.log(totalExprienceData, "hello");
+const Profile1 = ({ user, activeTab }: any) => {
+  const filteredUserData = user && user.filter((userData: any) => userData.shortlisted_id === activeTab);
+ 
+  console.log(filteredUserData, "hello", activeTab);
   return (
     <div>
       <div className={`${styles['act-flex-inline']}`}>
-        <ProfileHead
-          title="James Chapman"
-          subTitle="Chief Financial Officer"
-          email="jameschapman@meditech.org"
-        />
+        {filteredUserData && filteredUserData.length > 0 && <ProfileHead
+          imageMain={filteredUserData && filteredUserData[0]?.user_profile}
+          title={filteredUserData && filteredUserData[0]?.user_name}
+          subTitle={filteredUserData && filteredUserData[0]?.user_role}
+          email={filteredUserData && filteredUserData[0]?.user_email}
+          profileData1={filteredUserData}
+        />}
       </div>
       <div className="m-4">
-        <TotalExprience companiesData12={totalExprienceData} />
+        <TotalExprience companiesData12={filteredUserData} />
       </div>
     </div>
   )

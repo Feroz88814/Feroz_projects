@@ -6,14 +6,16 @@ import CustomCard from '../../Companydashboard/Common/Cards'
 import styles from '../../Companydashboard/dashboard/Csuit/CFO/Tabsdasboard/tabsdashboard.module.scss'
 
 interface TabData {
-  title: string
-  description?: string
-  imageUrl?: any
+  user_name?: any
+  user_role?: string
+  user_profile?: any
+  name_of_the_company?: string
+  shortlisted_id?: any
 }
 
 interface CustomTabsProps {
-  tabsData: TabData[]
-  onTabSelect: (index: number) => void
+  tabsData?: TabData[]
+  onTabSelect: (shortlisted_id?: any) => void
   layout?: 'buttonTabs' | 'cardsVertical' | 'normal'
 }
 
@@ -24,34 +26,32 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState(0)
 
-  const handleTabSelect = (index: number) => {
-    setActiveTab(index)
-    onTabSelect(index)
+  const handleTabSelect = (shortlisted_id: any) => {
+    setActiveTab(shortlisted_id)
+    onTabSelect(shortlisted_id)
   }
 
   return (
     <div className="custom-tabs col-md-4">
       <div
-        className={`${
-          layout === 'buttonTabs'
-            ? styles['act-buttonTabs-container']
-            : styles['act-cardtab-list']
-        }`}
+        className={`${layout === 'buttonTabs'
+          ? styles['act-buttonTabs-container']
+          : styles['act-cardtab-list']
+          }`}
       >
-        {tabsData.map((tab, index) => (
+        {tabsData && tabsData.map((tab) => (
           <div
-            key={`customCard_${index}`}
-            className={`act-cardtab-container ${
-              activeTab === index ? 'active' : ''
-            }`}
-            onClick={() => handleTabSelect(index)}
+            key={`customCard_${tab?.shortlisted_id}`}
+            className={`act-cardtab-container ${activeTab === tab?.shortlisted_id ? 'active' : ''
+              }`}
+            onClick={() => handleTabSelect(tab?.shortlisted_id)}
           >
             {layout === 'buttonTabs' ? (
               <button
                 className="act-btn act-border-gray py-2"
-                onClick={() => onTabSelect(index)}
+                onClick={() => onTabSelect(tab.shortlisted_id)}
               >
-                {tab.title}
+                {tab.user_name}
               </button>
             ) : layout === 'horizontal' ? (
               <>
@@ -61,9 +61,9 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
               /* 'normal' layout option */
               <div className="act-card-gradient">
                 <CustomCard
-                  imageUrl={tab.imageUrl || ''}
-                  title={tab.title}
-                  description={tab.description || ''}
+                  imageUrl={tab.user_profile || ''}
+                  title={tab.user_name}
+                  description={`${tab.user_role} at ${tab.name_of_the_company}` || ''}
                 />
               </div>
             )}

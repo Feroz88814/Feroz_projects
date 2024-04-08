@@ -25,10 +25,11 @@ const RolesList = () => {
       `/companieslite/matched/${selectedItem}`,
     )
   }
-  const onshortListClick = (selectedItem: string) => {
+  const onshortListClick = (selectedItem: string, userData: any) => {
     router.push(
       {
         pathname: `/companieslite/officers/${selectedItem}`,
+        query: { userData: JSON.stringify(userData) },
       },
       `/companieslite/officers/${selectedItem}`,
     )
@@ -88,19 +89,19 @@ const RolesList = () => {
                   {item.candidate_role}
                   <div className='d-flex gap-4'>
 
-                 
-                  <div
-                    className={`${styles['view-list']} fs-18`}
-                    onClick={() => onViewListClick(item.candidate_type, item)}
-                  >
-                    Matched List
-                  </div>
-                  <div
-                    className={`${styles['view-list']} fs-18`}
-                    onClick={() => onshortListClick(item.candidate_type)}
-                  >
-                    Short List
-                  </div>
+
+                    <div
+                      className={`${styles['view-list']} fs-18`}
+                      onClick={() => onViewListClick(item.candidate_type, item)}
+                    >
+                      Matched List
+                    </div>
+                    <div
+                      className={`${styles['view-list']} fs-18`}
+                      onClick={() => onshortListClick(item.candidate_type, item)}
+                    >
+                      Short List
+                    </div>
                   </div>
                 </div>
               ))}
@@ -125,14 +126,14 @@ const RolesList = () => {
                 <button
                   type="submit"
                   className="act-btn act-btn-primary "
-                  // onClick={handleStartSearch}
+                // onClick={handleStartSearch}
                 >
                   Start New Search
                 </button>
               </Link>
             </div>
           </div>
-        )}
+          )}
       </DashboardLayout>
     </div>
   )

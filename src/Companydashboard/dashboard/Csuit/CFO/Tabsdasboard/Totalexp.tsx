@@ -12,14 +12,12 @@ const ProgressBarComponent = dynamic(
 
 const TotalExperience = ({ companiesData12 }: any) => {
   const [numColumns, setNumColumns] = useState(4) // Initially 2 columns
+  const totalExperience = companiesData12 ? companiesData12.map((item: any) => item.user_experience.reduce(
+    (total: any, company: any) => total + (company.experience_years || 0), 0)
+  ) : 0
 
-  const totalExperience = Array.isArray(companiesData12)
-    ? companiesData12.reduce(
-        (total: number, company: any) => total + company?.experience || 0, // Apply optional chaining here
-        0,
-      )
-    : 0
 
+  console.log("madhu", companiesData12, totalExperience)
   useEffect(() => {
     if (Array.isArray(companiesData12) && companiesData12.length > 4) {
       setNumColumns(4)
@@ -71,21 +69,24 @@ const TotalExperience = ({ companiesData12 }: any) => {
           style={{ gridTemplateColumns: `repeat(${numColumns}, 1fr)` }}
         >
           {companiesData12?.map((company: any, index: number) => (
-            <li className={styles['act-companies-list__item']} key={index}>
-              <div
-                className={styles['act-gradient-circle']}
-                style={{ backgroundColor: paths[index % paths.length]?.color }} // Apply optional chaining here
-              ></div>
-              <span
-                className={`${styles['act-companyexp']} fw-semibold fs-20 txt-blue-70`}
-              >
-                {company?.name} - {company?.experience} years
-              </span>
-              <span className="fs-12">{company?.companyType}</span>
-              <span className="fs-12">{company?.location}</span>
-            </li>
+            (company?.user_experience.map((exp: any, expIndex: number) => (
+              <>
+                <div
+                  className={styles['act-gradient-circle']}
+                  style={{ backgroundColor: paths[index % 2]?.color }} // Apply optional chaining here
+                ></div>
+                <li key={expIndex} className={styles['act-companies-list__item']}  >
+                  <div className={`${styles['act-companyexp']} fw-semibold fs-20 txt-blue-70`}> {exp.company_name + "-" + exp.experience_years}</div>
+                  <div>{exp.industry}</div>
+                  <div>{exp.location}</div>
+                </li>
+              </>
+            )))
           ))}
         </ul>
+
+
+
       </div>
     </div>
   )

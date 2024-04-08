@@ -37,7 +37,7 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
   };
   const isRequestSent = data && data[0]?.shortlisted_status === "Request Sent";
   const isRequestDeclined = data && data[0]?.shortlisted_status === "Request Declined"
-  const isRequestAccept = data && data[0]?.shortlisted_status === "Accept Connection";
+  const isRequestAccept = data && data[0]?.shortlisted_status === "Accepted";
   // const [modalIsOpen, setModalIsOpen] = useState(false)
 
   // const generateListHtml = (param: any) => {
