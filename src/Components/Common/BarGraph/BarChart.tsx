@@ -157,7 +157,7 @@ function BarChart({ containerId, value, min, max, units, errorLabel }: any) {
       let range = chart.yAxes.getIndex(0).axisRanges.getIndex(0)
       range.value = value?.Yours
       range.label.text = value?.Yours
-        ? (value?.Yours).toFixed(2)
+        ? (value?.Yours).toFixed(0) // replaced fixed(2) to 0
         : // + unitsvalue
           0
 

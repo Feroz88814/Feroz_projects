@@ -10,11 +10,7 @@
   border-top-right-radius: 8px;
 }
 .act-profile-heading {
-  padding-inline: 2.4rem;
-  padding-block: 7.2rem;
-  background: var(--white);
-  border-bottom-left-radius: 8px;
-  border-bottom-right-radius: 8px;
+  transform: translate(0, -50%);
 }
 .act-profile-container {
   position: relative;
@@ -23,16 +19,11 @@
   z-index: 2; /* Adjust as needed */
 }
 .profile-card {
-  position: absolute;
-  left: 12%;
-  transform: translateX(-50%); /* Adjust the translateX value */
+  width: 195px;
   background-color: #fff;
   border: 0.87px solid rgba(228, 228, 229, 1);
   border-radius: 10px;
-  z-index: 1;
-  padding-block: 2.5rem;
-  padding-inline: 2.5rem;
-  bottom: 37%;
+  transform: translate(0, -50%);
 }
 
 .act-portfolio-grid {

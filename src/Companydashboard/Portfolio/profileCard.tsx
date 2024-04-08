@@ -1,29 +1,30 @@
 import React from 'react'
+import { Card, Col, Row } from 'react-bootstrap'
 import styles from './portfolio.module.scss'
-//import Redback from '../../../public/images/svg/redback.svg'
 import Network from '../../../public/images/svg/network.svg'
 import mapPicker from '../../../public/images/svg/dashboard/jobs/marker.svg'
 import Image from 'next/image'
+
 const AuthorPanel = (props: any) => {
   const { data } = props
   return (
-    <div className="act-profile-container">
+    <Card className="act-profile-container border-0">
       <div className="act-profile-gradient"></div>
-      <div className="profile-card">
-        {data?.company_logo ? (
-          <Image
-            src={data?.company_logo}
-            alt="Company Logo"
-            width={100}
-            height={100}
-            className="mb-1"
-          />
-        ) : (
-          <div style={{ width: '100px', height: '100px' }}>No image</div>
-        )}
-      </div>
-      <div className="act-profile-heading">
-        <div className="d-flex flex-column" style={{ height: '7vh' }}>
+      <div className="mx-5">
+        <div className="profile-card p-5">
+          {data?.company_logo ? (
+            <Image
+              src={data?.company_logo}
+              alt="Company Logo"
+              width={100}
+              height={100}
+              className="mb-1"
+            />
+          ) : (
+            <p>No image</p>
+          )}
+        </div>
+        <div className="act-profile-heading">
           <h4
             className={`act-lettrspace1 ${styles['act-panelheading']} mb-1 fw-semibold fs-16`}
           >
@@ -64,7 +65,7 @@ const AuthorPanel = (props: any) => {
           </div>
         </div>
       </div>
-    </div>
+    </Card>
   )
 }
 

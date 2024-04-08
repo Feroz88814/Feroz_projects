@@ -53,7 +53,7 @@ const PageContent2 = (props: any) => {
   const handleInput = (type: string, val: string | never[]) => {
     let filteredValue = val
     if (typeof val === 'string') {
-      filteredValue = val.replace(/[^0-9$]/g, '') // Allow only numbers and dollar sign
+      filteredValue = val.replace(/[^0-9$.]/g, '') // Allow only numbers and dollar sign
     }
     setFormData({ ...formData, [type]: filteredValue })
   }

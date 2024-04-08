@@ -3,13 +3,14 @@ import { Formik, Form, Field, ErrorMessage } from 'formik'
 import * as Yup from 'yup'
 import styles from '../styles/pages/Login.module.scss'
 import StepComponent from '../Onboarding/Common/StepComponent'
-import { useWindowSize } from '../Components/Common/Methods'
+// import { useWindowSize } from '../Components/Common/Methods'
 import { useRouter } from 'next/router'
 import { isuserLoggedIn, showToast } from './Common/Methods'
 import { authLogin, companyAuthLogin } from '../pages/api/auth'
 import { getUserdetails } from '../pages/api/onboarding'
 import Image from 'next/image'
-import NavbarLogo from '../../public/images/svg/mobile-logo.svg'
+import Brandlogo from '../../public/images/svg/mobile-logo.svg'
+// import NavbarLogo from '../../public/images/svg/mobile-logo.svg'
 
 const LoginForm = (props: any) => {
   const { title, type } = props
@@ -74,9 +75,6 @@ const LoginForm = (props: any) => {
       router.push('/login/forgot-password')
     }
   }
-  const { width } = useWindowSize()
-  const desktopWidthThreshold = 768
-  const isDesktop = width >= desktopWidthThreshold
 
   return (
     <Formik
@@ -89,18 +87,13 @@ const LoginForm = (props: any) => {
     >
       <Form className={`${styles['act-login-wrap']}`}>
         <div className={styles.act_formconatiner}>
-          <div className="d-flex justify-content-between">
+          <div>
+            <div className={styles.act_mobileLogo}>
+              <Image src={Brandlogo} alt="brand logo" />
+            </div>
             <h1 className="fs-26 fw-semibold act-textgradient--slide d-inline-block mb-3 mb-md-4 pb-md-3">
               Welcome back!
             </h1>
-            {!isDesktop && (
-              <Image
-                width={100}
-                src={NavbarLogo}
-                alt="Logo"
-                className={`${styles['act-logo']}`}
-              />
-            )}
           </div>
 
           <StepComponent heading={title} />
