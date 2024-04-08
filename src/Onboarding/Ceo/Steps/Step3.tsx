@@ -37,15 +37,14 @@ const Step3 = ({ data, handleChangeQut, alldata }: any) => {
       sec_data: 0,
     }
     handleChangeQut(qutParam)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sliderValue])
 
-  const [silderData, setSliderData] = useState()
   const [errorLabel, setErrorLabel] = useState(false)
   const handleAfterChange = () => {
-    setSliderData(sliderValue)
     setErrorLabel(true)
   }
-  console.log(silderData, 'pass to chart..')
+
   return (
     <div className={`${styles.act_stepsgrid} `}>
       <div>
@@ -53,12 +52,12 @@ const Step3 = ({ data, handleChangeQut, alldata }: any) => {
         <div className={`${styles.act_radiogroup} align-items-md-start`}>
           {rcsliderOptions.map((option: any) => (
             <label
+              key={option.value}
               className={`${styles.act_selectionlabel} act-radiolabel ${
                 selectedOption === option.label
                   ? 'act-selectionlabel-checked'
                   : ''
               }`}
-              key={option.value}
             >
               <input
                 type="radio"
@@ -82,6 +81,8 @@ const Step3 = ({ data, handleChangeQut, alldata }: any) => {
             onChange={handleSliderChange}
             onChangeComplete={handleAfterChange}
             unit=""
+            step={100}
+            // step={selectedRange.min === '10' ? undefined : 100}
           />
 
           <div className="d-flex justify-content-between mt-1">

@@ -22,7 +22,7 @@ const PageContent2 = (props: any) => {
   const slider = [
     {
       acf_fc_layout: 'range_buttons',
-      min: '1',
+      min: '0',
       unit_for_min: '',
       max: '30',
       unit_for_max: '',

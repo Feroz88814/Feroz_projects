@@ -20,13 +20,13 @@ const InputOption = ({
   if (isActive) bg = '#B2D4FF'
 
   const style = {
-    alignItems: 'center',
+    alignItems: 'baseline',
     backgroundColor: bg,
     display: 'flex ',
     gap: 12,
     color: '#04102B',
     fontWeight: 500,
-    fontSize: 20,
+    fontSize: 18,
     borderTop: '1px solid #EAEAEA',
   }
 
@@ -51,8 +51,8 @@ const InputOption = ({
         type="checkbox"
         checked={isSelected}
         style={{
-          width: '20px',
-          height: '20px',
+          width: '40px !important',
+          height: '40px !important',
           border: '2px solid blue !important',
         }}
       />

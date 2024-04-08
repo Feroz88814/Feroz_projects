@@ -15,7 +15,7 @@ interface RangeSliderProps {
   unit?: string
   format?: string
   marksValue?: any
-  // value:number
+  step?: number
   dollarIcon?: string
 }
 
@@ -29,6 +29,7 @@ const RangeSlider: React.FC<RangeSliderProps> = ({
   format,
   marksValue,
   dollarIcon,
+  step,
 }) => {
   const marks = marksValue
 
@@ -47,7 +48,6 @@ const RangeSlider: React.FC<RangeSliderProps> = ({
     router.asPath === '/onboarding/CEO/value-of-stock-options' ? true : false
 
   function dynamicFormatter(v: number) {
-    console.log('check50', v)
     if (isValueStockOptions) {
       return unit === '$'
         ? ` ${unit} ${formatNumber(v)}`
@@ -69,8 +69,6 @@ const RangeSlider: React.FC<RangeSliderProps> = ({
     }
   }
 
-  console.log('value', value, format, unit)
-
   return (
     <div className="act-rcslider-box">
       <TooltipSlider
@@ -82,6 +80,7 @@ const RangeSlider: React.FC<RangeSliderProps> = ({
         max={max}
         value={value}
         marks={marks}
+        step={step}
       />
     </div>
   )

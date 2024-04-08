@@ -84,7 +84,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     setRevenue(fromRevenue)
   }, [])
 
-  React.useEffect(() => {
+  React.useLayoutEffect(() => {
     let storedData = ''
     if (typeof window !== 'undefined') {
       storedData =
@@ -249,7 +249,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
         csutes: ['ceo'],
       })
       .then((res) => setData(res.data.data))
-      .catch((err) => alert(err.message))
+      .catch((err) => showToast(err.message))
     // clearSession()
   }, [])
 
@@ -266,7 +266,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
             JSON.stringify(res?.data?.data?.[0]),
           )
         })
-        .catch((err) => alert(err.message))
+        .catch((err) => showToast(err.message))
     }
   }, [])
 
@@ -767,7 +767,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
           </div>
 
           {showError && (
-            <div style={{ color: 'red', marginTop: '-2rem' }}>
+            <div style={{ color: 'red', marginTop: '1rem' }}>
               <div>{showError}</div>
             </div>
           )}
