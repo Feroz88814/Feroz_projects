@@ -1,5 +1,5 @@
 import React from 'react'
-import { Card, Col, Row } from 'react-bootstrap'
+import { Card } from 'react-bootstrap'
 import styles from './portfolio.module.scss'
 import Network from '../../../public/images/svg/network.svg'
 import mapPicker from '../../../public/images/svg/dashboard/jobs/marker.svg'

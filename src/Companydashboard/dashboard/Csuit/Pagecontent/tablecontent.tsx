@@ -14,7 +14,7 @@ const AnswerTypeMapping: Record<string, string> = {
 const TableContent = (userData: any) => {
   const [user, setUser] = React.useState<any>(null);
   const [data, setData] = React.useState<any>(null);
-  const [requestSentMap, setRequestSentMap] = React.useState<Record<string, boolean>>({});
+  const [requestSentMap, setRequestSentMap] = React.useState<Record<string, string>>({});
   console.log(data)
   React.useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -28,27 +28,50 @@ const TableContent = (userData: any) => {
   }, []);
 
   const handleClick = async (userId: string, searchId: string) => {
-    console.log('Handle click function called');
     try {
       const params = {
         company_id: user?.company_id,
         user_id: userId,
         search_id: searchId
       };
-      console.log('API request params:', params);
       const response = await connectRequest(params);
-      console.log('API response:', response.data);
       setData(response?.data?.data?.[0]);
+      window.location.reload();
+      const updatedStatus = requestSentMap[userId] === "Request Sent" ? "Request Declined" : "Request Sent";
       setRequestSentMap(prevState => ({
         ...prevState,
-        [userId]: true
+        [userId]: updatedStatus
       }));
-      localStorage.setItem('sentRequests', JSON.stringify({
-        ...requestSentMap,
-        [userId]: true
-      }));
+
     } catch (error) {
       console.error('Error connecting:', error);
+    }
+  };
+  const renderButton = (shortlistedStatus: string, userId: string, searchId: string) => {
+    if (shortlistedStatus === "Request Sent") {
+      return (
+        <button
+          type='button'
+          className="act-btn act-btn-primary fs-12 m-3 w-100"
+          onClick={() => handleClick(userId, searchId)}
+        >
+          Request Sent
+        </button>
+      );
+    } else if (shortlistedStatus === "Request Declined") {
+      return (
+        <p className="fs-18 fw-semibold txt-red">Request Declined</p>
+      );
+    } else {
+      return (
+        <button
+          type='button'
+          className="act-btn act-btn-primary fs-12 m-3 w-100"
+          onClick={() => handleClick(userId, searchId)}
+        >
+          Connect
+        </button>
+      );
     }
   };
   return (
@@ -73,6 +96,7 @@ const TableContent = (userData: any) => {
                       key={column._id}
                       className={`${styles.column} ${styles.rightBorder} p-3 px-3`}
                     >
+
                       <div className={`${styles.textHeading} fs-14`}>
                         {AnswerTypeMapping[column.key_attribute] || column.key_attribute}
                       </div>
@@ -106,13 +130,7 @@ const TableContent = (userData: any) => {
                     </div>
                   ))}
                 <div>
-                  <button
-                    type='button'
-                    className="act-btn act-btn-primary fs-12 m-3 w-100 "
-                    onClick={() => handleClick(ele.user_id, item.searchdata._id)}
-                    disabled={requestSentMap[ele.user_id]}                  >
-                    {requestSentMap[ele.user_id] ? 'Request Sent' : 'Connect'}
-                  </button>
+                  {renderButton(ele.shortlisted_status, ele.user_id, item.searchdata._id)}
                 </div>
               </div>
             ))}

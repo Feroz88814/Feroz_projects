@@ -10,11 +10,13 @@
         align-items: flex-end;
         justify-content: space-between;
     }
+
     &__header-right {
         display: flex;
         gap: 25px;
         align-items: center;
     }
+
     &__body {
         padding-inline: 2rem;
         padding-block: 2rem;
@@ -27,6 +29,7 @@
     display: grid;
     gap: 15px;
     padding-left: 1rem !important;
+
     &__item {
         list-style-type: disc;
         color: var(--gray-500);
@@ -45,19 +48,33 @@
     cursor: default !important;
 }
 
-.act-decline {
-  background-color:rgba($color: #ff5b5a , $alpha: .3);
-  color: var(--darkred) !important;
-  cursor: default !important;
+.act-accepted-connection {
+    background: #112C61;
+    color: #FFFFFF;
+    border: 1px solid var(--btn-border);
+    cursor: pointer !important;
 }
 
-.act_withdraw_connection{
+.act-decline {
+    background-color: rgba($color: #ff5b5a, $alpha: .3);
+    color: var(--darkred) !important;
+    cursor: default !important;
+}
+
+.act-connection-decline {
+    border: none;
+    color: #ff5b5a !important;
+    cursor: pointer !important;
+    font-weight: 600;
+}
+
+.act_withdraw_connection {
     background-color: transparent;
     color: var(--bg-primary-600);
     border: 1px solid var(--bg-primary-600);
 }
 
-.act-withdrawn{
+.act-withdrawn {
     background-color: transparent;
     color: var(--red-300) !important;
     cursor: default !important;

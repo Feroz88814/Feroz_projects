@@ -31,7 +31,7 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
   fetchActiveTab,
 }) => {
   const getStatusColorClass = () => {
-    if (status === 'Declined') {
+    if (status === 'Request Declined') {
       return styles.declinedStatus
     } else if (status === 'Approved') {
       return styles.approvedStatus
@@ -70,7 +70,13 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
                           className={`${styles['act-status']
                             } ${getStatusColorClass()} fw-semibold`}
                         >
-                          {status}
+                          {
+                            status === "Request Sent" ? "Request Pending" :
+                              (status === "Accept Connection" ? "In Process" :
+                                (status === "Withdraw Connection" ? "Withdrawn" :
+                                  status))
+                          }
+
                         </span>
                       </div>
                       <h4

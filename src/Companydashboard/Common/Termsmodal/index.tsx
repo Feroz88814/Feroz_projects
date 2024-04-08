@@ -1,6 +1,5 @@
 import React from 'react'
 import Modal from 'react-bootstrap/Modal'
-import Image from 'next/image'
 import PropTypes from 'prop-types'
 import styles from '../../../Companydashboard/dashboard/dashboard.module.scss'
 import { Form } from 'react-bootstrap'

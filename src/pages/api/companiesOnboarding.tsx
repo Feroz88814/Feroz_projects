@@ -134,3 +134,16 @@ export const opportunityRequest = async (params: any) => {
     return err.response
   }
 }
+export const acceptConnectionRequest = async (params: any) => {
+  const token = localStorage.getItem('actu_token')
+  try {
+    const response = await axios.post(
+      base_url_app + '/shortlisted-candidatelist/update-request-status',
+      params,
+      { headers: { Authorization: `Bearer ${token}` } },
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}

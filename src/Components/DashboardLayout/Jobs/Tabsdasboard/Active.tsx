@@ -8,17 +8,17 @@ import { opportunityRequest } from '../../../../pages/api/companiesOnboarding'
 
 
 const Active = () => {
-  const [localHasJob, setLocalHasJob] = useState(true);
+
   const [user, setUser] = React.useState<any>([]);
 
   // Initialize activeTab with the first shortlisted_id if user array is not empty
   const [activeTab, setActiveTab] = useState<any>(null);
-
+  const [localHasJob, setLocalHasJob] = useState(true);
 
   const handleJobUpdate = () => {
     setLocalHasJob(true);
   }
-
+  console.log(localHasJob)
   React.useEffect(() => {
     const params = {
       key: "record_status",
@@ -33,36 +33,35 @@ const Active = () => {
   const companyFilterData = user && activeTab && user?.filter((item: any) => item?.shortlisted_id === activeTab);
   return (
     <div>
-      {localHasJob ? (
-        <div className="">
+      {user.map((job: any, index: any) => (job.shortlisted_status !== "Request Declined" ? (
+        <div className="" key={job.shortlisted_id}>
           <Container fluid>
             <Row>
               <Col md={4}>
-                {user.map((job: any, index: any) => (
-                  <CompanyCard
-                    key={index}
-                    id={job.shortlisted_id}
-                    companycard="vertical"
-                    status={job.shortlisted_status}
-                    companyname={job.company_name}
-                    location={job.location}
-                    jobposition={job.candidate_role}
-                    ceo={job.ceo_name}
-                    headquarters={job.company_headquaters}
-                    logoUrl={job.company_logo}
-                    activeTab={activeTab}
-                    fetchActiveTab={setActiveTab}
-                  />
-                ))}
+
+                <CompanyCard
+                  key={index}
+                  id={job.shortlisted_id}
+                  companycard="vertical"
+                  status={job.shortlisted_status}
+                  companyname={job.company_name}
+                  location={job.location}
+                  jobposition={job.candidate_role}
+                  ceo={job.ceo_name}
+                  headquarters={job.company_headquaters}
+                  logoUrl={job.company_logo}
+                  activeTab={activeTab}
+                  fetchActiveTab={setActiveTab}
+                />
+
               </Col>
               <Col md={8}>
                 <Companies data={companyFilterData} />
               </Col>
             </Row>
           </Container>
-        </div>
-      ) : (
-        <div className="act-border-rec act-border-rec--space text-center">
+        </div>) : (
+        <div className="act-border-rec act-border-rec--space text-center" key={""}>
           <h3 className="fs-32 fw-semibold txt-blue-60">
             There is no job outreach for you
           </h3>
@@ -75,7 +74,7 @@ const Active = () => {
           >
             Update job preferences
           </button>
-        </div>
+        </div>))
       )}
     </div>
   )

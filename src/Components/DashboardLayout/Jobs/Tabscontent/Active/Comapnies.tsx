@@ -2,6 +2,7 @@ import React from 'react'
 import styles from './companies.module.scss'
 import CompanyCard from '../../jobCard'
 import teslaIcon from '../../../../../../public/images/dashboard/Jobs/tesla.png'
+import { acceptConnectionRequest } from '../../../../../pages/api/companiesOnboarding'
 // import CustomModal from '../../../../Common/modal'
 // import Accepted from '../../modalPopups/Accepted'
 // import CateogrieSteps from '../../cateogrieSteps'
@@ -17,7 +18,26 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
   // const [modalContent, setModalContent] = useState<'Accept' | 'Decline'>(
   //   'Accept',
   // )
-  // const [withdrawn, setWithdrawn] = useState("Withdraw Connection")
+
+
+
+  // Function to handle accepting or declining connection request
+  const handleConnectionAction = async (action: string) => {
+    try {
+      const response = await acceptConnectionRequest({
+        shortlisted_id: data[0].shortlisted_id,
+        shortlisted_status: action
+      });
+      console.log('Response:', response.data);
+      window.location.reload();
+    } catch (error) {
+      console.error('Error:', error);
+      // Handle error
+    }
+  };
+  const isRequestSent = data && data[0]?.shortlisted_status === "Request Sent";
+  const isRequestDeclined = data && data[0]?.shortlisted_status === "Request Declined"
+  const isRequestAccept = data && data[0]?.shortlisted_status === "Accept Connection";
   // const [modalIsOpen, setModalIsOpen] = useState(false)
 
   // const generateListHtml = (param: any) => {
@@ -70,7 +90,7 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
 
   return (
     <div>
-      <div className={`${styles['act-cardlg']} act-border-rec p-0`}>
+      {!isRequestDeclined && <div className={`${styles['act-cardlg']} act-border-rec p-0`}>
 
         <div
           className={`${styles['act-cardlg__header']} act-card-gradient act-card-gradient--transparent h-100`}
@@ -81,6 +101,35 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
             logoUrl={data ? data[0]?.company_logo : teslaIcon}
             location={data ? data[0].location : "India"}
           />
+          <div className={styles['act-cardlg__header-right']}>
+            {isRequestSent && (
+              <>
+                <button className={`${styles['act-connection-decline']}`} onClick={() => handleConnectionAction('Decline')}>
+                  Decline
+                </button>
+                <button
+                  className={`act-btn act-btn-primary ${styles['act-modaloveride-btn']} ${styles['act-accepted-connection']}`}
+                  onClick={() => handleConnectionAction('Accepted')}
+                >
+                  Accept Connection
+                </button>
+              </>
+            )}
+            {isRequestAccept &&
+              (
+                <button
+                  className={`act-btn act-btn-primary ${`${styles['act_withdraw_connection']}`}`}
+                  onClick={() => handleConnectionAction('Withdrawn')}
+                >
+                  Withdraw connection
+                </button>
+              )}
+            {isRequestDeclined && <span
+              className="fs-18 fw-semibold txt-red"
+            >
+              Decline
+            </span>}
+          </div>
           {/* <div className={styles['act-cardlg__header-right']}>
 
             {data[0].jobstatus === 'Offer Made' && status !== "Offer Accepted" &&
@@ -164,7 +213,7 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
             className="${`${styles['act-unorderlist']} pt-2 pt-md-3`}"
           />
         </div>
-      </div>
+      </div>}
     </div>
 
   )

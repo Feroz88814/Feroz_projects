@@ -1,44 +1,38 @@
 import React from 'react';
 import CompanyCard from '../jobCard';
-import teslaIcon from '../../../../../public/images/dashboard/Jobs/tesla.png';
 import styles from '../jobs.module.scss';
+import { opportunityRequest } from '../../../../pages/api/companiesOnboarding';
 
-const jobData = [
-  {
-    status: 'Declined',
-    companyname: 'Tesla',
-    location: 'Texas',
-    jobposition: 'Chief Financial Officer',
-    ceo: 'Elon Musk',
-    headquarters: 'Austin, Texas, USA',
-    logoUrl: teslaIcon,
-  },
-  {
-    status: 'Declined',
-    companyname: 'Tesla',
-    location: 'Texas',
-    jobposition: 'Chief Financial Officer',
-    ceo: 'Elon Musk',
-    headquarters: 'Austin, Texas, USA',
-    logoUrl: teslaIcon,
-  },
-  // Add more job data objects as needed
-];
+
+
 
 const Closed = () => {
+  const [user, setUser] = React.useState<any>([]);
+
+  React.useEffect(() => {
+    const params = {
+      key: "record_status",
+      value: "active"
+    };
+    opportunityRequest(params).then((res: any) => {
+      setUser(res?.data?.data);
+
+    });
+  }, []);
   return (
     <div className={styles['act-card-group']}>
-      {jobData.map((job, index) => (
+      {user.map((job: any) => (
         <CompanyCard
-          key={index}
+          key={job.shortlisted_id}
           companycard="vertical"
-          status={job.status}
-          companyname={job.companyname}
+          status={job.shortlisted_status}
+          companyname={job.company_name}
           location={job.location}
-          jobposition={job.jobposition}
-          ceo={job.ceo}
-          headquarters={job.headquarters}
-          logoUrl={job.logoUrl}
+          jobposition={job.candidate_role}
+          ceo={job.ceo_name}
+          headquarters={job.company_headquaters}
+          logoUrl={job.company_logo}
+
         />
       ))}
     </div>
