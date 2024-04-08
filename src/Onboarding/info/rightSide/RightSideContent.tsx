@@ -55,9 +55,19 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
       ? true
       : false
 
+  const [user, setUser] = useState<any>(null)
+
+  const publicSlugs = data.map((item) => item.keyAttr)
+
+  const privateSlugs = data.map((el) => el.keyAttr)
+  privateSlugs.splice(2, 1, data[data?.length - 1]?.keyAttr)
+
   const pageSlugs = [
     //slicing is for last screen is using in step 3
-    ...data.map((item) => item.keyAttr)?.slice(0, -1),
+    ...(user?.company_type?.toLowerCase() === 'public'
+      ? publicSlugs
+      : privateSlugs
+    )?.slice(0, -1),
     'all-values',
     'ready-to-go',
   ]
@@ -253,8 +263,6 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     // clearSession()
   }, [])
 
-  const [user, setUser] = useState<any>(null)
-
   React.useEffect(() => {
     const userType = getUserType('user')
     if (userType) {
@@ -310,7 +318,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     }
   }
 
-  if (pageSlugs.length > 2 && !pageSlugs.includes(router.query.info)) {
+  if (pageSlugs.length > 3 && !pageSlugs.includes(router.query.info)) {
     return (
       <div className="mx-auto mt-5 text-center">
         <h1>Not Found</h1>
@@ -340,24 +348,25 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
           {currentStep !== 31 && currentStep !== 30 && (
             <>
               <div className={`${styles.progress_div} row`}>
-                <div className={`${styles.progress_prece} col-6 position-relative`}>
-               
-               {/* spliting arrow  */}
-                <div className={styles.progressBarArrow}>
-                      <svg
-                        width="12"
-                        height="12"
-                        viewBox="0 0 12 12"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          d="M5.5 0H0.5L6 6L0.5 12H5.5L11.5 6L5.5 0Z"
-                          fill="white"
-                        />
-                      </svg>
+                <div
+                  className={`${styles.progress_prece} col-6 position-relative`}
+                >
+                  {/* spliting arrow  */}
+                  <div className={styles.progressBarArrow}>
+                    <svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M5.5 0H0.5L6 6L0.5 12H5.5L11.5 6L5.5 0Z"
+                        fill="white"
+                      />
+                    </svg>
                   </div>
-                 {/* spliting arrow  */}
+                  {/* spliting arrow  */}
                   <CustomProgressBar
                     totalSteps={4}
                     currentStep={currentStep < 4 ? currentStep : 4}
@@ -368,24 +377,26 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                     Company
                   </div>
                 </div>
-                <div id="scroll" className={`${styles.progress_prece} col-6  position-relative`}>
-
-                   {/* spliting arrow  */}
-                <div className={styles.progressBarArrow}>
-                      <svg
-                        width="12"
-                        height="12"
-                        viewBox="0 0 12 12"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          d="M5.5 0H0.5L6 6L0.5 12H5.5L11.5 6L5.5 0Z"
-                          fill="white"
-                        />
-                      </svg>
+                <div
+                  id="scroll"
+                  className={`${styles.progress_prece} col-6  position-relative`}
+                >
+                  {/* spliting arrow  */}
+                  <div className={styles.progressBarArrow}>
+                    <svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 12 12"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M5.5 0H0.5L6 6L0.5 12H5.5L11.5 6L5.5 0Z"
+                        fill="white"
+                      />
+                    </svg>
                   </div>
-                 {/* spliting arrow  */}
+                  {/* spliting arrow  */}
 
                   <CustomProgressBar
                     totalSteps={19}
@@ -431,12 +442,6 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 <div className={styles.act_backBtn} onClick={handlePrevStep}>
                   <BackIcon />
                 </div>
-                <UserProfile />
-              </div>
-            )}
-
-            {currentStep > 0 && currentStep !== 32 && currentStep !== 31 && (
-              <div className="d-flex justify-content-end align-items-center">
                 <UserProfile />
               </div>
             )}
@@ -825,7 +830,11 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                   className={`${styles['act-btnskip']} act-btn act-border act-border-pri-info`}
                   onClick={handleSkipStep}
                 >
-                  Skip <span className='d-none d-md-block'> if it does not apply </span>
+                  Skip{' '}
+                  <span className="d-none d-md-block">
+                    {' '}
+                    if it does not apply{' '}
+                  </span>
                 </button>
               )}
             </div>
