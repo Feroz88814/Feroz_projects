@@ -1,6 +1,6 @@
 import React, { lazy } from 'react'
 import MyTabsComponent from '../../../Common/navTabs'
-import { useWindowSize } from '../../../Common/Methods'
+// import { useWindowSize } from '../../../Common/Methods'
 
 const PlayContent = lazy(() => import('./Play'))
 const PeformanceContent = lazy(() => import('./Peformance'))
@@ -15,26 +15,18 @@ const tabsData = [
     component: PeformanceContent,
   },
   { eventKey: 'Pay', title: 'Pay', component: PayContent },
-  // { eventKey: 'See All', title: 'See All', component: SeeAllContent },
+  { eventKey: 'See All', title: 'See All', component: SeeAllContent },
 ]
 
 const TabsDasboard = ({ data, activeTabs, setLoading, setId, name }: any) => {
-  const { width } = useWindowSize()
+  // const { width } = useWindowSize()
 
-  const desktopWidthThreshold = 768
-  const isDesktop = width >= desktopWidthThreshold
+  // const desktopWidthThreshold = 768
+  // const isDesktop = width >= desktopWidthThreshold
   return (
     <div className="act-tabswrap">
       <MyTabsComponent
-        tabs={
-          isDesktop
-            ? tabsData.concat({
-                eventKey: 'See All',
-                title: 'See All',
-                component: SeeAllContent,
-              })
-            : tabsData
-        }
+        tabs={tabsData}
         dataset={data}
         activeTabs={activeTabs}
         setLoading={setLoading}

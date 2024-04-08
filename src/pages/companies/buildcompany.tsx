@@ -18,20 +18,18 @@ const BuildCompany = () => {
   return (
     <div className={styles.act_gridsplit}>
       <Leftvideo />
-      <div className={`${styles.act_onboardContent} onboardContentbetween`}>
+      <div
+        className={`${styles.act_onboardContent} ${styles.act_onboardContent__steps}`}
+      >
         <div>
-          <>
-            <div>
-              <div className={styles.act_mobileLogo}>
-                <Image src={Brandlogo} alt="brand logo" />
-              </div>
-              <h1
-                className={`${styles.build_heading}  fs-26 fw-semibold act-textgradient--slide d-inline-block `}
-              >
-                Build your company’s profile <br /> to start acquiring talent
-              </h1>
-            </div>
-          </>
+          <div className={styles.act_mobileLogo}>
+            <Image src={Brandlogo} alt="brand logo" />
+          </div>
+          <h1
+            className={`${styles.build_heading}  fs-2 fw-semibold act-textgradient--slide d-inline-block `}
+          >
+            Build your company’s profile <br /> to start acquiring talent
+          </h1>
         </div>
 
         {/* Footer content */}

@@ -66,7 +66,7 @@ const PrifileIndexPage: React.FC = () => {
   return (
     <div className={styles.act_gridsplit}>
       <Leftvideo />
-      <div className={styles.act_onboardContent}>
+      <div className={`${styles.act_onboardContent}  position-relative`}>
         <div className={styles.act_mobileLogo}>
           <Image src={Brandlogo} alt="brand logo" />
         </div>
@@ -114,97 +114,102 @@ const PrifileIndexPage: React.FC = () => {
           }}
         >
           <Form>
-            <div
-              className={`${styles.act_radiogroup} act-custom-radio text-center flex-column col-md-4`}
-            >
-              {profileOptions.map((option) => (
-                <label
-                  className={`${styles.act_selectionlabel} act-radiolabel ${
-                    selectedOption === option.value
-                      ? 'act-selectionlabel-checked'
-                      : ''
-                  } px-5`}
-                  key={option.value}
-                >
-                  <input
-                    type="radio"
-                    name="onboardingOption"
-                    id={option.id}
-                    value={option.value}
-                    defaultChecked={selectedOption === option.value}
-                    checked={selectedOption === option.value}
-                    onChange={() => handleOptionClick(option.value)}
-                  />
-                  {option.label}
-                </label>
-              ))}
-            </div>
-            <div className={`col-md-9 d-flex flex-column `}>
-              {selectedOption === 'Public' && (
-                <div className="form-floating form-group act-bgtransparent my-3 me-xl-12 pe-xl-12">
-                  <Field
-                    type="ticket_symbol"
-                    className="form-control fs-20"
-                    name="ticket_symbol"
-                    id="ticket_symbol"
-                    autoComplete="off"
-                    placeholder=" "
-                    maxLength={4}
-                  />
-                  <label htmlFor="ticket_symbol" className="form-label fs-20">
-                    Ticker Symbol*
+            <div className={`${styles.act_stepscontainer} `}>
+              <div
+                className={`${styles.act_radiogroup}  act-custom-radio text-center col-md-4`}
+              >
+                {profileOptions.map((option) => (
+                  <label
+                    className={`${styles.act_selectionlabel} act-radiolabel ${
+                      selectedOption === option.value
+                        ? 'act-selectionlabel-checked'
+                        : ''
+                    } px-5`}
+                    key={option.value}
+                  >
+                    <input
+                      type="radio"
+                      name="onboardingOption"
+                      id={option.id}
+                      value={option.value}
+                      defaultChecked={selectedOption === option.value}
+                      checked={selectedOption === option.value}
+                      onChange={() => handleOptionClick(option.value)}
+                    />
+                    {option.label}
                   </label>
-                  <ErrorMessage
-                    className="error"
-                    name="ticket_symbol"
-                    component="div"
-                  />
-                </div>
-              )}
-
-              <div>
-                {selectedOption === 'Private' && (
-                  <div className="form-floating form-group act-bgtransparent my-3 me-xl-12 pe-xl-12">
-                    <Field
-                      type="company_name"
-                      className="form-control fs-20"
-                      name="company_name"
-                      id="company_name"
-                      autoComplete="off"
-                      placeholder=" "
-                    />
-                    <label htmlFor="company_name" className="form-label fs-20">
-                      Company Name *
-                    </label>
-                    <ErrorMessage
-                      className="error"
-                      name="company_name"
-                      component="div"
-                    />
-                  </div>
-                )}
+                ))}
               </div>
-              <div>
-                {selectedOption === 'Private' && (
-                  <div className="form-floating form-group act-bgtransparent my-3 me-xl-12 pe-xl-12">
+              <div className={`col-md-9`}>
+                {selectedOption === 'Public' && (
+                  <div className="form-floating form-group act-bgtransparent my-3">
                     <Field
-                      type="website_url"
+                      type="ticket_symbol"
                       className="form-control fs-20"
-                      name="website_url"
-                      id="website_url"
+                      name="ticket_symbol"
+                      id="ticket_symbol"
                       autoComplete="off"
                       placeholder=" "
+                      maxLength={4}
                     />
-                    <label htmlFor="website_url" className="form-label fs-20">
-                      Company Website *
+                    <label htmlFor="ticket_symbol" className="form-label fs-20">
+                      Ticker Symbol*
                     </label>
                     <ErrorMessage
                       className="error"
-                      name="website_url"
+                      name="ticket_symbol"
                       component="div"
                     />
                   </div>
                 )}
+
+                <div>
+                  {selectedOption === 'Private' && (
+                    <div className="form-floating form-group act-bgtransparent my-3 me-xl-12 pe-xl-12">
+                      <Field
+                        type="company_name"
+                        className="form-control fs-20"
+                        name="company_name"
+                        id="company_name"
+                        autoComplete="off"
+                        placeholder=" "
+                      />
+                      <label
+                        htmlFor="company_name"
+                        className="form-label fs-20"
+                      >
+                        Company Name *
+                      </label>
+                      <ErrorMessage
+                        className="error"
+                        name="company_name"
+                        component="div"
+                      />
+                    </div>
+                  )}
+                </div>
+                <div>
+                  {selectedOption === 'Private' && (
+                    <div className="form-floating form-group act-bgtransparent my-3 me-xl-12 pe-xl-12">
+                      <Field
+                        type="website_url"
+                        className="form-control fs-20"
+                        name="website_url"
+                        id="website_url"
+                        autoComplete="off"
+                        placeholder=" "
+                      />
+                      <label htmlFor="website_url" className="form-label fs-20">
+                        Company Website *
+                      </label>
+                      <ErrorMessage
+                        className="error"
+                        name="website_url"
+                        component="div"
+                      />
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
             <div className={`${styles.act_stepsFooter} `}>
