@@ -5,90 +5,121 @@ import MyTabsComponent from '../../../../../Companydashboard/Common/navTabs'
 import { shortlistedCompany } from '../../../../../pages/api/companiesOnboarding'
 interface TabsDasboardProps {
   userData: any
-  onTabChange: (key: string) => void
+  onTabChange: any
 }
 
-const TabsDasboard: React.FC<TabsDasboardProps> = ({ onTabChange, userData }) => {
-  const [user, setUser] = React.useState<any>([]);
-  const [interviewData, setInterviewData] = React.useState<any>([]);
-  const [shortlistedUsers, setShortlistedUsers] = React.useState<any[]>([]);
-  const [selectedData, setSelectedData] = React.useState<any[]>([]);
-  const [declineData, setDeclineData] = React.useState<any[]>([]);
+const TabsDasboard: React.FC<TabsDasboardProps> = ({
+  onTabChange,
+  userData,
+}) => {
+  const [user, setUser] = React.useState<any>([])
+  const [interviewData, setInterviewData] = React.useState<any>([])
+  const [shortlistedUsers, setShortlistedUsers] = React.useState<any[]>([])
+  const [selectedData, setSelectedData] = React.useState<any[]>([])
+  const [declineData, setDeclineData] = React.useState<any[]>([])
   React.useEffect(() => {
     const params = {
-      key: "shortlisted_status",
-      value: "Accepted"
-    };
+      key: 'shortlisted_status',
+      value: 'Accepted',
+    }
     shortlistedCompany(params).then((res: any) => {
-      setUser(res?.data?.data);
-      const shortlistedData = res?.data?.data.filter((user: any) => user.interview_status === null);
-      setShortlistedUsers(shortlistedData);
-    });
-  }, []);
+      setUser(res?.data?.data)
+      const shortlistedData = res?.data?.data.filter(
+        (user: any) => user.interview_status === null,
+      )
+      setShortlistedUsers(shortlistedData)
+    })
+  }, [])
 
   React.useEffect(() => {
     const params = {
-      key: "interview_status",
-      value: "true"
-    };
+      key: 'interview_status',
+      value: 'true',
+    }
     shortlistedCompany(params).then((res: any) => {
-      const interData = res?.data?.data.filter((user: any) => user.offer_status === null);
-      setInterviewData(interData);
-    });
-  }, []);
+      const interData = res?.data?.data.filter(
+        (user: any) => user.offer_status === null,
+      )
+      setInterviewData(interData)
+    })
+  }, [])
   React.useEffect(() => {
     const params = {
-      key: "offer_status",
-      values: "Offer Sent"
-    };
+      key: 'offer_status',
+      values: 'Offer Sent',
+    }
 
     shortlistedCompany(params).then((res: any) => {
-      const interData = res?.data?.data.filter((user: any) => user.offer_status === "Offer Sent");
-      const interAcceptData = res?.data?.data.filter((user: any) => user.offer_status === "Offer Accepted")
-      setSelectedData([...interData, ...interAcceptData]);
-    });
-  }, []);
+      const interData = res?.data?.data.filter(
+        (user: any) => user.offer_status === 'Offer Sent',
+      )
+      const interAcceptData = res?.data?.data.filter(
+        (user: any) => user.offer_status === 'Offer Accepted',
+      )
+      setSelectedData([...interData, ...interAcceptData])
+    })
+  }, [])
 
   React.useEffect(() => {
     const params = {
-      key: "offer_status",
-      values: "Declined"
-    };
+      key: 'offer_status',
+      values: 'Declined',
+    }
 
     shortlistedCompany(params).then((res: any) => {
-      const interData = res?.data?.data.filter((user: any) => user.offer_status === "Declined");
-      setDeclineData(interData);
-    });
-  }, []);
+      const interData = res?.data?.data.filter(
+        (user: any) => user.offer_status === 'Declined',
+      )
+      setDeclineData(interData)
+    })
+  }, [])
 
   const router = useRouter()
   const { croles } = router.query
 
-  const allCfoComponent = lazy(() => import('./AllCfo').then(module => ({
-    default: (props: any) => <module.default {...props} userData={user} />
-  })));
-  const Shortlisted = lazy(() => import('./Shortlisted').then(module => ({
-    default: (props: any) => <module.default {...props} userData={shortlistedUsers} />
-  })));
-  const Interview = lazy(() => import('./Interview').then(module => ({
-    default: (props: any) => <module.default {...props} userData={interviewData} />
-  })));
-  const Selected = lazy(() => import('./Selected').then(module => ({
-    default: (props: any) => <module.default {...props} userData={selectedData} />
-  })));
-  const Declined = lazy(() => import('./Offerdecline').then(module => ({
-    default: (props: any) => <module.default {...props} userData={declineData} />
-  })));
+  const allCfoComponent = lazy(() =>
+    import('./AllCfo').then((module) => ({
+      default: (props: any) => <module.default {...props} userData={user} />,
+    })),
+  )
+  const Shortlisted = lazy(() =>
+    import('./Shortlisted').then((module) => ({
+      default: (props: any) => (
+        <module.default {...props} userData={shortlistedUsers} />
+      ),
+    })),
+  )
+  const Interview = lazy(() =>
+    import('./Interview').then((module) => ({
+      default: (props: any) => (
+        <module.default {...props} userData={interviewData} />
+      ),
+    })),
+  )
+  const Selected = lazy(() =>
+    import('./Selected').then((module) => ({
+      default: (props: any) => (
+        <module.default {...props} userData={selectedData} />
+      ),
+    })),
+  )
+  const Declined = lazy(() =>
+    import('./Offerdecline').then((module) => ({
+      default: (props: any) => (
+        <module.default {...props} userData={declineData} />
+      ),
+    })),
+  )
 
   const tabsData = [
     {
       eventKey: 'All CFO’s',
       title:
         croles === 'CFO'
-          ? `${(userData && userData.candidate_role)} (${user?.length})`
+          ? `${userData && userData.candidate_role} (${user?.length})`
           : croles === 'CHRO'
-            ? `${(userData && userData.candidate_role)} (${user?.length})`
-            : `${(userData && userData.candidate_role)} (${user?.length})`,
+            ? `${userData && userData.candidate_role} (${user?.length})`
+            : `${userData && userData.candidate_role} (${user?.length})`,
       component: allCfoComponent,
     },
     {
