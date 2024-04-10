@@ -58,3 +58,13 @@ export const companyCreateSearch = async (params: any) => {
     return err.response
   }
 }
+
+export const getLoggedInUser = async () => {
+  const token = localStorage.getItem('actu_token')
+  const userDetails = localStorage.getItem('userDetails')
+  if (token && userDetails) {
+    return userDetails && JSON.parse(userDetails)
+  } else {
+    window.location.href = '/companies/login'
+  }
+}

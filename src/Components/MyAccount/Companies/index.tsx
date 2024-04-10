@@ -1,4 +1,4 @@
-import React, { ReactNode, useState } from 'react'
+import React, { ReactNode, useEffect, useState } from 'react'
 import { Card, Tab } from 'react-bootstrap'
 import { useRemoveBodyBorder } from '../../Common/Methods'
 import myacccountStyle from '../Myaccount.module.scss'
@@ -8,32 +8,32 @@ import CompanyInfo from './CompanyInfo'
 import SecurityInfo from './Security'
 import MemberShip from './MemberShip'
 import CommunicationsPref from './CommunicationPref'
-import dynamic from 'next/dynamic'
-// import DashboardLayout from '../../DashboardLayout/DashboardLayout'
-
+import DashboardLayout from '../../../Companydashboard'
+import { getLoggedInUser } from '../../../pages/api/companiesLite'
 interface DashboardLayoutProps {
   children?: ReactNode
 }
-const DashboardLayout = dynamic(
-  () => {
-    return import('../../DashboardLayout/DashboardLayout')
-  },
-  { ssr: false },
-)
 const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
   useRemoveBodyBorder()
+  const [users, SetUsers] = useState<any>()
 
+  useEffect(() => {
+    getLoggedInUser().then((res: any) => {
+      SetUsers(res)
+    })
+  }, [])
   const myaccount = {
     personalInfo: {
-      firstname: 'Christie',
-      lastname: 'Rose',
-      roles: 'Chief Exectutive Officer',
-      phone: '9899898989',
-      email: 'christie.rose@gmail.com',
+      firstname: users?.first_name || '',
+      lastname: users?.last_name || '',
+      roles: users?.designation,
+      phone: users?.phone,
+      email: users?.email,
+      user_profile: users?.user_profile,
     },
     companyInfo: {
-      orgName: 'Sheldon',
-      location: 'Buffalo, New York',
+      orgName: users?.company_name,
+      location: users?.location,
       type_of_business: 'Public',
       industry: 'Software and Services',
       url: 'www.tesla.com',
