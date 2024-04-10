@@ -2,48 +2,113 @@ import React, { lazy } from 'react'
 // import MyTabsComponent from '../../Common/navTabs';
 import { useRouter } from 'next/router'
 import MyTabsComponent from '../../../../../Companydashboard/Common/navTabs'
-const AllCfo = lazy(() => import('./AllCfo'))
-const Interview = lazy(() => import('./Interview'))
-const Shortlisted = lazy(() => import('./Shortlisted'))
-const Selected = lazy(() => import('./Selected'))
-const Declined = lazy(() => import('./Offerdecline'))
+import { shortlistedCompany } from '../../../../../pages/api/companiesOnboarding'
 interface TabsDasboardProps {
-  // eslint-disable-next-line no-unused-vars
+  userData: any
   onTabChange: (key: string) => void
 }
 
-const TabsDasboard: React.FC<TabsDasboardProps> = ({ onTabChange }) => {
+const TabsDasboard: React.FC<TabsDasboardProps> = ({ onTabChange, userData }) => {
+  const [user, setUser] = React.useState<any>([]);
+  const [interviewData, setInterviewData] = React.useState<any>([]);
+  const [shortlistedUsers, setShortlistedUsers] = React.useState<any[]>([]);
+  const [selectedData, setSelectedData] = React.useState<any[]>([]);
+  const [declineData, setDeclineData] = React.useState<any[]>([]);
+  React.useEffect(() => {
+    const params = {
+      key: "shortlisted_status",
+      value: "Accepted"
+    };
+    shortlistedCompany(params).then((res: any) => {
+      setUser(res?.data?.data);
+      const shortlistedData = res?.data?.data.filter((user: any) => user.interview_status === null);
+      setShortlistedUsers(shortlistedData);
+    });
+  }, []);
+
+  React.useEffect(() => {
+    const params = {
+      key: "interview_status",
+      value: "true"
+    };
+    shortlistedCompany(params).then((res: any) => {
+      const interData = res?.data?.data.filter((user: any) => user.offer_status === null);
+      setInterviewData(interData);
+    });
+  }, []);
+  React.useEffect(() => {
+    const params = {
+      key: "offer_status",
+      values: "Offer Sent"
+    };
+
+    shortlistedCompany(params).then((res: any) => {
+      const interData = res?.data?.data.filter((user: any) => user.offer_status === "Offer Sent");
+      const interAcceptData = res?.data?.data.filter((user: any) => user.offer_status === "Offer Accepted")
+      setSelectedData([...interData, ...interAcceptData]);
+    });
+  }, []);
+
+  React.useEffect(() => {
+    const params = {
+      key: "offer_status",
+      values: "Declined"
+    };
+
+    shortlistedCompany(params).then((res: any) => {
+      const interData = res?.data?.data.filter((user: any) => user.offer_status === "Declined");
+      setDeclineData(interData);
+    });
+  }, []);
+
   const router = useRouter()
   const { croles } = router.query
+
+  const allCfoComponent = lazy(() => import('./AllCfo').then(module => ({
+    default: (props: any) => <module.default {...props} userData={user} />
+  })));
+  const Shortlisted = lazy(() => import('./Shortlisted').then(module => ({
+    default: (props: any) => <module.default {...props} userData={shortlistedUsers} />
+  })));
+  const Interview = lazy(() => import('./Interview').then(module => ({
+    default: (props: any) => <module.default {...props} userData={interviewData} />
+  })));
+  const Selected = lazy(() => import('./Selected').then(module => ({
+    default: (props: any) => <module.default {...props} userData={selectedData} />
+  })));
+  const Declined = lazy(() => import('./Offerdecline').then(module => ({
+    default: (props: any) => <module.default {...props} userData={declineData} />
+  })));
+
   const tabsData = [
     {
       eventKey: 'All CFO’s',
       title:
         croles === 'CFO'
-          ? "All CFO’s' (25)"
+          ? `${(userData && userData.candidate_role)} (${user?.length})`
           : croles === 'CHRO'
-            ? "All CHRO's (25)"
-            : "All CEO's (25)",
-      component: AllCfo,
+            ? `${(userData && userData.candidate_role)} (${user?.length})`
+            : `${(userData && userData.candidate_role)} (${user?.length})`,
+      component: allCfoComponent,
     },
     {
       eventKey: 'Shortlisted',
-      title: 'Shortlisted (5)',
+      title: `Shortlisted (${shortlistedUsers?.length})`,
       component: Shortlisted,
     },
     {
       eventKey: 'Interview',
-      title: 'Interview (3)',
+      title: `Interview (${interviewData?.length})`,
       component: Interview,
     },
     {
       eventKey: 'Selected',
-      title: 'Selected',
+      title: `Selected (${selectedData?.length})`,
       component: Selected,
     },
     {
       eventKey: 'Offer Declined',
-      title: 'Offer Declined (1)',
+      title: `Offer Declined (${declineData?.length})`,
       component: Declined,
     },
   ]

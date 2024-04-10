@@ -1,37 +1,37 @@
-// pages/onboarding/role/[role].tsx
-import React from 'react'
-import { useRouter } from 'next/router'
-import CFO from '../../../../Companydashboard/dashboard/Csuit/CFO'
-
-import { useRemoveBodyBorder } from '../../../../Components/Common/Methods'
+import React, { useState, useEffect } from 'react';
+import { useRouter } from 'next/router';
+import CFO from '../../../../Companydashboard/dashboard/Csuit/CFO';
+import { useRemoveBodyBorder } from '../../../../Components/Common/Methods';
 
 const RolesPage = () => {
-  const router = useRouter()
-  const { croles, userData } = router.query
-  console.log(croles)
-  //removing border
-  let userDataObj: any = null;
+  const router = useRouter();
+  const { userData } = router.query;
+  const [userDataObj, setUserDataObj] = useState(null);
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (userData) {
       try {
         const userDataString = Array.isArray(userData) ? userData.join(',') : userData.toString();
-        userDataObj = JSON.parse(userDataString);
-        localStorage.setItem('userDataObj', JSON.stringify(userDataObj));
+        const parsedUserData = JSON.parse(userDataString);
+        localStorage.setItem('userDataObj', JSON.stringify(parsedUserData));
+        setUserDataObj(parsedUserData);
       } catch (error) {
         console.error("Error parsing userData:", error);
       }
     } else {
       const storedUserDataObj = localStorage.getItem('userDataObj');
       if (storedUserDataObj) {
-        userDataObj = JSON.parse(storedUserDataObj);
+        const parsedStoredUserData = JSON.parse(storedUserDataObj);
+        setUserDataObj(parsedStoredUserData);
       }
     }
   }, [userData]);
-  useRemoveBodyBorder()
-  console.log(userDataObj, "daaa")
 
-  return <div><CFO /></div>
-}
+  useRemoveBodyBorder();
 
-export default RolesPage
+  console.log(userDataObj, "daaa");
+
+  return <div><CFO userData={userDataObj} /></div>;
+};
+
+export default RolesPage;

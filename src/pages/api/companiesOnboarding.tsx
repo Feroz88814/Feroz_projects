@@ -147,11 +147,37 @@ export const acceptConnectionRequest = async (params: any) => {
     return err.response
   }
 }
+export const offerAccept = async (params: any) => {
+  const token = localStorage.getItem('actu_token')
+  try {
+    const response = await axios.post(
+      base_url_app + '/shortlisted-candidatelist/update-offer-status-by-user',
+      params,
+      { headers: { Authorization: `Bearer ${token}` } },
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
 export const shortlistedCompany = async (params: any) => {
   const token = localStorage.getItem('actu_token')
   try {
     const response = await axios.post(
       base_url_app + '/shortlisted-candidatelist/get-candidates-data',
+      params,
+      { headers: { Authorization: `Bearer ${token}` } },
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
+export const interviewCompany = async (params: any) => {
+  const token = localStorage.getItem('actu_token')
+  try {
+    const response = await axios.post(
+      base_url_app + '/shortlisted-candidatelist/update-candidate-status',
       params,
       { headers: { Authorization: `Bearer ${token}` } },
     )

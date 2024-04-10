@@ -2,7 +2,7 @@ import React from 'react'
 import styles from './companies.module.scss'
 import CompanyCard from '../../jobCard'
 import teslaIcon from '../../../../../../public/images/dashboard/Jobs/tesla.png'
-import { acceptConnectionRequest } from '../../../../../pages/api/companiesOnboarding'
+import { acceptConnectionRequest, offerAccept } from '../../../../../pages/api/companiesOnboarding'
 // import CustomModal from '../../../../Common/modal'
 // import Accepted from '../../modalPopups/Accepted'
 // import CateogrieSteps from '../../cateogrieSteps'
@@ -13,20 +13,25 @@ interface CompaniesProps {
 }
 
 const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
-  console.log("terra", data);
-  // const [status, setStatus] = useState<string>("Accept Offer")
-  // const [modalContent, setModalContent] = useState<'Accept' | 'Decline'>(
-  //   'Accept',
-  // )
 
-
-
-  // Function to handle accepting or declining connection request
   const handleConnectionAction = async (action: string) => {
     try {
       const response = await acceptConnectionRequest({
         shortlisted_id: data[0].shortlisted_id,
         shortlisted_status: action
+      });
+      console.log('Response:', response.data);
+      window.location.reload();
+    } catch (error) {
+      console.error('Error:', error);
+
+    }
+  };
+  const handleAcceptOffer = async (action: string) => {
+    try {
+      const response = await offerAccept({
+        shortlisted_id: data[0].shortlisted_id,
+        offer_status: action
       });
       console.log('Response:', response.data);
       window.location.reload();
@@ -38,7 +43,11 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
   const isRequestSent = data && data[0]?.shortlisted_status === "Request Sent";
   const isRequestDeclined = data && data[0]?.shortlisted_status === "Request Declined"
   const isRequestAccept = data && data[0]?.shortlisted_status === "Accepted";
+  const isOfferAccepted = data && data[0]?.offer_status === "Offer Sent"
+  const isOfferAccept = data && data[0]?.offer_status === "Offer Accepted"
+  const isOfferDecline = data && data[0]?.offer_status === "Declined"
   // const [modalIsOpen, setModalIsOpen] = useState(false)
+
 
   // const generateListHtml = (param: any) => {
   //   const itemsToUse = param
@@ -115,7 +124,7 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
                 </button>
               </>
             )}
-            {isRequestAccept &&
+            {isRequestAccept && !isOfferAccepted && !isOfferAccept && !isOfferDecline &&
               (
                 <button
                   className={`act-btn act-btn-primary ${`${styles['act_withdraw_connection']}`}`}
@@ -130,8 +139,8 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
               Decline
             </span>}
           </div>
-          {/* <div className={styles['act-cardlg__header-right']}>
-
+          <div className={styles['act-cardlg__header-right']}>
+            {/* 
             {data[0].jobstatus === 'Offer Made' && status !== "Offer Accepted" &&
               status !== "Declined"
               && (
@@ -141,9 +150,9 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
                 >
                   Decline
                 </span>
-              )}
+              )} */}
 
-            {data[0].jobstatus === "Need to Apply" && (
+            {/* {data[0].jobstatus === "Need to Apply" && (
               <button
                 className={`act-btn act-btn-primary ${styles['act-modaloveride-btn']
                   } ${status === 'Need to Apply'
@@ -157,8 +166,12 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
               >
                 Apply
               </button>
-            )}
-            {data[0].jobstatus === 'Offer Made' && (
+            )} */}
+            {isOfferAccepted && !isOfferAccept &&
+              <button className={`${styles['act-connection-decline']}`} onClick={() => handleAcceptOffer('Declined')}>
+                Decline
+              </button>}
+            {isOfferAccepted && !isOfferAccept && (
               <button
                 className={`act-btn act-btn-primary ${styles['act-modaloveride-btn']
                   } ${status === 'Offer Accepted'
@@ -168,13 +181,25 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
                       : ''
                   }`}
 
-                onClick={() => toggleModal('Accept')}
+                onClick={() => handleAcceptOffer('Offer Accepted')}
               >
-                {status}
+                Accept Offer
               </button>
             )}
 
-            {data[0].jobstatus === "In process" &&
+            <div className={styles['act-cardlg__header-right']}>
+              {isOfferAccept &&
+                <span className={styles['act-accepted-sucess']}>
+                  Offer accepted
+                </span>}
+            </div>
+            <div className={styles['act-cardlg__header-right']}>
+              {isOfferDecline &&
+                <span className={styles['act-decline']}>
+                  Declined
+                </span>}
+            </div>
+            {/* {data[0].jobstatus === "In process" &&
               (
                 <button
                   className={`act-btn act-btn-primary ${withdrawn === 'Withdraw Connection'
@@ -185,9 +210,9 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
                 >
                   {withdrawn}
                 </button>
-              )}
+              )} */}
 
-            <CustomModal
+            {/* <CustomModal
               dynamicClass="act-modal-sm"
               isOpen={modalIsOpen}
               closeModal={closeModal}
@@ -198,8 +223,8 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
                   type={modalContent}
                 />
               }
-            />
-          </div> */}
+            /> */}
+          </div>
         </div>
 
 
@@ -214,7 +239,7 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
           />
         </div>
       </div>}
-    </div>
+    </div >
 
   )
 }

@@ -17,7 +17,7 @@ const TotalExperience = ({ companiesData12 }: any) => {
   ) : 0
 
 
-  console.log("madhu", companiesData12, totalExperience)
+
   useEffect(() => {
     if (Array.isArray(companiesData12) && companiesData12.length > 4) {
       setNumColumns(4)
@@ -71,12 +71,14 @@ const TotalExperience = ({ companiesData12 }: any) => {
           {companiesData12?.map((company: any, index: number) => (
             (company?.user_experience.map((exp: any, expIndex: number) => (
               <>
-                <div
-                  className={styles['act-gradient-circle']}
-                  style={{ backgroundColor: paths[index % 2]?.color }} // Apply optional chaining here
-                ></div>
+
                 <li key={expIndex} className={styles['act-companies-list__item']}  >
-                  <div className={`${styles['act-companyexp']} fw-semibold fs-20 txt-blue-70`}> {exp.company_name + "-" + exp.experience_years}</div>
+                  <div
+                    className={styles['act-gradient-circle']}
+                    style={{ backgroundColor: paths[index % 2]?.color }} // Apply optional chaining here
+                  ></div>
+                  <div className={`${styles['act-companyexp']} fw-semibold fs-20 txt-blue-70`}>   {exp.company_name + "-" + (exp.experience_years > 1 ? exp.experience_years + " years" : exp.experience_years + " year")}</div>
+                  <div>{exp.start_date.slice(0, 4) + " - " + exp.end_date.slice(0, 4)}</div>
                   <div>{exp.industry}</div>
                   <div>{exp.location}</div>
                 </li>

@@ -11,6 +11,7 @@ import Icon2 from '../../../../../../public/images/CFO/brief_case.png'
 import Icon3 from '../../../../../../public/images/CFO/map.png'
 import emailIcon from '../../../../../../public/images/CFO/mail.png'
 import { getTabkey } from '../../../../../Companydashboard/Common/navTabs'
+import { interviewCompany } from '../../../../../pages/api/companiesOnboarding'
 
 
 const ProfileDataItem = ({ imageUrl, title, isLast }: any) => (
@@ -29,7 +30,35 @@ const ProfileDataItem = ({ imageUrl, title, isLast }: any) => (
   </div>
 )
 const ProfileHead = ({ title, subTitle, email, imageMain, showButtons = true, profileData1 }: any) => {
-  console.log("tetrrr", profileData1)
+
+  const handleMoveToInterview = async () => {
+    const data = {
+      shortlisted_id: profileData1[0].shortlisted_id,
+      key: "interview_status",
+      value: true
+    };
+    try {
+      const response = await interviewCompany(data);
+      console.log(response);
+      window.location.reload();
+    } catch (error) {
+      console.error(error);
+    }
+  };
+  const handleOffer = async () => {
+    const data = {
+      shortlisted_id: profileData1[0].shortlisted_id,
+      key: "offer_status",
+      value: "Offer Sent"
+    };
+    try {
+      const response = await interviewCompany(data);
+      console.log(response);
+      window.location.reload();
+    } catch (error) {
+      console.error(error);
+    }
+  };
   const profileData = [
     {
       title: `${profileData1 && profileData1[0]?.name_of_the_company}`,
@@ -69,7 +98,7 @@ const ProfileHead = ({ title, subTitle, email, imageMain, showButtons = true, pr
                     />
 
                     <span className={`${styles.__offer_text} fs-12 mx-1`}>
-                      {showButtons ? 'Offer Accepted' : 'Selected'}
+                      {profileData1 && profileData1[0].offer_status === "Offer Sent" ? 'Offer Sent' : 'Offer Accepted'}
                     </span>
                   </>
                 )}
@@ -88,10 +117,11 @@ const ProfileHead = ({ title, subTitle, email, imageMain, showButtons = true, pr
                   Drop
                 </button>
               )}
-            {showButtons && tabkey === 'Shortlisted' && (
+            {profileData1 && profileData1[0].offer_status === null && tabkey === 'Shortlisted' && (
               <button
                 type="submit"
                 className="act-btn act-btn-primary py-2 fs-16 d-flex gap-2 align-items-center"
+                onClick={handleMoveToInterview}
               >
                 Move to Interview
               </button>
@@ -100,13 +130,14 @@ const ProfileHead = ({ title, subTitle, email, imageMain, showButtons = true, pr
               <button
                 type="submit"
                 className="act-btn act-btn-primary py-2 d-flex gap-2 align-items-center"
+                onClick={handleOffer}
               >
                 Offer Job
               </button>
             )}
             {showButtons && tabkey === 'Selected' && (
               <Link href="/companieslite/completesearch">
-                <button type="submit" className="act-btn act-btn-primary py-2">
+                <button type="submit" className="act-btn act-btn-primary py-2" disabled={profileData1[0].offer_status === "Offer Sent" ? true : false}>
                   Complete Search
                 </button>
               </Link>
