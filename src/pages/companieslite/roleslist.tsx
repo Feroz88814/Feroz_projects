@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import Image from 'next/image'
-import DashboardLayout from '../../Companydashboard'
 import HeadingComponent from '../../Companydashboard/Common/Title'
 import styles from '../../Companydashboard/dashboard/dashboard.module.scss'
 import historyIcon from '../../../public/images/dashboard/history_icon.png'
@@ -47,7 +46,6 @@ const RolesList = () => {
 
   return (
     <div>
-      <DashboardLayout>
         {/* main head */}
 
         {dashData.Users && dashData.Users.length > 0 ?
@@ -134,7 +132,6 @@ const RolesList = () => {
             </div>
           </div>
           )}
-      </DashboardLayout>
     </div>
   )
 }

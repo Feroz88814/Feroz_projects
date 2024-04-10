@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react'
-import DashboardLayout from '../../Companydashboard'
 import { Row, Col, Container } from 'react-bootstrap'
 import styles from './News.module.scss'
 import IntroPanel from './introPanel'
@@ -56,7 +55,6 @@ const News = () => {
   }, [apiUrl])
 
   return (
-    <DashboardLayout>
       <div className={styles['act-news-container']}>
         <Container fluid>
           <Row>
@@ -69,7 +67,6 @@ const News = () => {
           </Row>
         </Container>
       </div>
-    </DashboardLayout>
   )
 }
 

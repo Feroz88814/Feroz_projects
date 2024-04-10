@@ -4,6 +4,7 @@ import Dashboard from '../../../Companydashboard/dashboard'
 import Portfolio from '../../../Companydashboard/Portfolio'
 import News from '../../../Companydashboard/News'
 import MyAccountCompanies from '../../../Components/MyAccount/Companies'
+import Companydashboard from '../../../Companydashboard'
 
 const DashboardPage = () => {
   const router = useRouter()
@@ -25,7 +26,7 @@ const DashboardPage = () => {
     }
   }
 
-  return <>{getPageContent()}</>
+  return <Companydashboard>{getPageContent()}</Companydashboard>
 }
 
 export default DashboardPage

@@ -1,5 +1,4 @@
 import React from 'react'
-import DashboardLayout from '../../Companydashboard'
 import ProfileCard from './profileCard'
 import AboutNetwork from './aboutNetwork'
 import CompanyDetails from '../../Companydashboard/Portfolio/companyDetails'
@@ -14,8 +13,6 @@ const Portfolio = () => {
     })
   }, [])
   return (
-    <div>
-      <DashboardLayout>
         <div className="act-bgasgray">
           <div className={`${styles['act-portfolio-container']}`}>
             <ProfileCard data={proData} />
@@ -23,8 +20,6 @@ const Portfolio = () => {
             <CompanyDetails data={proData} />
           </div>
         </div>
-      </DashboardLayout>
-    </div>
   )
 }
 

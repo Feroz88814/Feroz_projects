@@ -8,7 +8,6 @@ import CompanyInfo from './CompanyInfo'
 import SecurityInfo from './Security'
 import MemberShip from './MemberShip'
 import CommunicationsPref from './CommunicationPref'
-import DashboardLayout from '../../../Companydashboard'
 import { getLoggedInUser } from '../../../pages/api/companiesLite'
 interface DashboardLayoutProps {
   children?: ReactNode
@@ -88,8 +87,6 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
   }
 
   return (
-    <div className={`${myacccountStyle.main_layout}`}>
-      <DashboardLayout>
         <div className={`${myacccountStyle.inner_layout}`}>
           <Tab.Container id="myaccount" defaultActiveKey="0">
             <Card className="p-4 pb-0">
@@ -108,8 +105,6 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
             {TabContentComponent && <TabContentComponent />}
           </Tab.Container>
         </div>
-      </DashboardLayout>
-    </div>
   )
 }
 
