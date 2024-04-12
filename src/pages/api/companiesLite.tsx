@@ -58,6 +58,26 @@ export const companyCreateSearch = async (params: any) => {
     return err.response
   }
 }
+export const salaryDetail = async (params: any) => {
+  const formVal = {
+    shortlisted_id: params,
+    annual_base_salary: params,
+    annual_cash_bonus: params,
+    annual_stock_grant_value: params,
+    stock_option_units: params,
+  }
+  console.log('formVal', formVal)
+  try {
+    const response = await api.post(
+      base_url_app + '/shortlisted-candidatelist/add-salary-details',
+      formVal,
+      getAuthToken(),
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
 
 export const getLoggedInUser = async () => {
   const token = localStorage.getItem('actu_token')

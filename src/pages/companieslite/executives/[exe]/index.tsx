@@ -7,21 +7,13 @@ import { useRemoveBodyBorder } from '../../../../Components/Common/Methods'
 const ExecutivePage = () => {
   const router = useRouter()
   const { exe } = router.query
-
+console.log(exe)
   //removing border
   useRemoveBodyBorder()
 
-  const renderExeSpecificComponents = () => {
-    switch (exe) {
-      case 'CSuiteLeader':
-        return <CSUIT />
 
-      default:
-        return <p>Invalid role</p>
-    }
-  }
 
-  return <div>{renderExeSpecificComponents()}</div>
+  return <div><CSUIT /></div>
 }
 
 export default ExecutivePage

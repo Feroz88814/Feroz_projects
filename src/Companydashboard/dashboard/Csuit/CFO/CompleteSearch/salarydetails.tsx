@@ -1,152 +1,102 @@
 import React from 'react'
 import styles from '../../../../../Companydashboard/dashboard/dashboard.module.scss'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
+import { salaryDetail } from '../../../../../pages/api/companiesLite';
 
 function SalaryPage() {
+  const handleSubmit = async (values: any, { setSubmitting }: any) => {
+    try {
+
+      const response = await salaryDetail({
+        shortlisted_id: '66163ed7630d5539cd21666d',
+        annual_base_salary: values.annual_base_salary,
+        annual_cash_bonus: values.annual_cash_bonus,
+        annual_stock_grant_value: values.annual_stock_grant_value,
+        stock_option_units: values.stock_option_units
+      });
+      console.log(response.data); // Log the response if needed
+    } catch (error) {
+      console.error('Error:', error);
+    } finally {
+      setSubmitting(false); // Set submitting to false regardless of success or failure
+    }
+  };
   return (
     <Formik
-      initialValues={{}}
-      validationSchema={() => {
-        // Default empty schema if none of the conditions match
+      initialValues={{
+        annual_base_salary: '',
+        annual_cash_bonus: '',
+        annual_stock_grant_value: '',
+        stock_option_units: ''
       }}
-      onSubmit={(values, {}) => {
-        // Add your form submission logic here
-        console.log(values)
-      }}
+      onSubmit={handleSubmit}
     >
       <Form>
-        <div
-          className={`${styles['field-container-csuit']} d-flex justify-content-center align-items-center`}
-        >
+        <div className={`${styles['field-container-csuit']} d-flex justify-content-center align-items-center`}>
           <div className={`${styles['field-label-suit']} form-floating me-4`}>
-            <label htmlFor="ticket_symbol" className="form-label">
+            <label htmlFor="annual_base_salary" className="form-label">
               Annual Base Salary
             </label>
-            <ErrorMessage
-              className="error"
-              name="ticket_symbol"
-              component="div"
-            />
-          </div>
-
-          <div className={`${styles['field-label-suit']} form-floating`}>
             <Field
-              type="company_name"
+              type="number"
               className="form-control"
-              name="company_name"
-              id="company_name"
+              name="annual_base_salary"
+              id="annual_base_salary"
               autoComplete="off"
               placeholder=" "
             />
-
-            <ErrorMessage
-              className="error"
-              name="company_name"
-              component="div"
-            />
+            <ErrorMessage className="error" name="annual_base_salary" component="div" />
           </div>
-        </div>
 
-        <div
-          className={`${styles['field-container-csuit']} d-flex justify-content-center align-items-center`}
-        >
-          <div className={`${styles['field-label-suit']} form-floating me-4`}>
-            <label htmlFor="ticket_symbol" className="form-label">
+          <div className={`${styles['field-label-suit']} form-floating`}>
+            <label htmlFor="annual_cash_bonus" className="form-label">
               Annual Cash Bonus
             </label>
-            <ErrorMessage
-              className="error"
-              name="ticket_symbol"
-              component="div"
-            />
-          </div>
-
-          <div className={`${styles['field-label-suit']} form-floating`}>
             <Field
-              type="company_name"
+              type="number"
               className="form-control"
-              name="company_name"
-              id="company_name"
+              name="annual_cash_bonus"
+              id="annual_cash_bonus"
               autoComplete="off"
               placeholder=" "
             />
-            {/* <label htmlFor="company_name" className="form-label">
-              Max (in millions of dollars)
-            </label> */}
-            <ErrorMessage
-              className="error"
-              name="company_name"
-              component="div"
-            />
+            <ErrorMessage className="error" name="annual_cash_bonus" component="div" />
           </div>
         </div>
-        <div
-          className={`${styles['field-container-csuit']} d-flex justify-content-center align-items-center`}
-        >
+
+        <div className={`${styles['field-container-csuit']} d-flex justify-content-center align-items-center`}>
           <div className={`${styles['field-label-suit']} form-floating me-4`}>
-            <label htmlFor="ticket_symbol" className="form-label">
+            <label htmlFor="annual_stock_grant_value" className="form-label">
               Annual Stock Grant Value
             </label>
-            <ErrorMessage
-              className="error"
-              name="ticket_symbol"
-              component="div"
-            />
-          </div>
-
-          <div className={`${styles['field-label-suit']} form-floating`}>
             <Field
-              type="company_name"
+              type="number"
               className="form-control"
-              name="company_name"
-              id="company_name"
+              name="annual_stock_grant_value"
+              id="annual_stock_grant_value"
               autoComplete="off"
               placeholder=" "
             />
-            {/* <label htmlFor="company_name" className="form-label">
-              Max (in millions of dollars)
-            </label> */}
-            <ErrorMessage
-              className="error"
-              name="company_name"
-              component="div"
-            />
+            <ErrorMessage className="error" name="annual_stock_grant_value" component="div" />
           </div>
-        </div>
-        <div
-          className={`${styles['field-container-csuit']} d-flex justify-content-center align-items-center`}
-        >
-          <div className={`${styles['field-label-suit']} form-floating me-4`}>
-            <label htmlFor="ticket_symbol" className="form-label">
+
+          <div className={`${styles['field-label-suit']} form-floating`}>
+            <label htmlFor="stock_option_units" className="form-label">
               Stock Option Units
             </label>
-            <ErrorMessage
-              className="error"
-              name="ticket_symbol"
-              component="div"
-            />
-          </div>
-
-          <div className={`${styles['field-label-suit']} form-floating`}>
             <Field
-              type="company_name"
+              type="number"
               className="form-control"
-              name="company_name"
-              id="company_name"
+              name="stock_option_units"
+              id="stock_option_units"
               autoComplete="off"
               placeholder=" "
             />
-            {/* <label htmlFor="company_name" className="form-label">
-              Max (in millions of dollars)
-            </label> */}
-            <ErrorMessage
-              className="error"
-              name="company_name"
-              component="div"
-            />
+            <ErrorMessage className="error" name="stock_option_units" component="div" />
           </div>
         </div>
       </Form>
+
     </Formik>
   )
 }

@@ -10,12 +10,13 @@ import Datafetch from '../../../Onboarding/DataFetching'
 import PageContent from './Pagecontent/pagecontent'
 import PageContent2 from './Pagecontent/pagecontent2'
 import PageContent3 from './Pagecontent/pagecontent3'
-import PageContent4 from './Pagecontent/tableContent1'
 import { Col } from 'react-bootstrap'
 // import * as Yup from 'yup'
 import BackIcon from '../../../Components/Common/BackIcon'
 import { companyCreateSearch } from '../../../pages/api/companiesLite'
 import dynamic from 'next/dynamic'
+import TableContent1 from './Pagecontent/tableContent1'
+import { getConnectData } from '../../../pages/api/dashboard'
 
 const initialValues = {
   1: '',
@@ -30,6 +31,7 @@ const DashboardLayout = dynamic(
 )
 const Executive = () => {
   const router = useRouter()
+  const [userData, setUserData] = React.useState<any>([])
   const totalSteps = 4
   const [currentStep, setCurrentStep] = useState(1)
   const [formData, setFormData] = useState<any>(initialValues)
@@ -42,7 +44,13 @@ const Executive = () => {
             ? 'c-suite-executive'
             : 'c-suite-successor',
         })
-          .then((res) => console.log(res))
+          .then((res) => {
+            if (res?.data?.success) {
+              getConnectData(res?.data?.data?._id).then((res: any) => {
+                setUserData(res?.data)
+              })
+            }
+          })
           .catch((err) => console.log(err))
       }
       setCurrentStep(currentStep + 1)
@@ -58,7 +66,7 @@ const Executive = () => {
       router.push('/companieslite/executive')
     }
   }
-
+  console.log("ani;", userData)
   const handleViewSearch = () => {
     router.push(`/companieslite/roleslist`)
   }
@@ -95,13 +103,13 @@ const Executive = () => {
           ) : (
             <>
               <TableHeading
-                title="Matched CFOs (30)"
+                title={`Matched ${userData?.data && userData?.data[0]?.searchdata?.candidate_role} (${userData?.data && userData?.data[0]?.users.length})`}
                 handlesearch={handleViewSearch}
               />
             </>
           )}
         </div>
-        {currentStep === 4 && <PageContent4 />}
+        {currentStep === 4 && <TableContent1 userData={userData.data} />}
         {currentStep !== 4 && (
           <div className={` d-flex justify-content-around gap-3 p-4`}>
             <Col xs={12} md={5}>
@@ -127,7 +135,7 @@ const Executive = () => {
                 )}
                 {currentStep === 3 && (
                   <PageContent3
-                    data2={data[1]}
+                    data2={data[5]}
                     selected={formData[currentStep]}
                     handleChange={handleFormData}
                   />
@@ -150,17 +158,17 @@ const Executive = () => {
                         ? formData[currentStep] == ''
                         : currentStep == 2
                           ? formData[currentStep] == '' ||
-                            Object.values(formData[currentStep]).length != 5 ||
+                          Object.values(formData[currentStep]).length != 5 ||
+                          !Object.values(formData[currentStep]).every(
+                            (x: any) => x != '' || x.length != 0,
+                          )
+                          : currentStep == 3
+                            ? formData[currentStep] == '' ||
+                            Object.values(formData[currentStep]).length !=
+                            6 ||
                             !Object.values(formData[currentStep]).every(
                               (x: any) => x != '' || x.length != 0,
                             )
-                          : currentStep == 3
-                            ? formData[currentStep] == '' ||
-                              Object.values(formData[currentStep]).length !=
-                                6 ||
-                              !Object.values(formData[currentStep]).every(
-                                (x: any) => x != '' || x.length != 0,
-                              )
                             : false
                     }
                     className={`${styles.act_stepNext} act-btn act-btn-primary fs-16 mt-0`}
