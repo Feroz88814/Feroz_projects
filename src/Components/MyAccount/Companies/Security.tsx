@@ -7,8 +7,9 @@ import { CustomDropdown } from '../../customDropdown'
 import { changeCompanyPassword } from '../../../pages/api/companyMyAccount'
 import { useRouter } from 'next/router'
 import { showToast } from '../../Common/Methods'
+//import { deleteMyaccount } from '../../../pages/api/companiesLite'
 
-const SecurityInfo = ({ data }: any) => {
+const SecurityInfo = ({ data, predata }: any) => {
   const router = useRouter()
   const changePassword = {
     oldPass: '',
@@ -50,7 +51,17 @@ const SecurityInfo = ({ data }: any) => {
       })
       .catch((err) => showToast(err.message))
   }
-  console.log(data, 'data')
+
+  const handleDeleteAccount = () => {
+    console.log(predata)
+    // deleteMyaccount(data?.company_id).then((res: any) => {
+    //   if (res?.data.success) {
+    //     showToast('Account deleted successfully', 'success')
+    //   } else {
+    //     showToast('Something went wrong, please try again later', 'error')
+    //   }
+    // })
+  }
 
   return (
     <div>
@@ -284,7 +295,11 @@ const SecurityInfo = ({ data }: any) => {
         </h6>
         <div className={`${styles.security_tab} row mt-2 mb-4`}>
           <div className="col-6">
-            <button type="submit" className="act-btn act-border act-border-pri">
+            <button
+              type="submit"
+              className="act-btn act-border act-border-pri"
+              onClick={handleDeleteAccount}
+            >
               Delete Account
             </button>
           </div>
