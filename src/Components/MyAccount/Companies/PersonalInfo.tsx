@@ -14,8 +14,8 @@ const PersonalInfo = ({ data, predata }: any) => {
   const [image, setImage] = useState<any>()
 
   const initialValues = {
-    firstname: data?.firstname,
-    lastname: data?.lastname,
+    first_name: data?.firstname,
+    last_name: data?.lastname,
     designation: data?.designation,
     phone: data?.phone,
     email: data?.email,
@@ -31,8 +31,8 @@ const PersonalInfo = ({ data, predata }: any) => {
     setRoles(defaultSelected)
   }, [])
   const validationSchema = Yup.object({
-    firstname: Yup.string().required('Enter your first name'),
-    lastname: Yup.string().required('Enter your last name'),
+    first_name: Yup.string().required('Enter your first name'),
+    last_name: Yup.string().required('Enter your last name'),
     designation: Yup.string().required('Select your role'),
     phone: Yup.string().required('Enter your phone'),
   })
@@ -67,8 +67,8 @@ const PersonalInfo = ({ data, predata }: any) => {
                   <Field
                     type="text"
                     className="form-control act-border-gray fs-20"
-                    name="firstname"
-                    id="firstname"
+                    name="first_name"
+                    id="first_name"
                     autocomplete="off"
                     placeholder=" "
                   />
@@ -77,7 +77,7 @@ const PersonalInfo = ({ data, predata }: any) => {
                   </label>
                   <ErrorMessage
                     className="error"
-                    name="firstname"
+                    name="first_name"
                     component="div"
                   />
                 </div>
@@ -85,8 +85,8 @@ const PersonalInfo = ({ data, predata }: any) => {
                   <Field
                     type="text"
                     className="form-control act-border-gray fs-20"
-                    name="lastname"
-                    id="lastname"
+                    name="last_name"
+                    id="last_name"
                     autocomplete="off"
                     placeholder=" "
                   />
@@ -95,7 +95,7 @@ const PersonalInfo = ({ data, predata }: any) => {
                   </label>
                   <ErrorMessage
                     className="error"
-                    name="lastname"
+                    name="last_name"
                     component="div"
                   />
                 </div>
