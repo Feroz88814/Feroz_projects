@@ -2,24 +2,19 @@ import React from 'react'
 
 import PortfolioBanners from '../../Companydashboard/Portfolio/portfolioBanners'
 import RolesList from '../../pages/companieslite/roleslist'
-import DashboardLayout from '../../Companydashboard'
 const Dashboard = () => {
   const [showCompanyPortfolio, setShowCompanyPortfolio] = React.useState(false)
   const handleViewCompanyPortfolio = () => {
     setShowCompanyPortfolio(true)
   }
   return (
-    <div>
+    <>
       {showCompanyPortfolio ? (
-        <>
-          <RolesList />
-        </>
+        <RolesList />
       ) : (
-        <DashboardLayout>
-          <PortfolioBanners newSearchPage={handleViewCompanyPortfolio} />
-        </DashboardLayout>
+        <PortfolioBanners newSearchPage={handleViewCompanyPortfolio} />
       )}
-    </div>
+    </>
   )
 }
 

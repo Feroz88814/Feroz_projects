@@ -1,69 +1,37 @@
 import React, { useState } from 'react'
 import CustomTabs from '../../../../Common/customTabs'
-// import CustomCard from '../../../Common/Cards';
 import styles from './tabsdashboard.module.scss'
-import Content1 from '../Tabscontent/Profile/Profile1'
-import Content2 from '../Tabscontent/Profile/Profile2'
-import Content3 from '../Tabscontent/Profile/Profile3'
-import James from '../../../../../../public/images/CFO/james.png'
-import Ana from '../../../../../../public/images/CFO/ana.png'
-import Noah from '../../../../../../public/images/CFO/noah.png'
-// import Chloe from '../../../../../../public/images/CFO/chloe.png'
-// import Oliver from '../../../../../../public/images/CFO/oliver.png'
+import ProfileContent from '../Tabscontent/Profile/Profile1'
 
-const tabsData = [
-  {
-    title: 'James Chapman',
-    description: 'CFO at Medi Tech',
-    user_profile: James,
-  },
-  {
-    title: 'Ana Alvarez',
-    description: 'CFO at Atlantic Skills',
-    user_profile: Ana,
-  },
-  {
-    title: 'Noah Williams',
-    description: 'CFO at Alien Tech',
-    user_profile: Noah,
-  },
-]
-
-// Tab components
-const Tab1Content: React.FC = () => (
-  <div>
-    <Content1 />
-  </div>
-)
-const Tab2Content: React.FC = () => (
-  <div>
-    <Content2 />
-  </div>
-)
-const Tab3Content: React.FC = () => (
-  <div>
-    <Content3 />
-  </div>
-)
-
-const tabComponents = [Tab1Content, Tab2Content, Tab3Content]
 
 const Interview = (props: any) => {
-  console.log('---Interview--', props.data)
-  const [activeTab, setActiveTab] = useState(0)
-  const TabContentComponent = tabComponents[activeTab]
 
-  const handleTabSelect = (index: number) => {
-    console.log(`Selected tab index: ${index}`)
-    setActiveTab(index)
+
+
+  const [activeTab, setActiveTab] = useState<string>(props && props?.userData[0]?.shortlisted_id || '');
+
+  // React.useEffect(() => {
+  //   const params = {
+  //     key: "shortlisted_status",
+  //     value: "Accepted"
+  //   };
+  //   shortlistedCompany(params).then((res: any) => {
+  //     setUser(res?.data?.data);
+  //     setActiveTab(res && res?.data?.data[0]?.shortlisted_id || '');
+  //   });
+  // }, []);
+
+  const handleTabSelect = (shortlistedId: string) => {
+    setActiveTab(shortlistedId)
   }
+
 
   return (
     <div className={`${styles['act-tabs-grid']}`}>
-      <CustomTabs tabsData={tabsData} onTabSelect={handleTabSelect} />
+      <CustomTabs tabsData={props.userData} onTabSelect={handleTabSelect} />
       {/* tabs cntent */}
       <div className={`${styles['act-cardtab-content']} col-md-8`}>
-        {TabContentComponent && <TabContentComponent />}
+        <ProfileContent activeTab={activeTab} user={props.userData} />
       </div>
     </div>
   )

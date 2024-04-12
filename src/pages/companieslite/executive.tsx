@@ -62,6 +62,7 @@ const Executive = () => {
   const handleRadioChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSelectedOption(event.target.value)
   }
+  
   const headingContent = (
     <>
       <p>Searching with Actualized is the modern way.</p>

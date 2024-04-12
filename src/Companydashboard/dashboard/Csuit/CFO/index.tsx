@@ -13,7 +13,8 @@ import TermsModal from '../../../../Companydashboard/Common/Termsmodal'
 import { useRouter } from 'next/router'
 import Modal from './Preferences/ModalContent'
 import FilterModal from '../CFO/FilterModal'
-const Dashboard = () => {
+const Dashboard = ({ userData }: any) => {
+  console.log(userData, "mmm")
   const [show, setShow] = useState(false)
   const handleShow = () => setShow(true)
   const handleClose = () => setShow(false)
@@ -69,20 +70,13 @@ const Dashboard = () => {
     setIsFilterModalOpen(false)
   }
   const { croles } = router.query
-  let Role = ''
-  if (croles === 'CFO') {
-    Role = 'Chief Financial Officer'
-  } else if (croles === 'CHRO') {
-    Role = 'Chief Human Resources Officer'
-  } else {
-    Role = 'Chief Executive Officer'
-  }
+ 
 
   return (
     <div>
       <DashboardLayout>
         <div className={`${styles['act-dashboard-list']} py-md-2`}>
-          <HeadingComponent title="Current Search" crole={Role} />
+          <HeadingComponent title="Current Search" crole={(userData && userData.candidate_role)} />
 
           <div
             className={
@@ -125,7 +119,7 @@ const Dashboard = () => {
             )}
           </div>
         </div>
-        <TabsDasboard onTabChange={handleTabChange} />
+        <TabsDasboard onTabChange={handleTabChange} userData={userData} />
       </DashboardLayout>
 
       {showCloseSearchModal && (

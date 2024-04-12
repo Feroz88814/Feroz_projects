@@ -1,10 +1,8 @@
 import React, { ReactNode, useEffect, useState } from 'react'
-// import SideNavigation from './SideNavigation';
 import styles from '../Companydashboard/dashboardLayout.module.scss'
 import SideNavigation from '../Components/DashboardLayout/SideNavigation'
 import NavbarCustom from '../Components/DashboardLayout/navbarCustom'
 import { useRemoveBodyBorder } from '../Components/Common/Methods'
-// import AuthorFig from "../../../../public/images/dashboard/admin-profile.png"
 import dashboardIcon from '../../public/images/svg/dashboard/dashboard.svg'
 import newsIcon from '../../public/images/svg/dashboard/news.svg'
 import portfolioIcon from '../../public/images/svg/dashboard/portfolio.svg'
@@ -21,18 +19,12 @@ const dashboardPages = [
   { icon: newsIcon, name: 'News', slug: 'news' },
   { icon: accounts, name: 'My Account', slug: 'account' },
 ]
-// const authorName = 'Christie Rose'
-// const authorDesignation = 'Chief Executive Officer'
-// const crole = 'companieslite'
 
 const Companydashboard: React.FC<DashboardLayoutProps> = ({ children }) => {
   const [user, setUser] = useState<any>(null)
-  // const authorName = user?.company_name || 'No data'
-  // const authorDesignation = user?.designation || 'Chief Executive Officer'
   const authorName = user?.company_name
 
   const authorDesignation = user?.designation
-  // const authorDesignation = user?.user_type
 
   const crole = 'companieslite'
   const profileimg = user?.user_profile

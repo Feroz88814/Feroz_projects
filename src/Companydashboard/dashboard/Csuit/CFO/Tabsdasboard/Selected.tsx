@@ -1,11 +1,12 @@
 import React from 'react'
 import styles from './tabsdashboard.module.scss'
-import Content1 from '../Tabscontent/Profile/Profile1'
 import DismissibleAlert from '../../../../Common/dismisbox'
 import WarningIcon from '../../../../../../public/images/svg/warning.svg'
 
+import Profile2 from '../Tabscontent/Profile/Profile2'
+
 const Selected = (props: any) => {
-  console.log('--6---', props.data)
+  console.log('--6---', props.userData)
 
   return (
     <>
@@ -16,7 +17,7 @@ const Selected = (props: any) => {
       />
       <div className={`${styles['act-interview-grid']} col-md-12`}>
         <div className={`${styles['act-cardtab-content']}`}>
-          <Content1 />
+          <Profile2 user={props.userData} />
         </div>
       </div>
     </>

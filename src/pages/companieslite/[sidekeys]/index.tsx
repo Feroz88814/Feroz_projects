@@ -3,14 +3,12 @@ import { useRouter } from 'next/router'
 import Dashboard from '../../../Companydashboard/dashboard'
 import Portfolio from '../../../Companydashboard/Portfolio'
 import News from '../../../Companydashboard/News'
-import MyAccountExecutive from '../../../Companydashboard/myaccount'
+import MyAccountCompanies from '../../../Components/MyAccount/Companies'
+import Companydashboard from '../../../Companydashboard'
+
 const DashboardPage = () => {
   const router = useRouter()
   const { sidekeys } = router.query
-
-  // Logging for debugging
-  console.log('router.query:', router.query)
-  console.log('sidekeys:', sidekeys)
 
   const getPageContent = () => {
     switch (sidekeys) {
@@ -21,14 +19,14 @@ const DashboardPage = () => {
       case 'news':
         return <News />
       case 'account':
-        return <MyAccountExecutive />
+        return <MyAccountCompanies />
 
       default:
         return <Dashboard />
     }
   }
 
-  return <>{getPageContent()}</>
+  return <Companydashboard>{getPageContent()}</Companydashboard>
 }
 
 export default DashboardPage

@@ -1,8 +1,5 @@
-/* eslint-disable no-unused-vars */
-// components/CustomTabs.tsx
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import CustomCard from '../../Companydashboard/Common/Cards'
-// import styles from '../dashboard/Tabsdasboard/tabsdashboard.module.scss'
 import styles from '../../Companydashboard/dashboard/Csuit/CFO/Tabsdasboard/tabsdashboard.module.scss'
 
 interface TabData {
@@ -15,7 +12,7 @@ interface TabData {
 
 interface CustomTabsProps {
   tabsData?: TabData[]
-  onTabSelect: (shortlisted_id?: any) => void
+  onTabSelect: any
   layout?: 'buttonTabs' | 'cardsVertical' | 'normal'
 }
 
@@ -24,7 +21,13 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
   onTabSelect,
   layout = 'vertical',
 }) => {
-  const [activeTab, setActiveTab] = useState(0)
+  const [activeTab, setActiveTab] = useState<any>(null)
+
+  useEffect(() => {
+    if (tabsData && tabsData.length > 0) {
+      setActiveTab(tabsData[0]?.shortlisted_id)
+    }
+  }, [tabsData])
 
   const handleTabSelect = (shortlisted_id: any) => {
     setActiveTab(shortlisted_id)
@@ -34,41 +37,54 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
   return (
     <div className="custom-tabs col-md-4">
       <div
-        className={`${layout === 'buttonTabs'
-          ? styles['act-buttonTabs-container']
-          : styles['act-cardtab-list']
-          }`}
+        className={`${
+          layout === 'buttonTabs'
+            ? styles['act-buttonTabs-container']
+            : styles['act-cardtab-list']
+        }`}
       >
-        {tabsData && tabsData.map((tab) => (
-          <div
-            key={`customCard_${tab?.shortlisted_id}`}
-            className={`act-cardtab-container ${activeTab === tab?.shortlisted_id ? 'active' : ''
+        {tabsData &&
+          tabsData.map((tab) => (
+            <div
+              key={`customCard_${tab?.shortlisted_id}`}
+              className={`act-cardtab-container ${
+                activeTab === tab?.shortlisted_id ? 'active' : ''
               }`}
-            onClick={() => handleTabSelect(tab?.shortlisted_id)}
-          >
-            {layout === 'buttonTabs' ? (
-              <button
-                className="act-btn act-border-gray py-2"
-                onClick={() => onTabSelect(tab.shortlisted_id)}
-              >
-                {tab.user_name}
-              </button>
-            ) : layout === 'horizontal' ? (
-              <>
-                <h2>horizonatl</h2>
-              </>
-            ) : (
-              /* 'normal' layout option */
-              <div className="act-card-gradient">
-                <CustomCard
-                  imageUrl={tab.user_profile || ''}
-                  title={tab.user_name}
-                  description={`${tab.user_role} at ${tab.name_of_the_company}` || ''}
-                />
-              </div>
-            )}
-          </div>
-        ))}
+              onClick={() => handleTabSelect(tab?.shortlisted_id)}
+            >
+              {layout === 'buttonTabs' ? (
+                <button
+                  className={`act-btn act-border-gray py-2 ${
+                    activeTab === tab?.shortlisted_id ? 'active' : ''
+                  }`}
+                  onClick={() => onTabSelect(tab?.shortlisted_id)}
+                >
+                  {tab.user_name}
+                </button>
+              ) : layout === 'horizontal' ? (
+                <>
+                  <h2>horizontal</h2>
+                  <p>{tab.shortlisted_id}</p> {/* Using shortlisted_id here */}
+                </>
+              ) : (
+                /* 'normal' layout option */
+                <div
+                  className={`act-card-gradient ${
+                    activeTab === tab?.shortlisted_id ? 'active' : ''
+                  }`}
+                >
+                  <CustomCard
+                    imageUrl={tab.user_profile || ''}
+                    title={tab.user_name}
+                    description={
+                      `${tab.user_role} at ${tab.name_of_the_company}` || ''
+                    }
+                  />
+                  <p>{tab.shortlisted_id}</p> {/* Using shortlisted_id here */}
+                </div>
+              )}
+            </div>
+          ))}
       </div>
     </div>
   )

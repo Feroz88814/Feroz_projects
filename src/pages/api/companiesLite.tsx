@@ -58,3 +58,78 @@ export const companyCreateSearch = async (params: any) => {
     return err.response
   }
 }
+export const salaryDetail = async (params: any) => {
+  const formVal = {
+    shortlisted_id: params,
+    annual_base_salary: params,
+    annual_cash_bonus: params,
+    annual_stock_grant_value: params,
+    stock_option_units: params,
+  }
+  console.log('formVal', formVal)
+  try {
+    const response = await api.post(
+      base_url_app + '/shortlisted-candidatelist/add-salary-details',
+      formVal,
+      getAuthToken(),
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
+
+export const getLoggedInUser = async () => {
+  const token = localStorage.getItem('actu_token')
+  const userDetails = localStorage.getItem('userDetails')
+  if (token && userDetails) {
+    return userDetails && JSON.parse(userDetails)
+  } else {
+    window.location.href = '/companies/login'
+  }
+}
+
+export const updateMyprofile = async (data: any) => {
+  const config = {
+    headers: { 'content-type': 'multipart/form-data' },
+  }
+
+  try {
+    const response = await api.put(
+      base_url_app + '/company/update-my-profile',
+      data,
+      config,
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
+
+export const updateMycompany = async (data: any) => {
+  const config = {
+    headers: { 'content-type': 'multipart/form-data' },
+  }
+
+  try {
+    const response = await api.put(
+      base_url_app + '/company/update-company-info',
+      data,
+      config,
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
+
+export const getProfileData = async () => {
+  try {
+    const response = await api.get(
+      base_url_app + '/company/get-prepopulated-data',
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}

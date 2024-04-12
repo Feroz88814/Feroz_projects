@@ -19,6 +19,8 @@ const PageContent2 = (props: any) => {
   const options = data2?.onboardingOption[0]?.onboading_dropdown?.map(
     (el: any) => ({ value: el.items, label: el.items }),
   )
+
+
   const slider = [
     {
       acf_fc_layout: 'range_buttons',
@@ -53,10 +55,16 @@ const PageContent2 = (props: any) => {
   const handleInput = (type: string, val: string | never[]) => {
     let filteredValue = val
     if (typeof val === 'string') {
-      filteredValue = val.replace(/[^0-9$.]/g, '') // Allow only numbers and dollar sign
+
+      if (!isNaN(parseFloat(val))) {
+        filteredValue = (parseFloat(val) * 1000000).toString()
+      }
+
+      filteredValue = val.replace(/[^0-9$.]/g, '')
     }
     setFormData({ ...formData, [type]: filteredValue })
   }
+
   useEffect(() => {
     console.log(
       Object.values(formData).every((x: any) => x != '' || x.length != 0),
@@ -73,7 +81,7 @@ const PageContent2 = (props: any) => {
         // validationSchema={() => {
         //   // Default empty schema if none of the conditions match
         // }}
-        onSubmit={(values, {}) => {
+        onSubmit={(values, { }) => {
           // Add your form submission logic here
           console.log(values)
 
