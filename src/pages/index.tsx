@@ -18,6 +18,7 @@ export default function Home({ data, error }: any) {
     return (
       <h1 className="text-center w-100 h-100 my-5">
         something went wrong please refresh the page
+        
       </h1>
     )
   }

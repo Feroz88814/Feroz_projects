@@ -1,5 +1,5 @@
 import React from 'react'
-import { AppProps } from 'next/app' // Import AppProps from next/app
+import { AppProps } from 'next/app' 
 import { Epilogue } from 'next/font/google'
 import { Layout } from '../Components/Layouts'
 import { useRouter } from 'next/router'
@@ -7,7 +7,7 @@ import 'bootstrap/dist/css/bootstrap.min.css'
 import '../styles/main.scss'
 import Head from 'next/head'
 import GlobalContext from '../Components/Common/GlobalContext'
-
+import bowser from 'bowser'; 
 const epilogue = Epilogue({
   subsets: ['latin'],
   weight: ['300', '400', '500', '600'],
@@ -15,8 +15,8 @@ const epilogue = Epilogue({
 })
 
 const MyApp: React.FC<AppProps> = ({ Component, pageProps }) => {
-  const {} = useRouter()
-  //temporary code
+
+
   React.useEffect(() => {
     if (typeof window !== 'undefined') {
       const userDetails: any = localStorage.getItem('userDetails')
@@ -25,6 +25,52 @@ const MyApp: React.FC<AppProps> = ({ Component, pageProps }) => {
       }
     }
   }, [])
+  const router = useRouter();
+  React.useEffect(() => {
+    const utmValue = router.query.utm_value;
+    console.log("utm_value:", utmValue);
+   
+  
+    if (utmValue) {
+      fetch('https://api.ipify.org?format=json')
+        .then((response) => response.json())
+        .then((data) => {
+          const ipAddress = data.ip;
+          const browser = bowser.getParser(window.navigator.userAgent); 
+          const browserName = browser.getBrowserName();
+
+          fetch('https://actualized-dev-api.irepo.in/user-access-log/create-user-access-log', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              utm_source: 'Referal Link',
+              utm_value: utmValue,
+              ip_address: ipAddress,
+              browser: browserName, 
+              user_id: '1',
+              page: 'landing_page',
+            }),
+          })
+            .then((response) => {
+              if (!response.ok) {
+                throw new Error('Network response was not ok');
+              }
+              return response.json();
+            })
+            .then((data) => {
+              console.log('Success:', data);
+            })
+            .catch((error) => {
+              console.error('Error:', error);
+            });
+        })
+        .catch((error) => {
+          console.error('Error fetching IP address:', error);
+        });
+    }
+  }, [router.query.utm_value]);
 
   return (
     <main className={`${epilogue.className}`}>
@@ -43,3 +89,10 @@ const MyApp: React.FC<AppProps> = ({ Component, pageProps }) => {
 }
 
 export default MyApp
+
+
+
+
+
+
+
