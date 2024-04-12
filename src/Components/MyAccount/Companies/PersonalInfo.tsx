@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Card } from 'react-bootstrap'
 import * as Yup from 'yup'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
@@ -23,6 +23,13 @@ const PersonalInfo = ({ data, predata }: any) => {
   const options = predata[0]?.onboardingOption[0]?.onboading_dropdown?.map(
     (el: any) => ({ value: el.items, label: el.items }),
   )
+  const defaultValue = data?.designation
+  useEffect(() => {
+    const defaultSelected = options?.filter(
+      (va: any) => va.value === defaultValue,
+    )
+    setRoles(defaultSelected)
+  }, [])
   const validationSchema = Yup.object({
     firstname: Yup.string().required('Enter your first name'),
     lastname: Yup.string().required('Enter your last name'),

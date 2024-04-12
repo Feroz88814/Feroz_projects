@@ -6,11 +6,13 @@ import { CustomDropdown } from '../../customDropdown'
 import Datafetch from '../../../Onboarding/DataFetching'
 import styles from '../Myaccount.module.scss'
 import ImageDropZone from '../../Common/imageDropZone'
+import { updateMycompany } from '../../../pages/api/companiesLite'
+import { showToast } from '../../Common/Methods'
 
 //import axios from 'axios'
 
 const CompanyInfo = ({ companydata }: any) => {
-  console.log(companydata, 'dfsfdfs')
+  const [image, setImage] = useState<any>()
   const { data } = Datafetch('ceo')
   const [typebusiness, setTypeBusiness] = useState([
     {
@@ -18,10 +20,10 @@ const CompanyInfo = ({ companydata }: any) => {
       label: companydata?.type_of_business,
     },
   ])
-  const [location, setLocation] = useState([
+  const [location, setLocation] = useState<any>([
     {
-      value: '3',
-      label: 'Rochester, NY',
+      value: companydata?.location,
+      label: companydata?.location,
     },
   ])
   const [industry, setIndustry] = useState([
@@ -31,18 +33,20 @@ const CompanyInfo = ({ companydata }: any) => {
     },
   ])
   const optionlocation = [
-    { value: '1', label: 'New York,NY' },
-    { value: '2', label: 'Buffalo, NY' },
-    { value: '3', label: 'Rochester,NY' },
-    { value: '4', label: 'Yonkers,NY' },
-    { value: '5', label: 'Syracuse,NY' },
-    { value: '6', label: 'Albany,NY' },
+    { value: 'New York,NY', label: 'New York,NY' },
+    { value: 'Buffalo, NY', label: 'Buffalo, NY' },
+    { value: 'Buffalo, NY', label: 'Buffalo, NY' },
+    { value: 'Yonkers,NY', label: 'Yonkers,NY' },
+    { value: 'Syracuse,NY', label: 'Syracuse,NY' },
+    { value: 'Albany,NY', label: 'Albany,NY' },
   ]
   const initialValues = {
-    orgName: companydata?.orgName,
+    company_name: companydata?.orgName,
     location: companydata?.location,
-    url: companydata?.url,
-    about: companydata?.about,
+    company_type: companydata?.type_of_business,
+    industry_group: companydata?.industry_group,
+    website_url: companydata?.url,
+    about_redback_networks: companydata?.about,
   }
   const options = [
     { value: 'Pubilc', label: 'Public' },
@@ -55,28 +59,26 @@ const CompanyInfo = ({ companydata }: any) => {
     }),
   )
   const validationSchema = Yup.object({
-    orgName: Yup.string().required('Enter your organization name'),
+    company_name: Yup.string().required('Enter your organization name'),
     location: Yup.string().required('Enter your location'),
-    url: Yup.string().required('Enter your company URL'),
-    about: Yup.string().required('Write about you company'),
+    website_url: Yup.string().required('Enter your company URL'),
+    about_redback_networks: Yup.string().required('Write about you company'),
   })
   const onSubmit = (values: any) => {
-    console.log(values)
-    const formData = new FormData()
-    // formData.append('email-id', values.email)
-    // formData.append('full-name', values.labelText)
-    // formData.append('message', values.message)
-    // formData.append('lookingfor', values.selectedOption)
-    // formData.append('company', values.company)
-    console.log(formData)
-    // axios.post(
-    //   'https://terra-cms.irepo.in/actualized-cms/wp-json/contact-form-7/v1/contact-forms/6/feedback',
-    //   formData,
-    // )
+    const reqBody = {
+      ...values,
+      location: location?.[0]?.value,
+      industry_group: industry?.[0]?.value,
+      company_logo: image,
+    }
+    updateMycompany(reqBody).then((res: any) => {
+      if (res?.data.success) {
+        showToast('Profile updated successfully', 'success')
+      } else {
+        showToast('Something went wrong, please try again later', 'error')
+      }
+    })
   }
-
-  const [image, setImage] = useState<any>()
-
   return (
     <div>
       <Formik
@@ -93,8 +95,8 @@ const CompanyInfo = ({ companydata }: any) => {
                   <Field
                     type="text"
                     className="form-control act-border-gray fs-20"
-                    name="orgName"
-                    id="orgName"
+                    name="company_name"
+                    id="company_name"
                     autocomplete="off"
                     placeholder=" "
                   />
@@ -103,7 +105,7 @@ const CompanyInfo = ({ companydata }: any) => {
                   </label>
                   <ErrorMessage
                     className="error"
-                    name="orgName"
+                    name="company_name"
                     component="div"
                   />
                 </div>
@@ -139,6 +141,14 @@ const CompanyInfo = ({ companydata }: any) => {
                         onChange={(selected: any) => setLocation(selected)}
                         options={optionlocation}
                       />
+                      // <Field
+                      //   type="text"
+                      //   className="form-control act-border-gray fs-20"
+                      //   name="location"
+                      //   id="location"
+                      //   autocomplete="off"
+                      //   placeholder=" "
+                      // />
                     )}
                   />
                   <ErrorMessage
@@ -149,7 +159,7 @@ const CompanyInfo = ({ companydata }: any) => {
                 </div>
                 <div className={`form-group col-md-6`}>
                   <Field
-                    name="typeofbusiness"
+                    name="company_type"
                     render={({ field }: any) => (
                       <CustomDropdown
                         {...field}
@@ -163,14 +173,14 @@ const CompanyInfo = ({ companydata }: any) => {
                   />
                   <ErrorMessage
                     className="error"
-                    name="roles"
+                    name="company_type"
                     component="div"
                   />
                 </div>
 
                 <div className={`form-group col-md-6`}>
                   <Field
-                    name="industry"
+                    name="industry_group"
                     render={({ field }: any) => (
                       <CustomDropdown
                         {...field}
@@ -184,7 +194,7 @@ const CompanyInfo = ({ companydata }: any) => {
                   />
                   <ErrorMessage
                     className="error"
-                    name="roles"
+                    name="industry_group"
                     component="div"
                   />
                 </div>
@@ -193,23 +203,27 @@ const CompanyInfo = ({ companydata }: any) => {
                   <Field
                     type="text"
                     className="form-control act-border-gray fs-20"
-                    name="url"
-                    id="url"
+                    name="website_url"
+                    id="website_url"
                     autocomplete="off"
                     placeholder=" "
                   />
                   <label htmlFor="floatingInput" className="form-label fs-20">
                     Website URL
                   </label>
-                  <ErrorMessage className="error" name="url" component="div" />
+                  <ErrorMessage
+                    className="error"
+                    name="website_url"
+                    component="div"
+                  />
                 </div>
 
                 <div className="form-floating form-group col-md-12">
                   <Field
                     component="textarea"
                     className={`${styles.textarea} fs-20`}
-                    name="about"
-                    id="about"
+                    name="about_redback_networks"
+                    id="about_redback_networks"
                     multiline
                     row={5}
                     placeholder=" "
@@ -223,7 +237,7 @@ const CompanyInfo = ({ companydata }: any) => {
                   </label>
                   <ErrorMessage
                     className="error"
-                    name="about"
+                    name="about_redback_networks"
                     component="div"
                   />
                 </div>
@@ -236,7 +250,7 @@ const CompanyInfo = ({ companydata }: any) => {
             title="Upload Company Logo"
           />
 
-          <div className="col-md-12">
+          <div className="my-3">
             <button type="submit" className="act-btn act-btn-primary">
               Save Changes
             </button>
