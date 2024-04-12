@@ -79,34 +79,35 @@ const CompanyInfo = ({ companydata }: any) => {
 
   return (
     <div>
-      <Card className="mt-4 p-4">
-        <h3>Company Information</h3>
-        <Card.Body className="ps-0">
-          <Formik
-            initialValues={initialValues}
-            validationSchema={validationSchema}
-            onSubmit={onSubmit}
-          >
-            <Form className="myaccount_form row">
-              <div className="form-floating form-group col-md-6">
-                <Field
-                  type="text"
-                  className="form-control act-border-gray fs-20"
-                  name="orgName"
-                  id="orgName"
-                  autocomplete="off"
-                  placeholder=" "
-                />
-                <label htmlFor="floatingInput" className="form-label fs-20">
-                  Name of the organization
-                </label>
-                <ErrorMessage
-                  className="error"
-                  name="orgName"
-                  component="div"
-                />
-              </div>
-              {/* <div className="form-floating form-group col-md-6">
+      <Formik
+        initialValues={initialValues}
+        validationSchema={validationSchema}
+        onSubmit={onSubmit}
+      >
+        <Form>
+          <Card className="mt-4 p-4">
+            <h3>Company Information</h3>
+            <Card.Body className="ps-0">
+              <div className="myaccount_form row">
+                <div className="form-floating form-group col-md-6">
+                  <Field
+                    type="text"
+                    className="form-control act-border-gray fs-20"
+                    name="orgName"
+                    id="orgName"
+                    autocomplete="off"
+                    placeholder=" "
+                  />
+                  <label htmlFor="floatingInput" className="form-label fs-20">
+                    Name of the organization
+                  </label>
+                  <ErrorMessage
+                    className="error"
+                    name="orgName"
+                    component="div"
+                  />
+                </div>
+                {/* <div className="form-floating form-group col-md-6">
                 <Field
                   type="text"
                   className="form-control act-border-gray fs-20"
@@ -124,109 +125,124 @@ const CompanyInfo = ({ companydata }: any) => {
                   component="div"
                 />
               </div> */}
-              <div className={`form-floating form-group customStyle col-md-6`}>
-                <Field
-                  name="location"
-                  render={({ field }: any) => (
-                    <CustomDropdown
-                      {...field}
-                      placeholder="Location"
-                      className={`${styles.dropdownstyle}`}
-                      values={location}
-                      onChange={(selected: any) => setLocation(selected)}
-                      options={optionlocation}
-                    />
-                  )}
-                />
-                <ErrorMessage
-                  className="error"
-                  name="location"
-                  component="div"
-                />
-              </div>
-              <div className={`form-group col-md-6`}>
-                <Field
-                  name="typeofbusiness"
-                  render={({ field }: any) => (
-                    <CustomDropdown
-                      {...field}
-                      placeholder="Type of Business"
-                      className={`${styles.dropdownstyle}`}
-                      values={typebusiness}
-                      onChange={(selected: any) => setTypeBusiness(selected)}
-                      options={options}
-                    />
-                  )}
-                />
-                <ErrorMessage className="error" name="roles" component="div" />
-              </div>
-
-              <div className={`form-group col-md-6`}>
-                <Field
-                  name="industry"
-                  render={({ field }: any) => (
-                    <CustomDropdown
-                      {...field}
-                      placeholder="Industry"
-                      className={`${styles.dropdownstyle}`}
-                      values={industry}
-                      onChange={(selected: any) => setIndustry(selected)}
-                      options={industryOptions}
-                    />
-                  )}
-                />
-                <ErrorMessage className="error" name="roles" component="div" />
-              </div>
-
-              <div className="form-floating form-group col-md-6">
-                <Field
-                  type="text"
-                  className="form-control act-border-gray fs-20"
-                  name="url"
-                  id="url"
-                  autocomplete="off"
-                  placeholder=" "
-                />
-                <label htmlFor="floatingInput" className="form-label fs-20">
-                  Website URL
-                </label>
-                <ErrorMessage className="error" name="url" component="div" />
-              </div>
-
-              <div className="form-floating form-group col-md-12">
-                <Field
-                  component="textarea"
-                  className={`${styles.textarea} fs-20`}
-                  name="about"
-                  id="about"
-                  multiline
-                  row={5}
-                  placeholder=" "
-                />
-                <label
-                  htmlFor="floatingInput"
-                  className="form-label fs-20"
-                  style={{ fontSize: '0.9rem' }}
+                <div
+                  className={`form-floating form-group customStyle col-md-6`}
                 >
-                  About your company
-                </label>
-                <ErrorMessage className="error" name="about" component="div" />
-              </div>
+                  <Field
+                    name="location"
+                    render={({ field }: any) => (
+                      <CustomDropdown
+                        {...field}
+                        placeholder="Location"
+                        className={`${styles.dropdownstyle}`}
+                        values={location}
+                        onChange={(selected: any) => setLocation(selected)}
+                        options={optionlocation}
+                      />
+                    )}
+                  />
+                  <ErrorMessage
+                    className="error"
+                    name="location"
+                    component="div"
+                  />
+                </div>
+                <div className={`form-group col-md-6`}>
+                  <Field
+                    name="typeofbusiness"
+                    render={({ field }: any) => (
+                      <CustomDropdown
+                        {...field}
+                        placeholder="Type of Business"
+                        className={`${styles.dropdownstyle}`}
+                        values={typebusiness}
+                        onChange={(selected: any) => setTypeBusiness(selected)}
+                        options={options}
+                      />
+                    )}
+                  />
+                  <ErrorMessage
+                    className="error"
+                    name="roles"
+                    component="div"
+                  />
+                </div>
 
-              <div className="col-md-12">
-                <button type="submit" className="act-btn act-btn-primary">
-                  Save Changes
-                </button>
+                <div className={`form-group col-md-6`}>
+                  <Field
+                    name="industry"
+                    render={({ field }: any) => (
+                      <CustomDropdown
+                        {...field}
+                        placeholder="Industry"
+                        className={`${styles.dropdownstyle}`}
+                        values={industry}
+                        onChange={(selected: any) => setIndustry(selected)}
+                        options={industryOptions}
+                      />
+                    )}
+                  />
+                  <ErrorMessage
+                    className="error"
+                    name="roles"
+                    component="div"
+                  />
+                </div>
+
+                <div className="form-floating form-group col-md-6">
+                  <Field
+                    type="text"
+                    className="form-control act-border-gray fs-20"
+                    name="url"
+                    id="url"
+                    autocomplete="off"
+                    placeholder=" "
+                  />
+                  <label htmlFor="floatingInput" className="form-label fs-20">
+                    Website URL
+                  </label>
+                  <ErrorMessage className="error" name="url" component="div" />
+                </div>
+
+                <div className="form-floating form-group col-md-12">
+                  <Field
+                    component="textarea"
+                    className={`${styles.textarea} fs-20`}
+                    name="about"
+                    id="about"
+                    multiline
+                    row={5}
+                    placeholder=" "
+                  />
+                  <label
+                    htmlFor="floatingInput"
+                    className="form-label fs-20"
+                    style={{ fontSize: '0.9rem' }}
+                  >
+                    About your company
+                  </label>
+                  <ErrorMessage
+                    className="error"
+                    name="about"
+                    component="div"
+                  />
+                </div>
               </div>
-            </Form>
-          </Formik>
-        </Card.Body>
-      </Card>
-      <ImageDropZone
-        image={image}
-        setImage={setImage}
-        title="Upload Company Logo"
-      />
+            </Card.Body>
+          </Card>
+          <ImageDropZone
+            image={image}
+            setImage={setImage}
+            title="Upload Company Logo"
+          />
+
+          <div className="col-md-12">
+            <button type="submit" className="act-btn act-btn-primary">
+              Save Changes
+            </button>
+          </div>
+        </Form>
+      </Formik>
     </div>
   )
 }

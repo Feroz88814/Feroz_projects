@@ -68,3 +68,37 @@ export const getLoggedInUser = async () => {
     window.location.href = '/companies/login'
   }
 }
+
+export const updateMyprofile = async (data: any) => {
+  const config = {
+    headers: { 'content-type': 'multipart/form-data' },
+  }
+
+  try {
+    const response = await api.put(
+      base_url_app + '/company/update-my-profile',
+      data,
+      config,
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
+
+export const updateMycompany = async (data: any) => {
+  const config = {
+    headers: { 'content-type': 'multipart/form-data' },
+  }
+
+  try {
+    const response = await api.put(
+      base_url_app + '/company/update-company-info',
+      data,
+      config,
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}

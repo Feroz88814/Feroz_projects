@@ -9,10 +9,12 @@ import SecurityInfo from './Security'
 import MemberShip from './MemberShip'
 import CommunicationsPref from './CommunicationPref'
 import { getLoggedInUser } from '../../../pages/api/companiesLite'
+import Datafetch from '../../../Buildprofile/DataFetching'
 interface DashboardLayoutProps {
   children?: ReactNode
 }
 const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
+  const { data } = Datafetch('public')
   useRemoveBodyBorder()
   const [users, SetUsers] = useState<any>()
 
@@ -62,8 +64,12 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
     },
   ]
   // Tab components
-  const Tab1Content = () => <PersonalInfo data={myaccount?.personalInfo} />
-  const Tab2Content = () => <CompanyInfo companydata={myaccount?.companyInfo} />
+  const Tab1Content = () => (
+    <PersonalInfo data={myaccount?.personalInfo} predata={data} />
+  )
+  const Tab2Content = () => (
+    <CompanyInfo companydata={myaccount?.companyInfo} predata={data} />
+  )
   const Tab3Content = () => (
     <SecurityInfo companydata={myaccount?.companyInfo} />
   )
