@@ -10,15 +10,13 @@ import { opportunityRequest } from '../../../../pages/api/companiesOnboarding'
 const Active = () => {
 
   const [user, setUser] = React.useState<any>([]);
-
-  // Initialize activeTab with the first shortlisted_id if user array is not empty
   const [activeTab, setActiveTab] = useState<any>(null);
   const [localHasJob, setLocalHasJob] = useState(true);
 
   const handleJobUpdate = () => {
     setLocalHasJob(true);
   }
-  console.log(localHasJob)
+
   React.useEffect(() => {
     const params = {
       key: "record_status",
@@ -26,14 +24,14 @@ const Active = () => {
     };
     opportunityRequest(params).then((res: any) => {
       setUser(res?.data?.data);
-      setActiveTab(res?.data?.data[0]?.shortlisted_id)
+      setActiveTab(res?.data && res?.data?.data[0]?.shortlisted_id)
     });
   }, []);
-
+  console.log(localHasJob)
   const companyFilterData = user && activeTab && user?.filter((item: any) => item?.shortlisted_id === activeTab);
   return (
     <div>
-      {user.map((job: any, index: any) => (job.shortlisted_status !== "Request Declined" ? (
+      {user && user.map((job: any, index: any) => (job.shortlisted_status !== "Request Declined" ? (
         <div className="" key={job.shortlisted_id}>
           <Container fluid>
             <Row>

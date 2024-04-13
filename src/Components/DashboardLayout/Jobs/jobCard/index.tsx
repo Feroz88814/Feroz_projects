@@ -51,7 +51,7 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
                     <div
                       className={`${styles['act-cardmedia__left']} act-flexVr justify-content-center`}
                     >
-                      <Image src={logoUrl} alt={`Logo`} width={100} height={100} />
+                      {logoUrl && < Image src={logoUrl} alt={`Logo`} width={100} height={100} />}
                     </div>
                     <div className={styles['act-cardmedia__body']}>
                       <div className={styles['act-inline-list']}>
@@ -103,7 +103,7 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
               <div
                 className={`${styles['act-cardmedia__left']} ${styles['act-cardradius-lg']} act-flexVr justify-content-center`}
               >
-                <Image src={logoUrl} alt={`${jobposition} Logo`} width={100} height={100} />
+                {logoUrl && <Image src={logoUrl} alt={`${jobposition} Logo`} width={100} height={100} />}
               </div>
               <div className={`${styles['act-cardmedia__body']} ${styles['act-mediabody-gap']}`}>
                 <h4
