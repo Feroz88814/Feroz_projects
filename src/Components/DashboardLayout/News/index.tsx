@@ -8,7 +8,7 @@ import RecentNews from './recentNews'
 import tickIcon from '../../../../public/images/svg/dashboard/news/tick.svg'
 import oppturnityIcon from '../../../../public/images/svg/dashboard/news/oppturnity.svg'
 import { news } from '../../../pages/api/cms-api'
-
+import { useWindowSize } from '../../../Components/Common/Methods'
 const News = () => {
   const apiUrl = '/api/introPanel'
 
@@ -41,7 +41,7 @@ const News = () => {
     date: 'Monday, 24th December ',
     greeting: 'Good evening, Alex!',
   })
-  const [blogsData, setBlogsData]= useState<any>()
+  const [blogsData, setBlogsData] = useState<any>()
 
   useEffect(() => {
     const fetchData = async () => {
@@ -56,19 +56,20 @@ const News = () => {
   }, [apiUrl])
 
   useEffect(() => {
-    const fetchNews = async() => {
-      const newsData = await news();
+    const fetchNews = async () => {
+      const newsData = await news()
       setBlogsData(newsData)
     }
     fetchNews()
-  },[])
-
-
+  }, [])
+  const { width } = useWindowSize()
+  const desktopWidthThreshold = 768
+  const isDesktop = width >= desktopWidthThreshold
   return (
     <DashboardLayout>
       <div className={styles['act-news-container']}>
-        <Container className='px-0' fluid>
-          <Row className='pt-4'>
+        <Container className="px-0" fluid>
+          <Row className={isDesktop ? 'pt-4' : 'pt-4 gap-3'}>
             <Col md={7} xl={8}>
               <div className={styles['act-blockgrid']}>
                 <IntroPanel apiUrl={apiUrl} mockData={introPanelData} />

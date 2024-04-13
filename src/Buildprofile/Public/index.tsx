@@ -15,7 +15,7 @@ import Step5 from '../../Buildprofile/Steps/step5'
 import Step6 from '../../Buildprofile/Steps/step6'
 import Step7 from '../../Buildprofile/Steps/step7'
 import ThanksPage from '../../Buildprofile/Steps/thankspage'
-import { useWindowSize } from '../../Components/Common/Methods'
+// import { useWindowSize } from '../../Components/Common/Methods'
 // import { VideoTypeProps } from '../../Components/Common/commonTypes'
 import Datafetch from '../../Buildprofile/DataFetching'
 import Image from 'next/image'
@@ -100,9 +100,9 @@ const PublicPage = () => {
     router.push('/companieslite/portfolio')
   }
   const { data, postdata } = Datafetch('public')
-  const { width } = useWindowSize()
-  const desktopWidthThreshold = 768
-  const isDesktop = width >= desktopWidthThreshold
+  // const { width } = useWindowSize()
+  // const desktopWidthThreshold = 768
+  // const isDesktop = width >= desktopWidthThreshold
 
   return (
     <div
@@ -117,7 +117,7 @@ const PublicPage = () => {
       )}
 
       {/* steps */}
-      <div className={`${styles.act_stepscontainer} mt-2 mt-md-0`}>
+      <div className={`${styles.act_stepscontainer} mt-md-0`}>
         {currentStep !== 15 && currentStep !== 7 ? (
           <div className="d-flex justify-content-between align-items-center">
             <div className={styles.act_backBtn} onClick={handlePrevStep}>
