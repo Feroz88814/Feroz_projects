@@ -69,13 +69,13 @@ const SecurityInfo = ({ data, predata }: any) => {
         <h4>Security</h4>
         <Card.Body className="px-0">
           <div className={`${styles.security_tab} row `}>
-            <div className="form-floating form-group col ">
+            <div className="form-floating form-group col-md-5 ">
               <div className="static-text">Email Id</div>
               <p className="fs-18 fw-semibold">
                 {data?.email || 'christie.rose@gmail.com'}
               </p>
             </div>
-            <div className="form-floating form-group col">
+            <div className="form-floating form-group col-md-5">
               <div className="static-text">Phone Number</div>
               <p className="fs-18 fw-semibold">{data?.phone || '9899898989'}</p>
             </div>

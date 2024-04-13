@@ -10,9 +10,7 @@ const Dashboard = () => {
   return (
     <>
       {showCompanyPortfolio ? (
-       
-          <RolesList />
-       
+        <RolesList />
       ) : (
         <PortfolioBanners newSearchPage={handleViewCompanyPortfolio} />
       )}

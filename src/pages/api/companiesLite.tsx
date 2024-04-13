@@ -1,6 +1,6 @@
 import { base_url_app } from './base'
 import api from './companiesAuthactions'
-//import { getAuthToken } from './onboarding'
+import { getAuthToken } from './onboarding'
 
 export const getSearchDashboarddata = async () => {
   try {
@@ -121,6 +121,18 @@ export const getProfileData = async () => {
   try {
     const response = await api.get(
       base_url_app + '/company/get-prepopulated-data',
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
+
+export const getNews = async () => {
+  try {
+    const response = await api.post(
+      base_url_app + '/my-search/fetch-notification',{},
+      getAuthToken(),
     )
     return response
   } catch (err: any) {

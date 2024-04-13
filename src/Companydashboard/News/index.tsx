@@ -6,9 +6,12 @@ import RecentNews from './recentNews'
 import tickIcon from '../../../public/images/svg/dashboard/news/tick.svg'
 import decline from '../../../public/images/svg/dashboard/news/decline.svg'
 import oppturnityIcon from '../../../public/images/svg/dashboard/news/oppturnity.svg'
+import { showToast, useRemoveBodyBorder } from '../../Components/Common/Methods'
+import { getNews } from '../../pages/api/companiesLite'
 
 const News = () => {
   const apiUrl = '/api/introPanel'
+  useRemoveBodyBorder()
 
   const cardData = [
     {
@@ -42,31 +45,24 @@ const News = () => {
   // })
 
   useEffect(() => {
-    const fetchData = async () => {
-      // try {
-      //   const data = await fetch(apiUrl).then((res) => res.json())
-      //   setIntroPanelData(data)
-      // } catch (error) {
-      //   console.error('Error fetching data:', error)
-      // }
-    }
-
-    fetchData()
-  }, [apiUrl])
+    getNews()
+      .then((res) => console.log('raj', res.data))
+      .catch((err) => showToast(err.message))
+  }, [])
 
   return (
-      <div className={styles['act-news-container']}>
-        <Container fluid>
-          <Row>
-            <Col md={12} xl={12}>
-              <div className={styles['act-blockgrid']}>
-                <IntroPanel apiUrl={apiUrl} />
-                <RecentNews cardData={cardData} />
-              </div>
-            </Col>
-          </Row>
-        </Container>
-      </div>
+    <div className={styles['act-news-container']}>
+      <Container fluid>
+        <Row>
+          <Col md={12} xl={12}>
+            <div className={styles['act-blockgrid']}>
+              <IntroPanel apiUrl={apiUrl} />
+              <RecentNews cardData={cardData} />
+            </div>
+          </Col>
+        </Row>
+      </Container>
+    </div>
   )
 }
 

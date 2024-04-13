@@ -14,7 +14,7 @@ const MemberShip = ({ data }: any) => {
       <Card className="mt-4 p-4 pb-3">
         <h4>Membership Details</h4>
         <Card.Body className="ps-0">
-          <div className='row'>
+          <div className="row">
             <div className="mb-4 col-lg-4 col-md-6 ">
               <div className="static-text">Membership Status</div>
               <p className="fs-18 fw-semibold">{data?.status || 'Free'}</p>
@@ -32,7 +32,7 @@ const MemberShip = ({ data }: any) => {
         <h4>Billing Details</h4>
         <Card.Body className="px-0">
           <div className="myaccount_form row gy-3">
-            <div className="col-lg-6 col-xl-5">
+            <div className="col-lg-6 col-xl-5 pe-0">
               <Card className={`${styles.membership_card}`}>
                 <Card.Header className={`${styles.card_header}`}>
                   <div className="row">
@@ -71,13 +71,13 @@ const MemberShip = ({ data }: any) => {
                 </Card.Footer>
               </Card>
             </div>
-            <div className="col-lg-4 col-xl-5">
+            <div className="col-lg-6 col-xl-5 pe-0">
               <div
                 className={`${styles.addnewcard} d-flex justify-content-center align-items-center `}
               >
                 <button
                   type="button"
-                  className="act-btn act-border just act-border-pri mb-4"
+                  className="act-btn act-border act-border-gray m-4"
                 >
                   Add a new card
                 </button>
@@ -96,7 +96,7 @@ const MemberShip = ({ data }: any) => {
         <h4>Invoice Details</h4>
         <Card.Body className="ps-0">
           <div className="row">
-            <div className={`${styles.invoicedetails} col-8 `}>
+            <div className={`${styles.invoicedetails} col-xl-8 `}>
               <Table bordered>
                 <thead>
                   <tr>
@@ -117,14 +117,10 @@ const MemberShip = ({ data }: any) => {
                     </td>
                     <td>
                       <div>
-                        <Link className={``} href={'#'}>
+                        <Link href={'#'}>
                           <Image src={eye} alt="View" width={16} />
                         </Link>
-                        <Link
-                          style={{ marginLeft: '1rem' }}
-                          className={``}
-                          href={'#'}
-                        >
+                        <Link style={{ marginLeft: '1rem' }} href={'#'}>
                           <Image src={trash} alt="Delete" width={16} />
                         </Link>
                       </div>
