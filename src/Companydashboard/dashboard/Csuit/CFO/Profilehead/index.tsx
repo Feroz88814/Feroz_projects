@@ -106,12 +106,12 @@ const ProfileHead = ({ title, subTitle, email, imageMain, showButtons = true, pr
             </h1>
             <p className={`${styles.act_recCard_des}`}>{subTitle}</p>
           </div>
-          <div className={`${styles.act_heading_btns} d-flex gap - 3 mb - 3`}>
+          <div className={`${styles.act_heading_btns} d-flex gap-3 mb-3`}>
             {showButtons &&
               tabkey !== 'Selected' &&
               tabkey !== 'Offer Declined' && (
                 <button
-                  className={`act-btn act-border-pri-info py-2 d-flex gap-2  ${styles['act-btntab-item']}`}
+                  className={`act-btn act-border-pri-info py-2 d-flex gap-3  ${styles['act-btntab-item']}`}
                 >
                   <Image src={Trash} alt="download icon" className="mt-1" />
                   Drop

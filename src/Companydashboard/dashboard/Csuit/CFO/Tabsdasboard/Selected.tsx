@@ -10,16 +10,21 @@ const Selected = (props: any) => {
 
   return (
     <>
-      <DismissibleAlert
-        title="To close your search,"
-        title2="enter salary details and make the payment to initiate a new search."
-        icon={WarningIcon}
-      />
-      <div className={`${styles['act-interview-grid']} col-md-12`}>
-        <div className={`${styles['act-cardtab-content']}`}>
-          <Profile2 user={props.userData} />
-        </div>
-      </div>
+      {props.userData.length === 0 ?
+        <p className='d-flex justify-content-center align-items-center fw-semibold fs-32 mt-4 '>NO DATA FOUND</p> :
+        <>
+          <DismissibleAlert
+            title="To close your search,"
+            title2="enter salary details and make the payment to initiate a new search."
+            icon={WarningIcon}
+          />
+          <div className={`${styles['act-interview-grid']} col-md-12`}>
+            <div className={`${styles['act-cardtab-content']}`}>
+              <Profile2 user={props.userData} />
+            </div>
+          </div>
+        </>
+      }
     </>
   )
 }

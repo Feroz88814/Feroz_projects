@@ -52,7 +52,7 @@ const TableContent = (userData: any) => {
       return (
         <button
           type='button'
-          className="act-btn act-btn-primary fs-12 m-3 w-100"
+          className={`${styles.request_button_color} act-btn act-btn-primary fs-12 m-3 w-100`}
           onClick={() => handleClick(userId, searchId)}
         >
           Request Sent

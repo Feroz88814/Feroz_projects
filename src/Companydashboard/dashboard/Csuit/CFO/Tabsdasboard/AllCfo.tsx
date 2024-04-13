@@ -27,13 +27,15 @@ const AllCfo = (props: any) => {
 
 
   return (
-    <div className={`${styles['act-tabs-grid']}`}>
+    <>   {props.userData ? <div className={`${styles['act-tabs-grid']}`}>
+
       <CustomTabs tabsData={props.userData} onTabSelect={handleTabSelect} />
-      {/* tabs cntent */}
+
       <div className={`${styles['act-cardtab-content']} col-md-8`}>
         <ProfileContent activeTab={activeTab} user={props.userData} />
       </div>
-    </div>
+    </div> : <p className='d-flex justify-content-center align-items-center fw-semibold fs-32 mt-4 '>NO DATA FOUND</p>}
+    </>
   )
 }
 export default AllCfo

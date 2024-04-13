@@ -10,6 +10,7 @@ import { showToast } from '../../Components/Common/Methods'
 import dashboardIcon from '../../../public/images/dashboard/search_Logo.png'
 import { getSearchDashboarddata } from '../api/companiesLite'
 
+
 const RolesList = () => {
   const [dashData, setDashdata] = useState<any>([])
   const [loading, setLoading] = React.useState(false)
@@ -45,7 +46,8 @@ const RolesList = () => {
   }, [])
 
   return (
-    <div>
+
+      <div>
         {/* main head */}
 
         {dashData.Users && dashData.Users.length > 0 ?
@@ -132,7 +134,8 @@ const RolesList = () => {
             </div>
           </div>
           )}
-    </div>
+      </div>
+  
   )
 }
 
