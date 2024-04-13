@@ -1,13 +1,10 @@
 import { base_url_app } from './base'
 import api from './companiesAuthactions'
-import { getAuthToken } from './onboarding'
+//import { getAuthToken } from './onboarding'
 
 export const getSearchDashboarddata = async () => {
   try {
-    const response = await api.get(
-      base_url_app + '/my-search/get-search-data',
-      getAuthToken(),
-    )
+    const response = await api.get(base_url_app + '/my-search/get-search-data')
     return response
   } catch (err: any) {
     return err.response
@@ -31,27 +28,26 @@ export const companyCreateSearch = async (params: any) => {
     candidate_type: params.type,
     candidate_role: params['1'][0].value,
     target_industry: params[2].select.map((x: any) => x.value),
-    min_market_cap: params[2].inp1,
-    max_market_cap: params[2].inp2,
-    min_revenue: params[2].inp3,
-    max_revenue: params[2].inp4,
+    min_market_cap: params[2].inp1 * 1000000,
+    max_market_cap: params[2].inp2 * 1000000,
+    min_revenue: params[2].inp3 * 1000000,
+    max_revenue: params[2].inp4 * 1000000,
     expected_focus_area: params[3].select.map((x: any) => x.value),
     work_experience: params[3].inp1,
     min_experience_in_role: params[3].inp2,
     min_experience_in_role_public_company: params[3].inp3,
-    min_compensation: params[3].inp4,
-    max_compensation: params[3].inp5,
+    min_compensation: params[3].inp4 * 1000000,
+    max_compensation: params[3].inp5 * 1000000,
     search_status: true,
     search_closure_comment: 'Found a suitable job',
     search_closure_reason: 'Offer accepted',
     search_closure_time_stamp: '2024-03-23T12:00:00Z',
   }
-  console.log('formVal', formVal)
+
   try {
     const response = await api.post(
       base_url_app + '/my-search/create-search',
       formVal,
-      getAuthToken(),
     )
     return response
   } catch (err: any) {
@@ -66,12 +62,10 @@ export const salaryDetail = async (params: any) => {
     annual_stock_grant_value: params,
     stock_option_units: params,
   }
-  console.log('formVal', formVal)
   try {
     const response = await api.post(
       base_url_app + '/shortlisted-candidatelist/add-salary-details',
       formVal,
-      getAuthToken(),
     )
     return response
   } catch (err: any) {
