@@ -4,7 +4,11 @@ import Cookies from 'js-cookie'
 import api from './authActions'
 
 export const getAuthTokenHeader = () => {
-  const token = Cookies.get('authToken')
+  const loggedToken = localStorage.getItem('actu_token')
+
+  const cookieToken = Cookies.get('authToken')
+  const token=cookieToken||loggedToken
+  console.log('rajes',loggedToken,loggedToken)
   const config = {
     headers: {
       'x-clientfingerprint': `${token}`,

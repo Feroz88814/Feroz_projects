@@ -83,6 +83,13 @@
 .checkboxswitch {
   font-size: 1.5rem;
   margin-top: -4px;
+  box-shadow: none !important;
+  background-color: transparent;
+  
+  &:checked {
+    border-color: #112c61 !important;
+    background-color: #112c61 !important;
+  }
 }
 .checkboxformswitch {
   float: right;

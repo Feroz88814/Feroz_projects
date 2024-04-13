@@ -27,8 +27,7 @@ const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
   const [isExpanded, setExpanded] = useState(false)
   const router = useRouter()
 
-  const desktopWidthThreshold = 768
-  const isDesktop = width >= desktopWidthThreshold
+  const isDesktop = width >= 768
 
   const handleExpandToggle = () => {
     setExpanded(!isExpanded)

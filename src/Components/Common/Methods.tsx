@@ -51,7 +51,8 @@ export const useWindowSize = (): WindowSize => {
       window.addEventListener('resize', handleResizeCallback)
       return () => window.removeEventListener('resize', handleResizeCallback)
     }
-  }, [isClient, handleResize])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isClient, handleResize, isClient])
 
   return { width }
 }

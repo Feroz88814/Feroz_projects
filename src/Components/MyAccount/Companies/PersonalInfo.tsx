@@ -61,7 +61,7 @@ const PersonalInfo = ({ data, predata }: any) => {
         <Form>
           <Card className="mt-4 p-4">
             <h3>Personal Information</h3>
-            <Card.Body className="ps-0">
+            <Card.Body className="px-0">
               <div className="myaccount_form row">
                 <div className="form-floating form-group col-md-6">
                   <Field

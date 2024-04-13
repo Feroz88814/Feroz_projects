@@ -46,3 +46,14 @@ $gap-inline: 25px;
   border: 1px solid rgba(228, 228, 229, 1);
   border-radius: 8px;
 }
+
+.acquire_cards {
+  gap: 30px;
+  margin-top: 2rem;
+}
+@include respond(medium) {
+  .acquire_cards {
+    margin-top: 13rem;
+  }
+}
+
