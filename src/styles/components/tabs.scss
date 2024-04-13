@@ -92,9 +92,9 @@
 
 .act-nav-tablines {
   border-color: var(--tab-border-color);
-  // @include respond(small) {
-  //   padding-inline: var(--space-inline) !important;
-  // }
+  @include respond(small) {
+    padding-inline: var(--space-inline) !important;
+  }
   .nav-link {
     position: relative;
     border: none;
