@@ -7,8 +7,8 @@ export const getAuthTokenHeader = () => {
   const loggedToken = localStorage.getItem('actu_token')
 
   const cookieToken = Cookies.get('authToken')
-  const token=cookieToken||loggedToken
-  console.log('rajes',loggedToken,loggedToken)
+  const token = cookieToken || loggedToken
+  console.log('rajes', loggedToken, loggedToken)
   const config = {
     headers: {
       'x-clientfingerprint': `${token}`,
@@ -74,13 +74,23 @@ export const updateUserType = async (parameter: any) => {
 }
 
 export const saveData = async (params: any) => {
+  const loggedToken = localStorage.getItem('actu_token')
+  const viaLogin = localStorage.getItem('identifiy')
   try {
-    const response = await axios.post(
-      base_url_app + '/token/store_data',
-      params,
-      getAuthTokenHeader(),
-    )
-    return response
+    if (loggedToken && viaLogin) {
+      const response = await api.post(
+        base_url_app + '/token/dashboard-update-my-profile',
+        params,
+      )
+      return response
+    } else {
+      const response = await axios.post(
+        base_url_app + '/token/store_data',
+        params,
+        getAuthTokenHeader(),
+      )
+      return response
+    }
   } catch (err: any) {
     return err.response
   }
@@ -148,13 +158,23 @@ export const createPassword = async (params: any) => {
 }
 
 export const createAccount = async (params: any) => {
+  const loggedToken = localStorage.getItem('actu_token')
+  const viaLogin = localStorage.getItem('identifiy')
   try {
-    const response = await axios.post(
-      base_url_app + '/token/create-account',
-      params,
-      getUserToken(),
-    )
-    return response
+    if (loggedToken && viaLogin) {
+      const response = await api.post(
+        base_url_app + '/token/create-account',
+        params,
+      )
+      return response
+    } else {
+      const response = await axios.post(
+        base_url_app + '/token/create-account',
+        params,
+        getUserToken(),
+      )
+      return response
+    }
   } catch (err: any) {
     return err.response
   }
@@ -170,12 +190,19 @@ export const getUserdetails = async () => {
 }
 export const updateRole = async (option: string) => {
   try {
-    const response = await axios.put(
-      base_url_app + '/token/update-usertype',
-      { user_type: option },
-      getAuthToken(),
-    )
+    const response = await api.put(base_url_app + '/token/update-usertype', {
+      user_type: option,
+    })
     setUserType(option)
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
+
+export const updateBatchNo = async () => {
+  try {
+    const response = await api.post(base_url_app + '/token/update-batch')
     return response
   } catch (err: any) {
     return err.response

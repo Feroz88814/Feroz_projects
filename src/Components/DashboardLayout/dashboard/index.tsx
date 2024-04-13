@@ -7,13 +7,16 @@ import Image from 'next/image'
 import DashboardLayout from '../DashboardLayout'
 import HeadingComponent from '../Common/Title'
 import styles from './dashboard.module.scss'
-import Link from 'next/link'
+//import Link from 'next/link'
 import downloadIcon from '../../../../public/images/svg/dashboard/download.svg'
 import plusIcon from '../../../../public/images/svg/dashboard/plus.svg'
 import TabsDasboard from './Tabsdasboard'
 import dotIcon from '../../../../public/images/svg/dashboard/dots-icon.svg'
+import { useRouter } from 'next/router'
+import { updateBatchNo } from '../../../pages/api/onboarding'
 
 const Dashboard = () => {
+  const router = useRouter()
   const [dashData, setDashdata] = useState()
   const [name, setName] = useState()
   const [getId, setId] = useState<any>()
@@ -40,6 +43,16 @@ const Dashboard = () => {
     setId('See Allid')
     setLoading(true)
   }
+  const updateMyprofile = () => {
+    updateBatchNo().then((res: any) => {
+      if (res?.data?.success) {
+        localStorage.setItem('identifiy', 'yes')
+        router.push('/onboarding')
+      } else {
+        console.log('Some things went wrong')
+      }
+    })
+  }
   return (
     <div>
       <DashboardLayout>
@@ -61,13 +74,13 @@ const Dashboard = () => {
                   <Image src={downloadIcon} alt="download icon" />
                 )}
               </div>
-              <Link
+              <div
                 className="act-btn act-border act-border-gray act-flexVr d-flex gap-2"
-                href={'/onboarding'}
+                onClick={updateMyprofile}
               >
                 <span>Update My Profile </span>
                 <Image src={plusIcon} alt="download icon" />
-              </Link>
+              </div>
             </div>
           ) : (
             <Dropdown className="act-mob-dropdown" align={{ lg: 'start' }}>
