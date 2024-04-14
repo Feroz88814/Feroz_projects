@@ -1,34 +1,49 @@
-import React from 'react'
-import DashboardLayout from '../..'
-import { useRouter } from 'next/router'
-import TableHeading from '../../Common/tableheading'
-import styles from '../../../Companydashboard/dashboard/dashboard.module.scss'
-import TableContent from '../Csuit/Pagecontent/tablecontent'
+import React, { useState } from 'react';
+import DashboardLayout from '../..';
+import { useRouter } from 'next/router';
+import TableHeading from '../../Common/tableheading';
+import styles from '../../../Companydashboard/dashboard/dashboard.module.scss';
+import TableContent from '../Csuit/Pagecontent/tablecontent';
 
-const MatchSuit = (userData: any) => {
-    const router = useRouter()
-    console.log("anil", userData?.userData);
+const MatchSuit = ({ userData }: any) => {
+    const router = useRouter();
+    console.log("anil", userData);
+    const [filterData, setFilterData] = useState([]); // State to hold the filtered data
+
     const handleViewSearch = () => {
-        router.push(`/companieslite/roleslist`)
-    }
+        router.push(`/companieslite/roleslist`);
+    };
+
+    const handleFilterChange = (filteredData: any) => {
+        console.log("Filtered Data:", filteredData);
+        setFilterData(filteredData);
+    };
+    console.log("User Data:", userData);
     return (
         <div>
             <DashboardLayout>
-                <div
-                    className={styles['act-table-head']}
-                >
+                <div className={styles['act-table-head']}>
+
                     <TableHeading
-                        title={`Matched ${userData?.userData && userData?.userData[0]?.searchdata?.candidate_role} (${userData?.userData && userData?.userData[0]?.users.length})`}
+                        title={
+                            userData && userData[0]?.searchdata ? (
+                                `Matched ${userData && userData[0]?.searchdata?.candidate_role} (${userData && userData[0]?.users.length})`
+                            ) : (
+                                `No data available`
+                            )
+                        }
                         handlesearch={handleViewSearch}
+                        industryData={userData}
+                        filterData={filterData}
+                        onFilterChange={handleFilterChange}
                     />
 
                 </div>
 
-                <TableContent userData={userData?.userData} />
-                {/* <TableContent1 /> */}
+                <TableContent userData={filterData.length > 0 ? filterData : userData} />
             </DashboardLayout>
         </div>
-    )
-}
+    );
+};
 
-export default MatchSuit
+export default MatchSuit;

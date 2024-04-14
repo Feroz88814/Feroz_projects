@@ -76,9 +76,12 @@ const Executive = () => {
     console.log(val)
     setFormData({ ...formData, [currentStep]: val })
   }
-
+  const [filterData, setFilterData] = useState([]);
   console.log('formdata', currentStep, formData[currentStep], formData)
+  const handleFilterChange = (filteredData: any) => {
 
+    setFilterData(filteredData);
+  };
   return (
     <div>
       <DashboardLayout>
@@ -103,13 +106,23 @@ const Executive = () => {
           ) : (
             <>
               <TableHeading
-                title={`Matched ${userData?.data && userData?.data[0]?.searchdata?.candidate_role} (${userData?.data && userData?.data[0]?.users.length})`}
+                title={
+                  userData?.data && userData?.data[0]?.searchdata ? (
+                    `Matched ${userData.data[0].searchdata.candidate_role} (${userData.data[0].users.length})`
+                  ) : (
+                    `No data available`
+                  )
+                }
                 handlesearch={handleViewSearch}
+                industryData={userData.data}
+                filterData={filterData}
+                onFilterChange={handleFilterChange}
               />
+
             </>
           )}
         </div>
-        {currentStep === 4 && <TableContent1 userData={userData.data} />}
+        {currentStep === 4 && <TableContent1 userData={filterData.length > 0 ? filterData : userData.data} />}
         {currentStep !== 4 && (
           <div className={` d-flex justify-content-around gap-3 p-4`}>
             <Col xs={12} md={5}>

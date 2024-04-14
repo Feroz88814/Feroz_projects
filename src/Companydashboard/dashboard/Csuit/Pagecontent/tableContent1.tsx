@@ -77,6 +77,7 @@ const TableContent1 = (userData: any) => {
             );
         }
     };
+    const allKeyAttributes = Object.keys(AnswerTypeMapping);
     return (
         <div className='container-fluid'>
 
@@ -93,45 +94,36 @@ const TableContent1 = (userData: any) => {
                                         height={80}
                                     />
                                 </div>
-                                {ele?.answersData?.filter((column: any) => AnswerTypeMapping.hasOwnProperty(column.key_attribute))
-                                    .map((column: any) => (
+                                {allKeyAttributes.map((keyAttribute: string) => {
+                                    const column = ele.answersData.find((col: any) => col.key_attribute === keyAttribute);
+                                    return (
                                         <div
-                                            key={column._id}
+                                            key={keyAttribute} // Use keyAttribute as key instead of column._id
                                             className={`${styles.column} ${styles.rightBorder} p-3 px-3`}
                                         >
-
                                             <div className={`${styles.textHeading} fs-14`}>
-                                                {AnswerTypeMapping[column.key_attribute] || column.key_attribute}
+                                                {AnswerTypeMapping[keyAttribute] || keyAttribute}
                                             </div>
-                                            {
-                                                column.key_attribute === 'number-of-employees-in-my-comapany' ?
-                                                    (
-                                                        <p className="fw-semibold my-2">{column?.answer}</p>
-                                                    ) : column.key_attribute === 'my-total-years-of-work-experience-are' ?
-                                                        (
-                                                            <p className="fw-semibold my-2">{column?.answer} years</p>
-                                                        ) :
-
-                                                        column.key_attribute === "during-my-career-i-have-worked-in-these-industry-groups" ?
-                                                            (
-                                                                <ul>
-                                                                    {column?.answer?.map((item: any) => (
-                                                                        <li className="fw-semibold my-2" key={item.id}>{item.replace(/_/g, ' ')}</li>
-                                                                    ))}
-                                                                </ul>
-                                                                // <p className="fw-semibold my-2">{column?.answer?.map((item: any) => (item))}</p>
-                                                            )
-                                                            : (column.key_attribute === 'my-companies-annual-revenue' ?
-                                                                (
-                                                                    <p className="fw-semibold my-2">${column?.answer}</p>
-                                                                ) :
-                                                                column.key_attribute === 'i-have-been-in-my-role' ?
-                                                                    (
-                                                                        <p className="fw-semibold my-2">{column?.answer} years</p>
-                                                                    ) : null
-                                                            )}
+                                            {column && column.key_attribute === 'number-of-employees-in-my-comapany' ? (
+                                                <p className="fw-semibold my-2">{column?.answer || '--'}</p>
+                                            ) : column && column.key_attribute === 'my-total-years-of-work-experience-are' ? (
+                                                <p className="fw-semibold my-2">{column?.answer || '--'} years</p>
+                                            ) : column && column.key_attribute === "during-my-career-i-have-worked-in-these-industry-groups" ? (
+                                                <ul>
+                                                    {column?.answer?.map((item: any) => (
+                                                        <li className="fw-semibold my-2" key={item.id}>{item.replace(/_/g, ' ')}</li>
+                                                    ))}
+                                                </ul>
+                                            ) : column && column.key_attribute === 'my-companies-annual-revenue' ? (
+                                                <p className="fw-semibold my-2">${column?.answer || '--'}</p>
+                                            ) : column && column.key_attribute === 'i-have-been-in-my-role' ? (
+                                                <p className="fw-semibold my-2">{column?.answer || '--'} years</p>
+                                            ) : (
+                                                <p className="fw-semibold my-2">--</p> // Display "--" if key attribute not found
+                                            )}
                                         </div>
-                                    ))}
+                                    );
+                                })}
                                 <div>
                                     {renderButton(ele.shortlisted_status, ele.user_id, item.searchdata._id)}
                                 </div>

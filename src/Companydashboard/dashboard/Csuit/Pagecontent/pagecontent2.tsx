@@ -54,7 +54,7 @@ const PageContent2 = (props: any) => {
         // validationSchema={() => {
         //   // Default empty schema if none of the conditions match
         // }}
-        onSubmit={(values, {}) => {
+        onSubmit={(values, { }) => {
           // Add your form submission logic here
           console.log(values)
 

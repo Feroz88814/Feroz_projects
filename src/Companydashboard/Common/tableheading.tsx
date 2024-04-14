@@ -1,16 +1,59 @@
-import React from 'react'
-import styles from '../../Companydashboard/dashboard/dashboard.module.scss'
-import { Dropdown } from 'react-bootstrap'
-const TableHeading = ({ title, handlesearch }: any) => {
+import React from 'react';
+import styles from '../../Companydashboard/dashboard/dashboard.module.scss';
+import { Dropdown } from 'react-bootstrap';
+
+const TableHeading = ({ title, handlesearch, industryData = [], filterData = [], onFilterChange }: any) => {
   const handleClick = () => {
-    handlesearch()
-  }
+    handlesearch();
+  };
+  console.log(industryData, "Industry Data", filterData);
+
+  const allIndustries: string[] = [];
+  industryData.forEach((item: any) => {
+    item.users.forEach((user: any) => {
+      if (user.answersData && Array.isArray(user.answersData)) {
+        user.answersData.forEach((answer: any) => {
+          if (answer && answer.answer_type === "workedInindustry" && Array.isArray(answer.answer)) {
+            allIndustries.push(...answer.answer);
+          }
+        });
+      }
+    });
+  });
+
+  const uniqueIndustries = [...new Set(allIndustries)];
+  console.log(uniqueIndustries, "Unique Industries");
+
+  const handleFilterChange = (selectedIndustry: string) => {
+    console.log("Selected Industry:", selectedIndustry); // Log the selected industry
+    if (selectedIndustry === "all") {
+
+      onFilterChange(industryData);
+    } else {
+      // Filter the data based on selected industry
+      const filteredData = industryData.map((item: any) => {
+        const filteredUsers = item.users.filter((user: any) =>
+          user.answersData && user.answersData.some((answer: any) =>
+            answer.answer_type === "workedInindustry" && answer.answer && answer.answer.includes(selectedIndustry)
+          )
+        );
+        return { ...item, users: filteredUsers };
+      });
+
+      console.log("Filtered Data:", filteredData);
+
+      onFilterChange(filteredData);
+    }
+  };
+
+
+
   return (
     <>
       <div className={styles['act-dashboard-content']}>
         <h1 className="act-dashboard-heading fw-semibold">{title}</h1>
       </div>
-      <div className="btn-drop-down d-flex gap-3  mx-5 ">
+      <div className="btn-drop-down d-flex gap-3 mx-5 ">
         <Dropdown>
           <Dropdown.Toggle
             variant=""
@@ -19,9 +62,10 @@ const TableHeading = ({ title, handlesearch }: any) => {
             All Selectors
           </Dropdown.Toggle>
           <Dropdown.Menu>
-            <Dropdown.Item href="#">Energy</Dropdown.Item>
-            <Dropdown.Item href="#">Material Capital & Goods</Dropdown.Item>
-            <Dropdown.Item href="#">Financial Services</Dropdown.Item>
+            <Dropdown.Item key="all" onClick={() => handleFilterChange("all")}>All</Dropdown.Item>
+            {uniqueIndustries.map((industry: string, index: number) => (
+              <Dropdown.Item key={index} onClick={() => handleFilterChange(industry)}>{industry.replace(/_/g, ' ')}</Dropdown.Item>
+            ))}
           </Dropdown.Menu>
         </Dropdown>
 
@@ -37,7 +81,7 @@ const TableHeading = ({ title, handlesearch }: any) => {
         </div>
       </div>
     </>
-  )
-}
+  );
+};
 
-export default TableHeading
+export default TableHeading;
