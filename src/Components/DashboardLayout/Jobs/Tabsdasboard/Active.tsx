@@ -1,88 +1,100 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import Companies from '../Tabscontent/Active/Comapnies' // Corrected the import name
 import { Col, Container, Row } from 'react-bootstrap'
 import CompanyCard from '../jobCard'
 import { opportunityRequest } from '../../../../pages/api/companiesOnboarding'
 
+interface Job {
+  shortlisted_id: string
+  shortlisted_status: string
+  company_name: string
+  location: string
+  candidate_role: string
+  ceo_name: string
+  company_headquaters: string
+  company_logo: string
+}
+
 const Active = () => {
-  const [user, setUser] = React.useState([])
-  const [activeTab, setActiveTab] = useState(null)
+  const [user, setUser] = useState<Job[]>([])
+  const [activeTab, setActiveTab] = useState<string | null>(null)
   const [localHasJob, setLocalHasJob] = useState(true)
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const params = {
+        key: 'record_status',
+        value: 'active',
+      }
+      const response = await opportunityRequest(params)
+      setUser(response?.data?.data)
+      setActiveTab(response?.data && response?.data?.data[0]?.shortlisted_id)
+    }
+    fetchData()
+  }, [])
 
   const handleJobUpdate = () => {
     setLocalHasJob(true)
   }
-  console.log(localHasJob)
-  React.useEffect(() => {
-    const params = {
-      key: 'record_status',
-      value: 'active',
-    }
-    opportunityRequest(params).then((res: any) => {
-      setUser(res?.data?.data)
-      setActiveTab(res?.data && res?.data?.data[0]?.shortlisted_id)
-    })
-  }, [])
 
   const companyFilterData =
     user &&
     activeTab &&
-    user?.filter((item: any) => item?.shortlisted_id === activeTab)
+    user.filter((item: Job) => item.shortlisted_id === activeTab)
 
   return (
-    <div>
-      {user && user.length > 0 ? (
-        user.map((job: any, index: any) =>
-          job.shortlisted_status !== 'Request Declined' ? (
-            <div className="" key={job.shortlisted_id}>
-              <Container fluid>
-                <Row>
-                  <Col md={4}>
-                    <CompanyCard
-                      key={index}
-                      id={job.shortlisted_id}
-                      companycard="vertical"
-                      status={job.shortlisted_status}
-                      companyname={job.company_name}
-                      location={job.location}
-                      jobposition={job.candidate_role}
-                      ceo={job.ceo_name}
-                      headquarters={job.company_headquaters}
-                      logoUrl={job.company_logo}
-                      activeTab={activeTab}
-                      fetchActiveTab={setActiveTab}
-                    />
-                  </Col>
-                  {activeTab && (
-                    <Col md={8}>
-                      <Companies data={companyFilterData} />
-                    </Col>
-                  )}
-                </Row>
-              </Container>
+    <Container>
+      <Row>
+        <Col md={user.length > 0 ? 5 : 12}>
+          {user && user.length > 0 ? (
+            user.map((job, index) =>
+              job.shortlisted_status !== 'Request Declined' ? (
+                <div className="" key={job.shortlisted_id}>
+                  <CompanyCard
+                    key={index}
+                    id={job.shortlisted_id}
+                    companycard="vertical"
+                    status={job.shortlisted_status}
+                    companyname={job.company_name}
+                    location={job.location}
+                    jobposition={job.candidate_role}
+                    ceo={job.ceo_name}
+                    headquarters={job.company_headquaters}
+                    logoUrl={job.company_logo}
+                    activeTab={activeTab}
+                    fetchActiveTab={setActiveTab}
+                  />
+                </div>
+              ) : null,
+            )
+          ) : (
+            <div
+              className="act-border-rec act-border-rec--space text-center"
+              key=""
+            >
+              <h3 className="fs-32 fw-semibold txt-blue-60">
+                There is no job outreach for you
+              </h3>
+              <p className="fs-20 txt-gray-60 pb-3">
+                Are you looking for opportunities?
+              </p>
+              <button
+                className="act-btn act-btn-primary mt-md-4"
+                onClick={handleJobUpdate}
+              >
+                Update job preferences
+              </button>
             </div>
-          ) : null,
-        )
-      ) : (
-        <div
-          className="act-border-rec act-border-rec--space text-center"
-          key=""
-        >
-          <h3 className="fs-32 fw-semibold txt-blue-60">
-            There is no job outreach for you
-          </h3>
-          <p className="fs-20 txt-gray-60 pb-3">
-            Are you looking for opportunities?
-          </p>
-          <button
-            className="act-btn act-btn-primary mt-md-4"
-            onClick={handleJobUpdate}
-          >
-            Update job preferences
-          </button>
-        </div>
-      )}
-    </div>
+          )}
+        </Col>
+
+        {user.length > 0 ? (
+          <Col md={7}>
+            <Companies data={companyFilterData} />
+          </Col>
+        ) : null}
+      </Row>
+    </Container>
   )
 }
 
