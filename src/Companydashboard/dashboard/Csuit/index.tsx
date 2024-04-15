@@ -45,8 +45,8 @@ const Executive = () => {
             : 'c-suite-successor',
         })
           .then((res) => {
-            if (res?.data?.success) {
-              getConnectData(res?.data?.data?._id).then((res: any) => {
+            if (res?.success) {
+              getConnectData(res?.data?._id).then((res: any) => {
                 setUserData(res?.data)
               })
             }
@@ -66,7 +66,7 @@ const Executive = () => {
       router.push('/companieslite/executive')
     }
   }
-  console.log("ani;", userData)
+  console.log('ani;', userData)
   const handleViewSearch = () => {
     router.push(`/companieslite/roleslist`)
   }
@@ -76,12 +76,11 @@ const Executive = () => {
     console.log(val)
     setFormData({ ...formData, [currentStep]: val })
   }
-  const [filterData, setFilterData] = useState<any>([]);
+  const [filterData, setFilterData] = useState<any>([])
   console.log('formdata', currentStep, formData[currentStep], formData)
   const handleFilterChange = (filteredData: any) => {
-
-    setFilterData(filteredData);
-  };
+    setFilterData(filteredData)
+  }
   return (
     <div>
       <DashboardLayout>
@@ -92,9 +91,13 @@ const Executive = () => {
               : styles['act-dashboard-head']
           }
         >
-          {currentStep == 4 ? "" : <div className={styles.act_backBtn} onClick={handlePrevStep}>
-            <BackIcon />
-          </div>}
+          {currentStep == 4 ? (
+            ''
+          ) : (
+            <div className={styles.act_backBtn} onClick={handlePrevStep}>
+              <BackIcon />
+            </div>
+          )}
           {currentStep !== 4 ? (
             <div className={styles['act-dashboard-content']}>
               <HeadingComponent
@@ -107,22 +110,31 @@ const Executive = () => {
             <>
               <TableHeading
                 title={
-                  userData?.data && userData?.data[0]?.searchdata ? (
-                    `Matched ${filterData.length > 0 ? filterData[0].searchdata.candidate_role : userData.data[0].searchdata.candidate_role} (${filterData.length > 0 ? filterData[0].users.length : userData.data[0].users.length})`
-                  ) : (
-                    `No data available`
-                  )
+                  userData?.data && userData?.data[0]?.searchdata
+                    ? `Matched ${
+                        filterData.length > 0
+                          ? filterData[0].searchdata.candidate_role
+                          : userData.data[0].searchdata.candidate_role
+                      } (${
+                        filterData.length > 0
+                          ? filterData[0].users.length
+                          : userData.data[0].users.length
+                      })`
+                    : `No data available`
                 }
                 handlesearch={handleViewSearch}
                 industryData={userData.data}
                 filterData={filterData}
                 onFilterChange={handleFilterChange}
               />
-
             </>
           )}
         </div>
-        {currentStep === 4 && <TableContent1 userData={filterData.length > 0 ? filterData : userData.data} />}
+        {currentStep === 4 && (
+          <TableContent1
+            userData={filterData.length > 0 ? filterData : userData.data}
+          />
+        )}
         {currentStep !== 4 && (
           <div className={` d-flex justify-content-around gap-3 p-4`}>
             <Col xs={12} md={5}>
@@ -171,17 +183,17 @@ const Executive = () => {
                         ? formData[currentStep] == ''
                         : currentStep == 2
                           ? formData[currentStep] == '' ||
-                          Object.values(formData[currentStep]).length != 5 ||
-                          !Object.values(formData[currentStep]).every(
-                            (x: any) => x != '' || x.length != 0,
-                          )
-                          : currentStep == 3
-                            ? formData[currentStep] == '' ||
-                            Object.values(formData[currentStep]).length !=
-                            6 ||
+                            Object.values(formData[currentStep]).length != 5 ||
                             !Object.values(formData[currentStep]).every(
                               (x: any) => x != '' || x.length != 0,
                             )
+                          : currentStep == 3
+                            ? formData[currentStep] == '' ||
+                              Object.values(formData[currentStep]).length !=
+                                6 ||
+                              !Object.values(formData[currentStep]).every(
+                                (x: any) => x != '' || x.length != 0,
+                              )
                             : false
                     }
                     className={`${styles.act_stepNext} act-btn act-btn-primary fs-16 mt-0`}

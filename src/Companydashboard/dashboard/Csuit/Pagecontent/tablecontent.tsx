@@ -1,141 +1,169 @@
 import React from 'react'
 import Image from 'next/image'
 import styles from './MyTable.module.scss'
-import { connectRequest } from '../../../../pages/api/companiesOnboarding';
+import { connectRequest } from '../../../../pages/api/companiesOnboarding'
 import Profile from '../../../../../public/images/profile.svg'
 const AnswerTypeMapping: Record<string, string> = {
-  "i-have-been-in-my-role": "Years in Current Role",
-  "my-experience": "Years as CFO",
-  "my-total-years-of-work-experience-are": "Total Work Experience",
-  "my-companies-annual-revenue": "Company’s Annual Revenue",
-  "number-of-employees-in-my-comapany": "Employee Size",
-};
+  'i-have-been-in-my-role': 'Years in Current Role',
+  'my-experience': 'Years as CFO',
+  'my-total-years-of-work-experience-are': 'Total Work Experience',
+  'my-companies-annual-revenue': 'Company’s Annual Revenue',
+  'number-of-employees-in-my-comapany': 'Employee Size',
+}
 
 const TableContent = (userData: any) => {
-  const [user, setUser] = React.useState<any>(null);
-  const [data, setData] = React.useState<any>(null);
-  const [requestSentMap, setRequestSentMap] = React.useState<Record<string, string>>({});
+  const [user, setUser] = React.useState<any>(null)
+  const [data, setData] = React.useState<any>(null)
+  const [requestSentMap, setRequestSentMap] = React.useState<
+    Record<string, string>
+  >({})
   console.log(data)
   React.useEffect(() => {
     if (typeof window !== 'undefined') {
-      const userDetails: any = localStorage.getItem('userDetails');
-      setUser(JSON.parse(userDetails));
-      const storedRequests: any = localStorage.getItem('sentRequests');
+      const userDetails: any = localStorage.getItem('userDetails')
+      setUser(JSON.parse(userDetails))
+      const storedRequests: any = localStorage.getItem('sentRequests')
       if (storedRequests) {
-        setRequestSentMap(JSON.parse(storedRequests));
+        setRequestSentMap(JSON.parse(storedRequests))
       }
     }
-  }, []);
+  }, [])
 
   const handleClick = async (userId: string, searchId: string) => {
     try {
       const params = {
         company_id: user?.company_id,
         user_id: userId,
-        search_id: searchId
-      };
-      const response = await connectRequest(params);
-      setData(response?.data?.data?.[0]);
-      window.location.reload();
-      const updatedStatus = requestSentMap[userId] === "Request Sent" ? "Request Declined" : "Request Sent";
-      setRequestSentMap(prevState => ({
+        search_id: searchId,
+      }
+      const response = await connectRequest(params)
+      setData(response?.data?.data?.[0])
+      window.location.reload()
+      const updatedStatus =
+        requestSentMap[userId] === 'Request Sent'
+          ? 'Request Declined'
+          : 'Request Sent'
+      setRequestSentMap((prevState) => ({
         ...prevState,
-        [userId]: updatedStatus
-      }));
-
+        [userId]: updatedStatus,
+      }))
     } catch (error) {
-      console.error('Error connecting:', error);
+      console.error('Error connecting:', error)
     }
-  };
-  const renderButton = (shortlistedStatus: string, userId: string, searchId: string) => {
-    if (shortlistedStatus === "Request Sent") {
+  }
+  const renderButton = (
+    shortlistedStatus: string,
+    userId: string,
+    searchId: string,
+  ) => {
+    if (shortlistedStatus === 'Request Sent') {
       return (
         <button
-          type='button'
+          type="button"
           className={`${styles.request_button_color} act-btn act-btn-primary fs-12 m-3 w-100`}
           onClick={() => handleClick(userId, searchId)}
         >
           Request Sent
         </button>
-      );
-    } else if (shortlistedStatus === "Request Declined") {
-      return (
-        <p className="fs-18 fw-semibold txt-red">Request Declined</p>
-      );
+      )
+    } else if (shortlistedStatus === 'Request Declined') {
+      return <p className="fs-18 fw-semibold txt-red">Request Declined</p>
     } else {
       return (
         <button
-          type='button'
+          type="button"
           className="act-btn act-btn-primary fs-12 m-3 w-100"
           onClick={() => handleClick(userId, searchId)}
         >
           Connect
         </button>
-      );
+      )
     }
-  };
-  const allKeyAttributes = Object.keys(AnswerTypeMapping);
+  }
+  const allKeyAttributes = Object.keys(AnswerTypeMapping)
   return (
-    <div className='container-fluid px-4'>
-
-      {userData?.userData && userData?.userData?.map((item: any) => (
-        <div key={item.searchdata._id}>
-          {item.users?.length === 0 ? <p className='d-flex justify-content-center align-items-center fw-semibold fs-32 mt-4 '>NO DATA FOUND</p> :
-            item.users.map((ele: any) => (
-              <div className={`${styles.customBox} mt-4`} key={ele.id}>
-                <div>
-                  <Image
-                    src={Profile}
-                    alt="download icon"
-                    width={80}
-                    height={80}
-                  />
-                </div>
-                {allKeyAttributes.map((keyAttribute: string) => {
-                  const column = ele.answersData.find((col: any) => col.key_attribute === keyAttribute);
-                  return (
-                    <div
-                      key={keyAttribute} // Use keyAttribute as key instead of column._id
-                      className={`${styles.column} ${styles.rightBorder} p-3 px-3`}
-                    >
-                      <div className={`${styles.textHeading} fs-14`}>
-                        {AnswerTypeMapping[keyAttribute] || keyAttribute}
-                      </div>
-                      {column && column.key_attribute === 'number-of-employees-in-my-comapany' ? (
-                        Array.isArray(column?.answer) ? (
-                          <p className="fw-semibold my-2">{column?.answer || '--'}</p> // If it's an array, render a paragraph tag with the answer or '--' if it's falsy
+    <div className="container-fluid px-4">
+      {userData?.userData &&
+        userData?.userData?.map((item: any) => (
+          <div key={item.searchdata._id}>
+            {item.users?.length === 0 ? (
+              <p className="d-flex justify-content-center align-items-center fw-semibold fs-32 mt-4 ">
+                NO DATA FOUND
+              </p>
+            ) : (
+              item.users.map((ele: any) => (
+                <div className={`${styles.customBox} mt-4`} key={ele.id}>
+                  <div>
+                    <Image
+                      src={Profile}
+                      alt="download icon"
+                      width={80}
+                      height={80}
+                    />
+                  </div>
+                  {allKeyAttributes.map((keyAttribute: string) => {
+                    const column = ele.answersData.find(
+                      (col: any) => col.key_attribute === keyAttribute,
+                    )
+                    return (
+                      <div
+                        key={keyAttribute} // Use keyAttribute as key instead of column._id
+                        className={`${styles.column} ${styles.rightBorder} p-3 px-3`}
+                      >
+                        <div className={`${styles.textHeading} fs-14`}>
+                          {AnswerTypeMapping[keyAttribute] || keyAttribute}
+                        </div>
+                        {column &&
+                        column.key_attribute ===
+                          'number-of-employees-in-my-comapany' ? (
+                          <p className="fw-semibold my-2">
+                            {column?.answer || '--'}
+                          </p> // If it's an array, render a paragraph tag with the answer or '--' if it's falsy
+                        ) : column &&
+                          column.key_attribute ===
+                            'my-total-years-of-work-experience-are' ? (
+                          <p className="fw-semibold my-2">
+                            {column?.answer || '0'}{' '}
+                            {column?.answer <= 1 ? 'year' : 'years'}
+                          </p>
+                        ) : column &&
+                          column.key_attribute === 'my-experience' ? (
+                          <p className="fw-semibold my-2">
+                            {column?.answer || '0'}{' '}
+                            {column?.answer <= 1 ? 'year' : 'years'}
+                          </p>
+                        ) : column &&
+                          column.key_attribute ===
+                            'my-companies-annual-revenue' ? (
+                          <p className="fw-semibold my-2">
+                            ${column?.answer || '--'}
+                          </p>
+                        ) : column &&
+                          column.key_attribute === 'i-have-been-in-my-role' ? (
+                          <p className="fw-semibold my-2">
+                            {column?.answer || '0'}{' '}
+                            {column?.answer <= 1 ? 'year' : 'years'}
+                          </p>
                         ) : (
-                          <ul>
+                          <p className="fw-semibold my-2">--</p>
+                        )}
+                      </div>
+                    )
+                  })}
 
-                            {column?.answer?.map((item: any) => (
-                              <li className="fw-semibold my-2" key={item.id}>{item}</li> // Replace underscores with spaces in each item
-                            ))}
-                          </ul>
-                        )
-                      ) : column && column.key_attribute === 'my-total-years-of-work-experience-are' ? (
-                        <p className="fw-semibold my-2">{column?.answer || '0'} {column?.answer <= 1 ? 'year' : 'years'}</p>
-                      ) : column && column.key_attribute === "my-experience" ? (
-                        <p className="fw-semibold my-2">{column?.answer || '0'} {column?.answer <= 1 ? 'year' : 'years'}</p>
-                      ) : column && column.key_attribute === 'my-companies-annual-revenue' ? (
-                        <p className="fw-semibold my-2">${column?.answer || '--'}</p>
-                      ) : column && column.key_attribute === 'i-have-been-in-my-role' ? (
-                        <p className="fw-semibold my-2">{column?.answer || '0'} {column?.answer <= 1 ? 'year' : 'years'}</p>
-                      ) : (
-                        <p className="fw-semibold my-2">--</p>)}
-                    </div>
-                  );
-                })}
-
-                <div>
-                  {renderButton(ele.shortlisted_status, ele.user_id, item.searchdata._id)}
+                  <div>
+                    {renderButton(
+                      ele.shortlisted_status,
+                      ele.user_id,
+                      item.searchdata._id,
+                    )}
+                  </div>
                 </div>
-              </div>
-            ))}
-        </div>
-      ))
-      }
-
-    </div >
+              ))
+            )}
+          </div>
+        ))}
+    </div>
   )
 }
 
