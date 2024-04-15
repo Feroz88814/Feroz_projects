@@ -68,6 +68,8 @@ const TableContent = (userData: any) => {
       )
     } else if (shortlistedStatus === 'Request Declined') {
       return <p className="fs-18 fw-semibold txt-red">Request Declined</p>
+    } else if (shortlistedStatus === 'Accepted') {
+      return <p className="fs-18 fw-semibold txt-green">Accepted</p>
     } else {
       return (
         <button
@@ -114,14 +116,14 @@ const TableContent = (userData: any) => {
                           {AnswerTypeMapping[keyAttribute] || keyAttribute}
                         </div>
                         {column &&
-                        column.key_attribute ===
+                          column.key_attribute ===
                           'number-of-employees-in-my-comapany' ? (
                           <p className="fw-semibold my-2">
                             {column?.answer || '--'}
                           </p> // If it's an array, render a paragraph tag with the answer or '--' if it's falsy
                         ) : column &&
                           column.key_attribute ===
-                            'my-total-years-of-work-experience-are' ? (
+                          'my-total-years-of-work-experience-are' ? (
                           <p className="fw-semibold my-2">
                             {column?.answer || '0'}{' '}
                             {column?.answer <= 1 ? 'year' : 'years'}
@@ -134,7 +136,7 @@ const TableContent = (userData: any) => {
                           </p>
                         ) : column &&
                           column.key_attribute ===
-                            'my-companies-annual-revenue' ? (
+                          'my-companies-annual-revenue' ? (
                           <p className="fw-semibold my-2">
                             ${column?.answer || '--'}
                           </p>
