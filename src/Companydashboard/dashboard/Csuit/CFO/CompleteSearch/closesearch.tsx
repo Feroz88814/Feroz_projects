@@ -21,7 +21,7 @@ const CloseSearch = () => {
         </Link>
         <Link
           className="act-btn act-border-pri-info"
-          href="/companieslite/roleslist"
+          href="/companieslite/currentsearch"
         >
           <span>Start New Search</span>
         </Link>
