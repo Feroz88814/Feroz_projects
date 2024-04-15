@@ -2,13 +2,13 @@ import React from 'react'
 import Image from 'next/image'
 import styles from './MyTable.module.scss'
 import { connectRequest } from '../../../../pages/api/companiesOnboarding';
+import Profile from '../../../../../public/images/profile.svg'
 const AnswerTypeMapping: Record<string, string> = {
-  "number-of-employees-in-my-comapany": "Employee Size",
+  "i-have-been-in-my-role": "Years in Current Role",
+  "my-experience": "Years as CFO",
   "my-total-years-of-work-experience-are": "Total Work Experience",
-  "during-my-career-i-have-worked-in-these-industry-groups": "Work in Industry",
   "my-companies-annual-revenue": "Company’s Annual Revenue",
-  "i-have-been-in-my-role": "Years in Current Role"
-
+  "number-of-employees-in-my-comapany": "Employee Size",
 };
 
 const TableContent = (userData: any) => {
@@ -76,7 +76,7 @@ const TableContent = (userData: any) => {
   };
   const allKeyAttributes = Object.keys(AnswerTypeMapping);
   return (
-    <div className='container-fluid'>
+    <div className='container-fluid px-4'>
 
       {userData?.userData && userData?.userData?.map((item: any) => (
         <div key={item.searchdata._id}>
@@ -85,7 +85,7 @@ const TableContent = (userData: any) => {
               <div className={`${styles.customBox} mt-4`} key={ele.id}>
                 <div>
                   <Image
-                    src={ele?.user_profile}
+                    src={Profile}
                     alt="download icon"
                     width={80}
                     height={80}
@@ -102,22 +102,17 @@ const TableContent = (userData: any) => {
                         {AnswerTypeMapping[keyAttribute] || keyAttribute}
                       </div>
                       {column && column.key_attribute === 'number-of-employees-in-my-comapany' ? (
-                        <p className="fw-semibold my-2">{column?.answer || '--'}</p>
+                        <p className="fw-semibold my-2">{column?.answer}</p>
                       ) : column && column.key_attribute === 'my-total-years-of-work-experience-are' ? (
-                        <p className="fw-semibold my-2">{column?.answer || '--'} years</p>
-                      ) : column && column.key_attribute === "during-my-career-i-have-worked-in-these-industry-groups" ? (
-                        <ul>
-                          {column?.answer?.map((item: any) => (
-                            <li className="fw-semibold my-2" key={item.id}>{item.replace(/_/g, ' ')}</li>
-                          ))}
-                        </ul>
+                        <p className="fw-semibold my-2">{column?.answer || '0'} {column?.answer <= 1 ? 'year' : 'years'}</p>
+                      ) : column && column.key_attribute === "my-experience" ? (
+                        <p className="fw-semibold my-2">{column?.answer || '0'} {column?.answer <= 1 ? 'year' : 'years'}</p>
                       ) : column && column.key_attribute === 'my-companies-annual-revenue' ? (
                         <p className="fw-semibold my-2">${column?.answer || '--'}</p>
                       ) : column && column.key_attribute === 'i-have-been-in-my-role' ? (
-                        <p className="fw-semibold my-2">{column?.answer || '--'} years</p>
+                        <p className="fw-semibold my-2">{column?.answer || '0'} {column?.answer <= 1 ? 'year' : 'years'}</p>
                       ) : (
-                        <p className="fw-semibold my-2">--</p> // Display "--" if key attribute not found
-                      )}
+                        <p className="fw-semibold my-2">--</p>)}
                     </div>
                   );
                 })}

@@ -1,7 +1,7 @@
 import React from 'react';
 import styles from '../../Companydashboard/dashboard/dashboard.module.scss';
 import { Dropdown } from 'react-bootstrap';
-
+import BackIcon from '../../Components/Common/BackIcon'
 const TableHeading = ({ title, handlesearch, industryData = [], filterData = [], onFilterChange }: any) => {
   const handleClick = () => {
     handlesearch();
@@ -51,7 +51,11 @@ const TableHeading = ({ title, handlesearch, industryData = [], filterData = [],
   return (
     <>
       <div className={styles['act-dashboard-content']}>
-        <h1 className="act-dashboard-heading fw-semibold">{title}</h1>
+        <div className='d-flex align-items-center gap-2' >
+          <BackIcon strokeColor="#000000" />
+          <h1 className="act-dashboard-heading fw-semibold">{title}</h1>
+        </div>
+
       </div>
       <div className="btn-drop-down d-flex gap-3 mx-5 ">
         <Dropdown>

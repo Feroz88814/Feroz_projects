@@ -19,7 +19,7 @@ const Active = () => {
   const [user, setUser] = useState<Job[]>([])
   const [activeTab, setActiveTab] = useState<string | null>(null)
   const [localHasJob, setLocalHasJob] = useState(true)
-
+  console.log(localHasJob)
   useEffect(() => {
     const fetchData = async () => {
       const params = {

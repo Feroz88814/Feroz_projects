@@ -27,7 +27,7 @@ const MatchSuit = ({ userData }: any) => {
                     <TableHeading
                         title={
                             userData && userData[0]?.searchdata ? (
-                                `Matched ${userData && userData[0]?.searchdata?.candidate_role} (${userData && userData[0]?.users.length})`
+                                `Matched ${userData && userData[0]?.searchdata?.candidate_role.match(/\(([^)]+)\)/)[1].trim()} (${userData && userData[0]?.users.length})`
                             ) : (
                                 `No data available`
                             )

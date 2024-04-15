@@ -108,7 +108,7 @@ const Executive = () => {
               <TableHeading
                 title={
                   userData?.data && userData?.data[0]?.searchdata ? (
-                    `Matched ${userData.data[0].searchdata.candidate_role} (${userData.data[0].users.length})`
+                    `Matched ${userData.data[0].searchdata.candidate_role.match(/\(([^)]+)\)/)[1].trim()} (${userData.data[0].users.length})`
                   ) : (
                     `No data available`
                   )
