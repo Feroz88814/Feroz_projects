@@ -40,7 +40,7 @@ const Step7 = ({ data, handleSelectedvalues }: any) => {
               max={parseInt(selectedRange.max)}
               value={sliderValue}
               dollarIcon="$"
-              format={'dollars'}
+              format={'number'}
               onChange={handleSliderChange}
               unit={selectedRange.unit_for_min}
             />

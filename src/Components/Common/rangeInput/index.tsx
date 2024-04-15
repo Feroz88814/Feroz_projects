@@ -60,10 +60,12 @@ const RangeSlider: React.FC<RangeSliderProps> = ({
   }
 
   function currencyFormatter(v: number) {
-    if (dollarIcon && pathCheck) {
+    if (dollarIcon && pathCheck && format !== 'number') {
       return `${dollarIcon}${currConvPointValues(v)} ${unit}`
-    } else if (dollarIcon) {
+    } else if (dollarIcon && format !== 'number') {
       return `${dollarIcon}${currConvPointValues(v)}`
+    } else if (format === 'number') {
+      return `${dollarIcon} ${formatNumber(v)}`
     } else {
       return `${currConvPointValues(v)}`
     }

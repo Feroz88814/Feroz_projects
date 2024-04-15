@@ -35,7 +35,6 @@ const CompanyInfo = ({ companydata }: any) => {
   const optionlocation = [
     { value: 'New York,NY', label: 'New York,NY' },
     { value: 'Buffalo, NY', label: 'Buffalo, NY' },
-    { value: 'Buffalo, NY', label: 'Buffalo, NY' },
     { value: 'Yonkers,NY', label: 'Yonkers,NY' },
     { value: 'Syracuse,NY', label: 'Syracuse,NY' },
     { value: 'Albany,NY', label: 'Albany,NY' },
@@ -60,7 +59,6 @@ const CompanyInfo = ({ companydata }: any) => {
   )
   const validationSchema = Yup.object({
     company_name: Yup.string().required('Enter your organization name'),
-    location: Yup.string().required('Enter your location'),
     website_url: Yup.string().required('Enter your company URL'),
     about_redback_networks: Yup.string().required('Write about you company'),
   })
@@ -79,6 +77,7 @@ const CompanyInfo = ({ companydata }: any) => {
       }
     })
   }
+  console.log(location, 'locationlocation')
   return (
     <div>
       <Formik
