@@ -45,6 +45,20 @@ const ProfileHead = ({ title, subTitle, email, imageMain, showButtons = true, pr
       console.error(error);
     }
   };
+  const handleDropToInterview = async () => {
+    const data = {
+      shortlisted_id: profileData1[0].shortlisted_id,
+      key: "offer_status",
+      value: "drop"
+    };
+    try {
+      const response = await interviewCompany(data);
+      console.log(response);
+      window.location.reload();
+    } catch (error) {
+      console.error(error);
+    }
+  };
   const handleOffer = async () => {
     const data = {
       shortlisted_id: profileData1[0].shortlisted_id,
@@ -111,6 +125,8 @@ const ProfileHead = ({ title, subTitle, email, imageMain, showButtons = true, pr
               tabkey !== 'Selected' &&
               tabkey !== 'Offer Declined' && (
                 <button
+                  type="submit"
+                  onClick={handleDropToInterview}
                   className={`act-btn act-border-pri-info py-2 d-flex gap-3  ${styles['act-btntab-item']}`}
                 >
                   <Image src={Trash} alt="download icon" className="mt-1" />

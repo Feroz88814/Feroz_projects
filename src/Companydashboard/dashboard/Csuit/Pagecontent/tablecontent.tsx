@@ -102,7 +102,16 @@ const TableContent = (userData: any) => {
                         {AnswerTypeMapping[keyAttribute] || keyAttribute}
                       </div>
                       {column && column.key_attribute === 'number-of-employees-in-my-comapany' ? (
-                        <p className="fw-semibold my-2">{column?.answer}</p>
+                        Array.isArray(column?.answer) ? (
+                          <p className="fw-semibold my-2">{column?.answer || '--'}</p> // If it's an array, render a paragraph tag with the answer or '--' if it's falsy
+                        ) : (
+                          <ul>
+
+                            {column?.answer?.map((item: any) => (
+                              <li className="fw-semibold my-2" key={item.id}>{item}</li> // Replace underscores with spaces in each item
+                            ))}
+                          </ul>
+                        )
                       ) : column && column.key_attribute === 'my-total-years-of-work-experience-are' ? (
                         <p className="fw-semibold my-2">{column?.answer || '0'} {column?.answer <= 1 ? 'year' : 'years'}</p>
                       ) : column && column.key_attribute === "my-experience" ? (

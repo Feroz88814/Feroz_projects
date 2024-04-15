@@ -3,7 +3,7 @@ import Image from 'next/image'
 import styles from './MyTable.module.scss'
 import { connectRequest } from '../../../../pages/api/companiesOnboarding';
 const AnswerTypeMapping: Record<string, string> = {
-    "number-of-employees-in-my-comapany": "Employee Size",
+    "number-of-employees-in-my-company": "Employee Size",
     "my-total-years-of-work-experience-are": "Total Work Experience",
     "during-my-career-i-have-worked-in-these-industry-groups": "Work in Industry",
     "my-companies-annual-revenue": "Company’s Annual Revenue",
@@ -104,8 +104,17 @@ const TableContent1 = (userData: any) => {
                                             <div className={`${styles.textHeading} fs-14`}>
                                                 {AnswerTypeMapping[keyAttribute] || keyAttribute}
                                             </div>
-                                            {column && column.key_attribute === 'number-of-employees-in-my-comapany' ? (
-                                                <p className="fw-semibold my-2">{column?.answer || '--'}</p>
+                                            {column && column.key_attribute === 'number-of-employees-in-my-company' ? (
+                                                Array.isArray(column?.answer) ? (
+                                                    <ul>
+
+                                                        {column?.answer?.map((item: any) => (
+                                                            <li className="fw-semibold my-2" key={item.id}>{item.replace(/_/g, ' ')}</li> // Replace underscores with spaces in each item
+                                                        ))}
+                                                    </ul>
+                                                ) : (
+                                                    <p className="fw-semibold my-2">{column?.answer || '--'}</p> // If it's an array, render a paragraph tag with the answer or '--' if it's falsy
+                                                )
                                             ) : column && column.key_attribute === 'my-total-years-of-work-experience-are' ? (
                                                 <p className="fw-semibold my-2">{column?.answer || '--'} years</p>
                                             ) : column && column.key_attribute === "during-my-career-i-have-worked-in-these-industry-groups" ? (
