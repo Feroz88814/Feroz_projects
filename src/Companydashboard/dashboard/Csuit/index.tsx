@@ -76,7 +76,7 @@ const Executive = () => {
     console.log(val)
     setFormData({ ...formData, [currentStep]: val })
   }
-  const [filterData, setFilterData] = useState([]);
+  const [filterData, setFilterData] = useState<any>([]);
   console.log('formdata', currentStep, formData[currentStep], formData)
   const handleFilterChange = (filteredData: any) => {
 
@@ -92,9 +92,9 @@ const Executive = () => {
               : styles['act-dashboard-head']
           }
         >
-          <div className={styles.act_backBtn} onClick={handlePrevStep}>
+          {currentStep == 4 ? "" : <div className={styles.act_backBtn} onClick={handlePrevStep}>
             <BackIcon />
-          </div>
+          </div>}
           {currentStep !== 4 ? (
             <div className={styles['act-dashboard-content']}>
               <HeadingComponent
@@ -108,7 +108,7 @@ const Executive = () => {
               <TableHeading
                 title={
                   userData?.data && userData?.data[0]?.searchdata ? (
-                    `Matched ${userData.data[0].searchdata.candidate_role.match(/\(([^)]+)\)/)[1].trim()} (${userData.data[0].users.length})`
+                    `Matched ${filterData.length > 0 ? filterData[0].searchdata.candidate_role : userData.data[0].searchdata.candidate_role} (${filterData.length > 0 ? filterData[0].users.length : userData.data[0].users.length})`
                   ) : (
                     `No data available`
                   )

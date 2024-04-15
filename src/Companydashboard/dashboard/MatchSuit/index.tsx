@@ -8,7 +8,7 @@ import TableContent from '../Csuit/Pagecontent/tablecontent';
 const MatchSuit = ({ userData }: any) => {
     const router = useRouter();
     console.log("anil", userData);
-    const [filterData, setFilterData] = useState([]); // State to hold the filtered data
+    const [filterData, setFilterData] = useState<any>([]); // State to hold the filtered data
 
     const handleViewSearch = () => {
         router.push(`/companieslite/roleslist`);
@@ -18,7 +18,7 @@ const MatchSuit = ({ userData }: any) => {
         console.log("Filtered Data:", filteredData);
         setFilterData(filteredData);
     };
-    console.log("User Data:", userData);
+    console.log(filterData, "aaaaa")
     return (
         <div>
             <DashboardLayout>
@@ -27,7 +27,7 @@ const MatchSuit = ({ userData }: any) => {
                     <TableHeading
                         title={
                             userData && userData[0]?.searchdata ? (
-                                `Matched ${userData && userData[0]?.searchdata?.candidate_role.match(/\(([^)]+)\)/)[1].trim()} (${userData && userData[0]?.users.length})`
+                                `Matched ${filterData.length > 0 ? filterData && filterData[0]?.searchdata?.candidate_role.match(/\(([^)]+)\)/)[1].trim() : userData && userData[0]?.searchdata?.candidate_role.match(/\(([^)]+)\)/)[1].trim()} (${filterData.length > 0 ? filterData[0]?.users.length : userData[0]?.users.length})`
                             ) : (
                                 `No data available`
                             )
