@@ -8,62 +8,38 @@ import ImageDropZone from '../../Common/imageDropZone'
 import DatePicker from 'react-datepicker'
 import {
   deletePrevCompany,
-  getPrevCompanyDetails,
+  getProfileDetails,
   prevCompanyDetails,
 } from '../../../pages/api/dashboard'
 import { showToast } from '../../Common/Methods'
 import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
 
-const PersonalInfo = ({ data, hidePersonalInfo }: any) => {
-  const [roles, setRoles] = useState([
-    {
-      value: 'Chief Exectutive Officer',
-      label: 'Chief Exectutive Officer',
-    },
-  ])
-  const [company, setCompany] = useState([
-    {
-      value: 'Fint Solution',
-      label: 'Fint Solution',
-    },
-  ])
-
-  const [location, setLocation] = useState([
-    {
-      value: 'Rochester, NY',
-      label: 'Rochester, NY',
-    },
-  ])
-
-  const [industry, setIndustry] = useState([
-    {
-      value: 'Transportation',
-      label: 'Transportation',
-    },
-  ])
+const PersonalInfo = ({ data }: any) => {
+  const [savedData, setSavedData] = useState<any>({})
+  const [curCompany, setCurCompany] = useState<any>({})
 
   const initialValues = {
-    firstname: data?.personalInfo?.firstname,
-    lastname: data?.personalInfo?.lastname,
-    phone: data?.personalInfo?.phone,
-    roles: '',
-    company: '',
-    yearsofexp: '',
-    location: '',
-    industry: '',
-    teamsize: '',
-    dirteamsize: '',
+    firstname: savedData?.first_name,
+    lastname: savedData?.last_name,
+    phone: savedData?.mobile,
+    // roles: '',
+    // company: curCompany?.company_name,
+    // yearsofexp: curCompany?.start_date,
+    location: curCompany?.location,
+    // industry: curCompany?.industry,
+    teamsize: curCompany?.team_size,
+    dirteamsize: curCompany?.direct_team_size,
   }
 
   const validationSchema = Yup.object({
     firstname: Yup.string().required('Enter your first name'),
     lastname: Yup.string().required('Enter your last name'),
     phone: Yup.string().required('Enter your phone'),
-    roles: Yup.string().required('Enter your roles'),
-    company: Yup.string().required('Enter your company'),
-    yearsofexp: Yup.string().required('Enter your Experience'),
+    // roles: Yup.string().required('Enter your roles'),
+    // company: Yup.string().required('Enter your company'),
+    // yearsofexp: Yup.string().required('Enter the start date'),
     location: Yup.string().required('Enter your Location'),
-    industry: Yup.string().required('Enter your Industry'),
+    // industry: Yup.string().required('Enter your Industry'),
     teamsize: Yup.string().required('Enter Team size'),
     dirteamsize: Yup.string().required('Enter Direct Team size'),
   })
@@ -78,12 +54,12 @@ const PersonalInfo = ({ data, hidePersonalInfo }: any) => {
     formData.append('user_profile', image)
     formData.append('teamsize', values.teamsize)
     formData.append('dirteamsize', values.dirteamsize)
-    console.log(formData)
+    console.log('raj', formData, values)
   }
 
   const [image, setImage] = useState<any>(null)
 
-  const [date, setDate] = useState<any>(new Date())
+  const [date, setDate] = useState<any>(null)
 
   const CustomDatePickerInput = (props: any) => (
     <FloatingLabel label={props.label} className={styles.float_label}>
@@ -112,7 +88,7 @@ const PersonalInfo = ({ data, hidePersonalInfo }: any) => {
   const prevOrgSubmit = () => {
     setLoading(true)
     prevCompanyDetails(prevOrgData)
-      .then((res) => showToast(res.data.message,'success'))
+      .then((res) => showToast(res.data.message, 'success'))
       .catch((err) => showToast(err.message))
       .finally(() => setLoading(false))
   }
@@ -127,21 +103,35 @@ const PersonalInfo = ({ data, hidePersonalInfo }: any) => {
       .catch((err) => showToast(err.message))
       .finally(() => setLoading(false))
   }
-
   React.useEffect(() => {
-    getPrevCompanyDetails()
-      .then((res) => setPrevOrgData(res.data.data))
+    setLoading(true)
+    getProfileDetails()
+      .then((res) => {
+        setSavedData(res.data.data[0])
+        setPrevOrgData(res.data.data[0]?.userAnswers?.slice(1))
+        setCurCompany(res.data.data[0]?.userAnswers[0])
+      })
       .catch((err) => showToast(err.message))
+      .finally(() => setLoading(false))
+
   }, [])
+
+  const StaticValue = ({ desc, value }: any) => (
+    <div className="form-floating form-group col-md-6">
+      <div className="static-text">{desc}</div>
+      <p className="fs-20">{value}</p>
+    </div>
+  )
 
   return (
     <div>
       <Formik
+        enableReinitialize
         initialValues={initialValues}
         validationSchema={validationSchema}
         onSubmit={onSubmit}
       >
-        {({ setFieldValue }) => (
+        {/* {({ setFieldValue }) => ( */}
           <Form>
             <Card className="mt-4 p-4">
               <h3 className="fs-24">Personal Information</h3>
@@ -183,27 +173,7 @@ const PersonalInfo = ({ data, hidePersonalInfo }: any) => {
                       component="div"
                     />
                   </div>
-                  {hidePersonalInfo && (
-                    <div
-                      className={`form-floating form-group customStyle col-md-6`}
-                    >
-                      <CustomDropdown
-                        placeholder="Role"
-                        className={`${styles.dropdownstyle}`}
-                        values={roles}
-                        onChange={(selected: any) => {
-                          setRoles(selected)
-                          setFieldValue('roles', selected[0].value)
-                        }}
-                        options={data?.options?.roles}
-                      />
-                      <ErrorMessage
-                        className="error"
-                        name="roles"
-                        component="div"
-                      />
-                    </div>
-                  )}
+                  <StaticValue desc="Email" value={savedData?.user_email} />
                   <div className="form-floating form-group col-md-6">
                     <Field
                       type="text"
@@ -222,157 +192,148 @@ const PersonalInfo = ({ data, hidePersonalInfo }: any) => {
                       component="div"
                     />
                   </div>
+                </div>
+              </Card.Body>
+            </Card>
+            <Card className="mt-4 p-4">
+              <h3 className="fs-24">Current Industry Information</h3>
+              <Card.Body className="ps-0">
+                <div className="myaccount_form row">
+                  {/* <div
+                    className={`form-floating form-group customStyle col-md-6`}
+                  >
+                    <CustomDropdown
+                      placeholder="Role"
+                      className={`${styles.dropdownstyle}`}
+                      values={data?.options?.roles?.filter(
+                        (o: any) => o.value === curCompany.role,
+                      )}
+                      onChange={(selected: any) =>
+                        setFieldValue('roles', selected[0]?.value)
+                      }
+                      options={data?.options?.roles}
+                    />
+                    <ErrorMessage
+                      className="error"
+                      name="roles"
+                      component="div"
+                    />
+                  </div> */}
+                  <StaticValue desc='Role' value={curCompany.role} />
+                  <StaticValue desc='Current Company' value={curCompany.company_name} />
+                  {/* <div className="form-floating form-group col-md-6">
+                    <Field
+                      type="text"
+                      className="form-control act-border-gray fs-18"
+                      name="company"
+                      id="company"
+                      autocomplete="off"
+                      placeholder=" "
+                    />
+                    <label htmlFor="floatingInput" className="form-label fs-20">
+                      Current Company
+                    </label>
+                    <ErrorMessage
+                      className="error"
+                      name="company"
+                      component="div"
+                    />
+                  </div> */}
+                  <div
+                    className={`form-floating form-group customStyle col-md-6`}
+                  >
+                    <DatePicker
+                      dateFormat="MM/dd/yyyy"
+                      selected={date || curCompany?.start_date}
+                      onChange={(e) => setDate(e?.toISOString())}
+                      customInput={
+                        <CustomDatePickerInput label="Started Working on" />
+                      }
+                    />
+                    <ErrorMessage
+                      className="error"
+                      name="yearsofexp"
+                      component="div"
+                    />
+                  </div>
                   <div className="form-floating form-group col-md-6">
-                    <div className="static-text">Email</div>
-                    <p className="fs-20">{data?.personalInfo?.email}</p>
+                    <Field
+                      type="text"
+                      className="form-control act-border-gray fs-18"
+                      name="location"
+                      id="location"
+                      autocomplete="off"
+                      placeholder=" "
+                    />
+                    <label htmlFor="floatingInput" className="form-label fs-20">
+                      Location
+                    </label>
+                    <ErrorMessage
+                      className="error"
+                      name="location"
+                      component="div"
+                    />
+                  </div>
+                  {/* <div
+                    className={`form-floating form-group customStyle col-md-6`}
+                  >
+                    <CustomDropdown
+                      placeholder="Industry"
+                      className={`${styles.dropdownstyle}`}
+                      values={data?.options?.industry?.filter(
+                        (ind: any) => ind.value === curCompany?.industry,
+                      )}
+                      onChange={(selected: any) =>
+                        setFieldValue('industry', selected[0]?.value)
+                      }
+                      options={data?.options?.industry}
+                    />
+                    <ErrorMessage
+                      className="error"
+                      name="industry"
+                      component="div"
+                    />
+                  </div> */}
+                  <StaticValue desc='Industry' value={curCompany?.industry}/>
+                  <div className="form-floating form-group col-md-6">
+                    <Field
+                      type="number"
+                      className="form-control act-border-gray fs-18"
+                      name="teamsize"
+                      id="teamsize"
+                      autocomplete="off"
+                      placeholder=" "
+                    />
+                    <label htmlFor="floatingInput" className="form-label fs-20">
+                      Team size
+                    </label>
+                    <ErrorMessage
+                      className="error"
+                      name="teamsize"
+                      component="div"
+                    />
+                  </div>
+                  <div className="form-floating form-group col-md-6">
+                    <Field
+                      type="number"
+                      className="form-control act-border-gray fs-18"
+                      name="dirteamsize"
+                      id="dirteamsize"
+                      autocomplete="off"
+                      placeholder=" "
+                    />
+                    <label htmlFor="floatingInput" className="form-label fs-20">
+                      Direct Team Size
+                    </label>
+                    <ErrorMessage
+                      className="error"
+                      name="dirteamsize"
+                      component="div"
+                    />
                   </div>
                 </div>
               </Card.Body>
             </Card>
-            {!hidePersonalInfo && (
-              <Card className="mt-4 p-4">
-                <h3 className="fs-24">Current Industry Information</h3>
-                <Card.Body className="ps-0">
-                  <div className="myaccount_form row">
-                    <div
-                      className={`form-floating form-group customStyle col-md-6`}
-                    >
-                      <CustomDropdown
-                        placeholder="Role"
-                        className={`${styles.dropdownstyle}`}
-                        values={roles}
-                        onChange={(selected: any) => {
-                          setRoles(selected)
-                          setFieldValue('roles', selected[0].value)
-                        }}
-                        options={data?.options?.roles}
-                      />
-                      <ErrorMessage
-                        className="error"
-                        name="roles"
-                        component="div"
-                      />
-                    </div>
-                    <div
-                      className={`form-floating form-group customStyle col-md-6`}
-                    >
-                      <CustomDropdown
-                        placeholder="Current Company"
-                        className={`${styles.dropdownstyle}`}
-                        values={company}
-                        onChange={(selected: any) => {
-                          setCompany(selected)
-                          setFieldValue('company', selected[0].value)
-                        }}
-                        options={data?.options?.company}
-                      />
-                      <ErrorMessage
-                        className="error"
-                        name="company"
-                        component="div"
-                      />
-                    </div>
-                    <div
-                      className={`form-floating form-group customStyle col-md-6`}
-                    >
-                      <DatePicker
-                        dateFormat="MM/dd/yyyy"
-                        selected={date}
-                        onChange={(e) => setDate(e)}
-                        customInput={
-                          <CustomDatePickerInput label="Started Working on" />
-                        }
-                      />
-                      <ErrorMessage
-                        className="error"
-                        name="yearsofexp"
-                        component="div"
-                      />
-                    </div>
-                    <div
-                      className={`form-floating form-group customStyle col-md-6`}
-                    >
-                      <CustomDropdown
-                        placeholder="Location"
-                        className={`${styles.dropdownstyle}`}
-                        values={location}
-                        onChange={(selected: any) => {
-                          setLocation(selected)
-                          setFieldValue('location', selected[0].value)
-                        }}
-                        options={data?.options?.location}
-                      />
-                      <ErrorMessage
-                        className="error"
-                        name="location"
-                        component="div"
-                      />
-                    </div>
-                    <div
-                      className={`form-floating form-group customStyle col-md-6`}
-                    >
-                      <CustomDropdown
-                        placeholder="Industry"
-                        className={`${styles.dropdownstyle}`}
-                        values={industry}
-                        onChange={(selected: any) => {
-                          setIndustry(selected)
-                          setFieldValue('industry', selected[0].value)
-                        }}
-                        options={data?.options?.industry}
-                      />
-                      <ErrorMessage
-                        className="error"
-                        name="industry"
-                        component="div"
-                      />
-                    </div>
-                    <div className="form-floating form-group col-md-6">
-                      <Field
-                        type="number"
-                        className="form-control act-border-gray fs-18"
-                        name="teamsize"
-                        id="teamsize"
-                        autocomplete="off"
-                        placeholder=" "
-                      />
-                      <label
-                        htmlFor="floatingInput"
-                        className="form-label fs-20"
-                      >
-                        Team Size
-                      </label>
-                      <ErrorMessage
-                        className="error"
-                        name="team size"
-                        component="div"
-                      />
-                    </div>
-                    <div className="form-floating form-group col-md-6">
-                      <Field
-                        type="number"
-                        className="form-control act-border-gray fs-18"
-                        name="dirteamsize"
-                        id="dirteamsize"
-                        autocomplete="off"
-                        placeholder=" "
-                      />
-                      <label
-                        htmlFor="floatingInput"
-                        className="form-label fs-20"
-                      >
-                        Direct Team Size
-                      </label>
-                      <ErrorMessage
-                        className="error"
-                        name="Direct team size"
-                        component="div"
-                      />
-                    </div>
-                  </div>
-                </Card.Body>
-              </Card>
-            )}
             <Card className="mt-4 p-4">
               <h3 className="fs-24">Previous Company Information</h3>
               <Card.Body className="ps-0">
@@ -553,7 +514,7 @@ const PersonalInfo = ({ data, hidePersonalInfo }: any) => {
               </button>
             </div>
           </Form>
-        )}
+        {/* )} */}
       </Formik>
       {loading && <ModalOverlay />}
     </div>

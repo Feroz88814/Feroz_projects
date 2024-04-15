@@ -26,28 +26,7 @@ const MyAccountExecutive: React.FC<DashboardLayoutProps> = () => {
   const industry = data[1]?.onboardingOption[0]?.onboading_dropdown?.map(
     (el: any) => ({ value: el.items, label: el.items }),
   )
-  const company = [
-    { value: 'SVK Company', label: 'SVK Company' },
-    { value: 'Fint Solution', label: 'Fint Solution' },
-    { value: 'SS Info Tech', label: 'SS Info Tech' },
-  ]
-  const yearsofexp = [
-    { value: '1', label: '1' },
-    { value: '2', label: '2' },
-    { value: '3', label: '3' },
-    { value: '4', label: '4' },
-    { value: '5', label: '5' },
-    { value: '6', label: '6' },
-    { value: '7', label: '7' },
-  ]
-  const location = [
-    { value: 'New York,NY', label: 'New York,NY' },
-    { value: 'Buffalo, NY', label: 'Buffalo, NY' },
-    { value: 'Rochester,NY', label: 'Rochester,NY' },
-    { value: 'Yonkers,NY', label: 'Yonkers,NY' },
-    { value: 'Syracuse,NY', label: 'Syracuse,NY' },
-    { value: 'Albany,NY', label: 'Albany,NY' },
-  ]
+  
   const myaccount = {
     personalInfo: {
       firstname: users?.first_name,
@@ -58,10 +37,7 @@ const MyAccountExecutive: React.FC<DashboardLayoutProps> = () => {
     },
     options: {
       roles: roles,
-      company: company,
-      yearsofexp: yearsofexp,
       industry: industry,
-      location: location,
     },
   }
   const tabsData = [

@@ -132,8 +132,8 @@ export const getProfileData = async () => {
 
 export const getNews = async () => {
   try {
-    const response = await api.post(
-      base_url_app + '/my-search/fetch-notification', {},
+    const response = await api.get(
+      base_url_app + '/my-search/fetch-notification', 
       getAuthToken(),
     )
     return response

@@ -14,7 +14,6 @@ interface NewsCardProps {
 }
 
 const RecentNews: React.FC<NewsCardProps> = ({ cardData }) => {
-  console.log('raj',this)
   return (
     <div
       className={`act-panel act-panel--shadow ${styles['act-panelcard-group']}`}

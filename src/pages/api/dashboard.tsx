@@ -176,10 +176,10 @@ export const prevCompanyDetails = async (params: any) => {
   }
 }
 
-export const getPrevCompanyDetails = async () => {
+export const deletePrevCompany = async (id: string) => {
   try {
-    const response = await api.get(
-      base_url_app + '/industry/get-industry-data',
+    const response = await axios.delete(
+      base_url_app + '/industry/delete-industry-data/' + id,
       getAuthToken(),
     )
     return response
@@ -188,10 +188,23 @@ export const getPrevCompanyDetails = async () => {
   }
 }
 
-export const deletePrevCompany = async (id: string) => {
+export const getProfileDetails = async () => {
   try {
-    const response = await axios.delete(
-      base_url_app + '/industry/delete-industry-data/' + id,
+    const response = await api.get(
+      base_url_app + '/token/get-prepopulated-data',
+      getAuthToken(),
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
+
+export const changeCurrentDetails = async (formData: any) => {
+  try {
+    const response = await api.post(
+      base_url_app + '/token/update-my-profile',
+      formData,
       getAuthToken(),
     )
     return response
