@@ -5,7 +5,7 @@ import styles from '../../Companydashboard/dashboard/dashboard.module.scss'
 import historyIcon from '../../../public/images/dashboard/history_icon.png'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
-
+import DashboardLayout from '../../Companydashboard'
 import { showToast } from '../../Components/Common/Methods'
 import dashboardIcon from '../../../public/images/dashboard/search_Logo.png'
 import { getSearchDashboarddata } from '../api/companiesLite'
@@ -45,7 +45,7 @@ const RolesList = () => {
   }, [])
 
   return (
-    <div>
+    <DashboardLayout>
       {/* main head */}
 
       {dashData.Users && dashData.Users.length > 0 ? (
@@ -130,7 +130,7 @@ const RolesList = () => {
           </div>
         </div>
       )}
-    </div>
+    </DashboardLayout>
   )
 }
 

@@ -6,9 +6,9 @@ import Aquire_Img from '../../../public/images/portfolio/aquire_tal.png'
 import Portfolio_Img from '../../../public/images/portfolio/portfolio.png'
 import Coming_Img from '../../../public/images/portfolio/cmng_soon.png'
 import styles from './portfolio.module.scss'
-interface PortfolioBannersProps {
-  newSearchPage: () => void
-}
+// interface PortfolioBannersProps {
+//   newSearchPage: () => void
+// }
 
 const PortData = [
   {
@@ -32,14 +32,12 @@ const PortData = [
   },
 ]
 
-const PortfolioBanners: React.FC<PortfolioBannersProps> = ({
-  newSearchPage,
-}) => {
+const PortfolioBanners = () => {
   const router = useRouter()
 
   const handleButtonClick = (button: string, action: string, disabled: any) => {
     if (button === 'Acquire New Talent') {
-      newSearchPage()
+      router.push(`/companieslite/currentsearch`)
     } else if (!disabled) {
       router.push(action)
     }
@@ -53,7 +51,7 @@ const PortfolioBanners: React.FC<PortfolioBannersProps> = ({
         <div
           key={index}
           className="d-flex justify-content-end flex-column"
-          // style={{ height: '68vh' }}
+          // style={{ height: '40vh' }}
         >
           <div className="act-portfolio-grid">
             <Image src={item.icon} alt={item.title} width={300} height={190} />

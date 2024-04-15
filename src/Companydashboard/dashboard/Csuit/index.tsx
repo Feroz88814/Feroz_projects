@@ -68,7 +68,7 @@ const Executive = () => {
   }
   console.log('ani;', userData)
   const handleViewSearch = () => {
-    router.push(`/companieslite/roleslist`)
+    router.push(`/companieslite/currentsearch`)
   }
   const { data } = Datafetch('c-level-leader')
 
