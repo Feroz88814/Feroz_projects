@@ -20,7 +20,7 @@ export const CompanyCards = (props: any) => {
     {
       icon: company,
       heading: data?.company_type ? data?.company_type + ' Company' : '--',
-      text: 'Since June 29, 2010',
+      text: '',
     },
     {
       icon: Dollar,
