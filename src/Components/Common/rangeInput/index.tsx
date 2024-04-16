@@ -75,7 +75,7 @@ const RangeSlider: React.FC<RangeSliderProps> = ({
     <div className="act-rcslider-box">
       <TooltipSlider
         tipFormatter={format ? currencyFormatter : dynamicFormatter}
-        tipProps={{ overlayClassName: 'act-tooltip' }}
+        tipProps={{ overlayClassName: 'act-tooltip z-0' }}
         onChange={handleSliderChange}
         onChangeComplete={handleAfterChange}
         min={min}

@@ -165,7 +165,7 @@
 }
 
 .multi-select-ui {
-  z-index: 9999 !important;
+  // z-index: 9999 !important;
   position: relative !important;
 }
 
@@ -325,9 +325,11 @@
   border-top-left-radius: 8px;
   border-top-right-radius: 8px;
   padding: 65px;
-  background: linear-gradient(90deg,
-      rgba(41, 104, 228, 0.4) 0.17%,
-      rgba(215, 74, 254, 0.4) 100.17%);
+  background: linear-gradient(
+    90deg,
+    rgba(41, 104, 228, 0.4) 0.17%,
+    rgba(215, 74, 254, 0.4) 100.17%
+  );
 }
 
 .__role_title {

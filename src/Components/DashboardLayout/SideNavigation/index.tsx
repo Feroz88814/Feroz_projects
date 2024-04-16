@@ -99,7 +99,13 @@ const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
           {isExpanded ? (
             <Image height={60} width={209} src={RedbackD} alt="RedbackD logo" />
           ) : (
-            <Image height={64} width={64} src={RedbackM} alt="RedbackM logo" />
+            <Image
+              height={64}
+              width={64}
+              src={RedbackM}
+              alt="RedbackM logo"
+              style={{ borderRadius: '9px' }}
+            />
           )}
         </div>
       )}

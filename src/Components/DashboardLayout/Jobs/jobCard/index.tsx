@@ -69,8 +69,9 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
                         />
                       )}
                     </div>
+
                     <div className={styles['act-cardmedia__body']}>
-                      <div className={styles['act-inline-list']}>
+                      <div className={`${styles['act-inline-list']} fs-14`}>
                         <span>{companyname}</span>
                         <span>
                           <Image
@@ -107,12 +108,12 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
                 <div className={styles['act-card-gradient__body']}>
                   {ceo && (
                     <p className={styles['act-rowgrid']}>
-                      CEO: <span>{ceo}</span>
+                      CEO <span>{ceo}</span>
                     </p>
                   )}
                   {headquarters && (
                     <p className={styles['act-rowgrid']}>
-                      Headquarters: <span>{headquarters}</span>
+                      Headquarters <span>{headquarters}</span>
                     </p>
                   )}
                 </div>
