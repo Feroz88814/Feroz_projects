@@ -202,7 +202,7 @@ export const getProfileDetails = async () => {
 
 export const changeCurrentDetails = async (formData: any) => {
   try {
-    const response = await api.post(
+    const response = await api.put(
       base_url_app + '/token/update-my-profile',
       formData,
       getAuthToken(),

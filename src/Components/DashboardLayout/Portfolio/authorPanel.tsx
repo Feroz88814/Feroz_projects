@@ -9,12 +9,10 @@ const AuthorPanel = (props: any) => {
       <h4
         className={`act-lettrspace1 ${styles['act-panelheading']} mb-1 fw-semibold`}
       >
-        {userDeatils?.first_name}
+        {userDeatils?.first_name + ' ' + userDeatils?.last_name}
       </h4>
       <p className="fs-20 txt-gray-40 fw-medium act-lettrspace1">
-        {userDeatils?.user_type !== 'CEO'
-          ? role?.[0]?.answers
-          : userDeatils?.user_type}
+        {role}
       </p>
     </div>
   )

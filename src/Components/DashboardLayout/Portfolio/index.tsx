@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, {  useState } from 'react'
 import DashboardLayout from '../DashboardLayout'
 import AuthorPanel from './authorPanel'
 import TotalExprience from './totalExprience'
@@ -6,44 +6,28 @@ import CompanySize from './companySize'
 import Achievements from './Achievements'
 import WorkExprience from './workExprience'
 import styles from './portfolio.module.scss'
-import {
-  companySizeData,
-  getPortfolioexperience,
-} from '../../../pages/api/dashboard'
+import { getPortfolioexperience } from '../../../pages/api/dashboard'
 import { getUserType } from '../../../pages/api/onboarding'
 import axios from 'axios'
 import { base_url } from '../../../pages/api/base'
+import { showToast } from '../../Common/Methods'
 
 const Portfolio = () => {
   const userDetails = getUserType('userDetails')
-
-  const [companySize, setCompanySize] = useState<any>()
-  const [achimentData, setAchievementData] = useState<any>()
-  const [role, setRole] = useState()
   const [options, setOptions] = React.useState<any>([])
   const [workExp, setWorkExp] = useState<any>([])
 
-  useEffect(() => {
-    companySizeData()
-      .then((res: any) => {
-        const role = res.data.data.filter(
-          (item: any) =>
-            item.answer_type === 'cRole' || item.answer_type === 'myManager',
-        )
-        const achieve_Data = res.data.data.filter(
-          (item: any) => item.answer_type === 'topAcheivement',
-        )
-        setRole(role)
-        setAchievementData(achieve_Data)
-        setCompanySize(res?.data?.data)
-      })
-      .catch((error) => console.log('error', error))
+  const companySize = {
+    revenue: workExp?.[0]?.totalExperienceByRole?.[0]?.userData?.[0]?.revenue,
+    employees:
+      workExp?.[0]?.totalExperienceByRole?.[0]?.userData?.[0]
+        ?.number_of_employees,
+    teamSize:
+      workExp?.[0]?.totalExperienceByRole?.[0]?.userData?.[0]?.team_size,
+    directTeam:
+      workExp?.[0]?.totalExperienceByRole?.[0]?.userData?.[0]?.direct_team_size,
+  }
 
-    getPortfolioexperience().then((res: any) => {
-      console.log(res, 'resresres')
-      setWorkExp(res?.data?.data)
-    })
-  }, [])
   React.useEffect(() => {
     axios
       .post(base_url + '/csute-onboarding-eighty', {
@@ -56,16 +40,22 @@ const Portfolio = () => {
         setOptions(findOptions)
       })
       .catch((err: any) => alert(err.message))
+    getPortfolioexperience()
+      .then((res: any) => setWorkExp(res?.data?.data))
+      .catch((err) => showToast(err.message))
   }, [])
 
-  console.log('companySize', options)
-  console.log(workExp, 'workExpworkExp')
   return (
     <div>
       <DashboardLayout>
         <div className="act-bgasgray">
           <div className={`${styles['act-portfolio-container']}`}>
-            <AuthorPanel data={userDetails} role={role} />
+            <AuthorPanel
+              data={userDetails}
+              role={
+                workExp?.[0]?.totalExperienceByRole?.[0]?.userData?.[0]?.role
+              }
+            />
             {workExp && (
               <TotalExprience
                 companiesData12={workExp?.[0]?.totalExperienceByRole?.[0]}
@@ -79,7 +69,10 @@ const Portfolio = () => {
                 />
               )}
               <Achievements
-                achimentData={achimentData?.[0]?.answers}
+                achimentData={
+                  workExp?.[0]?.totalExperienceByRole?.[0]?.userData?.[0]
+                    ?.achivements
+                }
                 data={options}
               />
             </div>
