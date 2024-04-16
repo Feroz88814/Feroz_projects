@@ -15,8 +15,6 @@ const epilogue = Epilogue({
 })
 
 const MyApp: React.FC<AppProps> = ({ Component, pageProps }) => {
-
-
   React.useEffect(() => {
     if (typeof window !== 'undefined') {
       const userDetails: any = localStorage.getItem('userDetails')
@@ -49,7 +47,7 @@ const MyApp: React.FC<AppProps> = ({ Component, pageProps }) => {
               utm_value: utmValue,
               ip_address: ipAddress,
               browser: browserName, 
-              user_id: '1',
+              user_id: null,
               page: 'landing_page',
             }),
           })
