@@ -22,4 +22,8 @@
     &-gray {
         border: 1px solid var(--primary-blue-700) !important;
     }
+    @include respond(mobile) {
+        width: 100%;
+      }
+    
 }

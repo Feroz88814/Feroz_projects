@@ -20,7 +20,7 @@ const CommunicationsPref = ({ data, hidePref }: any) => {
                   className={`${styles.checkboxformswitch} form-check fs-20`}
                 >
                   <div className="row">
-                    <div className="col">
+                    <div className="col ms-3">
                       <input
                         className="form-check-input "
                         type="radio"
@@ -80,7 +80,7 @@ const CommunicationsPref = ({ data, hidePref }: any) => {
                   className={`${styles.checkboxformswitch} form-check fs-20`}
                 >
                   <div className="row">
-                    <div className="col">
+                    <div className="col ms-3">
                       <input
                         className="form-check-input "
                         type="radio"
@@ -114,7 +114,7 @@ const CommunicationsPref = ({ data, hidePref }: any) => {
                   className={`${styles.checkboxformswitch} form-check fs-20`}
                 >
                   <div className="row">
-                    <div className="col">
+                    <div className="col ms-3">
                       <input
                         className="form-check-input "
                         type="radio"
@@ -150,7 +150,7 @@ const CommunicationsPref = ({ data, hidePref }: any) => {
                   className={`${styles.checkboxformswitch} form-check fs-20`}
                 >
                   <div className="row">
-                    <div className="col">
+                    <div className="col ms-3">
                       <input
                         className="form-check-input "
                         type="radio"
@@ -187,7 +187,7 @@ const CommunicationsPref = ({ data, hidePref }: any) => {
                   className={`${styles.checkboxformswitch} form-check fs-20`}
                 >
                   <div className="row">
-                    <div className="col">
+                    <div className="col ms-3">
                       <input
                         className="form-check-input "
                         type="radio"

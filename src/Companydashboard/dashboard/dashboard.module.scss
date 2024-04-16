@@ -1,22 +1,28 @@
 @import '../../styles/0-base/functions';
+
 .act-dashboard-head {
   display: flex;
   // align-items: center;
   padding: 0 0 15px 20px;
   border-bottom: 1px solid #8080803d;
 }
+
 .act-table-head {
   display: flex;
   align-items: center;
-  padding: 0 0 15px 20px;
+  padding: 16px 0 16px 20px;
   border-bottom: 1px solid #8080803d;
 }
+
 .act-list-head {
   display: flex;
   align-items: center;
-  padding: 0 0 15px 20px;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 15px 20px;
   border-bottom: 1px solid #8080803d;
 }
+
 .act_backBtn {
   margin-right: 10px;
 }
@@ -26,11 +32,13 @@
 }
 
 .act-dashboard-content h1 {
-  margin: 0; /* Remove default margin */
+  margin: 0;
+  /* Remove default margin */
 }
 
 .act-dashboard-content p {
-  margin-top: 10px; /* Add spacing between heading and paragraph */
+  margin-top: 10px;
+  /* Add spacing between heading and paragraph */
 }
 
 .act-charts-heading {
@@ -38,20 +46,24 @@
   letter-spacing: var(--spacing1);
   color: var(--gray-500);
 }
+
 .img-dashboard-main {
   display: flex;
   justify-content: center;
   align-items: center;
   height: 55vh;
 }
+
 .btn-search-txt {
   display: flex;
   justify-content: center;
 }
+
 .dashboard-btn-txt {
   display: flex;
   justify-content: center;
 }
+
 .squareBoxesContainer {
   @media (max-width: 768px) {
     flex-direction: column;
@@ -62,22 +74,26 @@
 .squareBox {
   border-radius: 7px;
   width: 100%;
+
   @media (max-width: 768px) {
     margin-bottom: 20px; // Add spacing between boxes on smaller screens
   }
 }
+
 .act_radiogroup {
   display: flex;
   gap: 16px; // Adjust the gap as needed
   margin-top: 20px;
   justify-content: center;
 }
+
 .act_selectionlabel {
   width: 254px;
   text-align: center;
   // Adjust the maximum width as needed
   margin-top: 10px; // Adjust the margin-top as needed
 }
+
 // Add a media query for responsiveness
 @media only screen and (max-width: 767px) {
   .act_radiogroup {
@@ -88,11 +104,13 @@
     width: 100%; // Full width on small screens
   }
 }
+
 .act_company_map {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 75vh; /* Ensure the container takes the full height of the squareBox */
+  height: 75vh;
+  /* Ensure the container takes the full height of the squareBox */
 }
 
 .act_stepsBtn {
@@ -101,6 +119,7 @@
   // align-items: end;
   // height: 50vh;
   margin: 25px;
+
   @media (max-width: 768px) {
     right: 10px; // Adjust as needed for smaller screens
   }
@@ -109,34 +128,42 @@
 .field-label-suit {
   width: calc(50% - 30px); // Set the width to 50% minus half of the gap
 }
+
 .field-label-expire {
   width: calc(30% - 30px); // Set the width to 50% minus half of the gap
 }
+
 .field-label-cvv {
   width: calc(20% - 30px); // Set the width to 50% minus half of the gap
 }
+
 .field-label-suit label {
   left: -12px;
   /* Add other styles as needed */
 }
+
 // .field-heading {
 //   margin-top: 35px !important;
 // }
 .custom-dropdown label {
-  left: -12px; /* Adjust the values based on your preference for top/bottom and left/right margins */
+  left: -12px;
+  /* Adjust the values based on your preference for top/bottom and left/right margins */
 }
 
 .slide-range-1 {
   color: rgba(78, 78, 84, 1);
 }
+
 .field-label-suit-slider {
   width: calc(50% - 10px); // Set the width to 50% minus half of the gap
 }
+
 .multi-select__menu {
   background: #fff !important;
   z-index: 9999 !important;
   position: relative !important;
 }
+
 .multi-select-ui {
   z-index: 9999 !important;
   position: relative !important;
@@ -144,11 +171,14 @@
 
 // / terms conditions modal caa
 .custom-modal {
-  max-width: 692px; /* Adjust the width as per your requirement */
+  max-width: 692px;
+  /* Adjust the width as per your requirement */
 }
+
 .custom-list li {
   list-style-type: disc !important;
 }
+
 .custom-list {
   width: 645px;
 }
@@ -157,6 +187,7 @@
   border: none;
   justify-content: center;
 }
+
 .footer-btn-1 {
   background: rgba(17, 44, 97, 1);
   width: 296px;
@@ -184,20 +215,24 @@
   color: rgba(17, 44, 97, 1);
   cursor: pointer;
 }
+
 .act-btn-history {
   height: 50px;
   width: 150px;
 }
+
 .act-dashboard-list {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding-inline: var(--space-inline);
 }
+
 .act_radio_group {
   height: 16px;
   width: 16px;
 }
+
 .history_headings {
   border-radius: 12px;
 }
@@ -210,10 +245,12 @@
     border-radius: 12px;
     padding: 24px 14px;
     margin-bottom: 24px;
+
     p {
       color: var(--grey-700);
     }
   }
+
   .history-table-body {
     padding: 24px 14px;
     border-radius: 12px;
@@ -221,8 +258,10 @@
     background: #eef0f9;
     box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.1);
     margin-top: 12px;
+
     p {
       color: var(--grey-700);
+
       &.accepted {
         border-radius: 24px;
         background: #cdf7c3;
@@ -232,6 +271,7 @@
         width: 100%;
         text-align: center;
       }
+
       &.declined {
         background: #ffd9d9;
         color: var(--form-error);
@@ -243,26 +283,31 @@
       }
     }
   }
+
   .col_3 {
     padding: 0 10px;
     flex: 0 0 auto;
     width: 15%;
   }
+
   .col_4 {
     padding: 0 10px;
     flex: 0 0 auto;
     width: 16%;
   }
+
   .col_5 {
     padding: 0 10px;
     flex: 0 0 auto;
     width: 33%;
   }
+
   .col_2 {
     padding: 0 10px;
     flex: 0 0 auto;
     width: 13%;
   }
+
   .col_1 {
     padding: 0 10px;
     flex: 0 0 auto;
@@ -275,16 +320,16 @@
     width: 12%;
   }
 }
+
 .terms-heading {
   border-top-left-radius: 8px;
   border-top-right-radius: 8px;
   padding: 65px;
-  background: linear-gradient(
-    90deg,
-    rgba(41, 104, 228, 0.4) 0.17%,
-    rgba(215, 74, 254, 0.4) 100.17%
-  );
+  background: linear-gradient(90deg,
+      rgba(41, 104, 228, 0.4) 0.17%,
+      rgba(215, 74, 254, 0.4) 100.17%);
 }
+
 .__role_title {
   background: rgba(222, 227, 251, 1);
   color: rgba(17, 44, 97, 1);

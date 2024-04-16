@@ -9,7 +9,7 @@ const CommunicationsPref = ({ data }: any) => {
       <Card className="mt-4 p-4 pb-3">
         <h4>Account Security</h4>
         <Card.Body className="ps-0">
-          <div className={`row `}>
+          <div className={`row align-items-center `}>
             <div className="col">
               <p className="fs-20">
                 Log In Alters - Notify me when my account is accessed from a new
@@ -34,7 +34,7 @@ const CommunicationsPref = ({ data }: any) => {
       <Card className="mt-4 p-4 pb-3">
         <h4>Updates and News</h4>
         <Card.Body className="ps-0">
-          <div className={`row `}>
+          <div className={`row align-items-center `}>
             <div className="col">
               <p className="fs-20">
                 Product updates: Inform me about new features, improvements, or
@@ -54,7 +54,7 @@ const CommunicationsPref = ({ data }: any) => {
               </div>
             </div>
           </div>
-          <div className={`row mt-3`}>
+          <div className={`row align-items-center mt-3`}>
             <div className="col">
               <p className="fs-20">
                 Promotional updates: Inform me about new promotions.
@@ -78,7 +78,7 @@ const CommunicationsPref = ({ data }: any) => {
       <Card className="mt-4 p-4 pb-3">
         <h4>Privacy and Data</h4>
         <Card.Body className="ps-0">
-          <div className={`row `}>
+          <div className={`row align-items-center `}>
             <div className="col">
               <p className="fs-20">
                 Privacy policy updates: Notify me about changes in the privacy

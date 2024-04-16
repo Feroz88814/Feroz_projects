@@ -12,9 +12,9 @@ interface CompanyCardProps {
   ceo?: string
   headquarters?: string
   logoUrl: any
-  id?: any,
-  activeTab?: any,
-  fetchActiveTab?: any,
+  id?: any
+  activeTab?: any
+  fetchActiveTab?: any
 }
 
 const CompanyCard: React.FC<CompanyCardProps> = ({
@@ -44,14 +44,30 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
       {companycard && (
         <>
           {companycard === 'vertical' && (
-            <div className={`${styles['act-bgtransparent']} act-card-gradient h-auto bg-none`} onClick={() => fetchActiveTab(id)}>
-              <div className={`${activeTab === id ? `${styles['act-card-info-active']}` : `${styles['act-card-info-blank']}`}`}>
+            <div
+              className={`${styles['act-bgtransparent']} act-card-gradient h-auto bg-none`}
+              onClick={() => fetchActiveTab(id)}
+            >
+              <div
+                className={`${
+                  activeTab === id
+                    ? `${styles['act-card-info-active']}`
+                    : `${styles['act-card-info-blank']}`
+                }`}
+              >
                 <div className={styles['act-card-gradient__head']}>
                   <div className={styles['act-cardmedia']}>
                     <div
                       className={`${styles['act-cardmedia__left']} act-flexVr justify-content-center`}
                     >
-                      <Image src={logoUrl} alt={`Logo`} width={100} height={100} />
+                      {logoUrl && (
+                        <Image
+                          src={logoUrl}
+                          alt={`Logo`}
+                          width={100}
+                          height={100}
+                        />
+                      )}
                     </div>
                     <div className={styles['act-cardmedia__body']}>
                       <div className={styles['act-inline-list']}>
@@ -67,16 +83,17 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
                           {location}
                         </span>
                         <span
-                          className={`${styles['act-status']
-                            } ${getStatusColorClass()} fw-semibold`}
+                          className={`${
+                            styles['act-status']
+                          } ${getStatusColorClass()} fw-semibold`}
                         >
-                          {
-                            status === "Request Sent" ? "Request Pending" :
-                              (status === "Accepted" ? "In Process" :
-                                (status === "Withdraw Connection" ? "Withdrawn" :
-                                  status))
-                          }
-
+                          {status === 'Request Sent'
+                            ? 'Request Pending'
+                            : status === 'Accepted'
+                              ? 'In Process'
+                              : status === 'Withdraw Connection'
+                                ? 'Withdrawn'
+                                : status}
                         </span>
                       </div>
                       <h4
@@ -99,20 +116,31 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
             </div>
           )}
           {companycard === 'horizontal' && (
-            <div className={`${styles['act-cardmedia']} align-items-md-center gap-3 gap-md-4`}>
+            <div
+              className={`${styles['act-cardmedia']} align-items-md-center gap-3 gap-md-4`}
+            >
               <div
                 className={`${styles['act-cardmedia__left']} ${styles['act-cardradius-lg']} act-flexVr justify-content-center`}
               >
-                <Image src={logoUrl} alt={`${jobposition} Logo`} width={100} height={100} />
+                {logoUrl && (
+                  <Image
+                    src={logoUrl}
+                    alt={`${jobposition} Logo`}
+                    width={100}
+                    height={100}
+                  />
+                )}
               </div>
-              <div className={`${styles['act-cardmedia__body']} ${styles['act-mediabody-gap']}`}>
+              <div
+                className={`${styles['act-cardmedia__body']} ${styles['act-mediabody-gap']}`}
+              >
                 <h4
                   className={`${styles['act-cardmedia-title']} mb-0 fw-semibold`}
                 >
                   {jobposition}
                 </h4>
                 <div className={`${styles['act-inline-list']} fs-16`}>
-                  <span className='fw-semibold txt-blue-40'>About Company</span>
+                  <span className="fw-semibold txt-blue-40">About Company</span>
                   <span>
                     <Image
                       className="me-1"

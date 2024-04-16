@@ -5,10 +5,10 @@ import { useRouter } from 'next/router'
 import Aquire_Img from '../../../public/images/portfolio/aquire_tal.png'
 import Portfolio_Img from '../../../public/images/portfolio/portfolio.png'
 import Coming_Img from '../../../public/images/portfolio/cmng_soon.png'
-
-interface PortfolioBannersProps {
-  newSearchPage: () => void
-}
+import styles from './portfolio.module.scss'
+// interface PortfolioBannersProps {
+//   newSearchPage: () => void
+// }
 
 const PortData = [
   {
@@ -32,58 +32,51 @@ const PortData = [
   },
 ]
 
-const PortfolioBanners: React.FC<PortfolioBannersProps> = ({
-  newSearchPage,
-}) => {
+const PortfolioBanners = () => {
   const router = useRouter()
 
   const handleButtonClick = (button: string, action: string, disabled: any) => {
     if (button === 'Acquire New Talent') {
-      newSearchPage()
+      router.push(`/companieslite/currentsearch`)
     } else if (!disabled) {
       router.push(action)
     }
   }
 
   return (
-    <div>
-      <div className="container d-flex justify-content-around">
-        {PortData.map((item, index) => (
-          <div
-            key={index}
-            className="d-flex justify-content-end flex-column"
-            style={{ height: '68vh' }}
-          >
-            <div className="act-portfolio-grid">
-              <Image
-                src={item.icon}
-                alt={item.title}
-                width={300}
-                height={190}
-              />
-            </div>
-            <p className="d-flex justify-content-center fw-semibold fs-20 m-4">
-              {item.title}
-            </p>
-            <div className="d-flex justify-content-center">
-              <button
-                type="button"
-                className={`act-btn ${
-                  item.button === 'Coming Soon'
-                    ? 'act-btn-grey'
-                    : 'act-btn-primary'
-                }`}
-                disabled={item.disabled}
-                onClick={() =>
-                  handleButtonClick(item.button, item.action, item.disabled)
-                }
-              >
-                {item.button}
-              </button>
-            </div>
+    <div
+      className={`container d-flex flex-wrap justify-content-around ${styles.acquire_cards}`}
+    >
+      {PortData.map((item, index) => (
+        <div
+          key={index}
+          className="d-flex justify-content-end flex-column"
+          // style={{ height: '40vh' }}
+        >
+          <div className="act-portfolio-grid">
+            <Image src={item.icon} alt={item.title} width={300} height={190} />
           </div>
-        ))}
-      </div>
+          <p className="d-flex justify-content-center fw-semibold fs-20 m-4">
+            {item.title}
+          </p>
+          <div className="d-flex justify-content-center">
+            <button
+              type="button"
+              className={`act-btn ${
+                item.button === 'Coming Soon'
+                  ? 'act-btn-grey'
+                  : 'act-btn-primary'
+              }`}
+              disabled={item.disabled}
+              onClick={() =>
+                handleButtonClick(item.button, item.action, item.disabled)
+              }
+            >
+              {item.button}
+            </button>
+          </div>
+        </div>
+      ))}
     </div>
   )
 }

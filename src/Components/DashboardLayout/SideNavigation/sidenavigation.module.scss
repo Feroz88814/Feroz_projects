@@ -34,7 +34,7 @@
 
 .sidemenu_list {
   display: flex;
-  padding-inline: .65rem !important;
+  padding-inline: 0.65rem !important;
   text-align: center;
   overflow-y: auto;
   overflow-x: hidden;
@@ -46,7 +46,7 @@
     padding-inline: 1rem !important;
     gap: rem(10px);
     flex-direction: column;
-    height: 70vh;
+    height: 65vh;
   }
 
   &__item {
@@ -76,13 +76,13 @@
   transition: none;
   white-space: nowrap;
   cursor: pointer;
-  padding: .7rem .35rem;
-  
+  padding: 0.7rem 0.35rem;
+
   @include respond(mobile) {
     display: flex;
     flex-direction: column;
   }
-  
+
   @include respond(small) {
     gap: rem(10px);
     padding: 1.2rem 1.25rem;
@@ -111,7 +111,6 @@
       height: rem(20px);
     }
   }
-
 }
 
 .act-logout {
@@ -151,5 +150,5 @@
 
 .disabled {
   pointer-events: none;
-  opacity: .5;
+  opacity: 0.5;
 }

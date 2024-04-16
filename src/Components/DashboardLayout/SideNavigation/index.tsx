@@ -9,7 +9,8 @@ import logoutIcon from '../../../../public/images/svg/dashboard/logout.svg'
 import { showToast, useWindowSize } from '../../Common/Methods'
 import { authLogout } from '../../../pages/api/auth'
 import ToolTip from '../../Common/ToolTip'
-
+import RedbackD from '../../../../public/images/redback_logo.png'
+import RedbackM from '../../../../public/images/redbackM.png'
 interface Page {
   icon: string
   name: string
@@ -27,8 +28,7 @@ const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
   const [isExpanded, setExpanded] = useState(false)
   const router = useRouter()
 
-  const desktopWidthThreshold = 768
-  const isDesktop = width >= desktopWidthThreshold
+  const isDesktop = width >= 768
 
   const handleExpandToggle = () => {
     setExpanded(!isExpanded)
@@ -94,6 +94,16 @@ const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
           ))}
         </ul>
       </nav>
+      {module === 'companieslite' && isDesktop && (
+        <div className="d-flex justify-content-center">
+          {isExpanded ? (
+            <Image height={60} width={209} src={RedbackD} alt="RedbackD logo" />
+          ) : (
+            <Image height={64} width={64} src={RedbackM} alt="RedbackM logo" />
+          )}
+        </div>
+      )}
+
       {isDesktop && (
         <div className={styles['act-logout']} onClick={handleLogout}>
           <ToolTip title="Logout">

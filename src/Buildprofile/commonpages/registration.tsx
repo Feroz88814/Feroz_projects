@@ -48,6 +48,7 @@ const Registration = (props: any) => {
       customNextStep(4, '')
     }
     inputRefs.current[0]?.focus()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   const onPaste = (e: React.ClipboardEvent, index: number) => {
     e.preventDefault()

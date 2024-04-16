@@ -32,29 +32,23 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
     setActiveTab(index)
     onTabSelect(index)
   }
-  console.log('--36--', tabsData)
+
   const { width } = useWindowSize()
 
-  const desktopWidthThreshold = 768
-  const isDesktop = width >= desktopWidthThreshold
+  const isDesktop = width >= 768
 
   return (
-    <div className="custom-tabs">
+    <>
       {layout === 'navLink' ? (
-        <div>
-          <Nav className="myaccount_tabs act-nav-tablines">
-            {tabsData.map((tab, index) => (
-              <Nav.Item key={index}>
-                <Nav.Link
-                  eventKey={index}
-                  onClick={() => handleTabSelect(index)}
-                >
-                  {tab.title}
-                </Nav.Link>
-              </Nav.Item>
-            ))}
-          </Nav>
-        </div>
+        <Nav className="myaccount_tabs act-nav-tablines">
+          {tabsData.map((tab, index) => (
+            <Nav.Item key={index}>
+              <Nav.Link eventKey={index} onClick={() => handleTabSelect(index)}>
+                {tab.title}
+              </Nav.Link>
+            </Nav.Item>
+          ))}
+        </Nav>
       ) : (
         <div
           className={`${
@@ -136,7 +130,7 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
           ))}
         </div>
       )}
-    </div>
+    </>
   )
 }
 

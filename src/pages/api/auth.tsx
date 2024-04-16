@@ -13,6 +13,7 @@ export const authLogin = async (credentials: any) => {
       localStorage.setItem('actu_token', token)
       localStorage.setItem('userDetails', JSON.stringify(userdetails[0]))
       localStorage.setItem('refreshToken', refreshToken)
+      localStorage.setItem('identifiy', 'yes')
       return response
     } else {
       return response
@@ -29,6 +30,7 @@ export const authLogout = () => {
     localStorage.removeItem('actu_token')
     localStorage.removeItem('userDetails')
     localStorage.removeItem('refreshToken')
+    localStorage.removeItem('identifiy')
     Cookies.remove('authToken', { path: '' })
     Cookies.remove('token', { path: '' })
     return true

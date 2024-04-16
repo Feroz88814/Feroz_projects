@@ -67,15 +67,15 @@ const SecurityInfo = ({ data, predata }: any) => {
     <div>
       <Card className="mt-4 p-4 pb-3">
         <h4>Security</h4>
-        <Card.Body className="ps-0">
+        <Card.Body className="px-0">
           <div className={`${styles.security_tab} row `}>
-            <div className="form-floating form-group col ">
+            <div className="form-floating form-group col-md-5 ">
               <div className="static-text">Email Id</div>
               <p className="fs-18 fw-semibold">
                 {data?.email || 'christie.rose@gmail.com'}
               </p>
             </div>
-            <div className="form-floating form-group col">
+            <div className="form-floating form-group col-md-5">
               <div className="static-text">Phone Number</div>
               <p className="fs-18 fw-semibold">{data?.phone || '9899898989'}</p>
             </div>
@@ -93,7 +93,7 @@ const SecurityInfo = ({ data, predata }: any) => {
             validationSchema={passwordSchema}
             onSubmit={handleChangePassword}
           >
-            <Form className="myaccount_form row">
+            <Form className="myaccount_form">
               <div className={`${styles.security_tab} row `}>
                 <div className="form-floating col-md-4">
                   <Field
@@ -149,17 +149,17 @@ const SecurityInfo = ({ data, predata }: any) => {
                     component="div"
                   />
                 </div>
-                <div className="row mt-4 gy-3">
-                  <div className="col-md-3">
-                    <button type="submit" className="act-btn act-btn-primary">
-                      Save password
-                    </button>
-                  </div>
-                  <div className="col-md-3">
-                    <button type="button" className="act-btn act-border-gray">
-                      Forgot password
-                    </button>
-                  </div>
+              </div>
+              <div className="row mt-4 gy-3">
+                <div className="col-md-3">
+                  <button type="submit" className="act-btn act-btn-primary">
+                    Save password
+                  </button>
+                </div>
+                <div className="col-md-3">
+                  <button type="button" className="act-btn act-border act-border-gray">
+                    Forgot password
+                  </button>
                 </div>
               </div>
             </Form>
@@ -293,16 +293,12 @@ const SecurityInfo = ({ data, predata }: any) => {
         <h6 className="fs-18 subtitle">
           The new password should be 8 characters long
         </h6>
-        <div className={`${styles.security_tab} row mt-2 mb-4`}>
-          <div className="col-6">
-            <button
-              type="submit"
-              className="act-btn act-border act-border-pri"
+        <div className="my-3">
+          <button
               onClick={handleDeleteAccount}
-            >
-              Delete Account
-            </button>
-          </div>
+              type="submit" className="act-btn act-border act-border-pri">
+            Delete Account
+          </button>
         </div>
       </Card>
     </div>

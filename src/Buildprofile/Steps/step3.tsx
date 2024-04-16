@@ -15,6 +15,7 @@ const Step3 = ({ handleSelectedvalues, alldata }: any) => {
   useEffect(() => {
     setName(alldata?.ceo_name)
     setText(alldata?.company_overview)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const handleChangeText = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -26,6 +27,7 @@ const Step3 = ({ handleSelectedvalues, alldata }: any) => {
   }
   useEffect(() => {
     handleSelectedvalues({ ceo_name: name, company_overview: text })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [name, text])
 
   return (
@@ -39,7 +41,7 @@ const Step3 = ({ handleSelectedvalues, alldata }: any) => {
           <Form.Group controlId="">
             <Form.Control
               type="text"
-              className="form-control fs-20"
+              className="form-control fs-20 p-3"
               style={{ borderRadius: '0px' }}
               name="name"
               id="name"

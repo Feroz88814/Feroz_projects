@@ -89,15 +89,15 @@ const Step1 = ({ data, handleSelectedvalues, dollarIcon, alldata }: any) => {
               value={sliderValue}
               onChange={handleSliderChange}
               unit={selectedRange.unit_for_min}
-              // format={'dollars'}
+              format={'dollars'}
               dollarIcon={dollarIcon}
             />
             <div className="d-flex justify-content-between mt-1">
               <span>
-                {selectedRange.min} {selectedRange.unit_for_min}{' '}
+                {'$' + selectedRange.min} {selectedRange.unit_for_min}{' '}
               </span>
               <span>
-                {selectedRange.max} {selectedRange.unit_for_max}
+                {'$' + selectedRange.max} {selectedRange.unit_for_max}
               </span>
             </div>
             <p

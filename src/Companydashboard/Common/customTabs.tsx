@@ -37,26 +37,23 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
   return (
     <div className="custom-tabs col-md-4">
       <div
-        className={`${
-          layout === 'buttonTabs'
-            ? styles['act-buttonTabs-container']
-            : styles['act-cardtab-list']
-        }`}
+        className={`${layout === 'buttonTabs'
+          ? styles['act-buttonTabs-container']
+          : styles['act-cardtab-list']
+          }`}
       >
         {tabsData &&
           tabsData.map((tab) => (
             <div
               key={`customCard_${tab?.shortlisted_id}`}
-              className={`act-cardtab-container ${
-                activeTab === tab?.shortlisted_id ? 'active' : ''
-              }`}
+              className={`act-cardtab-container ${activeTab === tab?.shortlisted_id ? 'active' : ''
+                }`}
               onClick={() => handleTabSelect(tab?.shortlisted_id)}
             >
               {layout === 'buttonTabs' ? (
                 <button
-                  className={`act-btn act-border-gray py-2 ${
-                    activeTab === tab?.shortlisted_id ? 'active' : ''
-                  }`}
+                  className={`act-btn act-border-gray py-2 ${activeTab === tab?.shortlisted_id ? 'active' : ''
+                    }`}
                   onClick={() => onTabSelect(tab?.shortlisted_id)}
                 >
                   {tab.user_name}
@@ -69,9 +66,8 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
               ) : (
                 /* 'normal' layout option */
                 <div
-                  className={`act-card-gradient ${
-                    activeTab === tab?.shortlisted_id ? 'active' : ''
-                  }`}
+                  className={`act-card-gradient ${activeTab === tab?.shortlisted_id ? 'active' : ''
+                    }`}
                 >
                   <CustomCard
                     imageUrl={tab.user_profile || ''}
@@ -80,7 +76,7 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
                       `${tab.user_role} at ${tab.name_of_the_company}` || ''
                     }
                   />
-                  <p>{tab.shortlisted_id}</p> {/* Using shortlisted_id here */}
+
                 </div>
               )}
             </div>

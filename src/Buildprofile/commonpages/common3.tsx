@@ -8,10 +8,12 @@ const Commonpage3 = (props: any) => {
 
   useEffect(() => {
     SetYourrole(alldata?.role)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   useEffect(() => {
     handleSelectedvalues({ role: yourRole })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [yourRole])
 
   return (
@@ -24,16 +26,20 @@ const Commonpage3 = (props: any) => {
       </div>
       <div className="form-floating form-group act-bgtransparent my-3 me-xl-5 pe-xl-5">
         {data?.onboardingOption[0]?.onboading_dropdown?.map((data: any) => (
-          <div key={data.items} style={{ marginBottom: '20px' }}>
+          <div key={data.items} className="d-flex gap-3 mb-3">
             <input
               type="radio"
               name="onboardingOption"
+              style={{ height: '23px', width: '17px' }}
               checked={data.items === yourRole ? true : false}
               onChange={() => {
                 SetYourrole(data.items)
               }}
             />
-            &nbsp;&nbsp;{data.items || 'Loading...'}
+            {/* &nbsp;&nbsp;&nbsp;&nbsp; */}
+            <span className="fs-20 text-light-emphasis fw-medium">
+              {data.items || 'Loading...'}
+            </span>
           </div>
         ))}
       </div>

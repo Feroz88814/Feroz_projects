@@ -2,7 +2,10 @@
 
 .act-news-container {
   background: rgb(#dee3fb, 0.2);
-  padding-inline: var(--space-inline);
+  padding: 20px;
+  @include respond(mobile) {
+    padding: 0px;
+  }
 }
 
 .act-blockgrid {
@@ -44,6 +47,10 @@
   &__des {
     color: var(--gray-400);
   }
+  @include respond(tablet) {
+    display: block;;
+  }
+
 }
 
 .act-media {

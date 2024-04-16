@@ -10,7 +10,6 @@ interface NewsCardProps {
     link: string
     linktext?: string
     icon: any
-    disabled?: boolean // Add a new property to the card data to control whether the link is disabled
   }[]
 }
 
@@ -34,24 +33,12 @@ const RecentNews: React.FC<NewsCardProps> = ({ cardData }) => {
                 </p>
               </div>
             </div>
-            {/* Check if the link is disabled */}
-            {card.disabled ? (
-              <Link
-                className="act-link act-link--pri text-center text-decoration-underline"
-                href={card.link}
-                style={{ cursor: 'not-allowed' }}
-              >
-                {card.linktext}
-              </Link>
-            ) : (
-              <Link
-                className="act-link act-link--pri text-center text-decoration-underline"
-                href="#"
-                style={{ cursor: 'not-allowed' }}
-              >
-                {card.linktext}
-              </Link>
-            )}
+            <Link
+              className="act-link act-link--pri text-center text-decoration-underline ms-5 ps-4 ms-lg-0 ps-lg-0"
+              href={card.link}
+            >
+              {card.linktext}
+            </Link>
           </div>
           <hr className={`m-0 ${styles['act-panel-hr']}`} />
         </React.Fragment>

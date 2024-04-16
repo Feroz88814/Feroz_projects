@@ -78,9 +78,10 @@ const TotalExperience = ({ companiesData12 }: any) => {
                     style={{ backgroundColor: paths[index % 2]?.color }} // Apply optional chaining here
                   ></div>
                   <div className={`${styles['act-companyexp']} fw-semibold fs-20 txt-blue-70`}>   {exp.company_name + "-" + (exp.experience_years > 1 ? exp.experience_years + " years" : exp.experience_years + " year")}</div>
-                  <div>{exp.start_date.slice(0, 4) + " - " + exp.end_date.slice(0, 4)}</div>
-                  <div>{exp.industry}</div>
-                  <div>{exp.location}</div>
+                  {/* <div>{exp?.start_date && exp?.start_date?.slice(0, 4) + " - " + exp?.end_date?.slice(0, 4)}</div> */}
+                  <div>{exp?.experience_years ? exp?.experience_years : 0}</div>
+                  <div>{exp?.industry && exp?.industry}</div>
+                  <div>{exp?.location && exp?.location}</div>
                 </li>
               </>
             )))
