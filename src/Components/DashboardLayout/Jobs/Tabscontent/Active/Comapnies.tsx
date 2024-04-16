@@ -2,52 +2,68 @@ import React from 'react'
 import styles from './companies.module.scss'
 import CompanyCard from '../../jobCard'
 import teslaIcon from '../../../../../../public/images/dashboard/Jobs/tesla.png'
-import { acceptConnectionRequest, offerAccept } from '../../../../../pages/api/companiesOnboarding'
+import {
+  acceptConnectionRequest,
+  offerAccept,
+} from '../../../../../pages/api/companiesOnboarding'
 // import CustomModal from '../../../../Common/modal'
 // import Accepted from '../../modalPopups/Accepted'
-// import CateogrieSteps from '../../cateogrieSteps'
-
+import CateogrieSteps from '../../cateogrieSteps'
 
 interface CompaniesProps {
   data?: any
 }
 
 const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
-
   const handleConnectionAction = async (action: string) => {
     try {
       const response = await acceptConnectionRequest({
         shortlisted_id: data[0].shortlisted_id,
-        shortlisted_status: action
-      });
-      console.log('Response:', response.data);
-      window.location.reload();
+        shortlisted_status: action,
+      })
+      console.log('Response:', response.data)
+      window.location.reload()
     } catch (error) {
-      console.error('Error:', error);
-
+      console.error('Error:', error)
     }
-  };
+  }
   const handleAcceptOffer = async (action: string) => {
     try {
       const response = await offerAccept({
         shortlisted_id: data[0].shortlisted_id,
-        offer_status: action
-      });
-      console.log('Response:', response.data);
-      window.location.reload();
+        offer_status: action,
+      })
+      console.log('Response:', response.data)
+      window.location.reload()
     } catch (error) {
-      console.error('Error:', error);
+      console.error('Error:', error)
       // Handle error
     }
-  };
-  const isRequestSent = data && data[0]?.shortlisted_status === "Request Sent";
-  const isRequestDeclined = data && data[0]?.shortlisted_status === "Request Declined"
-  const isRequestAccept = data && data[0]?.shortlisted_status === "Accepted";
-  const isOfferAccepted = data && data[0]?.offer_status === "Offer Sent"
-  const isOfferAccept = data && data[0]?.offer_status === "Offer Accepted"
-  const isOfferDecline = data && data[0]?.offer_status === "Declined"
+  }
+  const isRequestSent = data && data[0]?.shortlisted_status === 'Request Sent'
+  const isRequestDeclined =
+    data && data[0]?.shortlisted_status === 'Request Declined'
+  const isRequestAccept = data && data[0]?.shortlisted_status === 'Accepted'
+  const isOfferAccepted = data && data[0]?.offer_status === 'Offer Sent'
+  const isOfferAccept = data && data[0]?.offer_status === 'Offer Accepted'
+  const isOfferDecline = data && data[0]?.offer_status === 'Declined'
+  const progressBarStatus =
+    isRequestSent && !isRequestAccept
+      ? 1
+      : isRequestSent && isRequestAccept && !isOfferAccepted && !isOfferAccept
+        ? 2
+        : isRequestAccept &&
+            !isOfferAccept &&
+            !isOfferAccepted &&
+            !isOfferAccept
+          ? 3
+          : isRequestAccept && isOfferAccepted
+            ? 4
+            : isRequestAccept && isOfferAccept
+              ? 5
+              : 0
+  //console.log(isRequestSent,"isRequestSent")
   // const [modalIsOpen, setModalIsOpen] = useState(false)
-
 
   // const generateListHtml = (param: any) => {
   //   const itemsToUse = param
@@ -99,48 +115,51 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
 
   return (
     <div>
-      {!isRequestDeclined && <div className={`${styles['act-cardlg']} act-border-rec p-0`}>
-
-        <div
-          className={`${styles['act-cardlg__header']} act-card-gradient act-card-gradient--transparent h-100`}
-        >
-          <CompanyCard
-            companycard="horizontal"
-            jobposition={data ? data[0]?.candidate_role : "CFO"}
-            logoUrl={data ? data[0]?.company_logo : teslaIcon}
-            location={data ? data[0].location : "India"}
-          />
-          <div className={styles['act-cardlg__header-right']}>
-            {isRequestSent && (
-              <>
-                <button className={`${styles['act-connection-decline']}`} onClick={() => handleConnectionAction('Decline')}>
-                  Decline
-                </button>
-                <button
-                  className={`act-btn act-btn-primary ${styles['act-modaloveride-btn']} ${styles['act-accepted-connection']}`}
-                  onClick={() => handleConnectionAction('Accepted')}
-                >
-                  Accept Connection
-                </button>
-              </>
-            )}
-            {isRequestAccept && !isOfferAccepted && !isOfferAccept && !isOfferDecline &&
-              (
-                <button
-                  className={`act-btn act-btn-primary ${`${styles['act_withdraw_connection']}`}`}
-                  onClick={() => handleConnectionAction('Withdrawn')}
-                >
-                  Withdraw connection
-                </button>
+      {!isRequestDeclined && (
+        <div className={`${styles['act-cardlg']} act-border-rec p-0`}>
+          <div
+            className={`${styles['act-cardlg__header']} act-card-gradient act-card-gradient--transparent h-100`}
+          >
+            <CompanyCard
+              companycard="horizontal"
+              jobposition={data ? data[0]?.candidate_role : 'CFO'}
+              logoUrl={data ? data[0]?.company_logo : teslaIcon}
+              location={data ? data[0].location : 'India'}
+            />
+            <div className={styles['act-cardlg__header-right']}>
+              {isRequestSent && (
+                <>
+                  <button
+                    className={`${styles['act-connection-decline']}`}
+                    onClick={() => handleConnectionAction('Decline')}
+                  >
+                    Decline
+                  </button>
+                  <button
+                    className={`act-btn act-btn-primary ${styles['act-modaloveride-btn']} ${styles['act-accepted-connection']}`}
+                    onClick={() => handleConnectionAction('Accepted')}
+                  >
+                    Accept Connection
+                  </button>
+                </>
               )}
-            {isRequestDeclined && <span
-              className="fs-18 fw-semibold txt-red"
-            >
-              Decline
-            </span>}
-          </div>
-          <div className={styles['act-cardlg__header-right']}>
-            {/* 
+              {isRequestAccept &&
+                !isOfferAccepted &&
+                !isOfferAccept &&
+                !isOfferDecline && (
+                  <button
+                    className={`act-btn act-btn-primary ${`${styles['act_withdraw_connection']}`}`}
+                    onClick={() => handleConnectionAction('Withdrawn')}
+                  >
+                    Withdraw connection
+                  </button>
+                )}
+              {isRequestDeclined && (
+                <span className="fs-18 fw-semibold txt-red">Decline</span>
+              )}
+            </div>
+            <div className={styles['act-cardlg__header-right']}>
+              {/* 
             {data[0].jobstatus === 'Offer Made' && status !== "Offer Accepted" &&
               status !== "Declined"
               && (
@@ -152,7 +171,7 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
                 </span>
               )} */}
 
-            {/* {data[0].jobstatus === "Need to Apply" && (
+              {/* {data[0].jobstatus === "Need to Apply" && (
               <button
                 className={`act-btn act-btn-primary ${styles['act-modaloveride-btn']
                   } ${status === 'Need to Apply'
@@ -167,39 +186,44 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
                 Apply
               </button>
             )} */}
-            {isOfferAccepted && !isOfferAccept &&
-              <button className={`${styles['act-connection-decline']}`} onClick={() => handleAcceptOffer('Declined')}>
-                Decline
-              </button>}
-            {isOfferAccepted && !isOfferAccept && (
-              <button
-                className={`act-btn act-btn-primary ${styles['act-modaloveride-btn']
-                  } ${status === 'Offer Accepted'
-                    ? styles['act-accepted-sucess']
-                    : status === 'Declined'
-                      ? styles['act-decline']
-                      : ''
+              {isOfferAccepted && !isOfferAccept && (
+                <button
+                  className={`${styles['act-connection-decline']}`}
+                  onClick={() => handleAcceptOffer('Declined')}
+                >
+                  Decline
+                </button>
+              )}
+              {isOfferAccepted && !isOfferAccept && (
+                <button
+                  className={`act-btn act-btn-primary ${
+                    styles['act-modaloveride-btn']
+                  } ${
+                    status === 'Offer Accepted'
+                      ? styles['act-accepted-sucess']
+                      : status === 'Declined'
+                        ? styles['act-decline']
+                        : ''
                   }`}
+                  onClick={() => handleAcceptOffer('Offer Accepted')}
+                >
+                  Accept Offer
+                </button>
+              )}
 
-                onClick={() => handleAcceptOffer('Offer Accepted')}
-              >
-                Accept Offer
-              </button>
-            )}
-
-            <div className={styles['act-cardlg__header-right']}>
-              {isOfferAccept &&
-                <span className={styles['act-accepted-sucess']}>
-                  Offer accepted
-                </span>}
-            </div>
-            <div className={styles['act-cardlg__header-right']}>
-              {isOfferDecline &&
-                <span className={styles['act-decline']}>
-                  Declined
-                </span>}
-            </div>
-            {/* {data[0].jobstatus === "In process" &&
+              <div className={styles['act-cardlg__header-right']}>
+                {isOfferAccept && (
+                  <span className={styles['act-accepted-sucess']}>
+                    Offer Accepted
+                  </span>
+                )}
+              </div>
+              <div className={styles['act-cardlg__header-right']}>
+                {isOfferDecline && (
+                  <span className={styles['act-decline']}>Declined</span>
+                )}
+              </div>
+              {/* {data[0].jobstatus === "In process" &&
               (
                 <button
                   className={`act-btn act-btn-primary ${withdrawn === 'Withdraw Connection'
@@ -212,7 +236,7 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
                 </button>
               )} */}
 
-            {/* <CustomModal
+              {/* <CustomModal
               dynamicClass="act-modal-sm"
               isOpen={modalIsOpen}
               closeModal={closeModal}
@@ -224,23 +248,35 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
                 />
               }
             /> */}
+            </div>
+          </div>
+
+          <div className={styles['act-cardlg__body']}>
+            <CateogrieSteps
+              totalSteps={5}
+              currentStep={progressBarStatus}
+              categorySteps={1}
+            />
+            {data[0].job_content ? (
+              <div
+                dangerouslySetInnerHTML={{
+                  __html: `${data && data[0].job_content}`,
+                }}
+                className="${`${styles['act-unorderlist']} pt-2 pt-md-3`}"
+              />
+            ) : (
+              <div
+                dangerouslySetInnerHTML={{
+                  __html: `Hello ,<br/> 
+                  We have an exciting opportunity for you to join our dynamic leadership team and be at the forefront of transformative technologies, driving the future of electric vehicles, renewable energy, and beyond.`,
+                }}
+                className="${`${styles['act-unorderlist']} pt-2 pt-md-3`}"
+              />
+            )}
           </div>
         </div>
-
-
-        <div className={styles['act-cardlg__body']}>
-
-          {/* <CateogrieSteps totalSteps={5} currentStep={2} categorySteps={1} />  */}
-          <div
-            dangerouslySetInnerHTML={{
-              __html: `${(data && data[0].job_content)}`,
-            }}
-            className="${`${styles['act-unorderlist']} pt-2 pt-md-3`}"
-          />
-        </div>
-      </div>}
-    </div >
-
+      )}
+    </div>
   )
 }
 export default Comapnies

@@ -2,6 +2,7 @@ import axios from 'axios'
 import { base_url_app } from './base'
 import { getAuthTokenHeader } from './onboarding'
 import Cookies from 'js-cookie'
+import api from './companiesAuthactions'
 
 export const getCompaniesTempToken = async () => {
   try {
@@ -122,12 +123,10 @@ export const connectRequest = async (params: any) => {
 }
 
 export const opportunityRequest = async (params: any) => {
-  const token = localStorage.getItem('actu_token')
   try {
-    const response = await axios.post(
+    const response = await api.post(
       base_url_app + '/shortlisted-candidatelist/get-requested-data',
       params,
-      { headers: { Authorization: `Bearer ${token}` } },
     )
     return response
   } catch (err: any) {

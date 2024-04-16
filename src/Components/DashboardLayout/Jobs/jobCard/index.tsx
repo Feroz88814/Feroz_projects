@@ -105,12 +105,16 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
                   </div>
                 </div>
                 <div className={styles['act-card-gradient__body']}>
-                  <p className={styles['act-rowgrid']}>
-                    CEO: <span>{ceo}</span>
-                  </p>
-                  <p className={styles['act-rowgrid']}>
-                    Headquarters: <span>{headquarters}</span>
-                  </p>
+                  {ceo && (
+                    <p className={styles['act-rowgrid']}>
+                      CEO: <span>{ceo}</span>
+                    </p>
+                  )}
+                  {headquarters && (
+                    <p className={styles['act-rowgrid']}>
+                      Headquarters: <span>{headquarters}</span>
+                    </p>
+                  )}
                 </div>
               </div>
             </div>

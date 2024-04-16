@@ -22,8 +22,8 @@ const Closed = () => {
   }
   console.log(localHasJob)
   return (
-    <div className={user.length > 0 ? styles['act-card-group'] : ''}>
-      {user && user.length > 0 ? (
+    <div className={user?.length > 0 ? styles['act-card-group'] : ''}>
+      {user && user?.length > 0 ? (
         user
           .filter((job: any) => job.shortlisted_status === 'Request Declined')
           .map((job: any) => (

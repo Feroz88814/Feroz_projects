@@ -18,7 +18,7 @@ const CateogrieSteps: React.FC<ProgressBarProps> = ({
     'Requested',
     'Outreach Accepted',
     'In Process',
-    'In Process',
+    'Offer Made',
     'Offer Accepted',
   ]
 
@@ -46,10 +46,7 @@ const CateogrieSteps: React.FC<ProgressBarProps> = ({
       {/* Map over list items */}
       <ul className={`${styles['act-progresscardText']} my-3`}>
         {listItems.map((item, index) => (
-          <li
-            key={index}
-            className={index < currentStep ? styles.active : ''}
-          >
+          <li key={index} className={index < currentStep ? styles.active : ''}>
             {item}
           </li>
         ))}
