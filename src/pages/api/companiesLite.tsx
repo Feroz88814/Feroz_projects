@@ -133,7 +133,7 @@ export const getProfileData = async () => {
 export const getNews = async () => {
   try {
     const response = await api.get(
-      base_url_app + '/my-search/fetch-notification',
+      base_url_app + '/my-search/company-fetch-notification',
       getAuthToken(),
     )
     return response
@@ -147,6 +147,19 @@ export const usersalaryDetails = async (params: any) => {
   try {
     const response = await api.post(
       base_url_app + '/shortlisted-candidatelist/add-salary-details',
+      params,
+      getAuthToken(),
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
+
+export const setCommunicationPref = async (params: any) => {
+  try {
+    const response = await api.post(
+      base_url_app + '/company/communication-prefernce',
       params,
       getAuthToken(),
     )

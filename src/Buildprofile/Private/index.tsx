@@ -23,7 +23,7 @@ import VerifyOTP from '../commonpages/verifyotp'
 import VerifyEmail from '../commonpages/verifyemail'
 import AllSet from '../../Buildprofile/commonpages/allset'
 import BackIcon from '../../Components/Common/BackIcon'
-import { useWindowSize } from '../../Components/Common/Methods'
+import { showToast, useWindowSize } from '../../Components/Common/Methods'
 import {
   createCompany,
   updateCompany,
@@ -54,9 +54,9 @@ const PrivatePage = () => {
                 setCurrentStep(currentStep + 1)
                 setDataset('')
               }
-            }
+            }else showToast(res.data.message)
           })
-          .catch(() => alert('Error while saving data'))
+          .catch(() => showToast('Error while saving data'))
       } else {
         updateCompany(dataset)
           .then((res: any) => {

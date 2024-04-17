@@ -30,6 +30,7 @@ import {
   updateCompany,
 } from '../../pages/api/companiesOnboarding'
 import CompanyProfile from '../../Components/Common/UserProfile/CompanyProfile'
+import { showToast } from '../../Components/Common/Methods'
 
 const PublicPage = () => {
   const router = useRouter()
@@ -51,15 +52,15 @@ const PublicPage = () => {
     ) {
       if (currentStep < 6) {
         createCompany(dataset)
-          .then((res: any) => {
+          .then((res) => {
             if (res.data.success) {
               if (currentStep < totalSteps) {
                 setCurrentStep(currentStep + 1)
                 setDataset('')
               }
-            }
+            } else showToast(res.data.message)
           })
-          .catch(() => alert('Error while saving data'))
+          .catch(() => showToast('Error while saving data'))
       } else {
         updateCompany(dataset)
           .then((res: any) => {
@@ -79,7 +80,6 @@ const PublicPage = () => {
   const handleSelectedvalues = (values: any) => {
     const dataValues = { ...alldata, ...values }
     setDataset(values)
-    console.log(dataValues, 'dataValues')
     setAllData(dataValues)
     setshowError('')
   }

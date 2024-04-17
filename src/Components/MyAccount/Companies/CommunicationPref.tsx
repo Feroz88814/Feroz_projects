@@ -1,9 +1,29 @@
 import React from 'react'
 import { Card } from 'react-bootstrap'
 import styles from '../Myaccount.module.scss'
+import { setCommunicationPref } from '../../../pages/api/companiesLite'
+import { showToast } from '../../Common/Methods'
 
-const CommunicationsPref = ({ data }: any) => {
-  console.log(data, 'data')
+const CommunicationsPref = () => {
+  const [preferStatus, setpreferStatus] = React.useState({
+    accountSecurity: false,
+    privacyData: false,
+    productUpdate: false,
+    promotionalUpdate: false,
+  })
+  const onChange = (e: React.ChangeEvent<HTMLInputElement>, key: string) => {
+    setpreferStatus({ ...preferStatus, [key]: e.target.checked })
+  }
+
+  const setPreference = () => {
+    setCommunicationPref(preferStatus)
+      .then((res) => {
+        if (res.data.success) showToast('Changes Saved Successfully', 'success')
+        else showToast('Something went wrong, try again later')
+      })
+      .catch((err) => showToast(err.message))
+  }
+
   return (
     <div className="communicationPref">
       <Card className="mt-4 p-4 pb-3">
@@ -22,9 +42,9 @@ const CommunicationsPref = ({ data }: any) => {
               >
                 <input
                   className={`${styles.checkboxswitch} form-check-input`}
+                  onChange={(e) => onChange(e, 'accountSecurity')}
+                  checked={preferStatus.accountSecurity}
                   type="checkbox"
-                  id="flexSwitchCheckChecked"
-                  defaultChecked
                 />
               </div>
             </div>
@@ -48,8 +68,8 @@ const CommunicationsPref = ({ data }: any) => {
                 <input
                   className={`${styles.checkboxswitch} form-check-input`}
                   type="checkbox"
-                  id="flexSwitchCheckChecked"
-                  defaultChecked
+                  checked={preferStatus.productUpdate}
+                  onChange={(e) => onChange(e, 'productUpdate')}
                 />
               </div>
             </div>
@@ -67,8 +87,8 @@ const CommunicationsPref = ({ data }: any) => {
                 <input
                   className={`${styles.checkboxswitch} form-check-input`}
                   type="checkbox"
-                  id="flexSwitchCheckChecked"
-                  defaultChecked
+                  checked={preferStatus.promotionalUpdate}
+                  onChange={(e) => onChange(e, 'promotionalUpdate')}
                 />
               </div>
             </div>
@@ -92,8 +112,8 @@ const CommunicationsPref = ({ data }: any) => {
                 <input
                   className={`${styles.checkboxswitch} form-check-input`}
                   type="checkbox"
-                  id="flexSwitchCheckChecked"
-                  defaultChecked
+                  checked={preferStatus.privacyData}
+                  onChange={(e) => onChange(e, 'privacyData')}
                 />
               </div>
             </div>
@@ -101,7 +121,7 @@ const CommunicationsPref = ({ data }: any) => {
         </Card.Body>
       </Card>
       <div className="col-md-12 mt-4">
-        <button type="submit" className="act-btn act-btn-primary">
+        <button onClick={setPreference} className="act-btn act-btn-primary">
           Save Changes
         </button>
       </div>

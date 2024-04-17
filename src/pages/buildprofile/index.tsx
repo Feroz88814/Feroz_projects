@@ -8,7 +8,7 @@ import Brandlogo from '../../../public/images/svg/mobile-logo.svg'
 import * as Yup from 'yup'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
 import Link from 'next/link'
-import { useRemoveBodyBorder } from '../../Components/Common/Methods'
+import { showToast, useRemoveBodyBorder } from '../../Components/Common/Methods'
 import {
   createCompany,
   getCompaniesTempToken,
@@ -57,10 +57,10 @@ const PrifileIndexPage: React.FC = () => {
         if (res.data.success) {
           router.push(`/buildprofile/${selectedOption}`)
         } else {
-          alert('Problem while saving data')
+          showToast(res.data.message)
         }
       })
-      .catch((err: string) => alert('Error:' + err))
+      .catch((err) => showToast(err.message))
   }
 
   return (

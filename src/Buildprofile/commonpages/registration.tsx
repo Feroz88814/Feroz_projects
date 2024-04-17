@@ -9,7 +9,7 @@ import * as Yup from 'yup'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
 import Link from 'next/link'
 import StepComponent from '../../Onboarding/Common/StepComponent'
-import { useRemoveBodyBorder } from '../../Components/Common/Methods'
+import { showToast, useRemoveBodyBorder } from '../../Components/Common/Methods'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import {
   createCompany,
@@ -115,7 +115,7 @@ const Registration = (props: any) => {
           setUserToken(res.data?.token)
           setSubmittedEmail(values.email)
           setCurrentStep(2)
-        }
+        }else showToast(res.data.message)
         // else {
         //   alert(`Error: ${res?.data?.message}`)
         // }
