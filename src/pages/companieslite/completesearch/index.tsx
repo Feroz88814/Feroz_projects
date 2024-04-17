@@ -17,6 +17,7 @@ const CompleteSearch = () => {
   const totalSteps = 3
   const [currentStep, setCurrentStep] = useState(1)
   const handleNextStep = () => {
+    console.log('Current step:', currentStep)
     if (currentStep < totalSteps) {
       setCurrentStep(currentStep + 1)
     }
@@ -53,10 +54,12 @@ const CompleteSearch = () => {
                 stepLabels={stepLabels}
                 textAlign={false}
               />
-              {currentStep === 1 && <SalaryPage />}
+              {currentStep === 1 && (
+                <SalaryPage handleNextStep={handleNextStep} />
+              )}
               {currentStep === 2 && <PayentPage />}
               {currentStep === 3 && <CloseSearch />}
-              {currentStep !== 3 && (
+              {/* {currentStep !== 3 && (
                 <div className={`d-flex justify-content-center mt-4`}>
                   <button
                     type="submit"
@@ -66,7 +69,7 @@ const CompleteSearch = () => {
                     Save & Next
                   </button>
                 </div>
-              )}
+              )} */}
             </div>
           </div>
         </div>

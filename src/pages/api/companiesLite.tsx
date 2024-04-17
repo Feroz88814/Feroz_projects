@@ -43,37 +43,37 @@ export const companyCreateSearch = async (params: any) => {
       search_closure_comment: 'Found a suitable job',
       search_closure_reason: 'Offer accepted',
       search_closure_time_stamp: '2024-03-23T12:00:00Z',
-    };
+    }
 
     const response = await api.post(
       `${base_url_app}/my-search/create-search`,
-      formVal
-    );
-
-    return response.data;
-  } catch (err) {
-    console.error('Error in companyCreateSearch:', err);
-    throw err;
-  }
-};
-export const salaryDetail = async (params: any) => {
-  const formVal = {
-    shortlisted_id: params,
-    annual_base_salary: params,
-    annual_cash_bonus: params,
-    annual_stock_grant_value: params,
-    stock_option_units: params,
-  }
-  try {
-    const response = await api.post(
-      base_url_app + '/shortlisted-candidatelist/add-salary-details',
       formVal,
     )
-    return response
-  } catch (err: any) {
-    return err.response
+
+    return response.data
+  } catch (err) {
+    console.error('Error in companyCreateSearch:', err)
+    throw err
   }
 }
+// export const salaryDetail = async (params: any) => {
+//   const formVal = {
+//     shortlisted_id: params,
+//     annual_base_salary: params,
+//     annual_cash_bonus: params,
+//     annual_stock_grant_value: params,
+//     stock_option_units: params,
+//   }
+//   try {
+//     const response = await api.post(
+//       base_url_app + '/shortlisted-candidatelist/add-salary-details',
+//       formVal,
+//     )
+//     return response
+//   } catch (err: any) {
+//     return err.response
+//   }
+// }
 
 export const getLoggedInUser = async () => {
   const token = localStorage.getItem('actu_token')
@@ -133,7 +133,21 @@ export const getProfileData = async () => {
 export const getNews = async () => {
   try {
     const response = await api.get(
-      base_url_app + '/my-search/fetch-notification', 
+      base_url_app + '/my-search/fetch-notification',
+      getAuthToken(),
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
+
+//complete search salary details
+export const usersalaryDetails = async (params: any) => {
+  try {
+    const response = await api.post(
+      base_url_app + '/shortlisted-candidatelist/add-salary-details',
+      params,
       getAuthToken(),
     )
     return response
