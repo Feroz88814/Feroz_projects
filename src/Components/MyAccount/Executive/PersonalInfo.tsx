@@ -547,26 +547,28 @@ const PersonalInfo = ({ data }: any) => {
                   </Accordion.Item>
                 </Accordion>
               ))}
-              <button
-                type="reset"
-                onClick={() =>
-                  setPrevOrgData([
-                    ...prevOrgData,
-                    {
-                      company_name: '',
-                      role: '',
-                      experience: '',
-                      location: '',
-                      industry: '',
-                      start_date: '',
-                      end_date: '',
-                    },
-                  ])
-                }
-                className="act-btn px-4 fs-14 act-border-pri-info mt-3"
-              >
-                Add
-              </button>
+              {savedData?.userAnswers?.length + prevOrgData.length < 8 && (
+                <button
+                  type="reset"
+                  onClick={() =>
+                    setPrevOrgData([
+                      ...prevOrgData,
+                      {
+                        company_name: '',
+                        role: '',
+                        experience: '',
+                        location: '',
+                        industry: '',
+                        start_date: '',
+                        end_date: '',
+                      },
+                    ])
+                  }
+                  className="act-btn px-4 fs-14 act-border-pri-info mt-3"
+                >
+                  Add
+                </button>
+              )}
             </Card.Body>
           </Card>
           <ImageDropZone image={image} setImage={setImage} />

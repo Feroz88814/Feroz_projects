@@ -43,7 +43,7 @@ const TotalExperience = ({ companiesData12 }: any) => {
   ]
   const paths: any = []
   companyData?.map((va: any, index: number) => {
-    paths.push({ color: colorCode[index], value: Number(va.experience) })
+    paths.push({ color: colorCode[index], value: Number(va.total_experience) })
   })
 
   return (
