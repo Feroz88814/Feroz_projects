@@ -35,7 +35,8 @@ const RecentNews: React.FC<NewsCardProps> = ({ cardData }) => {
             </div>
             <Link
               className="act-link act-link--pri text-center text-decoration-underline ms-5 ps-4 ms-lg-0 ps-lg-0"
-              href={card.link}
+              href={'#'} //card.link removed temporarely
+              style={{ cursor: 'not-allowed' }}
             >
               {card.linktext}
             </Link>
