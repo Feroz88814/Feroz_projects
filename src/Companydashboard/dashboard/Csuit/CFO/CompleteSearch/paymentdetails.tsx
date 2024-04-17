@@ -125,6 +125,15 @@ const PaymentDetails = () => {
             </div>
           </div>
         </div>
+        <div className={`d-flex justify-content-center mt-4`}>
+          <button
+            type="submit"
+            className={`${styles.act_stepNext} act-btn act-btn-primary fs-16 mt-0`}
+            // disabled={!dirty || !isValid || isLoading} // Disable button when loading
+          >
+            Save & Next
+          </button>
+        </div>
       </Form>
     </Formik>
   )

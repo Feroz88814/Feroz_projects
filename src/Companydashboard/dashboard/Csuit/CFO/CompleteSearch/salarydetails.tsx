@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
 import { usersalaryDetails } from '../../../../../pages/api/companiesLite'
 import styles from '../../../dashboard.module.scss'
-
+import { showToast } from '../../../../../Components/Common/Methods'
 interface SalaryPageProps {
   handleNextStep: () => void
 }
@@ -14,24 +14,27 @@ const SalaryPage: React.FC<SalaryPageProps> = ({ handleNextStep }) => {
     try {
       setIsLoading(true) // Start loading
 
-      values.shortlisted_id = '66163ed7630d5539cd21666d'
+      values.shortlisted_id = '661f5cf6eeffd876098fcd3f'
       const response = await usersalaryDetails(values)
       console.log('API Response:', response.data)
 
-      if (response.success && response.data.length > 0) {
-        console.log('API Response2:', response.data)
-        handleNextStep()
+      if (response.data.status === true) {
+        showToast(response.data.message, 'success') // Show success message
+        setTimeout(() => {
+          handleNextStep() // Move to next step after 2 seconds
+        }, 2000)
       } else {
         console.error('Error:', response.message)
+        showToast(response.message) // Show error message
       }
     } catch (error) {
       console.error('Error:', error) // Log any errors
+      showToast('An error occurred') // Show generic error message
     } finally {
       setIsLoading(false) // Stop loading
       setSubmitting(false) // Set submitting to false regardless of success or failure
     }
   }
-
   return (
     <Formik
       initialValues={{
