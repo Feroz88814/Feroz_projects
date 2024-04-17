@@ -35,7 +35,9 @@ const PersonalInfo = ({ data }: any) => {
   const validationSchema = Yup.object({
     firstname: Yup.string().required('Enter your first name'),
     lastname: Yup.string().required('Enter your last name'),
-    phone: Yup.string().required('Enter your phone'),
+    phone: Yup.string()
+      .matches(/^[0-9]+$/, 'Please enter only numeric characters')
+      .required('Enter your phone'),
     // roles: Yup.string().required('Enter your roles'),
     // company: Yup.string().required('Enter your company'),
     // yearsofexp: Yup.string().required('Enter the start date'),
@@ -101,7 +103,13 @@ const PersonalInfo = ({ data }: any) => {
       .catch((err) => showToast(err.message))
       .finally(() => setLoading(false))
   }
+  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    let inputValue = e.target.value;
 
+    inputValue = inputValue.replace(/\D/g, '');
+
+    e.target.value = inputValue;
+  };
   const deleteCompany = (id: string) => {
     setLoading(true)
     deletePrevCompany(id)
@@ -189,6 +197,7 @@ const PersonalInfo = ({ data }: any) => {
                     id="phone"
                     autocomplete="off"
                     placeholder=" "
+                    onKeyDown={handlePhoneChange} 
                   />
                   <label htmlFor="floatingInput" className="form-label fs-20">
                     Phone Number
@@ -358,9 +367,8 @@ const PersonalInfo = ({ data }: any) => {
                     <Accordion
                       // defaultActiveKey={index + 'key'}
                       key={index}
-                      className={`${styles.previous} ${
-                        index > 0 ? 'mt-3' : ''
-                      }`}
+                      className={`${styles.previous} ${index > 0 ? 'mt-3' : ''
+                        }`}
                     >
                       <Accordion.Item eventKey={index + 'key'}>
                         <Accordion.Header>{item.company_name}</Accordion.Header>

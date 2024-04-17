@@ -50,6 +50,13 @@ const PersonalInfo = ({ data, predata }: any) => {
       }
     })
   }
+  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    let inputValue = e.target.value;
+
+    inputValue = inputValue.replace(/\D/g, '');
+
+    e.target.value = inputValue;
+  };
 
   return (
     <div>
@@ -125,8 +132,9 @@ const PersonalInfo = ({ data, predata }: any) => {
                     className="form-control act-border-gray fs-20"
                     name="phone"
                     id="phone"
-                    autocomplete="off"
+                    autoComplete="off"
                     placeholder=" "
+                    onKeyDown={handlePhoneChange}
                   />
                   <label htmlFor="floatingInput" className="form-label fs-20">
                     Phone Number
