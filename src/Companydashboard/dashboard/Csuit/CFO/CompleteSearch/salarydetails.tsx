@@ -5,16 +5,20 @@ import styles from '../../../dashboard.module.scss'
 import { showToast } from '../../../../../Components/Common/Methods'
 interface SalaryPageProps {
   handleNextStep: () => void
+  shortlistedId: string | null // Ensure shortlistedId is defined in the prop types
 }
 
-const SalaryPage: React.FC<SalaryPageProps> = ({ handleNextStep }) => {
+const SalaryPage: React.FC<SalaryPageProps> = ({
+  handleNextStep,
+  shortlistedId,
+}) => {
   const [isLoading, setIsLoading] = useState(false)
 
   const handleSubmit = async (values: any, { setSubmitting }: any) => {
     try {
       setIsLoading(true) // Start loading
 
-      values.shortlisted_id = '661f5cf6eeffd876098fcd3f'
+      values.shortlisted_id = shortlistedId
       const response = await usersalaryDetails(values)
       console.log('API Response:', response.data)
 
@@ -35,6 +39,7 @@ const SalaryPage: React.FC<SalaryPageProps> = ({ handleNextStep }) => {
       setSubmitting(false) // Set submitting to false regardless of success or failure
     }
   }
+
   return (
     <Formik
       initialValues={{

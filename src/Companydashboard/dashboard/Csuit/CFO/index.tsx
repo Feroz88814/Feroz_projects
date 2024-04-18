@@ -14,7 +14,7 @@ import { useRouter } from 'next/router'
 import Modal from './Preferences/ModalContent'
 import FilterModal from '../CFO/FilterModal'
 const Dashboard = ({ userData }: any) => {
-  console.log(userData, "mmm")
+  console.log(userData, 'mmm')
   const [show, setShow] = useState(false)
   const handleShow = () => setShow(true)
   const handleClose = () => setShow(false)
@@ -63,6 +63,12 @@ const Dashboard = ({ userData }: any) => {
     console.log('Selected Radio Option:', selectedRadioOption)
     router.push('/companieslite/feedback')
   }
+
+  const handleCloseModal = () => {
+    setShowCloseSearchModal(false)
+    console.log('Modal closed')
+  }
+
   const handleRadioChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSelectedRadioOption(event.target.id)
   }
@@ -70,13 +76,15 @@ const Dashboard = ({ userData }: any) => {
     setIsFilterModalOpen(false)
   }
   const { croles } = router.query
- 
 
   return (
     <div>
       <DashboardLayout>
         <div className={`${styles['act-dashboard-list']} py-md-2`}>
-          <HeadingComponent title="Current Search" crole={(userData && userData.candidate_role)} />
+          <HeadingComponent
+            title="Current Search"
+            crole={userData && userData.candidate_role}
+          />
 
           <div
             className={
@@ -132,7 +140,8 @@ const Dashboard = ({ userData }: any) => {
           content={radioOptions}
           buttonText="Close Search"
           showCloseSearchButton={true}
-          onClose={handleCloseSearch}
+          onSubmit={handleCloseSearch}
+          onCancel={handleCloseModal}
           handleRadioChange={handleRadioChange}
         />
       )}

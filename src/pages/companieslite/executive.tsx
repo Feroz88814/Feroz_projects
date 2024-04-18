@@ -62,7 +62,7 @@ const Executive = () => {
   const handleRadioChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSelectedOption(event.target.value)
   }
-  
+
   const headingContent = (
     <>
       <p>Searching with Actualized is the modern way.</p>
@@ -153,7 +153,7 @@ const Executive = () => {
             headingContent={headingContent}
             content={specificContent}
             buttonText="Accept & Start Search"
-            onClose={() => setShowTermsModal(false)}
+            onSubmit={() => setShowTermsModal(false)}
             showCloseSearchButton={false}
             handleRadioChange={handleRadioChange}
           />

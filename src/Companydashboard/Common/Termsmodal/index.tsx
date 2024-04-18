@@ -7,8 +7,8 @@ import { Form } from 'react-bootstrap'
 interface TermsModalProps {
   show: boolean
   // eslint-disable-next-line no-unused-vars
-  onClose: (selectedRadioOption: string) => void
-
+  onSubmit: (selectedRadioOption: string) => void
+  onCancel?: () => void // Optional onCancel prop
   headingContent: any | string[]
   content: React.ReactNode | { id: number; label: string }[]
   buttonText: string
@@ -19,7 +19,8 @@ interface TermsModalProps {
 
 const TermsModal: React.FC<TermsModalProps> = ({
   show,
-  onClose,
+  onSubmit,
+  onCancel = () => {}, // Provide a default empty function
   headingContent,
   content,
   buttonText,
@@ -69,12 +70,12 @@ const TermsModal: React.FC<TermsModalProps> = ({
       return
     }
 
-    onClose(selectedRadioOption)
+    onSubmit(selectedRadioOption)
   }
   return (
     <Modal
       show={show}
-      onHide={() => onClose('')}
+      onHide={onCancel}
       centered
       size="lg"
       dialogClassName={`${styles['custom-modal']}`}
@@ -109,7 +110,7 @@ const TermsModal: React.FC<TermsModalProps> = ({
         {showCloseSearchButton && (
           <button
             className="act-btn act-border-pri-info px-5"
-            onClick={() => onClose('')}
+            onClick={() => onCancel()}
           >
             Cancel
           </button>
@@ -127,7 +128,7 @@ const TermsModal: React.FC<TermsModalProps> = ({
 
 TermsModal.propTypes = {
   show: PropTypes.bool.isRequired,
-  onClose: PropTypes.func.isRequired,
+  onSubmit: PropTypes.func.isRequired,
   headingContent: PropTypes.any.isRequired,
   content: PropTypes.node.isRequired,
   buttonText: PropTypes.string.isRequired,
