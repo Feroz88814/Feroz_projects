@@ -66,12 +66,19 @@ export default function MultiSelect({
   setSelectedvalues,
   selectedvalues,
   isClearable,
+  placeholder,
 }: any) {
   return (
     <Select
-      placeholder="Select Options"
+      placeholder={
+        placeholder ? (
+          <p className="txt-gray">{placeholder}</p>
+        ) : (
+          'Select Options'
+        )
+      }
       classNamePrefix="multi-select"
-      className={styles['multi-select-ui']}
+      className={`${styles['multi-select-ui']}`}
       value={selectedvalues}
       isMulti
       closeMenuOnSelect={false}

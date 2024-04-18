@@ -3,8 +3,9 @@ import DashboardLayout from '../../Companydashboard'
 import { useRouter } from 'next/router'
 import HeadingComponent from '../../Companydashboard/Common/Title'
 import styles from '../../Companydashboard/dashboard/dashboard.module.scss'
-import { Dropdown } from 'react-bootstrap'
+import { Dropdown, Form } from 'react-bootstrap'
 import BackIcon from '../../Components/Common/BackIcon'
+import Link from 'next/link'
 const data = [
   {
     startDate: 'Nov 01, 2023',
@@ -37,7 +38,18 @@ const RolesList = () => {
   const handlePrevStep = () => {
     router.push('/companieslite/roleslist')
   }
-
+  const [checkedYears, setCheckedYears] = React.useState<string[]>([])
+  console.log(checkedYears)
+  const handleCheckboxChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const { value, checked } = event.target
+    if (checked) {
+      setCheckedYears((prevCheckedYears) => [...prevCheckedYears, value])
+    } else {
+      setCheckedYears((prevCheckedYears) =>
+        prevCheckedYears.filter((year) => year !== value),
+      )
+    }
+  }
   return (
     <div>
       <DashboardLayout>
@@ -53,22 +65,49 @@ const RolesList = () => {
               <Dropdown.Toggle variant="" className={` border-black px-5 m-1`}>
                 All Time
               </Dropdown.Toggle>
-              <Dropdown.Menu>
-                <Dropdown.Item href="#">
-                  <input type="checkbox" /> 2024
-                </Dropdown.Item>
-                <Dropdown.Item href="#">
-                  <input type="checkbox" /> 2023
-                </Dropdown.Item>
-                <Dropdown.Item href="#">
-                  <input type="checkbox" /> 2022
-                </Dropdown.Item>
+              <Dropdown.Menu style={{ minWidth: '170px' }} className="p-3">
+                <Form className="fs-18">
+                  <Form.Check
+                    type="checkbox"
+                    label="2024"
+                    value="2024"
+                    // checked={selectedItems.includes('Option 1')}
+                    onChange={handleCheckboxChange}
+                  />
+                  <Form.Check
+                    type="checkbox"
+                    className="mt-3 "
+                    label="2023"
+                    value="2023"
+                    // checked={selectedItems.includes('Option 2')}
+                    onChange={handleCheckboxChange}
+                  />
+                  <Form.Check
+                    type="checkbox"
+                    className="mt-3"
+                    label="2022"
+                    value="2022"
+                    // checked={selectedItems.includes('Option 3')}
+                    onChange={handleCheckboxChange}
+                  />
+                  <Form.Check
+                    type="checkbox"
+                    className="mt-3"
+                    label="2021"
+                    value="2021"
+                    // checked={selectedItems.includes('Option 3')}
+                    onChange={handleCheckboxChange}
+                  />
+                </Form>
               </Dropdown.Menu>
             </Dropdown>
             <div>
-              <button type="submit" className="act-btn act-btn-primary fs-14">
+              <Link
+                href="/companieslite/executive?modal=true"
+                className="act-btn act-btn-primary fs-14"
+              >
                 Start New Search
-              </button>
+              </Link>
             </div>
           </div>
         </div>

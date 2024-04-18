@@ -179,24 +179,47 @@ const Executive = () => {
                   <button
                     type="submit"
                     disabled={
-                      currentStep == 1
-                        ? formData[currentStep] == ''
-                        : currentStep == 2
-                          ? formData[currentStep] == '' ||
-                            Object.values(formData[currentStep]).length != 5 ||
+                      currentStep === 1
+                        ? formData[currentStep] === ''
+                        : currentStep === 2
+                          ? formData[currentStep] === '' ||
+                            Object.values(formData[currentStep]).length !== 5 ||
                             !Object.values(formData[currentStep]).every(
-                              (x: any) => x != '' || x.length != 0,
+                              (x) => x !== '' || x.length !== 0,
                             )
-                          : currentStep == 3
-                            ? formData[currentStep] == '' ||
-                              Object.values(formData[currentStep]).length !=
+                          : currentStep === 3
+                            ? formData[currentStep] === '' ||
+                              Object.values(formData[currentStep]).length !==
                                 6 ||
                               !Object.values(formData[currentStep]).every(
-                                (x: any) => x != '' || x.length != 0,
+                                (x) => x !== '' || x.length !== 0,
                               )
                             : false
                     }
-                    className={`${styles.act_stepNext} act-btn act-btn-primary fs-16 mt-0`}
+                    className={`${styles.act_stepNext} ${
+                      currentStep === 1
+                        ? formData[currentStep] === ''
+                          ? `${styles['act-disabled-btn']}`
+                          : `${styles['act-primary-btn']} act-btn-primary`
+                        : currentStep === 2
+                          ? formData[currentStep] === '' ||
+                            Object.values(formData[currentStep]).length !== 5 ||
+                            !Object.values(formData[currentStep]).every(
+                              (x) => x !== '' || x.length !== 0,
+                            )
+                            ? `${styles['act-disabled-btn']}`
+                            : `${styles['act-primary-btn']} act-btn-primary`
+                          : currentStep === 3
+                            ? formData[currentStep] === '' ||
+                              Object.values(formData[currentStep]).length !==
+                                6 ||
+                              !Object.values(formData[currentStep]).every(
+                                (x) => x !== '' || x.length !== 0,
+                              )
+                              ? `${styles['act-disabled-btn']}`
+                              : `${styles['act-primary-btn']} act-btn-primary`
+                            : ''
+                    }  fs-16 mt-0 p-3 fw-medium`}
                     onClick={handleNextStep}
                   >
                     Save & Next
@@ -219,11 +242,3 @@ const Executive = () => {
 }
 
 export default Executive
-
-// currentStep === 2 || currentStep === 3
-//   ? formData[currentStep] == '' ||
-//     Object.values(formData[currentStep]).length != 5 ||
-//     !Object.values(formData[currentStep]).every(
-//       (x: any) => x != '' || x.length != 0,
-//     )
-//   : formData[currentStep] == ''

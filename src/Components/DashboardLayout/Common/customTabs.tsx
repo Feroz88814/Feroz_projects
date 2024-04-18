@@ -40,7 +40,7 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
   return (
     <>
       {layout === 'navLink' ? (
-        <Nav className="myaccount_tabs act-nav-tablines">
+        <Nav className="myaccount_tabs act-nav-tablines p-0">
           {tabsData.map((tab, index) => (
             <Nav.Item key={index}>
               <Nav.Link eventKey={index} onClick={() => handleTabSelect(index)}>
