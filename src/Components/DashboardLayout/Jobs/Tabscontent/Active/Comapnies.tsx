@@ -9,12 +9,14 @@ import {
 // import CustomModal from '../../../../Common/modal'
 // import Accepted from '../../modalPopups/Accepted'
 import CateogrieSteps from '../../cateogrieSteps'
+// import { useRouter } from 'next/router'
 
 interface CompaniesProps {
   data?: any
 }
 
 const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
+  // const [modalIsOpen, setModalIsOpen]=React.useState(false)
   const handleConnectionAction = async (action: string) => {
     try {
       const response = await acceptConnectionRequest({
@@ -34,12 +36,33 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
         offer_status: action,
       })
       console.log('Response:', response.data)
+      // const router =useRouter()
+      // const handleSureClick = () => {
+      //   if (modalContent === 'Accept') {
+      //     router.push(`/${<Feedback />}`)
+        
+      //   } else if (modalContent === 'Decline') {
+         
+      //   }
+    
+      //   closeModal()
+      // }
       window.location.reload()
     } catch (error) {
       console.error('Error:', error)
       // Handle error
     }
   }
+ 
+
+  // const handleLaterClick = () => {
+  //   closeModal() // Close the modal
+  // }
+  // const toggleModal = (content: 'Accept' | 'Decline') => {
+  //   if (data && data[0]?.offer_status === "Offer Accepted" || data && data[0]?.offer_status === "Declined") return;  // it will help preventing rolling back to old state
+  //   setModalContent(content)
+  //   setModalIsOpen(true)
+  // }
   const isRequestSent = data && data[0]?.shortlisted_status === 'Request Sent'
   const isRequestDeclined =
     data && data[0]?.shortlisted_status === 'Request Declined'
@@ -82,30 +105,13 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
   //   }
   // }
 
-  // const toggleModal = (content: 'Accept' | 'Decline') => {
-  //   if (status === "Offer Accepted" || status === "Declined") return;  // it will help preventing rolling back to old state
-  //   setModalContent(content)
-  //   setModalIsOpen(true)
-  // }
+ 
 
   // const closeModal = () => {
   //   setModalIsOpen(false)
   // }
 
-  // const handleSureClick = () => {
-  //   if (modalContent === 'Accept') {
-  //     // router.push(`/${<Feedback />}`)
-  //     setStatus('Offer Accepted')
-  //   } else if (modalContent === 'Decline') {
-  //     setStatus('Declined')
-  //   }
 
-  //   closeModal()
-  // }
-
-  // const handleLaterClick = () => {
-  //   closeModal() // Close the modal
-  // }
 
   // const incrementClick = () => {
   //   setCurrentStep(currentStep + 1)

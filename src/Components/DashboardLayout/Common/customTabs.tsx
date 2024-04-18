@@ -40,7 +40,7 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
   return (
     <>
       {layout === 'navLink' ? (
-        <Nav className="myaccount_tabs act-nav-tablines p-0">
+        <Nav className="myaccount_tabs act-nav-tabli">
           {tabsData.map((tab, index) => (
             <Nav.Item key={index}>
               <Nav.Link eventKey={index} onClick={() => handleTabSelect(index)}>
@@ -71,7 +71,7 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
                 <button
                   className={`act-btn act-border-gray py-2 ${styles['act-btntab-item']}`}
                   onClick={() => onTabSelect(index)}
-                  disabled={tab.title === 'History' ? true : false}
+                  // disabled={tab.title === 'History' ? true : false}
                 >
                   {isDesktop && <span>{tab.title}</span>}
 
