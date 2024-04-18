@@ -341,9 +341,9 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
           className={`${styles.act_onboardContent} position-relative
        ${
          isIndustryGroup
-           ? `${styles.act_onboardContent__changes}`
-           : `${styles.act_onboardContent__steps}`
-       } `}
+           ? styles.act_onboardContent__changes
+           : styles.act_onboardContent__steps
+       } ${currentStep === 30 ? 'd-flex justify-content-around' : ''}`}
         >
           {currentStep !== 31 && currentStep !== 30 && (
             <>
@@ -830,11 +830,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                   className={`${styles['act-btnskip']} act-btn act-border act-border-pri-info`}
                   onClick={handleSkipStep}
                 >
-                  Skip{' '}
-                  <span className="d-none d-md-block">
-                    {' '}
-                    if it does not apply{' '}
-                  </span>
+                  Skip if it does not apply{' '}
                 </button>
               )}
             </div>

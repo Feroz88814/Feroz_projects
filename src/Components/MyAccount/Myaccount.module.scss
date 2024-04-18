@@ -78,15 +78,16 @@
 }
 .member_notes {
   background-color: #dee3fb80;
-  border: 1px solid #336cdc;
+  // border: 1px solid #336cdc;
   border-left: 4px solid #336cdc !important;
+  border-radius: 12px;
 }
 .checkboxswitch {
   font-size: 1.5rem;
   margin-top: -4px;
   box-shadow: none !important;
   background-color: transparent;
-  
+
   &:checked {
     border-color: #112c61 !important;
     background-color: #112c61 !important;
@@ -159,12 +160,12 @@
     }
   }
 }
-.invoicedetails{
+.invoicedetails {
   overflow-x: auto;
   scrollbar-width: thin;
   scrollbar-color: #2968e4 rgb(225, 221, 221);
 
-  table{
+  table {
     min-width: 700px;
   }
 }

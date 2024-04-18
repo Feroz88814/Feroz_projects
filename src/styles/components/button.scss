@@ -1,99 +1,99 @@
 .act-btn {
-    border-radius: var(--bs-brrd-12);
-    padding: rem(14px) rem(20px);
-    font-size: rem(16px);
-    line-height: 136%;
-    font-weight: var(--fw-600);
-    display: inline-block;
-    color: var(--global);
-    cursor: pointer;
-    border: none;
-    // text-transform: capitalize;
-    background-color: var(--white);
-    text-decoration: none;
-    text-align: center;
-    @include respond(medium) {
-        font-size: rem(18px);
-        padding: rem(16px) rem(20px);
-    }
+  border-radius: var(--bs-brrd-12);
+  padding: rem(14px) rem(20px);
+  font-size: rem(16px);
+  line-height: 136%;
+  font-weight: var(--fw-600);
+  display: inline-block;
+  color: var(--global);
+  cursor: pointer;
+  border: none;
+  // text-transform: capitalize;
+  background-color: var(--white);
+  text-decoration: none;
+  text-align: center;
+  @include respond(medium) {
+    font-size: rem(18px);
+    padding: rem(16px) rem(20px);
+  }
 
-    &-auto {
-        width: auto !important;
-        max-width: max-content;
-        padding: rem(16px) rem(20px) !important; 
-        @include respond(mobile) {
-            padding-block: rem(14px) !important;
-        }
+  &-auto {
+    width: auto !important;
+    max-width: max-content;
+    padding: rem(16px) rem(20px) !important;
+    @include respond(mobile) {
+      padding-block: rem(14px) !important;
     }
+  }
 
-    &--lg {
-        width: rem(234px);
-        max-width: 100%;
-    }
+  &--lg {
+    width: rem(234px);
+    max-width: 100%;
+  }
 
-    &--sm {
-        width: rem(144px);
-        max-width: 100%;
-    }
-    // text
-    &--txt-wh {
-        color: var(--white) !important;
-    }
+  &--sm {
+    width: rem(144px);
+    max-width: 100%;
+  }
+  // text
+  &--txt-wh {
+    color: var(--white) !important;
+  }
 
-    // Backgrounds
+  // Backgrounds
 
-    &-default {
-        background: var(--white);
-        color: var(--primary-blue-600);
-    }
-    &-grey {
-        background: var(--grey-200);
-    }
-    &-primary {
-        background: var(--bg-primary-600);
-        color: var(--white);
-    }
-    &-blue {
-        background: var(--primary-blue-400);
-        color: var(--white);
-    }
-    &:disabled {
-        background: transparent !important;
-        color: var(--primary-blue-700) !important;
-        border: 1px solid var(--primary-blue-700) !important;
-        opacity: .5 !important;
-    }
+  &-default {
+    background: var(--white);
+    color: var(--primary-blue-600);
+  }
+  &-grey {
+    background: var(--grey-200);
+  }
+  &-primary {
+    background: var(--bg-primary-600);
+    color: var(--white);
+  }
+  &-blue {
+    background: var(--primary-blue-400);
+    color: var(--white);
+  }
+  &:disabled {
+    background: transparent !important;
+    color: var(--primary-blue-700) !important;
+    border: 1px solid var(--primary-blue-700) !important;
+    opacity: 0.5 !important;
+  }
 }
 
 .act-btn-wauto {
-    @include respond(mobile) {
-        width: auto !important;
-    }
+  @include respond(mobile) {
+    width: auto !important;
+  }
 }
 
 .act_mobileban {
-    .act-btn-auto{
-        max-width: 100% !important;
-    }
+  .act-btn-auto {
+    max-width: 100% !important;
+  }
 }
 
 // Links
 
 .act-link {
-    text-decoration: none;
-    @extend .fs-18;
-    font-weight: var(--fw-600);
-    text-transform: capitalize;
-    &--pri {
-        color: var(--bg-primary-600);
-    }
-    &--info {
-        color: var(--primary-blue-400)
-    }
+  text-decoration: none;
+  @extend .fs-18;
+  font-weight: var(--fw-600);
+  text-transform: capitalize;
+  &--pri {
+    color: var(--bg-primary-600);
+  }
+  &--info {
+    color: var(--primary-blue-400);
+  }
 }
 
 .act-fitcnt {
-    @include respond(small) {
-        width: fit-content;
-    }
+  @include respond(small) {
+    width: fit-content;
+  }
 }
