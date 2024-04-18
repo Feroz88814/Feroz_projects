@@ -26,7 +26,7 @@ const MyAccountExecutive: React.FC<DashboardLayoutProps> = () => {
   const industry = data[1]?.onboardingOption[0]?.onboading_dropdown?.map(
     (el: any) => ({ value: el.items, label: el.items }),
   )
-  
+
   const myaccount = {
     personalInfo: {
       firstname: users?.first_name,
@@ -62,7 +62,7 @@ const MyAccountExecutive: React.FC<DashboardLayoutProps> = () => {
   const Tab1Content = () => <PersonalInfo data={myaccount} />
   const Tab2Content = () => <SecurityInfo data={myaccount} />
   const Tab3Content = () => <MemberShip data={myaccount} />
-  const Tab4Content = () => <CommunicationsPref data={myaccount} />
+  const Tab4Content = () => <CommunicationsPref />
 
   const tabComponents = [Tab1Content, Tab2Content, Tab3Content, Tab4Content]
   const [activeTab, setActiveTab] = useState(0)

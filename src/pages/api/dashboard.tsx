@@ -212,3 +212,16 @@ export const changeCurrentDetails = async (formData: any) => {
     return err.response
   }
 }
+
+export const setDashCommunicationPref = async (params: any) => {
+  try {
+    const response = await api.post(
+      base_url_app + '/token/communication-prefernce',
+      params,
+      getAuthToken(),
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}

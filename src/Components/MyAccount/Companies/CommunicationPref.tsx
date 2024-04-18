@@ -3,13 +3,14 @@ import { Card } from 'react-bootstrap'
 import styles from '../Myaccount.module.scss'
 import { setCommunicationPref } from '../../../pages/api/companiesLite'
 import { showToast } from '../../Common/Methods'
+import { getUserdetails } from '../../../pages/api/companiesOnboarding'
 
 const CommunicationsPref = () => {
   const [preferStatus, setpreferStatus] = React.useState({
-    accountSecurity: false,
-    privacyData: false,
-    productUpdate: false,
-    promotionalUpdate: false,
+    account_security: false,
+    privacy_data: false,
+    product_updates: false,
+    promotional_updates: false,
   })
   const onChange = (e: React.ChangeEvent<HTMLInputElement>, key: string) => {
     setpreferStatus({ ...preferStatus, [key]: e.target.checked })
@@ -23,6 +24,13 @@ const CommunicationsPref = () => {
       })
       .catch((err) => showToast(err.message))
   }
+
+ 
+  React.useEffect(() => {
+    getUserdetails()
+      .then((res) => setpreferStatus(res.data.data[0]))
+      .catch((err) => showToast(err.message))
+  }, [])
 
   return (
     <div className="communicationPref">
@@ -42,8 +50,8 @@ const CommunicationsPref = () => {
               >
                 <input
                   className={`${styles.checkboxswitch} form-check-input`}
-                  onChange={(e) => onChange(e, 'accountSecurity')}
-                  checked={preferStatus.accountSecurity}
+                  onChange={(e) => onChange(e, 'account_security')}
+                  checked={preferStatus.account_security}
                   type="checkbox"
                 />
               </div>
@@ -68,8 +76,8 @@ const CommunicationsPref = () => {
                 <input
                   className={`${styles.checkboxswitch} form-check-input`}
                   type="checkbox"
-                  checked={preferStatus.productUpdate}
-                  onChange={(e) => onChange(e, 'productUpdate')}
+                  checked={preferStatus.product_updates}
+                  onChange={(e) => onChange(e, 'product_updates')}
                 />
               </div>
             </div>
@@ -87,8 +95,8 @@ const CommunicationsPref = () => {
                 <input
                   className={`${styles.checkboxswitch} form-check-input`}
                   type="checkbox"
-                  checked={preferStatus.promotionalUpdate}
-                  onChange={(e) => onChange(e, 'promotionalUpdate')}
+                  checked={preferStatus.promotional_updates}
+                  onChange={(e) => onChange(e, 'promotional_updates')}
                 />
               </div>
             </div>
@@ -112,8 +120,8 @@ const CommunicationsPref = () => {
                 <input
                   className={`${styles.checkboxswitch} form-check-input`}
                   type="checkbox"
-                  checked={preferStatus.privacyData}
-                  onChange={(e) => onChange(e, 'privacyData')}
+                  checked={preferStatus.privacy_data}
+                  onChange={(e) => onChange(e, 'privacy_data')}
                 />
               </div>
             </div>

@@ -90,7 +90,7 @@ export const updateCompany = async (params: any) => {
 export const getUserdetails = async () => {
   const token = localStorage.getItem('actu_token')
   try {
-    const response: any = await axios.get(
+    const response: any = await api.get(
       base_url_app + '/company/get-user-details',
       {
         headers: { Authorization: `Bearer ${token}` },
