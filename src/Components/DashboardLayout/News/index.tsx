@@ -5,55 +5,20 @@ import styles from './News.module.scss'
 import ActualizedBlogs from './actualizedBlogs'
 import IntroPanel from './introPanel'
 import RecentNews from './recentNews'
-import tickIcon from '../../../../public/images/svg/dashboard/news/tick.svg'
-import oppturnityIcon from '../../../../public/images/svg/dashboard/news/oppturnity.svg'
+// import tickIcon from '../../../../public/images/svg/dashboard/news/tick.svg'
+// import oppturnityIcon from '../../../../public/images/svg/dashboard/news/oppturnity.svg'
 import { news } from '../../../pages/api/cms-api'
-import { useWindowSize } from '../../../Components/Common/Methods'
+import { showToast, useWindowSize } from '../../../Components/Common/Methods'
+import { getExecNews } from '../../../pages/api/dashboard'
 const News = () => {
-  const apiUrl = '/api/introPanel'
-
-  const cardData = [
-    {
-      heading: 'To do',
-      description:
-        'Update your opportunity preferences so we can send relevant recommendations',
-      link: '/learn-more-1',
-      linktext: 'Open Preferences',
-      icon: tickIcon,
-    },
-    {
-      heading: 'To do',
-      description: 'Update your notification preferences',
-      link: '/learn-more-2',
-      linktext: 'Open Preferences',
-      icon: tickIcon,
-    },
-    {
-      heading: 'New opportunity',
-      description: 'Your profile was sent to 1 company this week',
-      link: '/learn-more-3',
-      linktext: 'View outreach details',
-      icon: oppturnityIcon,
-    },
-  ]
-
-  const [introPanelData, setIntroPanelData] = useState({
-    date: 'Monday, 24th December ',
-    greeting: 'Good evening, Alex!',
-  })
+  const [cardData, setCardData] = useState<any[]>([])
   const [blogsData, setBlogsData] = useState<any>()
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const data = await fetch(apiUrl).then((res) => res.json())
-        setIntroPanelData(data)
-      } catch (error) {
-        console.error('Error fetching data:', error)
-      }
-    }
-    fetchData()
-  }, [apiUrl])
+  React.useEffect(() => {
+    getExecNews()
+      .then((res) => setCardData(res.data.data))
+      .catch((err) => showToast(err.message))
+  }, [])
 
   useEffect(() => {
     const fetchNews = async () => {
@@ -72,7 +37,7 @@ const News = () => {
           <Row className={isDesktop ? 'pt-4' : 'pt-4 gap-3'}>
             <Col md={7} xl={8}>
               <div className={styles['act-blockgrid']}>
-                <IntroPanel apiUrl={apiUrl} mockData={introPanelData} />
+                <IntroPanel />
                 <RecentNews cardData={cardData} />
               </div>
             </Col>

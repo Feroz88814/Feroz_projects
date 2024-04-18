@@ -225,3 +225,15 @@ export const setDashCommunicationPref = async (params: any) => {
     return err.response
   }
 }
+
+export const getExecNews = async () => {
+  try {
+    const response = await api(
+      base_url_app + '/my-search/excutive-fetch-notification',
+      getAuthToken(),
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}

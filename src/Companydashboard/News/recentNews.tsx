@@ -2,43 +2,48 @@ import Link from 'next/link'
 import React from 'react'
 import Image from 'next/image'
 import styles from './News.module.scss'
+import tickIcon from '../../../public/images/svg/dashboard/news/tick.svg'
+import decline from '../../../public/images/svg/dashboard/news/decline.svg'
+import { getNews } from '../../pages/api/companiesLite'
+import { showToast } from '../../Components/Common/Methods'
 
-interface NewsCardProps {
-  cardData: {
-    heading: string
-    description: string
-    link: string
-    linktext?: string
-    icon: any
-  }[]
-}
+const RecentNews = () => {
+  const [cardData, setCardData] = React.useState<any[]>([])
+  React.useEffect(() => {
+    getNews()
+      .then((res) => setCardData(res.data.data))
+      .catch((err) => showToast(err.message))
+  }, [])
 
-const RecentNews: React.FC<NewsCardProps> = ({ cardData }) => {
   return (
     <div
       className={`act-panel act-panel--shadow ${styles['act-panelcard-group']}`}
     >
       <h4 className="txt-blue-50 fs-20 mb-3 pb-md-1">Recent News</h4>
-      {cardData.map((card, index) => (
-        <React.Fragment key={index}>
+      {cardData.map((card) => (
+        <React.Fragment key={card._id}>
           <div className={styles['act-panel-card']}>
             <div className={styles['act-media']}>
               <div className={`${styles['act-icon-sqr']} act-flexVr`}>
-                <Image height={20} width={20} src={card.icon} alt="icon" />
+                <Image
+                  height={20}
+                  width={20}
+                  src={card.read_status ? tickIcon : decline}
+                  alt="icon"
+                />
               </div>
               <div className={styles['act-media__content']}>
-                <h4 className="mb-1 fs-20">{card.heading}</h4>
+                <h4 className="mb-1 fs-20">{card.notification_status}</h4>
                 <p className={styles['act-panel-card__des']}>
-                  {card.description}
+                  {card.notification_desc}
                 </p>
               </div>
             </div>
             <Link
               className="act-link act-link--pri text-center text-decoration-underline ms-5 ps-4 ms-lg-0 ps-lg-0"
-              href={'#'} //card.link removed temporarely
-              style={{ cursor: 'not-allowed' }}
+              href={`/${card.link}`} 
             >
-              {card.linktext}
+              View Profile
             </Link>
           </div>
           <hr className={`m-0 ${styles['act-panel-hr']}`} />

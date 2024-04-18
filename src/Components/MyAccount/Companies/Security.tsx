@@ -72,12 +72,12 @@ const SecurityInfo = ({ data, predata }: any) => {
             <div className="form-floating form-group col-md-5 ">
               <div className="static-text">Email Id</div>
               <p className="fs-18 fw-semibold">
-                {data?.email || 'christie.rose@gmail.com'}
+                {data?.email }
               </p>
             </div>
             <div className="form-floating form-group col-md-5">
               <div className="static-text">Phone Number</div>
-              <p className="fs-18 fw-semibold">{data?.phone || '9899898989'}</p>
+              <p className="fs-18 fw-semibold">{data?.phone}</p>
             </div>
           </div>
         </Card.Body>
