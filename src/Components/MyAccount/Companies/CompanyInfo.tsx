@@ -150,6 +150,9 @@ const CompanyInfo = ({ companydata }: any) => {
                       // />
                     )}
                   />
+                  {/* <label htmlFor="floatingInput" className="form-label fs-20">
+                    Location
+                  </label> */}
                   <ErrorMessage
                     className="error"
                     name="location"
