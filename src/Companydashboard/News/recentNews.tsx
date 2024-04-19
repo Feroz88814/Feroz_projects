@@ -4,23 +4,15 @@ import Image from 'next/image'
 import styles from './News.module.scss'
 import tickIcon from '../../../public/images/svg/dashboard/news/tick.svg'
 import decline from '../../../public/images/svg/dashboard/news/decline.svg'
-import { getNews } from '../../pages/api/companiesLite'
-import { showToast } from '../../Components/Common/Methods'
 
-const RecentNews = () => {
-  const [cardData, setCardData] = React.useState<any[]>([])
-  React.useEffect(() => {
-    getNews()
-      .then((res) => setCardData(res.data.data))
-      .catch((err) => showToast(err.message))
-  }, [])
+const RecentNews = ({cardData}:any) => {
 
   return (
     <div
       className={`act-panel act-panel--shadow ${styles['act-panelcard-group']}`}
     >
       <h4 className="txt-blue-50 fs-20 mb-3 pb-md-1">Recent News</h4>
-      {cardData.map((card) => (
+      {cardData.map((card:any) => (
         <React.Fragment key={card._id}>
           <div className={styles['act-panel-card']}>
             <div className={styles['act-media']}>

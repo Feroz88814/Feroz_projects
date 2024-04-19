@@ -198,6 +198,7 @@
 .act-dropdown-content {
   color: rgba(17, 44, 97, 1);
   width: 200px;
+  border-radius: 12px;
 }
 
 .view-search-item {
@@ -267,7 +268,6 @@
         background: #cdf7c3;
         padding: 8px !important;
         color: #007d00;
-        max-width: 118px;
         width: 100%;
         text-align: center;
       }
@@ -277,7 +277,6 @@
         color: var(--form-error);
         border-radius: 24px;
         padding: 8px !important;
-        max-width: 118px;
         width: 100%;
         text-align: center;
       }

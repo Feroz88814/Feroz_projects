@@ -151,3 +151,10 @@ export const getRolesAverageValues = (param: any) => {
       return 4.6
   }
 }
+
+export const formatDate = (date: string) => {
+  const formattedDate = new Date(date)
+  // Format the date using toLocaleDateString() method
+  const options: any = { year: 'numeric', month: 'long', day: 'numeric' }
+  return formattedDate.toLocaleDateString('en-US', options)
+}
