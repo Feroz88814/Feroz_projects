@@ -119,6 +119,7 @@ export const updateMycompany = async (data: any) => {
   }
 }
 
+
 export const getProfileData = async () => {
   try {
     const response = await api.get(

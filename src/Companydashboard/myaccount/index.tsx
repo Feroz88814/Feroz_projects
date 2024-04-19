@@ -90,7 +90,9 @@ const MyAccountExecutive: React.FC<DashboardLayoutProps> = () => {
   const Tab2Content = () => <SecurityInfo data={myaccount} />
   const Tab3Content = () => <CompanyInfo data={myaccount} />
   const Tab4Content = () => <MemberShip data={myaccount} />
-  const Tab5Content = () => <CommunicationsPref />
+  const Tab5Content = () => (
+    <CommunicationsPref  />
+  )
 
   const tabComponents = [
     Tab1Content,
