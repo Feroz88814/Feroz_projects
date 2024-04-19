@@ -3,10 +3,17 @@ import { Row, Col, Container } from 'react-bootstrap'
 import styles from './News.module.scss'
 import IntroPanel from './introPanel'
 import RecentNews from './recentNews'
-import { useRemoveBodyBorder } from '../../Components/Common/Methods'
+import { showToast, useRemoveBodyBorder } from '../../Components/Common/Methods'
+import { getNews } from '../../pages/api/companiesLite'
 
 const News = () => {
   useRemoveBodyBorder()
+  const [cardData, setCardData] = React.useState<any[]>([])
+  React.useEffect(() => {
+    getNews()
+      .then((res) => setCardData(res.data.data))
+      .catch((err) => showToast(err.message))
+  }, [])
 
   return (
     <div className={styles['act-news-container']}>
@@ -15,7 +22,7 @@ const News = () => {
           <Col md={12} xl={12}>
             <div className={styles['act-blockgrid']}>
               <IntroPanel />
-              <RecentNews />
+              <RecentNews cardData={cardData} />
             </div>
           </Col>
         </Row>

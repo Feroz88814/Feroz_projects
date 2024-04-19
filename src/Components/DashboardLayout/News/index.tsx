@@ -1,15 +1,14 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import DashboardLayout from '../DashboardLayout'
 import { Row, Col, Container } from 'react-bootstrap'
 import styles from './News.module.scss'
 import ActualizedBlogs from './actualizedBlogs'
 import IntroPanel from './introPanel'
-import RecentNews from './recentNews'
-// import tickIcon from '../../../../public/images/svg/dashboard/news/tick.svg'
-// import oppturnityIcon from '../../../../public/images/svg/dashboard/news/oppturnity.svg'
 import { news } from '../../../pages/api/cms-api'
 import { showToast, useWindowSize } from '../../../Components/Common/Methods'
 import { getExecNews } from '../../../pages/api/dashboard'
+import RecentNews from '../../../Companydashboard/News/recentNews'
+
 const News = () => {
   const [cardData, setCardData] = useState<any[]>([])
   const [blogsData, setBlogsData] = useState<any>()
@@ -18,9 +17,6 @@ const News = () => {
     getExecNews()
       .then((res) => setCardData(res.data.data))
       .catch((err) => showToast(err.message))
-  }, [])
-
-  useEffect(() => {
     const fetchNews = async () => {
       const newsData = await news()
       setBlogsData(newsData)
@@ -28,8 +24,8 @@ const News = () => {
     fetchNews()
   }, [])
   const { width } = useWindowSize()
-  const desktopWidthThreshold = 768
-  const isDesktop = width >= desktopWidthThreshold
+  const isDesktop = width >= 768
+  
   return (
     <DashboardLayout>
       <div className={styles['act-news-container']}>
