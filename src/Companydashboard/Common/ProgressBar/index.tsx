@@ -53,7 +53,7 @@ const ProgressBar: React.FC<ProgressBarProps> = ({
               index === 1 && textAlign ? styles.centerLabel : ''
             } ${currentStep >= index + 1 ? styles.activeLabel : ''}`}
           >
-            <p
+            <p className='fs-16'
               style={{
                 color:
                   (index === 0 && currentStep >= 1) ||

@@ -25,6 +25,7 @@
 
 .act_backBtn {
   margin-right: 10px;
+  cursor: pointer;
 }
 
 .act-dashboard-content {
@@ -77,6 +78,8 @@
 
   @media (max-width: 768px) {
     margin-bottom: 20px; // Add spacing between boxes on smaller screens
+    border-radius: 0;
+    border-width: 0 !important;
   }
 }
 
@@ -97,7 +100,11 @@
 // Add a media query for responsiveness
 @media only screen and (max-width: 767px) {
   .act_radiogroup {
+    gap: 10px;
     flex-direction: column; // Stack buttons vertically on small screens
+    label {
+      width: fit-content;
+    }
   }
 
   .act_selectionlabel {
@@ -109,8 +116,6 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 75vh;
-  /* Ensure the container takes the full height of the squareBox */
 }
 
 .act_stepsBtn {
@@ -180,7 +185,7 @@
 }
 
 .custom-list {
-  width: 645px;
+  max-width: 645px;
 }
 
 .footer-content {
@@ -226,7 +231,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0px 24px 0px 40px
+  padding: 0px 24px 0px 40px;
 }
 
 .act_radio_group {
@@ -329,6 +334,9 @@
     rgba(41, 104, 228, 0.4) 0.17%,
     rgba(215, 74, 254, 0.4) 100.17%
   );
+  @include respond(mobile) {
+    padding: 30px 10px;
+  }
 }
 
 .__role_title {
@@ -348,4 +356,12 @@
 .act-primary-btn {
   border-radius: 12px;
   border: none;
+}
+.map {
+  width: 550px;
+  height: 400px;
+  @include respond(mobile) {
+    width: 320px;
+    height: 300px;
+  }
 }

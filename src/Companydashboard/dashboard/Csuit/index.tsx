@@ -105,7 +105,7 @@ const Executive = () => {
       }
     }
   }
-  console.log(userData, 'userDatauserData')
+
   const stepLabels = ['Role', 'Target Companies', 'Role Information']
   const handlePrevStep = () => {
     if (currentStep > 1) {
@@ -116,15 +116,13 @@ const Executive = () => {
     }
   }
 
-  const handleViewSearch = () => {
-    router.push(`/companieslite/currentsearch`)
-  }
+  const handleViewSearch = () => router.push(`/companieslite/currentsearch`)
+  
   const { data } = Datafetch('c-level-leader')
 
-  const handleFormData = (val: any) => {
-    console.log(val)
+  const handleFormData = (val: any) => 
     setFormData({ ...formData, [currentStep]: val })
-  }
+  
   const [filterData, setFilterData] = useState<any>([])
   const handleFilterChange = (filteredData: any) => {
     setFilterData(filteredData)
@@ -134,6 +132,7 @@ const Executive = () => {
     searchFilter?.toatalCount > 0
       ? searchFilter?.toatalCount + ' ' + getTitle?.[1] + 's'
       : ''
+
   return (
     <div>
       <DashboardLayout>
@@ -189,7 +188,7 @@ const Executive = () => {
           />
         )}
         {currentStep !== 4 && (
-          <div className={` d-flex justify-content-around gap-3 p-4`}>
+          <div className='row p-4'>
             <Col xs={12} md={5}>
               <div className={`${styles['squareBox']} border h-100`}>
                 <ProgressBar
@@ -280,13 +279,13 @@ const Executive = () => {
                 </div>
               </div>
             </Col>
-            <Col xs={12} md={7} className="mt-3 mt-md-0">
-              <div className={`${styles['squareBox']} w-100 border`}>
+            <Col xs={12} md={7}>
+              <div className={`${styles['squareBox']} border`}>
                 <h5 className="d-flex text-primary justify-content-end p-3">
                   {totlaCounts}
                 </h5>
                 <div className={styles.act_company_map}>
-                  <USAMapChart />
+                  <USAMapChart className={styles.map} />
                 </div>
               </div>
             </Col>

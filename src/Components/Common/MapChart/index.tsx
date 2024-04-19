@@ -1,11 +1,11 @@
 import React from 'react'
 import dynamic from 'next/dynamic'
-interface USAMapChart {}
+
 const UsaProjection = dynamic(() => import('./UsaProjection'), {
   ssr: false,
   loading: () => <h1 className="act-textgradient--slide">Loading...</h1>,
 })
-const USAMapChart: React.FC<USAMapChart> = ({}) => {
+const USAMapChart = ({ className }: any) => {
   const chart = [
     {
       id: 'US-WY',
@@ -29,15 +29,7 @@ const USAMapChart: React.FC<USAMapChart> = ({}) => {
     },
   ]
 
-  return (
-    <div>
-      <div className={`text-center`}>
-        <div>
-          <UsaProjection chartData={chart} />
-        </div>
-      </div>
-    </div>
-  )
+  return <UsaProjection chartData={chart} className={className} />
 }
 
 export default USAMapChart
