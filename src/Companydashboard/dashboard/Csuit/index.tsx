@@ -13,7 +13,10 @@ import PageContent3 from './Pagecontent/pagecontent3'
 import { Col } from 'react-bootstrap'
 // import * as Yup from 'yup'
 import BackIcon from '../../../Components/Common/BackIcon'
-import { companyCreateSearch } from '../../../pages/api/companiesLite'
+import {
+  companyCreateSearch,
+  companyUpdateSearch,
+} from '../../../pages/api/companiesLite'
 import dynamic from 'next/dynamic'
 import TableContent1 from './Pagecontent/tableContent1'
 import { getConnectData } from '../../../pages/api/dashboard'
@@ -35,9 +38,11 @@ const Executive = () => {
   const totalSteps = 4
   const [currentStep, setCurrentStep] = useState(1)
   const [formData, setFormData] = useState<any>(initialValues)
+  const [searchId, setSearchId] = useState<any>()
+  const [searchFilter, setSearchFilter] = useState<any>()
   const handleNextStep = () => {
     if (currentStep < totalSteps) {
-      if (currentStep == 3) {
+      if (currentStep == 1) {
         companyCreateSearch({
           ...formData,
           type: router?.query?.exe?.includes('CSuiteLeader')
@@ -46,17 +51,61 @@ const Executive = () => {
         })
           .then((res) => {
             if (res?.success) {
-              getConnectData(res?.data?._id).then((res: any) => {
-                setUserData(res?.data)
+              setSearchId(res?.data?._id)
+              const reqPayload: any = {
+                search_id: res?.data?._id,
+                candidate_role: formData[1]?.[0]?.value,
+              }
+              companyUpdateSearch(reqPayload).then((res: any) => {
+                setCurrentStep(currentStep + 1)
+                setSearchFilter(res?.data)
               })
             }
           })
           .catch((err) => console.log(err))
+      } else if (currentStep == 2) {
+        const reqPayload: any = {
+          search_id: searchId,
+          target_industry: formData[2].select.map((x: any) => x.value),
+          min_revenue: formData[2].inp3 * 1000000,
+          max_revenue: formData[2].inp4 * 1000000,
+          candidate_role: formData[1]?.[0]?.value,
+        }
+        companyUpdateSearch(reqPayload).then((res: any) => {
+          setCurrentStep(currentStep + 1)
+          setSearchFilter(res?.data)
+        })
+      } else if (currentStep == 3) {
+        const reqPayload: any = {
+          search_id: searchId,
+          target_industry: formData[2].select.map((x: any) => x.value),
+          min_revenue: formData[2].inp3 * 1000000,
+          max_revenue: formData[2].inp4 * 1000000,
+          candidate_role: formData[1]?.[0]?.value,
+          expected_focus_area: formData[3].select.map((x: any) => x.value),
+          work_experience: formData[3].inp1,
+          min_experience_in_role: formData[3].inp2,
+          min_experience_in_role_public_company: formData[3].inp3,
+          min_compensation: formData[3].inp4 * 1000000,
+          max_compensation: formData[3].inp5 * 1000000,
+          search_status: true,
+          search_closure_comment: 'Found a suitable job',
+          search_closure_reason: 'Offer accepted',
+          search_closure_time_stamp: '2024-03-23T12:00:00Z',
+        }
+        companyUpdateSearch(reqPayload).then((res: any) => {
+          setSearchFilter(res?.data)
+          if (res?.data?.success) {
+            getConnectData(searchId).then((res: any) => {
+              setUserData(res?.data)
+              setCurrentStep(currentStep + 1)
+            })
+          }
+        })
       }
-      setCurrentStep(currentStep + 1)
     }
   }
-
+  console.log(userData, 'userDatauserData')
   const stepLabels = ['Role', 'Target Companies', 'Role Information']
   const handlePrevStep = () => {
     if (currentStep > 1) {
@@ -66,7 +115,7 @@ const Executive = () => {
       router.push('/companieslite/executive')
     }
   }
-  console.log('ani;', userData)
+
   const handleViewSearch = () => {
     router.push(`/companieslite/currentsearch`)
   }
@@ -77,10 +126,14 @@ const Executive = () => {
     setFormData({ ...formData, [currentStep]: val })
   }
   const [filterData, setFilterData] = useState<any>([])
-  console.log('formdata', currentStep, formData[currentStep], formData)
   const handleFilterChange = (filteredData: any) => {
     setFilterData(filteredData)
   }
+  const getTitle = formData[1]?.[0]?.value?.match(/\((.*?)\)/)
+  const totlaCounts =
+    searchFilter?.toatalCount > 0
+      ? searchFilter?.toatalCount + ' ' + getTitle?.[1] + 's'
+      : ''
   return (
     <div>
       <DashboardLayout>
@@ -183,7 +236,7 @@ const Executive = () => {
                         ? formData[currentStep] === ''
                         : currentStep === 2
                           ? formData[currentStep] === '' ||
-                            Object.values(formData[currentStep]).length !== 5 ||
+                            Object.values(formData[currentStep]).length !== 3 ||
                             !Object.values(formData[currentStep]).every(
                               (x) => x !== '' || x.length !== 0,
                             )
@@ -203,7 +256,7 @@ const Executive = () => {
                           : `${styles['act-primary-btn']} act-btn-primary`
                         : currentStep === 2
                           ? formData[currentStep] === '' ||
-                            Object.values(formData[currentStep]).length !== 5 ||
+                            Object.values(formData[currentStep]).length !== 3 ||
                             !Object.values(formData[currentStep]).every(
                               (x) => x !== '' || x.length !== 0,
                             )
@@ -229,6 +282,9 @@ const Executive = () => {
             </Col>
             <Col xs={12} md={7} className="mt-3 mt-md-0">
               <div className={`${styles['squareBox']} w-100 border`}>
+                <h5 className="d-flex text-primary justify-content-end p-3">
+                  {totlaCounts}
+                </h5>
                 <div className={styles.act_company_map}>
                   <USAMapChart />
                 </div>

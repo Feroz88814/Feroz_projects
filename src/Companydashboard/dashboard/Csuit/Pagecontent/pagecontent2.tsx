@@ -5,8 +5,6 @@ import MultiSelect from '../../../../Components/customDropdown/MultiSelect'
 
 const intialValues = {
   select: [],
-  inp1: '',
-  inp2: '',
   inp3: '',
   inp4: '',
 }
@@ -75,7 +73,7 @@ const PageContent2 = (props: any) => {
             />
           </div>
 
-          <h4 className={`m-3 mt-4 fs-20 fw-semibold`}>
+          {/* <h4 className={`m-3 mt-4 fs-20 fw-semibold`}>
             Target Companies: Market Cap Range
           </h4>
 
@@ -94,7 +92,7 @@ const PageContent2 = (props: any) => {
                 }
               />
 
-              {/* onChange={(e: { target: { value: never[] } }) => */}
+           
               <label htmlFor="ticket_symbol" className="form-label">
                 Min (in millions of dollars)
               </label>
@@ -127,7 +125,7 @@ const PageContent2 = (props: any) => {
                 component="div"
               />
             </div>
-          </div>
+          </div> */}
           <h4
             className={`${styles['field-heading']} m-3 mt-4 fs-20 fw-semibold`}
           >
