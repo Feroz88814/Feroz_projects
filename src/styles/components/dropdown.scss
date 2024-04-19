@@ -1,6 +1,7 @@
 .cust-drop .react-dropdown-select-dropdown {
   width: 100%;
   top: 71px;
+  max-height: 220px;
 
   @include respond(mobile) {
     top: 50px;
