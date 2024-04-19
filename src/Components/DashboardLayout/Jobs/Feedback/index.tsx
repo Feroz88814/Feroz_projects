@@ -169,10 +169,14 @@ const AcceptFeedback = () => {
     <DashboardLayout>
       <div className={`${styles['act-feedback-wraper']} act-bgradial`}>
         <div>
-          <div className={styles.textContent}>
-            <h2 className='fs-40'>Congratulations on your new job!</h2>
-            <p className='fs-16'>Help us get better by giving us 2mins of your time!</p>
-          </div>
+          {data[0]?.offer_status === "Offer Accepted" ?
+            <div className={styles.textContent}>
+              <h2 className='fs-40'>Congratulations on your new job!</h2>
+              <p className='fs-16'>Help us get better by giving us 2mins of your time!</p>
+            </div> : <div className={styles.textContent}>
+              <h3 className='fs-40'>Congratulations on your new job!</h3>
+              <p className='fs-16'>Help us get better by giving us 2mins of your time!</p>
+            </div>}
           <div className={styles.wrapperColor}>
             <Image src={colorWraper} alt='' />
           </div>

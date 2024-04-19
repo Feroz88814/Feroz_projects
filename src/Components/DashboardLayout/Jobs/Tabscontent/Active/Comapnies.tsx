@@ -26,7 +26,10 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
         query: { data: JSON.stringify(data) }
       });
     } else if (modalContent === 'Decline') {
-
+      router.push({
+        pathname: '/executive-dashboard/feedback',
+        query: { data: JSON.stringify(data) }
+      });
     }
 
     closeModal();
@@ -271,6 +274,7 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
                   />
                 }
               />
+
             </div>
           </div>
 
