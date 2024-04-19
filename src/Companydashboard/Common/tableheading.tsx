@@ -72,7 +72,7 @@ const TableHeading = ({
         <Dropdown className="txt-blue-50 fw-semibold">
           <Dropdown.Toggle
             variant=""
-            className={`${styles['act-dropdown-content']} border-black p-2 m-1 fw-semibold`}
+            className={`${styles['act-dropdown-content']} border-black p-3 fw-semibold`}
           >
             All Selectors
           </Dropdown.Toggle>
@@ -99,7 +99,7 @@ const TableHeading = ({
         <div>
           <button
             type="submit"
-            className="act-btn act-btn-primary fs-12"
+            className="act-btn act-btn-primary fs-18"
             value="search"
             onClick={handleClick}
           >

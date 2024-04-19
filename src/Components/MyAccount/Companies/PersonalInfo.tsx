@@ -147,7 +147,7 @@ const PersonalInfo = ({ data, predata }: any) => {
                 </div>
                 <div className="form-floating form-group col-md-6">
                   <div className="static-text">Email</div>
-                  <p>{data?.email}</p>
+                  <p className='fs-20 fw-medium txt-primary'>{data?.email}</p>
                 </div>
               </div>
             </Card.Body>
