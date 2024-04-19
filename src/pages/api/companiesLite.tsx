@@ -168,3 +168,14 @@ export const setCommunicationPref = async (params: any) => {
     return err.response
   }
 }
+
+export const getShortlistedhistory = async () => {
+  try {
+    const response = await api.get(
+      base_url_app + '/shortlisted-candidatelist/get-history',
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}

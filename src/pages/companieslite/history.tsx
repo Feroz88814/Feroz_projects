@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import DashboardLayout from '../../Companydashboard'
 import { useRouter } from 'next/router'
 import HeadingComponent from '../../Companydashboard/Common/Title'
@@ -6,35 +6,21 @@ import styles from '../../Companydashboard/dashboard/dashboard.module.scss'
 import { Dropdown, Form } from 'react-bootstrap'
 import BackIcon from '../../Components/Common/BackIcon'
 import Link from 'next/link'
-const data = [
-  {
-    startDate: 'Nov 01, 2023',
-    name: 'Ana Alvarez',
-    role: 'Chief Financial Officer (CFO)',
-    decisionDate: 'Jan 06, 2024',
-    processingDays: 67,
-    status: 'Accepted',
-  },
-  {
-    startDate: 'Oct 20, 2023',
-    name: 'Blake Diamond',
-    role: 'Chief Human Resources Officer (CHRO)',
-    decisionDate: 'Jan 03, 2024',
-    processingDays: 75,
-    status: 'Accepted',
-  },
-  {
-    startDate: 'Nov 01, 2023',
-    name: 'Chloe Carter',
-    role: 'Chief Operating Officer',
-    decisionDate: 'Dec 23, 2023',
-    processingDays: 67,
-    status: 'Declined',
-  },
-]
+import { getShortlistedhistory } from '../api/companiesLite'
+import { formatDate } from '../../Components/Common/Methods'
 
 const RolesList = () => {
   const router = useRouter()
+
+  const [history, setHistory] = useState<any>()
+  useEffect(() => {
+    getShortlistedhistory().then((res: any) => {
+      if (res?.data?.status) {
+        setHistory(res?.data?.data)
+      }
+    })
+  }, [])
+
   const handlePrevStep = () => {
     router.push('/companieslite/roleslist')
   }
@@ -111,33 +97,7 @@ const RolesList = () => {
             </div>
           </div>
         </div>
-        <div className={`${styles['history-table']} px-5`}>
-          {/* <div
-            className={`${styles['history_headings']} d-flex justify-content-between gap-3 p-4 mt-4 border`}
-          >
-            {HeadingsList.columns.map((item, index) => (
-              <div
-                key={index}
-                className={`${styles['view-search-heading']}  fw-semibold`}
-              >
-                {item.heading}
-              </div>
-            ))}
-          </div>
-
-          <div
-            className={`${styles['view-search-item']} d-flex justify-content-around gap-3  mt-4 `}
-          >
-            {DataList.columns.map((item, index) => (
-              <div
-                key={index}
-                className={`${styles['view-search-heading']}  fw-semibold`}
-              >
-                {item.value}
-              </div>
-            ))}
-          </div> */}
-
+        <div className={`${styles['history-table']} px-5 mb-4`}>
           <div className={`${styles['history-table-head']} d-flex`}>
             <div className={`${styles['col_3']} align-self-center`}>
               <p className="fs-16 fw-semibold">Search Start Date</p>
@@ -158,35 +118,46 @@ const RolesList = () => {
               <p className="fs-16 fw-semibold">Status</p>
             </div>
           </div>
-          {data.map((item, index) => (
+          {history?.map((item: any, index: number) => (
             <div
               key={index}
               className={`${styles['history-table-body']} d-flex`}
             >
               <div className={`${styles['col_3']} align-self-center`}>
-                <p className="fs-16 fw-semibold">{item.startDate}</p>
+                <p className="fs-16 fw-semibold">
+                  {item.search_start_date
+                    ? formatDate(item.search_start_date)
+                    : '--'}
+                </p>
               </div>
               <div className={`${styles['col_4']} align-self-center`}>
-                <p className="fs-16 fw-semibold">{item.name}</p>
+                <p className="fs-16 fw-semibold">{item.name || '--'}</p>
               </div>
               <div className={`${styles['col_5']} align-self-center`}>
                 <p className="fs-16 fw-semibold">{item.role}</p>
               </div>
               <div className={`${styles['col_6']} align-self-center`}>
-                <p className="fs-16 fw-semibold">{item.decisionDate}</p>
+                <p className="fs-16 fw-semibold">
+                  {item.decision_date ? formatDate(item.decision_date) : '--'}
+                </p>
               </div>
               <div className={`${styles['col_2']} align-self-center`}>
-                <p className="fs-16 fw-semibold">{item.processingDays}</p>
+                <p className="fs-16 fw-semibold">
+                  {item.processing_days || '--'}
+                </p>
               </div>
               <div className={`${styles['col_1']} align-self-center`}>
                 <p
                   className={`${
-                    item.status === 'Accepted'
+                    item.status === 'Accepted' ||
+                    item.status === 'Offer Accepted'
                       ? styles['accepted']
-                      : styles['declined']
+                      : item.status === 'Declined'
+                        ? styles['declined']
+                        : ''
                   } fs-16 fw-semibold `}
                 >
-                  {item.status}
+                  {item.status || '--'}
                 </p>
               </div>
             </div>
