@@ -129,7 +129,7 @@ const PrivatePage = () => {
             <div className={styles.act_backBtn} onClick={handlePrevStep}>
               <BackIcon />
             </div>
-            {currentStep > 6 && <CompanyProfile />}
+            {currentStep > 14 && <CompanyProfile />}
           </div>
         ) : currentStep === 14 ? (
           <Image
