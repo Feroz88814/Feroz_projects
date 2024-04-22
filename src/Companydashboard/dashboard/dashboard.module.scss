@@ -12,6 +12,9 @@
   align-items: center;
   padding: 16px 0 16px 20px;
   border-bottom: 1px solid #8080803d;
+  @include respond(mobile) {
+    flex-direction: column;
+  }
 }
 
 .act-list-head {
@@ -202,8 +205,11 @@
 
 .act-dropdown-content {
   color: rgba(17, 44, 97, 1);
-  width: 200px;
   border-radius: 12px;
+  @include respond(small) {
+    width: 200px;
+
+  }
 }
 
 .view-search-item {

@@ -46,7 +46,7 @@ const RolesList = () => {
 
   return (
     <DashboardLayout>
-      {dashData.Users && dashData.Users.length < 0 ? (
+      {dashData.Users && dashData.Users.length > 0 ? (
         <>
           <div className={`${styles['act-list-head']} px-5`}>
             <div className={styles['act-dashboard-content']}>
