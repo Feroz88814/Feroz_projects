@@ -7,7 +7,8 @@ const nextConfig = {
       'actualized-dev-api.irepo.in',
       'actualized-uat-api.irepo.in',
       'actualized-uat-cms.irepo.in',
-      'actualized-dev.irepo.in'
+      'actualized-dev.irepo.in',
+      'actualized-dev-api.irepo.in',
     ],
     unoptimized: false,
   },
