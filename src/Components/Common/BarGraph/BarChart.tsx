@@ -39,7 +39,7 @@ function BarChart({ containerId, value, min, max, units, errorLabel }: any) {
     valueAxis.min = parseInt(min)
     valueAxis.max = parseInt(max)
     valueAxis.renderer.labels.template.adapter.add('text', function (text) {
-      return text + unitsvalue
+      return unitsvalue + text
     })
     valueAxis.renderer.grid.template.stroke = am4core.color('E4E4E5')
     valueAxis.renderer.grid.template.strokeDasharray = '5,3'
