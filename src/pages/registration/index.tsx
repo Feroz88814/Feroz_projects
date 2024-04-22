@@ -217,7 +217,7 @@ const Registration = () => {
           }}
         >
           {() => (
-            <Form className="contact_form mt-0 onboardbodyContent mt-md-5">
+            <Form className="contact_form mt-0 onboardbodyContent mt-md-5 forMobile">
               <div className="act-formcontent-group">
                 <StepComponent heading="Secured environment ahead" />
                 <div>
