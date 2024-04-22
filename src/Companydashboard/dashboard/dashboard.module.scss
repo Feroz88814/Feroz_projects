@@ -361,7 +361,7 @@
   width: 550px;
   height: 400px;
   @include respond(mobile) {
-    width: 320px;
-    height: 300px;
+    width: 100%;
+    height: 200px;
   }
 }
