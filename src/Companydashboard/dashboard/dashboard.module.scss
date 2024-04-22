@@ -131,7 +131,7 @@
 }
 
 .field-label-suit {
-  width: calc(50% - 30px); // Set the width to 50% minus half of the gap
+  width: 100%; // Set the width to 50% minus half of the gap
 }
 
 .field-label-expire {
@@ -363,5 +363,10 @@
   @include respond(mobile) {
     width: 100%;
     height: 200px;
+  }
+}
+.mobile_dropdown {
+  @include respond(mobile) {
+    min-height: 70vh;
   }
 }

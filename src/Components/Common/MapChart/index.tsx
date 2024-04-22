@@ -3,7 +3,7 @@ import dynamic from 'next/dynamic'
 
 const UsaProjection = dynamic(() => import('./UsaProjection'), {
   ssr: false,
-  loading: () => <h1 className="act-textgradient--slide">Loading...</h1>,
+  loading: () => <h1 className="act-textgradient--slide my-5">Loading...</h1>,
 })
 const USAMapChart = ({ className }: any) => {
   const chart = [

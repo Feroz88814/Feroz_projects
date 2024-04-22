@@ -189,7 +189,7 @@ const Executive = () => {
         )}
         {currentStep !== 4 && (
           <div className="row p-4 flex-column-reverse flex-md-row">
-            <Col xs={12} md={5}>
+            <Col xs={12} md={5} className={styles.mobile_dropdown}>
               <div className={`${styles['squareBox']} border h-100`}>
                 <ProgressBar
                   currentStep={currentStep}

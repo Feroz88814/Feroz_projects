@@ -8,6 +8,7 @@ import styles from '../Myaccount.module.scss'
 import ImageDropZone from '../../Common/imageDropZone'
 import { updateMycompany } from '../../../pages/api/companiesLite'
 import { showToast } from '../../Common/Methods'
+import { getUserdetails } from '../../../pages/api/companiesOnboarding'
 
 //import axios from 'axios'
 
@@ -71,13 +72,14 @@ const CompanyInfo = ({ companydata }: any) => {
     }
     updateMycompany(reqBody).then((res: any) => {
       if (res?.data.success) {
+        getUserdetails()
         showToast('Profile updated successfully', 'success')
       } else {
-        showToast('Something went wrong, please try again later', 'error')
+        showToast('Something went wrong, please try again later')
       }
     })
   }
-  console.log(location, 'locationlocation')
+
   return (
     <div>
       <Formik
