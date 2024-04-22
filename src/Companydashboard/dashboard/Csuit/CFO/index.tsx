@@ -14,7 +14,7 @@ import { useRouter } from 'next/router'
 import Modal from './Preferences/ModalContent'
 import FilterModal from '../CFO/FilterModal'
 const Dashboard = ({ userData }: any) => {
-  console.log(userData, 'mmm')
+
   const [show, setShow] = useState(false)
   const handleShow = () => setShow(true)
   const handleClose = () => setShow(false)
@@ -146,7 +146,7 @@ const Dashboard = ({ userData }: any) => {
         />
       )}
 
-      {show && <Modal show={show} handleClose={handleClose} />}
+      {show && <Modal show={show} handleClose={handleClose} userData={userData} />}
     </div>
   )
 }

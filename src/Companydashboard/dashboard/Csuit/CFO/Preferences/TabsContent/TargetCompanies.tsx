@@ -1,23 +1,57 @@
-import React from 'react'
-import styles from '../ModalContent/modal.module.scss'
-import { ErrorMessage, Field, Form, Formik } from 'formik'
-import MultiSelect from '../../../../../../Companydashboard/customDropdown/MultiSelect'
-function TargetCompanies(props: any) {
-  const { data2 } = props
+import React from 'react';
+import styles from '../ModalContent/modal.module.scss';
+import { ErrorMessage, Field, Form, Formik } from 'formik';
+import MultiSelect from '../../../../../../Companydashboard/customDropdown/MultiSelect';
+import { companyUpdateSearch } from '../../../../../../pages/api/companiesLite';
 
-  const options = data2?.onboardingOption[0]?.onboading_dropdown?.map(
-    (el: any) => ({ value: el.items, label: el.items }),
-  )
-  const [selectedvalues, setSelectedvalues] = React.useState([])
+
+
+
+function TargetCompanies({ userData, data }: any) {
+
+  const options = data.flatMap((option: any) => {
+    const dropdown = option.onboardingOption[0]?.onboading_dropdown;
+    if (dropdown) {
+      return dropdown.map((el: any) => ({
+        value: el.items,
+        label: el.items,
+      }));
+    }
+    return [];
+  });
+  const [selectedValues, setSelectedvalues] = React.useState<string[]>([]);
+
+  // Initial values based on userData
+  const initialValues = {
+    ticket_symbol: userData.min_revenue ? userData.min_revenue.toString() : '',
+    company_name: userData.max_revenue ? userData.max_revenue.toString() : '',
+  };
+  React.useEffect(() => {
+    setSelectedvalues(userData.candidate_role ? [userData.candidate_role] : []);
+  }, [userData]);
+
+  const handleSubmit = async (values: any) => {
+
+    const reqPayload: any = {
+      search_id: userData._id,
+      target_industry: selectedValues[0],
+      min_revenue: values.ticket_symbol,
+      max_revenue: values.company_name,
+    }
+    try {
+      await companyUpdateSearch(reqPayload);
+      // const updatedUserData = await getConnectData(userData._id);
+      // console.log(updatedUserData)
+    } catch (error) {
+      console.error('Error updating search:', error);
+    }
+  };
 
   return (
     <div>
       <Formik
-        initialValues={{}}
-        validationSchema={() => {}}
-        onSubmit={(values, {}) => {
-          console.log(values)
-        }}
+        initialValues={initialValues}
+        onSubmit={handleSubmit}
       >
         <Form>
           <div className={`${styles.targetCompanies}`}>
@@ -26,54 +60,14 @@ function TargetCompanies(props: any) {
               <MultiSelect
                 options={options}
                 setSelectedvalues={setSelectedvalues}
-                selectedvalues={selectedvalues}
+                selectedvalues={selectedValues}
                 placeholder="I am looking for"
+
               />
             </div>
 
-            <h4 className="m-3 mt-4 fs-20 fw-semibold">
-              Target Companies: Market Cap Range
-            </h4>
 
-            <div className="d-flex justify-content-around">
-              <div className="form-floating">
-                <Field
-                  type="ticket_symbol"
-                  className="form-control"
-                  name="ticket_symbol"
-                  id="ticket_symbol"
-                  autoComplete="off"
-                  placeholder=" "
-                />
-                <label htmlFor="ticket_symbol" className="form-label">
-                  Min (in millions of dollars)
-                </label>
-                <ErrorMessage
-                  className="error"
-                  name="ticket_symbol"
-                  component="div"
-                />
-              </div>
 
-              <div className="form-floating">
-                <Field
-                  type="company_name"
-                  className="form-control"
-                  name="company_name"
-                  id="company_name"
-                  autoComplete="off"
-                  placeholder=" "
-                />
-                <label htmlFor="company_name" className="form-label">
-                  Max (in millions of dollars)
-                </label>
-                <ErrorMessage
-                  className="error"
-                  name="company_name"
-                  component="div"
-                />
-              </div>
-            </div>
             <h4 className="m-3 mt-4 fs-20 fw-semibold">
               Target Companies: Annual Revenue Range
             </h4>
@@ -90,11 +84,7 @@ function TargetCompanies(props: any) {
                 <label htmlFor="ticket_symbol" className="form-label">
                   Min (in millions of dollars)
                 </label>
-                <ErrorMessage
-                  className="error"
-                  name="ticket_symbol"
-                  component="div"
-                />
+                <ErrorMessage className="error" name="ticket_symbol" component="div" />
               </div>
 
               <div className="form-floating">
@@ -109,11 +99,7 @@ function TargetCompanies(props: any) {
                 <label htmlFor="company_name" className="form-label">
                   Max (in millions of dollars)
                 </label>
-                <ErrorMessage
-                  className="error"
-                  name="company_name"
-                  component="div"
-                />
+                <ErrorMessage className="error" name="company_name" component="div" />
               </div>
             </div>
           </div>
@@ -126,7 +112,7 @@ function TargetCompanies(props: any) {
         </Form>
       </Formik>
     </div>
-  )
+  );
 }
 
-export default TargetCompanies
+export default TargetCompanies;

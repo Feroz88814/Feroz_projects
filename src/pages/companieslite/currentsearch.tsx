@@ -46,7 +46,7 @@ const RolesList = () => {
 
   return (
     <DashboardLayout>
-      {dashData.Users && dashData.Users.length < 0 ? (
+      {dashData.Users && dashData.Users.length > 0 ? (
         <>
           <div className={`${styles['act-list-head']} px-5`}>
             <div className={styles['act-dashboard-content']}>
@@ -105,7 +105,7 @@ const RolesList = () => {
         </>
       ) : (
         <div className="search-content">
-          <div className={`d-flex justify-content-center`} style={{margin:"110px 50px 50px 50px"}}>
+          <div className={`d-flex justify-content-center`} style={{ margin: "110px 50px 50px 50px" }}>
             <Image
               className="p-2 p-md-0"
               src={dashboardIcon}
