@@ -55,7 +55,7 @@ const Step1 = ({ data, handleSelectedvalues, dollarIcon, alldata }: any) => {
             Your company annual revenue is:
           </h1>
           <div
-            className={`${styles.act_radiogroup} align-items-md-start col-md-4`}
+            className={`${styles.act_radiogroup} align-items-md-start col-md-4 mb-4 mb-md-0`}
           >
             {rcsliderOptions.map((option: any) => (
               <label

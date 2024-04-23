@@ -24,3 +24,14 @@
   justify-content: start;
   height: 45vh;
 }
+
+@media only screen and (max-width: 600px) {
+  .text_center{
+      text-align: center;
+    p{
+        max-width: 257px;
+         margin: 0 auto;
+    }
+  }
+}
+

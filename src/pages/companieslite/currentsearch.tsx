@@ -104,8 +104,8 @@ const RolesList = () => {
           </div>{' '}
         </>
       ) : (
-        <div className="search-content">
-          <div className={`d-flex justify-content-center`} style={{ margin: "110px 50px 50px 50px" }}>
+        <div className="search-content" style={{ height: 'calc(100vh - 76px)', alignContent: 'center' }}>
+          <div className={`d-flex justify-content-center`} style={{ margin: "0px 50px 50px 50px" }}>
             <Image
               className="p-2 p-md-0"
               src={dashboardIcon}
