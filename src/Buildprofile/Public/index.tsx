@@ -126,12 +126,20 @@ const PublicPage = () => {
             {currentStep > 7 && <CompanyProfile />}
           </div>
         ) : currentStep === 15 ? (
+          <>
+          <div className="d-flex justify-content-between align-items-center">
+            <div className={styles.act_backBtn}>
+            </div>
+            {currentStep > 7 && <CompanyProfile />}
+          </div>
           <Image
             src={ThanksImage}
             alt="Description of the image"
             width={200}
             height={200}
+            style={{marginLeft: '-45px'}}
           />
+          </>
         ) : (
           ''
         )}
