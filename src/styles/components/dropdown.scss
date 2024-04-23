@@ -215,3 +215,5 @@
     display: none !important;
   }
 }
+
+.multi-select__control--menu-is-open .multi-select__indicator svg{transform: rotate(180deg);}

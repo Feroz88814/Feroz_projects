@@ -3,11 +3,10 @@ import DashboardLayout from '../..'
 import { useRouter } from 'next/router'
 import TableHeading from '../../Common/tableheading'
 import styles from '../../../Companydashboard/dashboard/dashboard.module.scss'
-import TableContent from '../Csuit/Pagecontent/tablecontent'
+import TableContent1 from '../Csuit/Pagecontent/tableContent1'
 
 const MatchSuit = ({ userData }: any) => {
   const router = useRouter()
-  console.log('anil', userData)
   const [filterData, setFilterData] = useState<any>([]) // State to hold the filtered data
 
   const handleViewSearch = () => {
@@ -18,7 +17,7 @@ const MatchSuit = ({ userData }: any) => {
     console.log('Filtered Data:', filteredData)
     setFilterData(filteredData)
   }
-  console.log(filterData, 'aaaaa')
+
   return (
     <div>
       <DashboardLayout>
@@ -50,7 +49,7 @@ const MatchSuit = ({ userData }: any) => {
           />
         </div>
 
-        <TableContent
+        <TableContent1
           userData={filterData.length > 0 ? filterData : userData}
         />
       </DashboardLayout>
