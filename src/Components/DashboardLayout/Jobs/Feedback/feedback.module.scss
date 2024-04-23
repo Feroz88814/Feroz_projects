@@ -8,12 +8,12 @@
   margin-top: 50px;
   // grid-template-columns: minmax(0, 420px) 1fr;
 
-  @media(min-width: 992px){
-  display: grid;
-  margin-top: 0;
-  padding-block: 3rem;
-  padding-inline: var(--space-inline);
-  grid-template-columns: minmax(0, 420px) 1fr;
+  @media(min-width: 992px) {
+    display: grid;
+    margin-top: 0;
+    padding-block: 3rem;
+    padding-inline: var(--space-inline);
+    grid-template-columns: minmax(0, 420px) 1fr;
   }
 }
 
@@ -21,7 +21,7 @@
   position: relative;
   margin: 0px 0px;
 
-  @media(min-width: 992px){
+  @media(min-width: 992px) {
     margin: 150px 0px;
   }
 
@@ -31,90 +31,104 @@
     -webkit-text-fill-color: transparent;
     margin: 0;
   }
+
+  h3 {
+    background-color: #214B9C;
+  }
+
   p {
     color: #717176;
   }
 }
-.wrapperColor{
-  @media(min-width: 992px){
+
+.wrapperColor {
+  @media(min-width: 992px) {
     top: 100px;
     left: -50px;
     right: 0;
   }
+
   position: absolute;
   content: "";
   z-index: -1;
   top: -10px;
   left: 0;
-  right: 0; 
+  right: 0;
 }
-.wrapperColor img{
-  @media(max-width: 992px){
+
+.wrapperColor img {
+  @media(max-width: 992px) {
     height: 200px;
     width: 100%;
   }
 }
-.rightForm{
-  @media(min-width: 992px){
 
-  }
+.rightForm {
+  @media(min-width: 992px) {}
+
   margin-top: 50px;
 
-  .points{
-    @media(min-width: 992px){
+  .points {
+    @media(min-width: 992px) {
       display: flex;
       justify-content: space-between;
       margin-top: 16px;
     }
   }
-  .multiselect{
+
+  .multiselect {
     display: flex;
     flex-wrap: wrap;
     gap: 16px;
   }
 
-  .acceptance{
-    input[type=checkbox]{
+  .acceptance {
+    input[type=checkbox] {
       display: none;
-    } 
-    label{
+    }
+
+    label {
       color: #04102B;
       font-weight: 500;
       background-color: #F3F3F3;
       padding: 10px 20px;
       border-radius: 12px;
     }
+
     input[type=checkbox]:checked+label {
       background: linear-gradient(90deg, #16449F 0.17%, #8828A2 100.17%) !important;
       color: #ffffff !important;
       padding: 10px 20px;
       border-radius: 12px;
-    } 
+    }
   }
 
-  
+
 
   // .nft-item-category-list input[type=checkbox]:checked+label {
   //   color: #30D158;
   //   transition: all .2s linear;
   // }
-  .reaction{
+  .reaction {
     display: flex;
     gap: 8px;
   }
-  .reaction:nth-child(n+1){
+
+  .reaction:nth-child(n+1) {
     padding-left: 28px;
   }
-  .comments{
+
+  .comments {
     margin-top: 38px;
   }
 
-  textarea{
+  textarea {
     padding: 20px;
     width: 100%;
     border-radius: 16px;
   }
-  textarea::placeholder{
+
+  textarea::placeholder {
     color: #BCBCBE;
     font-size: 16px;
     font-weight: 500;

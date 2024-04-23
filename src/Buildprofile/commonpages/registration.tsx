@@ -218,7 +218,7 @@ const Registration = (props: any) => {
                         htmlFor="floatingInput"
                         className="form-label fs-20"
                       >
-                        Email Address
+                        Email Address<sup style={{color:"#2E2E32", fontWeight:"500", fontSize:"20px",top:"0px"}}>*</sup>
                       </label>
                       <ErrorMessage
                         className="error"

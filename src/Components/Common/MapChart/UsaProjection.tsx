@@ -66,7 +66,8 @@ const USAProjection = (props: any) => {
     polygonTemplate.strokeWidth = 0.3
     polygonTemplate.propertyFields.fill = 'fill'
   }, [])
-  return <div id="chartdiv" style={{ width: '550px', height: '400px' }}></div>
+  
+  return <div id="chartdiv" className={props.className} />
 }
 
 export default USAProjection

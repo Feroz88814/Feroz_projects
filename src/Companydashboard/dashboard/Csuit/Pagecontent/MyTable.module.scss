@@ -2,17 +2,28 @@
 
 /* MyTable.module.css */
 .customBox {
-  height: 140px;
   position: relative;
   box-shadow:
     0px 4px 76px 0px rgba(33, 75, 156, 0.1),
     0px 4px 20px 0px rgba(33, 75, 156, 0.1);
   display: flex;
-  overflow: hidden;
   /* Ensure border-radius is applied to the border image */
   padding: 25px;
   align-items: flex-start;
   justify-content: space-between;
+  @include respond(mobile) {
+    padding: 10px;
+    flex-direction: column;
+    img {
+      width: 50px;
+      height: 50px;
+    }
+  }
+  > div {
+    @include respond(mobile) {
+      width: 100%;
+    }
+  }
 }
 
 .customBox::before {
@@ -30,7 +41,9 @@
   mask-composite: exclude;
   z-index: -1;
 }
-
+.column {
+  width: 100%;
+}
 .column:last-child {
   border-right: none;
   /* Remove right border for the last column */
@@ -51,16 +64,19 @@
     height: 60%;
     /* Adjust the height as needed */
     width: 2px;
-    background-color: rgba(228,
-        228,
-        229,
-        1);
+    background-color: rgba(228, 228, 229, 1);
     /* Use your preferred border color */
     transform: translateY(-50%);
+    @include respond(mobile) {
+      right: 5%;
+      top: 70%;
+      width: 90%;
+      height: 2px;
+    }
   }
 }
 
 .request_button_color {
-  background-color: #336CDC;
+  background-color: #336cdc;
   color: #fff;
 }

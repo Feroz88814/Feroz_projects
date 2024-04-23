@@ -2,33 +2,32 @@ import React from 'react'
 import styles from './modalpops.module.scss'
 import Image from 'next/image'
 import bellIcon from '../../../../../public/images/svg/dashboard/jobs/bell.svg'
-import { useRouter } from 'next/router'
 
 interface AcceptedProps {
   onCloseModal: () => void
   onSureClick: () => void
-  type: 'Accept' | 'Decline'
+  type: "Accept" | "Decline";
 }
 
 const Accepted: React.FC<AcceptedProps> = ({ onCloseModal, onSureClick, type }) => {
 
-  const router = useRouter()
+
 
 
   const handleLaterClick = () => {
     onCloseModal()
   }
 
-  const handleSureClick = () => {
-    if (type === 'Accept') {
-      onSureClick(); // Call the onSureClick prop
-      router.push('/executive-dashboard/Feedback')
-    } else if (type === 'Decline') {
-      onSureClick();
-    }
+  // const handleSureClick = () => {
+  //   if (type === 'Accept') {
+  //     onSureClick(); // Call the onSureClick prop
+  //     router.push('/executive-dashboard/Feedback')
+  //   } else if (type === 'Decline') {
+  //     onSureClick();
+  //   }
 
-    onCloseModal();
-  };
+  //   onCloseModal();
+  // };
 
   const getContent = () => {
     if (type === 'Accept') {
@@ -43,7 +42,7 @@ const Accepted: React.FC<AcceptedProps> = ({ onCloseModal, onSureClick, type }) 
       return (
         <>
           <h4 className="fs-18 fw-semibold mt-4 pt-2">
-          We’ll notify Tesla that you’ve declined the offer!
+            We’ll notify Tesla that you’ve declined the offer!
           </h4>
         </>
       )
@@ -68,7 +67,7 @@ const Accepted: React.FC<AcceptedProps> = ({ onCloseModal, onSureClick, type }) 
         </button>
         <button
           className={`act-btn act-btn-primary ${styles['act-modal-btn']}`}
-          onClick={handleSureClick}          
+          onClick={onSureClick}
         >
           Sure
         </button>

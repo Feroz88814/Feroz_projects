@@ -1,6 +1,7 @@
 .cust-drop .react-dropdown-select-dropdown {
   width: 100%;
   top: 71px;
+  max-height: 220px;
 
   @include respond(mobile) {
     top: 50px;
@@ -18,12 +19,13 @@
     background: transparent !important;
     border-radius: 0 !important;
     padding: 0 !important;
-    height: 64px !important;
+    // height: 64px !important;
+    padding-bottom: 10px !important;
     outline: 0 !important;
     box-shadow: none !important;
 
     @include respond(mobile) {
-      height: 48px !important;
+      padding-bottom: 10px !important;
     }
 
     &:hover {
@@ -102,6 +104,7 @@
   .react-dropdown-select-input,
   .react-dropdown-select-content {
     padding-left: 27px;
+    flex-wrap: nowrap;
 
     @include respond(mobile) {
       font-size: 18px;

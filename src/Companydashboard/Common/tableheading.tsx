@@ -6,14 +6,14 @@ const TableHeading = ({
   title,
   handlesearch,
   industryData = [],
-  filterData = [],
+  // filterData = [],
   onFilterChange,
 }: any) => {
   const handleClick = () => {
     handlesearch()
   }
-  console.log(industryData, 'Industry Data', filterData)
 
+  
   const allIndustries: string[] = []
   industryData.forEach((item: any) => {
     item.users.forEach((user: any) => {
@@ -32,7 +32,6 @@ const TableHeading = ({
   })
 
   const uniqueIndustries = [...new Set(allIndustries)]
-  console.log(uniqueIndustries, 'Unique Industries')
 
   const handleFilterChange = (selectedIndustry: string) => {
     console.log('Selected Industry:', selectedIndustry) // Log the selected industry
@@ -65,14 +64,14 @@ const TableHeading = ({
       <div className={styles['act-dashboard-content']}>
         <div className="d-flex align-items-center gap-2">
           <BackIcon strokeColor="#000000" />
-          <h1 className="act-dashboard-heading fw-semibold">{title}</h1>
+          <h1 className="act-dashboard-heading fs-26 fw-semibold">{title}</h1>
         </div>
       </div>
-      <div className="btn-drop-down d-flex gap-3 mx-5 ">
+      <div className="btn-drop-down d-flex gap-3 mx-lg-5 mt-lg-0 mt-5" >
         <Dropdown className="txt-blue-50 fw-semibold">
           <Dropdown.Toggle
             variant=""
-            className={`${styles['act-dropdown-content']} border-black p-2 m-1 fw-semibold`}
+            className={`${styles['act-dropdown-content']} border-black p-3 fw-semibold`}
           >
             All Selectors
           </Dropdown.Toggle>
@@ -99,7 +98,7 @@ const TableHeading = ({
         <div>
           <button
             type="submit"
-            className="act-btn act-btn-primary fs-12"
+            className="act-btn act-btn-primary fs-18 me-2"
             value="search"
             onClick={handleClick}
           >

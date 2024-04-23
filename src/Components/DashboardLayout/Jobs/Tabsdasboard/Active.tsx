@@ -69,17 +69,17 @@ const Active = () => {
             )
           ) : (
             <div
-              className="act-border-rec act-border-rec--space text-center"
+              className="act-border-rec act-resp-card act-border-rec--space text-center"
               key=""
             >
-              <h3 className="fs-32 fw-semibold txt-blue-60">
+              <h3 className="fs-32 fw-semibold txt-blue-60 resp-button-card-h1">
                 There is no job outreach for you
               </h3>
               <p className="fs-20 txt-gray-60 pb-3">
                 Are you looking for opportunities?
               </p>
               <button
-                className="act-btn act-btn-primary mt-md-4"
+                className="act-btn act-btn-primary mt-md-4 resp-button-card"
                 onClick={handleJobUpdate}
               >
                 Update job preferences

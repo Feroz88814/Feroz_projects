@@ -27,7 +27,7 @@ export const CustomDropdown = (props: any) => {
       }`}
     >
       {custIcon && (
-        <div className="position-absolute ">
+        <div style={{top:'-10px'}} className="position-absolute">
           <Image
             src={searchImg}
             alt="Search Icon"

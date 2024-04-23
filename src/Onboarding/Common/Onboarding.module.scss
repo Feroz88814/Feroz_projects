@@ -66,6 +66,7 @@
 
   @include respond(mobile) {
     padding-bottom: 0;
+    height: 100%;
   }
 
   @include respond(small) {
@@ -244,6 +245,7 @@
     align-items: flex-start;
     gap: rem(40px);
     padding-top: rem(80px);
+    margin-top: 160px;
   }
 }
 

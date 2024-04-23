@@ -28,7 +28,7 @@ const Jobs = () => {
       {/* ) : ( */}
       <div>
         {/* main head */}
-        <div className={`${styles['act-job-head']} py-md-2 mt-3 mt-md-3`}>
+        <div className={`${styles['act-job-head']} py-md-2 mt-3 mt-md-3 jobs-resp-card`}>
           <HeadingComponent title="Opportunities for you" />
         </div>
         {/* dashboard cards */}

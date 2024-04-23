@@ -27,22 +27,21 @@ export const companyCreateSearch = async (params: any) => {
     const formVal = {
       disclaimer_accept_status: true,
       candidate_type: params.type,
-      candidate_role: params['1'][0].value,
-      target_industry: params[2].select.map((x: any) => x.value),
-      min_market_cap: params[2].inp1 * 1000000,
-      max_market_cap: params[2].inp2 * 1000000,
-      min_revenue: params[2].inp3 * 1000000,
-      max_revenue: params[2].inp4 * 1000000,
-      expected_focus_area: params[3].select.map((x: any) => x.value),
-      work_experience: params[3].inp1,
-      min_experience_in_role: params[3].inp2,
-      min_experience_in_role_public_company: params[3].inp3,
-      min_compensation: params[3].inp4 * 1000000,
-      max_compensation: params[3].inp5 * 1000000,
-      search_status: true,
-      search_closure_comment: 'Found a suitable job',
-      search_closure_reason: 'Offer accepted',
-      search_closure_time_stamp: '2024-03-23T12:00:00Z',
+      // target_industry: params[2].select.map((x: any) => x.value),
+      // min_market_cap: params[2].inp1 * 1000000,
+      // max_market_cap: params[2].inp2 * 1000000,
+      // min_revenue: params[2].inp3 * 1000000,
+      // max_revenue: params[2].inp4 * 1000000,
+      // expected_focus_area: params[3].select.map((x: any) => x.value),
+      // work_experience: params[3].inp1,
+      // min_experience_in_role: params[3].inp2,
+      // min_experience_in_role_public_company: params[3].inp3,
+      // min_compensation: params[3].inp4 * 1000000,
+      // max_compensation: params[3].inp5 * 1000000,
+      // search_status: true,
+      // search_closure_comment: 'Found a suitable job',
+      // search_closure_reason: 'Offer accepted',
+      // search_closure_time_stamp: '2024-03-23T12:00:00Z',
     }
 
     const response = await api.post(
@@ -54,6 +53,17 @@ export const companyCreateSearch = async (params: any) => {
   } catch (err) {
     console.error('Error in companyCreateSearch:', err)
     throw err
+  }
+}
+export const companyUpdateSearch = async (params: any) => {
+  try {
+    const response = await api.post(
+      base_url_app + '/my-search/update-search',
+      params,
+    )
+    return response
+  } catch (err: any) {
+    return err.response
   }
 }
 // export const salaryDetail = async (params: any) => {
@@ -119,6 +129,7 @@ export const updateMycompany = async (data: any) => {
   }
 }
 
+
 export const getProfileData = async () => {
   try {
     const response = await api.get(
@@ -162,6 +173,17 @@ export const setCommunicationPref = async (params: any) => {
       base_url_app + '/company/communication-prefernce',
       params,
       getAuthToken(),
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
+
+export const getShortlistedhistory = async () => {
+  try {
+    const response = await api.get(
+      base_url_app + '/shortlisted-candidatelist/get-history',
     )
     return response
   } catch (err: any) {
