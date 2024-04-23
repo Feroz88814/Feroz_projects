@@ -196,6 +196,7 @@
 
   @include respond(mobile) {
     margin-top: rem(18px);
+    gap: rem(42px);
   }
 
   @include respond(small) {
@@ -239,6 +240,7 @@
     height: 100%;
     justify-content: flex-end;
     width: 100%;
+    padding-top: rem(62px);
   }
 
   @include respond(medium) {
