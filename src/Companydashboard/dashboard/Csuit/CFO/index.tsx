@@ -13,6 +13,7 @@ import TermsModal from '../../../../Companydashboard/Common/Termsmodal'
 import { useRouter } from 'next/router'
 import Modal from './Preferences/ModalContent'
 import FilterModal from '../CFO/FilterModal'
+import BackIcon from '../../../../Components/Common/BackIcon'
 const Dashboard = ({ userData }: any) => {
 
   const [show, setShow] = useState(false)
@@ -77,15 +78,23 @@ const Dashboard = ({ userData }: any) => {
   }
   const { croles } = router.query
 
+  const handlePrevStep = () => {
+    router.push('/companieslite/currentsearch')
+  }
+
   return (
     <div>
       <DashboardLayout>
         <div className={`${styles['act-dashboard-list']} py-md-2`}>
-          <HeadingComponent
-            title="Current Search"
-            crole={userData && userData.candidate_role}
-          />
-
+          <div className='d-flex '>
+            <div className={styles.act_backBtn} style={{ marginTop: "5px" }} onClick={handlePrevStep}>
+              <BackIcon strokeColor="#000000" />
+            </div>
+            <HeadingComponent
+              title="Current Search"
+              crole={userData && userData.candidate_role}
+            />
+          </div>
           <div
             className={
               isCloseSearchVisible
