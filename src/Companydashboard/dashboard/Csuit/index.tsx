@@ -20,6 +20,8 @@ import {
 import dynamic from 'next/dynamic'
 import TableContent1 from './Pagecontent/tableContent1'
 import { getConnectData } from '../../../pages/api/dashboard'
+import { showToast } from '../../../Components/Common/Methods'
+import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
 
 const initialValues = {
   1: '',
@@ -40,7 +42,10 @@ const Executive = () => {
   const [formData, setFormData] = useState<any>(initialValues)
   const [searchId, setSearchId] = useState<any>()
   const [searchFilter, setSearchFilter] = useState<any>()
+  const [loading, setLoading] = useState(false)
+
   const handleNextStep = () => {
+    setLoading(true)
     if (currentStep < totalSteps) {
       if (currentStep == 1) {
         companyCreateSearch({
@@ -56,13 +61,16 @@ const Executive = () => {
                 search_id: res?.data?._id,
                 candidate_role: formData[1]?.[0]?.value,
               }
-              companyUpdateSearch(reqPayload).then((res: any) => {
-                setCurrentStep(currentStep + 1)
-                setSearchFilter(res?.data)
-              })
+              companyUpdateSearch(reqPayload)
+                .then((res: any) => {
+                  setCurrentStep(currentStep + 1)
+                  setSearchFilter(res?.data)
+                })
+                .catch((err) => showToast(err.message))
             }
           })
-          .catch((err) => console.log(err))
+          .catch((err) => showToast(err.message))
+          .finally(() => setLoading(false))
       } else if (currentStep == 2) {
         const reqPayload: any = {
           search_id: searchId,
@@ -71,10 +79,13 @@ const Executive = () => {
           max_revenue: formData[2].inp4 * 1000000,
           candidate_role: formData[1]?.[0]?.value,
         }
-        companyUpdateSearch(reqPayload).then((res: any) => {
-          setCurrentStep(currentStep + 1)
-          setSearchFilter(res?.data)
-        })
+        companyUpdateSearch(reqPayload)
+          .then((res: any) => {
+            setCurrentStep(currentStep + 1)
+            setSearchFilter(res?.data)
+          })
+          .catch((err) => showToast(err.message))
+          .finally(() => setLoading(false))
       } else if (currentStep == 3) {
         const reqPayload: any = {
           search_id: searchId,
@@ -93,15 +104,20 @@ const Executive = () => {
           search_closure_reason: 'Offer accepted',
           search_closure_time_stamp: '2024-03-23T12:00:00Z',
         }
-        companyUpdateSearch(reqPayload).then((res: any) => {
-          setSearchFilter(res?.data)
-          if (res?.data?.success) {
-            getConnectData(searchId).then((res: any) => {
-              setUserData(res?.data)
-              setCurrentStep(currentStep + 1)
-            })
-          }
-        })
+        companyUpdateSearch(reqPayload)
+          .then((res: any) => {
+            setSearchFilter(res?.data)
+            if (res?.data?.success) {
+              getConnectData(searchId)
+                .then((res: any) => {
+                  setUserData(res?.data)
+                  setCurrentStep(currentStep + 1)
+                })
+                .catch((err) => showToast(err.message))
+            }
+          })
+          .catch((err) => showToast(err.message))
+          .finally(() => setLoading(false))
       }
     }
   }
@@ -176,7 +192,7 @@ const Executive = () => {
                 }
                 handlesearch={handleViewSearch}
                 industryData={userData.data}
-                filterData={filterData}
+                // filterData={filterData}
                 onFilterChange={handleFilterChange}
               />
             </>
@@ -189,7 +205,7 @@ const Executive = () => {
         )}
         {currentStep !== 4 && (
           <div className="row p-4 flex-column-reverse flex-md-row">
-            <Col xs={12} md={5}>
+            <Col xs={12} md={5} className={styles.mobile_dropdown}>
               <div className={`${styles['squareBox']} border h-100`}>
                 <ProgressBar
                   currentStep={currentStep}
@@ -294,6 +310,7 @@ const Executive = () => {
           </div>
         )}
       </DashboardLayout>
+      {loading && <ModalOverlay />}
     </div>
   )
 }

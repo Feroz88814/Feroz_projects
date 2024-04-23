@@ -48,7 +48,7 @@ const NavbarCustom: React.FC<NavbarCustomProps> = ({
               className={`${styles['act-author-profile']}`}
               height={40}
               width={40}
-              src={crole === 'dashboard' ? profileimg : AuthorFig2}
+              src={profileimg || AuthorFig2}
               alt=""
               priority
             />
