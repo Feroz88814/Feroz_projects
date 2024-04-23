@@ -126,14 +126,14 @@ const ProfileHead = ({
             </h1>
             <p className={`${styles.act_recCard_des}`}>{subTitle}</p>
           </div>
-          <div className={`${styles.act_heading_btns} d-flex gap-3 mb-3`}>
+          <div className={`${styles.act_heading_btns} d-flex  gap-3 mb-3`}>
             {showButtons &&
               tabkey !== 'Selected' &&
               tabkey !== 'Offer Declined' && (
                 <button
                   type="submit"
                   onClick={handleDropToInterview}
-                  className={`act-btn act-border-pri-info py-2 d-flex gap-3  ${styles['act-btntab-item']}`}
+                  className={`act-btn act-border-pri-info py-2 my-2 d-flex gap-3 ${styles['act-btntab-item']}`}
                 >
                   <Image src={Trash} alt="download icon" className="mt-1" />
                   Drop
@@ -144,7 +144,7 @@ const ProfileHead = ({
               tabkey === 'Shortlisted' && (
                 <button
                   type="submit"
-                  className="act-btn act-btn-primary py-2 fs-16 d-flex gap-2 align-items-center"
+                  className="act-btn act-btn-primary py-2 my-2 fs-16 d-flex gap-2 align-items-center"
                   onClick={handleMoveToInterview}
                 >
                   Move to Interview
@@ -153,7 +153,7 @@ const ProfileHead = ({
             {tabkey === 'Interview' && (
               <button
                 type="submit"
-                className="act-btn act-btn-primary py-2 d-flex gap-2 align-items-center"
+                className="act-btn act-btn-primary py-2 my-2 d-flex gap-2 align-items-center"
                 onClick={handleOffer}
               >
                 Offer Job
@@ -168,7 +168,7 @@ const ProfileHead = ({
               >
                 <button
                   type="submit"
-                  className="act-btn act-btn-primary py-2"
+                  className="act-btn act-btn-primary py-2 my-2"
                   disabled={
                     profileData1[0].offer_status === 'Offer Sent' ? true : false
                   }
@@ -182,7 +182,7 @@ const ProfileHead = ({
               tabkey !== 'Interview' &&
               tabkey !== 'Selected' && (
                 <button
-                  className={`act - btn act - border - pri - info py - 2 d - flex gap - 2 ${styles['act-btntab-item']}`}
+                  className={`act-btn act-border-pri-info py-2 d-flex gap-2 ${styles['act-btntab-item']}`}
                 >
                   <Image src={StarIcon} alt="download icon" />
                   Keep
@@ -190,7 +190,7 @@ const ProfileHead = ({
               )}
           </div>
         </div>
-        <div className="act_profile_row d-flex">
+        <div className="d-flex flex-wrap">
           {profileData.map((tab: any, index: number) => (
             <ProfileDataItem
               key={index}

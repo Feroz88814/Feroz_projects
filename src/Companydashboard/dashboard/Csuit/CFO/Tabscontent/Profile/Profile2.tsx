@@ -5,7 +5,6 @@ import TotalExprience from '../../Tabsdasboard/Totalexp';
 
 const Profile2 = ({ user }: any) => {
 
-  console.log(user, "bangalore")
   return (
     <div>
       <div className={`${styles['act-flex-inline']}`}>

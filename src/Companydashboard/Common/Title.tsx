@@ -10,10 +10,10 @@ const HeadingComponent = ({ title, subTitle, crole }: any) => {
           <p>{subTitle}</p>
         </>
       ) : (
-        <div className="d-flex">
-          <h1 className="act-dashboard-heading fw-semibold">{title}</h1>
+        <div className="d-flex gap-1">
+          <h1 className="act-dashboard-heading fs-26 fw-semibold">{title}</h1>
           {crole && (
-            <h6 className={`${styles.__role_title} fs-16  mx-4 `}>{crole}</h6>
+            <h6 className={`${styles.__role_title} fs-16 text-center mx-md-4 `}>{crole}</h6>
           )}
         </div>
       )}

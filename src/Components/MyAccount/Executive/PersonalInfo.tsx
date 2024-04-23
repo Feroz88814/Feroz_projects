@@ -14,6 +14,7 @@ import {
 } from '../../../pages/api/dashboard'
 import { showToast } from '../../Common/Methods'
 import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
+import { updateUserdetails } from '../../../pages/api/onboarding'
 
 const PersonalInfo = ({ data }: any) => {
   const [savedData, setSavedData] = useState<any>({})
@@ -57,9 +58,14 @@ const PersonalInfo = ({ data }: any) => {
     formData.append('user_profile', image)
     formData.append('team_size', values.teamsize)
     formData.append('direct_team_size', values.dirteamsize)
+    setLoading(true)
     changeCurrentDetails(formData)
-      .then((res) => console.log('raj', res.data))
-      .catch((err) => console.log(err.message))
+      .then((res) => {
+        showToast(res.data.message,'success')
+        updateUserdetails()
+      })
+      .catch((err) => showToast(err.message))
+      .finally(() => setLoading(false))
   }
 
   const [image, setImage] = useState<any>(null)
@@ -104,12 +110,12 @@ const PersonalInfo = ({ data }: any) => {
       .finally(() => setLoading(false))
   }
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    let inputValue = e.target.value;
+    let inputValue = e.target.value
 
-    inputValue = inputValue.replace(/\D/g, '');
+    inputValue = inputValue.replace(/\D/g, '')
 
-    e.target.value = inputValue;
-  };
+    e.target.value = inputValue
+  }
   const deleteCompany = (id: string) => {
     setLoading(true)
     deletePrevCompany(id)
@@ -197,7 +203,7 @@ const PersonalInfo = ({ data }: any) => {
                     id="phone"
                     autocomplete="off"
                     placeholder=" "
-                    onKeyDown={handlePhoneChange} 
+                    onKeyDown={handlePhoneChange}
                   />
                   <label htmlFor="floatingInput" className="form-label fs-20">
                     Phone Number
@@ -367,8 +373,9 @@ const PersonalInfo = ({ data }: any) => {
                     <Accordion
                       // defaultActiveKey={index + 'key'}
                       key={index}
-                      className={`${styles.previous} ${index > 0 ? 'mt-3' : ''
-                        }`}
+                      className={`${styles.previous} ${
+                        index > 0 ? 'mt-3' : ''
+                      }`}
                     >
                       <Accordion.Item eventKey={index + 'key'}>
                         <Accordion.Header>{item.company_name}</Accordion.Header>

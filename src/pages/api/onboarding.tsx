@@ -209,5 +209,24 @@ export const updateBatchNo = async () => {
   }
 }
 
-
+export const updateUserdetails = async () => {
+  const token = localStorage.getItem('actu_token')
+  try {
+    const response: any = await api.get(
+      base_url_app + '/token/get-user-details',
+      {
+        headers: { Authorization: `Bearer ${token}` },
+      },
+    )
+    if (token && response?.data?.success) {
+      localStorage.setItem(
+        'userDetails',
+        JSON.stringify(response?.data?.data?.[0]),
+      )
+    }
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
 

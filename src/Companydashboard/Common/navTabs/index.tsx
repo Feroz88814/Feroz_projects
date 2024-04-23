@@ -1,6 +1,5 @@
 import React, { useState, Suspense, useEffect } from 'react'
 import { Tabs, Tab } from 'react-bootstrap'
-import styles from './navTabs.module.scss'
 // import Link from 'next/link'
 interface TabData {
   eventKey: string
@@ -34,7 +33,6 @@ const MyTabsComponent: React.FC<MyTabsComponentProps> = ({
       localStorage.setItem('tabKeys', key)
       setActiveKey(key)
       onTabChange(key)
-      console.log('Selected Tab Key:', key)
     }
   }
   useEffect(() => {
@@ -45,7 +43,7 @@ const MyTabsComponent: React.FC<MyTabsComponentProps> = ({
   }, [storedTabKey, onTabChange])
   return (
     <Tabs
-      className={`${styles.navTabs} act-nav-tablines`}
+      className="act-nav-tablines flex-nowrap ps-4 ps-md-0"
       activeKey={activeKey}
       onSelect={handleTabSelect}
     >

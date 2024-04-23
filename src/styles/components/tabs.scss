@@ -92,8 +92,15 @@
 
 .act-nav-tablines {
   border-color: var(--tab-border-color);
+  scrollbar-width: thin;
+  scrollbar-color: #2968e4 rgb(225, 221, 221);
+  padding-bottom: 20px !important;
+  overflow-x: auto;
   @include respond(small) {
     padding-inline: var(--space-inline) !important;
+  }
+  .nav-item {
+    min-width: fit-content;
   }
   .nav-link {
     position: relative;
@@ -104,7 +111,7 @@
     margin-inline-end: rem(30px);
     color: var(--gray-500);
     font-weight: var(--fw-500);
-
+    min-width: fit-content;
     @include respond(small) {
       padding-bottom: 1rem;
       margin-inline-end: rem(40px);

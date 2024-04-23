@@ -2,7 +2,6 @@ import React, { useState } from 'react'
 // import Button from 'react-bootstrap/Button'
 import Image from 'next/image'
 import DashboardLayout from '../../../../Companydashboard'
-import HeadingComponent from '../../../Common/Title'
 import styles from '../../dashboard.module.scss'
 import Link from 'next/link'
 import filterIcon from '../../../../../public/images/svg/dashboard/filter.svg'
@@ -14,6 +13,7 @@ import { useRouter } from 'next/router'
 import Modal from './Preferences/ModalContent'
 import FilterModal from '../CFO/FilterModal'
 import BackIcon from '../../../../Components/Common/BackIcon'
+import HeadingComponent from '../../../Common/Title'
 const Dashboard = ({ userData }: any) => {
 
   const [show, setShow] = useState(false)
@@ -85,7 +85,7 @@ const Dashboard = ({ userData }: any) => {
   return (
     <div>
       <DashboardLayout>
-        <div className={`${styles['act-dashboard-list']} py-md-2`}>
+        <div className={`${styles['act-dashboard-list']} flex-wrap gap-3 py-md-2`}>
           <div className='d-flex '>
             <div className={styles.act_backBtn} style={{ marginTop: "5px" }} onClick={handlePrevStep}>
               <BackIcon strokeColor="#000000" />
