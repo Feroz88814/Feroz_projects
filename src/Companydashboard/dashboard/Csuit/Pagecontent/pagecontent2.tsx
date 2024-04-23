@@ -87,7 +87,7 @@ const PageContent2 = (props: any) => {
                 name="ticket_symbol"
                 id="ticket_symbol"
                 // autoComplete="off"
-                placeholder=" "
+                placeholder=" $"
                 value={formData['inp1']}
                 onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                   handleInput('inp1', e.target.value)
