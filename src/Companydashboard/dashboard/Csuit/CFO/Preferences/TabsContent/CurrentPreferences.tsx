@@ -4,13 +4,14 @@ import EditIcon from '../../../../../../../public/images/svg/EditIcon.svg';
 import Image from 'next/image';
 
 function CurrentPreferences({ userData }: any) {
+  console.log(userData, "aaaaa");
 
   const preferencesData = [
     {
       title: 'Target Companies',
       buttonText: 'Edit',
       preferences: [
-        { name: 'Target Industry Sector', value: userData?.target_industry ? userData?.target_industry : '' },
+        { name: 'Target Industry Sector', value: userData.target_industry ? userData.target_industry : '' },
         { name: 'Target Market Cap Range', value: `$ ${userData.min_revenue / 1000000}M - $ ${userData.max_revenue / 1000000}M` },
         { name: 'Target Annual Revenue Range', value: `$ ${userData.min_revenue} - $ ${userData.max_revenue}` },
         { name: 'Your COO is expected to focus on these areas', value: userData.expected_focus_area ? userData.expected_focus_area.join(',') : ['Margin Expansion', 'M&A Experience', 'Controls & Risk Management'] },
@@ -29,7 +30,7 @@ function CurrentPreferences({ userData }: any) {
 
   return (
     <div>
-      {preferencesData.map((section, index) => (
+      {preferencesData && preferencesData.map((section, index) => (
         <div key={index} className={`${styles.preferenceType} px-4 pt-4`}>
           <div className="d-flex justify-content-between mb-4">
             <p className="fs-18 fw-medium txt-blue-70">{section.title}</p>
@@ -38,7 +39,7 @@ function CurrentPreferences({ userData }: any) {
             </button>
           </div>
           <div className="d-flex flex-wrap">
-            {section.preferences.map((preference, preferenceIndex) => (
+            {section.preferences && section.preferences.map((preference, preferenceIndex) => (
               <div key={preferenceIndex} className={`${styles.preference_list} mb-2`}>
                 <p className="fs-16 fw-medium mb-2">{preference.name}</p>
                 {Array.isArray(preference.value) ? (

@@ -42,7 +42,7 @@ const Step1: React.FC<Step1Props> = ({
   const handleSelectChange = (selectedValues: any[]) => {
     console.log('--31--', selectedValues)
     setJobRoles(selectedValues)
-    onSelectChange(selectedValues) // Pass selected values to parent component
+    onSelectChange(selectedValues) 
   }
 
 

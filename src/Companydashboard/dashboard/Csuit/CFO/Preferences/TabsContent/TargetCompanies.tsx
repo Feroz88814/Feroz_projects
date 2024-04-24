@@ -1,45 +1,48 @@
-import React from 'react'
-import styles from '../ModalContent/modal.module.scss'
-import { ErrorMessage, Field, Form, Formik } from 'formik'
-import MultiSelect from '../../../../../../Companydashboard/customDropdown/MultiSelect'
-import { companyUpdateSearch } from '../../../../../../pages/api/companiesLite'
+import React, { useState } from 'react';
+import styles from '../ModalContent/modal.module.scss';
+import { ErrorMessage, Field, Form, Formik } from 'formik';
+import MultiSelect from '../../../../../../Companydashboard/customDropdown/MultiSelect';
+import { companyUpdateSearch } from '../../../../../../pages/api/companiesLite';
 
 function TargetCompanies({ userData, data }: any) {
-  const options = data.flatMap((option: any) => {
-    const dropdown = option.onboardingOption[0]?.onboading_dropdown
-    if (dropdown) {
-      return dropdown.map((el: any) => ({
-        value: el.items,
-        label: el.items,
-      }))
-    }
-    return []
-  })
-  const [selectedValues, setSelectedvalues] = React.useState<string[]>([])
 
-  // Initial values based on userData
+  const options = data[1]?.onboardingOption[0]?.onboading_dropdown?.map(
+    (el: any) => ({ value: el.items, label: el.items })
+  );
+
+
+  const [jobRoles, setJobRoles] = useState<any[]>([]);
   const initialValues = {
     ticket_symbol: userData.min_revenue ? userData.min_revenue.toString() : '',
     company_name: userData.max_revenue ? userData.max_revenue.toString() : '',
   }
   React.useEffect(() => {
-    setSelectedvalues(userData.candidate_role ? [userData.candidate_role] : [])
-  }, [userData])
+    setJobRoles(userData.target_industry || []); 
+  }, [userData]);
 
+  let joinArray = jobRoles?.map((item) => item.value)
+
+ 
   const handleSubmit = async (values: any) => {
     const reqPayload: any = {
       search_id: userData._id,
-      target_industry: selectedValues[0],
+      target_industry: joinArray,
       min_revenue: values.ticket_symbol,
       max_revenue: values.company_name,
     }
     try {
       await companyUpdateSearch(reqPayload)
       // const updatedUserData = await getConnectData(userData._id);
-      // console.log(updatedUserData)
+
     } catch (error) {
       console.error('Error updating search:', error)
     }
+  }
+
+  const handleSelectChange = (selectedValues: any[]) => {
+    console.log('qniidubw', selectedValues)
+    setJobRoles(selectedValues)
+
   }
 
   return (
@@ -49,11 +52,11 @@ function TargetCompanies({ userData, data }: any) {
           <div className={`${styles.targetCompanies}`}>
             <div className="m-3">
               <h4 className="fs-20 fw-semibold mt-5">Target Industry Sector</h4>
+
               <MultiSelect
                 options={options}
-                setSelectedvalues={setSelectedvalues}
-                selectedvalues={selectedValues}
-                placeholder="I am looking for"
+                setSelectedvalues={handleSelectChange}
+                selectedvalues={jobRoles}
               />
             </div>
 

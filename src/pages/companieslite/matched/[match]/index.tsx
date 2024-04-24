@@ -19,12 +19,12 @@ const MatchedPage = () => {
             try {
                 const userDataString = Array.isArray(userData) ? userData.join(',') : userData.toString();
                 userDataObj = JSON.parse(userDataString);
-                localStorage.setItem('userDataObj', JSON.stringify(userDataObj)); // Save userDataObj to localStorage
+                localStorage.setItem('userDataObj', JSON.stringify(userDataObj)); 
             } catch (error) {
                 console.error("Error parsing userData:", error);
             }
         } else {
-            // If userData is null, check localStorage for previously saved userDataObj
+            
             const storedUserDataObj = localStorage.getItem('userDataObj');
             if (storedUserDataObj) {
                 userDataObj = JSON.parse(storedUserDataObj);

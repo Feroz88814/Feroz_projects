@@ -35,7 +35,7 @@ function ModalContent({ show, handleClose, userData }: any) {
       eventKey: 'Role Information',
       title: 'Role Information',
 
-      component: () => <RoleInformation userData={userData} data={data}/>,
+      component: () => <RoleInformation userData={userData} data={data} />,
     },
   ]
 
