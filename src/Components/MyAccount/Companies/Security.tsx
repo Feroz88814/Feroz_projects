@@ -141,7 +141,7 @@ const SecurityInfo = ({ data, predata }: any) => {
                     placeholder=" "
                   />
                   <label htmlFor="floatingInput" className="form-label fs-20">
-                    Retype your password
+                    Re-typeyour password
                   </label>
                   <ErrorMessage
                     className="error"

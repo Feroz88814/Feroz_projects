@@ -572,3 +572,9 @@
 .hello {
   display: none !important;
 }
+
+.build_heading{
+  @include respond(mobile) {
+   font-size: 32px !important;
+  }
+}
