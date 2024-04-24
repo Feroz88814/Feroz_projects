@@ -80,7 +80,7 @@ const TermsModal: React.FC<TermsModalProps> = ({
       size="lg"
       dialogClassName={`${styles['custom-modal']}`}
       backdrop="static"
-      keyboard={false}
+      keyboard={false} 
     >
       {/* Header Image */}
       {Array.isArray(headingContent) ? (

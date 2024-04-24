@@ -126,7 +126,7 @@ const ProfileHead = ({
             </h1>
             <p className={`${styles.act_recCard_des}`}>{subTitle}</p>
           </div>
-          <div className={`${styles.act_heading_btns} d-flex  gap-3 mb-3`}>
+          <div className={`${styles.act_heading_btns} d-flex align-items-center gap-3 mb-3`}>
             {showButtons &&
               tabkey !== 'Selected' &&
               tabkey !== 'Offer Declined' && (

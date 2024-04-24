@@ -8,17 +8,6 @@ const AllCfo = (props: any) => {
   const [activeTab, setActiveTab] = useState<string>(
     (props?.userData && props?.userData[0]?.shortlisted_id) || '',
   )
-  console.log(props.userData, 'handleOffer')
-  // React.useEffect(() => {
-  //   const params = {
-  //     key: "shortlisted_status",
-  //     value: "Accepted"
-  //   };
-  //   shortlistedCompany(params).then((res: any) => {
-  //     setUser(res?.data?.data);
-  //     setActiveTab(res && res?.data?.data[0]?.shortlisted_id || '');
-  //   });
-  // }, []);
 
   const handleTabSelect = (shortlistedId: string) => {
     setActiveTab(shortlistedId)
@@ -36,7 +25,7 @@ const AllCfo = (props: any) => {
             layout={width < 768 ? 'buttonTabs' : undefined}
           />
 
-          <div className={`${styles['act-cardtab-content']} col-lg-8`}>
+          <div className={`${styles['act-cardtab-content']} col-lg-8 mt-3 mt-md-0`}>
             <ProfileContent activeTab={activeTab} user={props.userData} />
           </div>
         </div>

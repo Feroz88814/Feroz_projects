@@ -56,6 +56,9 @@
       }
     }
   }
+  @media (max-width: 768px){
+    max-width: 90%;
+  }
 }
 .preferencesTabs {
   ul {
@@ -67,7 +70,7 @@
 }
 .targetCompanies {
   border-bottom: 1px solid var(--border-gray100);
-  height: 75vh;
+  height: 60vh; 
 }
 .checkbox_border_primary .form-check-input {
   border-color: blue !important;

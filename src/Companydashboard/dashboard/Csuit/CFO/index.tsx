@@ -15,7 +15,6 @@ import FilterModal from '../CFO/FilterModal'
 import BackIcon from '../../../../Components/Common/BackIcon'
 import HeadingComponent from '../../../Common/Title'
 const Dashboard = ({ userData }: any) => {
-
   const [show, setShow] = useState(false)
   const handleShow = () => setShow(true)
   const handleClose = () => setShow(false)
@@ -85,9 +84,15 @@ const Dashboard = ({ userData }: any) => {
   return (
     <div>
       <DashboardLayout>
-        <div className={`${styles['act-dashboard-list']} flex-wrap gap-3 py-md-2`}>
-          <div className='d-flex '>
-            <div className={styles.act_backBtn} style={{ marginTop: "5px" }} onClick={handlePrevStep}>
+        <div
+          className={`${styles['act-dashboard-list']} flex-wrap gap-3 py-md-2`}
+        >
+          <div className="d-flex ">
+            <div
+              className={styles.act_backBtn}
+              style={{ marginTop: '5px' }}
+              onClick={handlePrevStep}
+            >
               <BackIcon strokeColor="#000000" />
             </div>
             <HeadingComponent
@@ -155,7 +160,9 @@ const Dashboard = ({ userData }: any) => {
         />
       )}
 
-      {show && <Modal show={show} handleClose={handleClose} userData={userData} />}
+      {show && (
+        <Modal show={show} handleClose={handleClose} userData={userData} />
+      )}
     </div>
   )
 }

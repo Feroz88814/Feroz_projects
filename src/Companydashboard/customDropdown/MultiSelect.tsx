@@ -64,6 +64,9 @@ export default function MultiSelect({
 }: any) {
   return (
     <Select
+      styles={{
+        menu: (provided) => ({ ...provided, zIndex: 99 }),
+      }}
       placeholder="Select Options"
       classNamePrefix="multi-select"
       value={selectedvalues}
