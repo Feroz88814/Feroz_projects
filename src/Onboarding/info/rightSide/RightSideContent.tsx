@@ -29,6 +29,7 @@ import {
   saveData,
 } from '../../../pages/api/onboarding'
 import { showToast } from '../../../Components/Common/Methods'
+import AnnualSalary from './AnnualSalary'
 
 const RightSideContent = ({ setIsVideoSmall }: any) => {
   const router = useRouter()
@@ -638,7 +639,19 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
             </Step> */}
             {/* salary section starts */}
             <Step stepNumber={18 - 1} currentStep={currentStep}>
-              <ScreenWithSpeedometer
+              {/* <ScreenWithSpeedometer
+                data={data[17 - 1]}
+                chartHeading="Annual Base Salary"
+                handleChangeQut={handleChangeQut}
+                answerType="annualbasesalary"
+                dollarIcon="$"
+                alldata={alldata}
+                industryName={
+                  industry?.data?.answer || industry?.data[0]?.answer
+                }
+                revenue={revenue}
+              /> */}
+              <AnnualSalary
                 data={data[17 - 1]}
                 chartHeading="Annual Base Salary"
                 handleChangeQut={handleChangeQut}
