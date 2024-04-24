@@ -30,6 +30,8 @@ const InputOption = ({
     borderTop: '1px solid #EAEAEA',
   }
 
+
+
   const props = {
     ...innerProps,
     onMouseDown,
@@ -97,6 +99,10 @@ export default function MultiSelect({
       styles={{
         // Fixes the overlapping problem of the component
         menu: (provided) => ({ ...provided, zIndex: 9999 }),
+        placeholder: (provided) => ({
+          ...provided,
+          color: '#04102B', // Change the color to your desired color
+        }),
       }}
     />
   )
