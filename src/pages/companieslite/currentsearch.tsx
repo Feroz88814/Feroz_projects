@@ -9,11 +9,12 @@ import DashboardLayout from '../../Companydashboard'
 import { showToast } from '../../Components/Common/Methods'
 import dashboardIcon from '../../../public/images/dashboard/search_Logo.png'
 import { getSearchDashboarddata } from '../api/companiesLite'
+import ModalOverlay from '../../Onboarding/Common/screenOverlay'
 
 const RolesList = () => {
   const [dashData, setDashdata] = useState<any>([])
   const [loading, setLoading] = React.useState(false)
-  console.log(loading)
+
   const router = useRouter()
   const onViewListClick = (selectedItem: string, userData: any) => {
     router.push(
@@ -48,11 +49,12 @@ const RolesList = () => {
     <DashboardLayout>
       {dashData.Users && dashData.Users.length > 0 ? (
         <>
-          <div className={`${styles['act-list-head']} px-5`}>
+          <div className={`${styles['act-list-head']} px-md-5 py-3`}>
+            
             <div className={styles['act-dashboard-content']}>
               <HeadingComponent title="Current Searches" />
             </div>
-            <div className="btn-drop-down d-flex align-items-center gap-3 ">
+            <div className="btn-drop-down d-flex align-items-center gap-3 px-3">
               <Link
                 className={`${styles['act-btn-history']} act-btn act-border d-flex align-items-center gap-2 act-border-pri-info`}
                 href="/companieslite/history"
@@ -104,8 +106,14 @@ const RolesList = () => {
           </div>{' '}
         </>
       ) : (
-        <div className="search-content" style={{ height: 'calc(100vh - 76px)', alignContent: 'center' }}>
-          <div className={`d-flex justify-content-center`} style={{ margin: "0px 50px 50px 50px" }}>
+        <div
+          className="search-content"
+          style={{ height: 'calc(100vh - 76px)', alignContent: 'center' }}
+        >
+          <div
+            className={`d-flex justify-content-center`}
+            style={{ margin: '0px 50px 50px 50px' }}
+          >
             <Image
               className="p-2 p-md-0"
               src={dashboardIcon}
@@ -126,6 +134,7 @@ const RolesList = () => {
           </Link>
         </div>
       )}
+      {loading && <ModalOverlay />}
     </DashboardLayout>
   )
 }

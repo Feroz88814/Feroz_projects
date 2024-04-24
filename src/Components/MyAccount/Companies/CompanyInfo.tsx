@@ -13,6 +13,7 @@ import { getUserdetails } from '../../../pages/api/companiesOnboarding'
 //import axios from 'axios'
 
 const CompanyInfo = ({ companydata }: any) => {
+  console.log('raj', companydata)
   const [image, setImage] = useState<any>()
   const { data } = Datafetch('ceo')
   const [typebusiness, setTypeBusiness] = useState([
@@ -141,6 +142,7 @@ const CompanyInfo = ({ companydata }: any) => {
                         values={location}
                         onChange={(selected: any) => setLocation(selected)}
                         options={optionlocation}
+                        labelShow
                       />
                       // <Field
                       //   type="text"
@@ -172,6 +174,7 @@ const CompanyInfo = ({ companydata }: any) => {
                         values={typebusiness}
                         onChange={(selected: any) => setTypeBusiness(selected)}
                         options={options}
+                        labelShow
                       />
                     )}
                   />
@@ -193,6 +196,8 @@ const CompanyInfo = ({ companydata }: any) => {
                         values={industry}
                         onChange={(selected: any) => setIndustry(selected)}
                         options={industryOptions}
+                        labelShow
+                      
                       />
                     )}
                   />
