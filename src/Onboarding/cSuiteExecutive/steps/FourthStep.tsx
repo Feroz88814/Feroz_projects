@@ -3,22 +3,31 @@ import StepComponent from '../../Common/StepComponent'
 import SpeedoMeter from '../../../Components/Common/SpeedMeter'
 import styles from '../../Common/Onboarding.module.scss'
 import RangeSlider from '../../../Components/Common/rangeInput'
-import { formatNumber } from '../../../Components/Common/Methods'
+import { findRange, formatNumber } from '../../../Components/Common/Methods'
 
 const FourthStep = ({ data, handleChangeQut, alldata }: any) => {
-  const rcsliderOptions = data?.onboardingOption
+  const rcsliderOptions1 = data?.onboardingOption
+  const rcsliderOptions = rcsliderOptions1?.map((va: any, index: any) => {
+    return {
+      ...va,
+      steps: index === 0 ? 20 : index === 1 ? 100 : index === 2 ? 100 : 100,
+    }
+  })
 
   const defaultValue = alldata[data.postID]?.answer as number
-  // const defaultOptions = rcsliderOptions.filter(
-  //   (va: any) => va.max < defaultValue,
-  // )
-  const [selectedOption, setSelectedOption] = useState(rcsliderOptions[0].label)
+  const defaultOptions = findRange(defaultValue, rcsliderOptions)
 
-  const [selectedRange, setSelectedRange] = useState(rcsliderOptions[0])
-  const [sliderValue, setSliderValue] = useState<any>(
-    defaultValue || Number(rcsliderOptions[0].min),
+  const [selectedOption, setSelectedOption] = useState(
+    defaultOptions?.label || rcsliderOptions[0].label,
   )
 
+  const [sliderValue, setSliderValue] = useState<any>(
+    defaultValue || rcsliderOptions[0].min,
+  )
+
+  const [selectedRange, setSelectedRange] = useState(
+    defaultOptions || rcsliderOptions[0],
+  )
   const handleSliderChange = (value: any) => {
     setSliderValue(value)
   }
@@ -71,33 +80,34 @@ const FourthStep = ({ data, handleChangeQut, alldata }: any) => {
             </label>
           ))}
         </div>
+        {selectedRange.label !== '100000 and above' && (
+          <div className="mt-5 pt-2">
+            <RangeSlider
+              min={parseInt(selectedRange.min)}
+              max={parseInt(selectedRange.max)}
+              value={sliderValue}
+              onChange={handleSliderChange}
+              onChangeComplete={handleAfterChange}
+              unit=""
+            />
 
-        <div className="mt-5 pt-2">
-          <RangeSlider
-            min={parseInt(selectedRange.min)}
-            max={parseInt(selectedRange.max)}
-            value={sliderValue}
-            onChange={handleSliderChange}
-            onChangeComplete={handleAfterChange}
-            unit=""
-          />
-
-          <div className="d-flex justify-content-between mt-1">
-            <span>
-              {formatNumber(parseInt(selectedRange.min))}{' '}
-              {selectedRange.unit_for_min}{' '}
-            </span>
-            <span>
-              {formatNumber(parseInt(selectedRange.max))} {selectedRange.unit}
-            </span>
+            <div className="d-flex justify-content-between mt-1">
+              <span>
+                {formatNumber(parseInt(selectedRange.min))}{' '}
+                {selectedRange.unit_for_min}{' '}
+              </span>
+              <span>
+                {formatNumber(parseInt(selectedRange.max))} {selectedRange.unit}
+              </span>
+            </div>
+            <p
+              className="fs-14 mt-3"
+              style={{ fontStyle: 'italic', color: 'rgba(50, 50, 50, 0.75)' }}
+            >
+              Slide to change numbers
+            </p>
           </div>
-          <p
-            className="fs-14 mt-3"
-            style={{ fontStyle: 'italic', color: 'rgba(50, 50, 50, 0.75)' }}
-          >
-            Slide to change numbers
-          </p>
-        </div>
+        )}
       </div>
       <div className="">
         <SpeedoMeter dataSet={0} />

@@ -5,40 +5,63 @@ import SpeedoMeter from '../../../Components/Common/SpeedMeter'
 import styles from '../../Common/Onboarding.module.scss'
 import RangeSlider from '../../../Components/Common/rangeInput'
 import { getRevenueComparisonData } from '../../../pages/api/onboardingSec'
+import { numberTodollars } from '../../../Components/Common/Methods'
 
 const ThirdStep = (props: any) => {
   const { setIsVideoSmall, data, handleChangeQut, alldata, dollarIcon } = props
 
-  const rcsliderOptions = data?.onboardingOption
+  const convertDollars = (dollars: any, unit: any) => {
+    if (unit === 'Mn') {
+      return dollars * 1000000
+    } else if (unit === 'Bn') {
+      return dollars * 1000000000
+    }
+  }
+  const findRange = (number: any) => {
+    for (let i = 0; i < rcsliderOptions.length; i++) {
+      const range = rcsliderOptions[i]
+      const minValue = range.min
+      const maxValue = range.max || Infinity // If max is not specified, set it to Infinity
+      if (number >= minValue && number < maxValue) {
+        return range
+      }
+    }
+  }
+
+  const rcsliderOptions1 = data?.onboardingOption
+  const rcsliderOptions = rcsliderOptions1?.map((va: any, index: any) => {
+    return {
+      ...va,
+      min: convertDollars(va?.min, va?.unit_for_min),
+      max: convertDollars(va?.max, va?.unit_for_max),
+      steps: index === 0 ? 5 : index === 1 ? 10 : index === 2 ? 100 : 100,
+    }
+  })
+  const reDefault = rcsliderOptions[0]
 
   React.useEffect(() => {
     setIsVideoSmall(true)
   }, [])
-
   const defaultValue = alldata[data.postID]?.answer as number
-  const defaultUnit = defaultValue > 1000000000 ? 'Bn' : 'Mn'
-  const silderDefault: any =
-    defaultUnit === 'Bn' ? defaultValue / 1000000000 : defaultValue / 1000000
+  const silderDefault = defaultValue
   const sliderValuedefault = isNaN(silderDefault)
-    ? rcsliderOptions[0].min
+    ? reDefault.min
     : silderDefault
-  const defaultOptions = rcsliderOptions.filter(
-    (va: any) => va.unit_for_min === defaultUnit,
-  )
+  const defaultOptions = findRange(defaultValue)
+
   const [selectedOption, setSelectedOption] = useState(
-    defaultOptions[0].label || rcsliderOptions[0].label,
+    defaultOptions?.label || reDefault.label,
   )
 
   const [selectedRange, setSelectedRange] = useState(
-    defaultOptions[0] || rcsliderOptions[0],
+    defaultOptions || reDefault,
   )
 
   const [sliderValue, setSliderValue] = useState<any>(sliderValuedefault)
   const [activeUnit, setActiveUnit] = useState<any>(
-    defaultOptions[0].unit_for_min || rcsliderOptions[0].unit_for_min,
+    defaultOptions?.unit_for_min || reDefault.unit_for_min,
   )
-
-  const handleSliderChange = (value: any) => {
+  const handleSliderChange = (value: number | number[]) => {
     setSliderValue(value)
   }
 
@@ -54,27 +77,26 @@ const ThirdStep = (props: any) => {
   )?.[0][1]
 
   const [silderData, setSliderData] = useState<any>(0)
-
   React.useEffect(() => {
-    const convertValue =
-      sliderValue + (activeUnit === 'Mn' ? '000000' : '000000000')
+    const convertValue = sliderValue
     const qutParam = {
       question_id: data?.postID || 2,
       answer_type: 'revenue',
       answer: Number(convertValue),
       key_attribute: data?.keyAttr,
-      sec_data: sliderValue,
+      sec_data: silderData || sliderValue,
     }
     handleChangeQut(qutParam)
   }, [sliderValue])
 
   React.useEffect(() => {
     handleAfterChange(sliderValue)
-  }, [activeUnit])
+  }, [activeUnit, selectedRange])
+
   const [errorLabel, setErrorLabel] = useState(false)
   const handleAfterChange = (value: any) => {
     setErrorLabel(true)
-    const convertValue = value + (activeUnit === 'Mn' ? '000000' : '000000000')
+    const convertValue = value
     const reqBody = {
       industry: getSelectCompany?.answer,
       revenue: Number(convertValue),
@@ -116,34 +138,31 @@ const ThirdStep = (props: any) => {
           ))}
         </div>
 
-        <div className="mt-5 pt-2">
-          <RangeSlider
-            min={parseInt(selectedRange.min)}
-            max={selectedRange.max === '1' ? 1000 : parseInt(selectedRange.max)}
-            value={sliderValue}
-            onChange={handleSliderChange}
-            onChangeComplete={handleAfterChange}
-            format={'dollars'}
-            unit={selectedRange.unit_for_min}
-            dollarIcon={dollarIcon}
-          />
-          <div className="d-flex justify-content-between mt-1">
-            <span>
-              {dollarIcon}
-              {selectedRange.min} {selectedRange.unit_for_min}{' '}
-            </span>
-            <span>
-              {dollarIcon}
-              {selectedRange.max} {selectedRange.unit_for_max}
-            </span>
+        {selectedRange.label !== 'Above $100 Bn' && (
+          <div className="mt-5 pt-4 pt-md-2">
+            <RangeSlider
+              min={parseInt(selectedRange.min)}
+              max={parseInt(selectedRange.max)}
+              value={sliderValue}
+              onChange={handleSliderChange}
+              onChangeComplete={handleAfterChange}
+              format={'dollars'}
+              unit={''}
+              step={convertDollars(selectedRange.steps, 'Mn')}
+              dollarIcon={dollarIcon}
+            />
+            <div className="d-flex justify-content-between mt-1">
+              <span>{numberTodollars(selectedRange.min)}</span>
+              <span>{numberTodollars(selectedRange.max)}</span>
+            </div>
+            <p
+              className="fs-14 mt-3"
+              style={{ fontStyle: 'italic', color: 'rgba(50, 50, 50, 0.75)' }}
+            >
+              Slide to change numbers
+            </p>
           </div>
-          <p
-            className="fs-14 mt-3"
-            style={{ fontStyle: 'italic', color: 'rgba(50, 50, 50, 0.75)' }}
-          >
-            Slide to change numbers
-          </p>
-        </div>
+        )}
       </div>
       <div className="act-panelcard-highlight">
         <SpeedoMeter
