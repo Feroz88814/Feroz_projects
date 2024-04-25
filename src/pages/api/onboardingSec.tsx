@@ -101,6 +101,14 @@ export const getPMIndex = async (params: any) => {
   }
 }
 
-
-
-
+export const getNoofEmployee = async (params: any) => {
+  try {
+    const response = await axios.get(
+      base_url_sec + '/getEmployeeComparisionData',
+      { params },
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}

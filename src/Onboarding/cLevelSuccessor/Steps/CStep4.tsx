@@ -4,15 +4,21 @@ import SpeedoMeter from '../../../Components/Common/SpeedMeter'
 import styles from '../../Common/Onboarding.module.scss'
 import RangeSlider from '../../../Components/Common/rangeInput'
 import { findRange, formatNumber } from '../../../Components/Common/Methods'
+import { getNoofEmployee } from '../../../pages/api/onboardingSec'
 
 const CStep4 = ({ data, handleChangeQut, alldata }: any) => {
   const rcsliderOptions1 = data?.onboardingOption
   const rcsliderOptions = rcsliderOptions1?.map((va: any, index: any) => {
     return {
       ...va,
-      steps: index === 0 ? 20 : index === 1 ? 100 : index === 2 ? 100 : 100,
+      steps: index === 0 ? 50 : index === 1 ? 100 : index === 2 ? 100 : 100,
     }
   })
+  const getSelectCompany: any = Object.entries(alldata).filter(
+    (k: any) =>
+      k[1].answer_type === 'userType' || k[1].answer_type === 'industry',
+  )?.[0][1]
+
   const defaultValue = alldata[data.postID]?.answer as number
   const defaultOptions = findRange(defaultValue, rcsliderOptions)
 
@@ -50,11 +56,38 @@ const CStep4 = ({ data, handleChangeQut, alldata }: any) => {
   }, [sliderValue])
 
   const [errorLabel, setErrorLabel] = useState(false)
-  const [silderData, setSliderData] = useState()
-  const handleAfterChange = () => {
-    setSliderData(sliderValue)
+  const [silderData, setSliderData] = useState<any>()
+  const handleAfterChange = (value: any) => {
+    //setSliderData(sliderValue)
+    const convertValue = value
+    const reqBody = {
+      industry_grp: getSelectCompany?.answer,
+      no_of_emp: Number(convertValue),
+    }
+
+    getNoofEmployee(reqBody)
+      .then((res: any) => {
+        const value = res?.data || 0
+        const secRes = value?.replace(/[^0-9\.]+/g, '')
+        const setChartVa =
+          secRes < 25
+            ? 25
+            : secRes > 25 && secRes < 75
+              ? 75
+              : secRes > 75 && secRes <= 100
+                ? 100
+                : 0
+        setSliderData(setChartVa || 0)
+      })
+      .catch((error: any) => {
+        console.log('error', error)
+        setSliderData(0)
+      })
   }
-  console.log(silderData)
+  React.useEffect(() => {
+    handleAfterChange(sliderValue)
+  }, [selectedRange])
+
   return (
     <div className={`${styles.act_stepsgrid} `}>
       <div>
@@ -112,9 +145,9 @@ const CStep4 = ({ data, handleChangeQut, alldata }: any) => {
           </div>
         )}
       </div>
-      <div className="">
+      <div className="act-panelcard-highlight">
         <SpeedoMeter
-          dataSet={0}
+          dataSet={silderData}
           title={`Size of your company by Employees`}
           errorLabel={errorLabel}
         />

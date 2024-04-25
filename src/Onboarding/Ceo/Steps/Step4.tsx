@@ -37,7 +37,7 @@ const Step4 = ({ data, handleChangeQut, alldata, answerType }: any) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sliderValue])
 
-  const [silderData, setSliderData] = useState()
+  const [silderData, setSliderData] = useState(parseInt(rcOption.min))
   const [errorLabel, setErrorLabel] = useState(false)
   const handleAfterChange = (value: any) => {
     setSliderData(value)
