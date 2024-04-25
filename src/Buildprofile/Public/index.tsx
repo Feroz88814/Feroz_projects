@@ -269,7 +269,7 @@ const PublicPage = () => {
 
           <p className="fs-18">
             Not sure how Actualized works?{' '}
-            <Link className="act-link act-link--pri text-capitalize" href={'/'}>
+            <Link className="act-link act-link--pri text-capitalize" href={'/contact'}>
               {' '}
               Explore here
             </Link>
