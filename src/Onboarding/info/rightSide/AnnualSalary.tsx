@@ -102,6 +102,11 @@ const AnnualSalary = ({
         })
     }
   }
+
+  React.useEffect(() => {
+    handleAfterChange(sliderValue)
+  }, [selectedRange])
+
   return (
     <div className={`${styles.act_stepsgrid} `}>
       <div>
