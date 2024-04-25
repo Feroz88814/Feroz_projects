@@ -3,8 +3,16 @@ import StepComponent from '../../Common/StepComponent'
 import SpeedoMeter from '../../../Components/Common/SpeedMeter'
 import styles from '../../Common/Onboarding.module.scss'
 import RangeSlider from '../../../Components/Common/rangeInput'
-import { findRange, numberTodollars } from '../../../Components/Common/Methods'
-import { getExecutiveSalaryComparisonData } from '../../../pages/api/onboardingSec'
+import {
+  calculatePercentages,
+  findRange,
+  numberTodollars,
+} from '../../../Components/Common/Methods'
+import {
+  getAnnualStockGrantComparisonData,
+  getExecutiveBonusComparisonData,
+  getExecutiveSalaryComparisonData,
+} from '../../../pages/api/onboardingSec'
 import { getUserType } from '../../../pages/api/onboarding'
 
 const AnnualSalary = ({
@@ -28,11 +36,27 @@ const AnnualSalary = ({
   }
   const rcsliderOptions1 = data?.onboardingOption
   const rcsliderOptions = rcsliderOptions1?.map((va: any, index: any) => {
-    return {
-      ...va,
-      min: convertDollars(va?.min, va?.unit_for_min),
-      max: convertDollars(va?.max, va?.unit_for_max),
-      steps: index === 0 ? 5 : 50,
+    if (answerType === 'targetBonus') {
+      return {
+        ...va,
+        min: convertDollars(va?.min, va?.unit_for_min),
+        max: convertDollars(va?.max, va?.unit_for_max),
+        steps: index === 0 || index === 1 ? 5 : 50,
+      }
+    } else if (answerType === 'annualvalueofstock') {
+      return {
+        ...va,
+        min: convertDollars(va?.min, va?.unit_for_min),
+        max: convertDollars(va?.max, va?.unit_for_max),
+        steps: index === 0 || index === 1 ? 5 : index === 2 ? 50 : 500,
+      }
+    } else {
+      return {
+        ...va,
+        min: convertDollars(va?.min, va?.unit_for_min),
+        max: convertDollars(va?.max, va?.unit_for_max),
+        steps: index === 0 ? 5 : 50,
+      }
     }
   })
   const defaultValue = alldata[data.postID]?.answer as number
@@ -82,17 +106,70 @@ const AnnualSalary = ({
 
   const [errorLabel, setErrorLabel] = useState(false)
   const [silderData, setSliderData] = useState<any>()
+  const [annualCash, setAnnualCash] = React.useState<any>()
+  React.useEffect(() => {
+    if (answerType === 'targetBonus') {
+      const test: any = Object.values(alldata).filter((itm: any) => {
+        if (itm.answer_type === 'annualbasesalary') {
+          return itm
+        }
+      })
+      const cashBonus = calculatePercentages(test[0]?.answer, sliderValue)
+      setAnnualCash(cashBonus)
+    }
+  }, [sliderValue])
+
   const handleAfterChange = (value: any) => {
     setSliderData(value)
     const userType = getUserType('user')
     const reqBodyForExecSalaryComp = {
       industry: industryName,
       revenue: revenue,
-      designation: userType != 'CEO' ? getTitle?.[1] : userType,
+      designation: userType != 'CEO' ? getTitle?.[1] || userType : userType,
       salary: value,
     }
+    const reqBodyForExecBonusComp = {
+      industry: industryName,
+      revenue: revenue,
+      designation: userType != 'CEO' ? getTitle?.[1] || userType : userType,
+      CashBonusVal: parseInt(annualCash) || 0, // need to relook
+    }
+    const reqBodyForAnnualStockComp = {
+      industry: industryName,
+      revenue: revenue,
+      designation: userType != 'CEO' ? getTitle?.[1] || userType : userType,
+      AnnualStockGrandVal: value,
+    }
+
     if (answerType === 'annualbasesalary') {
       getExecutiveSalaryComparisonData(reqBodyForExecSalaryComp)
+        .then((res: any) => {
+          setSliderData(res?.data)
+        })
+        .catch((error: any) => {
+          console.log('error', error)
+          setSliderData(null)
+        })
+    } else if (answerType === 'targetBonus') {
+      const reqBody = {
+        ...reqBodyForExecBonusComp,
+        CashBonusVal: value,
+      }
+
+      getExecutiveBonusComparisonData(reqBody)
+        .then((res: any) => {
+          if (res === null) {
+            setSliderData(0)
+            return
+          }
+          setSliderData(res?.data as number)
+        })
+        .catch((error: any) => {
+          console.log('error', error)
+          setSliderData(null)
+        })
+    } else if (answerType === 'annualvalueofstock') {
+      getAnnualStockGrantComparisonData(reqBodyForAnnualStockComp)
         .then((res: any) => {
           setSliderData(res?.data)
         })

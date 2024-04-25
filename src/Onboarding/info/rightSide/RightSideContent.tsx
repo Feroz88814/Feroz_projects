@@ -14,7 +14,7 @@ import TopAcheivements from '../TopAcheivements'
 import ComingSoonScreenSlider from '../ComingSoonScreenWithRange'
 import EverLedAnIpo from '../EverLedAnIpo'
 import NetImpact from '../NetImpact'
-import ScreenWithSpeedometer from '../ScreenWithSpeedometer'
+//import ScreenWithSpeedometer from '../ScreenWithSpeedometer'
 import ComingSoonWithInput from '../ComingSoonWithInput'
 import CapturedValues from '../CapturedValues'
 import SuccessMsgPage from '../SuccessMsgPage'
@@ -665,7 +665,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
               />
             </Step>
             <Step stepNumber={19 - 1} currentStep={currentStep}>
-              <ScreenWithSpeedometer
+              <AnnualSalary
                 data={data[18 - 1]}
                 chartHeading="Annual cash bonus"
                 handleChangeQut={handleChangeQut}
@@ -703,12 +703,24 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
               />
             </Step>
             <Step stepNumber={22 - 1} currentStep={currentStep}>
-              <ScreenWithSpeedometer
+              {/* <ScreenWithSpeedometer
                 data={data[21 - 1]}
                 chartHeading="Annual Value of Stock Grant"
                 handleChangeQut={handleChangeQut}
                 answerType="annualvalueofstock"
                 alldata={alldata}
+                industryName={
+                  industry?.data?.answer || industry?.data[0]?.answer
+                }
+                revenue={revenue}
+              /> */}
+              <AnnualSalary
+                data={data[21 - 1]}
+                chartHeading="Annual Value of Stock Grant"
+                handleChangeQut={handleChangeQut}
+                answerType="annualvalueofstock"
+                alldata={alldata}
+                dollarIcon="$"
                 industryName={
                   industry?.data?.answer || industry?.data[0]?.answer
                 }
