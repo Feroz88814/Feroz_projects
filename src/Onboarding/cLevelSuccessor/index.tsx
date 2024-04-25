@@ -241,7 +241,7 @@ const CLevelSuccessor = (props: VideoTypeProps) => {
               Not sure how Actualized works?{' '}
               <Link
                 className="act-link act-link--pri text-capitalize"
-                href={'/'}
+                href={'/contact'}
               >
                 {' '}
                 Explore here
