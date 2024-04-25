@@ -4,17 +4,21 @@ export const CommonContext = React.createContext<any>({})
 
 const GlobalContext = ({ children }: { children: React.ReactNode }) => {
   const [userLoggedIn, setUserLoggedIn] = React.useState(false)
+  const [userDetails, setUserDetails] = React.useState<any>(null)
   const router = useRouter()
   React.useEffect(() => {
     if (typeof window !== 'undefined') {
       const token = localStorage.getItem('actu_token')
-      const userDetails = localStorage.getItem('userDetails')
-      setUserLoggedIn(!!token && !!userDetails)
+      const user: any = localStorage.getItem('userDetails')
+      setUserDetails(JSON.parse(user))
+      setUserLoggedIn(!!token && !!user)
     }
   }, [router.pathname])
 
   return (
-    <CommonContext.Provider value={{ userLoggedIn, setUserLoggedIn }}>
+    <CommonContext.Provider
+      value={{ userLoggedIn, setUserLoggedIn, userDetails }}
+    >
       {children}
     </CommonContext.Provider>
   )

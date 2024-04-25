@@ -9,7 +9,15 @@ import styles from './buildteam.module.scss'
 gsap.registerPlugin(ScrollTrigger)
 
 const BuildbestTeam = (props: any) => {
-  const { heading, contentData, videoUrl, buttonURL = '/', buttonURL2 = '/', buttonText, buttonText2 } = props
+  const {
+    heading,
+    contentData,
+    videoUrl,
+    buttonURL = '/',
+    buttonURL2 = '/',
+    buttonText,
+    buttonText2,
+  } = props
   // const [openAccordionIndex, setOpenAccordionIndex] = useState<number | null>(null);
 
   // const toggleAccordion = (index: number) => {
@@ -65,7 +73,7 @@ const BuildbestTeam = (props: any) => {
         start: 'top 80%', // Adjust the start position as needed
       },
     })
-    
+
     if (window.innerWidth >= 768) {
       // gsap.set('.photo:not(:first-child)', {
       //   clipPath: 'circle(0% at 0% 100%)',
@@ -117,18 +125,22 @@ const BuildbestTeam = (props: any) => {
                   </React.Fragment>
                 ))}
                 <div className={`${styles['act-link-grid']} blockcateg`}>
-                  <Link
-                    href={buttonURL}
-                    className="act-btn act-btn-primary act-btn--lg act-fitcnt"
-                  >
-                    {buttonText}
-                  </Link>
-                  <Link
-                    href={buttonURL2}
-                    className="act-btn act-border act-border-pri-info act-fitcnt"
-                  >
-                    {buttonText2}
-                  </Link>
+                  {buttonText && (
+                    <Link
+                      href={buttonURL}
+                      className="act-btn act-btn-primary act-btn--lg act-fitcnt"
+                    >
+                      {buttonText}
+                    </Link>
+                  )}
+                  {buttonText2 && (
+                    <Link
+                      href={buttonURL2}
+                      className="act-btn act-border act-border-pri-info act-fitcnt"
+                    >
+                      {buttonText2}
+                    </Link>
+                  )}
                 </div>
               </Col>
               <Col md={6}>

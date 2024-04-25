@@ -25,7 +25,7 @@ const LoginForm = (props: any) => {
   const router = useRouter()
   React.useEffect(() => {
     if (isuserLoggedIn()) {
-      router.push('/executive-dashboard/dashboard')
+      router.push('/')
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
