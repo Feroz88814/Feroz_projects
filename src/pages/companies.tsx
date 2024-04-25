@@ -7,26 +7,37 @@ import YourData from '../Components/Home/YourData'
 import FAQ from '../Components/Executive/FAQ'
 import Slider from '../Components/Slider'
 import BuildbestTeam from '../Components/Companies/BuildbestTeam'
+import { CommonContext } from '../Components/Common/GlobalContext'
 // import GalleryComponent from '../Components/Common/ScrollSticky'
 
 const Companies = ({ data, error }: any) => {
-  console.log('raj', data, error)
   const contentData = [
     {
       heading: 'The modern way to hire',
       subText:
         'Access the full market for the C-suite talent, based on real performance and price data.',
-        buttonURL: '/'
+      buttonURL: '/',
     },
     {
       heading: 'Create an ‘Always-ready’ Successor Bench',
       subText:
         'Identify an engage with future C-suite talent in the market. Build your brand.e market.',
-        buttonText: 'Acquire Talent',
-        buttonURL2: '/'
+      buttonText: 'Acquire Talent',
+      buttonURL2: '/',
     },
     // Add more items as needed
   ]
+
+  const { userLoggedIn } = React.useContext(CommonContext)
+
+  if (error) {
+    return (
+      <h1 className="text-center w-100 h-100 my-5">
+        something went wrong please refresh the page
+      </h1>
+    )
+  }
+
   return (
     <>
       <Banner
@@ -34,22 +45,26 @@ const Companies = ({ data, error }: any) => {
         videoUrl="video/executive12.mp4"
         bannerText={data?.banner?.heading}
         bannerDescription={data.banner.subText}
-        buttonText={data?.banner?.cta.company.text}
-        buttonText2={data?.banner?.cta.acquire.text}
+        buttonText={!userLoggedIn && data?.banner?.cta.company.text}
+        buttonText2={!userLoggedIn && data?.banner?.cta.acquire.text}
         buttonURL={data?.banner?.cta.company.url}
         buttonURL2={data?.banner?.cta.acquire.url}
       />
       <PlatformCeo heading={data.intro.heading} subText={data.intro.content} />
       <BuildbestTeam
         heading={data.dashboard.heading}
-        buttonText={data.dashboard.cta.company.text}
-        buttonText2={data.dashboard.cta.acquire.text}
+        buttonText={!userLoggedIn && data.dashboard.cta.company.text}
+        buttonText2={!userLoggedIn && data.dashboard.cta.acquire.text}
         videoUrl="video/companies.mp4"
         contentData={contentData}
       />
       {/* <GalleryComponent /> */}
 
-      <YourData className="act-secondary" heading={data.hero.heading} subText={data.hero.content} />
+      <YourData
+        className="act-secondary"
+        heading={data.hero.heading}
+        subText={data.hero.content}
+      />
 
       <Slider
         sliderHeading={data.industryPersp.heading}

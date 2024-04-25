@@ -66,9 +66,9 @@ const Header: React.FC = () => {
 
   // only for mobile
   const { width } = useWindowSize()
-  const mobileThreshold = 768
-  const isMobile = width < mobileThreshold
-  const { userLoggedIn, setUserLoggedIn } = React.useContext(CommonContext)
+  const isMobile = width < 768
+  const { userLoggedIn, setUserLoggedIn, userDetails } =
+    React.useContext(CommonContext)
 
   useEffect(() => {
     if (isMobile && styles.bodyoverflow) {
@@ -218,7 +218,13 @@ const Header: React.FC = () => {
                         <ul>
                           <li
                             onClick={() =>
-                              router.push('/executive-dashboard/dashboard')
+                              router.push(
+                                `/${
+                                  userDetails?.company_id
+                                    ? 'companieslite'
+                                    : 'executive-dashboard'
+                                }/dashboard`,
+                              )
                             }
                           >
                             Dashboard

@@ -146,12 +146,14 @@ const Banner: React.FC<BannerProps> = ({
                   <p className="fs-20 px-4 px-md-5 mx-xl-5 gsp-des">
                     {bannerDescription}
                   </p>
-                  <Link
-                    href={buttonURL || '/'}
-                    className="act-btn act-btn--lg act-btn-default mt-4 mt-md-5 gsp-link"
-                  >
-                    {buttonText}
-                  </Link>
+                  {buttonText && (
+                    <Link
+                      href={buttonURL || '/'}
+                      className="act-btn act-btn--lg act-btn-default mt-4 mt-md-5 gsp-link"
+                    >
+                      {buttonText}
+                    </Link>
+                  )}
                 </Col>
               ) : // Compaines page
               isCompaniesPage ? (
@@ -169,18 +171,22 @@ const Banner: React.FC<BannerProps> = ({
                     {bannerDescription}
                   </p>
                   <div className={styles.act_btngroup}>
-                    <Link
-                      href={'companies/buildcompany' || '/'}
-                      className="act-btn act-btn-auto act-btn-default gsp-link"
-                    >
-                      {buttonText}
-                    </Link>
-                    <Link
-                      href={buttonURL2 || '/'}
-                      className="act-btn act-border act-btn-auto act-btn--txt-wh gsp-link"
-                    >
-                      {buttonText2}
-                    </Link>
+                    {buttonText && (
+                      <Link
+                        href={'companies/buildcompany'}
+                        className="act-btn act-btn-auto act-btn-default gsp-link"
+                      >
+                        {buttonText}
+                      </Link>
+                    )}
+                    {buttonText2 && (
+                      <Link
+                        href={buttonURL2 || '/'}
+                        className="act-btn act-border act-btn-auto act-btn--txt-wh gsp-link"
+                      >
+                        {buttonText2}
+                      </Link>
+                    )}
                   </div>
                 </Col>
               ) : (

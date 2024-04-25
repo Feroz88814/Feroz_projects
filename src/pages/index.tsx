@@ -12,16 +12,16 @@ import { CommonContext } from '../Components/Common/GlobalContext'
 
 export default function Home({ data, error }: any) {
   const videoUrl = './api/proxy-video'
-  const { userLoggedIn } = React.useContext(CommonContext)
+  const { userLoggedIn, userDetails } = React.useContext(CommonContext)
 
   if (error) {
     return (
       <h1 className="text-center w-100 h-100 my-5">
         something went wrong please refresh the page
-        
       </h1>
     )
   }
+
   return (
     <>
       <Head>
@@ -43,7 +43,11 @@ export default function Home({ data, error }: any) {
         buttonText={userLoggedIn ? 'My Dashboard' : data?.banner?.cta.text}
         buttonURL={
           userLoggedIn
-            ? '/executive-dashboard/dashboard'
+            ? `/${
+                userDetails?.company_id
+                  ? 'companieslite'
+                  : 'executive-dashboard'
+              }/dashboard`
             : data?.banner?.cta.link
         }
       />
@@ -64,7 +68,13 @@ export default function Home({ data, error }: any) {
         dynamicTexts={data.hero.headingTextSlider}
         buttonText={userLoggedIn ? 'My Dashboard' : data.hero.ctaText}
         url={
-          userLoggedIn ? '/executive-dashboard/dashboard' : data.hero.ctaLink
+          userLoggedIn
+            ? `/${
+                userDetails?.company_id
+                  ? 'companieslite'
+                  : 'executive-dashboard'
+              }/dashboard`
+            : data.hero.ctaLink
         }
       />
       <Slider
