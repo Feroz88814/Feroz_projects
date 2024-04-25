@@ -58,6 +58,9 @@ input[type="password"]{
     @include respond(small) {
       gap: rem(30px);
     }
+    @include respond(mobile) {
+      padding-top: rem(0px);
+    }
   }
 }
 

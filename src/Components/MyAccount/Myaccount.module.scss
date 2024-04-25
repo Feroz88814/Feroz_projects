@@ -97,10 +97,10 @@
   float: right;
 }
 
-.tablebgheader {
-  background: #dee3fb !important;
-  border: 1px solid #fff;
-}
+// .tablebgheader {
+//   background: #dee3fb !important;
+//   border: 1px solid #fff;
+// }
 .tableStatuspaid {
   background: #cdf7c3;
   border-radius: 5px;
@@ -168,4 +168,52 @@
   table {
     min-width: 700px;
   }
+}
+
+
+.custom_table{
+  thead{
+    tr{
+      th{
+        padding: 0;
+        color: #000;
+          font-size: 16px;
+          font-weight: 600;
+          line-height: 146%; 
+          background: #dee3fb !important;
+          padding: 13px 20px !important;
+          border: 1px solid #fff;
+          border-right: 1px solid #fff;
+        &:first-child{
+          border-radius: 12px 0 0 0;
+        }
+        &:last-child{
+          border-radius: 0px 12px 0 0;
+        }
+      }
+    }
+  }
+  tbody{
+    tr{
+      // &:last-child{
+      //   background-color: red;
+      //   td{
+      //     &:first-child{
+      //       border-radius: 0px 0 0 12px;
+      //     }
+      //     &:last-child{
+      //       border-radius: 0px 0px 12px 0;
+      //     }
+      //   }
+      // }
+      td{
+        padding: 13px 20px 7px 20px  !important;
+        color: #04102B;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 146%; 
+      }
+    }
+  }
+
 }

@@ -97,7 +97,7 @@ const MemberShip = ({ data }: any) => {
         <Card.Body className="ps-0">
           <div className="row">
             <div className={`${styles.invoicedetails} col-xl-8 `}>
-              <Table bordered>
+              <Table bordered className={`${styles.custom_table} `}>
                 <thead>
                   <tr>
                     <th className={`${styles.tablebgheader}`}>
