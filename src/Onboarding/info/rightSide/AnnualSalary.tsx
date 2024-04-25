@@ -32,6 +32,8 @@ const AnnualSalary = ({
       return dollars * 1000000
     } else if (unit === 'Bn') {
       return dollars * 1000000000
+    } else if (unit === '') {
+      return dollars
     }
   }
   const rcsliderOptions1 = data?.onboardingOption
@@ -59,6 +61,7 @@ const AnnualSalary = ({
       }
     }
   })
+  console.log(rcsliderOptions, 'rcsliderOptions')
   const defaultValue = alldata[data.postID]?.answer as number
   const defaultOptions = findRange(defaultValue, rcsliderOptions)
 

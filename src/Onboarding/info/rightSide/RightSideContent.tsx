@@ -195,8 +195,17 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
         .then(() => {
           setLoading(false)
           if (currentStep < totalSteps) {
-            setCurrentStep(currentStep + 1)
-            router.push(`/onboarding/${userType}/${pageSlugs[currentStep]}`)
+            console.log(currentStep, 'currentStep')
+            console.log(totalSteps, 'totalSteps')
+            // Added new condition to skip the steps - Kiruba on 25/04/2024
+            if (currentStep === 7) {
+              setCurrentStep(currentStep + 1)
+              router.push(`/onboarding/${userType}/${pageSlugs[16]}`)
+            } else {
+              setCurrentStep(currentStep + 1)
+              router.push(`/onboarding/${userType}/${pageSlugs[currentStep]}`)
+            }
+            //router.push(`/onboarding/${userType}/${pageSlugs[currentStep]}`)
             localStorage.setItem('80%data', JSON.stringify(alldata))
           } else {
             router.push('/registration')
@@ -211,7 +220,11 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     }
   }
   const handlePrevStep = () => {
-    if (currentStep > 1) {
+    // Added new condition to skip the steps - Kiruba on 25/04/2024
+    if (currentStep === 17) {
+      setCurrentStep(7)
+      router.push(`/onboarding/${userType}/${pageSlugs[6]}`)
+    } else if (currentStep > 1) {
       setCurrentStep(currentStep - 1)
       router.push(`/onboarding/${userType}/${pageSlugs[currentStep - 2]}`)
     } else {
@@ -331,8 +344,6 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
   const gotoDashboard = () => {
     router.push('/executive-dashboard/dashboard')
   }
-
-  console.log('router', router)
 
   return (
     <>
