@@ -51,9 +51,9 @@
 
   &__item {
     padding-block: 0.5rem !important;
-    @include respond(mobile) {
-      width: 20%;
-    }
+    // @include respond(mobile) {
+    //   width: 20%;
+    // }
     &.active {
       @include respond(mobile) {
         font-weight: 600;
