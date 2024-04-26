@@ -153,7 +153,6 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
   }, [])
 
   const [percentShare, setPercentShare] = useState<any>(null)
-
   const handleNextStep = () => {
     if (percentShare) {
       const enteredValues = Object.entries(percentShare[0]).map(
@@ -195,17 +194,23 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
         .then(() => {
           setLoading(false)
           if (currentStep < totalSteps) {
-            console.log(currentStep, 'currentStep')
-            console.log(totalSteps, 'totalSteps')
-            // Added new condition to skip the steps - Kiruba on 25/04/2024
+            // Added new condition to skip the steps - on 25/04/2024
             if (currentStep === 7) {
               setCurrentStep(currentStep + 1)
               router.push(`/onboarding/${userType}/${pageSlugs[16]}`)
+            } else if (
+              currentStep === 3 &&
+              user?.company_type?.toLowerCase() === 'private'
+            ) {
+              setCurrentStep(currentStep + 1)
+              router.push(`/onboarding/${userType}/${pageSlugs[4]}`)
+            } else if (currentStep === 22) {
+              setCurrentStep(currentStep + 1)
+              router.push(`/onboarding/${userType}/${pageSlugs[24]}`)
             } else {
               setCurrentStep(currentStep + 1)
               router.push(`/onboarding/${userType}/${pageSlugs[currentStep]}`)
             }
-            //router.push(`/onboarding/${userType}/${pageSlugs[currentStep]}`)
             localStorage.setItem('80%data', JSON.stringify(alldata))
           } else {
             router.push('/registration')
@@ -224,6 +229,15 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     if (currentStep === 17) {
       setCurrentStep(7)
       router.push(`/onboarding/${userType}/${pageSlugs[6]}`)
+    } else if (
+      currentStep === 5 &&
+      user?.company_type?.toLowerCase() === 'private'
+    ) {
+      setCurrentStep(2)
+      router.push(`/onboarding/${userType}/${pageSlugs[2]}`)
+    } else if (currentStep === 25) {
+      setCurrentStep(currentStep + 1)
+      router.push(`/onboarding/${userType}/${pageSlugs[21]}`)
     } else if (currentStep > 1) {
       setCurrentStep(currentStep - 1)
       router.push(`/onboarding/${userType}/${pageSlugs[currentStep - 2]}`)
@@ -319,8 +333,14 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
       saveData(reqBody)
         .then(() => {
           if (currentStep > 1) {
-            setCurrentStep(currentStep + 1)
-            router.push(`/onboarding/${userType}/${pageSlugs[currentStep]}`)
+            //Skipking steps - 25/04/2024
+            if (currentStep === 22) {
+              setCurrentStep(currentStep + 1)
+              router.push(`/onboarding/${userType}/${pageSlugs[24]}`)
+            } else {
+              setCurrentStep(currentStep + 1)
+              router.push(`/onboarding/${userType}/${pageSlugs[currentStep]}`)
+            }
           }
         })
         .catch((err) => console.log(err))

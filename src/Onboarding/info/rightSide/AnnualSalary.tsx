@@ -61,7 +61,6 @@ const AnnualSalary = ({
       }
     }
   })
-  console.log(rcsliderOptions, 'rcsliderOptions')
   const defaultValue = alldata[data.postID]?.answer as number
   const defaultOptions = findRange(defaultValue, rcsliderOptions)
 
