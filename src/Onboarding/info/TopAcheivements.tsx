@@ -11,20 +11,31 @@ const TopAcheivements = ({
   data,
   handleChangeQut,
   answerType,
-  alldata,setIsVideoSmall
+  alldata,
+  setIsVideoSmall,
 }: any) => {
+  const getrole: any = Object.values(alldata).filter(
+    (value: any) =>
+      value?.answer_type === 'cRole' || value?.answer_type === 'myManager',
+  )
+  const mystring =
+    typeof getrole?.[0]?.answer === 'string'
+      ? getrole?.[0]?.answer
+      : getrole?.[0]?.answer?.[0]
+  const selectedAchievements = data?.onboardingOption
+    .find((option: any) => option.acf_fc_layout === 'multilevel_dropdown')
+    ?.multilevel_dropdown?.find((obj: any) => obj.main_option === mystring)
   const options = useMemo(
     () =>
-      data?.onboardingOption[0].onboading_dropdown.map((option: any) => ({
-        label: option.items,
+      selectedAchievements?.sub_options.map((option: any) => ({
+        label: option.sub_options,
       })) || [],
-    [data],
+    [selectedAchievements],
   )
 
   React.useEffect(() => {
     setIsVideoSmall(true)
   }, [setIsVideoSmall])
-
 
   const initialSelectedOption = alldata[data?.postID]?.answer || []
 
@@ -43,7 +54,7 @@ const TopAcheivements = ({
   const imageRef = React.useRef<HTMLImageElement>(null)
 
   const [textPositions, setTextPositions] = React.useState<any[]>([])
-  
+
   function calculateAngle(x1: number, y1: number, x2: number, y2: number) {
     const angleRadians = Math.atan2(y2 - y1, x2 - x1)
 
@@ -63,7 +74,7 @@ const TopAcheivements = ({
       sec_data: '',
     }
     handleChangeQut(qutParam)
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedOptions])
 
   React.useEffect(() => {

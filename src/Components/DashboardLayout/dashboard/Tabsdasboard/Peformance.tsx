@@ -10,6 +10,7 @@ import {
   getRevenueGrowthData,
 } from '../../../../pages/api/onboardingSec'
 import { useWindowSize } from '../../../Common/Methods'
+import { getLoggedInUser } from '../../../../pages/api/dashboard'
 
 const PeformanceContent = ({ dataset }: any) => {
   const [activeTab, setActiveTab] = useState(0)
@@ -50,6 +51,7 @@ const PeformanceContent = ({ dataset }: any) => {
     typeof industryValue === 'object' ? industryValue[0] : industryValue
   const [revGrow, setRevGrow] = useState()
   const [marGrow, setMarGrow] = useState<any>()
+
   useEffect(() => {
     getRevenueGrowthData({
       industry: industry,
@@ -78,7 +80,7 @@ const PeformanceContent = ({ dataset }: any) => {
   )
   const profit_growth = marGrow?.Yours ? Math.round(marGrow?.Yours) + '%' : '-'
 
-  const tabsData = [
+  const tabsDataArry = [
     {
       title: 'Revenue Growth',
       description: `Your company's revenue growth, compared to peers in the industry group.`,
@@ -98,32 +100,37 @@ const PeformanceContent = ({ dataset }: any) => {
       content: <Content3 chartData={getvalueGrowth} />,
     },
   ]
-  // const TabContentComponent = tabComponents[activeTab]
-
+  const [companyType, setCompanyType] = useState<any>(false)
+  useEffect(() => {
+    const loggedInuser: any = getLoggedInUser()
+    if (loggedInuser) {
+      if (JSON.parse(loggedInuser)?.company_type === 'Private') {
+        setCompanyType(true)
+      }
+    }
+  }, [])
+  companyType ? tabsDataArry.splice(-1, 1) : tabsDataArry
   const handleTabSelect = (index: number) => {
     setActiveTab(index)
   }
-
   return (
     <div className={`${styles['act-tabs-grid']}`}>
-      <CustomTabs tabsData={tabsData} onTabSelect={handleTabSelect} />
-      {/* tabs cntent */}
-      {/* <div className={`${styles['act-cardtab-content']} act-border-rec`}>
-        {TabContentComponent && <TabContentComponent />}
-      </div> */}
-
+      {tabsDataArry && (
+        <CustomTabs tabsData={tabsDataArry} onTabSelect={handleTabSelect} />
+      )}
       {isDesktop ? (
         <div className={`${styles['act-cardtab-content']} act-border-rec`}>
-          {tabsData.map((tab, index) => (
-            <div
-              key={index}
-              className={`${styles.tabContent} ${
-                activeTab === index ? styles.active : ''
-              }`}
-            >
-              {activeTab === index && <>{tab.content}</>}
-            </div>
-          ))}
+          {tabsDataArry &&
+            tabsDataArry.map((tab: any, index: number) => (
+              <div
+                key={index}
+                className={`${styles.tabContent} ${
+                  activeTab === index ? styles.active : ''
+                }`}
+              >
+                {activeTab === index && <>{tab.content}</>}
+              </div>
+            ))}
         </div>
       ) : null}
     </div>
