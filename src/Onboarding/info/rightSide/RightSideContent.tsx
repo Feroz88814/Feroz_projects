@@ -447,7 +447,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                       currentStep > 4 ? `` : `${styles.progress_div_disabled}`
                     }`}
                   >
-                    CFO Role
+                    Role
                   </div>
                 </div>
                 <div className={`${styles.progress_prece} col-6`}>
@@ -526,6 +526,9 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                   handleChangeQut={handleChangeQut}
                   answerType="ebitda"
                   alldata={alldata}
+                  industryName={
+                    industry?.data?.answer || industry?.data[0]?.answer
+                  }
                 />
               )}
             </Step>

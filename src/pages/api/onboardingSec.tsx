@@ -112,3 +112,14 @@ export const getNoofEmployee = async (params: any) => {
     return err.response
   }
 }
+
+export const getEBITAShare = async (params: any) => {
+  try {
+    const response = await axios.get(base_url_sec + '/getEBITAShare', {
+      params,
+    })
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
