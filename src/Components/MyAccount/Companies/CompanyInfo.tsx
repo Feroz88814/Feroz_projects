@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Card } from 'react-bootstrap'
 import * as Yup from 'yup'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
@@ -6,7 +6,7 @@ import { CustomDropdown } from '../../customDropdown'
 import Datafetch from '../../../Onboarding/DataFetching'
 import styles from '../Myaccount.module.scss'
 import ImageDropZone from '../../Common/imageDropZone'
-import { updateMycompany } from '../../../pages/api/companiesLite'
+import { searchCompanyLocationData, updateMycompany } from '../../../pages/api/companiesLite'
 import { showToast } from '../../Common/Methods'
 import { getUserdetails } from '../../../pages/api/companiesOnboarding'
 
@@ -22,25 +22,19 @@ const CompanyInfo = ({ companydata }: any) => {
       label: companydata?.type_of_business,
     },
   ])
-  const [location, setLocation] = useState<any>([
-    {
-      value: companydata?.location,
-      label: companydata?.location,
-    },
-  ])
+
   const [industry, setIndustry] = useState([
     {
       value: companydata?.industry,
       label: companydata?.industry,
     },
   ])
-  const optionlocation = [
-    { value: 'New York,NY', label: 'New York,NY' },
-    { value: 'Buffalo, NY', label: 'Buffalo, NY' },
-    { value: 'Yonkers,NY', label: 'Yonkers,NY' },
-    { value: 'Syracuse,NY', label: 'Syracuse,NY' },
-    { value: 'Albany,NY', label: 'Albany,NY' },
-  ]
+  const [location, setLocation] = useState<any>([
+    {
+      value: companydata?.location,
+      label: companydata?.location,
+    },
+  ])
   const initialValues = {
     company_name: companydata?.orgName,
     location: companydata?.location,
@@ -80,7 +74,18 @@ const CompanyInfo = ({ companydata }: any) => {
       }
     })
   }
+  const [locationData, setLocationData] = useState<any>()
+  useEffect(() => {
 
+    searchCompanyLocationData().then((res: any) => {
+      if (res?.data.success) {
+        setLocationData(res.data.data);
+      } else {
+        console.log("Failed to fetch company data");
+      }
+    });
+  }, [])
+  console.log(locationData, "locationData")
   return (
     <div>
       <Formik
@@ -140,8 +145,11 @@ const CompanyInfo = ({ companydata }: any) => {
                         placeholder="Location"
                         className={`${styles.dropdownstyle}`}
                         values={location}
-                        onChange={(selected: any) => setLocation(selected)}
-                        options={optionlocation}
+                        onChange={(selected: any) => setLocation(selected[0]?.value)}
+                        options={locationData && locationData.map((location: any) => ({
+                          label: location.state,
+                          value: location.state
+                        }))}
                         labelShow
                       />
                       // <Field
@@ -197,7 +205,7 @@ const CompanyInfo = ({ companydata }: any) => {
                         onChange={(selected: any) => setIndustry(selected)}
                         options={industryOptions}
                         labelShow
-                      
+
                       />
                     )}
                   />
