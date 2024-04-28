@@ -2,6 +2,12 @@
 @import '../../styles/utilities/utilities';
 @import '../../styles/utilities/colors';
 
+.company_info {
+  .act-rcslider-box {
+    background: transparent !important;
+  }
+}
+
 .communicationPref .card {
   background-color: red;
 }
@@ -170,31 +176,30 @@
   }
 }
 
-
-.custom_table{
-  thead{
-    tr{
-      th{
+.custom_table {
+  thead {
+    tr {
+      th {
         padding: 0;
         color: #000;
-          font-size: 16px;
-          font-weight: 600;
-          line-height: 146%; 
-          background: #dee3fb !important;
-          padding: 13px 20px !important;
-          border: 1px solid #fff;
-          border-right: 1px solid #fff;
-        &:first-child{
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 146%;
+        background: #dee3fb !important;
+        padding: 13px 20px !important;
+        border: 1px solid #fff;
+        border-right: 1px solid #fff;
+        &:first-child {
           border-radius: 12px 0 0 0;
         }
-        &:last-child{
+        &:last-child {
           border-radius: 0px 12px 0 0;
         }
       }
     }
   }
-  tbody{
-    tr{
+  tbody {
+    tr {
       // &:last-child{
       //   background-color: red;
       //   td{
@@ -206,14 +211,13 @@
       //     }
       //   }
       // }
-      td{
-        padding: 13px 20px 7px 20px  !important;
-        color: #04102B;
+      td {
+        padding: 13px 20px 7px 20px !important;
+        color: #04102b;
         font-size: 16px;
         font-weight: 500;
-        line-height: 146%; 
+        line-height: 146%;
       }
     }
   }
-
 }
