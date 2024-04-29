@@ -33,7 +33,10 @@
   }
 
   h3 {
-    background-color: #214B9C;
+    background: linear-gradient(90deg, #2968e4 0.17%, #d74afe 100.17%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 0;
   }
 
   p {

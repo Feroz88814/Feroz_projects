@@ -1,56 +1,46 @@
-import React from 'react'
-import styles from '../ModalContent/modal.module.scss'
-import EditIcon from '../../../../../../../public/images/svg/EditIcon.svg'
-import Image from 'next/image'
-function CurrentPreferences() {
+import React from 'react';
+import styles from '../ModalContent/modal.module.scss';
+import EditIcon from '../../../../../../../public/images/svg/EditIcon.svg';
+import Image from 'next/image';
+
+function CurrentPreferences({ userData }: any) {
+  console.log(userData, "aaaaa");
+
   const preferencesData = [
     {
       title: 'Target Companies',
       buttonText: 'Edit',
       preferences: [
-        { name: 'Target Industry Sector', value: 'Financial Services' },
-        { name: 'Target Market Cap Range', value: '$ 5M - $ 10M' },
-        { name: 'Target Annual Revenue Range', value: '$ 5M - $ 10M' },
-        {
-          name: 'Your COO is expected to focus on these areas',
-          value: [
-            'Margin Expansion',
-            'M&A Experience',
-            'Controls & Risk Management',
-          ],
-        },
+        { name: 'Target Industry Sector', value: userData.target_industry ? userData.target_industry : '' },
+        { name: 'Target Market Cap Range', value: `$ ${userData.min_revenue / 1000000}M - $ ${userData.max_revenue / 1000000}M` },
+        { name: 'Target Annual Revenue Range', value: `$ ${userData.min_revenue} - $ ${userData.max_revenue}` },
+        { name: 'Your COO is expected to focus on these areas', value: userData.expected_focus_area ? userData.expected_focus_area.join(',') : ['Margin Expansion', 'M&A Experience', 'Controls & Risk Management'] },
       ],
     },
     {
       title: 'Role Information',
       buttonText: 'Edit',
       preferences: [
-        {
-          name: 'Minimum years of work experience at a VP level or above',
-          value: '10 years',
-        },
+        { name: 'Minimum years of work experience at a VP level or above', value: userData.work_experience ? userData.work_experience : '10 years' },
+        { name: 'Candidate Role', value: userData.candidate_role },
+        { name: 'Candidate Type', value: userData.candidate_type },
       ],
     },
-  ]
+  ];
+
   return (
     <div>
-      {preferencesData.map((section, index) => (
+      {preferencesData && preferencesData.map((section, index) => (
         <div key={index} className={`${styles.preferenceType} px-4 pt-4`}>
           <div className="d-flex justify-content-between mb-4">
             <p className="fs-18 fw-medium txt-blue-70">{section.title}</p>
-            <button
-              className={`${styles.btn_edit} fs-16 fw-medium txt-blue-50 border-0 d-flex gap-2`}
-            >
-              {section.buttonText}{' '}
-              <Image src={EditIcon} alt="" className="mt-1" />
+            <button className={`${styles.btn_edit} fs-16 fw-medium txt-blue-50 border-0 d-flex gap-2`}>
+              {section.buttonText} <Image src={EditIcon} alt="" className="mt-1" />
             </button>
           </div>
           <div className="d-flex flex-wrap">
-            {section.preferences.map((preference, preferenceIndex) => (
-              <div
-                key={preferenceIndex}
-                className={`${styles.preference_list} mb-2`}
-              >
+            {section.preferences && section.preferences.map((preference, preferenceIndex) => (
+              <div key={preferenceIndex} className={`${styles.preference_list} mb-2`}>
                 <p className="fs-16 fw-medium mb-2">{preference.name}</p>
                 {Array.isArray(preference.value) ? (
                   <ul className="d-flex flex-wrap">
@@ -77,7 +67,7 @@ function CurrentPreferences() {
         </div>
       ))}
     </div>
-  )
+  );
 }
 
-export default CurrentPreferences
+export default CurrentPreferences;

@@ -1,16 +1,15 @@
 // pages/dashboard/[slug].js
 import React from 'react'
-// import dynamic from 'next/dynamic';
+import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router'
-import Insights from '../../Components/DashboardLayout/Insights'
-// import DashboardLayout from '../../Components/DashboardLayout/DashboardLayout';
-import Portfolio from '../../Components/DashboardLayout/Portfolio'
-import News from '../../Components/DashboardLayout/News'
-import Dashboard from '../../Components/DashboardLayout/dashboard'
-import Jobs from '../../Components/DashboardLayout/Jobs'
-import MyAccountExecutive from '../../Components/MyAccount/Executive'
+const Insights = dynamic(() => import('../../Components/DashboardLayout/Insights'));
+const Portfolio = dynamic(() => import('../../Components/DashboardLayout/Portfolio'));
+const News = dynamic(() => import('../../Components/DashboardLayout/News'));
+const Dashboard = dynamic(() => import('../../Components/DashboardLayout/dashboard'));
+const Jobs = dynamic(() => import('../../Components/DashboardLayout/Jobs'));
+const MyAccountExecutive = dynamic(() => import('../../Components/MyAccount/Executive'));
+const Feedback = dynamic(() => import('../../Components/DashboardLayout/Jobs/Feedback'));
 import { isuserLoggedIn } from '../../Components/Common/Methods'
-import Feedback from '../../Components/DashboardLayout/Jobs/Feedback'
 
 const DashboardPage = () => {
   const router = useRouter()
@@ -26,7 +25,7 @@ const DashboardPage = () => {
   const getPageContent = () => {
     switch (pageslug) {
       case 'insights':
-        return <Insights />
+        return <Insights  />
       case 'portfolio':
         return <Portfolio />
       case 'news':

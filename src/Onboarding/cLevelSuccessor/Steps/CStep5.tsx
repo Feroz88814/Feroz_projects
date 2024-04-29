@@ -45,7 +45,9 @@ const CStep5 = ({ data, handleChangeQut, alldata }: any) => {
     handleChangeQut(qutParam)
   }, [sliderValue])
 
-  const [silderData, setSliderData] = useState()
+  const [silderData, setSliderData] = useState(
+    defaultValue || parseInt(rcOption.min),
+  )
   const [errorLabel, setErrorLabel] = useState(false)
   const handleAfterChange = (value: any) => {
     setSliderData(value)

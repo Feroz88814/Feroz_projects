@@ -4,11 +4,13 @@ import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
 import styles from '../../../styles/pages/executives.module.scss'
 import { Container, Row, Col, Accordion } from 'react-bootstrap'
 import Link from 'next/link'
+import { CommonContext } from '../../Common/GlobalContext'
 
 gsap.registerPlugin(ScrollTrigger) // Register ScrollTrigger
 
 const FAQ = (props: any) => {
   const { joinText, faqTitle, faqSubText, faqs } = props
+  const { userLoggedIn } = React.useContext(CommonContext)
 
   useEffect(() => {
     // Animate background expansion with ScrollTrigger
@@ -76,14 +78,16 @@ const FAQ = (props: any) => {
                   dangerouslySetInnerHTML={{ __html: joinText.title }}
                 />
               </Col>
-              <Col md={3} lg={2}>
-                <Link
-                  href={joinText.btnUrl}
-                  className="act-btn act-btn--default act-btn--sm btn btn-grey mt-5 text"
-                >
-                  {joinText.btnText}
-                </Link>
-              </Col>
+              {!userLoggedIn && (
+                <Col md={3} lg={2}>
+                  <Link
+                    href={joinText.btnUrl}
+                    className="act-btn act-btn--default act-btn--sm btn btn-grey mt-5 text"
+                  >
+                    {joinText.btnText}
+                  </Link>
+                </Col>
+              )}
             </Row>
           </Container>
         </section>

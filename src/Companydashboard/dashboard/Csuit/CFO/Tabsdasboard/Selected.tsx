@@ -6,12 +6,14 @@ import WarningIcon from '../../../../../../public/images/svg/warning.svg'
 import Profile2 from '../Tabscontent/Profile/Profile2'
 
 const Selected = (props: any) => {
-  console.log('--6---', props.userData)
 
   return (
     <>
-      {props.userData.length === 0 ?
-        <p className='d-flex justify-content-center align-items-center fw-semibold fs-32 mt-4 '>NO DATA FOUND</p> :
+      {props.userData.length === 0 ? (
+        <p className="d-flex justify-content-center align-items-center fw-semibold fs-32 mt-4 ">
+          NO DATA FOUND
+        </p>
+      ) : (
         <>
           <DismissibleAlert
             title="To close your search,"
@@ -24,7 +26,7 @@ const Selected = (props: any) => {
             </div>
           </div>
         </>
-      }
+      )}
     </>
   )
 }

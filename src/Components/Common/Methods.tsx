@@ -158,3 +158,25 @@ export const formatDate = (date: string) => {
   const options: any = { year: 'numeric', month: 'long', day: 'numeric' }
   return formattedDate.toLocaleDateString('en-US', options)
 }
+export const numberTodollars = (number: any) => {
+  if (number >= 1000000000) {
+    return number / 1000000000 + 'Bn'
+  } else if (number >= 1000000) {
+    return number / 1000000 + 'Mn'
+  } else if (number >= 1000) {
+    return number / 1000 + 'k'
+  } else {
+    return number?.toString()
+  }
+}
+
+export const findRange = (number: any, options: any) => {
+  for (let i = 0; i < options.length; i++) {
+    const range = options[i]
+    const minValue = range.min
+    const maxValue = range.max || Infinity // If max is not specified, set it to Infinity
+    if (number >= minValue && number < maxValue) {
+      return range
+    }
+  }
+}

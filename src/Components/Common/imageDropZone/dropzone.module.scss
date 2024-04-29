@@ -10,7 +10,7 @@
     width: 100%;
     cursor: pointer;
     @include respond(mobile) {
-      padding: 24px;
+      padding: 24px 5px;
     }
     h3 {
       display: block;

@@ -11,14 +11,21 @@
 
 .act-cardtab {
   &-list {
-    display: grid;
     gap: 20px;
+    display: inline-block;
   }
   &-list-horizontal {
     display: grid;
     gap: 20px;
     @include respond(small) {
       grid-template-columns: repeat(4, 1fr);
+    }
+  }
+}
+@media (max-width: 767px) {
+  .act-cardtab {
+    &-list {
+      display: grid;
     }
   }
 }

@@ -179,6 +179,54 @@ export const setCommunicationPref = async (params: any) => {
     return err.response
   }
 }
+export const searchCompanyData = async (params: any) => {
+  try {
+    const response = await api.post(
+      base_url_app + '/mst-companies/search',
+      params,
+      getAuthToken(),
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
+export const searchCompanyLocationData = async () => {
+  try {
+    const response = await api.post(
+      base_url_app + '/mst-companies/company-location-search',
+      getAuthToken(),
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
+export const searchAddData = async (params: any) => {
+  try {
+    const response = await api.post(
+      base_url_app + '/mst-companies/create',
+      params,
+      getAuthToken(),
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
+export const searchLocationData = async () => {
+  try {
+    const response = await api.post(
+      base_url_app + '/mst-companies/location-search',
+      getAuthToken(),
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
+
+
 
 export const getShortlistedhistory = async () => {
   try {

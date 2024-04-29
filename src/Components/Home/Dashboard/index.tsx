@@ -53,14 +53,15 @@ const ActualizedDashboard = (props: any) => {
     })
   }, [])
 
-  const { userLoggedIn } = React.useContext(CommonContext)
-
+  const { userLoggedIn, userDetails } = React.useContext(CommonContext)
 
   return (
     <section className={`${styles.main} text-center act-bg-pri act-section100`}>
       <Container className="gsp-heading31">
         <Row>
-          <h2 className="h2 fw-medium text-white txt mw-75 mx-auto">{heading}</h2>
+          <h2 className="h2 fw-medium text-white txt mw-75 mx-auto">
+            {heading}
+          </h2>
           <p className="fs-20 text-white act-lettrspace1 txt">{subText}</p>
         </Row>
         <Tabs className="actualize_tabs txt">
@@ -101,11 +102,23 @@ const ActualizedDashboard = (props: any) => {
                 <div
                   className={`${styles['act-btn_group']} mt-3 mt-md-4 onebyone`}
                 >
-                  <Link href={userLoggedIn ? '/executive-dashboard/dashboard' : tabs.executives.url} className="act-btn act-btn-default act-btn--lg act-btn-wauto">
-                   {userLoggedIn ? 'My Dashboard' : tabs.executives.text_url}
-                  </Link>
-                  <Link href={tabs.executives.url_learn_more} className="act-btn act-border act-border-white">
-                  {tabs.executives.text_url_learn_more}
+                  {!userDetails?.company_id && (
+                    <Link
+                      href={
+                        userLoggedIn
+                          ? '/executive-dashboard/dashboard'
+                          : tabs.executives.url
+                      }
+                      className="act-btn act-btn-default act-btn--lg act-btn-wauto"
+                    >
+                      {userLoggedIn ? 'My Dashboard' : tabs.executives.text_url}
+                    </Link>
+                  )}
+                  <Link
+                    href={tabs.executives.url_learn_more}
+                    className="act-btn act-border act-border-white"
+                  >
+                    {tabs.executives.text_url_learn_more}
                   </Link>
                 </div>
               </Col>

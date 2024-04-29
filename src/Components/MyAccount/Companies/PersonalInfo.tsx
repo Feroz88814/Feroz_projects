@@ -29,7 +29,9 @@ const PersonalInfo = ({ data, predata }: any) => {
       (va: any) => va.value === defaultValue,
     )
     setRoles(defaultSelected)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
   const validationSchema = Yup.object({
     first_name: Yup.string().required('Enter your first name'),
     last_name: Yup.string().required('Enter your last name'),
@@ -51,12 +53,12 @@ const PersonalInfo = ({ data, predata }: any) => {
     })
   }
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    let inputValue = e.target.value;
+    let inputValue = e.target.value
 
-    inputValue = inputValue.replace(/\D/g, '');
+    inputValue = inputValue.replace(/\D/g, '')
 
-    e.target.value = inputValue;
-  };
+    e.target.value = inputValue
+  }
 
   return (
     <div>
@@ -117,6 +119,7 @@ const PersonalInfo = ({ data, predata }: any) => {
                         values={roles}
                         onChange={(selected: any) => setRoles(selected)}
                         options={options}
+                        labelShow
                       />
                     )}
                   />
@@ -147,14 +150,18 @@ const PersonalInfo = ({ data, predata }: any) => {
                 </div>
                 <div className="form-floating form-group col-md-6">
                   <div className="static-text">Email</div>
-                  <p className='fs-20 fw-medium txt-primary'>{data?.email}</p>
+                  <p className="fs-20 fw-medium txt-primary">{data?.email}</p>
                 </div>
               </div>
             </Card.Body>
           </Card>
           <ImageDropZone image={image} setImage={setImage} />
           <div className="my-3">
-            <button type="submit" className="act-btn act-btn-primary">
+            <button
+              style={{ fontSize: '18px' }}
+              type="submit"
+              className="act-btn act-btn-primary"
+            >
               Save Changes
             </button>
           </div>

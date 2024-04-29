@@ -46,72 +46,63 @@ const Step1 = ({ data, handleSelectedvalues, dollarIcon, alldata }: any) => {
   useRemoveBodyBorder()
   return (
     <div>
-      <>
-        <div>
-          <h1
-            className={`${styles.act_stepsContent_heading} fw-semibold fs-32`}
+      <h1 className={`${styles.act_stepsContent_heading} fw-semibold fs-32`}>
+        Your company annual revenue is:
+      </h1>
+      <div
+        className={`${styles.act_radiogroup} align-items-md-start col-md-4 mb-4 mb-md-0`}
+      >
+        {rcsliderOptions.map((option: any) => (
+          <label
+            key={option.label}
+            className={`${styles.act_selectionlabel} act-radiolabel ${
+              selectedOption === option.label
+                ? 'act-selectionlabel-checked'
+                : ''
+            }`}
           >
-            {' '}
-            Your company annual revenue is:
-          </h1>
-          <div
-            className={`${styles.act_radiogroup} align-items-md-start col-md-4`}
-          >
-            {rcsliderOptions.map((option: any) => (
-              <label
-                key={option.label}
-                className={`${styles.act_selectionlabel} act-radiolabel ${
-                  selectedOption === option.label
-                    ? 'act-selectionlabel-checked'
-                    : ''
-                }`}
-              >
-                <input
-                  type="radio"
-                  name="onboardingOption"
-                  value={option.label}
-                  checked={selectedOption === option.label}
-                  onChange={() => {
-                    handleOptionClick(option)
-                    //setSliderValue(1 as any)
-                  }}
-                />
-                {option.label}
-              </label>
-            ))}
-          </div>
-          <div className="form-floating form-group act-bgtransparent mt-5 mb-3 me-xl-5 pe-xl-5 col-md-10">
-            <RangeSlider
-              min={parseInt(selectedRange.min)}
-              max={
-                selectedRange.max === '1' ? 1000 : parseInt(selectedRange.max)
-              }
-              value={sliderValue}
-              onChange={handleSliderChange}
-              unit={selectedRange.unit_for_min}
-              format={'dollars'}
-              dollarIcon={dollarIcon}
-            />
-            <div className="d-flex justify-content-between mt-1">
-              <span>
-                {'$' + selectedRange.min} {selectedRange.unit_for_min}{' '}
-              </span>
-              <span>
-                {'$' + selectedRange.max} {selectedRange.unit_for_max}
-              </span>
-            </div>
-            <p
-              className="fs-14 mt-3"
-              style={{
-                fontStyle: 'italic',
-                color: 'rgba(50, 50, 50, 0.75)',
+            <input
+              type="radio"
+              name="onboardingOption"
+              value={option.label}
+              checked={selectedOption === option.label}
+              onChange={() => {
+                handleOptionClick(option)
+                //setSliderValue(1 as any)
               }}
-            >
-              Slide to change numbers
-            </p>
-          </div>
+            />
+            {option.label}
+          </label>
+        ))}
+      </div>
+      <div className="form-floating form-group act-bgtransparent mt-5 mb-3 px-2 me-xl-5 pe-xl-5 col-md-10">
+        <RangeSlider
+          min={parseInt(selectedRange.min)}
+          max={selectedRange.max === '1' ? 1000 : parseInt(selectedRange.max)}
+          value={sliderValue}
+          onChange={handleSliderChange}
+          unit={selectedRange.unit_for_min}
+          format={'dollars'}
+          dollarIcon={dollarIcon}
+        />
+        <div className="d-flex justify-content-between mt-1">
+          <span>
+            {'$' + selectedRange.min} {selectedRange.unit_for_min}{' '}
+          </span>
+          <span>
+            {'$' + selectedRange.max} {selectedRange.unit_for_max}
+          </span>
         </div>
-      </>
+        <p
+          className="fs-14 mt-3"
+          style={{
+            fontStyle: 'italic',
+            color: 'rgba(50, 50, 50, 0.75)',
+          }}
+        >
+          Slide to change numbers
+        </p>
+      </div>
     </div>
   )
 }

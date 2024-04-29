@@ -2,6 +2,7 @@ import React from 'react'
 import styles from '../../Companydashboard/dashboard/dashboard.module.scss'
 import { Dropdown } from 'react-bootstrap'
 import BackIcon from '../../Components/Common/BackIcon'
+import { useRouter } from 'next/router'
 const TableHeading = ({
   title,
   handlesearch,
@@ -13,7 +14,7 @@ const TableHeading = ({
     handlesearch()
   }
 
-  
+
   const allIndustries: string[] = []
   industryData.forEach((item: any) => {
     item.users.forEach((user: any) => {
@@ -58,12 +59,18 @@ const TableHeading = ({
       onFilterChange(filteredData)
     }
   }
+  const router = useRouter()
+  const handlePrevStep = () => {
+    router.push('/companieslite/currentsearch')
+  }
 
   return (
     <>
       <div className={styles['act-dashboard-content']}>
         <div className="d-flex align-items-center gap-2">
-          <BackIcon strokeColor="#000000" />
+          <div className={styles.act_backBtn} onClick={handlePrevStep}>
+            <BackIcon strokeColor="#000000" />
+          </div>
           <h1 className="act-dashboard-heading fs-26 fw-semibold">{title}</h1>
         </div>
       </div>

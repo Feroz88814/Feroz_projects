@@ -56,6 +56,9 @@
       }
     }
   }
+  @media (max-width: 768px){
+    max-width: 90%;
+  }
 }
 .preferencesTabs {
   ul {
@@ -67,7 +70,7 @@
 }
 .targetCompanies {
   border-bottom: 1px solid var(--border-gray100);
-  height: 75vh;
+  // height: 60vh; 
 }
 .checkbox_border_primary .form-check-input {
   border-color: blue !important;
@@ -80,4 +83,22 @@
   color: none; /* or specify your desired color */
   background-color: none !important; /* or specify your desired background color */
   box-shadow: none; /* remove the box shadow */
+}
+
+
+.btn_btm_align{
+  height: calc(100vh - 177.2px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.custom_accoirdion{
+  button{
+    padding: 24px 5px;
+    background: transparent !important;
+    &:focus{
+      outline: 0;
+      box-shadow: none;
+    }
+  }
 }

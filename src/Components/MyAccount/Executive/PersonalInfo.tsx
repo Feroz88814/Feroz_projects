@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Accordion, Card, FloatingLabel, Form as BForm } from 'react-bootstrap'
 import * as Yup from 'yup'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
@@ -14,6 +14,8 @@ import {
 } from '../../../pages/api/dashboard'
 import { showToast } from '../../Common/Methods'
 import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
+import { updateUserdetails } from '../../../pages/api/onboarding'
+import { searchLocationData } from '../../../pages/api/companiesLite'
 
 const PersonalInfo = ({ data }: any) => {
   const [savedData, setSavedData] = useState<any>({})
@@ -31,6 +33,7 @@ const PersonalInfo = ({ data }: any) => {
     teamsize: curCompany?.team_size,
     dirteamsize: curCompany?.direct_team_size,
   }
+  console.log(initialValues, "initialValues")
 
   const validationSchema = Yup.object({
     firstname: Yup.string().required('Enter your first name'),
@@ -46,6 +49,19 @@ const PersonalInfo = ({ data }: any) => {
     teamsize: Yup.string().required('Enter Team size'),
     dirteamsize: Yup.string().required('Enter Direct Team size'),
   })
+  const [locationData, setLocationData] = useState<any>()
+  useEffect(() => {
+
+    searchLocationData().then((res: any) => {
+      if (res?.data.success) {
+        setLocationData(res.data.data);
+      } else {
+        console.log("Failed to fetch company data");
+      }
+    });
+  }, [])
+
+
 
   const onSubmit = (values: any) => {
     const formData = new FormData()
@@ -57,14 +73,21 @@ const PersonalInfo = ({ data }: any) => {
     formData.append('user_profile', image)
     formData.append('team_size', values.teamsize)
     formData.append('direct_team_size', values.dirteamsize)
+    setLoading(true)
     changeCurrentDetails(formData)
-      .then((res) => console.log('raj', res.data))
-      .catch((err) => console.log(err.message))
+      .then((res) => {
+        showToast(res.data.message, 'success')
+        updateUserdetails()
+      })
+      .catch((err) => showToast(err.message))
+      .finally(() => setLoading(false))
   }
 
   const [image, setImage] = useState<any>(null)
 
   // const [date, setDate] = useState<any>(null)
+
+
 
   const CustomDatePickerInput = (props: any) => (
     <FloatingLabel label={props.label} className={styles.float_label}>
@@ -104,12 +127,12 @@ const PersonalInfo = ({ data }: any) => {
       .finally(() => setLoading(false))
   }
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    let inputValue = e.target.value;
+    let inputValue = e.target.value
 
-    inputValue = inputValue.replace(/\D/g, '');
+    inputValue = inputValue.replace(/\D/g, '')
 
-    e.target.value = inputValue;
-  };
+    e.target.value = inputValue
+  }
   const deleteCompany = (id: string) => {
     setLoading(true)
     deletePrevCompany(id)
@@ -146,76 +169,76 @@ const PersonalInfo = ({ data }: any) => {
         validationSchema={validationSchema}
         onSubmit={onSubmit}
       >
-        {/* {({ setFieldValue }) => ( */}
-        <Form>
-          <Card className="mt-4 p-4">
-            <h3 className="fs-24">Personal Information</h3>
-            <Card.Body className="ps-0">
-              <div className="myaccount_form row">
-                <div className="form-floating form-group col-md-6">
-                  <Field
-                    type="text"
-                    className="form-control act-border-gray fs-18"
-                    name="firstname"
-                    id="firstname"
-                    autocomplete="off"
-                    placeholder=" "
-                  />
-                  <label htmlFor="floatingInput" className="form-label fs-20">
-                    First Name*
-                  </label>
-                  <ErrorMessage
-                    className="error"
-                    name="firstname"
-                    component="div"
-                  />
+        {({ setFieldValue }) => (
+          <Form>
+            <Card className="mt-4 p-4">
+              <h3 className="fs-24">Personal Information</h3>
+              <Card.Body className="ps-0">
+                <div className="myaccount_form row">
+                  <div className="form-floating form-group col-md-6">
+                    <Field
+                      type="text"
+                      className="form-control act-border-gray fs-18"
+                      name="firstname"
+                      id="firstname"
+                      autocomplete="off"
+                      placeholder=" "
+                    />
+                    <label htmlFor="floatingInput" className="form-label fs-20">
+                      First Name*
+                    </label>
+                    <ErrorMessage
+                      className="error"
+                      name="firstname"
+                      component="div"
+                    />
+                  </div>
+                  <div className="form-floating form-group col-md-6">
+                    <Field
+                      type="text"
+                      className="form-control act-border-gray fs-18"
+                      name="lastname"
+                      id="lastname"
+                      autocomplete="off"
+                      placeholder=" "
+                    />
+                    <label htmlFor="floatingInput" className="form-label fs-20">
+                      Last Name*
+                    </label>
+                    <ErrorMessage
+                      className="error"
+                      name="lastname"
+                      component="div"
+                    />
+                  </div>
+                  <StaticValue desc="Email" value={savedData?.user_email} />
+                  <div className="form-floating form-group col-md-6">
+                    <Field
+                      type="text"
+                      className="form-control act-border-gray fs-18"
+                      name="phone"
+                      id="phone"
+                      autocomplete="off"
+                      placeholder=" "
+                      onKeyDown={handlePhoneChange}
+                    />
+                    <label htmlFor="floatingInput" className="form-label fs-20">
+                      Phone Number
+                    </label>
+                    <ErrorMessage
+                      className="error"
+                      name="phone"
+                      component="div"
+                    />
+                  </div>
                 </div>
-                <div className="form-floating form-group col-md-6">
-                  <Field
-                    type="text"
-                    className="form-control act-border-gray fs-18"
-                    name="lastname"
-                    id="lastname"
-                    autocomplete="off"
-                    placeholder=" "
-                  />
-                  <label htmlFor="floatingInput" className="form-label fs-20">
-                    Last Name*
-                  </label>
-                  <ErrorMessage
-                    className="error"
-                    name="lastname"
-                    component="div"
-                  />
-                </div>
-                <StaticValue desc="Email" value={savedData?.user_email} />
-                <div className="form-floating form-group col-md-6">
-                  <Field
-                    type="text"
-                    className="form-control act-border-gray fs-18"
-                    name="phone"
-                    id="phone"
-                    autocomplete="off"
-                    placeholder=" "
-                    onKeyDown={handlePhoneChange} 
-                  />
-                  <label htmlFor="floatingInput" className="form-label fs-20">
-                    Phone Number
-                  </label>
-                  <ErrorMessage
-                    className="error"
-                    name="phone"
-                    component="div"
-                  />
-                </div>
-              </div>
-            </Card.Body>
-          </Card>
-          <Card className="mt-4 p-4">
-            <h3 className="fs-24">Current Industry Information</h3>
-            <Card.Body className="ps-0">
-              <div className="myaccount_form row">
-                {/* <div
+              </Card.Body>
+            </Card>
+            <Card className="mt-4 p-4">
+              <h3 className="fs-24">Current Industry Information</h3>
+              <Card.Body className="ps-0">
+                <div className="myaccount_form row">
+                  {/* <div
                     className={`form-floating form-group customStyle col-md-6`}
                   >
                     <CustomDropdown
@@ -235,12 +258,12 @@ const PersonalInfo = ({ data }: any) => {
                       component="div"
                     />
                   </div> */}
-                <StaticValue desc="Role" value={curCompany?.role} />
-                <StaticValue
-                  desc="Current Company"
-                  value={curCompany?.company_name}
-                />
-                {/* <div className="form-floating form-group col-md-6">
+                  <StaticValue desc="Role" value={curCompany?.role} />
+                  <StaticValue
+                    desc="Current Company"
+                    value={curCompany?.company_name}
+                  />
+                  {/* <div className="form-floating form-group col-md-6">
                     <Field
                       type="text"
                       className="form-control act-border-gray fs-18"
@@ -258,7 +281,7 @@ const PersonalInfo = ({ data }: any) => {
                       component="div"
                     />
                   </div> */}
-                {/* <div
+                  {/* <div
                     className={`form-floating form-group customStyle col-md-6`}
                   >
                     <DatePicker
@@ -275,29 +298,37 @@ const PersonalInfo = ({ data }: any) => {
                       component="div"
                     />
                   </div> */}
-                <StaticValue
-                  desc="Experience"
-                  value={curCompany?.total_experience}
-                />
-                <div className="form-floating form-group col-md-6">
-                  <Field
-                    type="text"
-                    className="form-control act-border-gray fs-18"
-                    name="location"
-                    id="location"
-                    autocomplete="off"
-                    placeholder=" "
+                  <StaticValue
+                    desc="Experience"
+                    value={curCompany?.total_experience}
                   />
-                  <label htmlFor="floatingInput" className="form-label fs-20">
-                    Location
-                  </label>
-                  <ErrorMessage
-                    className="error"
-                    name="location"
-                    component="div"
-                  />
-                </div>
-                {/* <div
+                  <div className="form-floating form-group col-md-6">
+                    <CustomDropdown
+                      placeholder="Location"
+                      className={`${styles.dropdownstyle}`}
+                      values={locationData && locationData.map((location: any) => ({
+                        label: location.state,
+                        value: location.state
+                      }))}
+                      value={initialValues.location}
+                      onChange={(selected: any) => {
+                        console.log(selected[0].value)
+                        setFieldValue('location', selected[0]?.value)
+                      }
+
+                      }
+                      options={locationData && locationData.map((location: any) => ({
+                        label: location.state,
+                        value: location.state
+                      }))}
+                    />
+                    <ErrorMessage
+                      className="error"
+                      name="location"
+                      component="div"
+                    />
+                  </div>
+                  {/* <div
                     className={`form-floating form-group customStyle col-md-6`}
                   >
                     <CustomDropdown
@@ -317,276 +348,276 @@ const PersonalInfo = ({ data }: any) => {
                       component="div"
                     />
                   </div> */}
-                <StaticValue desc="Industry" value={curCompany?.industry} />
-                <div className="form-floating form-group col-md-6">
-                  <Field
-                    type="number"
-                    className="form-control act-border-gray fs-18"
-                    name="teamsize"
-                    id="teamsize"
-                    autocomplete="off"
-                    placeholder=" "
-                  />
-                  <label htmlFor="floatingInput" className="form-label fs-20">
-                    Team size
-                  </label>
-                  <ErrorMessage
-                    className="error"
-                    name="teamsize"
-                    component="div"
-                  />
+                  <StaticValue desc="Industry" value={curCompany?.industry} />
+                  <div className="form-floating form-group col-md-6">
+                    <Field
+                      type="number"
+                      className="form-control act-border-gray fs-18"
+                      name="teamsize"
+                      id="teamsize"
+                      autocomplete="off"
+                      placeholder=" "
+                    />
+                    <label htmlFor="floatingInput" className="form-label fs-20">
+                      Team size
+                    </label>
+                    <ErrorMessage
+                      className="error"
+                      name="teamsize"
+                      component="div"
+                    />
+                  </div>
+                  <div className="form-floating form-group col-md-6">
+                    <Field
+                      type="number"
+                      className="form-control act-border-gray fs-18"
+                      name="dirteamsize"
+                      id="dirteamsize"
+                      autocomplete="off"
+                      placeholder=" "
+                    />
+                    <label htmlFor="floatingInput" className="form-label fs-20">
+                      Direct Team Size
+                    </label>
+                    <ErrorMessage
+                      className="error"
+                      name="dirteamsize"
+                      component="div"
+                    />
+                  </div>
                 </div>
-                <div className="form-floating form-group col-md-6">
-                  <Field
-                    type="number"
-                    className="form-control act-border-gray fs-18"
-                    name="dirteamsize"
-                    id="dirteamsize"
-                    autocomplete="off"
-                    placeholder=" "
-                  />
-                  <label htmlFor="floatingInput" className="form-label fs-20">
-                    Direct Team Size
-                  </label>
-                  <ErrorMessage
-                    className="error"
-                    name="dirteamsize"
-                    component="div"
-                  />
-                </div>
-              </div>
-            </Card.Body>
-          </Card>
-          <Card className="mt-4 p-4">
-            <h3 className="fs-24">Previous Company Information</h3>
-            <Card.Body className="ps-0">
-              {savedData?.userAnswers?.length > 0 &&
-                savedData?.userAnswers
-                  ?.slice(1)
-                  .map((item: any, index: any) => (
-                    <Accordion
-                      // defaultActiveKey={index + 'key'}
-                      key={index}
-                      className={`${styles.previous} ${index > 0 ? 'mt-3' : ''
-                        }`}
-                    >
-                      <Accordion.Item eventKey={index + 'key'}>
-                        <Accordion.Header>{item.company_name}</Accordion.Header>
-                        <Accordion.Body>
-                          <div className="myaccount_form row">
-                            <StaticValue desc="Role" value={item.role} />
-                            <StaticValue
-                              desc="Company"
-                              value={item.company_name}
+              </Card.Body>
+            </Card>
+            <Card className="mt-4 p-4">
+              <h3 className="fs-24">Previous Company Information</h3>
+              <Card.Body className="ps-0">
+                {savedData?.userAnswers?.length > 0 &&
+                  savedData?.userAnswers
+                    ?.slice(1)
+                    .map((item: any, index: any) => (
+                      <Accordion
+                        // defaultActiveKey={index + 'key'}
+                        key={index}
+                        className={`${styles.previous} ${index > 0 ? 'mt-3' : ''
+                          }`}
+                      >
+                        <Accordion.Item eventKey={index + 'key'}>
+                          <Accordion.Header>{item.company_name}</Accordion.Header>
+                          <Accordion.Body>
+                            <div className="myaccount_form row">
+                              <StaticValue desc="Role" value={item.role} />
+                              <StaticValue
+                                desc="Company"
+                                value={item.company_name}
+                              />
+                              <StaticValue
+                                desc="Start Date"
+                                value={item.start_date}
+                              />
+                              <StaticValue
+                                desc="End Date"
+                                value={item.end_date}
+                              />
+                              <StaticValue
+                                desc="Location"
+                                value={item.location}
+                              />
+                              <StaticValue
+                                desc="Industry"
+                                value={item.industry}
+                              />
+                            </div>
+                            <div>
+                              <button
+                                onClick={() => {
+                                  deleteCompany(item._id)
+                                }}
+                                type="reset"
+                                className="act-btn px-5 fs-16 act-border-pri-info"
+                              >
+                                Delete
+                              </button>
+                            </div>
+                          </Accordion.Body>
+                        </Accordion.Item>
+                      </Accordion>
+                    ))}
+                {prevOrgData?.map((org, index) => (
+                  <Accordion
+                    defaultActiveKey={index + 'key'}
+                    key={index}
+                    className={`${styles.previous} mt-3`}
+                  >
+                    <Accordion.Item eventKey={index + 'key'}>
+                      <Accordion.Header>
+                        {prevOrgData[index].company_name || 'Company Info'}{' '}
+                      </Accordion.Header>
+                      <Accordion.Body>
+                        <div className="myaccount_form row">
+                          <div
+                            className={`form-floating form-group customStyle col-md-6`}
+                          >
+                            <CustomDropdown
+                              placeholder="Role"
+                              className={`${styles.dropdownstyle}`}
+                              values={data?.options?.roles?.filter(
+                                (role: any) =>
+                                  role.value === prevOrgData[index].role,
+                              )}
+                              onChange={(selected: any) =>
+                                handleChange(index, 'role', selected[0]?.value)
+                              }
+                              options={data?.options?.roles}
                             />
-                            <StaticValue
-                              desc="Start Date"
-                              value={item.start_date}
+                          </div>
+                          <div
+                            className={`form-floating form-group customStyle col-md-6`}
+                          >
+                            <FloatingLabel
+                              label="Company"
+                              className={styles.float_label}
+                            >
+                              <BForm.Control
+                                value={org.company_name}
+                                onChange={(e) =>
+                                  handleChange(
+                                    index,
+                                    'company_name',
+                                    e.target.value,
+                                  )
+                                }
+                              />
+                            </FloatingLabel>
+                          </div>
+                          <div
+                            className={`form-floating form-group customStyle col-md-6`}
+                          >
+                            <DatePicker
+                              selectsStart
+                              selected={rangeStart}
+                              startDate={rangeStart}
+                              endDate={rangeEnd}
+                              onChange={(d) => {
+                                setRangeStart(d)
+                                handleChange(index, 'start_date', d)
+                              }}
+                              customInput={
+                                <CustomDatePickerInput label="Start Date" />
+                              }
                             />
-                            <StaticValue
-                              desc="End Date"
-                              value={item.end_date}
+                          </div>
+                          <div
+                            className={`form-floating form-group customStyle col-md-6`}
+                          >
+                            <DatePicker
+                              selectsEnd
+                              selected={rangeEnd}
+                              startDate={rangeStart}
+                              minDate={rangeStart}
+                              endDate={rangeEnd}
+                              onChange={(d) => {
+                                setRangeEnd(d)
+                                handleChange(index, 'end_date', d)
+                              }}
+                              customInput={
+                                <CustomDatePickerInput label="End Date" />
+                              }
                             />
-                            <StaticValue
-                              desc="Location"
-                              value={item.location}
-                            />
-                            <StaticValue
-                              desc="Industry"
-                              value={item.industry}
+                          </div>
+                          <div
+                            className={`form-floating form-group customStyle col-md-6`}
+                          >
+                            <FloatingLabel
+                              label="Location"
+                              className={styles.float_label}
+                            >
+                              <BForm.Control
+                                value={org.location}
+                                onChange={(e) =>
+                                  handleChange(index, 'location', e.target.value)
+                                }
+                              />
+                            </FloatingLabel>
+                          </div>
+                          <div
+                            className={`form-floating form-group customStyle col-md-6`}
+                          >
+                            <CustomDropdown
+                              placeholder="Industry"
+                              className={`${styles.dropdownstyle}`}
+                              values={data?.options?.industry?.filter(
+                                (ind: any) =>
+                                  ind.value === prevOrgData[index].industry,
+                              )}
+                              onChange={(selected: any) =>
+                                handleChange(
+                                  index,
+                                  'industry',
+                                  selected[0]?.value,
+                                )
+                              }
+                              options={data?.options?.industry}
                             />
                           </div>
                           <div>
+                            {prevOrgData.length - 1 === index && (
+                              <button
+                                onClick={prevOrgSubmit}
+                                type="reset"
+                                className="act-btn act-btn-primary px-5 fs-16 me-3"
+                              >
+                                Save
+                              </button>
+                            )}
                             <button
-                              onClick={() => {
-                                deleteCompany(item._id)
-                              }}
+                              onClick={() =>
+                                setPrevOrgData(
+                                  prevOrgData.filter((_, idx) => idx !== index),
+                                )
+                              }
                               type="reset"
                               className="act-btn px-5 fs-16 act-border-pri-info"
                             >
                               Delete
                             </button>
                           </div>
-                        </Accordion.Body>
-                      </Accordion.Item>
-                    </Accordion>
-                  ))}
-              {prevOrgData?.map((org, index) => (
-                <Accordion
-                  defaultActiveKey={index + 'key'}
-                  key={index}
-                  className={`${styles.previous} mt-3`}
-                >
-                  <Accordion.Item eventKey={index + 'key'}>
-                    <Accordion.Header>
-                      {prevOrgData[index].company_name || 'Company Info'}{' '}
-                    </Accordion.Header>
-                    <Accordion.Body>
-                      <div className="myaccount_form row">
-                        <div
-                          className={`form-floating form-group customStyle col-md-6`}
-                        >
-                          <CustomDropdown
-                            placeholder="Role"
-                            className={`${styles.dropdownstyle}`}
-                            values={data?.options?.roles?.filter(
-                              (role: any) =>
-                                role.value === prevOrgData[index].role,
-                            )}
-                            onChange={(selected: any) =>
-                              handleChange(index, 'role', selected[0]?.value)
-                            }
-                            options={data?.options?.roles}
-                          />
                         </div>
-                        <div
-                          className={`form-floating form-group customStyle col-md-6`}
-                        >
-                          <FloatingLabel
-                            label="Company"
-                            className={styles.float_label}
-                          >
-                            <BForm.Control
-                              value={org.company_name}
-                              onChange={(e) =>
-                                handleChange(
-                                  index,
-                                  'company_name',
-                                  e.target.value,
-                                )
-                              }
-                            />
-                          </FloatingLabel>
-                        </div>
-                        <div
-                          className={`form-floating form-group customStyle col-md-6`}
-                        >
-                          <DatePicker
-                            selectsStart
-                            selected={rangeStart}
-                            startDate={rangeStart}
-                            endDate={rangeEnd}
-                            onChange={(d) => {
-                              setRangeStart(d)
-                              handleChange(index, 'start_date', d)
-                            }}
-                            customInput={
-                              <CustomDatePickerInput label="Start Date" />
-                            }
-                          />
-                        </div>
-                        <div
-                          className={`form-floating form-group customStyle col-md-6`}
-                        >
-                          <DatePicker
-                            selectsEnd
-                            selected={rangeEnd}
-                            startDate={rangeStart}
-                            minDate={rangeStart}
-                            endDate={rangeEnd}
-                            onChange={(d) => {
-                              setRangeEnd(d)
-                              handleChange(index, 'end_date', d)
-                            }}
-                            customInput={
-                              <CustomDatePickerInput label="End Date" />
-                            }
-                          />
-                        </div>
-                        <div
-                          className={`form-floating form-group customStyle col-md-6`}
-                        >
-                          <FloatingLabel
-                            label="Location"
-                            className={styles.float_label}
-                          >
-                            <BForm.Control
-                              value={org.location}
-                              onChange={(e) =>
-                                handleChange(index, 'location', e.target.value)
-                              }
-                            />
-                          </FloatingLabel>
-                        </div>
-                        <div
-                          className={`form-floating form-group customStyle col-md-6`}
-                        >
-                          <CustomDropdown
-                            placeholder="Industry"
-                            className={`${styles.dropdownstyle}`}
-                            values={data?.options?.industry?.filter(
-                              (ind: any) =>
-                                ind.value === prevOrgData[index].industry,
-                            )}
-                            onChange={(selected: any) =>
-                              handleChange(
-                                index,
-                                'industry',
-                                selected[0]?.value,
-                              )
-                            }
-                            options={data?.options?.industry}
-                          />
-                        </div>
-                        <div>
-                          {prevOrgData.length - 1 === index && (
-                            <button
-                              onClick={prevOrgSubmit}
-                              type="reset"
-                              className="act-btn act-btn-primary px-5 fs-16 me-3"
-                            >
-                              Save
-                            </button>
-                          )}
-                          <button
-                            onClick={() =>
-                              setPrevOrgData(
-                                prevOrgData.filter((_, idx) => idx !== index),
-                              )
-                            }
-                            type="reset"
-                            className="act-btn px-5 fs-16 act-border-pri-info"
-                          >
-                            Delete
-                          </button>
-                        </div>
-                      </div>
-                    </Accordion.Body>
-                  </Accordion.Item>
-                </Accordion>
-              ))}
-              {savedData?.userAnswers?.length + prevOrgData.length < 8 && (
-                <button
-                  type="reset"
-                  onClick={() =>
-                    setPrevOrgData([
-                      ...prevOrgData,
-                      {
-                        company_name: '',
-                        role: '',
-                        experience: '',
-                        location: '',
-                        industry: '',
-                        start_date: '',
-                        end_date: '',
-                      },
-                    ])
-                  }
-                  className="act-btn px-4 fs-14 act-border-pri-info mt-3"
-                >
-                  Add
-                </button>
-              )}
-            </Card.Body>
-          </Card>
-          <ImageDropZone image={image} setImage={setImage} />
-          <div className="col-12 m-4 ms-0">
-            <button type="submit" className="act-btn act-btn-primary">
-              Save Changes
-            </button>
-          </div>
-        </Form>
-        {/* )} */}
+                      </Accordion.Body>
+                    </Accordion.Item>
+                  </Accordion>
+                ))}
+                {savedData?.userAnswers?.length + prevOrgData.length < 8 && (
+                  <button
+                    type="reset"
+                    onClick={() =>
+                      setPrevOrgData([
+                        ...prevOrgData,
+                        {
+                          company_name: '',
+                          role: '',
+                          experience: '',
+                          location: '',
+                          industry: '',
+                          start_date: '',
+                          end_date: '',
+                        },
+                      ])
+                    }
+                    className="act-btn px-4 fs-14 act-border-pri-info mt-3"
+                  >
+                    Add
+                  </button>
+                )}
+              </Card.Body>
+            </Card>
+            <ImageDropZone image={image} setImage={setImage} />
+            <div className="col-12 m-4 ms-0">
+              <button type="submit" className="act-btn act-btn-primary">
+                Save Changes
+              </button>
+            </div>
+          </Form>
+        )}
       </Formik>
       {loading && <ModalOverlay />}
     </div>

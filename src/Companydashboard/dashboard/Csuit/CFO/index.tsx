@@ -2,7 +2,6 @@ import React, { useState } from 'react'
 // import Button from 'react-bootstrap/Button'
 import Image from 'next/image'
 import DashboardLayout from '../../../../Companydashboard'
-import HeadingComponent from '../../../Common/Title'
 import styles from '../../dashboard.module.scss'
 import Link from 'next/link'
 import filterIcon from '../../../../../public/images/svg/dashboard/filter.svg'
@@ -13,8 +12,9 @@ import TermsModal from '../../../../Companydashboard/Common/Termsmodal'
 import { useRouter } from 'next/router'
 import Modal from './Preferences/ModalContent'
 import FilterModal from '../CFO/FilterModal'
+import BackIcon from '../../../../Components/Common/BackIcon'
+import HeadingComponent from '../../../Common/Title'
 const Dashboard = ({ userData }: any) => {
-  console.log(userData, 'mmm')
   const [show, setShow] = useState(false)
   const handleShow = () => setShow(true)
   const handleClose = () => setShow(false)
@@ -77,15 +77,29 @@ const Dashboard = ({ userData }: any) => {
   }
   const { croles } = router.query
 
+  const handlePrevStep = () => {
+    router.push('/companieslite/currentsearch')
+  }
+
   return (
     <div>
       <DashboardLayout>
-        <div className={`${styles['act-dashboard-list']} pb-md-2 pt-md-4`}>
-          <HeadingComponent
-            title="Current Search"
-            crole={userData && userData.candidate_role}
-          />
-
+        <div
+          className={`${styles['act-dashboard-list']} flex-wrap gap-3 pb-md-2 pt-md-4`}
+        >
+          <div className="d-flex ">
+            <div
+              className={styles.act_backBtn}
+              style={{ marginTop: '5px' }}
+              onClick={handlePrevStep}
+            >
+              <BackIcon strokeColor="#000000" />
+            </div>
+            <HeadingComponent
+              title="Current Search"
+              crole={userData && userData.candidate_role}
+            />
+          </div>
           <div
             className={
               isCloseSearchVisible
@@ -146,7 +160,9 @@ const Dashboard = ({ userData }: any) => {
         />
       )}
 
-      {show && <Modal show={show} handleClose={handleClose} />}
+      {show && (
+        <Modal show={show} handleClose={handleClose} userData={userData} />
+      )}
     </div>
   )
 }

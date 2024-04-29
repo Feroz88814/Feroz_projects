@@ -5,14 +5,13 @@ import styles from './News.module.scss'
 import tickIcon from '../../../public/images/svg/dashboard/news/tick.svg'
 import decline from '../../../public/images/svg/dashboard/news/decline.svg'
 
-const RecentNews = ({cardData}:any) => {
-
+const RecentNews = ({ cardData }: any) => {
   return (
     <div
       className={`act-panel act-panel--shadow ${styles['act-panelcard-group']}`}
     >
       <h4 className="txt-blue-50 fs-20 mb-3 pb-md-1">Recent News</h4>
-      {cardData.map((card:any) => (
+      {cardData.map((card: any) => (
         <React.Fragment key={card._id}>
           <div className={styles['act-panel-card']}>
             <div className={styles['act-media']}>
@@ -33,7 +32,7 @@ const RecentNews = ({cardData}:any) => {
             </div>
             <Link
               className="act-link act-link--pri text-center text-decoration-underline ms-5 ps-4 ms-lg-0 ps-lg-0"
-              href={`/${card.link}`} 
+              href={`/${card.link}`}
             >
               View Profile
             </Link>
@@ -41,6 +40,7 @@ const RecentNews = ({cardData}:any) => {
           <hr className={`m-0 ${styles['act-panel-hr']}`} />
         </React.Fragment>
       ))}
+      {cardData.length === 0 && <h1 className="text-center">No news</h1>}
     </div>
   )
 }

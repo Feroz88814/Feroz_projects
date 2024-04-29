@@ -3,14 +3,17 @@
   background-repeat: no-repeat;
   background-position: center right;
   height: calc(100vh - 45px);
+
   a {
     display: flex;
     justify-content: center;
   }
+
   .container {
     height: 100%;
   }
 }
+
 .job_banner_txt {
   position: absolute;
   top: 50%;
@@ -20,9 +23,11 @@
   // transform-origin: center center;
   text-align: center;
   z-index: -1;
+
   h1 {
     min-width: 1200px;
     transition: 0.2s;
+
     // opacity: 0;
     span {
       background: linear-gradient(267deg, #2968e4 15.55%, #d74afe 85.89%);
@@ -40,6 +45,7 @@
   max-width: 467px;
   text-align: right;
   z-index: 1;
+
   p {
     font-size: 24px;
     font-weight: var(--fw-500);
@@ -54,6 +60,7 @@
   padding: 38px;
   display: flex;
   flex-direction: column;
+
   h2 {
     font-size: 32px;
     color: #04102b;
@@ -65,11 +72,13 @@
   h2 {
     margin-bottom: 40px;
   }
+
   .back_img {
     margin-bottom: 40px;
     width: fit-content;
     cursor: pointer;
   }
+
   .frm_sp {
     height: 100%;
     display: flex;
@@ -88,9 +97,11 @@
   flex-direction: column;
   height: calc(100vh - 90px);
   justify-content: center;
+
   figure {
     margin-bottom: 24px;
   }
+
   h2 {
     font-size: 32px;
     font-weight: var(--fw-600);
@@ -99,6 +110,7 @@
     -webkit-text-fill-color: transparent;
     margin-bottom: 12px;
   }
+
   p {
     font-size: 24px;
     font-weight: var(--fw-500);
@@ -119,18 +131,22 @@
 .scrollable_list {
   height: 200px;
   overflow: auto;
+
   li {
     padding: 10px;
     margin: 0 5px;
     cursor: pointer;
+
     &.active {
       font-weight: bold;
     }
   }
 }
+
 .slider_range {
   padding: 50px 80px 0px 0px;
 }
+
 // .banner_new_txt{
 //     display: flex;
 //     flex-direction: column;
@@ -143,3 +159,31 @@
 //         transform-origin: -50% -50%;
 //     }
 // }
+
+.input-mui {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid black;
+}
+
+.input-mui:visited {
+  border: none;
+}
+
+.input-mui:focus-visible {
+  border-bottom: 1px solid black;
+  outline: none;
+}
+
+.options-mui {
+  max-height: 200px;
+  overflow-y: auto;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 5px;
+
+}
+
+.checkbox-mui {
+  margin-right: 5px;
+}

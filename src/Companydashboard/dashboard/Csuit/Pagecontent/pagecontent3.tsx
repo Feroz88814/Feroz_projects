@@ -80,7 +80,7 @@ const PageContent2 = (props: any) => {
         // validationSchema={() => {
         //   // Default empty schema if none of the conditions match
         // }}
-        onSubmit={(values, {}) => {
+        onSubmit={(values, { }) => {
           // Add your form submission logic here
           console.log(values)
 
@@ -99,6 +99,7 @@ const PageContent2 = (props: any) => {
               setSelectedvalues={(v: never[]) => handleInput('select', v)}
               selectedvalues={formData['select']}
             />
+            
             <div className="work-exp-slider-1">
               <h5 className="fs-20 fw-semibold mt-4">
                 Work Experience Information

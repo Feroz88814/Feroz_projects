@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'
+import React, { useState } from 'react'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import classes from '../../Components/Common/SpeedMeter/chart.module.scss'
 import StepComponent from '../Common/StepComponent'
@@ -11,20 +11,38 @@ const TopAcheivements = ({
   data,
   handleChangeQut,
   answerType,
-  alldata,setIsVideoSmall
+  alldata,
+  setIsVideoSmall,
 }: any) => {
-  const options = useMemo(
-    () =>
-      data?.onboardingOption[0].onboading_dropdown.map((option: any) => ({
-        label: option.items,
-      })) || [],
-    [data],
+  const getrole: any = Object.values(alldata).filter(
+    (value: any) =>
+      value?.answer_type === 'cRole' || value?.answer_type === 'myManager',
   )
-
+  const mystring =
+    typeof getrole?.[0]?.answer === 'string'
+      ? getrole?.[0]?.answer
+      : getrole?.[0]?.answer?.[0]
+  const selectedAchievements = data?.onboardingOption
+    .find((option: any) => option.acf_fc_layout === 'multilevel_dropdown')
+    ?.multilevel_dropdown?.find((obj: any) => obj.main_option === mystring)
+  // const options = useMemo(
+  //   () =>
+  //     selectedAchievements?.sub_options.map((option: any) => ({
+  //       label: option.sub_options,
+  //     })) || [],
+  //   [selectedAchievements],
+  // )
+  const [options, setOptions] = useState<any>()
+  React.useEffect(() => {
+    const options = selectedAchievements?.sub_options.map((option: any) => ({
+      value: option.sub_options,
+      label: option.sub_options,
+    }))
+    setOptions(options)
+  }, [selectedAchievements])
   React.useEffect(() => {
     setIsVideoSmall(true)
   }, [setIsVideoSmall])
-
 
   const initialSelectedOption = alldata[data?.postID]?.answer || []
 
@@ -43,7 +61,7 @@ const TopAcheivements = ({
   const imageRef = React.useRef<HTMLImageElement>(null)
 
   const [textPositions, setTextPositions] = React.useState<any[]>([])
-  
+
   function calculateAngle(x1: number, y1: number, x2: number, y2: number) {
     const angleRadians = Math.atan2(y2 - y1, x2 - x1)
 
@@ -63,34 +81,41 @@ const TopAcheivements = ({
       sec_data: '',
     }
     handleChangeQut(qutParam)
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedOptions])
 
   React.useEffect(() => {
-    const calculateTextPositions = () => {
-      if (imageRef.current) {
-        const octagonCenterX = imageRef.current.offsetWidth / 2
-        const octagonCenterY = imageRef.current.offsetHeight / 2
-        const radius = octagonCenterX
+    if (options) {
+      const calculateTextPositions = () => {
+        if (imageRef.current) {
+          const octagonCenterX = imageRef.current.offsetWidth / 2
+          const octagonCenterY = imageRef.current.offsetHeight / 2
+          const radius = octagonCenterX
 
-        const angleIncrement = (2 * Math.PI) / options.length
+          const angleIncrement = (2 * Math.PI) / options.length
 
-        const positions = options.map((_: any, index: any) => {
-          const angle = angleIncrement * (index - 2) - Math.PI / 2
-          const x = octagonCenterX + radius * Math.cos(angle)
-          const y = octagonCenterY + radius * Math.sin(angle)
-          const textAngle = calculateAngle(x, y, octagonCenterX, octagonCenterY)
-          return { left: x, top: y, textAngle }
-        })
+          const positions = options.map((_: any, index: any) => {
+            const angle = angleIncrement * (index - 2) - Math.PI / 2
+            const x = octagonCenterX + radius * Math.cos(angle)
+            const y = octagonCenterY + radius * Math.sin(angle)
+            const textAngle = calculateAngle(
+              x,
+              y,
+              octagonCenterX,
+              octagonCenterY,
+            )
+            return { left: x, top: y, textAngle }
+          })
 
-        setTextPositions(positions)
+          setTextPositions(positions)
+        }
       }
-    }
-    calculateTextPositions()
-    window.addEventListener('resize', calculateTextPositions)
+      calculateTextPositions()
+      window.addEventListener('resize', calculateTextPositions)
 
-    return () => {
-      window.removeEventListener('resize', calculateTextPositions)
+      return () => {
+        window.removeEventListener('resize', calculateTextPositions)
+      }
     }
   }, [options])
 
@@ -102,25 +127,26 @@ const TopAcheivements = ({
         <div
           className={`${styles.act_radiogroup} align-items-md-start flex-wrap flex-row`}
         >
-          {options.map((option: any) => (
-            <label
-              key={option.label}
-              className={`${styles.act_selectionlabel} act-radiolabel ${
-                selectedOptions.includes(option.label)
-                  ? 'act-selectionlabel-checked'
-                  : ''
-              }`}
-            >
-              <input
-                type="checkbox"
-                name="onboardingOption"
-                value={option.label}
-                checked={selectedOptions.includes(option.label)}
-                onChange={() => handleOptionClick(option)}
-              />
-              {option.label}
-            </label>
-          ))}
+          {options &&
+            options.map((option: any) => (
+              <label
+                key={option.label}
+                className={`${styles.act_selectionlabel} act-radiolabel ${
+                  selectedOptions.includes(option.label)
+                    ? 'act-selectionlabel-checked'
+                    : ''
+                }`}
+              >
+                <input
+                  type="checkbox"
+                  name="onboardingOption"
+                  value={option.label}
+                  checked={selectedOptions.includes(option.label)}
+                  onChange={() => handleOptionClick(option)}
+                />
+                {option.label}
+              </label>
+            ))}
         </div>
       </div>
       <div className={classes.act_chartBox}>

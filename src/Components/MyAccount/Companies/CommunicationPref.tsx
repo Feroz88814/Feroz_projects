@@ -36,7 +36,7 @@ const CommunicationsPref = () => {
     <div className="communicationPref">
       <Card className="mt-4 p-4 pb-3">
         <h4>Account Security</h4>
-        <Card.Body className="ps-0">
+        <Card.Body className="px-0">
           <div className={`row align-items-center `}>
             <div className="col">
               <p className="fs-20">
@@ -44,7 +44,7 @@ const CommunicationsPref = () => {
                 device or location.
               </p>
             </div>
-            <div className="col">
+            <div className="col p-0">
               <div
                 className={`${styles.checkboxformswitch} form-check form-switch`}
               >
@@ -61,7 +61,7 @@ const CommunicationsPref = () => {
       </Card>
       <Card className="mt-4 p-4 pb-3">
         <h4>Updates and News</h4>
-        <Card.Body className="ps-0">
+        <Card.Body className="px-0">
           <div className={`row align-items-center `}>
             <div className="col">
               <p className="fs-20">
@@ -69,7 +69,7 @@ const CommunicationsPref = () => {
                 changes in the product..
               </p>
             </div>
-            <div className="col">
+            <div className="col p-0">
               <div
                 className={`${styles.checkboxformswitch} form-check form-switch`}
               >
@@ -88,7 +88,7 @@ const CommunicationsPref = () => {
                 Promotional updates: Inform me about new promotions.
               </p>
             </div>
-            <div className="col">
+            <div className="col p-0">
               <div
                 className={`${styles.checkboxformswitch} form-check form-switch`}
               >
@@ -105,7 +105,7 @@ const CommunicationsPref = () => {
       </Card>
       <Card className="mt-4 p-4 pb-3">
         <h4>Privacy and Data</h4>
-        <Card.Body className="ps-0">
+        <Card.Body className="px-0">
           <div className={`row align-items-center `}>
             <div className="col">
               <p className="fs-20">
@@ -113,7 +113,7 @@ const CommunicationsPref = () => {
                 policy.
               </p>
             </div>
-            <div className="col">
+            <div className="col p-0">
               <div
                 className={`${styles.checkboxformswitch} form-check form-switch`}
               >

@@ -28,7 +28,7 @@ const CreateAccount = () => {
   const router = useRouter()
   const [userType, setUserType] = useState<any>()
   const [userDetails, setUserDetails] = useState<any>()
-  const [selectedOption, setSelectedOption] = useState<string | null>('Public')
+  const [selectedOption, setSelectedOption] = useState<string | null>()
 
   React.useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -38,6 +38,9 @@ const CreateAccount = () => {
       setUserDetails(userDetails ? JSON.parse(userDetails) : '')
     }
   }, [])
+  React.useEffect(() => {
+    setSelectedOption(userDetails?.company_type || 'Public')
+  }, [userDetails])
 
   useRemoveBodyBorder()
   const handleOptionClick = (option: string) => {
@@ -70,6 +73,7 @@ const CreateAccount = () => {
       }
     })
   }
+
   return (
     <div className={`${styles.act_gridsplit} act-createaccount`}>
       <Leftvideo />
@@ -174,7 +178,7 @@ const CreateAccount = () => {
                 Not sure how Actualized works?{' '}
                 <Link
                   className="act-link act-link--pri text-capitalize"
-                  href={'/'}
+                  href={'/contact'}
                 >
                   {' '}
                   Explore here
