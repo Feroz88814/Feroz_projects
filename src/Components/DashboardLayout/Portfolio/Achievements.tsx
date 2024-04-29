@@ -8,11 +8,15 @@ import Horizon from '../../../../public/images/svg/Horizontal.svg'
 const Achievements = (props: any) => {
   const { achimentData, data, userDetails } = props
   const user = userDetails ? JSON.parse(userDetails) : ''
+  const role = user?.user_role
+    ? typeof user?.user_role === 'object'
+      ? user?.user_role[0]
+      : user?.user_role
+    : 'Chief Executive Officer (CEO)'
+  const checkRole = role === 'CEO' ? 'Chief Executive Officer (CEO)' : role
   const selectedAchievements = data[0]?.onboardingOption
     .find((option: any) => option.acf_fc_layout === 'multilevel_dropdown')
-    ?.multilevel_dropdown?.find(
-      (obj: any) => obj.main_option === user?.user_role,
-    )
+    ?.multilevel_dropdown?.find((obj: any) => obj.main_option === checkRole)
 
   const [options, setOptions] = useState<any>([])
   React.useEffect(() => {
@@ -41,9 +45,9 @@ const Achievements = (props: any) => {
         const octagonCenterY = imageRef.current.offsetHeight / 2
         const radius = octagonCenterX
 
-        const angleIncrement = (2 * Math.PI) / options.length
+        const angleIncrement = (2 * Math.PI) / options?.length
 
-        const positions = options.map((_: any, index: any) => {
+        const positions = options?.map((_: any, index: any) => {
           const angle = angleIncrement * (index - 2) - Math.PI / 2
           const x = octagonCenterX + radius * Math.cos(angle)
           const y = octagonCenterY + radius * Math.sin(angle)
@@ -75,7 +79,7 @@ const Achievements = (props: any) => {
             width={350}
             height={350}
           />
-          {textPositions.map((position, index) => (
+          {textPositions?.map((position, index) => (
             <React.Fragment key={index}>
               {initialSelectedOption.includes(options[index]?.label) && (
                 <Image
@@ -96,7 +100,7 @@ const Achievements = (props: any) => {
             height={20}
           />
 
-          {textPositions.map((position, index) => {
+          {textPositions?.map((position, index) => {
             let translate
             if (position.textAngle < 90 || position.textAngle > 270)
               translate = '-100% -50%'

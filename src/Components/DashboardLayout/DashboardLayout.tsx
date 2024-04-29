@@ -45,8 +45,13 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
   useRemoveBodyBorder()
   const [user, setUser] = useState<any>(null)
   const authorName =
-    user?.first_name + (user?.last_name ?' '+ user?.last_name : '') || 'John Doe'
-  const role = user?.user_role?.match(/\((.*?)\)/)
+    user?.first_name + (user?.last_name ? ' ' + user?.last_name : '') ||
+    'John Doe'
+  const role = user?.user_role
+    ? typeof user?.user_role === 'object'
+      ? user?.user_role[0].match(/\((.*?)\)/)
+      : user?.user_role?.match(/\((.*?)\)/)
+    : ''
   const authorDesignation = user?.user_type === 'CEO' ? 'CEO' : role?.[1]
 
   const companyName = user?.company_name

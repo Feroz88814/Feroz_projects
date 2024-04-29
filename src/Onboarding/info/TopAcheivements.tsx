@@ -24,7 +24,10 @@ const TopAcheivements = ({
       : getrole?.[0]?.answer?.[0]
   const selectedAchievements = data?.onboardingOption
     .find((option: any) => option.acf_fc_layout === 'multilevel_dropdown')
-    ?.multilevel_dropdown?.find((obj: any) => obj.main_option === mystring)
+    ?.multilevel_dropdown?.find(
+      (obj: any) =>
+        obj.main_option === mystring || 'Chief Executive Officer (CEO)',
+    )
   // const options = useMemo(
   //   () =>
   //     selectedAchievements?.sub_options.map((option: any) => ({
