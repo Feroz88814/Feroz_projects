@@ -23,7 +23,7 @@ const TermsModal: React.FC<TermsModalProps> = ({
   show,
   onSubmit,
   userData,
-  onCancel = () => {},
+  onCancel = () => { },
   headingContent,
   content,
   buttonText,
@@ -70,14 +70,7 @@ const TermsModal: React.FC<TermsModalProps> = ({
     }
   }
   console.log(selectedRadioOption)
-  // const handleCloseSearch = () => {
-  //   if (showCloseSearchButton && !selectedRadioOption) {
-  //     setValidationError('Please select a reason')
-  //     return
-  //   }
 
-  //   onSubmit(selectedRadioOption)
-  // }
   console.log('selectedRadioOption', selectedRadioOption)
   const handleCloseSearch = async () => {
     const commentElement = document.getElementById(
@@ -85,9 +78,9 @@ const TermsModal: React.FC<TermsModalProps> = ({
     ) as HTMLInputElement
     const comment = commentElement ? commentElement.value : ''
     const reqPayload: any = {
-      search_id: userData._id,
+      search_id: userData ? userData._id : '',
       search_closure_reason: selectedRadioOption,
-      search_closure_comment: comment,
+      search_closure_comment: comment ? comment : "",
     }
 
     try {

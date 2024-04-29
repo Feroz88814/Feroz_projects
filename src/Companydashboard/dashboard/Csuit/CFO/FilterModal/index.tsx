@@ -7,21 +7,32 @@ import { searchCompanyLocationData } from '../../../../../pages/api/companiesLit
 interface FilterModalProps {
   isOpen: boolean
   onClose: () => void
-
-  userData: any
+  filterData: any
+  onFilter?: (filteredData: any) => void
 
 }
 
-const FilterModal: FC<FilterModalProps> = ({ isOpen, onClose, userData }) => {
+const FilterModal: FC<FilterModalProps> = ({ isOpen, onClose, filterData }) => {
 
-  console.log(userData)
+  console.log(filterData)
   const [location, setLocation] = useState<any>()
 
   const [selectedIndustry, setSelectedIndustry] = useState<any>();
   const [enteredYears, setEnteredYears] = useState<number>(0);
-  const handleSubmit = () => {
-    console.log("enteredYears", enteredYears)
-  }
+
+  const filterUserData = () => {
+
+    const filteredData = filterData.filter((user: any) => {
+      const industryCondition = selectedIndustry ? user.target_industry.includes(selectedIndustry) : true;
+      const experienceCondition = user.work_experience >= enteredYears;
+
+      // Return true if both conditions are met
+      return industryCondition && experienceCondition;
+    });
+    return filteredData;
+  };
+
+ 
   useEffect(() => {
 
     searchCompanyLocationData().then((res: any) => {
@@ -95,19 +106,10 @@ const FilterModal: FC<FilterModalProps> = ({ isOpen, onClose, userData }) => {
           }))}
         />
         <label className="fw-semibold fs-20">Total work experience</label>
-
-        <Formik
-          initialValues={{}}
-          validationSchema={() => { }}
-          onSubmit={() => handleSubmit()}
-        >
-          <Form>
             <div className={`form-floating`}>
-              <Field
-                type="no_of_years"
+              <input
+                type="number"
                 className="form-control"
-                name="no_of_years"
-                id="no_of_years"
                 autoComplete="off"
                 placeholder=" "
                 onChange={(e: any) => setEnteredYears(parseInt(e.target.value))}
@@ -115,14 +117,9 @@ const FilterModal: FC<FilterModalProps> = ({ isOpen, onClose, userData }) => {
               <label htmlFor="no_of_years" className="form-label">
                 Enter number of years
               </label>
-              <ErrorMessage
-                className="error"
-                name="no_of_years"
-                component="div"
-              />
+           
             </div>
-          </Form>
-        </Formik>
+     
       </div>
     </div>
   )

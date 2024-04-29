@@ -6,11 +6,13 @@ import { shortlistedCompany } from '../../../../../pages/api/companiesOnboarding
 interface TabsDasboardProps {
   userData: any
   onTabChange: any
+  setFiltData: any
 }
 
 const TabsDasboard: React.FC<TabsDasboardProps> = ({
   onTabChange,
   userData,
+  setFiltData
 }) => {
   const [user, setUser] = React.useState<any>([])
   const [interviewData, setInterviewData] = React.useState<any>([])
@@ -24,6 +26,7 @@ const TabsDasboard: React.FC<TabsDasboardProps> = ({
     }
     shortlistedCompany(params).then((res: any) => {
       setUser(res?.data?.data)
+      setFiltData(res?.data?.data);
       const shortlistedData = res?.data?.data.filter(
         (user: any) => user.interview_status === null,
       )
@@ -145,6 +148,7 @@ const TabsDasboard: React.FC<TabsDasboardProps> = ({
   ]
 
   return (
+
     <div className="act-tabswrap">
       <MyTabsComponent tabs={tabsData} onTabChange={onTabChange} />
     </div>

@@ -69,6 +69,11 @@ const Dashboard = ({ userData }: any) => {
     console.log('Modal closed')
   }
 
+
+  // Callback function to receive filtered data from FilterModal
+  // const handleFilter = (filteredData: any) => {
+  //   setFilteredUserData(filteredData);
+  // };
   const handleRadioChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSelectedRadioOption(event.target.value)
 
@@ -82,23 +87,7 @@ const Dashboard = ({ userData }: any) => {
     router.push('/companieslite/currentsearch')
   }
 
-  const [filteredUserData, setFilteredUserData] = useState(userData);
-  console.log(filteredUserData)
-  // Function to filter user data
-  const filterUserData = (options: any, years: number) => {
-    // Implement your filtering logic here based on selected options and years
-    // Example filtering logic:
-    const filteredData = userData.filter((user: any) => {
-      // Filtering based on options
-      const optionCondition = options ? user.industry === options : true;
-      // Filtering based on years
-      const yearsCondition = user.workExperience >= years;
-      return optionCondition && yearsCondition;
-    });
-    setFilteredUserData(filteredData);
-  };
-  console.log(filterUserData)
-
+  const [filtData, setFiltData] = useState<any>();
   return (
     <div>
       <DashboardLayout>
@@ -146,7 +135,8 @@ const Dashboard = ({ userData }: any) => {
             <FilterModal
               isOpen={isFilterModalOpen}
               onClose={handleCloseFilterModal}
-              userData={userData}
+              filterData={filtData}
+              // onFilter={handleFilter}
             />
             {!isCloseSearchVisible && (
               <Link
@@ -160,7 +150,7 @@ const Dashboard = ({ userData }: any) => {
             )}
           </div>
         </div>
-        <TabsDasboard onTabChange={handleTabChange} userData={userData} />
+        <TabsDasboard onTabChange={handleTabChange} userData={userData} setFiltData={setFiltData} />
       </DashboardLayout>
 
       {showCloseSearchModal && (
