@@ -1,4 +1,3 @@
-import { ErrorMessage, Field, Form, Formik } from 'formik'
 import React, { FC, useEffect, useRef, useState } from 'react'
 import { CustomDropdown } from '../../../../../Components/customDropdown'
 import Datafetch from '../../../../../Onboarding/DataFetching'
@@ -8,44 +7,41 @@ interface FilterModalProps {
   isOpen: boolean
   onClose: () => void
   filterData: any
-  onFilter?: (filteredData: any) => void
-
+  onFilter?: any
 }
 
 const FilterModal: FC<FilterModalProps> = ({ isOpen, onClose, filterData }) => {
-
   console.log(filterData)
   const [location, setLocation] = useState<any>()
 
-  const [selectedIndustry, setSelectedIndustry] = useState<any>();
-  const [enteredYears, setEnteredYears] = useState<number>(0);
+  const [selectedIndustry, setSelectedIndustry] = useState<any>()
+  const [enteredYears, setEnteredYears] = useState<number>(0)
 
   const filterUserData = () => {
-
     const filteredData = filterData.filter((user: any) => {
-      const industryCondition = selectedIndustry ? user.target_industry.includes(selectedIndustry) : true;
-      const experienceCondition = user.work_experience >= enteredYears;
+      const industryCondition = selectedIndustry
+        ? user.target_industry.includes(selectedIndustry)
+        : true
+      const experienceCondition = user.work_experience >= enteredYears
 
       // Return true if both conditions are met
-      return industryCondition && experienceCondition;
-    });
-    return filteredData;
-  };
+      return industryCondition && experienceCondition
+    })
+    return filteredData
+  }
 
- 
+  console.log(filterUserData, 'filterUserData')
   useEffect(() => {
-
     searchCompanyLocationData().then((res: any) => {
       if (res?.data.success) {
-        setLocation(res.data.data);
+        setLocation(res.data.data)
       } else {
-        console.log("Failed to fetch company data");
+        console.log('Failed to fetch company data')
       }
-    });
+    })
   }, [])
   const modalRef = useRef<HTMLDivElement>(null)
   const { data } = Datafetch('c-level-leader')
-
 
   useEffect(() => {
     const handleOutsideClick = (event: MouseEvent) => {
@@ -56,7 +52,6 @@ const FilterModal: FC<FilterModalProps> = ({ isOpen, onClose, filterData }) => {
         onClose()
       }
     }
-
 
     if (isOpen) {
       document.addEventListener('mousedown', handleOutsideClick)
@@ -81,8 +76,8 @@ const FilterModal: FC<FilterModalProps> = ({ isOpen, onClose, filterData }) => {
     display: isOpen ? 'block' : 'none', // Use CSS to hide/show modal
   }
   const options = data[1]?.onboardingOption[0]?.onboading_dropdown?.map(
-    (el: any) => ({ value: el.items, label: el.items })
-  );
+    (el: any) => ({ value: el.items, label: el.items }),
+  )
   return (
     <div ref={modalRef} className="filter-contect col-md-4" style={modalStyle}>
       <div className="m-4">
@@ -100,26 +95,27 @@ const FilterModal: FC<FilterModalProps> = ({ isOpen, onClose, filterData }) => {
           onChange={(selected: any) => {
             setLocation(selected)
           }}
-          options={location && location.map((location: any) => ({
-            label: location.state,
-            value: location.state
-          }))}
+          options={
+            location &&
+            location.map((location: any) => ({
+              label: location.state,
+              value: location.state,
+            }))
+          }
         />
         <label className="fw-semibold fs-20">Total work experience</label>
-            <div className={`form-floating`}>
-              <input
-                type="number"
-                className="form-control"
-                autoComplete="off"
-                placeholder=" "
-                onChange={(e: any) => setEnteredYears(parseInt(e.target.value))}
-              />
-              <label htmlFor="no_of_years" className="form-label">
-                Enter number of years
-              </label>
-           
-            </div>
-     
+        <div className={`form-floating`}>
+          <input
+            type="number"
+            className="form-control"
+            autoComplete="off"
+            placeholder=" "
+            onChange={(e: any) => setEnteredYears(parseInt(e.target.value))}
+          />
+          <label htmlFor="no_of_years" className="form-label">
+            Enter number of years
+          </label>
+        </div>
       </div>
     </div>
   )
