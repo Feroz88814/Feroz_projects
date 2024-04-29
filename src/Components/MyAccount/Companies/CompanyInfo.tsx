@@ -81,13 +81,16 @@ const CompanyInfo = ({ companydata, data, postdata }: any) => {
       steps: index === 0 ? 10 : index === 1 ? 250 : 50,
     }
   })
+
   const defaultOption = findRange(defaultRevenue, revenue)
   const [sliderValue, setSliderValue] = useState<any>(defaultRevenue)
 
   const [selectedOption, setSelectedOption] = useState(
     defaultOption?.label || revenue[0].label,
   )
-  const [selectedRange, setSelectedRange] = useState(revenue[0])
+  const [selectedRange, setSelectedRange] = useState(
+    defaultOption || revenue[0],
+  )
 
   const handleSliderChange = (value: any) => {
     setSliderValue(value)

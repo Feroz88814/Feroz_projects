@@ -362,6 +362,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
   }
 
   const gotoDashboard = () => {
+    localStorage.removeItem('80%data')
     router.push('/executive-dashboard/dashboard')
   }
 
