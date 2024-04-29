@@ -80,7 +80,7 @@ const Dashboard = ({ userData }: any) => {
   return (
     <div>
       <DashboardLayout>
-        <div className={`${styles['act-dashboard-list']} py-md-2`}>
+        <div className={`${styles['act-dashboard-list']} pb-md-2 pt-md-4`}>
           <HeadingComponent
             title="Current Search"
             crole={userData && userData.candidate_role}
@@ -95,7 +95,7 @@ const Dashboard = ({ userData }: any) => {
             style={isCloseSearchVisible ? { height: '7vh' } : {}}
           >
             {isCloseSearchVisible && (
-              <a href="#" onClick={openCloseSearchModal}>
+              <a className={`${styles['close_righside']}`}  href="#" onClick={openCloseSearchModal}>
                 Close Search
               </a>
             )}
