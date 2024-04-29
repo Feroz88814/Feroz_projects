@@ -157,11 +157,10 @@ const CompanyInfo = ({ companydata, data, postdata }: any) => {
   const handleSliderChange4 = (value: any) => {
     setSliderValue4(value)
   }
-
   const onSubmit = (values: any) => {
     const reqBody = {
       ...values,
-      location: location?.[0]?.value,
+      location: location,
       industry_group: industry?.[0]?.value,
       company_logo: image,
       annual_revenue: sliderValue,
@@ -172,7 +171,6 @@ const CompanyInfo = ({ companydata, data, postdata }: any) => {
       employee_reporting_ceo: sliderValue3,
       revenue_growth: sliderValue4,
     }
-    console.log(reqBody, 'reqBodyreqBody')
     updateMycompany(reqBody).then((res: any) => {
       if (res?.data.success) {
         getUserdetails()
@@ -192,7 +190,6 @@ const CompanyInfo = ({ companydata, data, postdata }: any) => {
       }
     })
   }, [])
-  console.log(locationData, 'locationData')
   return (
     <div>
       <Formik
@@ -370,7 +367,7 @@ const CompanyInfo = ({ companydata, data, postdata }: any) => {
                   />
                 </div>
 
-                <div className="company_info col-md-6">
+                <div className={`${styles.company_info} col-md-6`}>
                   <label htmlFor="floatingInput" className="form-label">
                     Your company annual revenue is:
                   </label>
@@ -426,7 +423,7 @@ const CompanyInfo = ({ companydata, data, postdata }: any) => {
                     </div>
                   </div>
                 </div>
-                <div className="company_info col-md-6">
+                <div className={`${styles.company_info} col-md-6`}>
                   <label htmlFor="floatingInput" className="form-label">
                     Your company operates in:
                   </label>
@@ -453,7 +450,7 @@ const CompanyInfo = ({ companydata, data, postdata }: any) => {
                     </div>
                   </div>
                 </div>
-                <div className="company_info col-md-6">
+                <div className={`${styles.company_info} col-md-6`}>
                   <label htmlFor="floatingInput" className="form-label">
                     Number of employees in your company:
                   </label>
@@ -463,7 +460,7 @@ const CompanyInfo = ({ companydata, data, postdata }: any) => {
                         key={option.label}
                         className={`${
                           styles.act_selectionlabel
-                        } act-radiolabel ${
+                        } act-radiolabel ml-2 ${
                           selectedOption1 === option.label
                             ? 'act-selectionlabel-checked'
                             : ''
@@ -482,7 +479,7 @@ const CompanyInfo = ({ companydata, data, postdata }: any) => {
                       </label>
                     ))}
                   </div>
-                  <div className="orm-floating form-group act-bgtransparent my-3 me-xl-5 pe-xl-5 col-md-10">
+                  <div className="orm-floating form-group act-bgtransparent mt-5 me-xl-5 pe-xl-5">
                     <RangeSlider
                       min={parseInt(selectedRange1.min)}
                       max={parseInt(selectedRange1.max)}
@@ -497,7 +494,7 @@ const CompanyInfo = ({ companydata, data, postdata }: any) => {
                   </div>
                 </div>
 
-                <div className="company_info col-md-6">
+                <div className={`${styles.company_info} col-md-6`}>
                   <label htmlFor="floatingInput" className="form-label">
                     What is the Revenue Growth (CAGR) of your company for the
                     past 3 years?
@@ -525,7 +522,7 @@ const CompanyInfo = ({ companydata, data, postdata }: any) => {
                     </div>
                   </div>
                 </div>
-                <div className="company_info col-md-6">
+                <div className={`${styles.company_info} col-md-6`}>
                   <label htmlFor="floatingInput" className="form-label">
                     Number of employees reporting to the CEO (C-Suite):
                   </label>
@@ -552,7 +549,7 @@ const CompanyInfo = ({ companydata, data, postdata }: any) => {
                     </div>
                   </div>
                 </div>
-                <div className="company_info col-md-6">
+                <div className={`${styles.company_info} col-md-6`}>
                   <label htmlFor="floatingInput" className="form-label">
                     The CEO leading your company is:
                   </label>
@@ -587,7 +584,7 @@ const CompanyInfo = ({ companydata, data, postdata }: any) => {
                     <textarea
                       rows={4}
                       className={`w-100 p-3 ${styles.textarea}`}
-                      placeholder="Enter your message here"
+                      placeholder="A brief overview of your company’s business"
                       style={{ borderRadius: '12px' }}
                       value={text}
                       maxLength={100}

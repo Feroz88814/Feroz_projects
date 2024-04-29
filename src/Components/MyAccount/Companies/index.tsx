@@ -116,7 +116,7 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
               layout="navLink"
             />
           </Card>
-          {TabContentComponent && <TabContentComponent />}
+          {users && TabContentComponent && <TabContentComponent />}
         </Tab.Container>
       </div>
     </div>

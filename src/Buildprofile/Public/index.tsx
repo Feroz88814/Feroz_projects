@@ -66,7 +66,11 @@ const PublicPage = () => {
           .then((res: any) => {
             if (res.data.success) {
               if (currentStep < totalSteps) {
-                setCurrentStep(currentStep + 1)
+                if (currentStep === 13) {
+                  setCurrentStep(15)
+                } else {
+                  setCurrentStep(currentStep + 1)
+                }
                 setDataset('')
               }
             } else showToast(res.data.message)
@@ -110,7 +114,7 @@ const PublicPage = () => {
     >
       {/* Steps container */}
 
-      {currentStep > 7 &&currentStep !== 15 && (
+      {currentStep > 7 && currentStep !== 15 && (
         <ProgressBar
           totalSteps={totalSteps - 7}
           currentStep={Math.min(Math.max(currentStep - 7, 1), 9)}
