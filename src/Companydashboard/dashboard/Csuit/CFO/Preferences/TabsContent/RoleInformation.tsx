@@ -71,10 +71,10 @@ function RoleInformation({ userData, data }: any) {
     }
   };
   return (
-    <div className="m-2">
-      <Accordion flush>
+    <div className={`${styles.btn_btm_align} px-4`}>
+      <Accordion flush className={`${styles.custom_accoirdion} `}>
         <Accordion.Item eventKey="0">
-          <Accordion.Header className="mb-3 ">
+          <Accordion.Header className="">
             <p className="fs-18 fw-semibold">
               Your CFO is expected to focus most on the following areas
             </p>
@@ -101,8 +101,8 @@ function RoleInformation({ userData, data }: any) {
             ))}
           </Accordion.Body>
         </Accordion.Item>
-        <Accordion.Item eventKey="1" className="mt-4 border-bottom">
-          <Accordion.Header className="mb-3">
+        <Accordion.Item eventKey="1" className="border-bottom">
+          <Accordion.Header className="">
             <p className="fs-18 fw-semibold">Work Experience Information</p>
           </Accordion.Header>
           <Accordion.Body className="border-bottom">
@@ -131,13 +131,14 @@ function RoleInformation({ userData, data }: any) {
             </div>
           </Accordion.Body>
         </Accordion.Item>
-        <div className="d-flex justify-content-end p-4 gap-4">
+        
+      </Accordion>
+      <div className="d-flex justify-content-end p-4 gap-4">
           <button className="act-btn act-border-pri-info px-5">Cancel</button>
           <button type="submit" className="act-btn act-btn-primary py-2" onClick={handleSubmit}>
             Save Changes
           </button>
         </div>
-      </Accordion>
     </div>
   );
 }

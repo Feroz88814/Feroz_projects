@@ -105,13 +105,14 @@
   .nav-link {
     position: relative;
     border: none;
+    margin-bottom: 0;
     @extend .fs-18;
     padding-inline: 0;
     padding-bottom: 0.5rem;
     margin-inline-end: rem(30px);
     color: var(--gray-500);
     font-weight: var(--fw-500);
-    min-width: fit-content;
+    min-width: inherit;
     @include respond(small) {
       padding-bottom: 1rem;
       margin-inline-end: rem(40px);
@@ -207,3 +208,4 @@
     }
   }
 }
+

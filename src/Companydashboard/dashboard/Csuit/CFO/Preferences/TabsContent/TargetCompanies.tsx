@@ -48,10 +48,10 @@ function TargetCompanies({ userData, data }: any) {
   return (
     <div>
       <Formik initialValues={initialValues} onSubmit={handleSubmit}>
-        <Form>
+        <Form className={`${styles.btn_btm_align}`}>
           <div className={`${styles.targetCompanies}`}>
-            <div className="m-3">
-              <h4 className="fs-20 fw-semibold mt-5">Target Industry Sector</h4>
+            <div className="m-3 mt-4">
+              <h4 className="fs-20 fw-semibold">Target Industry Sector</h4>
 
               <MultiSelect
                 options={options}
