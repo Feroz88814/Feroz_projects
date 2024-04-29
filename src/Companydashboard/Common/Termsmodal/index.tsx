@@ -3,24 +3,25 @@ import Modal from 'react-bootstrap/Modal'
 import PropTypes from 'prop-types'
 import styles from '../../../Companydashboard/dashboard/dashboard.module.scss'
 import { Form } from 'react-bootstrap'
+import { companyUpdateSearch } from '../../../pages/api/companiesLite'
 
 interface TermsModalProps {
   show: boolean
-  // eslint-disable-next-line no-unused-vars
+  userData: any
   onSubmit: (selectedRadioOption: string) => void
-  onCancel?: () => void // Optional onCancel prop
+  onCancel?: () => void
   headingContent: any | string[]
   content: React.ReactNode | { id: number; label: string }[]
   buttonText: string
   showCloseSearchButton?: boolean
-  // eslint-disable-next-line no-unused-vars
   handleRadioChange: (event: React.ChangeEvent<HTMLInputElement>) => void
 }
 
 const TermsModal: React.FC<TermsModalProps> = ({
   show,
   onSubmit,
-  onCancel = () => {}, // Provide a default empty function
+  userData,
+  onCancel = () => { },
   headingContent,
   content,
   buttonText,
@@ -32,6 +33,9 @@ const TermsModal: React.FC<TermsModalProps> = ({
   const [validationError, setValidationError] = React.useState<string | null>(
     null,
   )
+
+
+  console.log(content, setValidationError,selectedRadioOption, "content")
   const getModalContent = () => {
     if (Array.isArray(content)) {
       return (
@@ -41,14 +45,15 @@ const TermsModal: React.FC<TermsModalProps> = ({
               <input
                 type="radio"
                 id={option.id}
+                value={option.value}
                 name="radioOptions"
                 className={`${styles['act_radio_group']}`}
                 onChange={(event) => {
                   handleRadioChange(event)
-                  setSelectedRadioOption(event.target.id)
+                  setSelectedRadioOption(event.currentTarget.value)
                 }}
               />
-              <span className="mx-3 fs-18">{option.label}</span>
+              <span className="mx-3 fs-18">{option.value}</span>
             </label>
           ))}
 
@@ -63,15 +68,32 @@ const TermsModal: React.FC<TermsModalProps> = ({
       return <div className={styles['modal-content']}>{content}</div>
     }
   }
+  console.log(selectedRadioOption)
+  // const handleCloseSearch = () => {
+  //   if (showCloseSearchButton && !selectedRadioOption) {
+  //     setValidationError('Please select a reason')
+  //     return
+  //   }
 
-  const handleCloseSearch = () => {
-    if (showCloseSearchButton && !selectedRadioOption) {
-      setValidationError('Please select a reason') // Set validation error if no radio button is selected
-      return
+  //   onSubmit(selectedRadioOption)
+  // }
+  console.log("selectedRadioOption", selectedRadioOption);
+  const handleCloseSearch = async () => {
+    const commentElement = document.getElementById('exampleForm.ControlTextarea1') as HTMLInputElement;
+    const comment = commentElement ? commentElement.value : '';
+    const reqPayload: any = {
+      search_id: userData._id,
+      search_closure_reason: selectedRadioOption,
+      search_closure_comment: comment,
+    };
+
+    try {
+      await companyUpdateSearch(reqPayload);
+      onSubmit(selectedRadioOption)
+    } catch (error) {
+      console.error('Error updating search:', error);
     }
-
-    onSubmit(selectedRadioOption)
-  }
+  };
   return (
     <Modal
       show={show}
@@ -80,9 +102,8 @@ const TermsModal: React.FC<TermsModalProps> = ({
       size="lg"
       dialogClassName={`${styles['custom-modal']}`}
       backdrop="static"
-      keyboard={false} 
+      keyboard={false}
     >
-      {/* Header Image */}
       {Array.isArray(headingContent) ? (
         <div className="heading-content fs-20 fw-medium m-5">
           {headingContent.map((line, index) => (

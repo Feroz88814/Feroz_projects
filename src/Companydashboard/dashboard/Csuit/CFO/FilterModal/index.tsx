@@ -1,15 +1,40 @@
 import { ErrorMessage, Field, Form, Formik } from 'formik'
 import React, { FC, useEffect, useRef, useState } from 'react'
 import { CustomDropdown } from '../../../../../Components/customDropdown'
+import Datafetch from '../../../../../Onboarding/DataFetching'
+import { searchCompanyLocationData } from '../../../../../pages/api/companiesLite'
 
 interface FilterModalProps {
   isOpen: boolean
   onClose: () => void
+
+  userData: any
+
 }
 
-const FilterModal: FC<FilterModalProps> = ({ isOpen, onClose }) => {
-  const [industry, setIndustry] = useState<any>()
+const FilterModal: FC<FilterModalProps> = ({ isOpen, onClose, userData }) => {
+
+  console.log(userData)
+  const [location, setLocation] = useState<any>()
+
+  const [selectedIndustry, setSelectedIndustry] = useState<any>();
+  const [enteredYears, setEnteredYears] = useState<number>(0);
+  const handleSubmit = () => {
+    console.log("enteredYears", enteredYears)
+  }
+  useEffect(() => {
+
+    searchCompanyLocationData().then((res: any) => {
+      if (res?.data.success) {
+        setLocation(res.data.data);
+      } else {
+        console.log("Failed to fetch company data");
+      }
+    });
+  }, [])
   const modalRef = useRef<HTMLDivElement>(null)
+  const { data } = Datafetch('c-level-leader')
+
 
   useEffect(() => {
     const handleOutsideClick = (event: MouseEvent) => {
@@ -20,6 +45,7 @@ const FilterModal: FC<FilterModalProps> = ({ isOpen, onClose }) => {
         onClose()
       }
     }
+
 
     if (isOpen) {
       document.addEventListener('mousedown', handleOutsideClick)
@@ -43,36 +69,37 @@ const FilterModal: FC<FilterModalProps> = ({ isOpen, onClose }) => {
     left: '48%',
     display: isOpen ? 'block' : 'none', // Use CSS to hide/show modal
   }
-
+  const options = data[1]?.onboardingOption[0]?.onboading_dropdown?.map(
+    (el: any) => ({ value: el.items, label: el.items })
+  );
   return (
     <div ref={modalRef} className="filter-contect col-md-4" style={modalStyle}>
       <div className="m-4">
         <label className="fw-semibold fs-20">Industry Sector</label>
         <CustomDropdown
           placeholder="Select Industry"
-          values={industry}
-          onChange={(selected: any) => {
-            setIndustry(selected)
-          }}
-          options={''}
+          values={selectedIndustry}
+          onChange={(selected: any) => setSelectedIndustry(selected)}
+          options={options}
         />
         <label className="fw-semibold fs-20">Location</label>
         <CustomDropdown
           placeholder="Select Location"
-          values={industry}
+          values={location}
           onChange={(selected: any) => {
-            setIndustry(selected)
+            setLocation(selected)
           }}
-          options={''}
+          options={location && location.map((location: any) => ({
+            label: location.state,
+            value: location.state
+          }))}
         />
         <label className="fw-semibold fs-20">Total work experience</label>
 
         <Formik
           initialValues={{}}
-          validationSchema={() => {}}
-          onSubmit={(values, {}) => {
-            console.log(values)
-          }}
+          validationSchema={() => { }}
+          onSubmit={() => handleSubmit()}
         >
           <Form>
             <div className={`form-floating`}>
@@ -83,6 +110,7 @@ const FilterModal: FC<FilterModalProps> = ({ isOpen, onClose }) => {
                 id="no_of_years"
                 autoComplete="off"
                 placeholder=" "
+                onChange={(e: any) => setEnteredYears(parseInt(e.target.value))}
               />
               <label htmlFor="no_of_years" className="form-label">
                 Enter number of years
