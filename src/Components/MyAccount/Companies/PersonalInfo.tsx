@@ -7,6 +7,7 @@ import styles from '../Myaccount.module.scss'
 import ImageDropZone from '../../Common/imageDropZone'
 import { showToast } from '../../Common/Methods'
 import { updateMyprofile } from '../../../pages/api/companiesLite'
+import { useRouter } from 'next/router'
 //import axios from 'axios'
 
 const PersonalInfo = ({ data, predata }: any) => {
@@ -47,6 +48,7 @@ const PersonalInfo = ({ data, predata }: any) => {
     updateMyprofile(reqBody).then((res: any) => {
       if (res?.data.success) {
         showToast('Profile updated successfully', 'success')
+        router.push('/companieslite/account')
       } else {
         showToast('Something went wrong, please try again later', 'error')
       }
@@ -59,7 +61,8 @@ const PersonalInfo = ({ data, predata }: any) => {
 
     e.target.value = inputValue
   }
-
+  const router=useRouter()
+console.log('raj',router)
   return (
     <div>
       <Formik

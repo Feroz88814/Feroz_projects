@@ -97,7 +97,7 @@ const CreateAccount = () => {
               </div> */}
                 <StepComponent
                   heading="Let's create your account"
-                  description="Share your name and the name of your company"
+                  // description="Share your name and the name of your company"
                 />
                 {/* Full Name field */}
                 <div className="form-floating form-group act-bgtransparent my-3 act-inpumax500">

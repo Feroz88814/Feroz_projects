@@ -16,6 +16,7 @@ import BackIcon from '../../../Components/Common/BackIcon'
 import {
   companyCreateSearch,
   companyUpdateSearch,
+  searchCompanyLocationData,
 } from '../../../pages/api/companiesLite'
 import dynamic from 'next/dynamic'
 import TableContent1 from './Pagecontent/tableContent1'
@@ -43,6 +44,10 @@ const Executive = () => {
   const [searchId, setSearchId] = useState<any>()
   const [searchFilter, setSearchFilter] = useState<any>()
   const [loading, setLoading] = useState(false)
+
+  React.useEffect(()=>{
+    searchCompanyLocationData().then(res=>console.log('raj',res.data))
+  },[])
 
   const handleNextStep = () => {
     setLoading(true)
