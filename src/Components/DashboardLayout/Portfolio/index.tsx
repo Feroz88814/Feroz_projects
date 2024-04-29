@@ -1,5 +1,4 @@
 import React, { useState } from 'react'
-import DashboardLayout from '../DashboardLayout'
 import AuthorPanel from './authorPanel'
 import TotalExprience from './totalExprience'
 import CompanySize from './companySize'
@@ -46,42 +45,36 @@ const Portfolio = () => {
   }, [])
 
   return (
-    <div>
-      <DashboardLayout>
-        <div className="act-bgasgray">
-          <div className={`${styles['act-portfolio-container']}`}>
-            <AuthorPanel
-              data={userDetails}
-              role={
-                workExp?.[0]?.totalExperienceByRole?.[0]?.userData?.[0]?.role
-              }
+    <div className="act-bgasgray">
+      <div className={`${styles['act-portfolio-container']}`}>
+        <AuthorPanel
+          data={userDetails}
+          role={workExp?.[0]?.totalExperienceByRole?.[0]?.userData?.[0]?.role}
+        />
+        {workExp && (
+          <TotalExprience
+            companiesData12={workExp?.[0]?.totalExperienceByRole?.[0]}
+          />
+        )}
+        <CompanySize data={companySize} />
+        <div className={styles['act-grid2']}>
+          {workExp && (
+            <WorkExprience
+              companiesData={workExp?.[0]?.totalExperienceByUserId}
             />
-            {workExp && (
-              <TotalExprience
-                companiesData12={workExp?.[0]?.totalExperienceByRole?.[0]}
-              />
-            )}
-            <CompanySize data={companySize} />
-            <div className={styles['act-grid2']}>
-              {workExp && (
-                <WorkExprience
-                  companiesData={workExp?.[0]?.totalExperienceByUserId}
-                />
-              )}
-              {options.length > 0 && workExp && (
-                <Achievements
-                  userDetails={userDetails}
-                  achimentData={
-                    workExp?.[0]?.totalExperienceByRole?.[0]?.userData?.[0]
-                      ?.achivements
-                  }
-                  data={options}
-                />
-              )}
-            </div>
-          </div>
+          )}
+          {options.length > 0 && workExp && (
+            <Achievements
+              userDetails={userDetails}
+              achimentData={
+                workExp?.[0]?.totalExperienceByRole?.[0]?.userData?.[0]
+                  ?.achivements
+              }
+              data={options}
+            />
+          )}
         </div>
-      </DashboardLayout>
+      </div>
     </div>
   )
 }

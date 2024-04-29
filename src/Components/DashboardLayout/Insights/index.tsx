@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
-import DashboardLayout from '../DashboardLayout'
 import CardTabs from './cardTabs'
 import HeadingComponent from '../Common/Title'
 import insights from './insigts.module.scss'
@@ -18,7 +17,6 @@ const Insights = () => {
   }, [])
 
   return (
-    <DashboardLayout>
       <div className={`${insights['act-maincontent-wrap']} pt-md-3`}>
         <div className="act-flexVr justify-content-between mb-3 mb-md-0">
           <HeadingComponent title="More Insights" backButton={true} />
@@ -29,7 +27,6 @@ const Insights = () => {
         </div>
         {dashData && <CardTabs dashData={dashData} />}
       </div>
-    </DashboardLayout>
   )
 }
 

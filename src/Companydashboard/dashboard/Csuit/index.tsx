@@ -166,8 +166,10 @@ const Executive = () => {
     setFilterData(filteredData)
   }
   const getTitle = formData[1]?.[0]?.value?.match(/\((.*?)\)/)
-  const totlaCounts = searchFilter?.toatalCount + ' ' + getTitle?.[1] + 's'
- 
+  const totlaCounts =
+    searchFilter?.toatalCount > 0
+      ? searchFilter?.toatalCount + ' ' + getTitle?.[1] + 's'
+      : '' 
   return (
     <div>
       <DashboardLayout>

@@ -1,6 +1,4 @@
-// components/dashboard/SideNavigation.js
 import React, { useEffect, useState } from 'react'
-// import Link from 'next/link'
 import Image from 'next/image'
 import { useRouter } from 'next/router'
 import styles from '../SideNavigation/sidenavigation.module.scss'
@@ -86,14 +84,14 @@ const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
                 className={`${styles.sidemenulink} fs-18`}
                 onClick={() => router.push(`/${module}/${page.slug}`)}
               >
-                {width < 768 ? (
+                {width < 768 || isExpanded ? (
                   <Image src={page.icon} alt="icon" />
                 ) : (
                   <ToolTip title={page.name}>
                     <Image src={page.icon} alt="icon" />
                   </ToolTip>
                 )}
-                <span>{page.name}</span>
+                {isExpanded&&<span>{page.name}</span>}
               </div>
             </li>
           ))}

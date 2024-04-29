@@ -1,5 +1,4 @@
 import React, { useState } from 'react'
-import DashboardLayout from '../DashboardLayout'
 import { Row, Col, Container } from 'react-bootstrap'
 import styles from './News.module.scss'
 import ActualizedBlogs from './actualizedBlogs'
@@ -27,7 +26,6 @@ const News = () => {
   const isDesktop = width >= 768
   
   return (
-    <DashboardLayout>
       <div className={styles['act-news-container']}>
         <Container className="px-0" fluid>
           <Row className={isDesktop ? 'pt-4' : 'pt-4 gap-3'}>
@@ -43,7 +41,6 @@ const News = () => {
           </Row>
         </Container>
       </div>
-    </DashboardLayout>
   )
 }
 

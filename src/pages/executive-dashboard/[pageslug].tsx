@@ -10,6 +10,7 @@ const Jobs = dynamic(() => import('../../Components/DashboardLayout/Jobs'));
 const MyAccountExecutive = dynamic(() => import('../../Components/MyAccount/Executive'));
 const Feedback = dynamic(() => import('../../Components/DashboardLayout/Jobs/Feedback'));
 import { isuserLoggedIn } from '../../Components/Common/Methods'
+import DashboardLayout from '../../Components/DashboardLayout/DashboardLayout';
 
 const DashboardPage = () => {
   const router = useRouter()
@@ -41,7 +42,7 @@ const DashboardPage = () => {
     }
   }
 
-  return <>{getPageContent()}</>
+  return <DashboardLayout>{getPageContent()}</DashboardLayout>
 }
 
 export default DashboardPage

@@ -5,7 +5,6 @@ import Image from 'next/image';
 import yesIcon from "../../../../../public/images/jobs/yes.png";
 import no from "../../../../../public/images/jobs/no.png";
 import okay from "../../../../../public/images/jobs/ok.png";
-import DashboardLayout from '../../DashboardLayout';
 import { offerFeedback } from '../../../../pages/api/companyMyAccount';
 import { useRouter } from 'next/router';
 
@@ -166,7 +165,6 @@ const AcceptFeedback = () => {
 
 
   return (
-    <DashboardLayout>
       <div className={`${styles['act-feedback-wraper']} act-bgradial`}>
         <div>
           {data && data[0]?.offer_status === "Offer Accepted" ?
@@ -238,7 +236,6 @@ const AcceptFeedback = () => {
           </div>
         </div>
       </div>
-    </DashboardLayout>
 
   );
 };

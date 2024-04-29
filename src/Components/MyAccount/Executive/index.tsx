@@ -7,7 +7,6 @@ import PersonalInfo from './PersonalInfo'
 import SecurityInfo from './Security'
 import MemberShip from './MemberShip'
 import CommunicationsPref from './CommunicationPref'
-import DashboardLayout from '../../DashboardLayout/DashboardLayout'
 import Datafetch from '../../../Onboarding/DataFetching'
 import { getUserdetails } from '../../../pages/api/onboarding'
 
@@ -80,7 +79,6 @@ const MyAccountExecutive: React.FC<DashboardLayoutProps> = () => {
   console.log(users, 'users')
   return (
     <div className={`${myacccountStyle.main_layout}`}>
-      <DashboardLayout>
         <div className={`${myacccountStyle.inner_layout}`}>
           <Tab.Container id="myaccount" defaultActiveKey="0">
             <Card className="p-4 pb-0">
@@ -99,7 +97,6 @@ const MyAccountExecutive: React.FC<DashboardLayoutProps> = () => {
             {TabContentComponent && <TabContentComponent />}
           </Tab.Container>
         </div>
-      </DashboardLayout>
     </div>
   )
 }
