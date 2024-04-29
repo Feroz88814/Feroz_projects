@@ -151,9 +151,12 @@ const SalaryContent = ({ dashData }: any) => {
   ]
   return (
     <div>
-      <div style={{marginBottom:"83px"}} className="act-border-rec no-border-mobile">
+      <div
+        style={{ marginBottom: '83px' }}
+        className="act-border-rec no-border-mobile"
+      >
         <div className="act-flexVr justify-content-lg-between act-mob-flexVr">
-          <HeadingComponent title="Salary Ratios" subTitle={true} />
+          <HeadingComponent title="Productivity Ratios" subTitle={true} />
           <NavBarGroup />
         </div>
         <div className={styles['act-panelcards-group']}>

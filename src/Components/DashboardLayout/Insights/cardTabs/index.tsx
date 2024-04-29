@@ -6,8 +6,6 @@ import CompensationContent from '../cardTabsContent/compensationContent'
 import SalaryContent from '../cardTabsContent/salaryContent'
 import { useWindowSize } from '../../../Common/Methods'
 
-
-
 const CardTabs = ({ dashData }: any) => {
   const [activeTab, setActiveTab] = useState(0)
   const handleTabSelect = (index: number) => {
@@ -22,22 +20,22 @@ const CardTabs = ({ dashData }: any) => {
     {
       title: 'Potential Earnings',
       description: 'Potential career earnings refer to ---',
-      content: <PotentialContent dashData={dashData} />
+      content: <PotentialContent dashData={dashData} />,
     },
     {
-      title: 'Salary Ratios',
+      title: 'Productivity Ratios',
       description: 'Difference between you and the highest paid median',
-      content: <SalaryContent dashData={dashData} />
+      content: <SalaryContent dashData={dashData} />,
     },
     {
       title: 'Compensation Structure',
       description: 'Industry group comparison',
-      content: <CompensationContent dashData={dashData} />
+      content: <CompensationContent dashData={dashData} />,
     },
     {
       title: 'Market Comparison',
       description: 'Industry group comparison',
-      content: <MarketContent dashData={dashData} />
+      content: <MarketContent dashData={dashData} />,
     },
   ]
 
@@ -48,14 +46,19 @@ const CardTabs = ({ dashData }: any) => {
         onTabSelect={handleTabSelect}
         layout="horizontal"
       />
-<div>
-   { isDesktop ? <div>
-        {tabsData.map((tab, index) => (
-          <div key={index} style={{ display: activeTab === index ? 'block' : 'none' }}>
-           {tab.content && React.cloneElement(tab.content, { dashData })}
+      <div>
+        {isDesktop ? (
+          <div>
+            {tabsData.map((tab, index) => (
+              <div
+                key={index}
+                style={{ display: activeTab === index ? 'block' : 'none' }}
+              >
+                {tab.content && React.cloneElement(tab.content, { dashData })}
+              </div>
+            ))}
           </div>
-        ))}
-      </div> : null}  
+        ) : null}
       </div>
     </>
   )
