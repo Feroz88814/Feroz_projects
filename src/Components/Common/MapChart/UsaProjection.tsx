@@ -23,7 +23,11 @@ const USAProjection = (props: any) => {
     polygonSeries.calculateVisualCenter = true
 
     //polygonSeries.exclude = ['US-AK', 'US-HI']
-    polygonSeries.data = props.chartData || []
+    const data = props.chartData?.map((item: any) => ({
+      ...item,
+      fill: '#5C5CFF',
+    }))
+    polygonSeries.data = data || []
 
     let labelSeries = chart.series.push(new am4maps.MapImageSeries())
     let labelTemplate = labelSeries.mapImages.template.createChild(
@@ -65,8 +69,8 @@ const USAProjection = (props: any) => {
     polygonTemplate.stroke = am4core.color('#111113')
     polygonTemplate.strokeWidth = 0.3
     polygonTemplate.propertyFields.fill = 'fill'
-  }, [])
-  
+  }, [props.chartData])
+
   return <div id="chartdiv" className={props.className} />
 }
 

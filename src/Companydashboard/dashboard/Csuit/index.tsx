@@ -44,10 +44,27 @@ const Executive = () => {
   const [searchId, setSearchId] = useState<any>()
   const [searchFilter, setSearchFilter] = useState<any>()
   const [loading, setLoading] = useState(false)
+  const [countries, setCountries] = useState<
+    { state: string; state_code: string; _id: string }[] | undefined
+  >()
 
-  React.useEffect(()=>{
-    searchCompanyLocationData().then(res=>console.log('raj',res.data))
-  },[])
+  React.useEffect(() => {
+    searchCompanyLocationData()
+      .then((res) => setCountries(res.data.data))
+      .catch((err) => showToast(err.message))
+  }, [])
+
+  const apiResCountries = Object.entries(searchFilter?.locations?.[0] || {})
+  const apiResCountriesNames = apiResCountries.map((el) => el[0])
+
+  const mapCountries = countries?.filter((country) =>
+    apiResCountriesNames.includes(country.state),
+  )
+
+  const chart = mapCountries?.map((tr) => ({
+    id: 'US-' + tr.state_code,
+    value: apiResCountries.find((ew) => ew[0] === tr.state)?.[1] || null,
+  }))
 
   const handleNextStep = () => {
     setLoading(true)
@@ -149,11 +166,8 @@ const Executive = () => {
     setFilterData(filteredData)
   }
   const getTitle = formData[1]?.[0]?.value?.match(/\((.*?)\)/)
-  const totlaCounts =
-    searchFilter?.toatalCount > 0
-      ? searchFilter?.toatalCount + ' ' + getTitle?.[1] + 's'
-      : ''
-
+  const totlaCounts = searchFilter?.toatalCount + ' ' + getTitle?.[1] + 's'
+ 
   return (
     <div>
       <DashboardLayout>
@@ -180,7 +194,6 @@ const Executive = () => {
               />
             </div>
           ) : (
-            <>
               <TableHeading
                 title={
                   userData?.data && userData?.data[0]?.searchdata
@@ -200,7 +213,6 @@ const Executive = () => {
                 // filterData={filterData}
                 onFilterChange={handleFilterChange}
               />
-            </>
           )}
         </div>
         {currentStep === 4 && (
@@ -308,7 +320,7 @@ const Executive = () => {
                   </h5>
                 )}
                 <div className={styles.act_company_map}>
-                  <USAMapChart className={styles.map} />
+                  <USAMapChart className={styles.map} chart={chart} />
                 </div>
               </div>
             </Col>
