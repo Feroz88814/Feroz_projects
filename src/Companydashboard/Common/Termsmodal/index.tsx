@@ -7,13 +7,15 @@ import { companyUpdateSearch } from '../../../pages/api/companiesLite'
 
 interface TermsModalProps {
   show: boolean
-  userData: any
+  userData?: any
+  // eslint-disable-next-line no-unused-vars
   onSubmit: (selectedRadioOption: string) => void
   onCancel?: () => void
   headingContent: any | string[]
   content: React.ReactNode | { id: number; label: string }[]
   buttonText: string
   showCloseSearchButton?: boolean
+  // eslint-disable-next-line no-unused-vars
   handleRadioChange: (event: React.ChangeEvent<HTMLInputElement>) => void
 }
 
@@ -21,7 +23,7 @@ const TermsModal: React.FC<TermsModalProps> = ({
   show,
   onSubmit,
   userData,
-  onCancel = () => { },
+  onCancel = () => {},
   headingContent,
   content,
   buttonText,
@@ -34,8 +36,7 @@ const TermsModal: React.FC<TermsModalProps> = ({
     null,
   )
 
-
-  console.log(content, setValidationError,selectedRadioOption, "content")
+  console.log(content, setValidationError, selectedRadioOption, 'content')
   const getModalContent = () => {
     if (Array.isArray(content)) {
       return (
@@ -77,23 +78,25 @@ const TermsModal: React.FC<TermsModalProps> = ({
 
   //   onSubmit(selectedRadioOption)
   // }
-  console.log("selectedRadioOption", selectedRadioOption);
+  console.log('selectedRadioOption', selectedRadioOption)
   const handleCloseSearch = async () => {
-    const commentElement = document.getElementById('exampleForm.ControlTextarea1') as HTMLInputElement;
-    const comment = commentElement ? commentElement.value : '';
+    const commentElement = document.getElementById(
+      'exampleForm.ControlTextarea1',
+    ) as HTMLInputElement
+    const comment = commentElement ? commentElement.value : ''
     const reqPayload: any = {
       search_id: userData._id,
       search_closure_reason: selectedRadioOption,
       search_closure_comment: comment,
-    };
+    }
 
     try {
-      await companyUpdateSearch(reqPayload);
+      await companyUpdateSearch(reqPayload)
       onSubmit(selectedRadioOption)
     } catch (error) {
-      console.error('Error updating search:', error);
+      console.error('Error updating search:', error)
     }
-  };
+  }
   return (
     <Modal
       show={show}

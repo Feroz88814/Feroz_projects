@@ -115,7 +115,9 @@ const Executive = () => {
                 textAlign={true}
               />
 
-              <h3 className='d-md-none fs-32 fw-semibold mt-3 ps-3'>Select Role</h3>
+              <h3 className="d-md-none fs-32 fw-semibold mt-3 ps-3">
+                Select Role
+              </h3>
               <div className={`${styles.act_radiogroup} p-2`}>
                 {onboardingOptions.map((option) => (
                   <label
@@ -144,7 +146,7 @@ const Executive = () => {
           <Col xs={12} md={7} className="mt-3 mt-md-0 d-none d-lg-block">
             <div className={`${styles['squareBox']} border`}>
               <div className={styles.act_company_map}>
-                <USAMapChart  className={styles.map}/>
+                <USAMapChart className={styles.map} />
               </div>
             </div>
           </Col>
