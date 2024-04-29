@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'
+import React, { useState } from 'react'
 import HeadingComponent from '../Common/Title'
 import styles from '../../../Onboarding/Common/Onboarding.module.scss'
 import Image from 'next/image'
@@ -6,14 +6,23 @@ import Spider from '../../../../public/images/spider-chart.svg'
 import center from '../../../../public/images/svg/slider-knob.svg'
 import Horizon from '../../../../public/images/svg/Horizontal.svg'
 const Achievements = (props: any) => {
-  const { achimentData, data } = props
-  const options = useMemo(
-    () =>
-      data[0]?.onboardingOption[0].onboading_dropdown.map((option: any) => ({
-        label: option.items,
-      })) || [],
-    [data],
-  )
+  const { achimentData, data, userDetails } = props
+  const user = userDetails ? JSON.parse(userDetails) : ''
+  const selectedAchievements = data[0]?.onboardingOption
+    .find((option: any) => option.acf_fc_layout === 'multilevel_dropdown')
+    ?.multilevel_dropdown?.find(
+      (obj: any) => obj.main_option === user?.user_role,
+    )
+
+  const [options, setOptions] = useState<any>([])
+  React.useEffect(() => {
+    const options = selectedAchievements?.sub_options.map((option: any) => ({
+      value: option.sub_options,
+      label: option.sub_options,
+    }))
+    setOptions(options)
+  }, [selectedAchievements])
+
   const imageRef = React.useRef<HTMLImageElement>(null)
   const [textPositions, setTextPositions] = React.useState<any[]>([])
   const initialSelectedOption = achimentData || []

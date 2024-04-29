@@ -1,4 +1,4 @@
-import React, {  useState } from 'react'
+import React, { useState } from 'react'
 import DashboardLayout from '../DashboardLayout'
 import AuthorPanel from './authorPanel'
 import TotalExprience from './totalExprience'
@@ -68,13 +68,16 @@ const Portfolio = () => {
                   companiesData={workExp?.[0]?.totalExperienceByUserId}
                 />
               )}
-              <Achievements
-                achimentData={
-                  workExp?.[0]?.totalExperienceByRole?.[0]?.userData?.[0]
-                    ?.achivements
-                }
-                data={options}
-              />
+              {options.length > 0 && workExp && (
+                <Achievements
+                  userDetails={userDetails}
+                  achimentData={
+                    workExp?.[0]?.totalExperienceByRole?.[0]?.userData?.[0]
+                      ?.achivements
+                  }
+                  data={options}
+                />
+              )}
             </div>
           </div>
         </div>
