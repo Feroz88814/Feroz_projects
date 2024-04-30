@@ -1,81 +1,88 @@
-@import "../../../../styles/0-base/functions";
-@import "../../../../styles/utilities/text";
+@import '../../../../styles/0-base/functions';
+@import '../../../../styles/utilities/text';
 
 .act-tabs-grid {
-    @include respond(small) {
-        display: grid;
-        grid-template-columns: minmax(0, 440px) 1fr;
-        gap: 25px;
-    }
-}   
+  @include respond(small) {
+    display: grid;
+    grid-template-columns: minmax(0, 440px) 1fr;
+    gap: 25px;
+  }
+}
 
 .act-cardtab {
+  &-list {
+    gap: 20px;
+    display: inline-block;
+  }
+  &-list-horizontal {
+    display: grid;
+    gap: 20px;
+    @include respond(small) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+}
+@media (max-width: 767px) {
+  .act-cardtab {
     &-list {
-        display: grid;
-        gap: 20px;
+      display: grid;
     }
-    &-list-horizontal {
-        display: grid;
-        gap: 20px;
-        @include respond(small) {
-            grid-template-columns: repeat(4, 1fr);
-        }
-    }
+  }
 }
 
 // Button tabs
 
 .act-buttonTabs-container {
-    display: flex;
-    gap: 12px;
-    @include respond(small) {
-        gap: 15px;
-    }
-} 
+  display: flex;
+  gap: 12px;
+  @include respond(small) {
+    gap: 15px;
+  }
+}
 
 .act-btntab-item {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding-inline: .6rem;
-    padding-block: .6rem !important;
-    @include respond(small) {
-        padding-block: .45rem !important;
-        padding-inline: 1rem;
-    }
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-inline: 0.6rem;
+  padding-block: 0.6rem !important;
+  opacity: unset !important;
+  @include respond(small) {
+    padding-block: 0.45rem !important;
+    padding-inline: 1rem;
+  }
 }
 
 .act-flex-inline {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 // Buttons tabs content
 
 .act-tchart-maincontent {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    // gap: 30px;
-    @include respond(small) {
-        gap: 60px;
-    }
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  // gap: 30px;
+  @include respond(small) {
+    gap: 60px;
+  }
 }
 
 .act-barchart-wrap {
-    width: 423px;
-    max-width: 100%;
+  width: 423px;
+  max-width: 100%;
 }
 
 .more_btn {
-    margin-top: 20px;
-    padding: 1.24rem 1.25rem;
+  margin-top: 20px;
+  padding: 1.24rem 1.25rem;
 }
 
-
 .act-moressights-link {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
 }

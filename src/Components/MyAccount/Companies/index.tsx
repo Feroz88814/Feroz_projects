@@ -17,7 +17,7 @@ interface DashboardLayoutProps {
   children?: ReactNode
 }
 const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
-  const { data } = Datafetch('public')
+  const { data, postdata } = Datafetch('public')
   useRemoveBodyBorder()
   const [users, SetUsers] = useState<any>()
 
@@ -72,16 +72,18 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
   ]
   // Tab components
   const Tab1Content = () => (
-    <PersonalInfo data={myaccount?.personalInfo} predata={data} />
+    <PersonalInfo
+      data={myaccount?.personalInfo}
+      predata={data}
+      postdata={postdata}
+    />
   )
   const Tab2Content = () => (
-    <CompanyInfo companydata={myaccount?.companyInfo} predata={data} />
+    <CompanyInfo companydata={users} data={data} postdata={postdata} />
   )
   const Tab3Content = () => <SecurityInfo data={users} predata={data} />
   const Tab4Content = () => <MemberShip companydata={myaccount?.companyInfo} />
-  const Tab5Content = () => (
-    <CommunicationsPref companydata={myaccount?.companyInfo} />
-  )
+  const Tab5Content = () => <CommunicationsPref />
 
   const tabComponents = [
     Tab1Content,
@@ -114,7 +116,7 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
               layout="navLink"
             />
           </Card>
-          {TabContentComponent && <TabContentComponent />}
+          {users && TabContentComponent && <TabContentComponent />}
         </Tab.Container>
       </div>
     </div>

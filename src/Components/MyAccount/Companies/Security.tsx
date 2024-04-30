@@ -72,19 +72,19 @@ const SecurityInfo = ({ data, predata }: any) => {
             <div className="form-floating form-group col-md-5 ">
               <div className="static-text">Email Id</div>
               <p className="fs-18 fw-semibold">
-                {data?.email || 'christie.rose@gmail.com'}
+                {data?.email }
               </p>
             </div>
             <div className="form-floating form-group col-md-5">
               <div className="static-text">Phone Number</div>
-              <p className="fs-18 fw-semibold">{data?.phone || '9899898989'}</p>
+              <p className="fs-18 fw-semibold">{data?.phone}</p>
             </div>
           </div>
         </Card.Body>
       </Card>
       <Card className="mt-4 p-4 pb-3 security_tab">
         <h4>Change password</h4>
-        <h6 className="fs-18 subtitle">
+        <h6 className="fs-18 subtitle txt-gray-40 fw-reg">
           The new password should be 8 characters long
         </h6>
         <Card.Body className="ps-0">
@@ -141,7 +141,7 @@ const SecurityInfo = ({ data, predata }: any) => {
                     placeholder=" "
                   />
                   <label htmlFor="floatingInput" className="form-label fs-20">
-                    Retype your password
+                    Re-typeyour password
                   </label>
                   <ErrorMessage
                     className="error"
@@ -150,13 +150,13 @@ const SecurityInfo = ({ data, predata }: any) => {
                   />
                 </div>
               </div>
-              <div className="row mt-4 gy-3">
-                <div className="col-md-3">
+              <div className="d-md-flex mt-4 gy-3">
+                <div className="">
                   <button type="submit" className="act-btn act-btn-primary">
                     Save password
                   </button>
                 </div>
-                <div className="col-md-3">
+                <div className="ms-md-3 mt-md-0 mt-3">
                   <button type="button" className="act-btn act-border act-border-gray">
                     Forgot password
                   </button>
@@ -290,7 +290,7 @@ const SecurityInfo = ({ data, predata }: any) => {
       </Card>
       <Card className="mt-4 p-4 pb-3 security_tab">
         <h4>Remove this account from Actualized</h4>
-        <h6 className="fs-18 subtitle">
+        <h6 className="fs-18 subtitle  txt-gray-40 fw-reg">
           The new password should be 8 characters long
         </h6>
         <div className="my-3">

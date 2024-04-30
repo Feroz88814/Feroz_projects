@@ -21,7 +21,7 @@
 }
 
 .act-leftside-back {
-  padding-inline: 1rem;
+  padding-inline: 2rem;
   padding-block: 1.7rem;
   cursor: pointer;
 
@@ -51,9 +51,9 @@
 
   &__item {
     padding-block: 0.5rem !important;
-    @include respond(mobile) {
-      width: 20%;
-    }
+    // @include respond(mobile) {
+    //   width: 20%;
+    // }
     &.active {
       @include respond(mobile) {
         font-weight: 600;
@@ -74,7 +74,7 @@
   color: var(--white);
   text-decoration: none;
   transition: none;
-  white-space: nowrap;
+  // white-space: nowrap;
   cursor: pointer;
   padding: 0.7rem 0.35rem;
 

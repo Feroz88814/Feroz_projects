@@ -15,6 +15,7 @@
   border-radius: var(--bs-brrd-12);
   padding: 1.2rem 1rem;
   background: var(--white);
+  // padding-bottom: 80px;
 
     &--space {
         padding: 1.4rem 1.2rem;
@@ -94,3 +95,30 @@
     }
   }
 }
+@include respond(mobile)  {
+  .act-resp-card{
+    padding: 40px 20px 55px 20px !important;
+    .resp-button-card{
+      margin-top: 45px;
+    }
+    .resp-button-card-h1{
+      font-size: 18px;
+    }
+}
+}
+@include respond(mobile)  {
+  .jobs-resp-card{
+      padding: 0px 17px !important;
+  } 
+}
+
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+input[type="number"]:hover,
+input[type="number"]:focus {
+  -moz-appearance: number-input;
+}
+
+

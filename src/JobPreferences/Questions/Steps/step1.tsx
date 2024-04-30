@@ -44,7 +44,7 @@ const Step1: React.FC<Step1Props> = ({
     setJobRoles(selectedValues)
     onSelectChange(selectedValues) // Pass selected values to parent component
   }
-
+console.log(jobRoles,"jjjjjj")
 
   return (
     <Row className="justify-content-between">

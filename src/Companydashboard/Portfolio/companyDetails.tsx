@@ -2,7 +2,7 @@ import React from 'react'
 import styles from './portfolio.module.scss'
 import Image from 'next/image'
 import company from '../../../public/images/Companies/company2.png'
-import Dollar from '../../../public/images/Companies/dollar_icon.png'
+//import Dollar from '../../../public/images/Companies/dollar_icon.png'
 import GroupIcon from '../../../public/images/Companies/group_icon.png'
 import Location from '../../../public/images/Companies/location_icon.png'
 import Profile from '../../../public/images/Companies/profile_2.png'
@@ -22,11 +22,11 @@ export const CompanyCards = (props: any) => {
       heading: data?.company_type ? data?.company_type + ' Company' : '--',
       text: '',
     },
-    {
-      icon: Dollar,
-      heading: data?.net_income ? '$' + data?.net_income : '--',
-      text: 'Net Income',
-    },
+    // {
+    //   icon: Dollar,
+    //   heading: data?.net_income ? '$' + data?.net_income : '--',
+    //   text: 'Net Income',
+    // },
     {
       icon: Location,
       heading: data?.company_operates_in

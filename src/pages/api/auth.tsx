@@ -31,6 +31,10 @@ export const authLogout = () => {
     localStorage.removeItem('userDetails')
     localStorage.removeItem('refreshToken')
     localStorage.removeItem('identifiy')
+    localStorage.removeItem('80%data')
+    localStorage.removeItem('user')
+    localStorage.removeItem('revenue')
+    localStorage.removeItem('industry')
     Cookies.remove('authToken', { path: '' })
     Cookies.remove('token', { path: '' })
     return true

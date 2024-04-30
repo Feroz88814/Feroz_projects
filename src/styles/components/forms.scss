@@ -4,7 +4,9 @@ input[type="number"]::-webkit-outer-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
-
+input[type="password"]{
+  padding-right: 30px !important;
+}
 
 // error 
 
@@ -56,6 +58,9 @@ input[type="number"]::-webkit-outer-spin-button {
     @include respond(small) {
       gap: rem(30px);
     }
+    @include respond(mobile) {
+      padding-top: rem(0px);
+    }
   }
 }
 
@@ -104,3 +109,4 @@ input[type="number"]::-webkit-outer-spin-button {
     top: 1rem;
   }
 }
+

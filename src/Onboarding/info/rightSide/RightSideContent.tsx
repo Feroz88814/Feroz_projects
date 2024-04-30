@@ -14,7 +14,7 @@ import TopAcheivements from '../TopAcheivements'
 import ComingSoonScreenSlider from '../ComingSoonScreenWithRange'
 import EverLedAnIpo from '../EverLedAnIpo'
 import NetImpact from '../NetImpact'
-import ScreenWithSpeedometer from '../ScreenWithSpeedometer'
+//import ScreenWithSpeedometer from '../ScreenWithSpeedometer'
 import ComingSoonWithInput from '../ComingSoonWithInput'
 import CapturedValues from '../CapturedValues'
 import SuccessMsgPage from '../SuccessMsgPage'
@@ -29,6 +29,7 @@ import {
   saveData,
 } from '../../../pages/api/onboarding'
 import { showToast } from '../../../Components/Common/Methods'
+import AnnualSalary from './AnnualSalary'
 
 const RightSideContent = ({ setIsVideoSmall }: any) => {
   const router = useRouter()
@@ -127,6 +128,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
           res.data.answersdata &&
           res.data.answersdata.length > 0
         ) {
+          // localStorage.setItem('80%data', JSON.stringify(res.data.answersdata))
           const newData: { [key: string]: any } = {}
           res.data.answersdata.forEach((answer: any) => {
             newData[answer.question_id] = {
@@ -152,7 +154,6 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
   }, [])
 
   const [percentShare, setPercentShare] = useState<any>(null)
-
   const handleNextStep = () => {
     if (percentShare) {
       const enteredValues = Object.entries(percentShare[0]).map(
@@ -194,8 +195,23 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
         .then(() => {
           setLoading(false)
           if (currentStep < totalSteps) {
-            setCurrentStep(currentStep + 1)
-            router.push(`/onboarding/${userType}/${pageSlugs[currentStep]}`)
+            // Added new condition to skip the steps - on 25/04/2024
+            if (currentStep === 7) {
+              setCurrentStep(currentStep + 1)
+              router.push(`/onboarding/${userType}/${pageSlugs[16]}`)
+            } else if (
+              currentStep === 3 &&
+              user?.company_type?.toLowerCase() === 'private'
+            ) {
+              setCurrentStep(currentStep + 1)
+              router.push(`/onboarding/${userType}/${pageSlugs[4]}`)
+            } else if (currentStep === 22) {
+              setCurrentStep(currentStep + 1)
+              router.push(`/onboarding/${userType}/${pageSlugs[24]}`)
+            } else {
+              setCurrentStep(currentStep + 1)
+              router.push(`/onboarding/${userType}/${pageSlugs[currentStep]}`)
+            }
             localStorage.setItem('80%data', JSON.stringify(alldata))
           } else {
             router.push('/registration')
@@ -210,7 +226,20 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     }
   }
   const handlePrevStep = () => {
-    if (currentStep > 1) {
+    // Added new condition to skip the steps - Kiruba on 25/04/2024
+    if (currentStep === 17) {
+      setCurrentStep(7)
+      router.push(`/onboarding/${userType}/${pageSlugs[6]}`)
+    } else if (
+      currentStep === 5 &&
+      user?.company_type?.toLowerCase() === 'private'
+    ) {
+      setCurrentStep(2)
+      router.push(`/onboarding/${userType}/${pageSlugs[2]}`)
+    } else if (currentStep === 25) {
+      setCurrentStep(currentStep + 1)
+      router.push(`/onboarding/${userType}/${pageSlugs[21]}`)
+    } else if (currentStep > 1) {
       setCurrentStep(currentStep - 1)
       router.push(`/onboarding/${userType}/${pageSlugs[currentStep - 2]}`)
     } else {
@@ -305,8 +334,14 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
       saveData(reqBody)
         .then(() => {
           if (currentStep > 1) {
-            setCurrentStep(currentStep + 1)
-            router.push(`/onboarding/${userType}/${pageSlugs[currentStep]}`)
+            //Skipking steps - 25/04/2024
+            if (currentStep === 22) {
+              setCurrentStep(currentStep + 1)
+              router.push(`/onboarding/${userType}/${pageSlugs[24]}`)
+            } else {
+              setCurrentStep(currentStep + 1)
+              router.push(`/onboarding/${userType}/${pageSlugs[currentStep]}`)
+            }
           }
         })
         .catch((err) => console.log(err))
@@ -328,10 +363,9 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
   }
 
   const gotoDashboard = () => {
+    localStorage.removeItem('80%data')
     router.push('/executive-dashboard/dashboard')
   }
-
-  console.log('router', router)
 
   return (
     <>
@@ -341,9 +375,9 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
           className={`${styles.act_onboardContent} position-relative
        ${
          isIndustryGroup
-           ? `${styles.act_onboardContent__changes}`
-           : `${styles.act_onboardContent__steps}`
-       } `}
+           ? styles.act_onboardContent__changes
+           : styles.act_onboardContent__steps
+       } ${currentStep === 30 ? 'd-flex justify-content-around' : ''}`}
         >
           {currentStep !== 31 && currentStep !== 30 && (
             <>
@@ -415,7 +449,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                       currentStep > 4 ? `` : `${styles.progress_div_disabled}`
                     }`}
                   >
-                    CFO Role
+                    Role
                   </div>
                 </div>
                 <div className={`${styles.progress_prece} col-6`}>
@@ -494,6 +528,9 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                   handleChangeQut={handleChangeQut}
                   answerType="ebitda"
                   alldata={alldata}
+                  industryName={
+                    industry?.data?.answer || industry?.data[0]?.answer
+                  }
                 />
               )}
             </Step>
@@ -638,7 +675,19 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
             </Step> */}
             {/* salary section starts */}
             <Step stepNumber={18 - 1} currentStep={currentStep}>
-              <ScreenWithSpeedometer
+              {/* <ScreenWithSpeedometer
+                data={data[17 - 1]}
+                chartHeading="Annual Base Salary"
+                handleChangeQut={handleChangeQut}
+                answerType="annualbasesalary"
+                dollarIcon="$"
+                alldata={alldata}
+                industryName={
+                  industry?.data?.answer || industry?.data[0]?.answer
+                }
+                revenue={revenue}
+              /> */}
+              <AnnualSalary
                 data={data[17 - 1]}
                 chartHeading="Annual Base Salary"
                 handleChangeQut={handleChangeQut}
@@ -652,7 +701,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
               />
             </Step>
             <Step stepNumber={19 - 1} currentStep={currentStep}>
-              <ScreenWithSpeedometer
+              <AnnualSalary
                 data={data[18 - 1]}
                 chartHeading="Annual cash bonus"
                 handleChangeQut={handleChangeQut}
@@ -690,12 +739,24 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
               />
             </Step>
             <Step stepNumber={22 - 1} currentStep={currentStep}>
-              <ScreenWithSpeedometer
+              {/* <ScreenWithSpeedometer
                 data={data[21 - 1]}
                 chartHeading="Annual Value of Stock Grant"
                 handleChangeQut={handleChangeQut}
                 answerType="annualvalueofstock"
                 alldata={alldata}
+                industryName={
+                  industry?.data?.answer || industry?.data[0]?.answer
+                }
+                revenue={revenue}
+              /> */}
+              <AnnualSalary
+                data={data[21 - 1]}
+                chartHeading="Annual Value of Stock Grant"
+                handleChangeQut={handleChangeQut}
+                answerType="annualvalueofstock"
+                alldata={alldata}
+                dollarIcon="$"
                 industryName={
                   industry?.data?.answer || industry?.data[0]?.answer
                 }
@@ -830,11 +891,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                   className={`${styles['act-btnskip']} act-btn act-border act-border-pri-info`}
                   onClick={handleSkipStep}
                 >
-                  Skip{' '}
-                  <span className="d-none d-md-block">
-                    {' '}
-                    if it does not apply{' '}
-                  </span>
+                  Skip if it does not apply{' '}
                 </button>
               )}
             </div>
@@ -843,7 +900,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 Not sure how Actualized works?{' '}
                 <Link
                   className="act-link act-link--pri text-capitalize"
-                  href={'/'}
+                  href={'/contact'}
                 >
                   Explore here
                 </Link>

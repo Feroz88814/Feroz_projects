@@ -3,34 +3,42 @@ import Modal from 'react-bootstrap/Modal'
 import PropTypes from 'prop-types'
 import styles from '../../../Companydashboard/dashboard/dashboard.module.scss'
 import { Form } from 'react-bootstrap'
+import { companyUpdateSearch } from '../../../pages/api/companiesLite'
 
 interface TermsModalProps {
   show: boolean
+  userData?: any
   // eslint-disable-next-line no-unused-vars
-  onClose: (selectedRadioOption: string) => void
-
+  onSubmit: (selectedRadioOption: string) => void
+  onCancel?: () => void
   headingContent: any | string[]
   content: React.ReactNode | { id: number; label: string }[]
   buttonText: string
   showCloseSearchButton?: boolean
   // eslint-disable-next-line no-unused-vars
   handleRadioChange: (event: React.ChangeEvent<HTMLInputElement>) => void
+  accpet?: boolean
 }
 
 const TermsModal: React.FC<TermsModalProps> = ({
   show,
-  onClose,
+  onSubmit,
+  userData,
+  onCancel = () => {},
   headingContent,
   content,
   buttonText,
   showCloseSearchButton = true,
   handleRadioChange,
+  accpet,
 }) => {
   const [selectedRadioOption, setSelectedRadioOption] =
     React.useState<string>('')
   const [validationError, setValidationError] = React.useState<string | null>(
     null,
   )
+
+  console.log(content, setValidationError, selectedRadioOption, 'content')
   const getModalContent = () => {
     if (Array.isArray(content)) {
       return (
@@ -40,14 +48,15 @@ const TermsModal: React.FC<TermsModalProps> = ({
               <input
                 type="radio"
                 id={option.id}
+                value={option.value}
                 name="radioOptions"
                 className={`${styles['act_radio_group']}`}
                 onChange={(event) => {
                   handleRadioChange(event)
-                  setSelectedRadioOption(event.target.id)
+                  setSelectedRadioOption(event.currentTarget.value)
                 }}
               />
-              <span className="mx-3 fs-18">{option.label}</span>
+              <span className="mx-3 fs-18">{option.value}</span>
             </label>
           ))}
 
@@ -63,25 +72,36 @@ const TermsModal: React.FC<TermsModalProps> = ({
     }
   }
 
-  const handleCloseSearch = () => {
-    if (showCloseSearchButton && !selectedRadioOption) {
-      setValidationError('Please select a reason') // Set validation error if no radio button is selected
-      return
+  const handleCloseSearch = async () => {
+    const commentElement = document.getElementById(
+      'exampleForm.ControlTextarea1',
+    ) as HTMLInputElement
+    const comment = commentElement ? commentElement.value : ''
+    const reqPayload: any = {
+      search_id: userData ? userData._id : '',
+      search_closure_reason: selectedRadioOption,
+      search_closure_comment: comment ? comment : '',
     }
 
-    onClose(selectedRadioOption)
+    try {
+      if (!accpet) {
+        await companyUpdateSearch(reqPayload)
+      }
+      onSubmit(selectedRadioOption)
+    } catch (error) {
+      console.error('Error updating search:', error)
+    }
   }
   return (
     <Modal
       show={show}
-      onHide={() => onClose('')}
+      onHide={onCancel}
       centered
       size="lg"
       dialogClassName={`${styles['custom-modal']}`}
       backdrop="static"
       keyboard={false}
     >
-      {/* Header Image */}
       {Array.isArray(headingContent) ? (
         <div className="heading-content fs-20 fw-medium m-5">
           {headingContent.map((line, index) => (
@@ -109,7 +129,7 @@ const TermsModal: React.FC<TermsModalProps> = ({
         {showCloseSearchButton && (
           <button
             className="act-btn act-border-pri-info px-5"
-            onClick={() => onClose('')}
+            onClick={() => onCancel()}
           >
             Cancel
           </button>
@@ -127,7 +147,7 @@ const TermsModal: React.FC<TermsModalProps> = ({
 
 TermsModal.propTypes = {
   show: PropTypes.bool.isRequired,
-  onClose: PropTypes.func.isRequired,
+  onSubmit: PropTypes.func.isRequired,
   headingContent: PropTypes.any.isRequired,
   content: PropTypes.node.isRequired,
   buttonText: PropTypes.string.isRequired,

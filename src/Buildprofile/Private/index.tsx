@@ -23,7 +23,7 @@ import VerifyOTP from '../commonpages/verifyotp'
 import VerifyEmail from '../commonpages/verifyemail'
 import AllSet from '../../Buildprofile/commonpages/allset'
 import BackIcon from '../../Components/Common/BackIcon'
-import { useWindowSize } from '../../Components/Common/Methods'
+import { showToast, useWindowSize } from '../../Components/Common/Methods'
 import {
   createCompany,
   updateCompany,
@@ -54,9 +54,9 @@ const PrivatePage = () => {
                 setCurrentStep(currentStep + 1)
                 setDataset('')
               }
-            }
+            }else showToast(res.data.message)
           })
-          .catch(() => alert('Error while saving data'))
+          .catch(() => showToast('Error while saving data'))
       } else {
         updateCompany(dataset)
           .then((res: any) => {
@@ -129,7 +129,7 @@ const PrivatePage = () => {
             <div className={styles.act_backBtn} onClick={handlePrevStep}>
               <BackIcon />
             </div>
-            {currentStep > 6 && <CompanyProfile />}
+            {currentStep > 14 && <CompanyProfile />}
           </div>
         ) : currentStep === 14 ? (
           <Image
@@ -253,7 +253,7 @@ const PrivatePage = () => {
 
           <p className="fs-18">
             Not sure how Actualized works?{' '}
-            <Link className="act-link act-link--pri text-capitalize" href={'/'}>
+            <Link className="act-link act-link--pri text-capitalize" href={'/contact'}>
               {' '}
               Explore here
             </Link>

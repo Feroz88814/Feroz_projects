@@ -13,7 +13,6 @@ import emailIcon from '../../../../../../public/images/CFO/mail.png'
 import { getTabkey } from '../../../../../Companydashboard/Common/navTabs'
 import { interviewCompany } from '../../../../../pages/api/companiesOnboarding'
 
-
 const ProfileDataItem = ({ imageUrl, title, isLast }: any) => (
   <div className={`act_profile_data mt-1 ${isLast ? '' : 'mb-1'}`}>
     <p>
@@ -29,50 +28,56 @@ const ProfileDataItem = ({ imageUrl, title, isLast }: any) => (
     </p>
   </div>
 )
-const ProfileHead = ({ title, subTitle, email, imageMain, showButtons = true, profileData1 }: any) => {
-
+const ProfileHead = ({
+  title,
+  subTitle,
+  email,
+  imageMain,
+  showButtons = true,
+  profileData1,
+}: any) => {
   const handleMoveToInterview = async () => {
     const data = {
       shortlisted_id: profileData1[0].shortlisted_id,
-      key: "interview_status",
-      value: true
-    };
-    try {
-      const response = await interviewCompany(data);
-      console.log(response);
-      window.location.reload();
-    } catch (error) {
-      console.error(error);
+      key: 'interview_status',
+      value: true,
     }
-  };
+    try {
+      const response = await interviewCompany(data)
+      console.log(response)
+      window.location.reload()
+    } catch (error) {
+      console.error(error)
+    }
+  }
   const handleDropToInterview = async () => {
     const data = {
       shortlisted_id: profileData1[0].shortlisted_id,
-      key: "offer_status",
-      value: "drop"
-    };
-    try {
-      const response = await interviewCompany(data);
-      console.log(response);
-      window.location.reload();
-    } catch (error) {
-      console.error(error);
+      key: 'offer_status',
+      value: 'drop',
     }
-  };
+    try {
+      const response = await interviewCompany(data)
+      console.log(response)
+      window.location.reload()
+    } catch (error) {
+      console.error(error)
+    }
+  }
   const handleOffer = async () => {
     const data = {
       shortlisted_id: profileData1[0].shortlisted_id,
-      key: "offer_status",
-      value: "Offer Sent"
-    };
-    try {
-      const response = await interviewCompany(data);
-      console.log(response);
-      window.location.reload();
-    } catch (error) {
-      console.error(error);
+      key: 'offer_status',
+      value: 'Offer Sent',
     }
-  };
+    try {
+      const response = await interviewCompany(data)
+      console.log(response)
+      window.location.reload()
+    } catch (error) {
+      console.error(error)
+    }
+  }
   const profileData = [
     {
       title: `${profileData1 && profileData1[0]?.name_of_the_company}`,
@@ -88,8 +93,6 @@ const ProfileHead = ({ title, subTitle, email, imageMain, showButtons = true, pr
     },
   ]
   const tabkey = getTabkey()
-
-
 
   return (
     <div className={`${styles.act_profile_head} act - cardrec gap - 4`}>
@@ -112,7 +115,10 @@ const ProfileHead = ({ title, subTitle, email, imageMain, showButtons = true, pr
                     />
 
                     <span className={`${styles.__offer_text} fs-12 mx-1`}>
-                      {profileData1 && profileData1[0].offer_status === "Offer Sent" ? 'Offer Sent' : 'Offer Accepted'}
+                      {profileData1 &&
+                      profileData1[0].offer_status === 'Offer Sent'
+                        ? 'Offer Sent'
+                        : 'Offer Accepted'}
                     </span>
                   </>
                 )}
@@ -120,40 +126,53 @@ const ProfileHead = ({ title, subTitle, email, imageMain, showButtons = true, pr
             </h1>
             <p className={`${styles.act_recCard_des}`}>{subTitle}</p>
           </div>
-          <div className={`${styles.act_heading_btns} d-flex gap-3 mb-3`}>
+          <div className={`${styles.act_heading_btns} d-flex align-items-center gap-3 mb-3`}>
             {showButtons &&
               tabkey !== 'Selected' &&
               tabkey !== 'Offer Declined' && (
                 <button
                   type="submit"
                   onClick={handleDropToInterview}
-                  className={`act-btn act-border-pri-info py-2 d-flex gap-3  ${styles['act-btntab-item']}`}
+                  className={`act-btn act-border-pri-info py-2 my-2 d-flex gap-3 ${styles['act-btntab-item']}`}
                 >
                   <Image src={Trash} alt="download icon" className="mt-1" />
                   Drop
                 </button>
               )}
-            {profileData1 && profileData1[0].offer_status === null && tabkey === 'Shortlisted' && (
-              <button
-                type="submit"
-                className="act-btn act-btn-primary py-2 fs-16 d-flex gap-2 align-items-center"
-                onClick={handleMoveToInterview}
-              >
-                Move to Interview
-              </button>
-            )}
+            {profileData1 &&
+              profileData1[0].offer_status === null &&
+              tabkey === 'Shortlisted' && (
+                <button
+                  type="submit"
+                  className="act-btn act-btn-primary py-2 my-2 fs-16 d-flex gap-2 align-items-center"
+                  onClick={handleMoveToInterview}
+                >
+                  Move to Interview
+                </button>
+              )}
             {tabkey === 'Interview' && (
               <button
                 type="submit"
-                className="act-btn act-btn-primary py-2 d-flex gap-2 align-items-center"
+                className="act-btn act-btn-primary py-2 my-2 d-flex gap-2 align-items-center"
                 onClick={handleOffer}
               >
                 Offer Job
               </button>
             )}
             {showButtons && tabkey === 'Selected' && (
-              <Link href="/companieslite/completesearch">
-                <button type="submit" className="act-btn act-btn-primary py-2" disabled={profileData1[0].offer_status === "Offer Sent" ? true : false}>
+              <Link
+                href={{
+                  pathname: '/companieslite/completesearch',
+                  query: { profileData: JSON.stringify(profileData1) },
+                }}
+              >
+                <button
+                  type="submit"
+                  className="act-btn act-btn-primary py-2 my-2"
+                  disabled={
+                    profileData1[0].offer_status === 'Offer Sent' ? true : false
+                  }
+                >
                   Complete Search
                 </button>
               </Link>
@@ -163,7 +182,7 @@ const ProfileHead = ({ title, subTitle, email, imageMain, showButtons = true, pr
               tabkey !== 'Interview' &&
               tabkey !== 'Selected' && (
                 <button
-                  className={`act - btn act - border - pri - info py - 2 d - flex gap - 2 ${styles['act-btntab-item']}`}
+                  className={`act-btn act-border-pri-info py-2 d-flex gap-2 ${styles['act-btntab-item']}`}
                 >
                   <Image src={StarIcon} alt="download icon" />
                   Keep
@@ -171,7 +190,7 @@ const ProfileHead = ({ title, subTitle, email, imageMain, showButtons = true, pr
               )}
           </div>
         </div>
-        <div className="act_profile_row d-flex">
+        <div className="d-flex flex-wrap">
           {profileData.map((tab: any, index: number) => (
             <ProfileDataItem
               key={index}

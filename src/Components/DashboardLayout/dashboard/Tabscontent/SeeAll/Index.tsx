@@ -87,6 +87,8 @@ const SeeAllIndex = ({ dataset }: any) => {
       .then((res: any) => setMarGrow(res.data))
       .catch((err: any) => console.log(err))
   }, [])
+  const [companyType1, setCompanyType1] = useState<any>(false)
+
   const profit_growth = marGrow?.Yours ? Math.round(marGrow?.Yours) + '%' : '-'
 
   // const profitGrowthChart = parseInt(companyPerformance?.[0]?.sec_data?.Yours)
@@ -162,6 +164,9 @@ const SeeAllIndex = ({ dataset }: any) => {
     const loggedInuser: any = getLoggedInUser()
     if (loggedInuser) {
       const userType = JSON.parse(loggedInuser).user_type
+      if (JSON.parse(loggedInuser)?.company_type === 'Private') {
+        setCompanyType1(true)
+      }
       getRevenueComparisonData({
         industry: industry,
         revenue: Number(sizeOfRevenue[0]?.answer),
@@ -293,58 +298,62 @@ const SeeAllIndex = ({ dataset }: any) => {
                 </div>
               </div>
               <div className={`${styles.seeAllCardBody}`}>
-                {categoryData.metrics.map((metric, metricIndex) => (
-                  <div key={metricIndex} className={`${styles.graph_card}`}>
-                    <div
-                      className={`${styles.graph_head} d-flex justify-content-between`}
-                    >
-                      <h6 className="fs-20 fw-semibold">
-                        {metric.name}{' '}
-                        <span>
-                          <Image
-                            className={`${styles.info_circle}`}
-                            src={info}
-                            alt=""
-                          />
-                        </span>
-                      </h6>
-                      <h6 className="fs-24 txt-blue-50 fw-semibold">
-                        {metric.value}
-                      </h6>
+                {categoryData.metrics.map((metric, metricIndex) =>
+                  companyType1 && metric.name === 'Value Growth' ? (
+                    <div key={metricIndex}> </div>
+                  ) : (
+                    <div key={metricIndex} className={`${styles.graph_card}`}>
+                      <div
+                        className={`${styles.graph_head} d-flex justify-content-between`}
+                      >
+                        <h6 className="fs-20 fw-semibold">
+                          {metric.name}
+                          <span>
+                            <Image
+                              className={`${styles.info_circle}`}
+                              src={info}
+                              alt=""
+                            />
+                          </span>
+                        </h6>
+                        <h6 className="fs-24 txt-blue-50 fw-semibold">
+                          {metric.value}
+                        </h6>
+                      </div>
+                      <div
+                        className={`${styles['act-barchart-wrap']} ${
+                          (metric.dataSet > 0 ||
+                            categoryData.category === 'Pay') &&
+                          'act-panelcard-highlight'
+                        } `}
+                      >
+                        <AnimatedGaugeChart
+                          errorLabel={true}
+                          dataSet={
+                            (metric.name === 'MA Index' ||
+                              metric.name === 'PV Index') &&
+                            metric.dataSet === 0
+                              ? 0.5
+                              : metric.dataSet
+                          }
+                          containerId={metric.containerId}
+                          min={
+                            metric.name === 'MA Index' ||
+                            metric.name === 'PV Index'
+                              ? 0.5
+                              : 0
+                          }
+                          max={
+                            metric.name === 'MA Index' ||
+                            metric.name === 'PV Index'
+                              ? 1.5
+                              : 100
+                          }
+                        />
+                      </div>
                     </div>
-                    <div
-                      className={`${styles['act-barchart-wrap']} ${
-                        (metric.dataSet > 0 ||
-                          categoryData.category === 'Pay') &&
-                        'act-panelcard-highlight'
-                      } `}
-                    >
-                      <AnimatedGaugeChart
-                        errorLabel={true}
-                        dataSet={
-                          (metric.name === 'MA Index' ||
-                            metric.name === 'PV Index') &&
-                          metric.dataSet === 0
-                            ? 0.5
-                            : metric.dataSet
-                        }
-                        containerId={metric.containerId}
-                        min={
-                          metric.name === 'MA Index' ||
-                          metric.name === 'PV Index'
-                            ? 0.5
-                            : 0
-                        }
-                        max={
-                          metric.name === 'MA Index' ||
-                          metric.name === 'PV Index'
-                            ? 1.5
-                            : 100
-                        }
-                      />
-                    </div>
-                  </div>
-                ))}
+                  ),
+                )}
               </div>
             </div>
           </div>

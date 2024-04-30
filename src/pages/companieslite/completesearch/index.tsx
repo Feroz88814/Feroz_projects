@@ -17,6 +17,7 @@ const CompleteSearch = () => {
   const totalSteps = 3
   const [currentStep, setCurrentStep] = useState(1)
   const handleNextStep = () => {
+    console.log('Current step:', currentStep)
     if (currentStep < totalSteps) {
       setCurrentStep(currentStep + 1)
     }
@@ -28,6 +29,20 @@ const CompleteSearch = () => {
       router.push('/companieslite/officers/CFO')
     }
   }
+
+  const [profileData1, setProfileData1] = useState<any>(null)
+  React.useEffect(() => {
+    const { profileData } = router.query
+    if (profileData) {
+      const parsedProfileData = Array.isArray(profileData)
+        ? JSON.parse(profileData[0])
+        : JSON.parse(profileData)
+      setProfileData1(parsedProfileData)
+    }
+  }, [router.query])
+
+  console.log('--feroz--', profileData1)
+
   return (
     <DashboardLayout>
       <div className={styles['act-dashboard-head']}>
@@ -53,10 +68,17 @@ const CompleteSearch = () => {
                 stepLabels={stepLabels}
                 textAlign={false}
               />
-              {currentStep === 1 && <SalaryPage />}
+              {currentStep === 1 && (
+                <SalaryPage
+                  handleNextStep={handleNextStep}
+                  shortlistedId={
+                    (profileData1 && profileData1[0]?.shortlisted_id) || null
+                  }
+                />
+              )}
               {currentStep === 2 && <PayentPage />}
               {currentStep === 3 && <CloseSearch />}
-              {currentStep !== 3 && (
+              {/* {currentStep !== 3 && (
                 <div className={`d-flex justify-content-center mt-4`}>
                   <button
                     type="submit"
@@ -66,7 +88,7 @@ const CompleteSearch = () => {
                     Save & Next
                   </button>
                 </div>
-              )}
+              )} */}
             </div>
           </div>
         </div>

@@ -122,3 +122,61 @@ export const showToast = (message: string, type = 'error', duration = 3000) => {
     }, 300)
   }, duration)
 }
+
+export const getRolesAverageValues = (param: any) => {
+  switch (param) {
+    case 'Chief Executive Officer (CEO)':
+      return 7
+    case 'Chief Financial Officer (CFO)':
+      return 4.5
+    case 'Chief Operating Officer (COO)':
+      return 3.1
+    case 'Chief Human Resources Officer (CHRO)':
+      return 4.5
+    case 'Chief Information Officer (CIO)':
+      return 4.7
+    case 'Chief Marketing Officer (CMO)':
+      return 4.2
+    case 'Chief Sustainability Officer (CSO)':
+      return 3.7
+    case 'Chief Legal Officer (CLO)':
+      return 6.1
+    case 'Chief Communications Officer (CCO)':
+      return 5
+    case 'Chief Inclusion And Diversity Officer (CIDO)':
+      return 2.9
+    case 'Chief Supply Chain Officer (CSCO)':
+      return 5.1
+    default:
+      return 4.6
+  }
+}
+
+export const formatDate = (date: string) => {
+  const formattedDate = new Date(date)
+  // Format the date using toLocaleDateString() method
+  const options: any = { year: 'numeric', month: 'long', day: 'numeric' }
+  return formattedDate.toLocaleDateString('en-US', options)
+}
+export const numberTodollars = (number: any) => {
+  if (number >= 1000000000) {
+    return number / 1000000000 + 'Bn'
+  } else if (number >= 1000000) {
+    return number / 1000000 + 'Mn'
+  } else if (number >= 1000) {
+    return number / 1000 + 'k'
+  } else {
+    return number?.toString()
+  }
+}
+
+export const findRange = (number: any, options: any) => {
+  for (let i = 0; i < options.length; i++) {
+    const range = options[i]
+    const minValue = range.min
+    const maxValue = range.max || Infinity // If max is not specified, set it to Infinity
+    if (number >= minValue && number < maxValue) {
+      return range
+    }
+  }
+}

@@ -16,23 +16,26 @@ interface TabData {
   component: any
 }
 
-function ModalContent({ show, handleClose }: any) {
-  const { data } = Datafetch('c-suite-executive')
+function ModalContent({ show, handleClose, userData }: any) {
+
+  // const { data } = Datafetch('c-suite-executive')
+  const { data } = Datafetch('c-level-leader')
   const tabsData: TabData[] = [
     {
       eventKey: 'Current Preferences',
       title: 'Current Preferences',
-      component: CurrentPreferences,
+      component: () => <CurrentPreferences userData={userData} />,
     },
     {
       eventKey: 'Target Companies',
       title: 'Target Companies',
-      component: () => <TargetCompanies data={data} />,
+      component: () => <TargetCompanies userData={userData} data={data} />,
     },
     {
       eventKey: 'Role Information',
       title: 'Role Information',
-      component: RoleInformation,
+
+      component: () => <RoleInformation userData={userData} data={data} />,
     },
   ]
 

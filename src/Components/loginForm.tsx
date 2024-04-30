@@ -25,7 +25,7 @@ const LoginForm = (props: any) => {
   const router = useRouter()
   React.useEffect(() => {
     if (isuserLoggedIn()) {
-      router.push('/executive-dashboard/dashboard')
+      router.push('/')
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -107,7 +107,7 @@ const LoginForm = (props: any) => {
                 placeholder=" "
               />
               <label htmlFor="email" className="form-label fs-20">
-                Email Address <sup>*</sup>
+                Email Address<sup style={{color:"#2E2E32", fontWeight:"500", fontSize:"20px", top:"-3px"}}>*</sup>
               </label>
               <ErrorMessage className="error" name="email" component="div" />
             </div>
@@ -122,7 +122,7 @@ const LoginForm = (props: any) => {
                 placeholder=" "
               />
               <label htmlFor="password" className="form-label fs-20">
-                Password<sup>*</sup>
+                Password<sup style={{color:"#2E2E32", fontWeight:"500", fontSize:"20px",top:"-5px"}}>*</sup>
               </label>
               <ErrorMessage className="error" name="password" component="div" />
             </div>

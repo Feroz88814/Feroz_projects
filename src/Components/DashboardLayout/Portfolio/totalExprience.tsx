@@ -7,6 +7,7 @@ const ProgressBarComponent = dynamic(() => import('./Svg/halfPie'), {
 })
 
 const TotalExperience = ({ companiesData12 }: any) => {
+  console.log('raj',companiesData12)
   const totalExperience = companiesData12?.totalExperience
   const companyData = React.useMemo(
     () => companiesData12?.userData || [],
@@ -42,7 +43,7 @@ const TotalExperience = ({ companiesData12 }: any) => {
   ]
   const paths: any = []
   companyData?.map((va: any, index: number) => {
-    paths.push({ color: colorCode[index], value: Number(va.experience) })
+    paths.push({ color: colorCode[index], value: Number(va.total_experience) })
   })
 
   return (

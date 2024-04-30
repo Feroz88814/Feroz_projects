@@ -6,17 +6,22 @@ import { shortlistedCompany } from '../../../../../pages/api/companiesOnboarding
 interface TabsDasboardProps {
   userData: any
   onTabChange: any
+  setFiltData: any
+  filterData: any
 }
 
 const TabsDasboard: React.FC<TabsDasboardProps> = ({
   onTabChange,
   userData,
+  setFiltData,
+  filterData
 }) => {
   const [user, setUser] = React.useState<any>([])
   const [interviewData, setInterviewData] = React.useState<any>([])
   const [shortlistedUsers, setShortlistedUsers] = React.useState<any[]>([])
   const [selectedData, setSelectedData] = React.useState<any[]>([])
   const [declineData, setDeclineData] = React.useState<any[]>([])
+  console.log(filterData, "userDatauserData")
   React.useEffect(() => {
     const params = {
       key: 'shortlisted_status',
@@ -24,10 +29,12 @@ const TabsDasboard: React.FC<TabsDasboardProps> = ({
     }
     shortlistedCompany(params).then((res: any) => {
       setUser(res?.data?.data)
+      setFiltData(res?.data?.data);
       const shortlistedData = res?.data?.data.filter(
         (user: any) => user.interview_status === null,
       )
       setShortlistedUsers(shortlistedData)
+      setFiltData(shortlistedData);
     })
   }, [])
 
@@ -41,6 +48,8 @@ const TabsDasboard: React.FC<TabsDasboardProps> = ({
         (user: any) => user.offer_status === null,
       )
       setInterviewData(interData)
+      setFiltData(interData)
+
     })
   }, [])
   React.useEffect(() => {
@@ -57,6 +66,7 @@ const TabsDasboard: React.FC<TabsDasboardProps> = ({
         (user: any) => user.offer_status === 'Offer Accepted',
       )
       setSelectedData([...interData, ...interAcceptData])
+      setFiltData([...interData, ...interAcceptData]);
     })
   }, [])
 
@@ -71,6 +81,7 @@ const TabsDasboard: React.FC<TabsDasboardProps> = ({
         (user: any) => user.offer_status === 'Declined',
       )
       setDeclineData(interData)
+      setFiltData(interData);
     })
   }, [])
 
@@ -79,34 +90,34 @@ const TabsDasboard: React.FC<TabsDasboardProps> = ({
 
   const allCfoComponent = lazy(() =>
     import('./AllCfo').then((module) => ({
-      default: (props: any) => <module.default {...props} userData={user} />,
+      default: (props: any) => <module.default {...props} userData={filterData?.length === 0 ? user : filterData} />,
     })),
   )
   const Shortlisted = lazy(() =>
     import('./Shortlisted').then((module) => ({
       default: (props: any) => (
-        <module.default {...props} userData={shortlistedUsers} />
+        <module.default {...props} userData={filterData?.length === 0 ? shortlistedUsers : filterData} />
       ),
     })),
   )
   const Interview = lazy(() =>
     import('./Interview').then((module) => ({
       default: (props: any) => (
-        <module.default {...props} userData={interviewData} />
+        <module.default {...props} userData={filterData?.length === 0 ? interviewData : filterData} />
       ),
     })),
   )
   const Selected = lazy(() =>
     import('./Selected').then((module) => ({
       default: (props: any) => (
-        <module.default {...props} userData={selectedData} />
+        <module.default {...props} userData={filterData?.length === 0 ? selectedData : filterData} />
       ),
     })),
   )
   const Declined = lazy(() =>
     import('./Offerdecline').then((module) => ({
       default: (props: any) => (
-        <module.default {...props} userData={declineData} />
+        <module.default {...props} userData={filterData?.length === 0 ? declineData : filterData} />
       ),
     })),
   )
@@ -145,6 +156,7 @@ const TabsDasboard: React.FC<TabsDasboardProps> = ({
   ]
 
   return (
+
     <div className="act-tabswrap">
       <MyTabsComponent tabs={tabsData} onTabChange={onTabChange} />
     </div>

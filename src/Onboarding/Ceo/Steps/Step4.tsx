@@ -1,8 +1,15 @@
 import React, { useState } from 'react'
 import StepComponent from '../../Common/StepComponent'
-import SpeedoMeter from '../../../Components/Common/SpeedMeter'
+//import SpeedoMeter from '../../../Components/Common/SpeedMeter'
 import styles from '../../Common/Onboarding.module.scss'
 import RangeSlider from '../../../Components/Common/rangeInput'
+
+import styles1 from '.././../../Components/Common/SpeedMeter/chart.module.scss'
+import dynamic from 'next/dynamic'
+const CustomBarChart = dynamic(
+  () => import('../../../Components/Common/BarGraph/CustomBarChart'),
+  { ssr: false },
+)
 
 const Step4 = ({ data, handleChangeQut, alldata, answerType }: any) => {
   const rcsliderOptions = data?.onboardingOption
@@ -30,13 +37,19 @@ const Step4 = ({ data, handleChangeQut, alldata, answerType }: any) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sliderValue])
 
-  const [silderData, setSliderData] = useState()
+  const [silderData, setSliderData] = useState(
+    defaultValue || parseInt(rcOption.min),
+  )
   const [errorLabel, setErrorLabel] = useState(false)
-  const handleAfterChange = () => {
-    setSliderData(sliderValue)
+  const handleAfterChange = (value: any) => {
+    setSliderData(value)
     setErrorLabel(true)
   }
-  console.log(silderData, 'pass to chart..')
+  const chartData = {
+    Yours: silderData || 0,
+    Average: 7 || 0,
+  }
+
   return (
     <div className={`${styles.act_stepsgrid} `}>
       <div>
@@ -72,12 +85,25 @@ const Step4 = ({ data, handleChangeQut, alldata, answerType }: any) => {
           </p>
         </div>
       </div>
-      <div className="">
-        <SpeedoMeter
-          dataSet={0}
-          title={`Your tenure compared to your peers`}
-          errorLabel={errorLabel}
-        />
+      <div className={`${'act-panelcard-highlight'}`}>
+        <div className={styles1.act_chartBox}>
+          <div className={`${styles1.act_chartBox__inner} text-center`}>
+            <h2 className={styles1.act_chartBox__heading}>
+              {'Your tenure compared to your peers'}
+            </h2>
+            <div>
+              <CustomBarChart
+                containerId="rolesss"
+                value={chartData}
+                min={1}
+                max={20}
+                units={rcOption.unit_for_min + 's'}
+                errorLabel={errorLabel}
+              />
+              <p>Tenure</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   )

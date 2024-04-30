@@ -7,9 +7,19 @@ import YourData from '../../Components/Home/YourData'
 import Slider from '../../Components/Slider'
 import FAQ from '../../Components/Executive/FAQ'
 import ExecCheckMembership from '../../Components/Executive/checkMemb'
+import { CommonContext } from '../../Components/Common/GlobalContext'
 
 const Executives = ({ data, error }: any) => {
-  console.log('raj', error)
+  const { userLoggedIn } = React.useContext(CommonContext)
+
+  if (error) {
+    return (
+      <h1 className="text-center w-100 h-100 my-5">
+        something went wrong please refresh the page
+      </h1>
+    )
+  }
+
   return (
     <div>
       <Banner
@@ -18,7 +28,7 @@ const Executives = ({ data, error }: any) => {
         // videoUrl={data?.banner?.image.url}
         bannerText={data?.banner?.heading}
         bannerDescription={data?.banner?.subText}
-        buttonText={data?.banner?.ctaText}
+        buttonText={!userLoggedIn && data?.banner?.ctaText}
         buttonURL={data?.banner?.ctaLink}
       />
       <BuildPortfolio
@@ -26,11 +36,18 @@ const Executives = ({ data, error }: any) => {
         subHeading={data.dashboard.subText}
         sideMenu={data.dashboard.cards}
         videoUrl="video/dashboard/Executive.mp4"
-        buttonText={data.dashboard.cta.text}
+        buttonText={!userLoggedIn && data.dashboard.cta.text}
         buttonURL={data.dashboard.cta.link}
       />
-      <YourData className="act-secondary" heading={data.hero.heading} subText={data.hero.subText} />
-      <ExecCheckMembership heading={data.hero.heroText} button={data.hero.cta} />
+      <YourData
+        className="act-secondary"
+        heading={data.hero.heading}
+        subText={data.hero.subText}
+      />
+      <ExecCheckMembership
+        heading={data.hero.heroText}
+        button={!userLoggedIn && data.hero.cta}
+      />
       <Slider cards={data.leadership.posts} />
       <FAQ
         joinText={data.ctaBlock}

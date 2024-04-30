@@ -3,8 +3,8 @@ import { Card, Table } from 'react-bootstrap'
 import styles from '../Myaccount.module.scss'
 import Link from 'next/link'
 import Image from 'next/image'
-import pencil from '../../../../public/images/svg/dashboard/pencil.svg'
-import trash from '../../../../public/images/svg/dashboard/trash3.svg'
+import pencil from '../../../../public/images/svg/dashboard/pencil_grey.svg'
+import trash from '../../../../public/images/svg/dashboard/delete.svg'
 import eye from '../../../../public/images/svg/dashboard/eye.svg'
 import visa from '../../../../public/images/dashboard/visa.png'
 
@@ -39,7 +39,7 @@ const MemberShip = ({ data }: any) => {
                     <div className="col-6">ABC Bank</div>
                     <div className="col-6" style={{ textAlign: 'right' }}>
                       <Link className={`${styles.member_round}`} href={''}>
-                        <Image src={pencil} alt="pencil icon" width={20} />
+                        <Image src={pencil} alt="pencil icon" width={20} height={20} />
                       </Link>
                       <Link className={`${styles.member_round} `} href={''}>
                         <Image src={trash} alt="pencil icon" width={20} />
@@ -97,7 +97,7 @@ const MemberShip = ({ data }: any) => {
         <Card.Body className="ps-0">
           <div className="row">
             <div className={`${styles.invoicedetails} col-xl-8 `}>
-              <Table bordered>
+              <Table bordered className={`${styles.custom_table} `}>
                 <thead>
                   <tr>
                     <th className={`${styles.tablebgheader}`}>

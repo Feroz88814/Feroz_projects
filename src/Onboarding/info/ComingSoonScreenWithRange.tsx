@@ -64,7 +64,6 @@ const ComingSoonScreenSlider = ({
     handleChangeQut(qutParam)
   }, [sliderValue, data])
 
-  console.log(currencyConverter(sliderValue))
   return (
     <div className={`${styles.act_stepsgrid} `}>
       <div>

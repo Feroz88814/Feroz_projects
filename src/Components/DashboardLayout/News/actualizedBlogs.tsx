@@ -10,7 +10,7 @@ interface BlogCardProps {
 const ActualizedBlogs: React.FC<BlogCardProps> = ({ blogsData }) => {
   return (
     <div className="act-panel act-panel--shadow">
-      <h3 className="fs-24 mb-3">From Actualized</h3>
+      <h3 className="fs-24 mb-3" style={{color:"#214B9C", fontWeight:"600"}}>From Actualized</h3>
       <p className="fs-14">Read latest from our medium blog</p>
       <div className={`${styles['act-cardgroup']} mt-3`}>
         {blogsData && blogsData.map((blogcard: any) => (

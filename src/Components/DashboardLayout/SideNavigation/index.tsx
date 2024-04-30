@@ -1,6 +1,4 @@
-// components/dashboard/SideNavigation.js
 import React, { useEffect, useState } from 'react'
-// import Link from 'next/link'
 import Image from 'next/image'
 import { useRouter } from 'next/router'
 import styles from '../SideNavigation/sidenavigation.module.scss'
@@ -49,8 +47,8 @@ const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
   const handleLogout = async () => {
     const logout = await authLogout()
     if (logout) {
-      showToast('Logged out successfully', 'success')
       router.push('/')
+      showToast('Logged out successfully', 'success')
     } else {
       showToast('Some things went wrong')
     }
@@ -74,6 +72,7 @@ const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
         <ul className={styles.sidemenu_list}>
           {pages.map((page) => (
             <li
+              style={{ width: width < 768 ? `${100 / pages.length}%` : 'auto' }}
               className={`${styles.sidemenu_list__item} ${
                 router.asPath === `/${module}/${page.slug}`
                   ? styles.active
@@ -85,10 +84,14 @@ const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
                 className={`${styles.sidemenulink} fs-18`}
                 onClick={() => router.push(`/${module}/${page.slug}`)}
               >
-                <ToolTip title={page.name}>
+                {width < 768 || isExpanded ? (
                   <Image src={page.icon} alt="icon" />
-                </ToolTip>
-                <span>{page.name}</span>
+                ) : (
+                  <ToolTip title={page.name}>
+                    <Image src={page.icon} alt="icon" />
+                  </ToolTip>
+                )}
+                {isExpanded&&<span>{page.name}</span>}
               </div>
             </li>
           ))}

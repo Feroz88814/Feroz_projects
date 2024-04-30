@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'
+import React, { useState } from 'react'
 import HeadingComponent from '../Common/Title'
 import styles from '../../../Onboarding/Common/Onboarding.module.scss'
 import Image from 'next/image'
@@ -6,14 +6,27 @@ import Spider from '../../../../public/images/spider-chart.svg'
 import center from '../../../../public/images/svg/slider-knob.svg'
 import Horizon from '../../../../public/images/svg/Horizontal.svg'
 const Achievements = (props: any) => {
-  const { achimentData, data } = props
-  const options = useMemo(
-    () =>
-      data[0]?.onboardingOption[0].onboading_dropdown.map((option: any) => ({
-        label: option.items,
-      })) || [],
-    [data],
-  )
+  const { achimentData, data, userDetails } = props
+  const user = userDetails ? JSON.parse(userDetails) : ''
+  const role = user?.user_role
+    ? typeof user?.user_role === 'object'
+      ? user?.user_role[0]
+      : user?.user_role
+    : 'Chief Executive Officer (CEO)'
+  const checkRole = role === 'CEO' ? 'Chief Executive Officer (CEO)' : role
+  const selectedAchievements = data[0]?.onboardingOption
+    .find((option: any) => option.acf_fc_layout === 'multilevel_dropdown')
+    ?.multilevel_dropdown?.find((obj: any) => obj.main_option === checkRole)
+
+  const [options, setOptions] = useState<any>([])
+  React.useEffect(() => {
+    const options = selectedAchievements?.sub_options.map((option: any) => ({
+      value: option.sub_options,
+      label: option.sub_options,
+    }))
+    setOptions(options)
+  }, [selectedAchievements])
+
   const imageRef = React.useRef<HTMLImageElement>(null)
   const [textPositions, setTextPositions] = React.useState<any[]>([])
   const initialSelectedOption = achimentData || []
@@ -32,9 +45,9 @@ const Achievements = (props: any) => {
         const octagonCenterY = imageRef.current.offsetHeight / 2
         const radius = octagonCenterX
 
-        const angleIncrement = (2 * Math.PI) / options.length
+        const angleIncrement = (2 * Math.PI) / options?.length
 
-        const positions = options.map((_: any, index: any) => {
+        const positions = options?.map((_: any, index: any) => {
           const angle = angleIncrement * (index - 2) - Math.PI / 2
           const x = octagonCenterX + radius * Math.cos(angle)
           const y = octagonCenterY + radius * Math.sin(angle)
@@ -66,7 +79,7 @@ const Achievements = (props: any) => {
             width={350}
             height={350}
           />
-          {textPositions.map((position, index) => (
+          {textPositions?.map((position, index) => (
             <React.Fragment key={index}>
               {initialSelectedOption.includes(options[index]?.label) && (
                 <Image
@@ -87,7 +100,7 @@ const Achievements = (props: any) => {
             height={20}
           />
 
-          {textPositions.map((position, index) => {
+          {textPositions?.map((position, index) => {
             let translate
             if (position.textAngle < 90 || position.textAngle > 270)
               translate = '-100% -50%'

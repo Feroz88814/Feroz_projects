@@ -4,8 +4,8 @@ import styles from '../../Onboarding/Common/StepComponent/StepsComponent.module.
 const AllSet = () => {
   useRemoveBodyBorder()
   return (
-    <div className={styles.act_stepsContentContainer}>
-      <div className={styles.act_stepsContent}>
+    <div className={`${styles.act_stepsContentContainer} justify-content-center justify-content-md-start`} >
+      <div className={`${styles.text_center} `}>
         <h1 className={`${styles.act_stepsContent} fw-semibold fs-32`}>
           All set!
         </h1>

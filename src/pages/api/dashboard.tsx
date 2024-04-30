@@ -202,9 +202,34 @@ export const getProfileDetails = async () => {
 
 export const changeCurrentDetails = async (formData: any) => {
   try {
-    const response = await api.post(
+    const response = await api.put(
       base_url_app + '/token/update-my-profile',
       formData,
+      getAuthToken(),
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
+
+export const setDashCommunicationPref = async (params: any) => {
+  try {
+    const response = await api.post(
+      base_url_app + '/token/communication-prefernce',
+      params,
+      getAuthToken(),
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
+
+export const getExecNews = async () => {
+  try {
+    const response = await api(
+      base_url_app + '/my-search/excutive-fetch-notification',
       getAuthToken(),
     )
     return response

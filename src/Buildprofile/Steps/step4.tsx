@@ -40,7 +40,7 @@ const Step4 = ({ data, handleSelectedvalues, alldata }: any) => {
           >
             Number of employees in your <br /> company:
           </h1>
-          <div className={`${styles.act_radiogroup} align-items-md-start`}>
+          <div className={`${styles.act_radiogroup} align-items-md-start mb-4`}>
             {rcsliderOptions.map((option: any) => (
               <label
                 key={option.label}
@@ -63,7 +63,7 @@ const Step4 = ({ data, handleSelectedvalues, alldata }: any) => {
               </label>
             ))}
           </div>
-          <div className="form-group act-bgtransparent py-5  pe-xl-5 col-md-9">
+          <div className="form-group act-bgtransparent py-5 pe-xl-5 col-md-9">
             <RangeSlider
               min={parseInt(selectedRange.min)}
               max={

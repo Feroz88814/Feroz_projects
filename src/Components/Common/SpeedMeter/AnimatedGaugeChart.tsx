@@ -228,7 +228,7 @@ function AnimatedGaugeChart({
       <div
         className="act-anim-speedmeter"
         id={containerId}
-        style={{ width: '350px', height: '300px' }}
+        style={{ width: '360px', height: '300px' }}
       ></div>
     </div>
   )

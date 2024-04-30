@@ -13,10 +13,16 @@ import PageContent3 from './Pagecontent/pagecontent3'
 import { Col } from 'react-bootstrap'
 // import * as Yup from 'yup'
 import BackIcon from '../../../Components/Common/BackIcon'
-import { companyCreateSearch } from '../../../pages/api/companiesLite'
+import {
+  companyCreateSearch,
+  companyUpdateSearch,
+  searchCompanyLocationData,
+} from '../../../pages/api/companiesLite'
 import dynamic from 'next/dynamic'
 import TableContent1 from './Pagecontent/tableContent1'
 import { getConnectData } from '../../../pages/api/dashboard'
+import { showToast } from '../../../Components/Common/Methods'
+import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
 
 const initialValues = {
   1: '',
@@ -35,9 +41,35 @@ const Executive = () => {
   const totalSteps = 4
   const [currentStep, setCurrentStep] = useState(1)
   const [formData, setFormData] = useState<any>(initialValues)
+  const [searchId, setSearchId] = useState<any>()
+  const [searchFilter, setSearchFilter] = useState<any>()
+  const [loading, setLoading] = useState(false)
+  const [countries, setCountries] = useState<
+    { state: string; state_code: string; _id: string }[] | undefined
+  >()
+
+  React.useEffect(() => {
+    searchCompanyLocationData()
+      .then((res) => setCountries(res.data.data))
+      .catch((err) => showToast(err.message))
+  }, [])
+
+  const apiResCountries = Object.entries(searchFilter?.locations?.[0] || {})
+  const apiResCountriesNames = apiResCountries.map((el) => el[0])
+
+  const mapCountries = countries?.filter((country) =>
+    apiResCountriesNames.includes(country.state),
+  )
+
+  const chart = mapCountries?.map((tr) => ({
+    id: 'US-' + tr.state_code,
+    value: apiResCountries.find((ew) => ew[0] === tr.state)?.[1] || null,
+  }))
+
   const handleNextStep = () => {
+    setLoading(true)
     if (currentStep < totalSteps) {
-      if (currentStep == 3) {
+      if (currentStep == 1) {
         companyCreateSearch({
           ...formData,
           type: router?.query?.exe?.includes('CSuiteLeader')
@@ -46,14 +78,69 @@ const Executive = () => {
         })
           .then((res) => {
             if (res?.success) {
-              getConnectData(res?.data?._id).then((res: any) => {
-                setUserData(res?.data)
-              })
+              setSearchId(res?.data?._id)
+              const reqPayload: any = {
+                search_id: res?.data?._id,
+                candidate_role: formData[1]?.[0]?.value,
+              }
+              companyUpdateSearch(reqPayload)
+                .then((res: any) => {
+                  setCurrentStep(currentStep + 1)
+                  setSearchFilter(res?.data)
+                })
+                .catch((err) => showToast(err.message))
             }
           })
-          .catch((err) => console.log(err))
+          .catch((err) => showToast(err.message))
+          .finally(() => setLoading(false))
+      } else if (currentStep == 2) {
+        const reqPayload: any = {
+          search_id: searchId,
+          target_industry: formData[2].select.map((x: any) => x.value),
+          min_revenue: formData[2].inp3 * 1000000,
+          max_revenue: formData[2].inp4 * 1000000,
+          candidate_role: formData[1]?.[0]?.value,
+        }
+        companyUpdateSearch(reqPayload)
+          .then((res: any) => {
+            setCurrentStep(currentStep + 1)
+            setSearchFilter(res?.data)
+          })
+          .catch((err) => showToast(err.message))
+          .finally(() => setLoading(false))
+      } else if (currentStep == 3) {
+        const reqPayload: any = {
+          search_id: searchId,
+          target_industry: formData[2].select.map((x: any) => x.value),
+          min_revenue: formData[2].inp3 * 1000000,
+          max_revenue: formData[2].inp4 * 1000000,
+          candidate_role: formData[1]?.[0]?.value,
+          expected_focus_area: formData[3].select.map((x: any) => x.value),
+          work_experience: formData[3].inp1,
+          min_experience_in_role: formData[3].inp2,
+          min_experience_in_role_public_company: formData[3].inp3,
+          min_compensation: formData[3].inp4 * 1000000,
+          max_compensation: formData[3].inp5 * 1000000,
+          search_status: true,
+          search_closure_comment: 'Found a suitable job',
+          search_closure_reason: 'Offer accepted',
+          search_closure_time_stamp: '2024-03-23T12:00:00Z',
+        }
+        companyUpdateSearch(reqPayload)
+          .then((res: any) => {
+            setSearchFilter(res?.data)
+            if (res?.data?.success) {
+              getConnectData(searchId)
+                .then((res: any) => {
+                  setUserData(res?.data)
+                  setCurrentStep(currentStep + 1)
+                })
+                .catch((err) => showToast(err.message))
+            }
+          })
+          .catch((err) => showToast(err.message))
+          .finally(() => setLoading(false))
       }
-      setCurrentStep(currentStep + 1)
     }
   }
 
@@ -66,21 +153,27 @@ const Executive = () => {
       router.push('/companieslite/executive')
     }
   }
-  console.log('ani;', userData)
-  const handleViewSearch = () => {
-    router.push(`/companieslite/currentsearch`)
-  }
+
+  const handleViewSearch = () => router.push(`/companieslite/currentsearch`)
+
   const { data } = Datafetch('c-level-leader')
 
-  const handleFormData = (val: any) => {
-    console.log(val)
+  const handleFormData = (val: any) =>
     setFormData({ ...formData, [currentStep]: val })
-  }
+
   const [filterData, setFilterData] = useState<any>([])
-  console.log('formdata', currentStep, formData[currentStep], formData)
   const handleFilterChange = (filteredData: any) => {
     setFilterData(filteredData)
   }
+  const getTitle = formData[1]?.[0]?.value?.match(/\((.*?)\)/)
+  const totlaCounts =
+    searchFilter?.toatalCount > 0
+      ? searchFilter?.toatalCount + ' ' + getTitle?.[1] + 's'
+      : ''
+  const undeclared = searchFilter?.locations?.filter(
+    (va: any) => va.undeclared || va.undefined,
+  )?.[0]
+
   return (
     <div>
       <DashboardLayout>
@@ -107,27 +200,25 @@ const Executive = () => {
               />
             </div>
           ) : (
-            <>
-              <TableHeading
-                title={
-                  userData?.data && userData?.data[0]?.searchdata
-                    ? `Matched ${
-                        filterData.length > 0
-                          ? filterData[0].searchdata.candidate_role
-                          : userData.data[0].searchdata.candidate_role
-                      } (${
-                        filterData.length > 0
-                          ? filterData[0].users.length
-                          : userData.data[0].users.length
-                      })`
-                    : `No data available`
-                }
-                handlesearch={handleViewSearch}
-                industryData={userData.data}
-                filterData={filterData}
-                onFilterChange={handleFilterChange}
-              />
-            </>
+            <TableHeading
+              title={
+                userData?.data && userData?.data[0]?.searchdata
+                  ? `Matched ${
+                      filterData.length > 0
+                        ? filterData[0].searchdata.candidate_role
+                        : userData.data[0].searchdata.candidate_role
+                    } (${
+                      filterData.length > 0
+                        ? filterData[0].users.length
+                        : userData.data[0].users.length
+                    })`
+                  : `No data available`
+              }
+              handlesearch={handleViewSearch}
+              industryData={userData.data}
+              // filterData={filterData}
+              onFilterChange={handleFilterChange}
+            />
           )}
         </div>
         {currentStep === 4 && (
@@ -136,8 +227,8 @@ const Executive = () => {
           />
         )}
         {currentStep !== 4 && (
-          <div className={` d-flex justify-content-around gap-3 p-4`}>
-            <Col xs={12} md={5}>
+          <div className="row p-4 flex-column-reverse flex-md-row">
+            <Col xs={12} md={5} className={styles.mobile_dropdown}>
               <div className={`${styles['squareBox']} border h-100`}>
                 <ProgressBar
                   currentStep={currentStep}
@@ -179,24 +270,47 @@ const Executive = () => {
                   <button
                     type="submit"
                     disabled={
-                      currentStep == 1
-                        ? formData[currentStep] == ''
-                        : currentStep == 2
-                          ? formData[currentStep] == '' ||
-                            Object.values(formData[currentStep]).length != 5 ||
+                      currentStep === 1
+                        ? formData[currentStep] === ''
+                        : currentStep === 2
+                          ? formData[currentStep] === '' ||
+                            Object.values(formData[currentStep]).length !== 3 ||
                             !Object.values(formData[currentStep]).every(
-                              (x: any) => x != '' || x.length != 0,
+                              (x) => x !== '' || x.length !== 0,
                             )
-                          : currentStep == 3
-                            ? formData[currentStep] == '' ||
-                              Object.values(formData[currentStep]).length !=
+                          : currentStep === 3
+                            ? formData[currentStep] === '' ||
+                              Object.values(formData[currentStep]).length !==
                                 6 ||
                               !Object.values(formData[currentStep]).every(
-                                (x: any) => x != '' || x.length != 0,
+                                (x) => x !== '' || x.length !== 0,
                               )
                             : false
                     }
-                    className={`${styles.act_stepNext} act-btn act-btn-primary fs-16 mt-0`}
+                    className={`${styles.act_stepNext} ${
+                      currentStep === 1
+                        ? formData[currentStep] === ''
+                          ? `${styles['act-disabled-btn']}`
+                          : `${styles['act-primary-btn']} act-btn-primary`
+                        : currentStep === 2
+                          ? formData[currentStep] === '' ||
+                            Object.values(formData[currentStep]).length !== 3 ||
+                            !Object.values(formData[currentStep]).every(
+                              (x) => x !== '' || x.length !== 0,
+                            )
+                            ? `${styles['act-disabled-btn']}`
+                            : `${styles['act-primary-btn']} act-btn-primary`
+                          : currentStep === 3
+                            ? formData[currentStep] === '' ||
+                              Object.values(formData[currentStep]).length !==
+                                6 ||
+                              !Object.values(formData[currentStep]).every(
+                                (x) => x !== '' || x.length !== 0,
+                              )
+                              ? `${styles['act-disabled-btn']}`
+                              : `${styles['act-primary-btn']} act-btn-primary`
+                            : ''
+                    }  fs-16 mt-0 p-3 fw-medium`}
                     onClick={handleNextStep}
                   >
                     Save & Next
@@ -204,26 +318,29 @@ const Executive = () => {
                 </div>
               </div>
             </Col>
-            <Col xs={12} md={7} className="mt-3 mt-md-0">
-              <div className={`${styles['squareBox']} w-100 border`}>
+            <Col xs={12} md={7}>
+              <div className={`${styles['squareBox']} border`}>
+                {totlaCounts && (
+                  <>
+                    <h5 className="d-flex text-primary justify-content-end pt-3 px-3">
+                      {totlaCounts}
+                    </h5>
+                    <h6 className="d-flex text-primary justify-content-end px-3">
+                      {undeclared && `Undeclared : ${undeclared?.undeclared}`}
+                    </h6>
+                  </>
+                )}
                 <div className={styles.act_company_map}>
-                  <USAMapChart />
+                  <USAMapChart className={styles.map} chart={chart} />
                 </div>
               </div>
             </Col>
           </div>
         )}
       </DashboardLayout>
+      {loading && <ModalOverlay />}
     </div>
   )
 }
 
 export default Executive
-
-// currentStep === 2 || currentStep === 3
-//   ? formData[currentStep] == '' ||
-//     Object.values(formData[currentStep]).length != 5 ||
-//     !Object.values(formData[currentStep]).every(
-//       (x: any) => x != '' || x.length != 0,
-//     )
-//   : formData[currentStep] == ''

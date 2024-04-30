@@ -60,7 +60,7 @@ const Step3 = ({ handleSelectedvalues, alldata }: any) => {
         <div className="form-floating form-group act-bgtransparent my-3 me-xl-12 pe-xl-5">
           <textarea
             rows={4}
-            className="w-100 p-3"
+            className={`w-100 p-3 ${styles.textarea}`}
             placeholder="Enter your message here"
             style={{ borderRadius: '12px' }}
             value={text}

@@ -1,13 +1,31 @@
 import React, { useState } from 'react'
 import StepComponent from '../../Common/StepComponent'
-import SpeedoMeter from '../../../Components/Common/SpeedMeter'
+//import SpeedoMeter from '../../../Components/Common/SpeedMeter'
 import styles from '../../Common/Onboarding.module.scss'
 import RangeSlider from '../../../Components/Common/rangeInput'
+import { getRolesAverageValues } from '../../../Components/Common/Methods'
+import styles1 from '.././../../Components/Common/SpeedMeter/chart.module.scss'
+//import CustomBarChart from '../../../Components/Common/BarGraph/CustomBarChart'
+import dynamic from 'next/dynamic'
+const CustomBarChart = dynamic(
+  () => import('../../../Components/Common/BarGraph/CustomBarChart'),
+  { ssr: false },
+)
 
 const CStep5 = ({ data, handleChangeQut, alldata }: any) => {
   const rcsliderOptions = data?.onboardingOption
   const defaultValue = alldata[data.postID]?.answer as number
   const rcOption = rcsliderOptions[0]
+
+  const filteredData: any = Object.fromEntries(
+    Object.entries(alldata).filter(
+      // eslint-disable-next-line no-unused-vars
+      ([_, value]: any) => value.answer_type === 'cRole',
+    ),
+  )
+  const answerValues = Object.values(filteredData).map(
+    (item: any) => item?.answer,
+  )?.[0]
 
   const [sliderValue, setSliderValue] = useState<any>(
     defaultValue || rcOption.min,
@@ -22,16 +40,25 @@ const CStep5 = ({ data, handleChangeQut, alldata }: any) => {
       answer_type: 'cLNoofyears',
       answer: Number(sliderValue),
       key_attribute: data?.keyAttr,
-      sec_data: 0,
+      sec_data: getRolesAverageValues(answerValues),
     }
     handleChangeQut(qutParam)
   }, [sliderValue])
 
-  const [silderData, setSliderData] = useState()
-  const handleAfterChange = () => {
-    setSliderData(sliderValue)
+  const [silderData, setSliderData] = useState(
+    defaultValue || parseInt(rcOption.min),
+  )
+  const [errorLabel, setErrorLabel] = useState(false)
+  const handleAfterChange = (value: any) => {
+    setSliderData(value)
+    setErrorLabel(true)
   }
-  console.log(silderData)
+
+  const chartData = {
+    Yours: silderData || 1,
+    Average: getRolesAverageValues(answerValues) || 0,
+  }
+
   return (
     <div className={`${styles.act_stepsgrid} `}>
       <div>
@@ -44,7 +71,11 @@ const CStep5 = ({ data, handleChangeQut, alldata }: any) => {
             onChange={handleSliderChange}
             onChangeComplete={handleAfterChange}
             // unit={rcOption.unit_for_min + 's'}
-            unit={sliderValue > 1 ? rcOption.unit_for_min + 's' : rcOption.unit_for_min }
+            unit={
+              sliderValue > 1
+                ? rcOption.unit_for_min + 's'
+                : rcOption.unit_for_min
+            }
           />
 
           <div className="d-flex justify-content-between mt-1">
@@ -63,8 +94,25 @@ const CStep5 = ({ data, handleChangeQut, alldata }: any) => {
           </p>
         </div>
       </div>
-      <div className="">
-        <SpeedoMeter dataSet={0} title={`Your tenure compared to your peers`} />
+      <div className={`${'act-panelcard-highlight'}`}>
+        <div className={styles1.act_chartBox}>
+          <div className={`${styles1.act_chartBox__inner} text-center`}>
+            <h2 className={styles1.act_chartBox__heading}>
+              {'Your tenure compared to your peers'}
+            </h2>
+            <div>
+              <CustomBarChart
+                containerId="rolesss"
+                value={chartData}
+                min={1}
+                max={20}
+                units={rcOption.unit_for_min + 's'}
+                errorLabel={errorLabel}
+              />
+              <p>Tenure</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   )

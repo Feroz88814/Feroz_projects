@@ -4,11 +4,11 @@ import RangeSliderComponent from '../Common/RangeSliderComponent'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import BarGraph from '../../Components/Common/BarGraph'
 import {
+  getEBITAShare,
   getEPSGrowthData,
   getGrossMarginValue,
   getRevenueGrowthData,
 } from '../../pages/api/onboardingSec'
-
 
 const ScreenWithBarGraph = ({
   data,
@@ -29,7 +29,6 @@ const ScreenWithBarGraph = ({
   )
   // const [annualCash, setAnnualCash] = React.useState<any>()
   const [errorLabel, setErrorLabel] = React.useState(false)
-
 
   const handleSliderChange = (value: number | number[]) => {
     setSliderValue(value)
@@ -64,7 +63,6 @@ const ScreenWithBarGraph = ({
   // const getTitle = mystring?.match(/\((.*?)\)/)
 
   const handleAfterChange = (value: any) => {
-    
     const reqBodyforGrowthData = {
       industry: industryName,
       revenueGrowthprct: value,
@@ -79,7 +77,11 @@ const ScreenWithBarGraph = ({
       industry: industryName,
       epsGrowthprct: value,
     }
-   
+    const reqBodyForEBITAData = {
+      industry: industryName,
+      EBITASharePercent: value,
+    }
+
     if (answerType === 'revenueGrowth') {
       getRevenueGrowthData(reqBodyforGrowthData)
         .then((res: any) => {
@@ -107,10 +109,18 @@ const ScreenWithBarGraph = ({
           console.log('error', error)
           setSliderData(null)
         })
-    } 
+    } else if (answerType === 'ebitda') {
+      getEBITAShare(reqBodyForEBITAData)
+        .then((res: any) => {
+          setSliderData(res?.data as number)
+        })
+        .catch((error: any) => {
+          console.log('error', error)
+          setSliderData(null)
+        })
+    }
   }
 
-  
   return (
     <div className={`${styles.act_stepsgrid} `}>
       <div>

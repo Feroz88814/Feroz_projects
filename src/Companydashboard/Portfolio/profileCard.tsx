@@ -10,8 +10,8 @@ const AuthorPanel = (props: any) => {
   return (
     <Card className="act-profile-container border-0">
       <div className="act-profile-gradient"></div>
-      <div className="mx-5">
-        <div className="profile-card p-5">
+      <div className="mx-md-5 mx-3">
+        <div className="profile-card p-5 mx-auto mx-md-0">
           {data?.company_logo ? (
             <Image
               src={data?.company_logo}
@@ -24,7 +24,7 @@ const AuthorPanel = (props: any) => {
             <p>No image</p>
           )}
         </div>
-        <div className="act-profile-heading">
+        <div className="act-profile-heading mt-2">
           <h4
             className={`act-lettrspace1 ${styles['act-panelheading']} mb-1 fw-semibold fs-16`}
           >
@@ -35,7 +35,7 @@ const AuthorPanel = (props: any) => {
           </p>
           <div className="act-profile-com mt-3">
             {data?.location && (
-              <>
+              <div className='d-block'>
                 <Image
                   src={mapPicker}
                   alt="Location"
@@ -46,10 +46,10 @@ const AuthorPanel = (props: any) => {
                 <span className="fs-20 txt-gray-40 act-lettrspace1 m-2">
                   {data?.location}
                 </span>
-              </>
+              </div>
             )}
             {data?.website_url && (
-              <>
+              <div className='d-block'>
                 <Image
                   src={Network}
                   alt="download icon"
@@ -60,7 +60,7 @@ const AuthorPanel = (props: any) => {
                 <span className="fs-20 txt-gray-40 act-lettrspace1 m-2">
                   {data?.website_url}
                 </span>
-              </>
+              </div>
             )}
           </div>
         </div>

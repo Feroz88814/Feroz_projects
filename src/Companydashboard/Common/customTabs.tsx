@@ -40,7 +40,7 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
         className={`${layout === 'buttonTabs'
           ? styles['act-buttonTabs-container']
           : styles['act-cardtab-list']
-          }`}
+          } overflow-auto`}
       >
         {tabsData &&
           tabsData.map((tab) => (

@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Accordion, Card, FloatingLabel, Form as BForm } from 'react-bootstrap'
 import * as Yup from 'yup'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
@@ -7,12 +7,15 @@ import styles from '../Myaccount.module.scss'
 import ImageDropZone from '../../Common/imageDropZone'
 import DatePicker from 'react-datepicker'
 import {
+  changeCurrentDetails,
   deletePrevCompany,
   getProfileDetails,
   prevCompanyDetails,
 } from '../../../pages/api/dashboard'
 import { showToast } from '../../Common/Methods'
 import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
+import { updateUserdetails } from '../../../pages/api/onboarding'
+import { searchLocationData } from '../../../pages/api/companiesLite'
 
 const PersonalInfo = ({ data }: any) => {
   const [savedData, setSavedData] = useState<any>({})
@@ -30,11 +33,14 @@ const PersonalInfo = ({ data }: any) => {
     teamsize: curCompany?.team_size,
     dirteamsize: curCompany?.direct_team_size,
   }
+  console.log(initialValues, "initialValues")
 
   const validationSchema = Yup.object({
     firstname: Yup.string().required('Enter your first name'),
     lastname: Yup.string().required('Enter your last name'),
-    phone: Yup.string().required('Enter your phone'),
+    phone: Yup.string()
+      .matches(/^[0-9]+$/, 'Please enter only numeric characters')
+      .required('Enter your phone'),
     // roles: Yup.string().required('Enter your roles'),
     // company: Yup.string().required('Enter your company'),
     // yearsofexp: Yup.string().required('Enter the start date'),
@@ -43,6 +49,19 @@ const PersonalInfo = ({ data }: any) => {
     teamsize: Yup.string().required('Enter Team size'),
     dirteamsize: Yup.string().required('Enter Direct Team size'),
   })
+  const [locationData, setLocationData] = useState<any>()
+  useEffect(() => {
+
+    searchLocationData().then((res: any) => {
+      if (res?.data.success) {
+        setLocationData(res.data.data);
+      } else {
+        console.log("Failed to fetch company data");
+      }
+    });
+  }, [])
+
+
 
   const onSubmit = (values: any) => {
     const formData = new FormData()
@@ -50,16 +69,25 @@ const PersonalInfo = ({ data }: any) => {
     formData.append('last_name', values.lastname)
     formData.append('mobile', values.phone)
     formData.append('location', values.location)
-    formData.append('company', values.company)
+    // formData.append('company', values.company)
     formData.append('user_profile', image)
-    formData.append('teamsize', values.teamsize)
-    formData.append('dirteamsize', values.dirteamsize)
-    console.log('raj', formData, values)
+    formData.append('team_size', values.teamsize)
+    formData.append('direct_team_size', values.dirteamsize)
+    setLoading(true)
+    changeCurrentDetails(formData)
+      .then((res) => {
+        showToast(res.data.message, 'success')
+        updateUserdetails()
+      })
+      .catch((err) => showToast(err.message))
+      .finally(() => setLoading(false))
   }
 
   const [image, setImage] = useState<any>(null)
 
-  const [date, setDate] = useState<any>(null)
+  // const [date, setDate] = useState<any>(null)
+
+
 
   const CustomDatePickerInput = (props: any) => (
     <FloatingLabel label={props.label} className={styles.float_label}>
@@ -85,20 +113,32 @@ const PersonalInfo = ({ data }: any) => {
 
   const [loading, setLoading] = useState(false)
 
+  const [curStatusChanged, setCurStatusChanged] = useState(false)
+
   const prevOrgSubmit = () => {
     setLoading(true)
     prevCompanyDetails(prevOrgData)
-      .then((res) => showToast(res.data.message, 'success'))
+      .then((res) => {
+        showToast(res.data.message, 'success')
+        setCurStatusChanged(!curStatusChanged)
+        setPrevOrgData([])
+      })
       .catch((err) => showToast(err.message))
       .finally(() => setLoading(false))
   }
+  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    let inputValue = e.target.value
 
-  const deleteCompany = (id: string, index: number) => {
+    inputValue = inputValue.replace(/\D/g, '')
+
+    e.target.value = inputValue
+  }
+  const deleteCompany = (id: string) => {
     setLoading(true)
     deletePrevCompany(id)
       .then((res) => {
         showToast(res.data.message)
-        setPrevOrgData(prevOrgData.filter((_, idx) => idx !== index))
+        setCurStatusChanged(!curStatusChanged)
       })
       .catch((err) => showToast(err.message))
       .finally(() => setLoading(false))
@@ -108,13 +148,11 @@ const PersonalInfo = ({ data }: any) => {
     getProfileDetails()
       .then((res) => {
         setSavedData(res.data.data[0])
-        setPrevOrgData(res.data.data[0]?.userAnswers?.slice(1))
         setCurCompany(res.data.data[0]?.userAnswers[0])
       })
       .catch((err) => showToast(err.message))
       .finally(() => setLoading(false))
-
-  }, [])
+  }, [curStatusChanged])
 
   const StaticValue = ({ desc, value }: any) => (
     <div className="form-floating form-group col-md-6">
@@ -131,7 +169,7 @@ const PersonalInfo = ({ data }: any) => {
         validationSchema={validationSchema}
         onSubmit={onSubmit}
       >
-        {/* {({ setFieldValue }) => ( */}
+        {({ setFieldValue }) => (
           <Form>
             <Card className="mt-4 p-4">
               <h3 className="fs-24">Personal Information</h3>
@@ -182,6 +220,7 @@ const PersonalInfo = ({ data }: any) => {
                       id="phone"
                       autocomplete="off"
                       placeholder=" "
+                      onKeyDown={handlePhoneChange}
                     />
                     <label htmlFor="floatingInput" className="form-label fs-20">
                       Phone Number
@@ -219,8 +258,11 @@ const PersonalInfo = ({ data }: any) => {
                       component="div"
                     />
                   </div> */}
-                  <StaticValue desc='Role' value={curCompany.role} />
-                  <StaticValue desc='Current Company' value={curCompany.company_name} />
+                  <StaticValue desc="Role" value={curCompany?.role} />
+                  <StaticValue
+                    desc="Current Company"
+                    value={curCompany?.company_name}
+                  />
                   {/* <div className="form-floating form-group col-md-6">
                     <Field
                       type="text"
@@ -239,7 +281,7 @@ const PersonalInfo = ({ data }: any) => {
                       component="div"
                     />
                   </div> */}
-                  <div
+                  {/* <div
                     className={`form-floating form-group customStyle col-md-6`}
                   >
                     <DatePicker
@@ -255,19 +297,31 @@ const PersonalInfo = ({ data }: any) => {
                       name="yearsofexp"
                       component="div"
                     />
-                  </div>
+                  </div> */}
+                  <StaticValue
+                    desc="Experience"
+                    value={curCompany?.total_experience}
+                  />
                   <div className="form-floating form-group col-md-6">
-                    <Field
-                      type="text"
-                      className="form-control act-border-gray fs-18"
-                      name="location"
-                      id="location"
-                      autocomplete="off"
-                      placeholder=" "
+                    <CustomDropdown
+                      placeholder="Location"
+                      className={`${styles.dropdownstyle}`}
+                      values={locationData && locationData.map((location: any) => ({
+                        label: location.state,
+                        value: location.state
+                      }))}
+                      value={initialValues.location}
+                      onChange={(selected: any) => {
+                        console.log(selected[0].value)
+                        setFieldValue('location', selected[0]?.value)
+                      }
+
+                      }
+                      options={locationData && locationData.map((location: any) => ({
+                        label: location.state,
+                        value: location.state
+                      }))}
                     />
-                    <label htmlFor="floatingInput" className="form-label fs-20">
-                      Location
-                    </label>
                     <ErrorMessage
                       className="error"
                       name="location"
@@ -294,7 +348,7 @@ const PersonalInfo = ({ data }: any) => {
                       component="div"
                     />
                   </div> */}
-                  <StaticValue desc='Industry' value={curCompany?.industry}/>
+                  <StaticValue desc="Industry" value={curCompany?.industry} />
                   <div className="form-floating form-group col-md-6">
                     <Field
                       type="number"
@@ -337,11 +391,62 @@ const PersonalInfo = ({ data }: any) => {
             <Card className="mt-4 p-4">
               <h3 className="fs-24">Previous Company Information</h3>
               <Card.Body className="ps-0">
+                {savedData?.userAnswers?.length > 0 &&
+                  savedData?.userAnswers
+                    ?.slice(1)
+                    .map((item: any, index: any) => (
+                      <Accordion
+                        // defaultActiveKey={index + 'key'}
+                        key={index}
+                        className={`${styles.previous} ${index > 0 ? 'mt-3' : ''
+                          }`}
+                      >
+                        <Accordion.Item eventKey={index + 'key'}>
+                          <Accordion.Header>{item.company_name}</Accordion.Header>
+                          <Accordion.Body>
+                            <div className="myaccount_form row">
+                              <StaticValue desc="Role" value={item.role} />
+                              <StaticValue
+                                desc="Company"
+                                value={item.company_name}
+                              />
+                              <StaticValue
+                                desc="Start Date"
+                                value={item.start_date}
+                              />
+                              <StaticValue
+                                desc="End Date"
+                                value={item.end_date}
+                              />
+                              <StaticValue
+                                desc="Location"
+                                value={item.location}
+                              />
+                              <StaticValue
+                                desc="Industry"
+                                value={item.industry}
+                              />
+                            </div>
+                            <div>
+                              <button
+                                onClick={() => {
+                                  deleteCompany(item._id)
+                                }}
+                                type="reset"
+                                className="act-btn px-5 fs-16 act-border-pri-info"
+                              >
+                                Delete
+                              </button>
+                            </div>
+                          </Accordion.Body>
+                        </Accordion.Item>
+                      </Accordion>
+                    ))}
                 {prevOrgData?.map((org, index) => (
                   <Accordion
                     defaultActiveKey={index + 'key'}
                     key={index}
-                    className={`${styles.previous} ${index > 0 ? 'mt-3' : ''}`}
+                    className={`${styles.previous} mt-3`}
                   >
                     <Accordion.Item eventKey={index + 'key'}>
                       <Accordion.Header>
@@ -429,11 +534,7 @@ const PersonalInfo = ({ data }: any) => {
                               <BForm.Control
                                 value={org.location}
                                 onChange={(e) =>
-                                  handleChange(
-                                    index,
-                                    'location',
-                                    e.target.value,
-                                  )
+                                  handleChange(index, 'location', e.target.value)
                                 }
                               />
                             </FloatingLabel>
@@ -469,9 +570,11 @@ const PersonalInfo = ({ data }: any) => {
                               </button>
                             )}
                             <button
-                              onClick={() => {
-                                deleteCompany(org._id, index)
-                              }}
+                              onClick={() =>
+                                setPrevOrgData(
+                                  prevOrgData.filter((_, idx) => idx !== index),
+                                )
+                              }
                               type="reset"
                               className="act-btn px-5 fs-16 act-border-pri-info"
                             >
@@ -483,28 +586,28 @@ const PersonalInfo = ({ data }: any) => {
                     </Accordion.Item>
                   </Accordion>
                 ))}
-                <button
-                  type="reset"
-                  onClick={() =>
-                    setPrevOrgData([
-                      ...prevOrgData,
-                      {
-                        company_name: '',
-                        role: '',
-                        experience: '',
-                        location: '',
-                        industry: '',
-                        start_date: '',
-                        end_date: '',
-                      },
-                    ])
-                  }
-                  className={`act-btn px-4 fs-14 act-border-pri-info ${
-                    prevOrgData?.length > 0 ? 'mt-3' : ''
-                  }`}
-                >
-                  Add
-                </button>
+                {savedData?.userAnswers?.length + prevOrgData.length < 8 && (
+                  <button
+                    type="reset"
+                    onClick={() =>
+                      setPrevOrgData([
+                        ...prevOrgData,
+                        {
+                          company_name: '',
+                          role: '',
+                          experience: '',
+                          location: '',
+                          industry: '',
+                          start_date: '',
+                          end_date: '',
+                        },
+                      ])
+                    }
+                    className="act-btn px-4 fs-14 act-border-pri-info mt-3"
+                  >
+                    Add
+                  </button>
+                )}
               </Card.Body>
             </Card>
             <ImageDropZone image={image} setImage={setImage} />
@@ -514,7 +617,7 @@ const PersonalInfo = ({ data }: any) => {
               </button>
             </div>
           </Form>
-        {/* )} */}
+        )}
       </Formik>
       {loading && <ModalOverlay />}
     </div>

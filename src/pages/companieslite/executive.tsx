@@ -62,7 +62,7 @@ const Executive = () => {
   const handleRadioChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSelectedOption(event.target.value)
   }
-  
+
   const headingContent = (
     <>
       <p>Searching with Actualized is the modern way.</p>
@@ -105,7 +105,7 @@ const Executive = () => {
         </div>
 
         <div
-          className={` ${styles['squareBoxesContainer']} d-flex justify-content-around gap-3  p-4`}
+          className={` ${styles['squareBoxesContainer']} d-flex justify-content-around gap-3 p-4`}
         >
           <Col xs={12} md={5}>
             <div className={`${styles['squareBox']} border h-100`}>
@@ -114,6 +114,10 @@ const Executive = () => {
                 stepLabels={stepLabels}
                 textAlign={true}
               />
+
+              <h3 className="d-md-none fs-32 fw-semibold mt-3 ps-3">
+                Select Role
+              </h3>
               <div className={`${styles.act_radiogroup} p-2`}>
                 {onboardingOptions.map((option) => (
                   <label
@@ -139,10 +143,10 @@ const Executive = () => {
               </div>
             </div>
           </Col>
-          <Col xs={12} md={7} className="mt-3 mt-md-0">
+          <Col xs={12} md={7} className="mt-3 mt-md-0 d-none d-lg-block">
             <div className={`${styles['squareBox']} border`}>
               <div className={styles.act_company_map}>
-                <USAMapChart />
+                <USAMapChart className={styles.map} />
               </div>
             </div>
           </Col>
@@ -153,9 +157,10 @@ const Executive = () => {
             headingContent={headingContent}
             content={specificContent}
             buttonText="Accept & Start Search"
-            onClose={() => setShowTermsModal(false)}
+            onSubmit={() => setShowTermsModal(false)}
             showCloseSearchButton={false}
             handleRadioChange={handleRadioChange}
+            accpet={true}
           />
         )}
       </DashboardLayout>

@@ -21,6 +21,9 @@
 .act-buttonTabs-container {
   display: flex;
   gap: 15px;
+  > div {
+    min-width: fit-content;
+  }
 }
 
 .act-btntab-item {

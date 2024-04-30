@@ -27,7 +27,7 @@ const ImageDropZone = ({
   return (
     <Card className="mt-4 p-4">
       <h3 className="fs-24">{title}</h3>
-      <Card.Body className="ps-0">
+      <Card.Body className="px-0">
         {image ? (
           <div className={styles.chosen_pic}>
             <p className="fs-20">{image?.name} </p>

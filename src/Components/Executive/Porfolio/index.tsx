@@ -58,7 +58,9 @@ const BuildPortfolio = (props: any) => {
       {/* <p className="act-lettrspace1 fs-20 txt">{subHeading}</p> */}
       <Row className="gap-4 gap-md-5 flex-column-reverse flex-md-row gsap-row">
         <Col lg={{ span: 11, offset: 1 }}>
-          <h2 className="h2 fw-medium txt-primary txt mb-4 mb-md-5 pb-md-2">{heading}</h2>
+          <h2 className="h2 fw-medium txt-primary txt mb-4 mb-md-5 pb-md-2">
+            {heading}
+          </h2>
           <Row>
             <Col md={5} className={styles.act_gridv}>
               {sideMenu.map((item: any) => (
@@ -76,13 +78,15 @@ const BuildPortfolio = (props: any) => {
                   </div>
                 </React.Fragment>
               ))}
-              <Link
-                style={{ width: 'fit-content' }}
-                href={buttonURL}
-                className="act-btn act-btn-primary act-btn--lg blockcateg"
-              >
-                {buttonText}
-              </Link>
+              {buttonText && (
+                <Link
+                  style={{ width: 'fit-content' }}
+                  href={buttonURL}
+                  className="act-btn act-btn-primary act-btn--lg blockcateg"
+                >
+                  {buttonText}
+                </Link>
+              )}
             </Col>
             <Col md={6}>
               {/* <Image className="w-100 h-auto" src={dashboardImg} alt="" /> */}

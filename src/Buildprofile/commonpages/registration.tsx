@@ -9,7 +9,7 @@ import * as Yup from 'yup'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
 import Link from 'next/link'
 import StepComponent from '../../Onboarding/Common/StepComponent'
-import { useRemoveBodyBorder } from '../../Components/Common/Methods'
+import { showToast, useRemoveBodyBorder } from '../../Components/Common/Methods'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import {
   createCompany,
@@ -115,7 +115,7 @@ const Registration = (props: any) => {
           setUserToken(res.data?.token)
           setSubmittedEmail(values.email)
           setCurrentStep(2)
-        }
+        }else showToast(res.data.message)
         // else {
         //   alert(`Error: ${res?.data?.message}`)
         // }
@@ -218,7 +218,7 @@ const Registration = (props: any) => {
                         htmlFor="floatingInput"
                         className="form-label fs-20"
                       >
-                        Email Address
+                        Email Address<sup style={{color:"#2E2E32", fontWeight:"500", fontSize:"20px",top:"0px"}}>*</sup>
                       </label>
                       <ErrorMessage
                         className="error"
@@ -285,7 +285,7 @@ const Registration = (props: any) => {
                 Not sure how Actualized works?{' '}
                 <Link
                   className="act-link act-link--pri text-capitalize"
-                  href={'/'}
+                  href={'/contact'}
                 >
                   {' '}
                   Explore here

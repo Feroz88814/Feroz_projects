@@ -92,9 +92,66 @@
 
 .act-nav-tablines {
   border-color: var(--tab-border-color);
+  scrollbar-width: thin;
+  scrollbar-color: #2968e4 rgb(225, 221, 221);
+  // padding-bottom: 12px !important;
+  overflow-x: auto;
   @include respond(small) {
     padding-inline: var(--space-inline) !important;
   }
+  .nav-item {
+    min-width: fit-content;
+  }
+  .nav-link {
+    position: relative;
+    border: none;
+    margin-bottom: 0;
+    @extend .fs-18;
+    padding-inline: 0;
+    padding-bottom: 0.5rem;
+    margin-inline-end: rem(30px);
+    color: var(--gray-500);
+    font-weight: var(--fw-500);
+    min-width: inherit;
+    @include respond(small) {
+      padding-bottom: 1.75rem;
+      margin-inline-end: rem(40px);
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      width: 0;
+      bottom: 0;
+      height: 2px;
+      transition: all 0.3s ease-in-out;
+      background: var(--bg-linegradient);
+      @include respond(small) {
+        height: 3px;
+      }
+    }
+
+    // active state
+    &:is(:hover, :focus) {
+      border: none;
+      border-radius: 0;
+    }
+    &.active {
+      @extend .act-textgradient--sec;
+      font-weight: var(--fw-600);
+      border: none;
+      &::after {
+        width: 100%;
+      }
+    }
+  }
+}
+.act-nav-tabli {
+  border-color: var(--tab-border-color);
+  // @include respond(small) {
+  //   padding-inline: var(--space-inline) !important;
+  // }
   .nav-link {
     position: relative;
     border: none;
@@ -151,3 +208,4 @@
     }
   }
 }
+

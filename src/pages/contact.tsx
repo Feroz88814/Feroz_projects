@@ -5,14 +5,21 @@ import axios from 'axios'
 import { base_url } from './api/base'
 
 function contact({ data, error }: any) {
-  console.log('raj', error)
+  if (error) {
+    return (
+      <h1 className="text-center w-100 h-100 my-5">
+        something went wrong please refresh the page
+      </h1>
+    )
+  }
+
   return (
     <>
+      <Accordion heading={data?.faq.heading} faqaccordian={data.faq.posts} />
       <ContactUs
         heading={data?.banner?.heading}
         faqheading={data?.form?.heading}
       />
-      <Accordion heading={data?.faq.heading} faqaccordian={data.faq.posts} />
     </>
   )
 }

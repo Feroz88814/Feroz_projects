@@ -2,7 +2,6 @@ import React, { useState } from 'react'
 // import Button from 'react-bootstrap/Button'
 import Image from 'next/image'
 import DashboardLayout from '../../../../Companydashboard'
-import HeadingComponent from '../../../Common/Title'
 import styles from '../../dashboard.module.scss'
 import Link from 'next/link'
 import filterIcon from '../../../../../public/images/svg/dashboard/filter.svg'
@@ -13,8 +12,9 @@ import TermsModal from '../../../../Companydashboard/Common/Termsmodal'
 import { useRouter } from 'next/router'
 import Modal from './Preferences/ModalContent'
 import FilterModal from '../CFO/FilterModal'
+import BackIcon from '../../../../Components/Common/BackIcon'
+import HeadingComponent from '../../../Common/Title'
 const Dashboard = ({ userData }: any) => {
-  console.log(userData, "mmm")
   const [show, setShow] = useState(false)
   const handleShow = () => setShow(true)
   const handleClose = () => setShow(false)
@@ -22,10 +22,10 @@ const Dashboard = ({ userData }: any) => {
   // const [showFilterModal, setShowFilterModal] = useState(false)
   const [activeKey, setActiveKey] = useState<string>('')
   const [radioOptions, setRadioOptions] = useState<
-    { id: number; value: number; label: string }[]
+    { id: number; value: string; label: string }[]
   >([])
   const [showCloseSearchModal, setShowCloseSearchModal] = useState(false)
-
+  console.log(radioOptions, "content")
   const handleTabChange = (key: string) => {
     setActiveKey(key)
   }
@@ -35,19 +35,19 @@ const Dashboard = ({ userData }: any) => {
 
   const openCloseSearchModal = () => {
     const dynamicRadioOptions = [
-      { id: 1, value: 1, label: 'I was just trying the platform' },
+      { id: 1, value: "I was just trying the platform", label: 'I was just trying the platform' },
       {
         id: 2,
-        value: 2,
+        value: "I was hoping for a longer list of candidates",
         label: 'I was hoping for a longer list of candidates',
       },
       {
         id: 3,
-        value: 3,
+        value: "Candidates did not really match my requirements",
         label: 'Candidates did not really match my requirements',
       },
-      { id: 4, value: 4, label: 'I need more data on each candidate' },
-      { id: 5, value: 5, label: 'My reason is different. Here it is' },
+      { id: 4, value: "I need more data on each candidate", label: 'I need more data on each candidate' },
+      { id: 5, value: "My reason is different. Here it is", label: 'My reason is different. Here it is' },
       // Add more options as needed
     ]
 
@@ -63,21 +63,54 @@ const Dashboard = ({ userData }: any) => {
     console.log('Selected Radio Option:', selectedRadioOption)
     router.push('/companieslite/feedback')
   }
+
+  const handleCloseModal = () => {
+    setShowCloseSearchModal(false)
+    console.log('Modal closed')
+  }
+
+  const [filterData, setFilterData] = useState<any[]>([]); // State to hold filtered data
+
+
+  const handleFilter = (filteredData: any[]) => {
+    setFilterData(filteredData);
+  };
+  console.log("filter", filterData);
+
   const handleRadioChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setSelectedRadioOption(event.target.id)
+    setSelectedRadioOption(event.target.value)
+
   }
   const handleCloseFilterModal = () => {
     setIsFilterModalOpen(false)
   }
   const { croles } = router.query
- 
 
+  const handlePrevStep = () => {
+    router.push('/companieslite/currentsearch')
+  }
+
+  const [filtData, setFiltData] = useState<any>();
+  console.log(filtData, "anil")
   return (
     <div>
       <DashboardLayout>
-        <div className={`${styles['act-dashboard-list']} py-md-2`}>
-          <HeadingComponent title="Current Search" crole={(userData && userData.candidate_role)} />
-
+        <div
+          className={`${styles['act-dashboard-list']} flex-wrap gap-3 pb-md-2 pt-md-4`}
+        >
+          <div className="d-flex ">
+            <div
+              className={styles.act_backBtn}
+              style={{ marginTop: '5px' }}
+              onClick={handlePrevStep}
+            >
+              <BackIcon strokeColor="#000000" />
+            </div>
+            <HeadingComponent
+              title="Current Search"
+              crole={userData && userData.candidate_role}
+            />
+          </div>
           <div
             className={
               isCloseSearchVisible
@@ -87,7 +120,7 @@ const Dashboard = ({ userData }: any) => {
             style={isCloseSearchVisible ? { height: '7vh' } : {}}
           >
             {isCloseSearchVisible && (
-              <a href="#" onClick={openCloseSearchModal}>
+              <a className={`${styles['close_righside']}`} href="#" onClick={openCloseSearchModal}>
                 Close Search
               </a>
             )}
@@ -106,6 +139,8 @@ const Dashboard = ({ userData }: any) => {
             <FilterModal
               isOpen={isFilterModalOpen}
               onClose={handleCloseFilterModal}
+              onFilter={handleFilter}
+              filterData={filtData}
             />
             {!isCloseSearchVisible && (
               <Link
@@ -119,7 +154,7 @@ const Dashboard = ({ userData }: any) => {
             )}
           </div>
         </div>
-        <TabsDasboard onTabChange={handleTabChange} userData={userData} />
+        <TabsDasboard onTabChange={handleTabChange} userData={userData} setFiltData={setFiltData} filterData={filterData} />
       </DashboardLayout>
 
       {showCloseSearchModal && (
@@ -132,12 +167,16 @@ const Dashboard = ({ userData }: any) => {
           content={radioOptions}
           buttonText="Close Search"
           showCloseSearchButton={true}
-          onClose={handleCloseSearch}
+          onSubmit={handleCloseSearch}
+          onCancel={handleCloseModal}
           handleRadioChange={handleRadioChange}
+          userData={userData}
         />
       )}
 
-      {show && <Modal show={show} handleClose={handleClose} />}
+      {show && (
+        <Modal show={show} handleClose={handleClose} userData={userData} />
+      )}
     </div>
   )
 }

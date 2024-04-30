@@ -6,15 +6,38 @@ import {
   acceptConnectionRequest,
   offerAccept,
 } from '../../../../../pages/api/companiesOnboarding'
-// import CustomModal from '../../../../Common/modal'
-// import Accepted from '../../modalPopups/Accepted'
+import CustomModal from '../../../../Common/modal'
+import Accepted from '../../modalPopups/Accepted'
 import CateogrieSteps from '../../cateogrieSteps'
+import { useRouter } from 'next/router'
 
 interface CompaniesProps {
   data?: any
 }
 
 const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
+  const [modalIsOpen, setModalIsOpen] = React.useState(false)
+  const [modalContent, setModalContent] = React.useState<any>()
+  const router = useRouter()
+  const handleSureClick = () => {
+    if (modalContent === 'Accept') {
+      router.push({
+        pathname: '/executive-dashboard/feedback',
+        query: { data: JSON.stringify(data) }
+      });
+    } else if (modalContent === 'Decline') {
+      router.push({
+        pathname: '/executive-dashboard/feedback',
+        query: { data: JSON.stringify(data) }
+      });
+    }
+
+    closeModal();
+  }
+
+  const handleLaterClick = () => {
+    closeModal()
+  }
   const handleConnectionAction = async (action: string) => {
     try {
       const response = await acceptConnectionRequest({
@@ -29,17 +52,39 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
   }
   const handleAcceptOffer = async (action: string) => {
     try {
-      const response = await offerAccept({
-        shortlisted_id: data[0].shortlisted_id,
-        offer_status: action,
-      })
-      console.log('Response:', response.data)
-      window.location.reload()
+      if (action === 'Offer Accepted') {
+        toggleModal('Accept');
+        const response = await offerAccept({
+          shortlisted_id: data[0].shortlisted_id,
+          offer_status: action,
+        });
+        console.log(response)
+      } else if (action === 'Declined') {
+        toggleModal('Decline');
+        const response = await offerAccept({
+          shortlisted_id: data[0].shortlisted_id,
+          offer_status: action,
+        });
+        console.log(response)
+      } else {
+        const response = await offerAccept({
+          shortlisted_id: data[0].shortlisted_id,
+          offer_status: action,
+        });
+        console.log(response)
+      }
     } catch (error) {
-      console.error('Error:', error)
+      console.error('Error:', error);
       // Handle error
     }
-  }
+  };
+
+
+
+  const toggleModal = (content: "Accept" | "Decline") => {
+    setModalContent(content);
+    setModalIsOpen(true);
+  };
   const isRequestSent = data && data[0]?.shortlisted_status === 'Request Sent'
   const isRequestDeclined =
     data && data[0]?.shortlisted_status === 'Request Declined'
@@ -53,9 +98,9 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
       : isRequestSent && isRequestAccept && !isOfferAccepted && !isOfferAccept
         ? 2
         : isRequestAccept &&
-            !isOfferAccept &&
-            !isOfferAccepted &&
-            !isOfferAccept
+          !isOfferAccept &&
+          !isOfferAccepted &&
+          !isOfferAccept
           ? 3
           : isRequestAccept && isOfferAccepted
             ? 4
@@ -82,30 +127,13 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
   //   }
   // }
 
-  // const toggleModal = (content: 'Accept' | 'Decline') => {
-  //   if (status === "Offer Accepted" || status === "Declined") return;  // it will help preventing rolling back to old state
-  //   setModalContent(content)
-  //   setModalIsOpen(true)
-  // }
 
-  // const closeModal = () => {
-  //   setModalIsOpen(false)
-  // }
 
-  // const handleSureClick = () => {
-  //   if (modalContent === 'Accept') {
-  //     // router.push(`/${<Feedback />}`)
-  //     setStatus('Offer Accepted')
-  //   } else if (modalContent === 'Decline') {
-  //     setStatus('Declined')
-  //   }
+  const closeModal = () => {
+    setModalIsOpen(false)
+  }
 
-  //   closeModal()
-  // }
 
-  // const handleLaterClick = () => {
-  //   closeModal() // Close the modal
-  // }
 
   // const incrementClick = () => {
   //   setCurrentStep(currentStep + 1)
@@ -196,15 +224,13 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
               )}
               {isOfferAccepted && !isOfferAccept && (
                 <button
-                  className={`act-btn act-btn-primary ${
-                    styles['act-modaloveride-btn']
-                  } ${
-                    status === 'Offer Accepted'
+                  className={`act-btn act-btn-primary ${styles['act-modaloveride-btn']
+                    } ${status === 'Offer Accepted'
                       ? styles['act-accepted-sucess']
                       : status === 'Declined'
                         ? styles['act-decline']
                         : ''
-                  }`}
+                    }`}
                   onClick={() => handleAcceptOffer('Offer Accepted')}
                 >
                   Accept Offer
@@ -236,18 +262,19 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
                 </button>
               )} */}
 
-              {/* <CustomModal
-              dynamicClass="act-modal-sm"
-              isOpen={modalIsOpen}
-              closeModal={closeModal}
-              content={
-                <Accepted
-                  onSureClick={handleSureClick}
-                  onCloseModal={handleLaterClick}
-                  type={modalContent}
-                />
-              }
-            /> */}
+              <CustomModal
+                dynamicClass="act-modal-sm"
+                isOpen={modalIsOpen}
+                closeModal={closeModal}
+                content={
+                  <Accepted
+                    onSureClick={handleSureClick}
+                    onCloseModal={handleLaterClick}
+                    type={modalContent}
+                  />
+                }
+              />
+
             </div>
           </div>
 

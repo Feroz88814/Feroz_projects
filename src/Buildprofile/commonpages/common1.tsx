@@ -1,7 +1,7 @@
 // import React, { useEffect } from 'react'
 
 import { ErrorMessage, Field, Form, Formik } from 'formik'
-import { useRemoveBodyBorder } from '../../Components/Common/Methods'
+import { showToast, useRemoveBodyBorder } from '../../Components/Common/Methods'
 import * as Yup from 'yup'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import Link from 'next/link'
@@ -31,9 +31,9 @@ const Commonpage = (props: any) => {
             .then((res: any) => {
               if (res.data.success) {
                 customNextStep(2)
-              }
+              } else showToast(res.data.message)
             })
-            .catch(() => alert('Error while saving data'))
+            .catch(() => showToast('Error while saving data'))
           setSubmitting(false)
           //handleChange(values) // Proceed to the next step
         }}
@@ -102,7 +102,7 @@ const Commonpage = (props: any) => {
                 Not sure how Actualized works?{' '}
                 <Link
                   className="act-link act-link--pri text-capitalize"
-                  href={'/'}
+                  href={'/contact'}
                 >
                   {' '}
                   Explore here

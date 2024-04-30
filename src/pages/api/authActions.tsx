@@ -44,6 +44,10 @@ api.interceptors.response.use(
         localStorage.removeItem('userDetails')
         localStorage.removeItem('refreshToken')
         Cookies.remove('authToken', { path: '' })
+        localStorage.removeItem('80%data')
+        localStorage.removeItem('user')
+        localStorage.removeItem('revenue')
+        localStorage.removeItem('industry')
         // Handle refresh token error or redirect to login
         window.location.href = '/login'
       }

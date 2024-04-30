@@ -30,6 +30,7 @@ import {
   updateCompany,
 } from '../../pages/api/companiesOnboarding'
 import CompanyProfile from '../../Components/Common/UserProfile/CompanyProfile'
+import { showToast } from '../../Components/Common/Methods'
 
 const PublicPage = () => {
   const router = useRouter()
@@ -51,24 +52,28 @@ const PublicPage = () => {
     ) {
       if (currentStep < 6) {
         createCompany(dataset)
-          .then((res: any) => {
+          .then((res) => {
             if (res.data.success) {
               if (currentStep < totalSteps) {
                 setCurrentStep(currentStep + 1)
                 setDataset('')
               }
-            }
+            } else showToast(res.data.message)
           })
-          .catch(() => alert('Error while saving data'))
+          .catch(() => showToast('Error while saving data'))
       } else {
         updateCompany(dataset)
           .then((res: any) => {
             if (res.data.success) {
               if (currentStep < totalSteps) {
-                setCurrentStep(currentStep + 1)
+                if (currentStep === 13) {
+                  setCurrentStep(15)
+                } else {
+                  setCurrentStep(currentStep + 1)
+                }
                 setDataset('')
               }
-            }
+            } else showToast(res.data.message)
           })
           .catch(() => alert('Error while saving data'))
       }
@@ -79,7 +84,6 @@ const PublicPage = () => {
   const handleSelectedvalues = (values: any) => {
     const dataValues = { ...alldata, ...values }
     setDataset(values)
-    console.log(dataValues, 'dataValues')
     setAllData(dataValues)
     setshowError('')
   }
@@ -109,7 +113,8 @@ const PublicPage = () => {
       className={`${styles.act_onboardContent} ${styles.act_onboardContent__steps} position-relative`}
     >
       {/* Steps container */}
-      {currentStep > 7 && (
+
+      {currentStep > 7 && currentStep !== 15 && (
         <ProgressBar
           totalSteps={totalSteps - 7}
           currentStep={Math.min(Math.max(currentStep - 7, 1), 9)}
@@ -126,12 +131,19 @@ const PublicPage = () => {
             {currentStep > 7 && <CompanyProfile />}
           </div>
         ) : currentStep === 15 ? (
-          <Image
-            src={ThanksImage}
-            alt="Description of the image"
-            width={200}
-            height={200}
-          />
+          <>
+            <div className="d-flex justify-content-between align-items-center">
+              <div className={styles.act_backBtn}></div>
+              {currentStep > 7 && <CompanyProfile />}
+            </div>
+            <Image
+              src={ThanksImage}
+              alt="Description of the image"
+              width={200}
+              height={200}
+              style={{ marginLeft: '-45px' }}
+            />
+          </>
         ) : (
           ''
         )}
@@ -250,7 +262,7 @@ const PublicPage = () => {
               </button>
               {currentStep === 10 && (
                 <button
-                  className={`${styles.act_stepNext} act-btn act-border-pri-info  gap-2`}
+                  className={`${styles.act_stepNext} act-btn act-border-pri-info gap-2`}
                   onClick={() => setCurrentStep(currentStep + 1)}
                 >
                   Skip
@@ -259,13 +271,18 @@ const PublicPage = () => {
             </div>
           )}
 
-          <p className="fs-18">
-            Not sure how Actualized works?{' '}
-            <Link className="act-link act-link--pri text-capitalize" href={'/'}>
-              {' '}
-              Explore here
-            </Link>
-          </p>
+          {currentStep !== 15 && (
+            <p className="fs-18">
+              Not sure how Actualized works?{' '}
+              <Link
+                className="act-link act-link--pri text-capitalize"
+                href={'/contact'}
+              >
+                {' '}
+                Explore here
+              </Link>
+            </p>
+          )}
         </div>
       )}
     </div>

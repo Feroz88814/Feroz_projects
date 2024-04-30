@@ -6,7 +6,10 @@ import NavbarLogo from '../../../../public/images/svg/mobile-logo.svg'
 import Link from 'next/link'
 import AuthorFig2 from '../../../../public/images/dashboard/user_profile.webp'
 import { NavbarCustomProps } from '../DashboardLayout'
-import { useWindowSize } from '../../Common/Methods'
+import { showToast, useWindowSize } from '../../Common/Methods'
+import { CommonContext } from '../../Common/GlobalContext'
+import router from 'next/router'
+import { authLogout } from '../../../pages/api/auth'
 
 const NavbarCustom: React.FC<NavbarCustomProps> = ({
   authorName,
@@ -17,8 +20,20 @@ const NavbarCustom: React.FC<NavbarCustomProps> = ({
 }) => {
   const { width } = useWindowSize()
 
-  const desktopWidthThreshold = 768
-  const isDesktop = width >= desktopWidthThreshold
+  const isDesktop = width >= 768
+  const [isOpen, setIsOpen] = React.useState(false)
+  const { setUserLoggedIn } = React.useContext(CommonContext)
+
+  const handleLogout = async () => {
+    setUserLoggedIn(false)
+    const logout = await authLogout()
+    if (logout) {
+      showToast('Logged out successfully', 'success')
+      router.push('/')
+    } else {
+      showToast('Some things went wrong')
+    }
+  }
 
   return (
     <header className={`${styles.headersticky} act-sideexpand`}>
@@ -34,41 +49,55 @@ const NavbarCustom: React.FC<NavbarCustomProps> = ({
             />
           </Link>
         </div>
-        <div className={`${styles['act-navbarcustom__right']}`}>
-          {crole === 'dashboard' && (
-            <Link
-              className={`${styles['act-navlink']} act-link act-link--info fs-16`}
-              href="/jobPreference"
-            >
-              Update Job Preferences
-            </Link>
-          )}
-          <div className={styles.authorInfo}>
-            <Image
-              className={`${styles['act-author-profile']}`}
-              height={40}
-              width={40}
-              src={crole === 'dashboard' ? profileimg : AuthorFig2}
-              alt=""
-              priority
-            />
-            {isDesktop && (
-              <div className={`${styles['act-auther-cnt']}`}>
-                <h6 className="fs-16 mb-0">{authorName}</h6>
-                {companyName && (
-                  <p
-                    className={`fs-14 txt-blue-50 ${styles.authorDesignation}`}
-                  >
-                    {companyName}
-                  </p>
-                )}
+        <div className="position-relative"
+          onMouseEnter={() => setIsOpen(true)}
+          onMouseLeave={() => setIsOpen(false)}
+        >
+          <div
+            className={`${styles['act-navbarcustom__right']}`}
+          >
+            {crole === 'dashboard' && (
+              <Link
+                className={`${styles['act-navlink']} act-link act-link--info fs-16`}
+                href="/jobPreference"
+              >
+                Update Job Preferences
+              </Link>
+            )}
+            <div className={styles.authorInfo}>
+              <Image
+                className={`${styles['act-author-profile']}`}
+                height={40}
+                width={40}
+                src={profileimg || AuthorFig2}
+                alt=""
+                priority
+              />
+              {isDesktop && (
+                <div className={`${styles['act-auther-cnt']}`}>
+                  <h6 className="fs-16 mb-0">{authorName}</h6>
+                  {companyName && (
+                    <p
+                      className={`fs-14 txt-blue-50 ${styles.authorDesignation}`}
+                    >
+                      {companyName}
+                    </p>
+                  )}
 
-                <span
-                  className={`fs-12 txt-blue-50 ${styles.authorDesignation}`}
-                >
-                  {authorDesignation}
-                </span>
-              </div>
+                  <span
+                    className={`fs-12 txt-blue-50 ${styles.authorDesignation}`}
+                  >
+                    {authorDesignation}
+                  </span>
+                </div>
+              )}
+            </div>
+          </div>
+          <div className="position-relative">
+            {isOpen && (
+              <ul>
+                <li onClick={handleLogout}>Logout</li>
+              </ul>
             )}
           </div>
         </div>

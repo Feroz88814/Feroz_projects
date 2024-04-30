@@ -1,61 +1,87 @@
-import React from 'react'
-import styles from '../ModalContent/modal.module.scss'
-import Accordion from 'react-bootstrap/Accordion'
-import RangeSlider from '../../../../../../Components/Common/rangeInput'
+import React, { useRef } from 'react';
+import styles from '../ModalContent/modal.module.scss';
+import Accordion from 'react-bootstrap/Accordion';
+import RangeSlider from '../../../../../../Components/Common/rangeInput';
+import { companyUpdateSearch } from '../../../../../../pages/api/companiesLite';
 
-function RoleInformation() {
-  // Array containing checkbox options
-  const checkboxOptions = [
-    { id: '1', label: 'Margin Expansion' },
-    { id: '2', label: 'Digitization of Finance function ' },
-    { id: '3', label: 'Controls and risk management' },
-    { id: '4', label: 'Managing revenue growth & investments' },
-    { id: '5', label: 'M&A experience' },
-    { id: '6', label: 'Fundraising through debt' },
-    { id: '7', label: 'Fundraising through Equity' },
-  ]
-  const [selectedOptions, setSelectedOptions] = React.useState<string[]>([])
-  const handleCheckboxChange = (id: string) => {
-    if (selectedOptions.includes(id)) {
-      setSelectedOptions(selectedOptions.filter((option) => option !== id))
+function RoleInformation({ userData, data }: any) {
+  const options = data[5]?.onboardingOption[0]?.onboading_dropdown?.map(
+    (el: any) => ({ value: el.items, label: el.items })
+  );
+
+  const [selectedOptions, setSelectedOptions] = React.useState<string[]>([]);
+  const [sliderValue, setSliderValue] = React.useState<[number, number]>([0, userData.experience]);
+
+  // useRef to track whether useEffect has already been executed
+  const isMounted = useRef(false);
+
+  // Set selected options based on userData, but only on initial render
+  React.useEffect(() => {
+    if (!isMounted.current && userData && userData.expected_focus_area && options) {
+      const defaultSelections = userData.expected_focus_area.filter((area: string) =>
+        options.some((option: any) => option.label === area)
+      );
+      setSelectedOptions(defaultSelections);
+      isMounted.current = true; // Set to true after initial render
+    }
+  }, [userData, options]);
+
+  const handleCheckboxChange = (label: string) => {
+    const isSelected = selectedOptions.includes(label);
+    if (isSelected) {
+      setSelectedOptions(selectedOptions.filter((option: string) => option !== label));
     } else {
       if (selectedOptions.length < 3) {
-        setSelectedOptions([...selectedOptions, id])
+        setSelectedOptions([...selectedOptions, label]);
       }
     }
-  }
+  };
 
   const slider = [
     {
       acf_fc_layout: 'range_buttons',
-      min: '1',
+      min: '0',
       unit_for_min: '',
       max: '30',
       unit_for_max: '',
       label: '1 to 30',
     },
-  ]
+  ];
 
-  const rcsliderOptions = slider
-  const selectedRange = rcsliderOptions[0]
-  const [sliderValue, setSliderValue] = React.useState<[number, number]>([
-    0, 100,
-  ])
+  const selectedRange = slider[0];
   const handleSliderChange = (value: number | number[]) => {
-    setSliderValue(value as [number, number])
-  }
+    setSliderValue(value as [number, number]);
+  };
+
+
+
+
+  const handleSubmit = async () => {
+
+    const reqPayload: any = {
+      search_id: userData._id,
+      expected_focus_area: selectedOptions,
+      work_experience: sliderValue,
+    };
+
+    try {
+      await companyUpdateSearch(reqPayload);
+    } catch (error) {
+      console.error('Error updating search:', error);
+    }
+  };
   return (
-    <div className="m-2">
-      <Accordion flush>
+    <div className={`${styles.btn_btm_align} px-4`}>
+      <Accordion flush className={`${styles.custom_accoirdion} `}>
         <Accordion.Item eventKey="0">
-          <Accordion.Header className="mb-3 ">
+          <Accordion.Header className="">
             <p className="fs-18 fw-semibold">
               Your CFO is expected to focus most on the following areas
             </p>
           </Accordion.Header>
           <Accordion.Body>
             <span>Prioritize up to 3 choices</span>
-            {checkboxOptions.map(({ id, label }, index) => (
+            {options && options.map((item: any, index: number) => (
               <div
                 key={index}
                 className="d-flex gap-3 py-3 border-bottom fw-medium fs-18"
@@ -64,21 +90,19 @@ function RoleInformation() {
                   type="checkbox"
                   name="onboardingOption"
                   className={`${styles.checkbox_border_primary} fs-20 border-primary`}
-                  value={label}
-                  onChange={() => handleCheckboxChange(id)}
-                  disabled={
-                    selectedOptions.length === 3 &&
-                    !selectedOptions.includes(id)
-                  }
+                  value={item.label}
+                  onChange={() => handleCheckboxChange(item.label)}
+                  checked={selectedOptions.includes(item.label)}
+                  disabled={selectedOptions.length === 3 && !selectedOptions.includes(item.label)}
                 />
                 <div className={`${styles.custom_checkbox}`}></div>
-                {label}
+                {item.label}
               </div>
             ))}
           </Accordion.Body>
         </Accordion.Item>
-        <Accordion.Item eventKey="1" className="mt-4 border-bottom">
-          <Accordion.Header className="mb-3">
+        <Accordion.Item eventKey="1" className="border-bottom">
+          <Accordion.Header className="">
             <p className="fs-18 fw-semibold">Work Experience Information</p>
           </Accordion.Header>
           <Accordion.Body className="border-bottom">
@@ -107,15 +131,16 @@ function RoleInformation() {
             </div>
           </Accordion.Body>
         </Accordion.Item>
-        <div className="d-flex justify-content-end p-4 gap-4">
+        
+      </Accordion>
+      <div className="d-flex justify-content-end p-4 gap-4">
           <button className="act-btn act-border-pri-info px-5">Cancel</button>
-          <button type="submit" className="act-btn act-btn-primary py-2">
+          <button type="submit" className="act-btn act-btn-primary py-2" onClick={handleSubmit}>
             Save Changes
           </button>
         </div>
-      </Accordion>
     </div>
-  )
+  );
 }
 
-export default RoleInformation
+export default RoleInformation;

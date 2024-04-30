@@ -1,6 +1,5 @@
 import React, { useState, Suspense, useEffect } from 'react'
 import { Tabs, Tab } from 'react-bootstrap'
-import styles from './navTabs.module.scss'
 import html2canvas from 'html2canvas'
 import jsPDF from 'jspdf'
 
@@ -110,11 +109,12 @@ const MyTabsComponent: React.FC<MyTabsComponentProps> = ({
       }, 5000)
       return () => clearTimeout(calldownload)
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeTabs])
 
   return (
     <Tabs
-      className={`${styles.navTabs} act-nav-tablines `}
+      className='act-nav-tablines ms-3 overflow-auto flex-nowrap'
       activeKey={activeKey}
       onSelect={handleTabSelect}
     >

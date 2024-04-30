@@ -9,11 +9,12 @@ import DashboardLayout from '../../Companydashboard'
 import { showToast } from '../../Components/Common/Methods'
 import dashboardIcon from '../../../public/images/dashboard/search_Logo.png'
 import { getSearchDashboarddata } from '../api/companiesLite'
+import ModalOverlay from '../../Onboarding/Common/screenOverlay'
 
 const RolesList = () => {
   const [dashData, setDashdata] = useState<any>([])
   const [loading, setLoading] = React.useState(false)
-  console.log(loading)
+
   const router = useRouter()
   const onViewListClick = (selectedItem: string, userData: any) => {
     router.push(
@@ -46,15 +47,14 @@ const RolesList = () => {
 
   return (
     <DashboardLayout>
-      {/* main head */}
-
       {dashData.Users && dashData.Users.length > 0 ? (
         <>
-          <div className={`${styles['act-list-head']} px-5`}>
+          <div className={`${styles['act-list-head']} px-md-5 py-3`}>
+            
             <div className={styles['act-dashboard-content']}>
               <HeadingComponent title="Current Searches" />
             </div>
-            <div className="btn-drop-down d-flex align-items-center gap-3 ">
+            <div className="btn-drop-down d-flex align-items-center gap-3 px-3">
               <Link
                 className={`${styles['act-btn-history']} act-btn act-border d-flex align-items-center gap-2 act-border-pri-info`}
                 href="/companieslite/history"
@@ -75,7 +75,9 @@ const RolesList = () => {
               </Link>
             </div>
           </div>
-          <div className={`d-flex flex-wrap justify-content-around p-5 gap-3`}>
+          <div
+            className={`d-flex flex-wrap justify-content-around p-3 p-md-5 gap-3`}
+          >
             {dashData?.Users &&
               dashData?.Users?.map((item: any) => (
                 <div
@@ -104,9 +106,16 @@ const RolesList = () => {
           </div>{' '}
         </>
       ) : (
-        <div className="search-content">
-          <div className={`d-flex justify-content-center m-5`}>
+        <div
+          className="search-content"
+          style={{ height: 'calc(100vh - 76px)', alignContent: 'center' }}
+        >
+          <div
+            className={`d-flex justify-content-center`}
+            style={{ margin: '0px 50px 50px 50px' }}
+          >
             <Image
+              className="p-2 p-md-0"
               src={dashboardIcon}
               alt="dashboardIcon"
               width={316}
@@ -116,20 +125,16 @@ const RolesList = () => {
           <span className={`d-flex justify-content-center fw-medium fs-24`}>
             No active searches
           </span>
-          <div className={`d-flex justify-content-center mt-3`}>
-            <Link href="/companieslite/executive?modal=true">
-              {' '}
-              <button
-                type="submit"
-                className="act-btn act-btn-primary "
-                // onClick={handleStartSearch}
-              >
-                Start New Search
-              </button>
-            </Link>
-          </div>
+          <Link
+            href="/companieslite/executive?modal=true"
+            style={{ width: 'fit-content' }}
+            className="act-btn act-btn-primary d-block mx-auto mt-3 "
+          >
+            Start New Search
+          </Link>
         </div>
       )}
+      {loading && <ModalOverlay />}
     </DashboardLayout>
   )
 }

@@ -51,7 +51,7 @@ const Step7 = ({ data, handleSelectedvalues }: any) => {
               </span>
               <span>
                 {selectedRange.unit_for_max ? selectedRange.unit_for_max : '$'}
-                {selectedRange.max}
+                {selectedRange.max} and above
               </span>
             </div>
             <p

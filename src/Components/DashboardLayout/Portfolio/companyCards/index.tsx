@@ -15,22 +15,20 @@ interface companyDataItem {
 }
 
 export const CompanyCards = ({ companyData }: any) => {
-  const revenue = companyData?.filter(
-    (va: any) => va.answer_type === 'revenue',
-  )?.[0]?.answers
-  const rev = revenue ? currencyConverter(revenue) : '--'
-  const noOfemp = companyData?.filter(
-    (va: any) =>
-      va.answer_type === 'employees' || va.answer_type === 'cEmployees',
-  )?.[0]?.answers
-  const emp = noOfemp ? noOfemp : '--'
-  const teamSize = companyData?.filter((va: any) => va.user_data)?.[0]
-    ?.user_data?.[0]
-  const sizeOfteam = teamSize?.team_size ? teamSize?.team_size : '--'
+  // const revenue = companyData?.filter(
+  //   (va: any) => va.answer_type === 'revenue',
+  // )?.[0]?.answers
+  const rev = companyData?.revenue ? currencyConverter(companyData?.revenue) : '--'
+  // const noOfemp = companyData?.filter(
+  //   (va: any) =>
+  //     va.answer_type === 'employees' || va.answer_type === 'cEmployees',
+  // )?.[0]?.answers
+  const emp = companyData?.employees|| '--'
+  // const teamSize = companyData?.filter((va: any) => va.user_data)?.[0]
+  //   ?.user_data?.[0]
+  const sizeOfteam = companyData?.teamSize|| '--'
 
-  const directTeam = teamSize?.direct_team_size
-    ? teamSize?.direct_team_size
-    : '--'
+  const directTeam = companyData?.directTeam||'--'
 
   const companyDatas: companyDataItem[] = [
     {

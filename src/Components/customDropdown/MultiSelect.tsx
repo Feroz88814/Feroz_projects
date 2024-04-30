@@ -30,6 +30,8 @@ const InputOption = ({
     borderTop: '1px solid #EAEAEA',
   }
 
+
+
   const props = {
     ...innerProps,
     onMouseDown,
@@ -66,12 +68,19 @@ export default function MultiSelect({
   setSelectedvalues,
   selectedvalues,
   isClearable,
+  placeholder,
 }: any) {
   return (
     <Select
-      placeholder="Select Options"
+      placeholder={
+        placeholder ? (
+          <p className="txt-gray">{placeholder}</p>
+        ) : (
+          'Select Options'
+        )
+      }
       classNamePrefix="multi-select"
-      className={styles['multi-select-ui']}
+      className={`${styles['multi-select-ui']}`}
       value={selectedvalues}
       isMulti
       closeMenuOnSelect={false}
@@ -90,6 +99,10 @@ export default function MultiSelect({
       styles={{
         // Fixes the overlapping problem of the component
         menu: (provided) => ({ ...provided, zIndex: 9999 }),
+        placeholder: (provided) => ({
+          ...provided,
+          color: '#04102B', // Change the color to your desired color
+        }),
       }}
     />
   )

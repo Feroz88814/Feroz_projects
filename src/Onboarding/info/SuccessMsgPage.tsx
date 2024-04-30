@@ -17,7 +17,7 @@ const SuccessMsgPage = ({ setIsVideoSmall }: any) => {
       {isUserEligible ? (
         <StepComponent
           heading="You are eligible!"
-          description="Check your actualized dashboard"
+          description="Check your Actualized dashboard"
         />
       ) : (
         <StepComponent
