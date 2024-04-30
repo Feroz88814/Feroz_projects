@@ -69,11 +69,12 @@ const Dashboard = ({ userData }: any) => {
     console.log('Modal closed')
   }
 
-
+const [filterrData,setFilterrData]=useState<any>()
   // Callback function to receive filtered data from FilterModal
-  // const handleFilter = (filteredData: any) => {
-  //   setFilteredUserData(filteredData);
-  // };
+  const handleFilter = (filteredData: any) => {
+    setFilterrData(filteredData);
+  };
+ 
   const handleRadioChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSelectedRadioOption(event.target.value)
 
@@ -136,7 +137,7 @@ const Dashboard = ({ userData }: any) => {
               isOpen={isFilterModalOpen}
               onClose={handleCloseFilterModal}
               filterData={filtData}
-              // onFilter={handleFilter}
+              onFilter={handleFilter}
             />
             {!isCloseSearchVisible && (
               <Link
