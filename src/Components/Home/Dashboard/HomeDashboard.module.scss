@@ -1,9 +1,10 @@
 @import '../../../styles/utilities/colors';
 @import '../../../styles/0-base/functions';
 @import '../../../styles/utilities/text';
+@import '../../../styles/utilities/backgrounds';
 
 .main {
-  h2{
+  h2 {
     max-width: 75%;
   }
   .for-executives {
@@ -40,4 +41,20 @@
     display: grid;
   }
 }
-
+.companies {
+  ul {
+    text-align: left;
+    li {
+      margin-bottom: 30px !important;
+      h1 {
+        @extend .fs-40;
+        @extend .fw-semibold;
+        @extend .act-textgradient--sec;
+      }
+      p {
+        @extend .fs-18;
+        color: var(--white);
+      }
+    }
+  }
+}
