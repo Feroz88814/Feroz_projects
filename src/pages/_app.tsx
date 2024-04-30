@@ -36,7 +36,7 @@ const MyApp: React.FC<AppProps> = ({ Component, pageProps }) => {
           const browser = bowser.getParser(window.navigator.userAgent);
           const browserName = browser.getBrowserName();
 
-          fetch(`${process.env.NEXT_PUBLIC_base_url_app}/user-access-log/create-user-access-log`, {
+          fetch(`http://localhost:3001/user-access-log/create-user-access-log`, {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
@@ -74,7 +74,7 @@ const MyApp: React.FC<AppProps> = ({ Component, pageProps }) => {
           const browser = bowser.getParser(window.navigator.userAgent);
           const browserName = browser.getBrowserName();
 
-          fetch(`${process.env.NEXT_PUBLIC_base_url_app}/user-access-log/create-user-access-log`, {
+          fetch(`http://localhost:3001/user-access-log/create-user-access-log`, {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
