@@ -26,15 +26,14 @@ const MyApp: React.FC<AppProps> = ({ Component, pageProps }) => {
   const router = useRouter();
   React.useEffect(() => {
     const utmValue = router.query.utm_value;
-    console.log("utm_valuevvvv:", utmValue);
-   
-  
+    console.log("utm_value:", utmValue);
+
     if (utmValue) {
       fetch('https://api.ipify.org?format=json')
         .then((response) => response.json())
         .then((data) => {
           const ipAddress = data.ip;
-          const browser = bowser.getParser(window.navigator.userAgent); 
+          const browser = bowser.getParser(window.navigator.userAgent);
           const browserName = browser.getBrowserName();
 
           fetch(`${process.env.NEXT_PUBLIC_base_url_app}/user-access-log/create-user-access-log`, {
@@ -46,7 +45,45 @@ const MyApp: React.FC<AppProps> = ({ Component, pageProps }) => {
               utm_source: 'Referal Link',
               utm_value: utmValue,
               ip_address: ipAddress,
-              browser: browserName, 
+              browser: browserName,
+              user_id: null,
+              page: 'landing_page',
+            }),
+          })
+            .then((response) => {
+              if (!response.ok) {
+                throw new Error('Network response was not ok');
+              }
+              return response.json();
+            })
+            .then((data) => {
+              console.log('Success:', data);
+            })
+            .catch((error) => {
+              console.error('Error:', error);
+            });
+        })
+        .catch((error) => {
+          console.error('Error fetching IP address:', error);
+        });
+    } else {
+      fetch('https://api.ipify.org?format=json')
+        .then((response) => response.json())
+        .then((data) => {
+          const ipAddress = data.ip;
+          const browser = bowser.getParser(window.navigator.userAgent);
+          const browserName = browser.getBrowserName();
+
+          fetch(`${process.env.NEXT_PUBLIC_base_url_app}/user-access-log/create-user-access-log`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              utm_source: 'Referal Link',
+              utm_value: null,
+              ip_address: ipAddress,
+              browser: browserName,
               user_id: null,
               page: 'landing_page',
             }),
