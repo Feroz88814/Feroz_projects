@@ -26,7 +26,7 @@ const MyApp: React.FC<AppProps> = ({ Component, pageProps }) => {
   const router = useRouter();
   React.useEffect(() => {
     const utmValue = router.query.utm_value;
-    console.log("utm_value:", utmValue);
+    console.log("utm_valuevvvv:", utmValue);
    
   
     if (utmValue) {
