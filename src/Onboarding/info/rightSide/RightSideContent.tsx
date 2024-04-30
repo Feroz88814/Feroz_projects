@@ -128,6 +128,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
           res.data.answersdata &&
           res.data.answersdata.length > 0
         ) {
+          localStorage.setItem('80%data', JSON.stringify(res.data.answersdata))
           const newData: { [key: string]: any } = {}
           res.data.answersdata.forEach((answer: any) => {
             newData[answer.question_id] = {

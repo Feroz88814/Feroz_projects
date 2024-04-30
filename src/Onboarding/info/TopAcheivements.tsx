@@ -18,16 +18,14 @@ const TopAcheivements = ({
     (value: any) =>
       value?.answer_type === 'cRole' || value?.answer_type === 'myManager',
   )
-  const mystring =
-    typeof getrole?.[0]?.answer === 'string'
+  const mystring = getrole?.length
+    ? typeof getrole?.[0]?.answer === 'string'
       ? getrole?.[0]?.answer
       : getrole?.[0]?.answer?.[0]
+    : 'Chief Executive Officer (CEO)'
   const selectedAchievements = data?.onboardingOption
     .find((option: any) => option.acf_fc_layout === 'multilevel_dropdown')
-    ?.multilevel_dropdown?.find(
-      (obj: any) =>
-        obj.main_option === mystring || 'Chief Executive Officer (CEO)',
-    )
+    ?.multilevel_dropdown?.find((obj: any) => obj.main_option === mystring)
   // const options = useMemo(
   //   () =>
   //     selectedAchievements?.sub_options.map((option: any) => ({

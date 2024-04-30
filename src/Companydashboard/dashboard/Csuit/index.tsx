@@ -169,7 +169,11 @@ const Executive = () => {
   const totlaCounts =
     searchFilter?.toatalCount > 0
       ? searchFilter?.toatalCount + ' ' + getTitle?.[1] + 's'
-      : '' 
+      : ''
+  const undeclared = searchFilter?.locations?.filter(
+    (va: any) => va.undeclared || va.undefined,
+  )?.[0]
+
   return (
     <div>
       <DashboardLayout>
@@ -196,25 +200,25 @@ const Executive = () => {
               />
             </div>
           ) : (
-              <TableHeading
-                title={
-                  userData?.data && userData?.data[0]?.searchdata
-                    ? `Matched ${
-                        filterData.length > 0
-                          ? filterData[0].searchdata.candidate_role
-                          : userData.data[0].searchdata.candidate_role
-                      } (${
-                        filterData.length > 0
-                          ? filterData[0].users.length
-                          : userData.data[0].users.length
-                      })`
-                    : `No data available`
-                }
-                handlesearch={handleViewSearch}
-                industryData={userData.data}
-                // filterData={filterData}
-                onFilterChange={handleFilterChange}
-              />
+            <TableHeading
+              title={
+                userData?.data && userData?.data[0]?.searchdata
+                  ? `Matched ${
+                      filterData.length > 0
+                        ? filterData[0].searchdata.candidate_role
+                        : userData.data[0].searchdata.candidate_role
+                    } (${
+                      filterData.length > 0
+                        ? filterData[0].users.length
+                        : userData.data[0].users.length
+                    })`
+                  : `No data available`
+              }
+              handlesearch={handleViewSearch}
+              industryData={userData.data}
+              // filterData={filterData}
+              onFilterChange={handleFilterChange}
+            />
           )}
         </div>
         {currentStep === 4 && (
@@ -317,9 +321,14 @@ const Executive = () => {
             <Col xs={12} md={7}>
               <div className={`${styles['squareBox']} border`}>
                 {totlaCounts && (
-                  <h5 className="d-flex text-primary justify-content-end p-3">
-                    {totlaCounts}
-                  </h5>
+                  <>
+                    <h5 className="d-flex text-primary justify-content-end pt-3 px-3">
+                      {totlaCounts}
+                    </h5>
+                    <h6 className="d-flex text-primary justify-content-end px-3">
+                      {undeclared && `Undeclared : ${undeclared?.undeclared}`}
+                    </h6>
+                  </>
                 )}
                 <div className={styles.act_company_map}>
                   <USAMapChart className={styles.map} chart={chart} />

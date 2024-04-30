@@ -17,18 +17,20 @@ interface TermsModalProps {
   showCloseSearchButton?: boolean
   // eslint-disable-next-line no-unused-vars
   handleRadioChange: (event: React.ChangeEvent<HTMLInputElement>) => void
+  accpet: boolean
 }
 
 const TermsModal: React.FC<TermsModalProps> = ({
   show,
   onSubmit,
   userData,
-  onCancel = () => { },
+  onCancel = () => {},
   headingContent,
   content,
   buttonText,
   showCloseSearchButton = true,
   handleRadioChange,
+  accpet,
 }) => {
   const [selectedRadioOption, setSelectedRadioOption] =
     React.useState<string>('')
@@ -69,9 +71,7 @@ const TermsModal: React.FC<TermsModalProps> = ({
       return <div className={styles['modal-content']}>{content}</div>
     }
   }
-  console.log(selectedRadioOption)
 
-  console.log('selectedRadioOption', selectedRadioOption)
   const handleCloseSearch = async () => {
     const commentElement = document.getElementById(
       'exampleForm.ControlTextarea1',
@@ -80,11 +80,13 @@ const TermsModal: React.FC<TermsModalProps> = ({
     const reqPayload: any = {
       search_id: userData ? userData._id : '',
       search_closure_reason: selectedRadioOption,
-      search_closure_comment: comment ? comment : "",
+      search_closure_comment: comment ? comment : '',
     }
 
     try {
-      await companyUpdateSearch(reqPayload)
+      if (!accpet) {
+        await companyUpdateSearch(reqPayload)
+      }
       onSubmit(selectedRadioOption)
     } catch (error) {
       console.error('Error updating search:', error)

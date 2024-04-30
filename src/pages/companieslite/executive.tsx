@@ -160,6 +160,7 @@ const Executive = () => {
             onSubmit={() => setShowTermsModal(false)}
             showCloseSearchButton={false}
             handleRadioChange={handleRadioChange}
+            accpet={true}
           />
         )}
       </DashboardLayout>
