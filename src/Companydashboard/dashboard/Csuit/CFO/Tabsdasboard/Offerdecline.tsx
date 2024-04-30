@@ -6,7 +6,7 @@ import { useWindowSize } from '../../../../../Components/Common/Methods'
 
 const OfferDeclined = (props: any) => {
   const [activeTab, setActiveTab] = useState<string>(
-    (props && props?.userData[0]?.shortlisted_id) || '',
+    (props.userData && props?.userData[0]?.shortlisted_id) || '',
   )
 
   // React.useEffect(() => {
@@ -28,7 +28,7 @@ const OfferDeclined = (props: any) => {
 
   return (
     <>
-      {props.userData.length === 0 ? (
+      {props.userData && props.userData.length === 0 ? (
         <p className="d-flex justify-content-center align-items-center fw-semibold fs-32 mt-4 ">
           NO DATA FOUND
         </p>

@@ -6,7 +6,7 @@ import { useWindowSize } from '../../../../../Components/Common/Methods'
 
 const ShortListed = (props: any) => {
   const [activeTab, setActiveTab] = useState<string>(
-    (props && props?.userData[0]?.shortlisted_id) || '',
+    (props?.userData && props?.userData[0]?.shortlisted_id) || '',
   )
 
   const handleTabSelect = (shortlistedId: string) => {
@@ -17,7 +17,7 @@ const ShortListed = (props: any) => {
 
   return (
     <>
-      {props.userData.length === 0 ? (
+      {props?.userData && props.userData.length === 0 ? (
         <p className="d-flex justify-content-center align-items-center fw-semibold fs-32 mt-4 ">
           NO DATA FOUND
         </p>

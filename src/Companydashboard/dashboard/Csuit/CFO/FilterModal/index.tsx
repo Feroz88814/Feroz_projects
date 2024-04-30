@@ -1,125 +1,98 @@
-import React, { FC, useEffect, useRef, useState } from 'react'
-import { CustomDropdown } from '../../../../../Components/customDropdown'
-import Datafetch from '../../../../../Onboarding/DataFetching'
-import { searchCompanyLocationData } from '../../../../../pages/api/companiesLite'
+import React, { FC, useEffect, useRef, useState } from 'react';
+import { CustomDropdown } from '../../../../../Components/customDropdown';
+import { searchCompanyLocationData } from '../../../../../pages/api/companiesLite';
+import Datafetch from '../../../../../Onboarding/DataFetching';
 
 interface FilterModalProps {
-  isOpen: boolean
-  onClose: () => void
-  filterData: any
-  onFilter?: any
+  isOpen: boolean;
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  onClose: () => void;
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  filterData: any[];
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  onFilter: (filteredData: any[]) => void;
 }
 
-const FilterModal: FC<FilterModalProps> = ({ isOpen, onClose, filterData, onFilter }) => {
-
-  console.log(filterData)
-  const [location, setLocation] = useState<any>()
-
-  const [selectedIndustry, setSelectedIndustry] = useState<any>()
-  const [enteredYears, setEnteredYears] = useState<number>(0)
-
-
+const FilterModal: FC<FilterModalProps> = ({ isOpen, onFilter, filterData, onClose }) => {
+  const [location, setLocation] = useState<any[]>([]); // Changed to initialize as empty array
+  const [selectedIndustry, setSelectedIndustry] = useState<string | null>(null); // Changed to string type
+  const [enteredYears, setEnteredYears] = useState<number>(0);
+  const modalRef = useRef<HTMLDivElement>(null);
+  const [filteredResults, setFilteredResults] = useState<any[]>(filterData);
+  console.log(filteredResults, "filteredResults")
   useEffect(() => {
     searchCompanyLocationData().then((res: any) => {
       if (res?.data.success) {
         setLocation(res?.data?.data);
       } else {
-        console.log('Failed to fetch company data')
+        console.log('Failed to fetch company data');
       }
-    })
-  }, [])
-  const modalRef = useRef<HTMLDivElement>(null)
-  const { data } = Datafetch('c-level-leader')
-  const [filteredResults, setFilteredResults] = useState<any[]>(filterData);
-  useEffect(() => {
-    console.log("Selected Industry:", selectedIndustry);
-    console.log("Selected Location:", location);
-    console.log("Entered Years:", enteredYears);
-
-    console.log(onFilter)
-    const filteredData = filterData.filter((item: any) => {
-      const industryMatch = !selectedIndustry || item.target_industry.includes(selectedIndustry);
-      const locationMatch = !location || location === item.location;
-      const yearsMatch = enteredYears === 0 || item.years_of_experience === enteredYears;
-
-      console.log("Item:", item);
-      console.log("Industry Match:", industryMatch);
-      console.log("Location Match:", locationMatch);
-      console.log("Years Match:", yearsMatch);
-
-      return industryMatch && locationMatch && yearsMatch;
     });
-
-    console.log("Filtered Data:", filteredData);
-
-    setFilteredResults(filteredData);
-  }, [selectedIndustry, location, enteredYears]);
+  }, []);
 
   useEffect(() => {
-    console.log("Selected Industry:", selectedIndustry);
-    console.log("Selected Location:", location);
-    console.log("Entered Years:", enteredYears);
-  }, [selectedIndustry, location, enteredYears]);
+    const applyFilters = () => {
+      const filteredData = filterData && filterData
+        .filter(filterByIndustry)
+        .filter(filterByLocation)
+        .filter(filterByYears);
+      onFilter(filteredData)
+      setFilteredResults(filteredData);
+    };
 
-
-  console.log(selectedIndustry, enteredYears, filteredResults, "select")
+    applyFilters();
+  }, [selectedIndustry, location, enteredYears, filterData]);
   useEffect(() => {
-    const handleOutsideClick = (event: MouseEvent) => {
-      if (
-        modalRef.current &&
-        !modalRef.current.contains(event.target as Node)
-      ) {
-        onClose()
+    const handleClickOutside = (event: MouseEvent) => {
+      if (modalRef.current && !modalRef.current.contains(event.target as Node)) {
+        onClose(); // Close modal when clicking outside
       }
-    }
+    };
 
     if (isOpen) {
-      document.addEventListener('mousedown', handleOutsideClick)
+      document.addEventListener('mousedown', handleClickOutside);
     } else {
-      document.removeEventListener('mousedown', handleOutsideClick)
+      document.removeEventListener('mousedown', handleClickOutside);
     }
 
     return () => {
-      document.removeEventListener('mousedown', handleOutsideClick)
-    }
-  }, [isOpen, onClose])
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isOpen, onClose]);
+  
+  const filterByIndustry = (item: any) => {
+    return !selectedIndustry || item.target_industry.includes(selectedIndustry);
+  };
 
-  const modalStyle: React.CSSProperties = {
-    position: 'absolute',
-    zIndex: 1,
-    backgroundColor: 'white',
-    padding: '10px',
-    borderRadius: '5px',
-    boxShadow: '0px 4px 20px 0px rgba(0, 0, 0, 0.1)',
-    top: '17%',
-    left: '48%',
-    display: isOpen ? 'block' : 'none', // Use CSS to hide/show modal
-  }
+  const filterByLocation = (item: any) => {
+    return location.length === 0 || location.some((loc: any) => loc.value === item.location);
+  };
+
+  const filterByYears = (item: any) => {
+    return enteredYears === 0 || item.years_of_experience === enteredYears;
+  };
+
+  const { data } = Datafetch('c-level-leader');
   const options = data[1]?.onboardingOption[0]?.onboading_dropdown?.map(
-    (el: any) => ({ value: el.items, label: el.items })
+    (el: any) => ({ value: el.items.replaceAll(',', '').replaceAll(' ', '_'), label: el.items })
   );
-  const locationState = location?.map(
-    (el: any) => ({ value: el.state, label: el.state })
-  );
+  const locationState = location?.map((el: any) => ({ value: el.state, label: el.state }));
+
   return (
-    <div ref={modalRef} className="filter-contect col-md-4" style={modalStyle}>
+    <div ref={modalRef} className="filter-contect col-md-4" style={{ position: 'absolute', zIndex: 1, backgroundColor: 'white', padding: '10px', borderRadius: '5px', boxShadow: '0px 4px 20px 0px rgba(0, 0, 0, 0.1)', top: '17%', left: '48%', display: isOpen ? 'block' : 'none' }}>
       <div className="m-4">
         <label className="fw-semibold fs-20">Industry Sector</label>
         <CustomDropdown
           placeholder="Select Industry"
-          values={selectedIndustry}
-          onChange={(selected: any) => setSelectedIndustry(selected[0].value)}
+          values={selectedIndustry ? [{ value: selectedIndustry, label: selectedIndustry }] : []} // Changed to pass an array
+          onChange={(selected: any) => setSelectedIndustry(selected[0]?.value || null)} // Changed to handle null value
           options={options}
         />
         <label className="fw-semibold fs-20">Location</label>
         <CustomDropdown
           placeholder="Select Location"
           values={location}
-          onChange={(selected: any) => {
-            console.log(selected);
-            const selectedValue = selected;
-            setLocation(selectedValue);
-          }}
+          onChange={(selected: any) => setLocation(selected || [])} // Changed to handle empty array
           options={locationState}
         />
         <label className="fw-semibold fs-20">Total work experience</label>
@@ -134,12 +107,10 @@ const FilterModal: FC<FilterModalProps> = ({ isOpen, onClose, filterData, onFilt
           <label htmlFor="no_of_years" className="form-label">
             Enter number of years
           </label>
-
         </div>
-
       </div>
     </div>
-  )
+  );
 }
 
-export default FilterModal
+export default FilterModal;

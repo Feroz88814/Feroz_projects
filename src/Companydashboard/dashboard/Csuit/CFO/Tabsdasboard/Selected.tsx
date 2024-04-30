@@ -9,7 +9,7 @@ const Selected = (props: any) => {
 
   return (
     <>
-      {props.userData.length === 0 ? (
+      { props.userData && props.userData?.length === 0 ? (
         <p className="d-flex justify-content-center align-items-center fw-semibold fs-32 mt-4 ">
           NO DATA FOUND
         </p>
