@@ -17,7 +17,7 @@ interface TermsModalProps {
   showCloseSearchButton?: boolean
   // eslint-disable-next-line no-unused-vars
   handleRadioChange: (event: React.ChangeEvent<HTMLInputElement>) => void
-  accpet: boolean
+  accpet?: boolean
 }
 
 const TermsModal: React.FC<TermsModalProps> = ({
