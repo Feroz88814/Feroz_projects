@@ -41,7 +41,7 @@ const utmValue = utmMatch ? utmMatch[1] : null;
           const browser = bowser.getParser(window.navigator.userAgent);
           const browserName = browser.getBrowserName();
 
-          fetch('https://actualized-dev-api.irepo.in/user-access-log/create-user-access-log', {
+          fetch(`${process.env.NEXT_PUBLIC_base_url_app}/user-access-log/create-user-access-log`, {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
@@ -79,7 +79,7 @@ const utmValue = utmMatch ? utmMatch[1] : null;
           const browser = bowser.getParser(window.navigator.userAgent);
           const browserName = browser.getBrowserName();
 
-          fetch('https://actualized-dev-api.irepo.in/user-access-log/create-user-access-log', {
+          fetch(`${process.env.NEXT_PUBLIC_base_url_app}/user-access-log/create-user-access-log`, {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
