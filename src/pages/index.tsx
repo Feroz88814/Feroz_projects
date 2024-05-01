@@ -11,7 +11,10 @@ import React from 'react'
 import { CommonContext } from '../Components/Common/GlobalContext'
 
 export default function Home({ data, error }: any) {
-  const videoUrl = './api/proxy-video'
+  const videoUrl = `./api/proxy-video?videoUrl=${encodeURIComponent(
+    'https://actualized-uat-cms.irepo.in/wp-content/uploads/2024/03/bannervideo.mp4',
+  )}`
+
   const { userLoggedIn, userDetails } = React.useContext(CommonContext)
 
   if (error) {
