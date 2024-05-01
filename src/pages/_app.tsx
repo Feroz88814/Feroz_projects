@@ -25,7 +25,12 @@ const MyApp: React.FC<AppProps> = ({ Component, pageProps }) => {
   }, [])
   const router = useRouter();
   React.useEffect(() => {
-    const utmValue = router.query.utm_value;
+  
+    const utmMatch = router.asPath.match(/utm_value=([^&]*)/);
+const utmValue = utmMatch ? utmMatch[1] : null;
+
+    const gt= router.query;
+    console.log(gt, "fffffffffffffffffff")
     console.log("utm_value:", utmValue);
 
     if (utmValue) {
@@ -36,7 +41,7 @@ const MyApp: React.FC<AppProps> = ({ Component, pageProps }) => {
           const browser = bowser.getParser(window.navigator.userAgent);
           const browserName = browser.getBrowserName();
 
-          fetch(`${process.env.NEXT_PUBLIC_base_url_app}/user-access-log/create-user-access-log`, {
+          fetch('https://actualized-dev-api.irepo.in/user-access-log/create-user-access-log', {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
@@ -57,7 +62,7 @@ const MyApp: React.FC<AppProps> = ({ Component, pageProps }) => {
               return response.json();
             })
             .then((data) => {
-              console.log('Success:', data);
+              console.log('Successddddddddddddd:', data);
             })
             .catch((error) => {
               console.error('Error:', error);
@@ -74,7 +79,7 @@ const MyApp: React.FC<AppProps> = ({ Component, pageProps }) => {
           const browser = bowser.getParser(window.navigator.userAgent);
           const browserName = browser.getBrowserName();
 
-          fetch(`${process.env.NEXT_PUBLIC_base_url_app}/user-access-log/create-user-access-log`, {
+          fetch('https://actualized-dev-api.irepo.in/user-access-log/create-user-access-log', {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
@@ -95,7 +100,7 @@ const MyApp: React.FC<AppProps> = ({ Component, pageProps }) => {
               return response.json();
             })
             .then((data) => {
-              console.log('Success:', data);
+              console.log('Successoooooooooooo:', data);
             })
             .catch((error) => {
               console.error('Error:', error);
