@@ -34,7 +34,7 @@ const PeformanceContent = ({ dataset }: any) => {
       : '-'
 
   const getvalueGrowth: any = Object.values(dataset).filter(
-    (value: any) => value?.answer_type === 'tsrGrowth',
+    (value: any) => value?.answer_type === 'epsGrowth',
   )
 
   const valueGrowth =
