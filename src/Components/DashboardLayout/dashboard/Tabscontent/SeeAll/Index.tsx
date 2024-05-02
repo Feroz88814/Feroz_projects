@@ -3,8 +3,13 @@ import Image from 'next/image'
 import info from '../../../../../../public/images/info-circle.svg'
 import styles from './SeeAll.module.scss'
 import dynamic from 'next/dynamic'
-import { currencyConverter } from '../../../../Common/Methods'
 import {
+  currencyConverter,
+  getRolesAverageValues,
+  showToast,
+} from '../../../../Common/Methods'
+import {
+  getEPSGrowthData,
   getGrossMarginValue,
   getMAIndex,
   getPMIndex,
@@ -15,6 +20,15 @@ import {
 import { getLoggedInUser } from '../../../../../pages/api/dashboard'
 const AnimatedGaugeChart = dynamic(
   () => import('../../../../Common/SpeedMeter/AnimatedGaugeChart'),
+  {
+    ssr: false,
+  },
+)
+const BarChart = dynamic(() => import('../../../../Common/BarGraph/BarChart'), {
+  ssr: false,
+})
+const CustomBarChart = dynamic(
+  () => import('../../../../Common/BarGraph/CustomBarChart'),
   {
     ssr: false,
   },
@@ -42,13 +56,16 @@ const SeeAllIndex = ({ dataset }: any) => {
   const emp =
     sizeOfEmp.length > 0 ? currencyConverter(sizeOfEmp[0]?.answer) : '-'
   // const empChart = parseInt(sizeOfEmp?.[0]?.sec_data || 0)
-
   const timeOfRole: any = Object.values(dataset).filter(
     (value: any) =>
       value?.answer_type === 'noofyears' ||
       value?.answer_type === 'cNoofyears' ||
       value?.answer_type === 'cLNoofyears',
   )
+  const roleName: any = Object.values(dataset).find(
+    (value: any) => value?.answer_type === 'cRole',
+  )
+
   const role =
     timeOfRole.length > 0
       ? currencyConverter(timeOfRole[0]?.answer) + 'Yrs'
@@ -73,6 +90,8 @@ const SeeAllIndex = ({ dataset }: any) => {
   const revenueGrow =
     typeof revenueGrowVal === 'object' ? revenueGrowVal[0] : revenueGrowVal
   const [marGrow, setMarGrow] = useState<any>()
+  const [valGrow, setValGrow] = useState()
+
   const gross_growth: any = Object.values(dataset).filter(
     (value: any) => value?.answer_type === 'grossMargin',
   )
@@ -85,8 +104,17 @@ const SeeAllIndex = ({ dataset }: any) => {
           : gross_growth[0]?.answer,
     })
       .then((res: any) => setMarGrow(res.data))
-      .catch((err: any) => console.log(err))
+      .catch((err) => showToast(err.message))
+    getEPSGrowthData({
+      industry,
+      epsGrowthprct: getvalueGrowth[0]?.answer,
+    })
+      .then((res) => setValGrow(res.data))
+      .catch((err) => showToast(err.message))
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
   const [companyType1, setCompanyType1] = useState<any>(false)
 
   const profit_growth = marGrow?.Yours ? Math.round(marGrow?.Yours) + '%' : '-'
@@ -234,7 +262,10 @@ const SeeAllIndex = ({ dataset }: any) => {
         {
           name: 'Time In Role',
           value: role,
-          dataSet: 0,
+          dataSet: {
+            Yours: timeOfRole[0]?.answer,
+            Average: getRolesAverageValues(roleName?.answer),
+          },
           containerId: 'timeRole',
         },
       ],
@@ -251,14 +282,16 @@ const SeeAllIndex = ({ dataset }: any) => {
         {
           name: 'Profit',
           value: profit_growth,
-          dataSet: marGrow?.Yours < 1 ? 0 : marGrow?.Yours,
+          dataSet: marGrow,
           containerId: 'profitGrowth',
+          bar_chart: true,
         },
         {
           name: 'Value Growth',
           value: valueGrowth,
-          dataSet: 0,
+          dataSet: valGrow,
           containerId: 'valueRevenue',
+          bar_chart: true,
         },
       ],
     },
@@ -298,7 +331,7 @@ const SeeAllIndex = ({ dataset }: any) => {
                 </div>
               </div>
               <div className={`${styles.seeAllCardBody}`}>
-                {categoryData.metrics.map((metric, metricIndex) =>
+                {categoryData.metrics.map((metric: any, metricIndex) =>
                   companyType1 && metric.name === 'Value Growth' ? (
                     <div key={metricIndex}> </div>
                   ) : (
@@ -327,29 +360,44 @@ const SeeAllIndex = ({ dataset }: any) => {
                           'act-panelcard-highlight'
                         } `}
                       >
-                        <AnimatedGaugeChart
-                          errorLabel={true}
-                          dataSet={
-                            (metric.name === 'MA Index' ||
-                              metric.name === 'PV Index') &&
-                            metric.dataSet === 0
-                              ? 0.5
-                              : metric.dataSet
-                          }
-                          containerId={metric.containerId}
-                          min={
-                            metric.name === 'MA Index' ||
-                            metric.name === 'PV Index'
-                              ? 0.5
-                              : 0
-                          }
-                          max={
-                            metric.name === 'MA Index' ||
-                            metric.name === 'PV Index'
-                              ? 1.5
-                              : 100
-                          }
-                        />
+                        {metric.containerId === 'timeRole' ? (
+                          <CustomBarChart
+                            containerId={metric.containerId}
+                            value={metric.dataSet}
+                            units='yrs'
+                            max={30}
+                          />
+                        ) : metric?.bar_chart ? (
+                          <BarChart
+                            errorLabel={true}
+                            value={metric.dataSet}
+                            containerId={metric.containerId}
+                          />
+                        ) : (
+                          <AnimatedGaugeChart
+                            errorLabel={true}
+                            dataSet={
+                              (metric.name === 'MA Index' ||
+                                metric.name === 'PV Index') &&
+                              metric.dataSet === 0
+                                ? 0.5
+                                : metric.dataSet
+                            }
+                            containerId={metric.containerId}
+                            min={
+                              metric.name === 'MA Index' ||
+                              metric.name === 'PV Index'
+                                ? 0.5
+                                : 0
+                            }
+                            max={
+                              metric.name === 'MA Index' ||
+                              metric.name === 'PV Index'
+                                ? 1.5
+                                : 100
+                            }
+                          />
+                        )}
                       </div>
                     </div>
                   ),

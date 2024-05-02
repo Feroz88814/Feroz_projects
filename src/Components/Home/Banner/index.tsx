@@ -8,6 +8,7 @@ import Col from 'react-bootstrap/Col'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useRouter } from 'next/router'
+import Poster from '../../../../public/images/Banners/homebanner.webp'
 
 interface BannerProps {
   videoUrl?: string
@@ -113,8 +114,9 @@ const Banner: React.FC<BannerProps> = ({
           autoPlay
           preload="auto"
           crossOrigin="anonymous"
-          playsInline
+          // playsInline
           tabIndex={0}
+          poster={Poster.src}
         >
           <source src={videoUrl} type="video/mp4" />
         </video>

@@ -79,10 +79,7 @@ const PeformanceContent = ({ dataset }: any) => {
       .catch((err) => showToast(err.message))
     getEPSGrowthData({
       industry,
-      epsGrowthprct:
-        typeof gross_growth[0]?.answer === 'object'
-          ? gross_growth[0]?.answer[0]
-          : gross_growth[0]?.answer,
+      epsGrowthprct: getvalueGrowth[0]?.answer,
     })
       .then((res) => setValGrow(res.data))
       .catch((err) => showToast(err.message))
@@ -109,7 +106,7 @@ const PeformanceContent = ({ dataset }: any) => {
     },
     {
       title: 'Value Growth',
-      description: `Your company's TSR growth, compared to peers in the industry group.`,
+      description: `Your company's EPS growth, compared to peers in the industry group.`,
       number: `${valueGrowth}`,
       content: <Content3 chartData={valGrow} />,
     },

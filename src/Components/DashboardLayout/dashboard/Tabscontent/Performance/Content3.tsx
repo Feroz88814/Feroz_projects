@@ -45,7 +45,7 @@ const Content1 = ({ chartData }: any) => {
           <div
             className={`${styles['act-tchart-maincontent']} mx-auto py-md-4`}
           >
-            <HeadingComponent title="TSR Growth Rate" chartTitle={true} />
+            <HeadingComponent title="EPS Growth Rate" chartTitle={true} />
             <div className={styles['act-barchart-wrap']}>
               <BarChart
                 value={barChart}
