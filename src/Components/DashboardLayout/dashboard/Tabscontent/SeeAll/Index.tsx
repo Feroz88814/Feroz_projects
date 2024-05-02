@@ -121,7 +121,7 @@ const SeeAllIndex = ({ dataset }: any) => {
 
   // const profitGrowthChart = parseInt(companyPerformance?.[0]?.sec_data?.Yours)
   const getvalueGrowth: any = Object.values(dataset).filter(
-    (value: any) => value?.answer_type === 'tsrGrowth',
+    (value: any) => value?.answer_type === 'epsGrowth',
   )
   const valueGrowth =
     getvalueGrowth.length > 0 ? getvalueGrowth[0]?.answer + '%' : ''
