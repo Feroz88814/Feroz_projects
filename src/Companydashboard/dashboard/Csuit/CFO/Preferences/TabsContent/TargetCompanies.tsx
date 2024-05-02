@@ -49,7 +49,7 @@ function TargetCompanies({ userData, data }: any) {
     <div>
       <Formik initialValues={initialValues} onSubmit={handleSubmit}>
         <Form className={`${styles.btn_btm_align}`}>
-          <div className={`${styles.targetCompanies}`}>
+          <div className={`${styles.targetCompanies} border-0`}>
             <div className="m-3 mt-4">
               <h4 className="fs-20 fw-semibold">Target Industry Sector</h4>
 
@@ -64,7 +64,10 @@ function TargetCompanies({ userData, data }: any) {
               Target Companies: Annual Revenue Range
             </h4>
             <div className="row mx-2">
-              <div className="form-floating col-md-6">
+              <div className={`${styles.fixed_label} form-floating col-md-6`}>
+                <label htmlFor="ticket_symbol" className="form-label" >
+                  Min (in millions of dollars)
+                </label>
                 <Field
                   type="ticket_symbol"
                   className="form-control"
@@ -73,9 +76,7 @@ function TargetCompanies({ userData, data }: any) {
                   autoComplete="off"
                   placeholder=" "
                 />
-                <label htmlFor="ticket_symbol" className="form-label">
-                  Min (in millions of dollars)
-                </label>
+                <span>$</span>
                 <ErrorMessage
                   className="error"
                   name="ticket_symbol"
@@ -83,7 +84,10 @@ function TargetCompanies({ userData, data }: any) {
                 />
               </div>
 
-              <div className="form-floating col-md-6 mt-3 mt-md-0">
+              <div  className={`${styles.fixed_label} form-floating col-md-6 mt-3 mt-md-0`}>
+                <label htmlFor="company_name" className="form-label">
+                  Max (in millions of dollars)
+                </label>
                 <Field
                   type="company_name"
                   className="form-control"
@@ -92,9 +96,7 @@ function TargetCompanies({ userData, data }: any) {
                   autoComplete="off"
                   placeholder=" "
                 />
-                <label htmlFor="company_name" className="form-label">
-                  Max (in millions of dollars)
-                </label>
+                <span>$</span>
                 <ErrorMessage
                   className="error"
                   name="company_name"
