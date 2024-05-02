@@ -6,10 +6,11 @@ import Content1 from '../Tabscontent/Performance/Content1'
 import Content2 from '../Tabscontent/Performance/Content2'
 import Content3 from '../Tabscontent/Performance/Content3'
 import {
+  getEPSGrowthData,
   getGrossMarginValue,
   getRevenueGrowthData,
 } from '../../../../pages/api/onboardingSec'
-import { useWindowSize } from '../../../Common/Methods'
+import { showToast, useWindowSize } from '../../../Common/Methods'
 import { getLoggedInUser } from '../../../../pages/api/dashboard'
 
 const PeformanceContent = ({ dataset }: any) => {
@@ -51,6 +52,7 @@ const PeformanceContent = ({ dataset }: any) => {
     typeof industryValue === 'object' ? industryValue[0] : industryValue
   const [revGrow, setRevGrow] = useState()
   const [marGrow, setMarGrow] = useState<any>()
+  const [valGrow, setValGrow] = useState()
 
   useEffect(() => {
     getRevenueGrowthData({
@@ -61,8 +63,10 @@ const PeformanceContent = ({ dataset }: any) => {
           : revenue_growth[0]?.answer,
     })
       .then((res: any) => setRevGrow(res.data))
-      .catch((err: any) => console.log(err))
+      .catch((err) => showToast(err.message))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dataset])
+
   useEffect(() => {
     getGrossMarginValue({
       industry: industry,
@@ -72,7 +76,17 @@ const PeformanceContent = ({ dataset }: any) => {
           : gross_growth[0]?.answer,
     })
       .then((res: any) => setMarGrow(res.data))
-      .catch((err: any) => console.log(err))
+      .catch((err) => showToast(err.message))
+    getEPSGrowthData({
+      industry,
+      epsGrowthprct:
+        typeof gross_growth[0]?.answer === 'object'
+          ? gross_growth[0]?.answer[0]
+          : gross_growth[0]?.answer,
+    })
+      .then((res) => setValGrow(res.data))
+      .catch((err) => showToast(err.message))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const gross_growth: any = Object.values(dataset).filter(
@@ -97,7 +111,7 @@ const PeformanceContent = ({ dataset }: any) => {
       title: 'Value Growth',
       description: `Your company's TSR growth, compared to peers in the industry group.`,
       number: `${valueGrowth}`,
-      content: <Content3 chartData={getvalueGrowth} />,
+      content: <Content3 chartData={valGrow} />,
     },
   ]
   const [companyType, setCompanyType] = useState<any>(false)

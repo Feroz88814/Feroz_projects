@@ -3,10 +3,10 @@ import dynamic from 'next/dynamic'
 import HeadingComponent from '../../../Common/Title'
 import CustomTabs from '../../../Common/customTabs'
 import styles from '../../Tabsdasboard/tabsdashboard.module.scss'
-const AnimatedGaugeChart = dynamic(
-  () => import('../../../../Common/SpeedMeter/AnimatedGaugeChart'),
-  { ssr: false },
-)
+// const AnimatedGaugeChart = dynamic(
+//   () => import('../../../../Common/SpeedMeter/AnimatedGaugeChart'),
+//   { ssr: false },
+// )
 const BarChart = dynamic(() => import('../../../../Common/BarGraph/BarChart'), {
   ssr: false,
 })
@@ -19,9 +19,9 @@ const Content2 = ({ chartData }: any) => {
   const handleTabSelect = (index: number) => {
     setActiveTab(index)
   }
-  const gaugeChart = parseInt(chartData?.Yours < 1 ? 0 : chartData?.Yours || 0)
+  // const gaugeChart = parseInt(chartData?.Yours < 1 ? 0 : chartData?.Yours || 0)
   const barChart = chartData
-  console.log('anill', barChart)
+
   return (
     <div>
       <div className={`${styles['act-flex-inline']} mb-md-4`}>
@@ -37,7 +37,14 @@ const Content2 = ({ chartData }: any) => {
         {activeTab === 0 && (
           <>
             <HeadingComponent title="Profit" chartTitle={true} />
-            <AnimatedGaugeChart dataSet={gaugeChart} containerId="playguage2" />
+            <div className={styles['act-barchart-wrap']}>
+              <BarChart
+                // min={0}
+                max={100}
+                value={chartData}
+                containerId="playguage2"
+              />
+            </div>
           </>
         )}
         {activeTab === 1 && (
@@ -48,7 +55,7 @@ const Content2 = ({ chartData }: any) => {
             <div className={styles['act-barchart-wrap']}>
               <BarChart
                 value={barChart}
-                min={0}
+                // min={0}
                 max={100}
                 containerId="playbar2"
               />

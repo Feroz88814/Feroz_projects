@@ -3,10 +3,10 @@ import dynamic from 'next/dynamic'
 import HeadingComponent from '../../../Common/Title'
 import CustomTabs from '../../../Common/customTabs'
 import styles from '../../Tabsdasboard/tabsdashboard.module.scss'
-const AnimatedGaugeChart = dynamic(
-  () => import('../../../../Common/SpeedMeter/AnimatedGaugeChart'),
-  { ssr: false },
-)
+// const AnimatedGaugeChart = dynamic(
+//   () => import('../../../../Common/SpeedMeter/AnimatedGaugeChart'),
+//   { ssr: false },
+// )
 const BarChart = dynamic(() => import('../../../../Common/BarGraph/BarChart'), {
   ssr: false,
 })
@@ -19,7 +19,7 @@ const Content1 = ({ chartData }: any) => {
   const handleTabSelect = (index: number) => {
     setActiveTab(index)
   }
-  const gaugeChart = parseInt(chartData?.Yours < 1 ? 0 : chartData?.Yours || 0)
+  // const gaugeChart = parseInt(chartData?.Yours < 1 ? 0 : chartData?.Yours || 0)
   const barChart = chartData
   return (
     <div>
@@ -36,7 +36,9 @@ const Content1 = ({ chartData }: any) => {
         {activeTab === 0 && (
           <>
             <HeadingComponent title="Value Growth" chartTitle={true} />
-            <AnimatedGaugeChart dataSet={gaugeChart} containerId="perfoguage" />
+            <div className={styles['act-barchart-wrap']}>
+              <BarChart value={barChart} containerId="perfoguage" />
+            </div>
           </>
         )}
         {activeTab === 1 && (
@@ -47,8 +49,8 @@ const Content1 = ({ chartData }: any) => {
             <div className={styles['act-barchart-wrap']}>
               <BarChart
                 value={barChart}
-                min={0}
-                max={50}
+                // min={0}
+                // max={50}
                 containerId="playbar3"
               />
             </div>

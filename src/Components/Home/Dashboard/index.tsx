@@ -5,7 +5,6 @@ import styles from './HomeDashboard.module.scss'
 import { Tabs, Tab, Row, Col, Container } from 'react-bootstrap'
 import Link from 'next/link'
 import { CommonContext } from '../../Common/GlobalContext'
-
 gsap.registerPlugin(ScrollTrigger)
 
 const ActualizedDashboard = (props: any) => {
@@ -82,7 +81,10 @@ const ActualizedDashboard = (props: any) => {
                     playsInline
                     tabIndex={0}
                   >
-                    <source src={videoUrl} type="video/mp4" />
+                    <source
+                      src={videoUrl(tabs.executives.image.url)}
+                      type="video/mp4"
+                    />
                   </video>
                 </div>
               </Col>
@@ -136,20 +138,18 @@ const ActualizedDashboard = (props: any) => {
                     playsInline
                     tabIndex={0}
                   >
-                    <source src={videoUrl} type="video/mp4" />
+                    <source
+                      src={videoUrl(tabs.companies.image.url)}
+                      type="video/mp4"
+                    />
                   </video>
                 </div>
               </Col>
-              <Col
-                md={5}
-                className={`${styles.companies} px-md-0`}
-              >
+              <Col md={5} className={`${styles.companies} px-md-0`}>
                 <div
                   dangerouslySetInnerHTML={{ __html: tabs.companies.content }}
                 />
-                <div
-                  className={`${styles['act-btn_group']} mt-3 mt-md-4`}
-                >
+                <div className={`${styles['act-btn_group']} mt-3 mt-md-4`}>
                   {!userDetails?.company_id && (
                     <Link
                       href={

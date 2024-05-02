@@ -11,9 +11,6 @@ import React from 'react'
 import { CommonContext } from '../Components/Common/GlobalContext'
 
 export default function Home({ data, error }: any) {
-  const videoUrl = `./api/proxy-video?videoUrl=${encodeURIComponent(
-    'https://actualized-uat-cms.irepo.in/wp-content/uploads/2024/03/bannervideo.mp4',
-  )}`
 
   const { userLoggedIn, userDetails } = React.useContext(CommonContext)
 
@@ -39,7 +36,9 @@ export default function Home({ data, error }: any) {
         <link rel="icon" href="/favicon.ico" />
       </Head>
       <Banner
-        videoUrl={videoUrl}
+        videoUrl={`./api/proxy-video?videoUrl=${encodeURIComponent(
+          data?.banner?.image?.url,
+        )}`}
         Bannervideo={true}
         bannerText={data?.banner?.heading}
         bannerDescription={data?.banner?.subHeading}
@@ -62,7 +61,9 @@ export default function Home({ data, error }: any) {
         heading={data.dashboard.heading}
         subText={data.dashboard.image}
         tabs={data.dashboard.tabs}
-        videoUrl="video/dashboard/Executive.mp4"
+        videoUrl={(url: any) =>
+          `./api/proxy-video?videoUrl=${encodeURIComponent(url)}`
+        }
       />
       <YourData heading={data.hero.title} subText={data.hero.subText} />
       <SuiteLeaders
