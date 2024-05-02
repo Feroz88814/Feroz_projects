@@ -85,7 +85,7 @@ const utmValue = utmMatch ? utmMatch[1] : null;
               'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-              utm_source: 'Referal Link',
+              utm_source: null,
               utm_value: null,
               ip_address: ipAddress,
               browser: browserName,
