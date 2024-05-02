@@ -23,6 +23,7 @@ const TopAcheivements = ({
       ? getrole?.[0]?.answer
       : getrole?.[0]?.answer?.[0]
     : 'Chief Executive Officer (CEO)'
+  console.log(mystring, 'mystring')
   const selectedAchievements = data?.onboardingOption
     .find((option: any) => option.acf_fc_layout === 'multilevel_dropdown')
     ?.multilevel_dropdown?.find((obj: any) => obj.main_option === mystring)

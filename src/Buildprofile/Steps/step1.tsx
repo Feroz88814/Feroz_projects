@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import {
+  findRange,
   numberTodollars,
   useRemoveBodyBorder,
 } from '../../Components/Common/Methods'
@@ -30,26 +31,18 @@ const Step1 = ({ data, handleSelectedvalues, alldata }: any) => {
     }
   })
   const defaultValue = alldata?.annual_revenue as number
-  const defaultUnit = defaultValue > 1000000000 ? 'Bn' : 'Mn'
-  const silderDefault: any =
-    defaultUnit === 'Bn' ? defaultValue / 1000000000 : defaultValue / 1000000
-  const sliderValuedefault = isNaN(silderDefault)
-    ? rcsliderOptions?.[0]?.min
-    : silderDefault
-  const defaultOptions = rcsliderOptions.filter(
-    (va: any) => va.unit_for_min === defaultUnit,
-  )
+  const defaultOption = findRange(defaultValue, rcsliderOptions)
   const [selectedOption, setSelectedOption] = useState(
-    defaultOptions[0].label || rcsliderOptions[0].label,
+    defaultOption?.label || rcsliderOptions?.[0].label,
   )
 
   const [selectedRange, setSelectedRange] = useState(
-    defaultOptions[0] || rcsliderOptions[0],
+    defaultOption || rcsliderOptions[0],
   )
-  const [sliderValue, setSliderValue] = useState<any>(sliderValuedefault)
-  const [activeUnit, setActiveUnit] = useState<any>(
-    defaultOptions[0].unit_for_min || rcsliderOptions[0].unit_for_min,
+  const [sliderValue, setSliderValue] = useState<any>(
+    defaultValue || rcsliderOptions[0].min,
   )
+
   const handleSliderChange = (value: any) => {
     setSliderValue(value)
   }
@@ -58,12 +51,10 @@ const Step1 = ({ data, handleSelectedvalues, alldata }: any) => {
     setSelectedOption(option.label)
     setSelectedRange(option)
     setSliderValue(option.min as number)
-    setActiveUnit(option.unit_for_min)
+    //setActiveUnit(option.unit_for_min)
   }
   useEffect(() => {
-    const convertValue =
-      sliderValue + (activeUnit === 'Mn' ? '000000' : '000000000')
-    handleSelectedvalues({ annual_revenue: convertValue })
+    handleSelectedvalues({ annual_revenue: sliderValue })
   }, [sliderValue])
 
   useRemoveBodyBorder()

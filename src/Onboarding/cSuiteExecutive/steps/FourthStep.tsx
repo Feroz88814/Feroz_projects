@@ -62,7 +62,7 @@ const FourthStep = ({ data, handleChangeQut, alldata }: any) => {
       industry_grp: getSelectCompany?.answer,
       no_of_emp: Number(convertValue),
     }
-
+    setSliderData('')
     getNoofEmployee(reqBody)
       .then((res: any) => {
         const value = res?.data || 0

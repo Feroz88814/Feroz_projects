@@ -128,7 +128,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
           res.data.answersdata &&
           res.data.answersdata.length > 0
         ) {
-          // localStorage.setItem('80%data', JSON.stringify(res.data.answersdata))
+          //localStorage.setItem('80%data', JSON.stringify(res.data.answersdata))
           const newData: { [key: string]: any } = {}
           res.data.answersdata.forEach((answer: any) => {
             newData[answer.question_id] = {
@@ -151,7 +151,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
         }
       })
       .catch((err) => console.error('Error fetching dashboard data:', err))
-  }, [])
+  }, [router.query.info])
 
   const [percentShare, setPercentShare] = useState<any>(null)
   const handleNextStep = () => {
@@ -523,7 +523,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
               ) : (
                 <ScreenWithBarGraph
                   data={data[data?.length - 1]}
-                  chartHeading="EBITDA in your industry group"
+                  chartHeading="Operating Margin in your Industry Group"
                   setIsVideoSmall={setIsVideoSmall}
                   handleChangeQut={handleChangeQut}
                   answerType="ebitda"

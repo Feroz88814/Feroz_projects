@@ -24,7 +24,7 @@ const CStep1 = (props: any) => {
     if (defaultValues?.length) {
       setManager(defaultValues)
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [setIsVideoSmall])
 
   React.useEffect(() => {
@@ -36,7 +36,7 @@ const CStep1 = (props: any) => {
       sec_data: '',
     }
     handleChangeQut(qutParam)
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [manager])
 
   return (
@@ -44,9 +44,14 @@ const CStep1 = (props: any) => {
       <StepComponent heading={data?.title} />
       <div className="mt-md-4">
         <CustomDropdown
-          placeholder="My Manger is"
+          placeholder="My Manager is"
           values={manager}
-          onChange={(selected: any) => setManager(selected)}
+          onChange={(selected: any) => {
+            const matches = selected[0].value.match(/\((.*?)\)/)
+            const role = matches ? matches[1] : null
+            localStorage.setItem('user', role)
+            setManager(selected)
+          }}
           options={options}
         />
       </div>

@@ -21,6 +21,8 @@ const UserProfile = () => {
       showToast('Some things went wrong')
     }
   }
+  const UserRole: any =
+    typeof window !== 'undefined' ? localStorage.getItem('user') : ''
 
   const [user, setUser] = useState<any>(null)
 
@@ -28,7 +30,6 @@ const UserProfile = () => {
     if (typeof window !== 'undefined') {
       const token = localStorage.getItem('actu_token')
       const userDetails: any = localStorage.getItem('userDetails')
-      const UserRole: any = localStorage.getItem('user')
       setUserLoggedIn(!!token && !!userDetails)
       if (userDetails === 'undefined') {
         localStorage.removeItem('userDetails')
@@ -41,7 +42,7 @@ const UserProfile = () => {
         })
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [router])
+  }, [router, UserRole])
 
   return (
     <div className={styles.mContainer}>

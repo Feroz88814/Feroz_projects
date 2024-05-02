@@ -171,7 +171,7 @@ export const numberTodollars = (number: any) => {
 }
 
 export const findRange = (number: any, options: any) => {
-  for (let i = 0; i < options.length; i++) {
+  for (let i = 0; i < options?.length; i++) {
     const range = options[i]
     const minValue = range.min
     const maxValue = range.max || Infinity // If max is not specified, set it to Infinity

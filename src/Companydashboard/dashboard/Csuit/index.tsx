@@ -326,7 +326,8 @@ const Executive = () => {
                       {totlaCounts}
                     </h5>
                     <h6 className="d-flex text-primary justify-content-end px-3">
-                      {undeclared && `Undeclared : ${undeclared?.undeclared}`}
+                      {undeclared &&
+                        `Undeclared Location : ${undeclared?.undeclared}`}
                     </h6>
                   </>
                 )}

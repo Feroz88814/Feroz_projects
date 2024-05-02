@@ -163,7 +163,7 @@ const CompanyInfo = ({ companydata, data, postdata }: any) => {
   const onSubmit = (values: any) => {
     const reqBody = {
       ...values,
-      location: location,
+      location: location?.[0]?.value,
       industry_group: industry?.[0]?.value,
       company_logo: image,
       annual_revenue: sliderValue,
@@ -174,6 +174,7 @@ const CompanyInfo = ({ companydata, data, postdata }: any) => {
       employee_reporting_ceo: sliderValue3,
       revenue_growth: sliderValue4,
     }
+
     updateMycompany(reqBody).then((res: any) => {
       if (res?.data.success) {
         getUserdetails()
@@ -252,9 +253,7 @@ const CompanyInfo = ({ companydata, data, postdata }: any) => {
                         placeholder="Location"
                         className={`${styles.dropdownstyle}`}
                         values={location}
-                        onChange={(selected: any) =>
-                          setLocation(selected[0]?.value)
-                        }
+                        onChange={(selected: any) => setLocation(selected)}
                         options={
                           locationData &&
                           locationData.map((location: any) => ({

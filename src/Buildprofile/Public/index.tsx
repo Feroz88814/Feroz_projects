@@ -185,7 +185,7 @@ const PublicPage = () => {
           />
         )}
         {currentStep === 7 && <AllSet />}
-        {currentStep === 8 && (
+        {currentStep === 8 && postdata && (
           <Step1
             data={postdata[6]}
             handleSelectedvalues={handleSelectedvalues}
