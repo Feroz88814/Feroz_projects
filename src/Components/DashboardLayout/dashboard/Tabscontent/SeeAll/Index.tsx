@@ -368,7 +368,8 @@ const SeeAllIndex = ({ dataset }: any) => {
                             containerId={metric.containerId}
                             value={metric.dataSet}
                             units="Yrs"
-                            max={30}
+                            max={20}
+                            min={0}
                           />
                         ) : metric?.bar_chart ? (
                           <BarChart
@@ -376,6 +377,8 @@ const SeeAllIndex = ({ dataset }: any) => {
                             value={metric.dataSet}
                             containerId={metric.containerId}
                             units="%"
+                            max={100}
+                            min={-20}
                           />
                         ) : (
                           <AnimatedGaugeChart

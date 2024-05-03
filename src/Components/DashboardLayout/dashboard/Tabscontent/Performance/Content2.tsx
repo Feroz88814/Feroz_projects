@@ -39,7 +39,7 @@ const Content2 = ({ chartData }: any) => {
             <HeadingComponent title="Profit" chartTitle={true} />
             <div className={styles['act-barchart-wrap']}>
               <BarChart
-                // min={0}
+                min={0}
                 max={100}
                 value={chartData}
                 containerId="playguage2"
@@ -56,7 +56,7 @@ const Content2 = ({ chartData }: any) => {
             <div className={styles['act-barchart-wrap']}>
               <BarChart
                 value={barChart}
-                // min={0}
+                min={0}
                 max={100}
                 containerId="playbar2"
                  units='%'
