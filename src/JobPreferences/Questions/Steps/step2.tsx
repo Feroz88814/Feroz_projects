@@ -1,7 +1,8 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import style from '../../jobpreference.module.scss';
 import { Col, Row } from 'react-bootstrap';
 import JobRolesCard from '../JobRolesCard';
-import { searchCompanyData } from '../../../pages/api/companiesLite';
+import { createSearchCompanyData, searchCompanyData } from '../../../pages/api/companiesLite';
 import styles from '../../../JobPreferences/jobpreference.module.scss';
 
 interface Step2Props {
@@ -16,17 +17,20 @@ interface Step2Props {
   onSelectChange: any;
 }
 
-const Step2: React.FC<Step2Props> = ({ data, onSelectChange, step2Selection }) => {
+const Step2: React.FC<Step2Props> = ({
+  data,
+  onSelectChange,
+  step2Selection,
+}) => {
   const [jobRoles, setJobRoles] = useState<any[]>([]);
-  const [searchText, setSearchText] = useState('');
-  const [optionsData, setOptionsData] = useState<any[]>([]);
-
-  // Update local state with selected job roles from props
+  const [optionsData, setOptionsData] = useState<any[]>();
+  const [searchText, setSearchText] = useState<string>('');
+  const [loading, setLoading] = useState(false);
+  const [timeoutId, setTimeoutId] = useState<NodeJS.Timeout | null>(null);
   useEffect(() => {
-    setJobRoles(step2Selection);
+    setJobRoles(step2Selection); // Update local state with selected job roles from props
   }, [step2Selection]);
 
-  // Memoize options array
   const options = useMemo(
     () =>
       data.onboardingOption[0].onboading_dropdown.map((option) => ({
@@ -38,82 +42,96 @@ const Step2: React.FC<Step2Props> = ({ data, onSelectChange, step2Selection }) =
 
   const handleInputChange = (searchText: string) => {
     setSearchText(searchText);
-    if (searchText.trim() !== '') {
+    if (timeoutId) {
+      clearTimeout(timeoutId);
+    }
+    const timeout = setTimeout(() => {
+      setLoading(true);
       const reqBody = {
         searchtext: searchText,
       };
       searchCompanyData(reqBody).then((res: any) => {
         if (res?.data.success) {
-          setOptionsData(res.data.data);
+          setLoading(false);
+          setOptionsData(res.data.data.results);
         } else {
           console.log('Failed to fetch company data');
         }
       });
-    } else {
-      setOptionsData([]);
-    }
-  };
-
-  const handleSelectChange = (selectedValues: any[]) => {
-    onSelectChange(selectedValues);
-    setJobRoles(selectedValues);
+    }, 500);
+    setTimeoutId(timeout);
   };
 
   const handleCheckboxToggle = (option: any) => {
+    const optionObject = { label: option.label, value: option.label };
     const isSelected = jobRoles.some((item) => item.value === option.value);
     const updatedOptions = isSelected
       ? jobRoles.filter((item) => item.value !== option.value)
-      : [...jobRoles, option];
+      : [...jobRoles, optionObject];
     setJobRoles(updatedOptions);
     onSelectChange(updatedOptions);
   };
 
-  const handleAddNewOption = () => {
-    if (searchText.trim() !== '' && !jobRoles.find((option) => option.value === searchText)) {
-      const newOption = { label: searchText, value: searchText };
-      setJobRoles([...jobRoles, newOption]);
-      onSelectChange([...jobRoles, newOption]);
+  const addNewOption = (newOption: string) => {
+    if (newOption && !options.find((opt) => opt.label === newOption)) {
+      const newOptionObject = { label: newOption, value: newOption };
+      const updatedOptions = [...options, newOptionObject];
+      setJobRoles(updatedOptions);
+      onSelectChange(updatedOptions);
+
+
+      const reqBody = {
+        name: newOption,
+      };
+      createSearchCompanyData(reqBody).then((res: any) => {
+        if (res?.data.success) {
+          console.log("", res.data.success)
+        } else {
+          console.log('Failed to fetch company data');
+        }
+      });
     }
-    setSearchText('');
   };
-console.log(handleSelectChange)
+
   return (
     <Row className="justify-content-between">
       <Col md={7}>
-        <div className={styles.frm_sp}>
+        <div className={style.frm_sp}>
           <div>
             <h2>{data.title || 'Loading..'}</h2>
             <input
               type="text"
               id="filter"
               value={searchText}
+              min={3}
               placeholder="Search for..."
               onChange={(e) => handleInputChange(e.target.value)}
               className={`${styles['input-mui']}`}
             />
-            {optionsData.length > 0 && (
-              <div className={`${styles['options-mui']}`}>
-                {optionsData.map((element: any, index: number) => (
-                  <div key={index}>
+
+            {loading ? "Loading..." : (
+              <div className={`${styles['options-mui']}`} style={{ padding: loading ? '5px' : '0px' }}>
+                {optionsData?.map((item: any, index: number) => (
+                  <div key={index} style={{ padding: "10px 0" }}>
                     <input
                       className={`${styles['checkbox-mui']}`}
                       type="checkbox"
                       id={`option-${index}`}
-                      value={element.name}
-                      checked={jobRoles.some((item) => item.value === element.name)}
-                      onChange={() => handleCheckboxToggle({ label: element.symbol, value: element.name })}
+                      value={item.name}
+                      checked={jobRoles.find((role) => role.label === item.symbol)}
+                      onChange={() => handleCheckboxToggle({ label: item.symbol, value: item.name })}
                     />
-                    <label htmlFor={`option-${index}`}>{element.name} ({element.symbol})</label>
+                    <label htmlFor={`option-${index}`}>
+                      {item.name} ({item.symbol})
+                    </label>
                   </div>
                 ))}
               </div>
             )}
-            {searchText.trim() !== '' && !optionsData.some((item) => item.name === searchText) && (
-              <button className="btn btn-primary" onClick={handleAddNewOption}>
-                Add
-              </button>
-            )}
           </div>
+          {searchText.trim() && (
+            <button onClick={() => addNewOption(searchText)} className={`${styles.act_stepNext} act-btn act-btn-primary fs-16 mt-0`}>Add</button>
+          )}
         </div>
       </Col>
       <Col md={5}>

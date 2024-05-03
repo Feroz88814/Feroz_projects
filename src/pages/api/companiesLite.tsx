@@ -191,6 +191,18 @@ export const searchCompanyData = async (params: any) => {
     return err.response
   }
 }
+export const createSearchCompanyData = async (params: any) => {
+  try {
+    const response = await api.post(
+      base_url_app + '/mst-companies/create',
+      params,
+      getAuthToken(),
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
 export const searchCompanyLocationData = async () => {
   try {
     const response = await api.post(
