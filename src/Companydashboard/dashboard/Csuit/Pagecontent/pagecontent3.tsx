@@ -15,7 +15,7 @@ const intialValues = {
 }
 
 const PageContent2 = (props: any) => {
-  const { data2, handleChange, selected } = props
+  const { data2, handleChange, selected, formSelect } = props
 
   const options = data2?.onboardingOption[0]?.onboading_dropdown?.map(
     (el: any) => ({ value: el.items, label: el.items }),
@@ -63,7 +63,8 @@ const PageContent2 = (props: any) => {
     }
     setFormData({ ...formData, [type]: filteredValue })
   }
-
+  const role = formSelect['1'][0].value
+  const roleABBR = role.substring(role.length - 4, role.length - 1)
   useEffect(() => {
     console.log(
       Object.values(formData).every((x: any) => x != '' || x.length != 0),
@@ -80,7 +81,7 @@ const PageContent2 = (props: any) => {
         // validationSchema={() => {
         //   // Default empty schema if none of the conditions match
         // }}
-        onSubmit={(values, { }) => {
+        onSubmit={(values, {}) => {
           // Add your form submission logic here
           console.log(values)
 
@@ -90,7 +91,7 @@ const PageContent2 = (props: any) => {
         <Form>
           <div className={`${styles['custom-dropdown']} m-4`}>
             <h5 className="fs-20 fw-semibold mt-5">
-              Your CFO is expected to focus most on
+              Your {roleABBR} is expected to focus most on
               <br /> the following areas
             </h5>
 
@@ -99,11 +100,11 @@ const PageContent2 = (props: any) => {
               setSelectedvalues={(v: never[]) => handleInput('select', v)}
               selectedvalues={formData['select']}
             />
-            
-            <div className="work-exp-slider-1">
-              <h5 className="fs-20 fw-semibold mt-4">
-                Work Experience Information
-              </h5>
+
+            <h5 className="fs-20 fw-semibold mt-4">
+              Work Experience Information
+            </h5>
+            {/* <div className="work-exp-slider-1">
               <p
                 className={`${styles['slide-range-1']} m-2  mt-4 fs-16 fw-medium`}
               >
@@ -129,12 +130,12 @@ const PageContent2 = (props: any) => {
                   Slide to change value
                 </p>
               </div>
-            </div>
+            </div> */}
             <div className="work-exp-slider-2">
               <p
                 className={`${styles['slide-range-1']} m-2  mt-4 fs-16 fw-medium`}
               >
-                2.Minimum years of work experience as a CFO
+                Minimum years of work experience as a {roleABBR}
               </p>
               <div className=" act-bgtransparent my-5 me-xl-8 pe-xl-8">
                 <RangeSlider
@@ -163,7 +164,7 @@ const PageContent2 = (props: any) => {
                 </p>
               </div>
             </div>
-            <div className="work-exp-slider-3">
+            {/* <div className="work-exp-slider-3">
               <p
                 className={`${styles['slide-range-1']} m-2 mt-4 fs-16 fw-medium`}
               >
@@ -196,12 +197,12 @@ const PageContent2 = (props: any) => {
                   Slide to change value
                 </p>
               </div>
-            </div>
+            </div> */}
             <div className="work-exp-slider-4">
               <p
                 className={`${styles['slide-range-1']} m-2  mt-4 fs-16 fw-medium`}
               >
-                4.Total Compensation Range
+                Total Compensation Range
               </p>
               <div className="row">
                 <Col xl={6}>

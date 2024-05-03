@@ -378,7 +378,7 @@ const SeeAllIndex = ({ dataset }: any) => {
                             containerId={metric.containerId}
                             units="%"
                             max={100}
-                            min={-20}
+                            min={metric.containerId == 'profitGrowth' ? 0 : -20}
                           />
                         ) : (
                           <AnimatedGaugeChart
