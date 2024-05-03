@@ -37,7 +37,7 @@ const Content1 = ({ chartData }: any) => {
           <>
             <HeadingComponent title="Value Growth" chartTitle={true} />
             <div className={styles['act-barchart-wrap']}>
-              <BarChart value={barChart} containerId="perfoguage" />
+              <BarChart value={barChart} containerId="perfoguage" units='%'/>
             </div>
           </>
         )}
@@ -51,6 +51,7 @@ const Content1 = ({ chartData }: any) => {
                 value={barChart}
                 // min={0}
                 // max={50}
+                units='%'
                 containerId="playbar3"
               />
             </div>

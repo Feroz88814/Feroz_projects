@@ -4,8 +4,15 @@ import styles from './tabsdashboard.module.scss'
 import Content1 from '../Tabscontent/Play/Content1'
 import Content2 from '../Tabscontent/Play/Content2'
 import Content3 from '../Tabscontent/Play/Content3'
-import { currencyConverter, useWindowSize } from '../../../Common/Methods'
-import { getRevenueComparisonData } from '../../../../pages/api/onboardingSec'
+import {
+  currencyConverter,
+  getRolesAverageValues,
+  useWindowSize,
+} from '../../../Common/Methods'
+import {
+  getNoofEmployee,
+  getRevenueComparisonData,
+} from '../../../../pages/api/onboardingSec'
 
 const PlayContent = ({ dataset }: any) => {
   const [activeTab, setActiveTab] = useState(0)
@@ -39,6 +46,11 @@ const PlayContent = ({ dataset }: any) => {
       value?.answer_type === 'cNoofyears' ||
       value?.answer_type === 'cLNoofyears',
   )
+  const roleName: any = Object.values(dataset).find(
+    (value: any) =>
+      value?.answer_type === 'cRole' || value?.answer_type === 'myManager',
+  )
+
   const role =
     timeOfRole.length > 0
       ? currencyConverter(timeOfRole[0]?.answer) + 'Yrs'
@@ -53,7 +65,10 @@ const PlayContent = ({ dataset }: any) => {
   const industryValue = getIndustry.slice(-1)?.[0]?.answer
   const industry =
     typeof industryValue === 'object' ? industryValue[0] : industryValue
+
   const [revChart, setRevChart] = useState()
+  const [silderData, setSliderData] = useState<any>(0)
+
   useEffect(() => {
     const reqBody = {
       industry: industry,
@@ -62,7 +77,25 @@ const PlayContent = ({ dataset }: any) => {
     getRevenueComparisonData(reqBody)
       .then((res: any) => setRevChart(res.data))
       .catch((err: any) => console.log(err))
+    getNoofEmployee({
+      industry_grp: industry,
+      no_of_emp: sizeOfEmp[0]?.answer,
+    }).then((res) => {
+      const value = res?.data || 0
+      const secRes = value?.replace(/[^0-9\.]+/g, '')
+      const setChartVa =
+        secRes < 25
+          ? 25
+          : secRes > 25 && secRes < 75
+            ? 75
+            : secRes > 75 && secRes <= 100
+              ? 100
+              : 0
+      setSliderData(setChartVa || 0)
+    })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
   const tabsData = [
     {
       title: 'Size by Revenue',
@@ -76,14 +109,23 @@ const PlayContent = ({ dataset }: any) => {
       description:
         'Your company employees, compared to companies in your sector.',
       number: `${emp}`,
-      content: <Content2 chartData={0} />,
+      content: <Content2 chartData={silderData} />,
     },
     {
       title: 'Time in role',
       description:
         'Your time in role compared to your peers in companies similar to yours in revenue.',
       number: `${role}`,
-      content: <Content3 chartData={0} />,
+      content: (
+        <Content3
+          chartData={{
+            Yours: timeOfRole[0]?.answer,
+            Average: getRolesAverageValues(
+              roleName?.answer || 'Chief Executive Officer (CEO)',
+            ),
+          }}
+        />
+      ),
     },
   ]
 

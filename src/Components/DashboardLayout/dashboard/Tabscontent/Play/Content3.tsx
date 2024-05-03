@@ -3,13 +3,16 @@ import dynamic from 'next/dynamic'
 import HeadingComponent from '../../../Common/Title'
 import CustomTabs from '../../../Common/customTabs'
 import styles from '../../Tabsdasboard/tabsdashboard.module.scss'
-const AnimatedGaugeChart = dynamic(
-  () => import('../../../../Common/SpeedMeter/AnimatedGaugeChart'),
-  { ssr: false },
+// const AnimatedGaugeChart = dynamic(
+//   () => import('../../../../Common/SpeedMeter/AnimatedGaugeChart'),
+//   { ssr: false },
+// )
+const CustomBarChart = dynamic(
+  () => import('../../../../Common/BarGraph/CustomBarChart'),
+  {
+    ssr: false,
+  },
 )
-const BarChart = dynamic(() => import('../../../../Common/BarGraph/BarChart'), {
-  ssr: false,
-})
 
 const tabsData = [{ title: 'Current' }, { title: 'History' }]
 
@@ -19,7 +22,7 @@ const Content1 = ({ chartData }: any) => {
   const handleTabSelect = (index: number) => {
     setActiveTab(index)
   }
-  const chartValue = parseInt(chartData)
+  // const chartValue = parseInt(chartData)
 
   return (
     <div>
@@ -39,7 +42,13 @@ const Content1 = ({ chartData }: any) => {
               title="Your tenure compared to your peers"
               chartTitle={true}
             />
-            <AnimatedGaugeChart dataSet={chartValue} containerId="playguage3" />
+            <div className={styles['act-barchart-wrap']}>
+              <CustomBarChart
+                value={chartData}
+                containerId="playguage3"
+                units="Yrs"
+              />
+            </div>
           </>
         )}
         {activeTab === 1 && (
@@ -48,7 +57,11 @@ const Content1 = ({ chartData }: any) => {
           >
             <HeadingComponent title="Tenure in role" chartTitle={true} />
             <div className={styles['act-barchart-wrap']}>
-              <BarChart value={20} min={0} max={50} containerId="playbar3" />
+              <CustomBarChart
+                value={chartData}
+                containerId="playbar3"
+                units="Yrs"
+              />
             </div>
           </div>
         )}

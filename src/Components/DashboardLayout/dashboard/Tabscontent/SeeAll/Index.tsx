@@ -63,7 +63,8 @@ const SeeAllIndex = ({ dataset }: any) => {
       value?.answer_type === 'cLNoofyears',
   )
   const roleName: any = Object.values(dataset).find(
-    (value: any) => value?.answer_type === 'cRole',
+    (value: any) =>
+      value?.answer_type === 'cRole' || value?.answer_type === 'myManager',
   )
 
   const role =
@@ -264,7 +265,9 @@ const SeeAllIndex = ({ dataset }: any) => {
           value: role,
           dataSet: {
             Yours: timeOfRole[0]?.answer,
-            Average: getRolesAverageValues(roleName?.answer),
+            Average: getRolesAverageValues(
+              roleName?.answer || 'Chief Executive Officer (CEO)',
+            ),
           },
           containerId: 'timeRole',
         },
@@ -364,7 +367,7 @@ const SeeAllIndex = ({ dataset }: any) => {
                           <CustomBarChart
                             containerId={metric.containerId}
                             value={metric.dataSet}
-                            units='yrs'
+                            units="Yrs"
                             max={30}
                           />
                         ) : metric?.bar_chart ? (
@@ -372,6 +375,7 @@ const SeeAllIndex = ({ dataset }: any) => {
                             errorLabel={true}
                             value={metric.dataSet}
                             containerId={metric.containerId}
+                            units="%"
                           />
                         ) : (
                           <AnimatedGaugeChart

@@ -43,6 +43,7 @@ const Content2 = ({ chartData }: any) => {
                 max={100}
                 value={chartData}
                 containerId="playguage2"
+                 units='%'
               />
             </div>
           </>
@@ -58,6 +59,7 @@ const Content2 = ({ chartData }: any) => {
                 // min={0}
                 max={100}
                 containerId="playbar2"
+                 units='%'
               />
             </div>
           </div>

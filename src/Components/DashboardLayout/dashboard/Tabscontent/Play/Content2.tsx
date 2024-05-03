@@ -7,10 +7,9 @@ const AnimatedGaugeChart = dynamic(
   () => import('../../../../Common/SpeedMeter/AnimatedGaugeChart'),
   { ssr: false },
 )
-const BarChart = dynamic(() => import('../../../../Common/BarGraph/BarChart'), {
-  ssr: false,
-})
-
+// const BarChart = dynamic(() => import('../../../../Common/BarGraph/BarChart'), {
+//   ssr: false,
+// })
 const tabsData = [{ title: 'Current' }, { title: 'History' }]
 
 const Content2 = ({ chartData }: any) => {
@@ -50,7 +49,7 @@ const Content2 = ({ chartData }: any) => {
               chartTitle={true}
             />
             <div className={styles['act-barchart-wrap']}>
-              <BarChart value={30} min={0} max={100} containerId="playbar2" />
+              <AnimatedGaugeChart dataSet={chartValue}  containerId="playbar2" />
             </div>
           </div>
         )}
