@@ -46,7 +46,7 @@ export const getEPSGrowthData = async (params: any) => {
 export const getExecutiveSalaryComparisonData = async (params: any) => {
   try {
     const response = await axios.get(
-      base_url_sec + '/getExecutiveSalaryComparisonData',
+      base_url_sec + '/getExecSalCompDataWithoutIndstry',
       { params },
     )
     return response

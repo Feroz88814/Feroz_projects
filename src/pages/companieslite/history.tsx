@@ -13,6 +13,7 @@ const RolesList = () => {
   const router = useRouter()
 
   const [history, setHistory] = useState<any>()
+  const [filterData, setFilterData] = useState<any>(history)
   useEffect(() => {
     getShortlistedhistory().then((res: any) => {
       if (res?.data?.status) {
@@ -20,12 +21,19 @@ const RolesList = () => {
       }
     })
   }, [])
+  const uniqueYears: Set<number> = new Set()
+  history &&
+    history?.forEach((va: any) => {
+      const dateObj = new Date(va?.search_start_date)
+      uniqueYears.add(dateObj.getFullYear())
+    })
+  const years: number[] = Array.from(uniqueYears)
 
   const handlePrevStep = () => {
     router.push('/companieslite/roleslist')
   }
-  const [checkedYears, setCheckedYears] = React.useState<string[]>([])
-  console.log(checkedYears)
+  const [checkedYears, setCheckedYears] = React.useState<any[]>([])
+
   const handleCheckboxChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const { value, checked } = event.target
     if (checked) {
@@ -36,6 +44,23 @@ const RolesList = () => {
       )
     }
   }
+
+  useEffect(() => {
+    const yearFiltered: any = []
+    if (checkedYears.length > 0) {
+      history &&
+        history?.map((va: any) => {
+          const getdate = new Date(va?.search_start_date).getFullYear()
+          if (checkedYears.includes(getdate.toString())) {
+            yearFiltered.push(va)
+          }
+        })
+      setFilterData(yearFiltered)
+    } else {
+      setFilterData(history)
+    }
+  }, [checkedYears, history])
+
   return (
     <div>
       <DashboardLayout>
@@ -53,37 +78,17 @@ const RolesList = () => {
               </Dropdown.Toggle>
               <Dropdown.Menu style={{ minWidth: '170px' }} className="p-3">
                 <Form className="fs-18">
-                  <Form.Check
-                    type="checkbox"
-                    label="2024"
-                    value="2024"
-                    // checked={selectedItems.includes('Option 1')}
-                    onChange={handleCheckboxChange}
-                  />
-                  <Form.Check
-                    type="checkbox"
-                    className="mt-3 "
-                    label="2023"
-                    value="2023"
-                    // checked={selectedItems.includes('Option 2')}
-                    onChange={handleCheckboxChange}
-                  />
-                  <Form.Check
-                    type="checkbox"
-                    className="mt-3"
-                    label="2022"
-                    value="2022"
-                    // checked={selectedItems.includes('Option 3')}
-                    onChange={handleCheckboxChange}
-                  />
-                  <Form.Check
-                    type="checkbox"
-                    className="mt-3"
-                    label="2021"
-                    value="2021"
-                    // checked={selectedItems.includes('Option 3')}
-                    onChange={handleCheckboxChange}
-                  />
+                  {years &&
+                    years?.map((item: any, index: any) => (
+                      <div key={index}>
+                        <Form.Check
+                          type="checkbox"
+                          label={item}
+                          value={item}
+                          onChange={handleCheckboxChange}
+                        />
+                      </div>
+                    ))}
                 </Form>
               </Dropdown.Menu>
             </Dropdown>
@@ -118,7 +123,7 @@ const RolesList = () => {
               <p className="fs-16 fw-semibold">Status</p>
             </div>
           </div>
-          {history?.map((item: any, index: number) => (
+          {filterData?.map((item: any, index: number) => (
             <div
               key={index}
               className={`${styles['history-table-body']} d-flex`}
