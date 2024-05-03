@@ -8,6 +8,7 @@ import newsIcon from '../../public/images/svg/dashboard/news.svg'
 import portfolioIcon from '../../public/images/svg/dashboard/portfolio.svg'
 import accounts from '../../public/images/svg/dashboard/accounts.svg'
 import { NavbarCustomProps } from '../Components/DashboardLayout/DashboardLayout'
+import { useRouter } from 'next/router'
 
 interface DashboardLayoutProps {
   children?: ReactNode
@@ -22,6 +23,7 @@ const dashboardPages = [
 
 const Companydashboard: React.FC<DashboardLayoutProps> = ({ children }) => {
   const [user, setUser] = useState<any>(null)
+  const router = useRouter()
   const authorName = user?.company_name
 
   const authorDesignation = user?.designation
@@ -33,6 +35,8 @@ const Companydashboard: React.FC<DashboardLayoutProps> = ({ children }) => {
     if (typeof window !== 'undefined') {
       const userDetails: any = localStorage.getItem('userDetails')
       setUser(JSON.parse(userDetails))
+    } else {
+      router.push('/companies/login')
     }
   }, [])
   useRemoveBodyBorder()

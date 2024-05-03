@@ -119,7 +119,7 @@ const PlayContent = ({ dataset }: any) => {
       content: (
         <Content3
           chartData={{
-            Yours: timeOfRole[0]?.answer,
+            Yours: Number(timeOfRole[0]?.answer),
             Average: getRolesAverageValues(
               roleName?.answer || 'Chief Executive Officer (CEO)',
             ),

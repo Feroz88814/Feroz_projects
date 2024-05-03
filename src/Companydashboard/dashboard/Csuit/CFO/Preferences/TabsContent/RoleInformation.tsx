@@ -1,41 +1,61 @@
-import React, { useRef } from 'react';
-import styles from '../ModalContent/modal.module.scss';
-import Accordion from 'react-bootstrap/Accordion';
-import RangeSlider from '../../../../../../Components/Common/rangeInput';
-import { companyUpdateSearch } from '../../../../../../pages/api/companiesLite';
+import React, { useRef, useState } from 'react'
+import styles from '../ModalContent/modal.module.scss'
+import Accordion from 'react-bootstrap/Accordion'
+import RangeSlider from '../../../../../../Components/Common/rangeInput'
+import { companyUpdateSearch } from '../../../../../../pages/api/companiesLite'
 
 function RoleInformation({ userData, data }: any) {
-  const options = data[5]?.onboardingOption[0]?.onboading_dropdown?.map(
-    (el: any) => ({ value: el.items, label: el.items })
-  );
+  const selectedRole = userData?.candidate_role
+  const selectedAchievements = data[5]?.onboardingOption
+    .find((option: any) => option.acf_fc_layout === 'multilevel_dropdown')
+    ?.multilevel_dropdown?.find((obj: any) => obj.main_option === selectedRole)
 
-  const [selectedOptions, setSelectedOptions] = React.useState<string[]>([]);
-  const [sliderValue, setSliderValue] = React.useState<[number, number]>([0, userData.experience]);
+  const [options, setOptions] = useState<any>()
+  React.useEffect(() => {
+    const options = selectedAchievements?.sub_options.map((option: any) => ({
+      value: option.sub_options,
+      label: option.sub_options,
+    }))
+    setOptions(options)
+  }, [selectedAchievements])
+
+  const [selectedOptions, setSelectedOptions] = React.useState<string[]>([])
+  const [sliderValue, setSliderValue] = React.useState<[number, number]>([
+    0,
+    userData.experience,
+  ])
 
   // useRef to track whether useEffect has already been executed
-  const isMounted = useRef(false);
+  const isMounted = useRef(false)
 
   // Set selected options based on userData, but only on initial render
   React.useEffect(() => {
-    if (!isMounted.current && userData && userData.expected_focus_area && options) {
-      const defaultSelections = userData.expected_focus_area.filter((area: string) =>
-        options.some((option: any) => option.label === area)
-      );
-      setSelectedOptions(defaultSelections);
-      isMounted.current = true; // Set to true after initial render
+    if (
+      !isMounted.current &&
+      userData &&
+      userData.expected_focus_area &&
+      options
+    ) {
+      const defaultSelections = userData.expected_focus_area.filter(
+        (area: string) => options.some((option: any) => option.label === area),
+      )
+      setSelectedOptions(defaultSelections)
+      isMounted.current = true // Set to true after initial render
     }
-  }, [userData, options]);
+  }, [options])
 
   const handleCheckboxChange = (label: string) => {
-    const isSelected = selectedOptions.includes(label);
+    const isSelected = selectedOptions.includes(label)
     if (isSelected) {
-      setSelectedOptions(selectedOptions.filter((option: string) => option !== label));
+      setSelectedOptions(
+        selectedOptions.filter((option: string) => option !== label),
+      )
     } else {
       if (selectedOptions.length < 3) {
-        setSelectedOptions([...selectedOptions, label]);
+        setSelectedOptions([...selectedOptions, label])
       }
     }
-  };
+  }
 
   const slider = [
     {
@@ -46,30 +66,26 @@ function RoleInformation({ userData, data }: any) {
       unit_for_max: '',
       label: '1 to 30',
     },
-  ];
+  ]
 
-  const selectedRange = slider[0];
+  const selectedRange = slider[0]
   const handleSliderChange = (value: number | number[]) => {
-    setSliderValue(value as [number, number]);
-  };
-
-
-
+    setSliderValue(value as [number, number])
+  }
 
   const handleSubmit = async () => {
-
     const reqPayload: any = {
       search_id: userData._id,
       expected_focus_area: selectedOptions,
       work_experience: sliderValue,
-    };
+    }
 
     try {
-      await companyUpdateSearch(reqPayload);
+      await companyUpdateSearch(reqPayload)
     } catch (error) {
-      console.error('Error updating search:', error);
+      console.error('Error updating search:', error)
     }
-  };
+  }
   return (
     <div className={`${styles.btn_btm_align} px-4`}>
       <Accordion flush className={`${styles.custom_accoirdion} `}>
@@ -81,24 +97,28 @@ function RoleInformation({ userData, data }: any) {
           </Accordion.Header>
           <Accordion.Body>
             <span>Prioritize up to 3 choices</span>
-            {options && options.map((item: any, index: number) => (
-              <div
-                key={index}
-                className="d-flex gap-3 py-3 border-bottom fw-medium fs-18"
-              >
-                <input
-                  type="checkbox"
-                  name="onboardingOption"
-                  className={`${styles.checkbox_border_primary} fs-20 border-primary`}
-                  value={item.label}
-                  onChange={() => handleCheckboxChange(item.label)}
-                  checked={selectedOptions.includes(item.label)}
-                  disabled={selectedOptions.length === 3 && !selectedOptions.includes(item.label)}
-                />
-                <div className={`${styles.custom_checkbox}`}></div>
-                {item.label}
-              </div>
-            ))}
+            {options &&
+              options.map((item: any, index: number) => (
+                <div
+                  key={index}
+                  className="d-flex gap-3 py-3 border-bottom fw-medium fs-18"
+                >
+                  <input
+                    type="checkbox"
+                    name="onboardingOption"
+                    className={`${styles.checkbox_border_primary} fs-20 border-primary`}
+                    value={item.label}
+                    onChange={() => handleCheckboxChange(item.label)}
+                    checked={selectedOptions.includes(item.label)}
+                    disabled={
+                      selectedOptions.length === 3 &&
+                      !selectedOptions.includes(item.label)
+                    }
+                  />
+                  <div className={`${styles.custom_checkbox}`}></div>
+                  {item.label}
+                </div>
+              ))}
           </Accordion.Body>
         </Accordion.Item>
         <Accordion.Item eventKey="1" className="border-bottom">
@@ -131,16 +151,19 @@ function RoleInformation({ userData, data }: any) {
             </div>
           </Accordion.Body>
         </Accordion.Item>
-        
       </Accordion>
       <div className="d-flex justify-content-end p-4 gap-4">
-          <button className="act-btn act-border-pri-info px-5">Cancel</button>
-          <button type="submit" className="act-btn act-btn-primary py-2" onClick={handleSubmit}>
-            Save Changes
-          </button>
-        </div>
+        <button className="act-btn act-border-pri-info px-5">Cancel</button>
+        <button
+          type="submit"
+          className="act-btn act-btn-primary py-2"
+          onClick={handleSubmit}
+        >
+          Save Changes
+        </button>
+      </div>
     </div>
-  );
+  )
 }
 
-export default RoleInformation;
+export default RoleInformation

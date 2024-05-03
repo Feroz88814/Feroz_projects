@@ -264,7 +264,7 @@ const SeeAllIndex = ({ dataset }: any) => {
           name: 'Time In Role',
           value: role,
           dataSet: {
-            Yours: timeOfRole[0]?.answer,
+            Yours: Number(timeOfRole[0]?.answer),
             Average: getRolesAverageValues(
               roleName?.answer || 'Chief Executive Officer (CEO)',
             ),
@@ -322,6 +322,7 @@ const SeeAllIndex = ({ dataset }: any) => {
       ],
     },
   ]
+
   return (
     <div>
       <div className={`${styles.custom_grid}`}>

@@ -15,12 +15,21 @@ const intialValues = {
 }
 
 const PageContent2 = (props: any) => {
-  const { data2, handleChange, selected, formSelect } = props
+  const { data2, handleChange, selected, data, formSelect } = props
 
-  const options = data2?.onboardingOption[0]?.onboading_dropdown?.map(
-    (el: any) => ({ value: el.items, label: el.items }),
-  )
+  const selectedRole = data[1]?.[0]?.value
+  const selectedAchievements = data2?.onboardingOption
+    .find((option: any) => option.acf_fc_layout === 'multilevel_dropdown')
+    ?.multilevel_dropdown?.find((obj: any) => obj.main_option === selectedRole)
 
+  const [options, setOptions] = useState<any>()
+  React.useEffect(() => {
+    const options = selectedAchievements?.sub_options.map((option: any) => ({
+      value: option.sub_options,
+      label: option.sub_options,
+    }))
+    setOptions(options)
+  }, [selectedAchievements])
   const slider = [
     {
       acf_fc_layout: 'range_buttons',
@@ -71,9 +80,7 @@ const PageContent2 = (props: any) => {
     )
     // if (Object.values(formData).every((x) => x != '' || x.length != 0))
     handleChange(formData)
-    console.log(selected)
   }, [formData])
-
   return (
     <>
       <Formik

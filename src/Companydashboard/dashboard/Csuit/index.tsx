@@ -47,7 +47,7 @@ const Executive = () => {
   const [countries, setCountries] = useState<
     { state: string; state_code: string; _id: string }[] | undefined
   >()
-  console.log('raj',formData)
+  console.log('raj', formData)
 
   React.useEffect(() => {
     searchCompanyLocationData()
@@ -256,6 +256,7 @@ const Executive = () => {
                     selected={formData[currentStep]}
                     handleChange={handleFormData}
                     formSelect={formData}
+                    data={formData}
                   />
                 )}
 
