@@ -47,6 +47,7 @@ const Executive = () => {
   const [countries, setCountries] = useState<
     { state: string; state_code: string; _id: string }[] | undefined
   >()
+  console.log('raj',formData)
 
   React.useEffect(() => {
     searchCompanyLocationData()
@@ -254,6 +255,7 @@ const Executive = () => {
                     data2={data[5]}
                     selected={formData[currentStep]}
                     handleChange={handleFormData}
+                    formSelect={formData}
                   />
                 )}
 
@@ -281,7 +283,7 @@ const Executive = () => {
                           : currentStep === 3
                             ? formData[currentStep] === '' ||
                               Object.values(formData[currentStep]).length !==
-                                6 ||
+                                4 ||
                               !Object.values(formData[currentStep]).every(
                                 (x) => x !== '' || x.length !== 0,
                               )
@@ -303,7 +305,7 @@ const Executive = () => {
                           : currentStep === 3
                             ? formData[currentStep] === '' ||
                               Object.values(formData[currentStep]).length !==
-                                6 ||
+                                4 ||
                               !Object.values(formData[currentStep]).every(
                                 (x) => x !== '' || x.length !== 0,
                               )
