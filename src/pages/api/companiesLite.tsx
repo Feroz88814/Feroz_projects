@@ -179,7 +179,7 @@ export const setCommunicationPref = async (params: any) => {
     return err.response
   }
 }
-export const searchCompanyData = async (params: any) => {
+export const searchCompanyData = async (params?: any) => {
   try {
     const response = await api.post(
       base_url_app + '/mst-companies/search',
@@ -191,6 +191,8 @@ export const searchCompanyData = async (params: any) => {
     return err.response
   }
 }
+
+
 export const createSearchCompanyData = async (params: any) => {
   try {
     const response = await api.post(

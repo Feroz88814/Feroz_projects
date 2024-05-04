@@ -44,7 +44,7 @@ function TargetCompanies({ userData, data }: any) {
     setJobRoles(selectedValues)
 
   }
-
+console.log(jobRoles,"jobRoleee")
   return (
     <div>
       <Formik initialValues={initialValues} onSubmit={handleSubmit}>
@@ -52,7 +52,6 @@ function TargetCompanies({ userData, data }: any) {
           <div className={`${styles.targetCompanies} border-0`}>
             <div className="m-3 mt-4">
               <h4 className="fs-20 fw-semibold">Target Industry Sector</h4>
-
               <MultiSelect
                 options={options}
                 setSelectedvalues={handleSelectChange}

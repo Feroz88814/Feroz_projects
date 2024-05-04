@@ -15,7 +15,7 @@ import {
 import { showToast } from '../../Common/Methods'
 import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
 import { updateUserdetails } from '../../../pages/api/onboarding'
-import { searchLocationData } from '../../../pages/api/companiesLite'
+import { searchCompanyData, searchLocationData } from '../../../pages/api/companiesLite'
 
 const PersonalInfo = ({ data }: any) => {
   const [savedData, setSavedData] = useState<any>({})
@@ -126,6 +126,21 @@ const PersonalInfo = ({ data }: any) => {
       .catch((err) => showToast(err.message))
       .finally(() => setLoading(false))
   }
+
+  const [optionsData, setOptionsData] = useState<any[]>();
+  useEffect(() => {
+    const reqBody = {
+      searchtext: "",
+    };
+    searchCompanyData(reqBody).then((res: any) => {
+      if (res?.data.success) {
+        console.log("", res.data.success)
+        setOptionsData(res.data.data.results);
+      } else {
+        console.log('Failed to fetch company data');
+      }
+    });
+  }, [])
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     let inputValue = e.target.value
 
@@ -160,7 +175,11 @@ const PersonalInfo = ({ data }: any) => {
       <p className="fs-20">{value}</p>
     </div>
   )
-
+  const options = optionsData?.map((el: any, index: number) => ({
+    value: el.name,
+    label: el.name,
+    key: index // Assign a unique key using index
+  }));
   return (
     <div>
       <Formik
@@ -410,6 +429,14 @@ const PersonalInfo = ({ data }: any) => {
                                 desc="Company"
                                 value={item.company_name}
                               />
+                              {/* <CustomDropdown
+                                name="company_name"
+                                onChange={(selected: any) => {
+                                  console.log("Selected company:", selected[0].value);
+                                  setSelectedCompany(selected[0].value);
+                                }}
+                                options={options}
+                              /> */}
                               <StaticValue
                                 desc="Start Date"
                                 value={item.start_date}
@@ -426,6 +453,7 @@ const PersonalInfo = ({ data }: any) => {
                                 desc="Industry"
                                 value={item.industry}
                               />
+
                             </div>
                             <div>
                               <button
@@ -473,6 +501,23 @@ const PersonalInfo = ({ data }: any) => {
                           <div
                             className={`form-floating form-group customStyle col-md-6`}
                           >
+                            <CustomDropdown
+                              placeholder="company"
+                              className={`${styles.dropdownstyle}`}
+                              values={options?.filter(
+                                (role: any) =>
+                                  role.value === prevOrgData[index].role,
+                              )}
+                              onChange={(selected: any) =>
+                                handleChange(index, 'company_name', selected[0]?.value)
+                              }
+                              options={options}
+                            />
+                          </div>
+
+                          {/* <div
+                            className={`form-floating form-group customStyle col-md-6`}
+                          >
                             <FloatingLabel
                               label="Company"
                               className={styles.float_label}
@@ -488,7 +533,7 @@ const PersonalInfo = ({ data }: any) => {
                                 }
                               />
                             </FloatingLabel>
-                          </div>
+                          </div> */}
                           <div
                             className={`form-floating form-group customStyle col-md-6`}
                           >

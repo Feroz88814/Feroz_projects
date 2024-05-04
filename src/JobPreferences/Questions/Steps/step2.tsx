@@ -28,7 +28,7 @@ const Step2: React.FC<Step2Props> = ({
   const [loading, setLoading] = useState(false);
   const [timeoutId, setTimeoutId] = useState<NodeJS.Timeout | null>(null);
   useEffect(() => {
-    setJobRoles(step2Selection); // Update local state with selected job roles from props
+    setJobRoles(step2Selection); 
   }, [step2Selection]);
 
   const options = useMemo(
