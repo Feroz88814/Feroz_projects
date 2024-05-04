@@ -11,15 +11,36 @@ import styles from '../../../Companydashboard/dashboard/dashboard.module.scss'
 import styleCard from '../../../Companydashboard/dashboard/Csuit/CFO/Tabsdasboard/tabsdashboard.module.scss'
 import ProflieHead from '../../../Companydashboard/dashboard/Csuit/CFO/Profilehead'
 import ProgressBar from '../../../Companydashboard/Common/ProgressBar'
+import { makePayment } from '../../api/companiesLite'
 const CompleteSearch = () => {
   const stepLabels = ['Enter Salary Details', 'Make Payment', 'Close Search']
   const router = useRouter()
   const totalSteps = 3
   const [currentStep, setCurrentStep] = useState(1)
+  const [paymentdetails, setPaymentDetails] = useState<any>()
+  const [profileData1, setProfileData1] = useState<any>(null)
+
   const handleNextStep = () => {
     console.log('Current step:', currentStep)
-    if (currentStep < totalSteps) {
-      setCurrentStep(currentStep + 1)
+    if (currentStep === 2) {
+      const newRequest = {
+        card_number: paymentdetails?.card_number,
+        expiration_date: paymentdetails?.expire_date,
+        first_name: paymentdetails?.user_name,
+        last_name: paymentdetails?.last_name,
+        amount_total: '1',
+        card_type: 'debitcard',
+        name_on_card: paymentdetails?.name_on_card,
+        cvv: paymentdetails?.cvv,
+      }
+      makePayment(newRequest).then((res: any) => {
+        console.log(res?.data)
+      })
+      console.log(paymentdetails, 'paymentdetails')
+    } else {
+      if (currentStep < totalSteps) {
+        setCurrentStep(currentStep + 1)
+      }
     }
   }
   const handlePrevStep = () => {
@@ -30,7 +51,6 @@ const CompleteSearch = () => {
     }
   }
 
-  const [profileData1, setProfileData1] = useState<any>(null)
   React.useEffect(() => {
     const { profileData } = router.query
     if (profileData) {
@@ -42,6 +62,7 @@ const CompleteSearch = () => {
   }, [router.query])
 
   console.log('--feroz--', profileData1)
+  console.log(paymentdetails, 'paymentdetails')
 
   return (
     <DashboardLayout>
@@ -56,10 +77,11 @@ const CompleteSearch = () => {
       <div className={`${styleCard['act-profile-grid']}`}>
         <div className={`${styleCard['act-cardtab-content']} col-md-12`}>
           <ProflieHead
-            title="James Chapman"
-            subTitle="Chief Financial Officer"
-            email="jameschapman@meditech.org"
+            title={profileData1?.[0]?.user_name}
+            subTitle={profileData1?.[0]?.user_role}
+            email={profileData1?.[0].user_email}
             showButtons={false}
+            profileData1={profileData1}
           />
           <div className="m-4 d-flex justify-content-around">
             <div className="act-border-rec col-md-10 ">
@@ -76,7 +98,12 @@ const CompleteSearch = () => {
                   }
                 />
               )}
-              {currentStep === 2 && <PayentPage />}
+              {currentStep === 2 && (
+                <PayentPage
+                  handleNextStep={handleNextStep}
+                  setPaymentDetails={setPaymentDetails}
+                />
+              )}
               {currentStep === 3 && <CloseSearch />}
               {/* {currentStep !== 3 && (
                 <div className={`d-flex justify-content-center mt-4`}>

@@ -1,7 +1,6 @@
 import React from 'react'
 import styles from '../../../../../Companydashboard/Common/Cards/Cards.module.scss'
 import Image from 'next/image'
-import Link from 'next/link'
 import StarIcon from '../../../../../../public/images/svg/dashboard/star.svg'
 import Trash from '../../../../../../public/images/svg/dashboard/trash3.svg'
 import Accepted from '../../../../../../public/images/svg/dashboard/Accepted.svg'
@@ -12,6 +11,7 @@ import Icon3 from '../../../../../../public/images/CFO/map.png'
 import emailIcon from '../../../../../../public/images/CFO/mail.png'
 import { getTabkey } from '../../../../../Companydashboard/Common/navTabs'
 import { interviewCompany } from '../../../../../pages/api/companiesOnboarding'
+import { useRouter } from 'next/router'
 
 const ProfileDataItem = ({ imageUrl, title, isLast }: any) => (
   <div className={`act_profile_data mt-1 ${isLast ? '' : 'mb-1'}`}>
@@ -36,6 +36,7 @@ const ProfileHead = ({
   showButtons = true,
   profileData1,
 }: any) => {
+  const router = useRouter()
   const handleMoveToInterview = async () => {
     const data = {
       shortlisted_id: profileData1[0].shortlisted_id,
@@ -78,13 +79,14 @@ const ProfileHead = ({
       console.error(error)
     }
   }
+
   const profileData = [
     {
       title: `${profileData1 && profileData1[0]?.name_of_the_company}`,
       imageUrl: Icon,
     },
     {
-      title: 'Financial Services',
+      title: `${profileData1 && profileData1[0]?.target_industry[0]}`,
       imageUrl: Icon2,
     },
     {
@@ -94,6 +96,15 @@ const ProfileHead = ({
   ]
   const tabkey = getTabkey()
 
+  const handleCompleteSearch = async () => {
+    router.push(
+      {
+        pathname: `/companieslite/completesearch`,
+        query: { profileData: JSON.stringify(profileData1) },
+      },
+      `/companieslite/completesearch`,
+    )
+  }
   return (
     <div className={`${styles.act_profile_head} act - cardrec gap - 4`}>
       <span className={`${styles.act_recCard__number} fw - medium`}>
@@ -126,7 +137,9 @@ const ProfileHead = ({
             </h1>
             <p className={`${styles.act_recCard_des}`}>{subTitle}</p>
           </div>
-          <div className={`${styles.act_heading_btns} d-flex align-items-center gap-3 mb-3`}>
+          <div
+            className={`${styles.act_heading_btns} d-flex align-items-center gap-3 mb-3`}
+          >
             {showButtons &&
               tabkey !== 'Selected' &&
               tabkey !== 'Offer Declined' && (
@@ -160,22 +173,23 @@ const ProfileHead = ({
               </button>
             )}
             {showButtons && tabkey === 'Selected' && (
-              <Link
-                href={{
-                  pathname: '/companieslite/completesearch',
-                  query: { profileData: JSON.stringify(profileData1) },
-                }}
+              // <Link
+              //   href={{
+              //     pathname: '/companieslite/completesearch',
+              //     query: { profileData: JSON.stringify(profileData1) },
+              //   }}
+              // >
+              <button
+                type="submit"
+                className="act-btn act-btn-primary py-2 my-2"
+                onClick={handleCompleteSearch}
+                disabled={
+                  profileData1[0].offer_status === 'Offer Sent' ? true : false
+                }
               >
-                <button
-                  type="submit"
-                  className="act-btn act-btn-primary py-2 my-2"
-                  disabled={
-                    profileData1[0].offer_status === 'Offer Sent' ? true : false
-                  }
-                >
-                  Complete Search
-                </button>
-              </Link>
+                Complete Search
+              </button>
+              // </Link>
             )}
             {tabkey !== 'Shortlisted' &&
               tabkey !== 'Offer Declined' &&

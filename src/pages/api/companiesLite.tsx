@@ -129,7 +129,6 @@ export const updateMycompany = async (data: any) => {
   }
 }
 
-
 export const getProfileData = async () => {
   try {
     const response = await api.get(
@@ -240,8 +239,6 @@ export const searchLocationData = async () => {
   }
 }
 
-
-
 export const getShortlistedhistory = async () => {
   try {
     const response = await api.get(
@@ -253,3 +250,14 @@ export const getShortlistedhistory = async () => {
   }
 }
 
+export const makePayment = async (params: any) => {
+  try {
+    const response = await api.post(
+      base_url_app + '/payment/make-payment',
+      params,
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}

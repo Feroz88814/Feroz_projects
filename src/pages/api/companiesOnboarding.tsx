@@ -109,12 +109,10 @@ export const getUserdetails = async () => {
 }
 
 export const connectRequest = async (params: any) => {
-  const token = localStorage.getItem('actu_token')
   try {
-    const response = await axios.post(
+    const response = await api.post(
       base_url_app + '/shortlisted-candidatelist/send-request',
       params,
-      { headers: { Authorization: `Bearer ${token}` } },
     )
     return response
   } catch (err: any) {
@@ -147,12 +145,10 @@ export const acceptConnectionRequest = async (params: any) => {
   }
 }
 export const offerAccept = async (params: any) => {
-  const token = localStorage.getItem('actu_token')
   try {
-    const response = await axios.post(
+    const response = await api.post(
       base_url_app + '/shortlisted-candidatelist/update-offer-status-by-user',
       params,
-      { headers: { Authorization: `Bearer ${token}` } },
     )
     return response
   } catch (err: any) {
@@ -160,12 +156,10 @@ export const offerAccept = async (params: any) => {
   }
 }
 export const shortlistedCompany = async (params: any) => {
-  const token = localStorage.getItem('actu_token')
   try {
-    const response = await axios.post(
+    const response = await api.post(
       base_url_app + '/shortlisted-candidatelist/get-candidates-data',
       params,
-      { headers: { Authorization: `Bearer ${token}` } },
     )
     return response
   } catch (err: any) {
@@ -173,12 +167,10 @@ export const shortlistedCompany = async (params: any) => {
   }
 }
 export const interviewCompany = async (params: any) => {
-  const token = localStorage.getItem('actu_token')
   try {
-    const response = await axios.post(
+    const response = await api.post(
       base_url_app + '/shortlisted-candidatelist/update-candidate-status',
       params,
-      { headers: { Authorization: `Bearer ${token}` } },
     )
     return response
   } catch (err: any) {
