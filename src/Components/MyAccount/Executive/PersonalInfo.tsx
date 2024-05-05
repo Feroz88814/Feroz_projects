@@ -15,7 +15,10 @@ import {
 import { showToast } from '../../Common/Methods'
 import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
 import { updateUserdetails } from '../../../pages/api/onboarding'
-import { searchCompanyData, searchLocationData } from '../../../pages/api/companiesLite'
+import {
+  searchCompanyData,
+  searchLocationData,
+} from '../../../pages/api/companiesLite'
 
 const PersonalInfo = ({ data }: any) => {
   const [savedData, setSavedData] = useState<any>({})
@@ -33,7 +36,7 @@ const PersonalInfo = ({ data }: any) => {
     teamsize: curCompany?.team_size,
     dirteamsize: curCompany?.direct_team_size,
   }
-  console.log(initialValues, "initialValues")
+  console.log(initialValues, 'initialValues')
 
   const validationSchema = Yup.object({
     firstname: Yup.string().required('Enter your first name'),
@@ -51,17 +54,14 @@ const PersonalInfo = ({ data }: any) => {
   })
   const [locationData, setLocationData] = useState<any>()
   useEffect(() => {
-
     searchLocationData().then((res: any) => {
       if (res?.data.success) {
-        setLocationData(res.data.data);
+        setLocationData(res.data.data)
       } else {
-        console.log("Failed to fetch company data");
+        console.log('Failed to fetch company data')
       }
-    });
+    })
   }, [])
-
-
 
   const onSubmit = (values: any) => {
     const formData = new FormData()
@@ -86,8 +86,6 @@ const PersonalInfo = ({ data }: any) => {
   const [image, setImage] = useState<any>(null)
 
   // const [date, setDate] = useState<any>(null)
-
-
 
   const CustomDatePickerInput = (props: any) => (
     <FloatingLabel label={props.label} className={styles.float_label}>
@@ -127,19 +125,19 @@ const PersonalInfo = ({ data }: any) => {
       .finally(() => setLoading(false))
   }
 
-  const [optionsData, setOptionsData] = useState<any[]>();
+  const [optionsData, setOptionsData] = useState<any[]>()
   useEffect(() => {
     const reqBody = {
-      searchtext: "",
-    };
+      searchtext: '',
+    }
     searchCompanyData(reqBody).then((res: any) => {
       if (res?.data.success) {
-        console.log("", res.data.success)
-        setOptionsData(res.data.data.results);
+        console.log('', res.data.success)
+        setOptionsData(res.data.data.results)
       } else {
-        console.log('Failed to fetch company data');
+        console.log('Failed to fetch company data')
       }
-    });
+    })
   }, [])
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     let inputValue = e.target.value
@@ -178,8 +176,8 @@ const PersonalInfo = ({ data }: any) => {
   const options = optionsData?.map((el: any, index: number) => ({
     value: el.name,
     label: el.name,
-    key: index // Assign a unique key using index
-  }));
+    key: index, // Assign a unique key using index
+  }))
   return (
     <div>
       <Formik
@@ -325,21 +323,26 @@ const PersonalInfo = ({ data }: any) => {
                     <CustomDropdown
                       placeholder="Location"
                       className={`${styles.dropdownstyle}`}
-                      values={locationData && locationData.map((location: any) => ({
-                        label: location.state,
-                        value: location.state
-                      }))}
+                      values={
+                        locationData &&
+                        locationData.map((location: any) => ({
+                          label: location.state,
+                          value: location.state,
+                        }))
+                      }
                       value={initialValues.location}
+                      labelShow
                       onChange={(selected: any) => {
                         console.log(selected[0].value)
                         setFieldValue('location', selected[0]?.value)
+                      }}
+                      options={
+                        locationData &&
+                        locationData.map((location: any) => ({
+                          label: location.state,
+                          value: location.state,
+                        }))
                       }
-
-                      }
-                      options={locationData && locationData.map((location: any) => ({
-                        label: location.state,
-                        value: location.state
-                      }))}
                     />
                     <ErrorMessage
                       className="error"
@@ -417,11 +420,14 @@ const PersonalInfo = ({ data }: any) => {
                       <Accordion
                         // defaultActiveKey={index + 'key'}
                         key={index}
-                        className={`${styles.previous} ${index > 0 ? 'mt-3' : ''
-                          }`}
+                        className={`${styles.previous} ${
+                          index > 0 ? 'mt-3' : ''
+                        }`}
                       >
                         <Accordion.Item eventKey={index + 'key'}>
-                          <Accordion.Header>{item.company_name}</Accordion.Header>
+                          <Accordion.Header>
+                            {item.company_name}
+                          </Accordion.Header>
                           <Accordion.Body>
                             <div className="myaccount_form row">
                               <StaticValue desc="Role" value={item.role} />
@@ -453,13 +459,10 @@ const PersonalInfo = ({ data }: any) => {
                                 desc="Industry"
                                 value={item.industry}
                               />
-
                             </div>
                             <div>
                               <button
-                                onClick={() => {
-                                  deleteCompany(item._id)
-                                }}
+                                onClick={() => deleteCompany(item._id)}
                                 type="reset"
                                 className="act-btn px-5 fs-16 act-border-pri-info"
                               >
@@ -487,7 +490,8 @@ const PersonalInfo = ({ data }: any) => {
                           >
                             <CustomDropdown
                               placeholder="Role"
-                              className={`${styles.dropdownstyle}`}
+                              className={styles.dropdownstyle}
+                              labelShow
                               values={data?.options?.roles?.filter(
                                 (role: any) =>
                                   role.value === prevOrgData[index].role,
@@ -503,13 +507,16 @@ const PersonalInfo = ({ data }: any) => {
                           >
                             <CustomDropdown
                               placeholder="company"
-                              className={`${styles.dropdownstyle}`}
+                              className={styles.dropdownstyle}
                               values={options?.filter(
-                                (role: any) =>
-                                  role.value === prevOrgData[index].role,
+                                (role: any) => role.value === org.company_name,
                               )}
                               onChange={(selected: any) =>
-                                handleChange(index, 'company_name', selected[0]?.value)
+                                handleChange(
+                                  index,
+                                  'company_name',
+                                  selected[0]?.value,
+                                )
                               }
                               options={options}
                             />
@@ -569,20 +576,49 @@ const PersonalInfo = ({ data }: any) => {
                               }
                             />
                           </div>
-                          <div
-                            className={`form-floating form-group customStyle col-md-6`}
-                          >
-                            <FloatingLabel
+                          <div className="form-floating form-group customStyle col-md-6">
+                            {/* <FloatingLabel
                               label="Location"
                               className={styles.float_label}
                             >
                               <BForm.Control
                                 value={org.location}
                                 onChange={(e) =>
-                                  handleChange(index, 'location', e.target.value)
+                                  handleChange(
+                                    index,
+                                    'location',
+                                    e.target.value,
+                                  )
                                 }
                               />
-                            </FloatingLabel>
+                            </FloatingLabel> */}
+                            <CustomDropdown
+                              placeholder="Location"
+                              className={`${styles.dropdownstyle}`}
+                              labelShow
+                              values={locationData
+                                ?.map((location: any) => ({
+                                  label: location.state,
+                                  value: location.state,
+                                }))
+                                ?.filter(
+                                  (st: any) => st.label === org.location,
+                                )}
+                              options={
+                                locationData &&
+                                locationData.map((location: any) => ({
+                                  label: location.state,
+                                  value: location.state,
+                                }))
+                              }
+                              onChange={(selected: any) =>
+                                handleChange(
+                                  index,
+                                  'location',
+                                  selected[0]?.value,
+                                )
+                              }
+                            />
                           </div>
                           <div
                             className={`form-floating form-group customStyle col-md-6`}
@@ -590,6 +626,7 @@ const PersonalInfo = ({ data }: any) => {
                             <CustomDropdown
                               placeholder="Industry"
                               className={`${styles.dropdownstyle}`}
+                              labelShow
                               values={data?.options?.industry?.filter(
                                 (ind: any) =>
                                   ind.value === prevOrgData[index].industry,

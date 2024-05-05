@@ -7,8 +7,7 @@ import logoutIcon from '../../../../public/images/svg/dashboard/logout.svg'
 import { showToast, useWindowSize } from '../../Common/Methods'
 import { authLogout } from '../../../pages/api/auth'
 import ToolTip from '../../Common/ToolTip'
-import RedbackD from '../../../../public/images/redback_logo.png'
-import RedbackM from '../../../../public/images/redbackM.png'
+import { getPortfolio } from '../../../pages/api/companiesLite'
 interface Page {
   icon: string
   name: string
@@ -44,10 +43,22 @@ const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
     }
   }, [isExpanded])
 
+  const [companyImg, setCompanyImg] = useState()
+
+  useEffect(() => {
+    if (module === 'companieslite') {
+      getPortfolio()
+        .then((res: any) => {
+          setCompanyImg(res?.data?.data?.[0]?.company_logo)
+        })
+        .catch((err) => showToast(err.message))
+    }
+  }, [module])
+
   const handleLogout = async () => {
     const logout = await authLogout()
     if (logout) {
-      router.push('/')
+      router.push(module === 'companieslite' ? '/companies' : '/')
       showToast('Logged out successfully', 'success')
     } else {
       showToast('Some things went wrong')
@@ -91,32 +102,28 @@ const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
                     <Image src={page.icon} alt="icon" />
                   </ToolTip>
                 )}
-                {isExpanded&&<span>{page.name}</span>}
+                {isExpanded && <span>{page.name}</span>}
               </div>
             </li>
           ))}
         </ul>
       </nav>
-      {module === 'companieslite' && isDesktop && (
+      {module === 'companieslite' && isDesktop && companyImg && (
         <div className="d-flex justify-content-center">
-          {isExpanded ? (
-            <Image height={60} width={209} src={RedbackD} alt="RedbackD logo" />
-          ) : (
-            <Image
-              height={64}
-              width={64}
-              src={RedbackM}
-              alt="RedbackM logo"
-              style={{ borderRadius: '9px' }}
-            />
-          )}
+          <Image
+            height={64}
+            width={64}
+            src={companyImg}
+            alt="company logo"
+            style={{ borderRadius: '9px' }}
+          />
         </div>
       )}
 
       {isDesktop && (
         <div className={styles['act-logout']} onClick={handleLogout}>
           <ToolTip title="Logout">
-            <Image height={22} width={22} src={logoutIcon} alt="back arrow" />
+            <Image height={22} width={22} src={logoutIcon} alt="back arrow" unoptimized/>
           </ToolTip>
           <span>Logout</span>
         </div>

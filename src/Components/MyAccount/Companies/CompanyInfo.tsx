@@ -15,7 +15,7 @@ import RangeSlider from '../../Common/rangeInput'
 
 //import axios from 'axios'
 
-const CompanyInfo = ({ companydata, data, postdata }: any) => {
+const CompanyInfo = ({ companydata, data, postdata, setLoading }: any) => {
   const [image, setImage] = useState<any>()
   const [typebusiness, setTypeBusiness] = useState([
     {
@@ -174,15 +174,21 @@ const CompanyInfo = ({ companydata, data, postdata }: any) => {
       employee_reporting_ceo: sliderValue3,
       revenue_growth: sliderValue4,
     }
-
-    updateMycompany(reqBody).then((res: any) => {
-      if (res?.data.success) {
-        getUserdetails()
-        showToast('Profile updated successfully', 'success')
-      } else {
-        showToast('Something went wrong, please try again later')
-      }
-    })
+    setLoading(true)
+    updateMycompany(reqBody)
+      .then((res: any) => {
+        if (res?.data.success) {
+          getUserdetails()
+          showToast('Profile updated successfully', 'success')
+          // setTimeout(() => {
+          //   window.location.reload()
+          // }, 100)
+        } else {
+          showToast('Something went wrong, please try again later')
+        }
+      })
+      .catch((err) => showToast(err.message))
+      .finally(() => setLoading(false))
   }
   const [locationData, setLocationData] = useState<any>()
   useEffect(() => {
@@ -348,7 +354,7 @@ const CompanyInfo = ({ companydata, data, postdata }: any) => {
                 <div className="form-floating form-group col-md-12">
                   <Field
                     component="textarea"
-                    className={`${styles.textarea} fs-20`}
+                    className={`${styles.textarea} fs-20 p-2`}
                     name="about_redback_networks"
                     id="about_redback_networks"
                     multiline

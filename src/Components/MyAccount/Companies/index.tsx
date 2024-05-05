@@ -1,6 +1,6 @@
 import React, { ReactNode, useEffect, useState } from 'react'
 import { Card, Tab } from 'react-bootstrap'
-import { useRemoveBodyBorder } from '../../Common/Methods'
+import { showToast, useRemoveBodyBorder } from '../../Common/Methods'
 import myacccountStyle from '../Myaccount.module.scss'
 import CustomTabs from '../../DashboardLayout/Common/customTabs'
 import PersonalInfo from './PersonalInfo'
@@ -13,6 +13,7 @@ import {
   getProfileData,
 } from '../../../pages/api/companiesLite'
 import Datafetch from '../../../Buildprofile/DataFetching'
+import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
 interface DashboardLayoutProps {
   children?: ReactNode
 }
@@ -21,13 +22,18 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
   useRemoveBodyBorder()
   const [users, SetUsers] = useState<any>()
 
+  const [loading, setLoading] = useState(false)
+
   useEffect(() => {
     getLoggedInUser().then(() => {
-      getProfileData().then((res: any) => {
-        if (res?.data?.success) {
-          SetUsers(res?.data?.data[0])
-        }
-      })
+      setLoading(true)
+      getProfileData()
+        .then((res: any) => {
+          if (res?.data?.success) SetUsers(res?.data?.data[0])
+          else showToast(res.data.message)
+        })
+        .catch((err) => showToast(err.message))
+        .finally(() => setLoading(false))
     })
   }, [])
   const myaccount = {
@@ -76,10 +82,16 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
       data={myaccount?.personalInfo}
       predata={data}
       postdata={postdata}
+      setLoading={setLoading}
     />
   )
   const Tab2Content = () => (
-    <CompanyInfo companydata={users} data={data} postdata={postdata} />
+    <CompanyInfo
+      companydata={users}
+      data={data}
+      postdata={postdata}
+      setLoading={setLoading}
+    />
   )
   const Tab3Content = () => <SecurityInfo data={users} predata={data} />
   const Tab4Content = () => <MemberShip companydata={myaccount?.companyInfo} />
@@ -119,6 +131,7 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
           {users && TabContentComponent && <TabContentComponent />}
         </Tab.Container>
       </div>
+      {loading && <ModalOverlay />}
     </div>
   )
 }

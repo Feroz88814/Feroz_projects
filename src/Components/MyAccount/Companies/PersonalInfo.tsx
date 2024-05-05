@@ -7,10 +7,9 @@ import styles from '../Myaccount.module.scss'
 import ImageDropZone from '../../Common/imageDropZone'
 import { showToast } from '../../Common/Methods'
 import { updateMyprofile } from '../../../pages/api/companiesLite'
-import { useRouter } from 'next/router'
-//import axios from 'axios'
+import { getUserdetails } from '../../../pages/api/companiesOnboarding'
 
-const PersonalInfo = ({ data, predata }: any) => {
+const PersonalInfo = ({ data, predata, setLoading }: any) => {
   const [roles, setRoles] = useState<any>([])
   const [image, setImage] = useState<any>()
 
@@ -30,7 +29,7 @@ const PersonalInfo = ({ data, predata }: any) => {
       (va: any) => va.value === defaultValue,
     )
     setRoles(defaultSelected)
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const validationSchema = Yup.object({
@@ -45,14 +44,22 @@ const PersonalInfo = ({ data, predata }: any) => {
       designation: roles?.[0]?.value,
       user_profile: image,
     }
-    updateMyprofile(reqBody).then((res: any) => {
-      if (res?.data.success) {
-        showToast('Profile updated successfully', 'success')
-        router.push('/companieslite/account')
-      } else {
-        showToast('Something went wrong, please try again later', 'error')
-      }
-    })
+    setLoading(true)
+
+    updateMyprofile(reqBody)
+      .then((res: any) => {
+        if (res?.data.success) {
+          getUserdetails()
+          showToast('Profile updated successfully', 'success')
+          setTimeout(() => {
+            window.location.reload()
+          }, 1000)
+        } else {
+          showToast('Something went wrong, please try again later', 'error')
+        }
+      })
+      .catch((err) => showToast(err.message))
+      .finally(() => setLoading(false))
   }
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     let inputValue = e.target.value
@@ -61,8 +68,7 @@ const PersonalInfo = ({ data, predata }: any) => {
 
     e.target.value = inputValue
   }
-  const router=useRouter()
-console.log('raj',router)
+
   return (
     <div>
       <Formik
