@@ -21,8 +21,10 @@ const UserProfile = () => {
       showToast('Some things went wrong')
     }
   }
-  const UserRole: any =
+  const userRole: any =
     typeof window !== 'undefined' ? localStorage.getItem('user') : ''
+
+    const userType=userRole?.match(/\((.*?)\)/)?.[1]
 
   const [user, setUser] = useState<any>(null)
 
@@ -38,11 +40,11 @@ const UserProfile = () => {
       } else if (typeof userDetails !== 'undefined')
         setUser({
           ...JSON.parse(userDetails),
-          UserRole: UserRole, // Adding UserRole to the user object
+          UserRole: userType, // Adding UserRole to the user object
         })
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [router, UserRole])
+  }, [router, userRole])
 
   return (
     <div className={styles.mContainer}>

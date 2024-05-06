@@ -47,8 +47,8 @@ const Executive = () => {
   const [countries, setCountries] = useState<
     { state: string; state_code: string; _id: string }[] | undefined
   >()
-  console.log('raj', formData)
 
+  
   React.useEffect(() => {
     searchCompanyLocationData()
       .then((res) => setCountries(res.data.data))

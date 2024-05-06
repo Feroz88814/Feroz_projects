@@ -32,7 +32,8 @@ const CreateAccount = () => {
 
   React.useEffect(() => {
     if (typeof window !== 'undefined') {
-      const user = getUserType('user')
+      const userRole = getUserType('user')
+      const user=userRole?.match(/\((.*?)\)/)?.[1]
       const userDetails: any = getUserType('userDetails')
       setUserType(user)
       setUserDetails(userDetails ? JSON.parse(userDetails) : '')

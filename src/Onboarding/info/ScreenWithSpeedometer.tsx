@@ -76,6 +76,7 @@ const ScreenWithSpeedometer = ({
 
   useEffect(() => {
     handleAfterChange(sliderValue)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   React.useEffect(() => {
@@ -88,11 +89,14 @@ const ScreenWithSpeedometer = ({
       const cashBonus = calculatePercentages(test[0]?.answer, sliderValue)
       setAnnualCash(cashBonus)
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sliderValue])
 
   const handleAfterChange = (value: any) => {
     setErrorLabel(true)
-    const userType = getUserType('user')
+    const user = getUserType('user')
+    const userType = user?.match(/\((.*?)\)/)?.[1]
+
     const reqBodyForExecSalaryComp = {
       industry: industryName,
       revenue: revenue,

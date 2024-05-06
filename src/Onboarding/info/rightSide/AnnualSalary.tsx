@@ -104,6 +104,7 @@ const AnnualSalary = ({
       sec_data: Number(sliderValue),
     }
     handleChangeQut && handleChangeQut(qutParam)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sliderValue])
 
   const [errorLabel, setErrorLabel] = useState(false)
@@ -119,11 +120,14 @@ const AnnualSalary = ({
       const cashBonus = calculatePercentages(test[0]?.answer, sliderValue)
       setAnnualCash(cashBonus)
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sliderValue])
 
   const handleAfterChange = (value: any) => {
     setSliderData(value)
-    const userType = getUserType('user')
+    const user = getUserType('user')
+    const userType = user?.match(/\((.*?)\)/)?.[1]
+
     const reqBodyForExecSalaryComp = {
       industry: industryName,
       revenue: revenue,

@@ -73,14 +73,18 @@ const PageContent2 = (props: any) => {
     setFormData({ ...formData, [type]: filteredValue })
   }
   const role = formSelect['1'][0].value
-  const roleABBR = role.substring(role.length - 4, role.length - 1)
+
+  const roleABBR = role.match(/\((.*?)\)/)[1]
+
   useEffect(() => {
     console.log(
       Object.values(formData).every((x: any) => x != '' || x.length != 0),
     )
     // if (Object.values(formData).every((x) => x != '' || x.length != 0))
     handleChange(formData)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [formData])
+  
   return (
     <>
       <Formik

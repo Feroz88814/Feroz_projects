@@ -13,7 +13,8 @@ const AllSet = () => {
   //const router = useRouter()
   useRemoveBodyBorder()
   const handleSubmit = () => {
-    const userType = getUserType('user')
+    const user = getUserType('user')
+    const userType = user?.match(/\((.*?)\)/)?.[1]
 
     const formUrl =
       '/onboarding/' + userType + '/revenue-growth-over-the-past-three-years'

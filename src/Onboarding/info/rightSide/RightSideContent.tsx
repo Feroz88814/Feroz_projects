@@ -49,7 +49,9 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
   const [revenue, setRevenue] = useState<any>()
   // we need to change it in later stage
   const [data, setData] = React.useState<any[]>([])
-  const userType = getUserType('user')
+  const userRole = getUserType('user')
+  const userType=userRole?.match(/\((.*?)\)/)?.[1]
+
   const isIndustryGroup =
     router?.query?.info ===
     'during-my-career-i-have-worked-in-these-industry-groups'
@@ -297,7 +299,8 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
   }, [])
 
   React.useEffect(() => {
-    const userType = getUserType('user')
+    // const user = getUserType('user')
+    // const userType = user?.match(/\((.*?)\)/)?.[1]
     if (userType) {
       getUserdetails()
         .then((res) => {
