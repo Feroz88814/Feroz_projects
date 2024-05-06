@@ -17,26 +17,24 @@ const CompleteSearch = () => {
   const router = useRouter()
   const totalSteps = 3
   const [currentStep, setCurrentStep] = useState(1)
-  const [paymentdetails, setPaymentDetails] = useState<any>()
   const [profileData1, setProfileData1] = useState<any>(null)
 
-  const handleNextStep = () => {
-    console.log('Current step:', currentStep)
+  const handleNextStep = (values?: any) => {
     if (currentStep === 2) {
       const newRequest = {
-        card_number: paymentdetails?.card_number,
-        expiration_date: paymentdetails?.expire_date,
-        first_name: paymentdetails?.user_name,
-        last_name: paymentdetails?.last_name,
+        card_number: values?.card_number,
+        expiration_date: values?.expire_date,
+        first_name: profileData1?.[0]?.user_name,
+        last_name: profileData1?.[0]?.last_name,
         amount_total: '1',
         card_type: 'debitcard',
-        name_on_card: paymentdetails?.name_on_card,
-        cvv: paymentdetails?.cvv,
+        name_on_card: values?.name_on_card,
       }
       makePayment(newRequest).then((res: any) => {
-        console.log(res?.data)
+        if (res?.data) {
+          setCurrentStep(currentStep + 1)
+        }
       })
-      console.log(paymentdetails, 'paymentdetails')
     } else {
       if (currentStep < totalSteps) {
         setCurrentStep(currentStep + 1)
@@ -58,11 +56,10 @@ const CompleteSearch = () => {
         ? JSON.parse(profileData[0])
         : JSON.parse(profileData)
       setProfileData1(parsedProfileData)
+    } else {
+      router.push('/companieslite/officers/CFO')
     }
   }, [router.query])
-
-  console.log('--feroz--', profileData1)
-  console.log(paymentdetails, 'paymentdetails')
 
   return (
     <DashboardLayout>
@@ -99,12 +96,9 @@ const CompleteSearch = () => {
                 />
               )}
               {currentStep === 2 && (
-                <PayentPage
-                  handleNextStep={handleNextStep}
-                  setPaymentDetails={setPaymentDetails}
-                />
+                <PayentPage handleNextStep={handleNextStep} />
               )}
-              {currentStep === 3 && <CloseSearch />}
+              {currentStep === 3 && <CloseSearch data={profileData1} />}
               {/* {currentStep !== 3 && (
                 <div className={`d-flex justify-content-center mt-4`}>
                   <button
