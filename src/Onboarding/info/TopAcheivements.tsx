@@ -14,19 +14,24 @@ const TopAcheivements = ({
   alldata,
   setIsVideoSmall,
 }: any) => {
-  const getrole: any = Object.values(alldata).filter(
-    (value: any) =>
-      value?.answer_type === 'cRole' || value?.answer_type === 'myManager',
-  )
-  const mystring = getrole?.length
-    ? typeof getrole?.[0]?.answer === 'string'
-      ? getrole?.[0]?.answer
-      : getrole?.[0]?.answer?.[0]
-    : 'Chief Executive Officer (CEO)'
-  console.log(mystring, 'mystring')
+  // const getrole: any = Object.values(alldata).filter(
+  //   (value: any) =>
+  //     value?.answer_type === 'cRole' || value?.answer_type === 'myManager',
+  // )
+  // const mystring = getrole?.length
+  //   ? typeof getrole?.[0]?.answer === 'string'
+  //     ? getrole?.[0]?.answer
+  //     : getrole?.[0]?.answer?.[0]
+  //   : 'Chief Executive Officer (CEO)'
+  // console.log(mystring, 'mystring')
+  const currentRole =
+    localStorage.getItem('user') || 'Chief Executive Officer (CEO)'
+  const role =
+    currentRole !== 'CEO' ? currentRole : 'Chief Executive Officer (CEO)'
+  console.log(currentRole, 'currentRole')
   const selectedAchievements = data?.onboardingOption
     .find((option: any) => option.acf_fc_layout === 'multilevel_dropdown')
-    ?.multilevel_dropdown?.find((obj: any) => obj.main_option === mystring)
+    ?.multilevel_dropdown?.find((obj: any) => obj.main_option === role)
   // const options = useMemo(
   //   () =>
   //     selectedAchievements?.sub_options.map((option: any) => ({
@@ -46,7 +51,8 @@ const TopAcheivements = ({
     setIsVideoSmall(true)
   }, [setIsVideoSmall])
 
-  const initialSelectedOption = alldata[data?.postID]?.answer || []
+  const initialSelectedOption =
+    role === currentRole ? alldata[data?.postID]?.answer : []
 
   const [selectedOptions, setSelectedOptions] = React.useState<string[]>(
     initialSelectedOption,

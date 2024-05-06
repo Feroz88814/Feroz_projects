@@ -122,7 +122,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const userDetails = JSON.parse(localStorage.getItem('userDetails') || '')
-      const batchNo = userDetails?.batch_number-1 || ''
+      const batchNo = userDetails?.batch_number - 1 || ''
       getDashboarddata(batchNo)
         .then((res: any) => {
           if (
@@ -155,7 +155,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
         })
         .catch((err) => console.error('Error fetching dashboard data:', err))
     }
-  }, [router.query.info])
+  }, [])
 
   const [percentShare, setPercentShare] = useState<any>(null)
   const handleNextStep = () => {

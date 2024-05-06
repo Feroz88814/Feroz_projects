@@ -47,9 +47,9 @@ const CStep1 = (props: any) => {
           placeholder="My Manager is"
           values={manager}
           onChange={(selected: any) => {
-            const matches = selected[0].value.match(/\((.*?)\)/)
-            const role = matches ? matches[1] : null
-            localStorage.setItem('user', role)
+            // const matches = selected[0].value.match(/\((.*?)\)/)
+            // const role = matches ? matches[1] : null
+            localStorage.setItem('user', selected[0].value)
             setManager(selected)
           }}
           options={options}
