@@ -11,9 +11,11 @@ export const getLoggedInUser = () => {
   const userDetails = localStorage.getItem('userDetails')
   return userDetails
 }
-export const getDashboarddata = async () => {
+export const getDashboarddata = async (no?: any) => {
   try {
-    const response = await api.get(base_url_app + '/token/get-my-data')
+    const response = await api.get(
+      base_url_app + '/token/get-my-data/' + (no || ''),
+    )
     return response
   } catch (err: any) {
     return err.response

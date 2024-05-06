@@ -180,9 +180,9 @@ const CompanyInfo = ({ companydata, data, postdata, setLoading }: any) => {
         if (res?.data.success) {
           getUserdetails()
           showToast('Profile updated successfully', 'success')
-          // setTimeout(() => {
-          //   window.location.reload()
-          // }, 100)
+          setTimeout(() => {
+            window.location.reload()
+          }, 100)
         } else {
           showToast('Something went wrong, please try again later')
         }

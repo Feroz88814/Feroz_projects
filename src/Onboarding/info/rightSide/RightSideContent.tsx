@@ -120,37 +120,41 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
   }, [data, router.query.info, currentStep])
 
   useEffect(() => {
-    getDashboarddata()
-      .then((res: any) => {
-        if (
-          res &&
-          res.data &&
-          res.data.answersdata &&
-          res.data.answersdata.length > 0
-        ) {
-          //localStorage.setItem('80%data', JSON.stringify(res.data.answersdata))
-          const newData: { [key: string]: any } = {}
-          res.data.answersdata.forEach((answer: any) => {
-            newData[answer.question_id] = {
-              _id: answer._id,
-              user_id: answer.user_id,
-              question_id: answer.question_id,
-              key_attribute: answer.key_attribute,
-              answer_type: answer.answer_type,
-              answer: answer.answer,
-              sec_data: answer.sec_data,
-              user_token: answer.user_token,
-              createdAt: answer.createdAt,
-              updatedAt: answer.updatedAt,
-              __v: answer.__v,
-            }
-          })
-          setAllData(newData)
-        } else {
-          console.log('No data found')
-        }
-      })
-      .catch((err) => console.error('Error fetching dashboard data:', err))
+    if (typeof window !== 'undefined') {
+      const userDetails = JSON.parse(localStorage.getItem('userDetails') || '')
+      const batchNo = userDetails?.batch_number-1 || ''
+      getDashboarddata(batchNo)
+        .then((res: any) => {
+          if (
+            res &&
+            res.data &&
+            res.data.answersdata &&
+            res.data.answersdata.length > 0
+          ) {
+            //localStorage.setItem('80%data', JSON.stringify(res.data.answersdata))
+            const newData: { [key: string]: any } = {}
+            res.data.answersdata.forEach((answer: any) => {
+              newData[answer.question_id] = {
+                _id: answer._id,
+                user_id: answer.user_id,
+                question_id: answer.question_id,
+                key_attribute: answer.key_attribute,
+                answer_type: answer.answer_type,
+                answer: answer.answer,
+                sec_data: answer.sec_data,
+                user_token: answer.user_token,
+                createdAt: answer.createdAt,
+                updatedAt: answer.updatedAt,
+                __v: answer.__v,
+              }
+            })
+            setAllData(newData)
+          } else {
+            console.log('No data found')
+          }
+        })
+        .catch((err) => console.error('Error fetching dashboard data:', err))
+    }
   }, [router.query.info])
 
   const [percentShare, setPercentShare] = useState<any>(null)
@@ -243,7 +247,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
       setCurrentStep(currentStep - 1)
       router.push(`/onboarding/${userType}/${pageSlugs[currentStep - 2]}`)
     } else {
-      router.push(`/onboarding/${userType}`)
+      router.push(`/onboarding/`)
     }
   }
 

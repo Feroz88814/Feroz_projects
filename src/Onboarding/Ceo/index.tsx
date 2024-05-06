@@ -38,38 +38,44 @@ const CEOPage = (props: VideoTypeProps) => {
 
   useEffect(() => {
     if (isuserLoggedIn()) {
-      getDashboarddata()
-        .then((res: any) => {
-          if (
-            res &&
-            res.data &&
-            res.data.answersdata &&
-            res.data.answersdata.length > 0
-          ) {
-            const newData: { [key: string]: any } = {}
-            res.data.answersdata.forEach((answer: any) => {
-              newData[answer.question_id] = {
-                _id: answer._id,
-                user_id: answer.user_id,
-                question_id: answer.question_id,
-                key_attribute: answer.key_attribute,
-                answer_type: answer.answer_type,
-                answer: answer.answer,
-                sec_data: answer.sec_data,
-                user_token: answer.user_token,
-                createdAt: answer.createdAt,
-                updatedAt: answer.updatedAt,
-                __v: answer.__v,
-                user_profile_id: answer.user_profile_id,
-              }
-            })
+      if (typeof window !== 'undefined') {
+        const userDetails = JSON.parse(
+          localStorage.getItem('userDetails') || '',
+        )
+        const batchNo = userDetails?.batch_number - 1 || ''
+        getDashboarddata(batchNo)
+          .then((res: any) => {
+            if (
+              res &&
+              res.data &&
+              res.data.answersdata &&
+              res.data.answersdata.length > 0
+            ) {
+              const newData: { [key: string]: any } = {}
+              res.data.answersdata.forEach((answer: any) => {
+                newData[answer.question_id] = {
+                  _id: answer._id,
+                  user_id: answer.user_id,
+                  question_id: answer.question_id,
+                  key_attribute: answer.key_attribute,
+                  answer_type: answer.answer_type,
+                  answer: answer.answer,
+                  sec_data: answer.sec_data,
+                  user_token: answer.user_token,
+                  createdAt: answer.createdAt,
+                  updatedAt: answer.updatedAt,
+                  __v: answer.__v,
+                  user_profile_id: answer.user_profile_id,
+                }
+              })
 
-            setAllData(newData)
-          } else {
-            console.log('No data found')
-          }
-        })
-        .catch((err) => console.error('Error fetching dashboard data:', err))
+              setAllData(newData)
+            } else {
+              console.log('No data found')
+            }
+          })
+          .catch((err) => console.error('Error fetching dashboard data:', err))
+      }
     }
   }, [])
 

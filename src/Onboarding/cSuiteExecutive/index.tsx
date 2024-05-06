@@ -35,8 +35,11 @@ const CsuiteExecutive = (props: VideoTypeProps) => {
   })
   useEffect(() => {
     if (isuserLoggedIn()) {
-      getDashboarddata()
-        .then((res: any) => {
+      if (typeof window !== 'undefined') {
+        const userDetails = JSON.parse(localStorage.getItem('userDetails') || '')
+        const batchNo = userDetails?.batch_number-1 || ''
+        getDashboarddata(batchNo)
+          .then((res: any) => {
           if (
             res &&
             res.data &&
@@ -66,7 +69,7 @@ const CsuiteExecutive = (props: VideoTypeProps) => {
           }
         })
         .catch((err) => console.error('Error fetching dashboard data:', err))
-    }
+    }}
   }, [])
 
   const [loading, setLoading] = useState(false)
