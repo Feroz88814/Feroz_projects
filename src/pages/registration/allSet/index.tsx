@@ -14,7 +14,7 @@ const AllSet = () => {
   useRemoveBodyBorder()
   const handleSubmit = () => {
     const user = getUserType('user')
-    const userType = user?.match(/\((.*?)\)/)?.[1]
+    const userType = user !== 'CEO' ? user?.match(/\((.*?)\)/)?.[1] : 'CEO'
 
     const formUrl =
       '/onboarding/' + userType + '/revenue-growth-over-the-past-three-years'
@@ -30,8 +30,8 @@ const AllSet = () => {
 
       {/* only mobile */}
       <div className={`${styles.act_mobileLogo} act-mob-logabs`}>
-          <Image src={Brandlogo} alt="brand logo" />
-        </div>
+        <Image src={Brandlogo} alt="brand logo" />
+      </div>
       <div
         className={`${styles.act_onboardContent} onboardContentbetween h-100`}
       >
@@ -64,7 +64,10 @@ const AllSet = () => {
 
           <p className="fs-18">
             Not sure how Actualized works?{' '}
-            <Link className="act-link act-link--pri text-capitalize" href={'/contact'}>
+            <Link
+              className="act-link act-link--pri text-capitalize"
+              href={'/contact'}
+            >
               {' '}
               Explore here
             </Link>

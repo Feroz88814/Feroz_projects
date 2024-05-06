@@ -50,7 +50,8 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
   // we need to change it in later stage
   const [data, setData] = React.useState<any[]>([])
   const userRole = getUserType('user')
-  const userType=userRole?.match(/\((.*?)\)/)?.[1]
+  const userType =
+    userRole !== 'CEO' ? userRole?.match(/\((.*?)\)/)?.[1] : 'CEO'
 
   const isIndustryGroup =
     router?.query?.info ===

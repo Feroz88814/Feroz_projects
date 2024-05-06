@@ -1,6 +1,7 @@
 import React from 'react'
 import styles from '../../../../../Companydashboard/dashboard/dashboard.module.scss'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
+import * as Yup from 'yup'
 import { showToast } from '../../../../../Components/Common/Methods'
 interface PaymentOptions {
   id: any
@@ -14,8 +15,10 @@ const PaymentOption: PaymentOptions[] = [
   // { id: 3, value: 'Stripe', label: 'Stripe' },
 ]
 
-const PaymentDetails = ({ handleNextStep, setPaymentDetails }: any) => {
-  const [selectedOption, setSelectedOption] = React.useState<string | null>('')
+const PaymentDetails = ({ handleNextStep }: any) => {
+  const [selectedOption, setSelectedOption] = React.useState<string | null>(
+    'Credit/Debit Card',
+  )
   const [isLoading, setIsLoading] = React.useState(false)
   const handleOptionClick = (option: string) => {
     setSelectedOption(option)
@@ -28,18 +31,29 @@ const PaymentDetails = ({ handleNextStep, setPaymentDetails }: any) => {
         name_on_card: '',
         card_number: '',
         expire_date: '',
-        cvv: '',
       }}
-      // validationSchema={() => {
-      //   // Default empty schema if none of the conditions match
-      // }}
+      validationSchema={() => {
+        return Yup.object().shape({
+          name_on_card: Yup.string().required('Name on card is required'),
+          card_number: Yup.number()
+            .label('Card number')
+            .typeError('Card number must be a numbers')
+            .required('Card number is required')
+            .test('card-match', 'Invalid Card number', function (value: any) {
+              return value.toString().length === 16
+            }),
+          expire_date: Yup.number()
+            .label('Expiry Date')
+            .required('Expiry Date')
+            .test('expiry-date', 'Invalid Expiry Date', function (value: any) {
+              return value.toString().length === 4
+            }),
+        })
+      }}
       onSubmit={(values, {}) => {
         try {
           setIsLoading(true) // Start loading
-          handleNextStep()
-          // Add your form submission logic here
-          console.log(values)
-          setPaymentDetails(values)
+          handleNextStep(values)
         } catch (error) {
           console.error('Error:', error) // Log any errors
           showToast('An error occurred') // Show generic error message
@@ -72,18 +86,18 @@ const PaymentDetails = ({ handleNextStep, setPaymentDetails }: any) => {
             <div className={`${styles['custom-dropdown']}`}>
               <h4 className="fs-20 fw-semibold mt-5">Card Details</h4>
             </div>
-            <div className={` form-floating`}>
+            <div>
               <Field
                 type="name_on_card"
                 className="form-control"
                 name="name_on_card"
                 id="name_on_card"
                 autoComplete="off"
-                placeholder=" "
+                placeholder=" Name on card"
               />
-              <label htmlFor="name_on_card" className="form-label px-0">
+              {/* <label htmlFor="name_on_card" className="form-label px-0">
                 Name on card
-              </label>
+              </label> */}
               <ErrorMessage
                 className="error"
                 name="name_on_card"
@@ -91,43 +105,46 @@ const PaymentDetails = ({ handleNextStep, setPaymentDetails }: any) => {
               />
             </div>
             <div className="d-flex justify-content-between mt-3">
-              <div className={`${styles['field-label-suit']} form-floating`}>
+              <div className={`${styles['field-label-suit']}`}>
                 <Field
                   type="card_number"
                   className="form-control"
                   name="card_number"
                   id="card_number"
                   autoComplete="off"
-                  placeholder=" "
+                  placeholder="Card Number"
+                  maxLength="16"
                 />
-                <label htmlFor="card_number" className="form-label">
+                {/* <label htmlFor="card_number" className="form-label">
                   Card Number
-                </label>
+                </label> */}
                 <ErrorMessage
                   className="error"
                   name="card_number"
                   component="div"
                 />
               </div>
-              <div className={`${styles['field-label-expire']} form-floating`}>
+              <div className={`${styles['field-label-expire']} ml-2`}>
                 <Field
                   type="expire_date"
                   className="form-control"
                   name="expire_date"
                   id="expire_date"
+                  label="Expiry Date"
                   autoComplete="off"
-                  placeholder=" "
+                  placeholder="MMYY"
+                  maxLength="4"
                 />
-                <label htmlFor="expire_date" className="form-label px-0">
+                {/* <label htmlFor="expire_date" className="form-label px-0">
                   Expiry Date
-                </label>
+                </label> */}
                 <ErrorMessage
                   className="error"
                   name="expire_date"
                   component="div"
                 />
               </div>
-              <div className={`${styles['field-label-cvv']} form-floating`}>
+              {/* <div className={`${styles['field-label-cvv']} form-floating`}>
                 <Field
                   type="cvv"
                   className="form-control"
@@ -140,7 +157,7 @@ const PaymentDetails = ({ handleNextStep, setPaymentDetails }: any) => {
                   CVV
                 </label>
                 <ErrorMessage className="error" name="cvv" component="div" />
-              </div>
+              </div> */}
             </div>
           </div>
           <div className={`d-flex justify-content-center mt-4`}>

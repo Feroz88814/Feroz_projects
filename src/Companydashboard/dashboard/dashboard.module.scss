@@ -48,7 +48,12 @@
   margin-top: 10px;
   /* Add spacing between heading and paragraph */
 }
-
+.act_dollarIcon {
+  position: absolute;
+  left: 7px;
+  top: 25px;
+  cursor: pointer;
+}
 .act-charts-heading {
   font-size: rem(22px);
   letter-spacing: var(--spacing1);
@@ -142,7 +147,8 @@
 }
 
 .field-label-expire {
-  width: calc(30% - 30px); // Set the width to 50% minus half of the gap
+  width: calc(14% - 30px); // Set the width to 50% minus half of the gap
+  margin-left: 10px;
 }
 
 .field-label-cvv {
@@ -383,8 +389,8 @@
     min-height: 70vh;
   }
 }
-.close_righside{
+.close_righside {
   font-size: 18px;
   font-weight: 600;
-  color: #112C61;
+  color: #112c61;
 }

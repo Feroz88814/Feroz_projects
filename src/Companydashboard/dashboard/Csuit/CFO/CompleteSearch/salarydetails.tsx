@@ -17,22 +17,17 @@ const SalaryPage: React.FC<SalaryPageProps> = ({
   const handleSubmit = async (values: any, { setSubmitting }: any) => {
     try {
       setIsLoading(true) // Start loading
-
       values.shortlisted_id = shortlistedId
       const response = await usersalaryDetails(values)
-      console.log('API Response:', response.data)
-
       if (response.data.status === true) {
-        showToast(response.data.message, 'success') // Show success message
-        setTimeout(() => {
-          handleNextStep() // Move to next step after 2 seconds
-        }, 2000)
+        //showToast(response.data.message, 'success') // Show success message
+        //setTimeout(() => {
+        handleNextStep() // Move to next step after 2 seconds
+        //}, 2000)
       } else {
-        console.error('Error:', response.message)
         showToast(response.message) // Show error message
       }
     } catch (error) {
-      console.error('Error:', error) // Log any errors
       showToast('An error occurred') // Show generic error message
     } finally {
       setIsLoading(false) // Stop loading
@@ -58,9 +53,10 @@ const SalaryPage: React.FC<SalaryPageProps> = ({
                 Annual Base Salary
               </label>
               <div className="col-md-6 form-floating ">
+                <div className={`${styles.act_dollarIcon}`}>$</div>
                 <Field
                   type="number"
-                  className="form-control"
+                  className={`form-control mx-3`}
                   name="annual_base_salary"
                   id="annual_base_salary"
                   autoComplete="off"
@@ -78,9 +74,10 @@ const SalaryPage: React.FC<SalaryPageProps> = ({
                 Annual Cash Bonus
               </label>
               <div className="col-md-6 form-floating ">
+                <div className={`${styles.act_dollarIcon}`}>$</div>
                 <Field
                   type="number"
-                  className="form-control"
+                  className={`form-control mx-3`}
                   name="annual_cash_bonus"
                   id="annual_cash_bonus"
                   autoComplete="off"
@@ -98,9 +95,10 @@ const SalaryPage: React.FC<SalaryPageProps> = ({
                 Annual Stock Grant Value
               </label>
               <div className="col-md-6 form-floating ">
+                <div className={`${styles.act_dollarIcon}`}>$</div>
                 <Field
                   type="number"
-                  className="form-control"
+                  className={`form-control mx-3`}
                   name="annual_stock_grant_value"
                   id="annual_stock_grant_value"
                   autoComplete="off"
@@ -120,7 +118,7 @@ const SalaryPage: React.FC<SalaryPageProps> = ({
               <div className="col-md-6 form-floating ">
                 <Field
                   type="number"
-                  className="form-control"
+                  className={`form-control mx-3`}
                   name="stock_option_units"
                   id="stock_option_units"
                   autoComplete="off"

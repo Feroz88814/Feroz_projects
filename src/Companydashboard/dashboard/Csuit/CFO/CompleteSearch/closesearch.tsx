@@ -1,7 +1,8 @@
 import React from 'react'
 // import styles from '../../../../../Companydashboard/dashboard/dashboard.module.scss'
 import Link from 'next/link'
-const CloseSearch = () => {
+const CloseSearch = ({ data }: any) => {
+  console.log(data, 'daaaaaaaaaaaaaa')
   return (
     <div
       className="container d-flex justify-content-end flex-column"
