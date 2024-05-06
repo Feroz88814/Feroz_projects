@@ -5,6 +5,7 @@ import UserInfo from '../UserInfo'
 import styles from './Userprofile.module.scss'
 import { showToast } from '../Methods'
 import { authLogout } from '../../../pages/api/auth'
+import { getUserType } from '../../../pages/api/onboarding'
 
 const UserProfile = () => {
   const { userLoggedIn, setUserLoggedIn } = React.useContext(CommonContext)
@@ -21,11 +22,10 @@ const UserProfile = () => {
       showToast('Some things went wrong')
     }
   }
-  const userRole: any =
-    typeof window !== 'undefined' ? localStorage.getItem('user') : ''
+  const userRole: any = typeof window !== 'undefined' ? getUserType('user') : ''
 
-    const userType=userRole?.match(/\((.*?)\)/)?.[1]
-
+  const userType =
+    userRole !== 'CEO' ? userRole?.match(/\((.*?)\)/)?.[1] : 'CEO'
   const [user, setUser] = useState<any>(null)
 
   useEffect(() => {

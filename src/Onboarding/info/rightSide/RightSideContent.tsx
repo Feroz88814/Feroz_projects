@@ -124,7 +124,9 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      const userDetails = JSON.parse(localStorage.getItem('userDetails') || '')
+      const userDetails =
+        localStorage.getItem('userDetails') &&
+        JSON.parse(localStorage.getItem('userDetails') || '')
       const batchNo = userDetails?.batch_number - 1 || ''
       getDashboarddata(batchNo)
         .then((res: any) => {
