@@ -3,6 +3,7 @@ import styles from '../ModalContent/modal.module.scss'
 import Accordion from 'react-bootstrap/Accordion'
 import RangeSlider from '../../../../../../Components/Common/rangeInput'
 import { companyUpdateSearch } from '../../../../../../pages/api/companiesLite'
+import { FloatingLabel, Form } from 'react-bootstrap'
 
 function RoleInformation({ userData, data }: any) {
   const selectedRole = userData?.candidate_role
@@ -20,10 +21,9 @@ function RoleInformation({ userData, data }: any) {
   }, [selectedAchievements])
 
   const [selectedOptions, setSelectedOptions] = React.useState<string[]>([])
-  const [sliderValue, setSliderValue] = React.useState<[number, number]>([
-    0,
-    userData.experience,
-  ])
+  const [sliderValue, setSliderValue] = React.useState(
+    userData?.min_experience_in_role || 0,
+  )
 
   // useRef to track whether useEffect has already been executed
   const isMounted = useRef(false)
@@ -68,9 +68,12 @@ function RoleInformation({ userData, data }: any) {
     },
   ]
 
+  const [min, setMin] = useState(userData?.min_compensation || 0)
+  const [max, setMax] = useState(userData?.max_compensation || 0)
+
   const selectedRange = slider[0]
-  const handleSliderChange = (value: number | number[]) => {
-    setSliderValue(value as [number, number])
+  const handleSliderChange = (value: any) => {
+    setSliderValue(value)
   }
 
   const handleSubmit = async () => {
@@ -78,6 +81,8 @@ function RoleInformation({ userData, data }: any) {
       search_id: userData._id,
       expected_focus_area: selectedOptions,
       work_experience: sliderValue,
+      min_compensation: min,
+      max_compensation: max,
     }
 
     try {
@@ -92,7 +97,8 @@ function RoleInformation({ userData, data }: any) {
         <Accordion.Item eventKey="0">
           <Accordion.Header className="">
             <p className="fs-18 fw-semibold">
-              Your CFO is expected to focus most on the following areas
+              Your {userData?.candidate_role.match(/\((.*?)\)/)?.[1]} is
+              expected to focus most on the following areas
             </p>
           </Accordion.Header>
           <Accordion.Body>
@@ -127,7 +133,7 @@ function RoleInformation({ userData, data }: any) {
           </Accordion.Header>
           <Accordion.Body className="border-bottom">
             <span className="fs-16 fw-semibold text-light-emphasis">
-              1.Minimum years of work experience at a VP level
+              Minimum years of work experience at a VP level
             </span>
             <div className="orm-floating form-group act-bgtransparent my-5 me-xl-8 pe-xl-8">
               <RangeSlider
@@ -148,6 +154,33 @@ function RoleInformation({ userData, data }: any) {
               <p className="fs-14 mt-3 text-light-emphasis fst-italic">
                 Slide to change value
               </p>
+            </div>
+            <span className="fs-16 fw-semibold text-light-emphasis">
+              Total Compensation Range
+            </span>
+            <div className="row">
+              <FloatingLabel
+                controlId="floatingInput"
+                label="Min (in dollars)"
+                className="form-floating form-group customStyle col-md-6"
+              >
+                <Form.Control
+                  type="number"
+                  value={min}
+                  onChange={(e) => setMin(e.target.value)}
+                />
+              </FloatingLabel>
+              <FloatingLabel
+                controlId="floatingInput"
+                label="Max (in dollars)"
+                className="form-floating form-group customStyle col-md-6"
+              >
+                <Form.Control
+                  type="number"
+                  value={max}
+                  onChange={(e) => setMax(e.target.value)}
+                />
+              </FloatingLabel>
             </div>
           </Accordion.Body>
         </Accordion.Item>

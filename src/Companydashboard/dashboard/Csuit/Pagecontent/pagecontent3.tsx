@@ -77,10 +77,6 @@ const PageContent2 = (props: any) => {
   const roleABBR = role.match(/\((.*?)\)/)[1]
 
   useEffect(() => {
-    console.log(
-      Object.values(formData).every((x: any) => x != '' || x.length != 0),
-    )
-    // if (Object.values(formData).every((x) => x != '' || x.length != 0))
     handleChange(formData)
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [formData])

@@ -27,7 +27,7 @@ import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
 const initialValues = {
   1: '',
   2: '',
-  3: '',
+  3: {inp2 : 0},
 }
 const DashboardLayout = dynamic(
   () => {
@@ -48,7 +48,7 @@ const Executive = () => {
     { state: string; state_code: string; _id: string }[] | undefined
   >()
 
-  
+
   React.useEffect(() => {
     searchCompanyLocationData()
       .then((res) => setCountries(res.data.data))

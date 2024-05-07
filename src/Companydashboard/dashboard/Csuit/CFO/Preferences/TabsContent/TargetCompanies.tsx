@@ -1,50 +1,51 @@
-import React, { useState } from 'react';
-import styles from '../ModalContent/modal.module.scss';
-import { ErrorMessage, Field, Form, Formik } from 'formik';
-import MultiSelect from '../../../../../../Companydashboard/customDropdown/MultiSelect';
-import { companyUpdateSearch } from '../../../../../../pages/api/companiesLite';
+import React, { useState } from 'react'
+import styles from '../ModalContent/modal.module.scss'
+import {  Field, Form, Formik } from 'formik'
+import MultiSelect from '../../../../../../Companydashboard/customDropdown/MultiSelect'
+import { companyUpdateSearch } from '../../../../../../pages/api/companiesLite'
 
 function TargetCompanies({ userData, data }: any) {
-
   const options = data[1]?.onboardingOption[0]?.onboading_dropdown?.map(
-    (el: any) => ({ value: el.items, label: el.items })
-  );
+    (el: any) => ({ value: el.items, label: el.items }),
+  )
 
-
-  const [jobRoles, setJobRoles] = useState<any[]>([]);
+  const [jobRoles, setJobRoles] = useState<any[]>([])
   const initialValues = {
-    ticket_symbol: userData.min_revenue ? userData.min_revenue.toString() : '',
-    company_name: userData.max_revenue ? userData.max_revenue.toString() : '',
+    ticket_symbol: userData.min_revenue ? userData.min_revenue / 1000000 : '',
+    company_name: userData.max_revenue ? userData.max_revenue / 1000000 : '',
   }
+
   React.useEffect(() => {
-    setJobRoles(userData.target_industry || []); 
-  }, [userData]);
+    const initial =
+      userData?.target_industry?.map((el: any) => ({
+        label: el,
+        value: el,
+      })) || []
+    setJobRoles(initial)
+  }, [userData])
 
   let joinArray = jobRoles?.map((item) => item.value)
 
- 
   const handleSubmit = async (values: any) => {
     const reqPayload: any = {
       search_id: userData._id,
       target_industry: joinArray,
-      min_revenue: values.ticket_symbol,
-      max_revenue: values.company_name,
+      min_revenue: values.ticket_symbol * 1000000,
+      max_revenue: values.company_name * 1000000,
     }
     try {
       await companyUpdateSearch(reqPayload)
       // const updatedUserData = await getConnectData(userData._id);
-
     } catch (error) {
       console.error('Error updating search:', error)
     }
   }
 
-  const handleSelectChange = (selectedValues: any[]) => {
-    console.log('qniidubw', selectedValues)
-    setJobRoles(selectedValues)
+  // const handleSelectChange = (selectedValues: any[]) => {
+  //   console.log('qniidubw', selectedValues)
+  //   setJobRoles(selectedValues)
+  // }
 
-  }
-console.log(jobRoles,"jobRoleee")
   return (
     <div>
       <Formik initialValues={initialValues} onSubmit={handleSubmit}>
@@ -54,7 +55,7 @@ console.log(jobRoles,"jobRoleee")
               <h4 className="fs-20 fw-semibold">Target Industry Sector</h4>
               <MultiSelect
                 options={options}
-                setSelectedvalues={handleSelectChange}
+                setSelectedvalues={setJobRoles}
                 selectedvalues={jobRoles}
               />
             </div>
@@ -64,11 +65,11 @@ console.log(jobRoles,"jobRoleee")
             </h4>
             <div className="row mx-2">
               <div className={`${styles.fixed_label} form-floating col-md-6`}>
-                <label htmlFor="ticket_symbol" className="form-label" >
+                <label htmlFor="ticket_symbol" className="form-label">
                   Min (in millions of dollars)
                 </label>
                 <Field
-                  type="ticket_symbol"
+                  type="number"
                   className="form-control"
                   name="ticket_symbol"
                   id="ticket_symbol"
@@ -76,19 +77,16 @@ console.log(jobRoles,"jobRoleee")
                   placeholder=" "
                 />
                 <span>$</span>
-                <ErrorMessage
-                  className="error"
-                  name="ticket_symbol"
-                  component="div"
-                />
               </div>
 
-              <div  className={`${styles.fixed_label} form-floating col-md-6 mt-3 mt-md-0`}>
+              <div
+                className={`${styles.fixed_label} form-floating col-md-6 mt-3 mt-md-0`}
+              >
                 <label htmlFor="company_name" className="form-label">
                   Max (in millions of dollars)
                 </label>
                 <Field
-                  type="company_name"
+                  type="number"
                   className="form-control"
                   name="company_name"
                   id="company_name"
@@ -96,11 +94,6 @@ console.log(jobRoles,"jobRoleee")
                   placeholder=" "
                 />
                 <span>$</span>
-                <ErrorMessage
-                  className="error"
-                  name="company_name"
-                  component="div"
-                />
               </div>
             </div>
           </div>
