@@ -20,7 +20,7 @@ const CompleteSearch = () => {
   const totalSteps = 3
   const [currentStep, setCurrentStep] = useState(1)
   const [profileData1, setProfileData1] = useState<any>(null)
-
+  const [loading, setLoading] = useState(false)
   useEffect(() => {
     setCurrentRole(router.query?.subTitle)
   }, [])
@@ -35,10 +35,12 @@ const CompleteSearch = () => {
         card_type: 'debitcard',
         name_on_card: values?.name_on_card,
       }
+      setLoading(true)
       makePayment(newRequest).then((res: any) => {
         if (res?.data?.success) {
           setCurrentStep(currentStep + 1)
         } else {
+          setLoading(false)
           showToast('Payment failed, please try again')
         }
       })
@@ -67,7 +69,7 @@ const CompleteSearch = () => {
       router.push('/companieslite/officers/CFO')
     }
   }, [router.query])
-
+  console.log(loading, 'lllllllllllllllllllllllll')
   return (
     <DashboardLayout>
       <div className={styles['act-dashboard-head']}>
@@ -103,7 +105,7 @@ const CompleteSearch = () => {
                 />
               )}
               {currentStep === 2 && (
-                <PayentPage handleNextStep={handleNextStep} />
+                <PayentPage handleNextStep={handleNextStep} loading={loading} />
               )}
               {currentStep === 3 && <CloseSearch title={currentRole} />}
               {/* {currentStep !== 3 && (

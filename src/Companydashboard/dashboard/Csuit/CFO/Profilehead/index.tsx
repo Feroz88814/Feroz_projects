@@ -90,7 +90,7 @@ const ProfileHead = ({
       imageUrl: Icon2,
     },
     {
-      title: `${profileData1 && profileData1[0]?.location}`,
+      title: `${(profileData1 && profileData1[0]?.location) || '--'}`,
       imageUrl: Icon3,
     },
   ]

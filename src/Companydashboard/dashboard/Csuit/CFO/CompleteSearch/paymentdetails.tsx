@@ -15,14 +15,15 @@ const PaymentOption: PaymentOptions[] = [
   // { id: 3, value: 'Stripe', label: 'Stripe' },
 ]
 
-const PaymentDetails = ({ handleNextStep }: any) => {
+const PaymentDetails = ({ handleNextStep, loading }: any) => {
   const [selectedOption, setSelectedOption] = React.useState<string | null>(
     'Credit/Debit Card',
   )
-  const [isLoading, setIsLoading] = React.useState(false)
+
   const handleOptionClick = (option: string) => {
     setSelectedOption(option)
   }
+
   return (
     <Formik
       initialValues={{
@@ -52,7 +53,6 @@ const PaymentDetails = ({ handleNextStep }: any) => {
       }}
       onSubmit={(values, {}) => {
         try {
-          setIsLoading(true) // Start loading
           handleNextStep(values)
         } catch (error) {
           console.error('Error:', error) // Log any errors
@@ -164,9 +164,9 @@ const PaymentDetails = ({ handleNextStep }: any) => {
             <button
               type="submit"
               className={`${styles.act_stepNext} act-btn act-btn-primary fs-16 mt-0`}
-              disabled={!dirty || !isValid || isLoading} // Disable button when loading
+              disabled={!dirty || !isValid || loading} // Disable button when loading
             >
-              {isLoading ? 'Loading...' : 'Save & Next'}
+              {loading ? 'Loading...' : 'Save & Next'}
             </button>
           </div>
         </Form>

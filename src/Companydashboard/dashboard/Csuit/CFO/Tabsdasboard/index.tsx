@@ -61,11 +61,12 @@ const TabsDasboard: React.FC<TabsDasboardProps> = ({
   React.useEffect(() => {
     const params = {
       key: 'offer_status',
-      value: 'Offer Accepted',
+      values: 'Offer Accepted',
       search_id: searchId,
     }
 
     shortlistedCompany(params).then((res: any) => {
+      console.log(res?.data?.data, 'res?.data?.data')
       const interData = res?.data?.data?.filter(
         (user: any) => user.offer_status === 'Offer Sent',
       )
