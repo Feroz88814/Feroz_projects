@@ -27,7 +27,6 @@ const TabsDasboard: React.FC<TabsDasboardProps> = ({
   const params = useParams()
   const { croles } = router.query
   const searchId = params?.croles?.[1] || croles?.[1] || userData?._id
-  console.log(searchId, 'searchIdsearchIdsearchId')
   React.useEffect(() => {
     const params = {
       key: 'shortlisted_status',
@@ -62,7 +61,7 @@ const TabsDasboard: React.FC<TabsDasboardProps> = ({
   React.useEffect(() => {
     const params = {
       key: 'offer_status',
-      value: 'Offer Sent',
+      value: 'Offer Accepted',
       search_id: searchId,
     }
 

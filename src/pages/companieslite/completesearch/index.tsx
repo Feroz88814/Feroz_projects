@@ -1,5 +1,5 @@
 // pages/onboarding/role/[role].tsx
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import SalaryPage from '../../../Companydashboard/dashboard/Csuit/CFO/CompleteSearch/salarydetails'
 import PayentPage from '../../../Companydashboard/dashboard/Csuit/CFO/CompleteSearch/paymentdetails'
 import CloseSearch from '../../../Companydashboard/dashboard/Csuit/CFO/CompleteSearch/closesearch'
@@ -12,27 +12,34 @@ import styleCard from '../../../Companydashboard/dashboard/Csuit/CFO/Tabsdasboar
 import ProflieHead from '../../../Companydashboard/dashboard/Csuit/CFO/Profilehead'
 import ProgressBar from '../../../Companydashboard/Common/ProgressBar'
 import { makePayment } from '../../api/companiesLite'
+import { showToast } from '../../../Components/Common/Methods'
 const CompleteSearch = () => {
   const stepLabels = ['Enter Salary Details', 'Make Payment', 'Close Search']
   const router = useRouter()
+  const [currentRole, setCurrentRole] = useState<any>()
   const totalSteps = 3
   const [currentStep, setCurrentStep] = useState(1)
   const [profileData1, setProfileData1] = useState<any>(null)
 
+  useEffect(() => {
+    setCurrentRole(router.query?.subTitle)
+  }, [])
   const handleNextStep = (values?: any) => {
     if (currentStep === 2) {
       const newRequest = {
         card_number: values?.card_number,
         expiration_date: values?.expire_date,
         first_name: profileData1?.[0]?.user_name,
-        last_name: profileData1?.[0]?.last_name,
+        last_name: profileData1?.[0]?.last_name || profileData1?.[0]?.user_name,
         amount_total: '1',
         card_type: 'debitcard',
         name_on_card: values?.name_on_card,
       }
       makePayment(newRequest).then((res: any) => {
-        if (res?.data) {
+        if (res?.data?.success) {
           setCurrentStep(currentStep + 1)
+        } else {
+          showToast('Payment failed, please try again')
         }
       })
     } else {
@@ -98,7 +105,7 @@ const CompleteSearch = () => {
               {currentStep === 2 && (
                 <PayentPage handleNextStep={handleNextStep} />
               )}
-              {currentStep === 3 && <CloseSearch data={profileData1} />}
+              {currentStep === 3 && <CloseSearch title={currentRole} />}
               {/* {currentStep !== 3 && (
                 <div className={`d-flex justify-content-center mt-4`}>
                   <button

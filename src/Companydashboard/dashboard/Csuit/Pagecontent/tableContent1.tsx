@@ -49,7 +49,7 @@ const TableContent1 = ({ userData }: any) => {
       }
       const response = await connectRequest(params)
       setData(response?.data?.data?.[0])
-        window.location.reload()
+      window.location.reload()
       const updatedStatus =
         requestSentMap[userId] === 'Request Sent'
           ? 'Request Declined'
@@ -155,9 +155,9 @@ const TableContent1 = ({ userData }: any) => {
                       <button
                         type="button"
                         className={`${styles.request_button_color} act-btn act-btn-primary fs-12 m-3 w-100`}
-                        onClick={() =>
-                          handleClick(ele.user_id, item.searchdata._id)
-                        }
+                        // onClick={() =>
+                        //   handleClick(ele.user_id, item.searchdata._id)
+                        // }
                       >
                         Request Sent
                       </button>
@@ -166,7 +166,7 @@ const TableContent1 = ({ userData }: any) => {
                         Request Declined
                       </p>
                     ) : ele.shortlisted_status === 'Accepted' ? (
-                      <p className="fs-18 fw-semibold txt-green m-3 w-100">
+                      <p className="fs-18 fw-semibold text-success pt-2 m-3 w-100">
                         Accepted
                       </p>
                     ) : (
@@ -213,9 +213,9 @@ const TableContent1 = ({ userData }: any) => {
                     <button
                       type="button"
                       className={`${styles.request_button_color} act-btn act-btn-primary fs-12 m-3 w-100`}
-                      onClick={() =>
-                        handleClick(ele.user_id, item.searchdata._id)
-                      }
+                      // onClick={() =>
+                      //   handleClick(ele.user_id, item.searchdata._id)
+                      // }
                     >
                       Request Sent
                     </button>
@@ -224,7 +224,7 @@ const TableContent1 = ({ userData }: any) => {
                       Request Declined
                     </p>
                   ) : ele.shortlisted_status === 'Accepted' ? (
-                    <p className="fs-18 fw-semibold txt-green m-3 w-100">
+                    <p className="fs-18 fw-semibold text-success pt-3 m-3 w-100">
                       Accepted
                     </p>
                   ) : (

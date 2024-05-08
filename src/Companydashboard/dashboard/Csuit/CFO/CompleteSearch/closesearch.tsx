@@ -1,8 +1,7 @@
 import React from 'react'
 // import styles from '../../../../../Companydashboard/dashboard/dashboard.module.scss'
 import Link from 'next/link'
-const CloseSearch = ({ data }: any) => {
-  console.log(data, 'daaaaaaaaaaaaaa')
+const CloseSearch = ({ title }: any) => {
   return (
     <div
       className="container d-flex justify-content-end flex-column"
@@ -10,7 +9,7 @@ const CloseSearch = ({ data }: any) => {
     >
       <div className={`text-center `}>
         <h4 className="fs-20 fw-semibold mt-5 text-body-secondary">
-          CFO Search Complete
+          {title} Search Complete
         </h4>
       </div>
       <div className="d-flex justify-content-center gap-4 m-4">

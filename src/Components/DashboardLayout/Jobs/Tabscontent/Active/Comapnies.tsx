@@ -23,16 +23,18 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
     if (modalContent === 'Accept') {
       router.push({
         pathname: '/executive-dashboard/feedback',
-        query: { data: JSON.stringify(data) }
-      });
+        query: { data: JSON.stringify(data) },
+      }),
+        '/executive-dashboard/feedback'
     } else if (modalContent === 'Decline') {
       router.push({
         pathname: '/executive-dashboard/feedback',
-        query: { data: JSON.stringify(data) }
-      });
+        query: { data: JSON.stringify(data) },
+      }),
+        '/executive-dashboard/feedback'
     }
 
-    closeModal();
+    closeModal()
   }
 
   const handleLaterClick = () => {
@@ -53,38 +55,36 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
   const handleAcceptOffer = async (action: string) => {
     try {
       if (action === 'Offer Accepted') {
-        toggleModal('Accept');
+        toggleModal('Accept')
         const response = await offerAccept({
           shortlisted_id: data[0].shortlisted_id,
           offer_status: action,
-        });
-        console.log(response)
+        })
+        console.log(response, 'AcceptAcceptAcceptAccept')
       } else if (action === 'Declined') {
-        toggleModal('Decline');
+        toggleModal('Decline')
         const response = await offerAccept({
           shortlisted_id: data[0].shortlisted_id,
           offer_status: action,
-        });
+        })
         console.log(response)
       } else {
         const response = await offerAccept({
           shortlisted_id: data[0].shortlisted_id,
           offer_status: action,
-        });
+        })
         console.log(response)
       }
     } catch (error) {
-      console.error('Error:', error);
+      console.error('Error:', error)
       // Handle error
     }
-  };
+  }
 
-
-
-  const toggleModal = (content: "Accept" | "Decline") => {
-    setModalContent(content);
-    setModalIsOpen(true);
-  };
+  const toggleModal = (content: 'Accept' | 'Decline') => {
+    setModalContent(content)
+    setModalIsOpen(true)
+  }
   const isRequestSent = data && data[0]?.shortlisted_status === 'Request Sent'
   const isRequestDeclined =
     data && data[0]?.shortlisted_status === 'Request Declined'
@@ -98,9 +98,9 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
       : isRequestSent && isRequestAccept && !isOfferAccepted && !isOfferAccept
         ? 2
         : isRequestAccept &&
-          !isOfferAccept &&
-          !isOfferAccepted &&
-          !isOfferAccept
+            !isOfferAccept &&
+            !isOfferAccepted &&
+            !isOfferAccept
           ? 3
           : isRequestAccept && isOfferAccepted
             ? 4
@@ -127,13 +127,9 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
   //   }
   // }
 
-
-
   const closeModal = () => {
     setModalIsOpen(false)
   }
-
-
 
   // const incrementClick = () => {
   //   setCurrentStep(currentStep + 1)
@@ -224,13 +220,15 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
               )}
               {isOfferAccepted && !isOfferAccept && (
                 <button
-                  className={`act-btn act-btn-primary ${styles['act-modaloveride-btn']
-                    } ${status === 'Offer Accepted'
+                  className={`act-btn act-btn-primary ${
+                    styles['act-modaloveride-btn']
+                  } ${
+                    status === 'Offer Accepted'
                       ? styles['act-accepted-sucess']
                       : status === 'Declined'
                         ? styles['act-decline']
                         : ''
-                    }`}
+                  }`}
                   onClick={() => handleAcceptOffer('Offer Accepted')}
                 >
                   Accept Offer
@@ -271,10 +269,10 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
                     onSureClick={handleSureClick}
                     onCloseModal={handleLaterClick}
                     type={modalContent}
+                    data={data?.[0]}
                   />
                 }
               />
-
             </div>
           </div>
 

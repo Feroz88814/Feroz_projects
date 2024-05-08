@@ -23,7 +23,6 @@ const PaymentDetails = ({ handleNextStep }: any) => {
   const handleOptionClick = (option: string) => {
     setSelectedOption(option)
   }
-  console.log(selectedOption, 'selectedOption')
   return (
     <Formik
       initialValues={{
@@ -38,16 +37,17 @@ const PaymentDetails = ({ handleNextStep }: any) => {
           card_number: Yup.number()
             .label('Card number')
             .typeError('Card number must be a numbers')
-            .required('Card number is required')
-            .test('card-match', 'Invalid Card number', function (value: any) {
-              return value.toString().length === 16
-            }),
+            .required('Card number is required'),
+          // .test('card-match', 'Invalid Card number', function (value: any) {
+          //   return value.toString().length === 16
+          // }),
           expire_date: Yup.number()
             .label('Expiry Date')
-            .required('Expiry Date')
-            .test('expiry-date', 'Invalid Expiry Date', function (value: any) {
-              return value.toString().length === 4
-            }),
+            .required('Expiry Date'),
+          // .test('expiry-date', 'Invalid Expiry Date', function (value: any) {
+          //   console.log(value.toString().length)
+          //   return value.toString().length === 4
+          // }),
         })
       }}
       onSubmit={(values, {}) => {

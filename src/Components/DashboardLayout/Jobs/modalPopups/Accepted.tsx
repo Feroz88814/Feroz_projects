@@ -6,14 +6,16 @@ import bellIcon from '../../../../../public/images/svg/dashboard/jobs/bell.svg'
 interface AcceptedProps {
   onCloseModal: () => void
   onSureClick: () => void
-  type: "Accept" | "Decline";
+  type: 'Accept' | 'Decline'
+  data: any
 }
 
-const Accepted: React.FC<AcceptedProps> = ({ onCloseModal, onSureClick, type }) => {
-
-
-
-
+const Accepted: React.FC<AcceptedProps> = ({
+  onCloseModal,
+  onSureClick,
+  type,
+  data,
+}) => {
   const handleLaterClick = () => {
     onCloseModal()
   }
@@ -34,7 +36,7 @@ const Accepted: React.FC<AcceptedProps> = ({ onCloseModal, onSureClick, type }) 
       return (
         <>
           <h4 className="fs-18 fw-semibold mt-4 pt-2">
-            We’ll notify Tesla that you’ve accepted the offer!
+            We’ll notify {data?.company_name} that you’ve accepted the offer!
           </h4>
         </>
       )
@@ -42,7 +44,7 @@ const Accepted: React.FC<AcceptedProps> = ({ onCloseModal, onSureClick, type }) 
       return (
         <>
           <h4 className="fs-18 fw-semibold mt-4 pt-2">
-            We’ll notify Tesla that you’ve declined the offer!
+            We’ll notify {data?.company_name} that you’ve declined the offer!
           </h4>
         </>
       )
@@ -72,8 +74,6 @@ const Accepted: React.FC<AcceptedProps> = ({ onCloseModal, onSureClick, type }) 
           Sure
         </button>
       </div>
-
-
     </div>
   )
 }

@@ -100,15 +100,21 @@ const ProfileHead = ({
     router.push(
       {
         pathname: `/companieslite/completesearch`,
-        query: { profileData: JSON.stringify(profileData1) },
+        query: {
+          profileData: JSON.stringify(profileData1),
+          subTitle: subTitle,
+        },
       },
       `/companieslite/completesearch`,
     )
   }
+
   return (
     <div className={`${styles.act_profile_head} act - cardrec gap - 4`}>
       <span className={`${styles.act_recCard__number} fw - medium`}>
-        <Image src={imageMain} alt="download icon" width={109} height={109} />
+        {imageMain && (
+          <Image src={imageMain} alt="download icon" width={109} height={109} />
+        )}
       </span>
       <div className={`${styles.act_recCard__left} w-100`}>
         <div className="d-flex flex-wrap align-items-center justify-content-between">
@@ -121,7 +127,7 @@ const ProfileHead = ({
                   <>
                     <Image
                       src={Accepted}
-                      alt="download icon"
+                      alt="Offer Accepted"
                       className="mt-1"
                     />
 

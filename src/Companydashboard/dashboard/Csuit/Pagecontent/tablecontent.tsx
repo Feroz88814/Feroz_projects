@@ -20,10 +20,6 @@ const AnswerTypeMapping: Record<string, string> = {
   'number-of-employees-in-my-company': 'Employee Size',
   'number-of-employees-in-my-comapany-2': 'Employee Size',
   // 'my-role-is': 'My Role',
-
-
-
-
 }
 
 const TableContent = ({ userData }: { userData: any }) => {
@@ -32,7 +28,7 @@ const TableContent = ({ userData }: { userData: any }) => {
   const [requestSentMap, setRequestSentMap] = React.useState<
     Record<string, string>
   >({})
-console.log(data)
+  console.log(data)
   React.useEffect(() => {
     if (typeof window !== 'undefined') {
       const userDetails: any = localStorage.getItem('userDetails')
@@ -69,7 +65,6 @@ console.log(data)
 
   const renderAnswer = (column: any) => {
     switch (column.key_attribute) {
-
       case 'my-total-years-of-work-experience-are':
       case 'my-experience Chief Executive Officer (CEO)':
       case 'my-experience Chief Operating Officer (COO)':
@@ -79,35 +74,26 @@ console.log(data)
       case 'i-have-been-in-my-role-for':
         return (
           <p className="fw-semibold my-2">
-            {column.answer || 0}{' '}
-            {column.answer <= 1 ? 'year' : 'years'}
+            {column.answer || 0} {column.answer <= 1 ? 'year' : 'years'}
           </p>
         )
       case 'number-of-employees-in-my-comapany':
       case 'number-of-employees-in-my-company':
       case 'number-of-employees-in-my-comapany-2':
-        return (
-          <p className="fw-semibold my-2">
-            {column.answer || '--'}{' '}
-
-          </p>
-        )
+        return <p className="fw-semibold my-2">{column.answer || '--'} </p>
       case 'my-companies-annual-revenue':
       case 'my-companys-annual-revenue-is':
         return <p className="fw-semibold my-2">${column.answer || '--'}</p>
       case 'industry-group-of-my-company':
       case 'my-direct-manager-is':
-        return (
-          <p className="fw-semibold my-2">
-            {column.answer || '--'}
-          </p>
-        )
+        return <p className="fw-semibold my-2">{column.answer || '--'}</p>
       case 'my-top-three-achievements':
         return (
           <ul className="my-2">
-            {column.answer && column.answer.map((achievement: string, index: number) => (
-              <li key={index}>{achievement}</li>
-            ))}
+            {column.answer &&
+              column.answer.map((achievement: string, index: number) => (
+                <li key={index}>{achievement}</li>
+              ))}
             {!column.answer && <li>--</li>}
           </ul>
         )
@@ -137,12 +123,14 @@ console.log(data)
                 </div>
                 {Object.keys(AnswerTypeMapping)
                   .filter((keyAttribute) =>
-                    ele.answersData.some((col: any) => col && col.key_attribute === keyAttribute)
+                    ele.answersData.some(
+                      (col: any) => col && col.key_attribute === keyAttribute,
+                    ),
                   )
                   .map((keyAttribute) => {
                     const column = ele.answersData.find(
-                      (col: any) => col && col.key_attribute === keyAttribute
-                    );
+                      (col: any) => col && col.key_attribute === keyAttribute,
+                    )
                     return (
                       <div
                         key={keyAttribute}
@@ -157,26 +145,32 @@ console.log(data)
                           <p className="fw-semibold my-2">--</p>
                         )}
                       </div>
-                    );
+                    )
                   })}
                 <div>
                   {ele.shortlisted_status === 'Request Sent' ? (
                     <button
                       type="button"
                       className={`${styles.request_button_color} act-btn act-btn-primary fs-12 m-3 w-100`}
-                      onClick={() => handleClick(ele.user_id, item.searchdata._id)}
+                      //onClick={() => handleClick(ele.user_id, item.searchdata._id)}
                     >
                       Request Sent
                     </button>
                   ) : ele.shortlisted_status === 'Request Declined' ? (
-                    <p className="fs-18 fw-semibold txt-red m-3 w-100">Request Declined</p>
+                    <p className="fs-18 fw-semibold txt-red m-3 w-100">
+                      Request Declined
+                    </p>
                   ) : ele.shortlisted_status === 'Accepted' ? (
-                    <p className="fs-18 fw-semibold txt-green m-3 w-100">Accepted</p>
+                    <p className="fs-18 fw-semibold text-success pt-3 m-3 w-100">
+                      Accepted
+                    </p>
                   ) : (
                     <button
                       type="button"
                       className="act-btn act-btn-primary fs-12 m-3 w-100"
-                      onClick={() => handleClick(ele.user_id, item.searchdata._id)}
+                      onClick={() =>
+                        handleClick(ele.user_id, item.searchdata._id)
+                      }
                     >
                       Connect
                     </button>
@@ -188,8 +182,7 @@ console.log(data)
         </div>
       ))}
     </div>
-  );
-
+  )
 }
 
 export default TableContent
