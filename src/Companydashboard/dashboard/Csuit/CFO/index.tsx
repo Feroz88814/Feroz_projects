@@ -14,6 +14,7 @@ import Modal from './Preferences/ModalContent'
 import FilterModal from '../CFO/FilterModal'
 import BackIcon from '../../../../Components/Common/BackIcon'
 import HeadingComponent from '../../../Common/Title'
+import ModalOverlay from '../../../../Onboarding/Common/screenOverlay'
 const Dashboard = ({ userData }: any) => {
   const [show, setShow] = useState(false)
   const handleShow = () => setShow(true)
@@ -28,6 +29,7 @@ const Dashboard = ({ userData }: any) => {
   const handleTabChange = (key: string) => {
     setActiveKey(key)
   }
+  const [loading, setLoading] = React.useState(false)
 
   const isCloseSearchVisible =
     activeKey === 'Shortlisted' || activeKey === 'Interview'
@@ -191,8 +193,14 @@ const Dashboard = ({ userData }: any) => {
       )}
 
       {show && (
-        <Modal show={show} handleClose={handleClose} userData={userData} />
+        <Modal
+          show={show}
+          handleClose={handleClose}
+          userData={userData}
+          setLoading={setLoading}
+        />
       )}
+      {loading && <ModalOverlay />}
     </div>
   )
 }

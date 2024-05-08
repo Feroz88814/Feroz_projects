@@ -4,8 +4,9 @@ import Accordion from 'react-bootstrap/Accordion'
 import RangeSlider from '../../../../../../Components/Common/rangeInput'
 import { companyUpdateSearch } from '../../../../../../pages/api/companiesLite'
 import { FloatingLabel, Form } from 'react-bootstrap'
+import { showToast } from '../../../../../../Components/Common/Methods'
 
-function RoleInformation({ userData, data }: any) {
+function RoleInformation({ userData, data, handleClose, setLoading }: any) {
   const selectedRole = userData?.candidate_role
   const selectedAchievements = data[5]?.onboardingOption
     .find((option: any) => option.acf_fc_layout === 'multilevel_dropdown')
@@ -68,28 +69,32 @@ function RoleInformation({ userData, data }: any) {
     },
   ]
 
-  const [min, setMin] = useState(userData?.min_compensation || 0)
-  const [max, setMax] = useState(userData?.max_compensation || 0)
+  const [min, setMin] = useState(userData?.min_compensation / 1000000 || 0)
+  const [max, setMax] = useState(userData?.max_compensation / 1000000 || 0)
 
   const selectedRange = slider[0]
   const handleSliderChange = (value: any) => {
     setSliderValue(value)
   }
 
-  const handleSubmit = async () => {
+  const handleSubmit = () => {
     const reqPayload: any = {
       search_id: userData._id,
       expected_focus_area: selectedOptions,
       work_experience: sliderValue,
-      min_compensation: min,
-      max_compensation: max,
+      min_compensation: min * 1000000,
+      max_compensation: max * 1000000,
     }
-
-    try {
-      await companyUpdateSearch(reqPayload)
-    } catch (error) {
-      console.error('Error updating search:', error)
-    }
+    setLoading(true)
+    companyUpdateSearch(reqPayload)
+      .then((res) => {
+        if (res.data.success) {
+          showToast(res.data.message, 'success')
+          handleClose()
+        } else showToast('Something went wrong')
+      })
+      .catch((err) => showToast(err.message))
+      .finally(() => setLoading(false))
   }
   return (
     <div className={`${styles.btn_btm_align} px-4`}>
@@ -133,7 +138,8 @@ function RoleInformation({ userData, data }: any) {
           </Accordion.Header>
           <Accordion.Body className="border-bottom">
             <span className="fs-16 fw-semibold text-light-emphasis">
-              Minimum years of work experience at a VP level
+              Minimum years of work experience at a{' '}
+              {userData?.candidate_role.match(/\((.*?)\)/)?.[1]} level
             </span>
             <div className="orm-floating form-group act-bgtransparent my-5 me-xl-8 pe-xl-8">
               <RangeSlider
@@ -161,24 +167,24 @@ function RoleInformation({ userData, data }: any) {
             <div className="row">
               <FloatingLabel
                 controlId="floatingInput"
-                label="Min (in dollars)"
+                label="Min (in Millions of dollars)"
                 className="form-floating form-group customStyle col-md-6"
               >
                 <Form.Control
                   type="number"
                   value={min}
-                  onChange={(e) => setMin(e.target.value)}
+                  onChange={(e) => setMin(+e.target.value)}
                 />
               </FloatingLabel>
               <FloatingLabel
                 controlId="floatingInput"
-                label="Max (in dollars)"
+                label="Max (in Millions of dollars)"
                 className="form-floating form-group customStyle col-md-6"
               >
                 <Form.Control
                   type="number"
                   value={max}
-                  onChange={(e) => setMax(e.target.value)}
+                  onChange={(e) => setMax(+e.target.value)}
                 />
               </FloatingLabel>
             </div>

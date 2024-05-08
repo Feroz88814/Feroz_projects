@@ -1,10 +1,11 @@
 import React, { useState } from 'react'
 import styles from '../ModalContent/modal.module.scss'
-import {  Field, Form, Formik } from 'formik'
+import { Field, Form, Formik } from 'formik'
 import MultiSelect from '../../../../../../Companydashboard/customDropdown/MultiSelect'
 import { companyUpdateSearch } from '../../../../../../pages/api/companiesLite'
+import { showToast } from '../../../../../../Components/Common/Methods'
 
-function TargetCompanies({ userData, data }: any) {
+function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
   const options = data[1]?.onboardingOption[0]?.onboading_dropdown?.map(
     (el: any) => ({ value: el.items, label: el.items }),
   )
@@ -26,25 +27,24 @@ function TargetCompanies({ userData, data }: any) {
 
   let joinArray = jobRoles?.map((item) => item.value)
 
-  const handleSubmit = async (values: any) => {
+  const handleSubmit = (values: any) => {
     const reqPayload: any = {
       search_id: userData._id,
       target_industry: joinArray,
       min_revenue: values.ticket_symbol * 1000000,
       max_revenue: values.company_name * 1000000,
     }
-    try {
-      await companyUpdateSearch(reqPayload)
-      // const updatedUserData = await getConnectData(userData._id);
-    } catch (error) {
-      console.error('Error updating search:', error)
-    }
+    setLoading(true)
+    companyUpdateSearch(reqPayload)
+      .then((res) => {
+        if (res.data.success) {
+          showToast(res.data.message, 'success')
+          handleClose()
+        } else showToast('Something went wrong')
+      })
+      .catch((err) => showToast(err.message))
+      .finally(() => setLoading(false))
   }
-
-  // const handleSelectChange = (selectedValues: any[]) => {
-  //   console.log('qniidubw', selectedValues)
-  //   setJobRoles(selectedValues)
-  // }
 
   return (
     <div>
