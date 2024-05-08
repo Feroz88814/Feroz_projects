@@ -3,6 +3,7 @@ import React, { lazy } from 'react'
 import { useRouter } from 'next/router'
 import MyTabsComponent from '../../../../../Companydashboard/Common/navTabs'
 import { shortlistedCompany } from '../../../../../pages/api/companiesOnboarding'
+import { useParams } from 'next/navigation'
 interface TabsDasboardProps {
   userData: any
   onTabChange: any
@@ -22,10 +23,16 @@ const TabsDasboard: React.FC<TabsDasboardProps> = ({
   const [selectedData, setSelectedData] = React.useState<any[]>([])
   const [declineData, setDeclineData] = React.useState<any[]>([])
 
+  const router = useRouter()
+  const params = useParams()
+  const { croles } = router.query
+  const searchId = params?.croles?.[1] || croles?.[1] || userData?._id
+  console.log(searchId, 'searchIdsearchIdsearchId')
   React.useEffect(() => {
     const params = {
       key: 'shortlisted_status',
       value: 'Accepted',
+      search_id: searchId,
     }
     shortlistedCompany(params).then((res: any) => {
       setUser(res?.data?.data)
@@ -36,12 +43,13 @@ const TabsDasboard: React.FC<TabsDasboardProps> = ({
       setShortlistedUsers(shortlistedData)
       setFiltData(shortlistedData)
     })
-  }, [])
+  }, [searchId])
 
   React.useEffect(() => {
     const params = {
       key: 'interview_status',
       value: 'true',
+      search_id: searchId,
     }
     shortlistedCompany(params).then((res: any) => {
       const interData = res?.data?.data?.filter(
@@ -50,11 +58,12 @@ const TabsDasboard: React.FC<TabsDasboardProps> = ({
       setInterviewData(interData)
       setFiltData(interData)
     })
-  }, [])
+  }, [searchId])
   React.useEffect(() => {
     const params = {
       key: 'offer_status',
-      values: 'Offer Sent',
+      value: 'Offer Sent',
+      search_id: searchId,
     }
 
     shortlistedCompany(params).then((res: any) => {
@@ -67,12 +76,13 @@ const TabsDasboard: React.FC<TabsDasboardProps> = ({
       setSelectedData([...interData, ...interAcceptData])
       setFiltData([...interData, ...interAcceptData])
     })
-  }, [])
+  }, [searchId])
 
   React.useEffect(() => {
     const params = {
       key: 'offer_status',
-      values: 'Declined',
+      value: 'Declined',
+      search_id: searchId,
     }
 
     shortlistedCompany(params).then((res: any) => {
@@ -82,10 +92,7 @@ const TabsDasboard: React.FC<TabsDasboardProps> = ({
       setDeclineData(interData)
       setFiltData(interData)
     })
-  }, [])
-
-  const router = useRouter()
-  const { croles } = router.query
+  }, [searchId])
 
   const allCfoComponent = lazy(() =>
     import('./AllCfo').then((module) => ({

@@ -31,8 +31,6 @@ const RolesPage = () => {
 
   useRemoveBodyBorder()
 
-
-  
   return <CFO userData={userDataObj} />
 }
 

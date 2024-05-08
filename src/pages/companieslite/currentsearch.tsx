@@ -19,19 +19,19 @@ const RolesList = () => {
   const onViewListClick = (selectedItem: string, userData: any) => {
     router.push(
       {
-        pathname: `/companieslite/matched/${selectedItem}`,
+        pathname: `/companieslite/matched/${selectedItem}/${userData?._id}`,
         query: { userData: JSON.stringify(userData) },
       },
-      `/companieslite/matched/${selectedItem}`,
+      `/companieslite/matched/${selectedItem}/${userData?._id}`,
     )
   }
   const onshortListClick = (selectedItem: string, userData: any) => {
     router.push(
       {
-        pathname: `/companieslite/officers/${selectedItem}`,
+        pathname: `/companieslite/officers/${selectedItem}/${userData?._id}`,
         query: { userData: JSON.stringify(userData) },
       },
-      `/companieslite/officers/${selectedItem}`,
+      `/companieslite/officers/${selectedItem}/${userData?._id}`,
     )
   }
   // Access the searchValue from the query parameters
@@ -50,7 +50,6 @@ const RolesList = () => {
       {dashData.Users && dashData.Users.length > 0 ? (
         <>
           <div className={`${styles['act-list-head']} px-md-5 py-3`}>
-            
             <div className={styles['act-dashboard-content']}>
               <HeadingComponent title="Current Searches" />
             </div>

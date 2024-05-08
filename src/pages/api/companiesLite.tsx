@@ -191,7 +191,6 @@ export const searchCompanyData = async (params?: any) => {
   }
 }
 
-
 export const createSearchCompanyData = async (params: any) => {
   try {
     const response = await api.post(
@@ -255,6 +254,17 @@ export const makePayment = async (params: any) => {
     const response = await api.post(
       base_url_app + '/payment/make-payment',
       params,
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
+
+export const getSearchData = async (searchId: string) => {
+  try {
+    const response = await api.get(
+      base_url_app + `/my-search/get-excutive-data/${searchId}`,
     )
     return response
   } catch (err: any) {

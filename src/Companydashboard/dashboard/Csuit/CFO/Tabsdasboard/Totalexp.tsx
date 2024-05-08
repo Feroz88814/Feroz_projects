@@ -11,6 +11,7 @@ const ProgressBarComponent = dynamic(
 )
 
 const TotalExperience = ({ companiesData12 }: any) => {
+  console.log(companiesData12, 'companiesData12companiesData12companiesData12')
   const [numColumns, setNumColumns] = useState(4) // Initially 2 columns
   const totalExperience = companiesData12
     ? companiesData12.map((item: any) =>
@@ -55,8 +56,8 @@ const TotalExperience = ({ companiesData12 }: any) => {
         subTitle={true}
       /> */}
       <div className="d-flex justify-content-between">
-        <h2 className='fs-24'>
-          Total Experience as a <br /> Chief Financial Officer
+        <h2 className="fs-24">
+          Total Experience as a <br /> {companiesData12?.[0]?.user_role}
         </h2>
         <div>
           <b className="fs-32 text-primary fw-bold">{totalExperience} Yrs</b>

@@ -25,7 +25,6 @@ const Dashboard = ({ userData }: any) => {
     { id: number; value: string; label: string }[]
   >([])
   const [showCloseSearchModal, setShowCloseSearchModal] = useState(false)
-  console.log(radioOptions, "content")
   const handleTabChange = (key: string) => {
     setActiveKey(key)
   }
@@ -35,19 +34,31 @@ const Dashboard = ({ userData }: any) => {
 
   const openCloseSearchModal = () => {
     const dynamicRadioOptions = [
-      { id: 1, value: "I was just trying the platform", label: 'I was just trying the platform' },
+      {
+        id: 1,
+        value: 'I was just trying the platform',
+        label: 'I was just trying the platform',
+      },
       {
         id: 2,
-        value: "I was hoping for a longer list of candidates",
+        value: 'I was hoping for a longer list of candidates',
         label: 'I was hoping for a longer list of candidates',
       },
       {
         id: 3,
-        value: "Candidates did not really match my requirements",
+        value: 'Candidates did not really match my requirements',
         label: 'Candidates did not really match my requirements',
       },
-      { id: 4, value: "I need more data on each candidate", label: 'I need more data on each candidate' },
-      { id: 5, value: "My reason is different. Here it is", label: 'My reason is different. Here it is' },
+      {
+        id: 4,
+        value: 'I need more data on each candidate',
+        label: 'I need more data on each candidate',
+      },
+      {
+        id: 5,
+        value: 'My reason is different. Here it is',
+        label: 'My reason is different. Here it is',
+      },
       // Add more options as needed
     ]
 
@@ -69,17 +80,14 @@ const Dashboard = ({ userData }: any) => {
     console.log('Modal closed')
   }
 
-  const [filterData, setFilterData] = useState<any[]>([]); // State to hold filtered data
-
+  const [filterData, setFilterData] = useState<any[]>([]) // State to hold filtered data
 
   const handleFilter = (filteredData: any[]) => {
-    setFilterData(filteredData);
-  };
-  console.log("filter", filterData);
+    setFilterData(filteredData)
+  }
 
   const handleRadioChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSelectedRadioOption(event.target.value)
-
   }
   const handleCloseFilterModal = () => {
     setIsFilterModalOpen(false)
@@ -90,8 +98,7 @@ const Dashboard = ({ userData }: any) => {
     router.push('/companieslite/currentsearch')
   }
 
-  const [filtData, setFiltData] = useState<any>();
-
+  const [filtData, setFiltData] = useState<any>()
   return (
     <div>
       <DashboardLayout>
@@ -120,7 +127,11 @@ const Dashboard = ({ userData }: any) => {
             style={isCloseSearchVisible ? { height: '7vh' } : {}}
           >
             {isCloseSearchVisible && (
-              <a className={`${styles['close_righside']}`} href="#" onClick={openCloseSearchModal}>
+              <a
+                className={`${styles['close_righside']}`}
+                href="#"
+                onClick={openCloseSearchModal}
+              >
                 Close Search
               </a>
             )}
@@ -154,7 +165,12 @@ const Dashboard = ({ userData }: any) => {
             )}
           </div>
         </div>
-        <TabsDasboard onTabChange={handleTabChange} userData={userData} setFiltData={setFiltData} filterData={filterData} />
+        <TabsDasboard
+          onTabChange={handleTabChange}
+          userData={userData}
+          setFiltData={setFiltData}
+          filterData={filterData}
+        />
       </DashboardLayout>
 
       {showCloseSearchModal && (

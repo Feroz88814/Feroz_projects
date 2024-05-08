@@ -1,0 +1,46 @@
+// pages/onboarding/role/[role].tsx
+import React, { useState } from 'react'
+import { useRouter } from 'next/router'
+import { useRemoveBodyBorder } from '../../../../Components/Common/Methods'
+import MatchSuit from '../../../../Companydashboard/dashboard/MatchSuit'
+import { getSearchData } from '../../../api/companiesLite'
+
+const MatchedPage = () => {
+  const router = useRouter()
+  const { match } = router.query
+  const [data, setData] = useState<any>(null)
+  //const [loading, setLoading] = useState<boolean>(true)
+  const searchId = match?.[1]
+
+  React.useEffect(() => {
+    const fetchData = async () => {
+      try {
+        //setLoading(true)
+        if (searchId) {
+          const response = await getSearchData(searchId)
+          if (response && response.data) {
+            setData(response.data)
+          } else {
+            console.error('Empty response data')
+          }
+        }
+        //setLoading(false)
+      } catch (error) {
+        console.error('Error fetching data:', error)
+        //setLoading(false)
+      }
+    }
+
+    if (searchId) {
+      fetchData()
+    }
+  }, [searchId])
+  useRemoveBodyBorder()
+  return (
+    <div>
+      <MatchSuit userData={data?.data} />
+    </div>
+  )
+}
+
+export default MatchedPage
