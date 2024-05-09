@@ -108,7 +108,7 @@ const FilterModal: FC<FilterModalProps> = ({
         padding: '10px',
         borderRadius: '5px',
         boxShadow: '0px 4px 20px 0px rgba(0, 0, 0, 0.1)',
-        top: '64%',
+        top: '155px',
         left: '54%',
         display: isOpen ? 'block' : 'none',
         transform:'translateX(25%)' ,

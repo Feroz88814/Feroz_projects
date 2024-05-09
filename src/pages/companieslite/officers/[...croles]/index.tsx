@@ -7,7 +7,7 @@ const RolesPage = () => {
   const router = useRouter()
   const { userData } = router.query
   const [userDataObj, setUserDataObj] = useState(null)
-
+console.log('raj',userData)
   useEffect(() => {
     if (userData) {
       try {
@@ -15,18 +15,12 @@ const RolesPage = () => {
           ? userData.join(',')
           : userData.toString()
         const parsedUserData = JSON.parse(userDataString)
-        localStorage.setItem('userDataObj', JSON.stringify(parsedUserData))
         setUserDataObj(parsedUserData)
       } catch (error) {
         console.error('Error parsing userData:', error)
       }
-    } else {
-      const storedUserDataObj = localStorage.getItem('userDataObj')
-      if (storedUserDataObj) {
-        const parsedStoredUserData = JSON.parse(storedUserDataObj)
-        setUserDataObj(parsedStoredUserData)
-      }
-    }
+    } else router.push('/companieslite/currentsearch')
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userData])
 
   useRemoveBodyBorder()

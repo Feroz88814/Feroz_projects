@@ -1,10 +1,10 @@
-import React, { useState, Suspense, useEffect } from 'react'
+import React, { useState, useEffect } from 'react'
 import { Tabs, Tab } from 'react-bootstrap'
 // import Link from 'next/link'
 interface TabData {
   eventKey: string
   title: string
-  component: React.LazyExoticComponent<React.ComponentType<any>>
+  component: any
 }
 
 interface MyTabsComponentProps {
@@ -47,21 +47,19 @@ const MyTabsComponent: React.FC<MyTabsComponentProps> = ({
       activeKey={activeKey}
       onSelect={handleTabSelect}
     >
-      {tabs.map((tab) => (
-        <Tab
-          className="hello"
-          key={tab.eventKey}
-          eventKey={tab.eventKey}
-          title={tab.title}
-        >
-          <Suspense fallback={<div>Loading...</div>}>
-            {tab.component && <tab.component data={tab.eventKey} />}
-            {/* <Link className="text-center" href={''}>
-              <span>See All</span>
-            </Link> */}
-          </Suspense>
-        </Tab>
-      ))}
+      {tabs.map((tab) => {
+        const tan = tab.component
+        return (
+          <Tab
+            className="hello"
+            key={tab.eventKey}
+            eventKey={tab.eventKey}
+            title={tab.title}
+          >
+            {activeKey === tab.eventKey && tan}
+          </Tab>
+        )
+      })}
     </Tabs>
   )
 }

@@ -3,12 +3,8 @@ import ProfileHead from '../../Profilehead'
 // import styles from '../../Tabsdasboard/tabsdashboard.module.scss';
 import TotalExprience from '../../Tabsdasboard/Totalexp'
 
-const Profile1 = ({ user, activeTab }: any) => {
-  const filteredUserData =
-    user &&
-    user.filter((userData: any) => userData.shortlisted_id === activeTab)
-
-    return (
+const Profile1 = ({ filteredUserData }: any) => {
+  return (
     <div>
       {filteredUserData && filteredUserData.length > 0 && (
         <>

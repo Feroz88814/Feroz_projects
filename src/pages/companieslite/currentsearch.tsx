@@ -102,7 +102,7 @@ const RolesList = () => {
                   </div>
                 </div>
               ))}
-          </div>{' '}
+          </div>
         </>
       ) : (
         <div

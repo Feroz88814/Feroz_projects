@@ -3,7 +3,7 @@ import React, { useState } from 'react'
 import Image from 'next/image'
 import DashboardLayout from '../../../../Companydashboard'
 import styles from '../../dashboard.module.scss'
-import Link from 'next/link'
+// import Link from 'next/link'
 import filterIcon from '../../../../../public/images/svg/dashboard/filter.svg'
 import settingsIcon from '../../../../../public/images/svg/dashboard/settings.svg'
 import TabsDasboard from './Tabsdasboard'
@@ -15,6 +15,7 @@ import FilterModal from '../CFO/FilterModal'
 import BackIcon from '../../../../Components/Common/BackIcon'
 import HeadingComponent from '../../../Common/Title'
 import ModalOverlay from '../../../../Onboarding/Common/screenOverlay'
+
 const Dashboard = ({ userData }: any) => {
   const [show, setShow] = useState(false)
   const handleShow = () => setShow(true)
@@ -79,7 +80,6 @@ const Dashboard = ({ userData }: any) => {
 
   const handleCloseModal = () => {
     setShowCloseSearchModal(false)
-    console.log('Modal closed')
   }
 
   const [filterData, setFilterData] = useState<any[]>([]) // State to hold filtered data
@@ -94,7 +94,6 @@ const Dashboard = ({ userData }: any) => {
   const handleCloseFilterModal = () => {
     setIsFilterModalOpen(false)
   }
-  const { croles } = router.query
 
   const handlePrevStep = () => {
     router.push('/companieslite/currentsearch')
@@ -137,18 +136,17 @@ const Dashboard = ({ userData }: any) => {
                 Close Search
               </a>
             )}
-            <Link
+            <div
               className={
                 isCloseSearchVisible
                   ? 'act-btn act-border act-border-gray p-2'
                   : 'act-btn act-border act-border-gray'
               }
-              href={`/companieslite/officers/${croles}`}
               onClick={() => setIsFilterModalOpen(true)}
             >
               <Image src={filterIcon} alt="download icon" />
               <span>Filter</span>
-            </Link>
+            </div>
             <FilterModal
               isOpen={isFilterModalOpen}
               onClose={handleCloseFilterModal}
@@ -156,14 +154,13 @@ const Dashboard = ({ userData }: any) => {
               filterData={filtData}
             />
             {!isCloseSearchVisible && (
-              <Link
+              <div
                 className="act-btn act-border act-border-gray"
-                href={`/companieslite/officers/${croles}`}
                 onClick={handleShow}
               >
                 <Image src={settingsIcon} alt="download icon" />
                 <span>Preferences</span>
-              </Link>
+              </div>
             )}
           </div>
         </div>
@@ -175,7 +172,6 @@ const Dashboard = ({ userData }: any) => {
         />
       </DashboardLayout>
 
-      {showCloseSearchModal && (
         <TermsModal
           show={showCloseSearchModal}
           headingContent={[
@@ -190,16 +186,13 @@ const Dashboard = ({ userData }: any) => {
           handleRadioChange={handleRadioChange}
           userData={userData}
         />
-      )}
 
-      {show && (
-        <Modal
-          show={show}
-          handleClose={handleClose}
-          userData={userData}
-          setLoading={setLoading}
-        />
-      )}
+      <Modal
+        show={show}
+        handleClose={handleClose}
+        userData={userData}
+        setLoading={setLoading}
+      />
       {loading && <ModalOverlay />}
     </div>
   )

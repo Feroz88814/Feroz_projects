@@ -1,9 +1,14 @@
-import React, { lazy } from 'react'
+import React from 'react'
 // import MyTabsComponent from '../../Common/navTabs';
 import { useRouter } from 'next/router'
 import MyTabsComponent from '../../../../../Companydashboard/Common/navTabs'
 import { shortlistedCompany } from '../../../../../pages/api/companiesOnboarding'
 import { useParams } from 'next/navigation'
+import AllCfo from './AllCfo'
+import ShortListed from './Shortlisted'
+import Interview from './Interview'
+import Selected from './Selected'
+import Declined from './Offerdecline'
 interface TabsDasboardProps {
   userData: any
   onTabChange: any
@@ -94,56 +99,56 @@ const TabsDasboard: React.FC<TabsDasboardProps> = ({
     })
   }, [searchId])
 
-  const allCfoComponent = lazy(() =>
-    import('./AllCfo').then((module) => ({
-      default: (props: any) => (
-        <module.default
-          {...props}
-          userData={filterData?.length === 0 ? user : filterData}
-        />
-      ),
-    })),
-  )
-  const Shortlisted = lazy(() =>
-    import('./Shortlisted').then((module) => ({
-      default: (props: any) => (
-        <module.default
-          {...props}
-          userData={filterData?.length === 0 ? shortlistedUsers : filterData}
-        />
-      ),
-    })),
-  )
-  const Interview = lazy(() =>
-    import('./Interview').then((module) => ({
-      default: (props: any) => (
-        <module.default
-          {...props}
-          userData={filterData?.length === 0 ? interviewData : filterData}
-        />
-      ),
-    })),
-  )
-  const Selected = lazy(() =>
-    import('./Selected').then((module) => ({
-      default: (props: any) => (
-        <module.default
-          {...props}
-          userData={filterData?.length === 0 ? selectedData : filterData}
-        />
-      ),
-    })),
-  )
-  const Declined = lazy(() =>
-    import('./Offerdecline').then((module) => ({
-      default: (props: any) => (
-        <module.default
-          {...props}
-          userData={filterData?.length === 0 ? declineData : filterData}
-        />
-      ),
-    })),
-  )
+  // const allCfoComponent = lazy(() =>
+  //   import('./AllCfo').then((module) => ({
+  //     default: (props: any) => (
+  //       <module.default
+  //         {...props}
+  //         userData={filterData?.length === 0 ? user : filterData}
+  //       />
+  //     ),
+  //   })),
+  // )
+  // const Shortlisted = lazy(() =>
+  //   import('./Shortlisted').then((module) => ({
+  //     default: (props: any) => (
+  //       <module.default
+  //         {...props}
+  //         userData={filterData?.length === 0 ? shortlistedUsers : filterData}
+  //       />
+  //     ),
+  //   })),
+  // )
+  // const Interview = lazy(() =>
+  //   import('./Interview').then((module) => ({
+  //     default: (props: any) => (
+  //       <module.default
+  //         {...props}
+  //         userData={filterData?.length === 0 ? interviewData : filterData}
+  //       />
+  //     ),
+  //   })),
+  // )
+  // const Selected = lazy(() =>
+  //   import('./Selected').then((module) => ({
+  //     default: (props: any) => (
+  //       <module.default
+  //         {...props}
+  //         userData={filterData?.length === 0 ? selectedData : filterData}
+  //       />
+  //     ),
+  //   })),
+  // )
+  // const Declined = lazy(() =>
+  //   import('./Offerdecline').then((module) => ({
+  //     default: (props: any) => (
+  //       <module.default
+  //         {...props}
+  //         userData={filterData?.length === 0 ? declineData : filterData}
+  //       />
+  //     ),
+  //   })),
+  // )
 
   const tabsData = [
     {
@@ -154,27 +159,52 @@ const TabsDasboard: React.FC<TabsDasboardProps> = ({
           : croles === 'CHRO'
             ? `${userData && userData.candidate_role} (${user?.length})`
             : `${userData && userData.candidate_role} (${user?.length})`,
-      component: allCfoComponent,
+      component: (
+        <AllCfo
+          data="All CFO’s"
+          userData={filterData?.length === 0 ? user : filterData}
+        />
+      ),
     },
     {
       eventKey: 'Shortlisted',
       title: `Shortlisted (${shortlistedUsers?.length})`,
-      component: Shortlisted,
+      component: (
+        <ShortListed
+          data="Shortlisted"
+          userData={filterData?.length === 0 ? shortlistedUsers : filterData}
+        />
+      ),
     },
     {
       eventKey: 'Interview',
       title: `Interview (${interviewData?.length})`,
-      component: Interview,
+      component: (
+        <Interview
+          data="Interview"
+          userData={filterData?.length === 0 ? interviewData : filterData}
+        />
+      ),
     },
     {
       eventKey: 'Selected',
       title: `Selected (${selectedData?.length})`,
-      component: Selected,
+      component: (
+        <Selected
+          data="Selected"
+          userData={filterData?.length === 0 ? selectedData : filterData}
+        />
+      ),
     },
     {
       eventKey: 'Offer Declined',
       title: `Offer Declined (${declineData?.length})`,
-      component: Declined,
+      component: (
+        <Declined
+          data="Offer Declined"
+          userData={filterData?.length === 0 ? declineData : filterData}
+        />
+      ),
     },
   ]
 

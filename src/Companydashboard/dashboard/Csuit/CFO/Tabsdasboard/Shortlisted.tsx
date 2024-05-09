@@ -13,7 +13,15 @@ const ShortListed = (props: any) => {
     setActiveTab(shortlistedId)
   }
 
+  React.useEffect(() => {
+    setActiveTab(props?.userData?.[0]?.shortlisted_id)
+  }, [props?.userData])
+
   const { width } = useWindowSize()
+
+  const filteredUserData = props.userData?.filter(
+    (userData: any) => userData.shortlisted_id === activeTab,
+  )
 
   return (
     <>
@@ -31,7 +39,7 @@ const ShortListed = (props: any) => {
           <div
             className={`${styles['act-cardtab-content']} col-md-8 mt-3 mt-lg-0`}
           >
-            <ProfileContent activeTab={activeTab} user={props.userData} />
+            <ProfileContent filteredUserData={filteredUserData} />
           </div>
         </div>
       )}

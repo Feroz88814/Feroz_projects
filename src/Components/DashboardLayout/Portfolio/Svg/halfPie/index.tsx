@@ -25,14 +25,13 @@ const ProgressBarComponent: React.FC<ProgressBarProps> = ({
 
   const desktopWidthThreshold = 768
   const isDesktop = width >= desktopWidthThreshold
-  
+
   useEffect(() => {
     if (canvasRef.current) {
       const canvas = canvasRef.current
       const ctx = canvas.getContext('2d')
 
       if (ctx) {
-
         const scaleFactor = window.devicePixelRatio // Get the device pixel ratio
 
         const width = canvas.clientWidth * scaleFactor
@@ -85,6 +84,7 @@ const ProgressBarComponent: React.FC<ProgressBarProps> = ({
           height: '220px',
           display: 'block',
           margin: 'auto',
+          transform: 'scaleX(-1)',
         }}
       ></canvas>
       <div className={`${styles['act-piedisplay-txt']} fw-semibold`}>

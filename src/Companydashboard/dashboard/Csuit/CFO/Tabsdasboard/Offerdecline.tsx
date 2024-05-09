@@ -24,7 +24,15 @@ const OfferDeclined = (props: any) => {
     setActiveTab(shortlistedId)
   }
 
+  React.useEffect(() => {
+    setActiveTab(props?.userData?.[0]?.shortlisted_id)
+  }, [props?.userData])
+
   const { width } = useWindowSize()
+
+  const filteredUserData = props.userData?.filter(
+    (userData: any) => userData.shortlisted_id === activeTab,
+  )
 
   return (
     <>
@@ -33,15 +41,17 @@ const OfferDeclined = (props: any) => {
           NO DATA FOUND
         </p>
       ) : (
-        <div className='row'>
+        <div className="row">
           <CustomTabs
             tabsData={props.userData}
             onTabSelect={handleTabSelect}
             layout={width < 768 ? 'buttonTabs' : undefined}
           />
           {/* tabs cntent */}
-          <div className={`${styles['act-cardtab-content']} col-md-8 mt-3 mt-md-0`}>
-            <ProfileContent activeTab={activeTab} user={props.userData} />
+          <div
+            className={`${styles['act-cardtab-content']} col-md-8 mt-3 mt-md-0`}
+          >
+            <ProfileContent filteredUserData={filteredUserData} />
           </div>
         </div>
       )}

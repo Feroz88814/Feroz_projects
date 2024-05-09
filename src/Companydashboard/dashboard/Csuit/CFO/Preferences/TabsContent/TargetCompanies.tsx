@@ -98,7 +98,12 @@ function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
             </div>
           </div>
           <div className="d-flex justify-content-end p-4 gap-4">
-            <button className="act-btn act-border-pri-info px-5">Cancel</button>
+            <button
+              onClick={handleClose}
+              className="act-btn act-border-pri-info px-5"
+            >
+              Cancel
+            </button>
             <button type="submit" className="act-btn act-btn-primary py-2">
               Save Changes
             </button>

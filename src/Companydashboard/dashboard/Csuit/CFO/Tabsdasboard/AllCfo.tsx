@@ -5,15 +5,21 @@ import ProfileContent from '../Tabscontent/Profile/Profile1'
 import { useWindowSize } from '../../../../../Components/Common/Methods'
 
 const AllCfo = (props: any) => {
-  const [activeTab, setActiveTab] = useState<string>(
-    (props?.userData && props?.userData[0]?.shortlisted_id) || '',
-  )
+  const [activeTab, setActiveTab] = useState<string>('')
+
+  React.useEffect(() => {
+    setActiveTab(props?.userData?.[0]?.shortlisted_id)
+  }, [props?.userData])
 
   const handleTabSelect = (shortlistedId: string) => {
     setActiveTab(shortlistedId)
   }
 
   const { width } = useWindowSize()
+
+  const filteredUserData = props.userData?.filter(
+    (userData: any) => userData.shortlisted_id === activeTab,
+  )
 
   return (
     <>
@@ -25,8 +31,12 @@ const AllCfo = (props: any) => {
             layout={width < 768 ? 'buttonTabs' : undefined}
           />
 
-          <div className={`${styles['act-cardtab-content']} col-lg-8 mt-3 mt-md-0`}>
-            <ProfileContent activeTab={activeTab} user={props.userData} />
+          <div
+            className={`${styles['act-cardtab-content']} col-lg-8 mt-3 mt-md-0`}
+          >
+            <ProfileContent
+              filteredUserData={filteredUserData}
+            />
           </div>
         </div>
       ) : (
