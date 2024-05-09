@@ -144,7 +144,6 @@ export const getNews = async () => {
   try {
     const response = await api.get(
       base_url_app + '/my-search/company-fetch-notification',
-      getAuthToken(),
     )
     return response
   } catch (err: any) {

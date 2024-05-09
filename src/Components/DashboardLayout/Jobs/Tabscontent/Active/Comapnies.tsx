@@ -21,17 +21,21 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
   const router = useRouter()
   const handleSureClick = () => {
     if (modalContent === 'Accept') {
-      router.push({
-        pathname: '/executive-dashboard/feedback',
-        query: { data: JSON.stringify(data) },
-      }),
-        '/executive-dashboard/feedback'
+      router.push(
+        {
+          pathname: '/executive-dashboard/feedback',
+          query: { data: JSON.stringify(data) },
+        },
+        '/executive-dashboard/feedback',
+      )
     } else if (modalContent === 'Decline') {
-      router.push({
-        pathname: '/executive-dashboard/feedback',
-        query: { data: JSON.stringify(data) },
-      }),
-        '/executive-dashboard/feedback'
+      router.push(
+        {
+          pathname: '/executive-dashboard/feedback',
+          query: { data: JSON.stringify(data) },
+        },
+        '/executive-dashboard/feedback',
+      )
     }
 
     closeModal()
@@ -231,7 +235,7 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
                   }`}
                   onClick={() => handleAcceptOffer('Offer Accepted')}
                 >
-                  Accept Offer
+                  Accept Offer sdd
                 </button>
               )}
 

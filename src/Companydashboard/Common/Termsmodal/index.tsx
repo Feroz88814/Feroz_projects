@@ -81,24 +81,27 @@ const TermsModal: React.FC<TermsModalProps> = ({
       'exampleForm.ControlTextarea1',
     ) as HTMLInputElement
     const comment = commentElement ? commentElement.value : ''
-    if (selectedRadioOption) {
-      const reqPayload: any = {
-        search_id: userData ? userData._id : '',
-        search_closure_reason: selectedRadioOption,
-        search_closure_comment: comment ? comment : '',
-        search_status: false,
-      }
 
-      try {
-        if (!accpet) {
+    const reqPayload: any = {
+      search_id: userData ? userData._id : '',
+      search_closure_reason: selectedRadioOption,
+      search_closure_comment: comment ? comment : '',
+      search_status: false,
+    }
+
+    try {
+      if (!accpet) {
+        if (selectedRadioOption) {
           await companyUpdateSearch(reqPayload)
+          onSubmit(selectedRadioOption)
+        } else {
+          setValidationError('Invalid reason')
         }
+      } else {
         onSubmit(selectedRadioOption)
-      } catch (error) {
-        console.error('Error updating search:', error)
       }
-    } else {
-      setValidationError('Invalid reason')
+    } catch (error) {
+      console.error('Error updating search:', error)
     }
   }
   return (
