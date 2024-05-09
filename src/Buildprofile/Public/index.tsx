@@ -134,7 +134,7 @@ const PublicPage = () => {
           <>
             <div className="d-flex justify-content-between align-items-center">
               <div className={styles.act_backBtn}></div>
-              {currentStep > 7 && <CompanyProfile />}
+              <CompanyProfile />
             </div>
             <Image
               src={ThanksImage}
