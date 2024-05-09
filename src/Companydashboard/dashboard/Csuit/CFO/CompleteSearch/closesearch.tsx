@@ -1,12 +1,16 @@
 import React from 'react'
 // import styles from '../../../../../Companydashboard/dashboard/dashboard.module.scss'
 import Link from 'next/link'
-const CloseSearch = ({ title }: any) => {
+const CloseSearch = ({ title, resPayment }: any) => {
   return (
     <div
       className="container d-flex justify-content-end flex-column"
-      style={{ height: '50vh' }}
+      style={{ height: '40vh' }}
     >
+      <div className={`text-center `}>
+        <h2 className="fs-20 mt-2">Transactions ID</h2>
+        <div className="fw-semibold">{resPayment?.[0]?.transactions_id}</div>
+      </div>
       <div className={`text-center `}>
         <h4 className="fs-20 fw-semibold mt-5 text-body-secondary">
           {title} Search Complete

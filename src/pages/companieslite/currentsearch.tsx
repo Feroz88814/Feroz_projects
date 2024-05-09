@@ -79,28 +79,40 @@ const RolesList = () => {
           >
             {dashData?.Users &&
               dashData?.Users?.map((item: any) => (
-                <div
-                  key={item.id}
-                  className={`${styles['view-search-item']} fs-20 fw-semibold d-flex justify-content-between mb-2`}
-                >
-                  {item.candidate_role}
-                  <div className="d-flex gap-4">
+                <>
+                  {item.candidate_role && (
                     <div
-                      className={`${styles['view-list']} fs-18`}
-                      onClick={() => onViewListClick(item.candidate_type, item)}
+                      key={item.id}
+                      className={`${styles['view-search-item']} fs-20 fw-semibold d-flex justify-content-between mb-2`}
                     >
-                      Matched List
+                      {item.candidate_role}
+                      {item.search_status ? (
+                        <div className="d-flex gap-4">
+                          <div
+                            className={`${styles['view-list']} fs-18`}
+                            onClick={() =>
+                              onViewListClick(item.candidate_type, item)
+                            }
+                          >
+                            Matched List
+                          </div>
+                          <div
+                            className={`${styles['view-list']} fs-18`}
+                            onClick={() =>
+                              onshortListClick(item.candidate_type, item)
+                            }
+                          >
+                            Short List
+                          </div>
+                        </div>
+                      ) : item.complete_search_status ? (
+                        <div>Search Completed</div>
+                      ) : (
+                        <div>Search Closed</div>
+                      )}
                     </div>
-                    <div
-                      className={`${styles['view-list']} fs-18`}
-                      onClick={() =>
-                        onshortListClick(item.candidate_type, item)
-                      }
-                    >
-                      Short List
-                    </div>
-                  </div>
-                </div>
+                  )}
+                </>
               ))}
           </div>
         </>

@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import Modal from 'react-bootstrap/Modal'
 import PropTypes from 'prop-types'
 import styles from '../../../Companydashboard/dashboard/dashboard.module.scss'
@@ -37,8 +37,12 @@ const TermsModal: React.FC<TermsModalProps> = ({
   const [validationError, setValidationError] = React.useState<string | null>(
     null,
   )
+  useEffect(() => {
+    if (selectedRadioOption) {
+      setValidationError('')
+    }
+  }, [selectedRadioOption])
 
-  console.log(content, setValidationError, selectedRadioOption, 'content')
   const getModalContent = () => {
     if (Array.isArray(content)) {
       return (
@@ -77,19 +81,24 @@ const TermsModal: React.FC<TermsModalProps> = ({
       'exampleForm.ControlTextarea1',
     ) as HTMLInputElement
     const comment = commentElement ? commentElement.value : ''
-    const reqPayload: any = {
-      search_id: userData ? userData._id : '',
-      search_closure_reason: selectedRadioOption,
-      search_closure_comment: comment ? comment : '',
-    }
-
-    try {
-      if (!accpet) {
-        await companyUpdateSearch(reqPayload)
+    if (selectedRadioOption) {
+      const reqPayload: any = {
+        search_id: userData ? userData._id : '',
+        search_closure_reason: selectedRadioOption,
+        search_closure_comment: comment ? comment : '',
+        search_status: false,
       }
-      onSubmit(selectedRadioOption)
-    } catch (error) {
-      console.error('Error updating search:', error)
+
+      try {
+        if (!accpet) {
+          await companyUpdateSearch(reqPayload)
+        }
+        onSubmit(selectedRadioOption)
+      } catch (error) {
+        console.error('Error updating search:', error)
+      }
+    } else {
+      setValidationError('Invalid reason')
     }
   }
   return (
@@ -119,7 +128,7 @@ const TermsModal: React.FC<TermsModalProps> = ({
       <Modal.Body>
         {getModalContent()}
         {validationError && (
-          <div className="text-danger mt-2 mx-5 d-flex justify-content-end">
+          <div className="text-danger mt-2 mx-5 d-flex justify-content-start">
             <small>{validationError}</small>
           </div>
         )}

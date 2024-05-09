@@ -21,6 +21,7 @@ const CompleteSearch = () => {
   const [currentStep, setCurrentStep] = useState(1)
   const [profileData1, setProfileData1] = useState<any>(null)
   const [loading, setLoading] = useState(false)
+  const [resPayment, setRespayment] = useState<any>()
   useEffect(() => {
     setCurrentRole(router.query?.subTitle)
   }, [])
@@ -38,6 +39,8 @@ const CompleteSearch = () => {
       setLoading(true)
       makePayment(newRequest).then((res: any) => {
         if (res?.data?.success) {
+          showToast('Payment is successful', 'success')
+          setRespayment(res?.data?.data)
           setCurrentStep(currentStep + 1)
         } else {
           setLoading(false)
@@ -69,7 +72,8 @@ const CompleteSearch = () => {
       router.push('/companieslite/officers/CFO')
     }
   }, [router.query])
-  console.log(loading, 'lllllllllllllllllllllllll')
+
+  console.log(resPayment, 'resPaymentresPayment')
   return (
     <DashboardLayout>
       <div className={styles['act-dashboard-head']}>
@@ -107,7 +111,9 @@ const CompleteSearch = () => {
               {currentStep === 2 && (
                 <PayentPage handleNextStep={handleNextStep} loading={loading} />
               )}
-              {currentStep === 3 && <CloseSearch title={currentRole} />}
+              {currentStep === 3 && (
+                <CloseSearch title={currentRole} resPayment={resPayment} />
+              )}
               {/* {currentStep !== 3 && (
                 <div className={`d-flex justify-content-center mt-4`}>
                   <button

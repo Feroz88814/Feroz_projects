@@ -27,7 +27,7 @@ import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
 const initialValues = {
   1: '',
   2: '',
-  3: {inp2 : 0},
+  3: { inp2: 0 },
 }
 const DashboardLayout = dynamic(
   () => {
@@ -47,7 +47,6 @@ const Executive = () => {
   const [countries, setCountries] = useState<
     { state: string; state_code: string; _id: string }[] | undefined
   >()
-
 
   React.useEffect(() => {
     searchCompanyLocationData()
@@ -123,9 +122,9 @@ const Executive = () => {
           min_compensation: formData[3].inp4 * 1000000,
           max_compensation: formData[3].inp5 * 1000000,
           search_status: true,
-          search_closure_comment: 'Found a suitable job',
-          search_closure_reason: 'Offer accepted',
-          search_closure_time_stamp: '2024-03-23T12:00:00Z',
+          search_closure_comment: '',
+          search_closure_reason: '',
+          search_closure_time_stamp: '',
         }
         companyUpdateSearch(reqPayload)
           .then((res: any) => {
