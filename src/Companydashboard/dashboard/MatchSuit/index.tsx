@@ -5,7 +5,7 @@ import TableHeading from '../../Common/tableheading'
 import styles from '../../../Companydashboard/dashboard/dashboard.module.scss'
 import TableContent1 from '../Csuit/Pagecontent/tableContent1'
 
-const MatchSuit = ({ userData }: any) => {
+const MatchSuit = ({ userData, setReload }: any) => {
   const router = useRouter()
   const [filterData, setFilterData] = useState<any>([]) // State to hold the filtered data
 
@@ -51,6 +51,7 @@ const MatchSuit = ({ userData }: any) => {
 
         <TableContent1
           userData={filterData.length > 0 ? filterData : userData}
+          setReload={setReload}
         />
       </DashboardLayout>
     </div>

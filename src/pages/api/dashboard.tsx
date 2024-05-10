@@ -251,3 +251,27 @@ export const offerFeedback = async (params: any) => {
     return err.response
   }
 }
+
+export const searchCompanyList = async (params?: any) => {
+  try {
+    const response = await api.post(
+      base_url_app + '/mst-companies/search',
+      params,
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
+
+export const addNewCompany = async (params: any) => {
+  try {
+    const response = await api.post(
+      base_url_app + '/mst-companies/create',
+      params,
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}

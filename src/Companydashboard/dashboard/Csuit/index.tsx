@@ -16,6 +16,7 @@ import BackIcon from '../../../Components/Common/BackIcon'
 import {
   companyCreateSearch,
   companyUpdateSearch,
+  getSearchData,
   searchCompanyLocationData,
 } from '../../../pages/api/companiesLite'
 import dynamic from 'next/dynamic'
@@ -143,6 +144,31 @@ const Executive = () => {
       }
     }
   }
+  const [reload, setReload] = useState(false)
+
+  React.useEffect(() => {
+    const fetchData = async () => {
+      try {
+        //setLoading(true)
+        if (searchId && reload) {
+          const response = await getSearchData(searchId)
+          if (response && response.data) {
+            setUserData(response.data)
+          } else {
+            console.error('Empty response data')
+          }
+          setReload(false)
+        }
+        //setLoading(false)
+      } catch (error) {
+        console.error('Error fetching data:', error)
+        //setLoading(false)
+      }
+    }
+    if (searchId) {
+      fetchData()
+    }
+  }, [searchId, reload])
 
   const stepLabels = ['Role', 'Target Companies', 'Role Information']
   const handlePrevStep = () => {
@@ -224,6 +250,7 @@ const Executive = () => {
         {currentStep === 4 && (
           <TableContent1
             userData={filterData.length > 0 ? filterData : userData.data}
+            setReload={setReload}
           />
         )}
         {currentStep !== 4 && (

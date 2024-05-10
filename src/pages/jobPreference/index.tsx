@@ -8,6 +8,7 @@ import { useRouter } from 'next/router'
 import { Container } from 'react-bootstrap'
 import axios from 'axios'
 import { base_url } from '../api/base'
+import Link from 'next/link'
 
 function JobQuestions({ data, error }: any) {
   gsap.registerPlugin(ScrollTrigger)
@@ -90,9 +91,9 @@ function JobQuestions({ data, error }: any) {
       <section className={styles.job_banner}>
         {/* className='position-relative h-100' */}
         <Container>
-          <a href="#">
+          <Link href="/executive-dashboard/dashboard">
             <Image src={Logo} alt="logo" />
-          </a>
+          </Link>
 
           <div className={styles.job_banner_txt}>
             <h1

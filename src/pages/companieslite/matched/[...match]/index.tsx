@@ -11,18 +11,19 @@ const MatchedPage = () => {
   const [data, setData] = useState<any>(null)
   //const [loading, setLoading] = useState<boolean>(true)
   const searchId = match?.[1]
-
+  const [reload, setReload] = useState(true)
   React.useEffect(() => {
     const fetchData = async () => {
       try {
         //setLoading(true)
-        if (searchId) {
+        if (searchId && reload) {
           const response = await getSearchData(searchId)
           if (response && response.data) {
             setData(response.data)
           } else {
             console.error('Empty response data')
           }
+          setReload(false)
         }
         //setLoading(false)
       } catch (error) {
@@ -34,11 +35,11 @@ const MatchedPage = () => {
     if (searchId) {
       fetchData()
     }
-  }, [searchId])
+  }, [searchId, reload])
   useRemoveBodyBorder()
   return (
     <div>
-      <MatchSuit userData={data?.data} />
+      <MatchSuit userData={data?.data} setReload={setReload} />
     </div>
   )
 }

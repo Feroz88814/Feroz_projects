@@ -22,10 +22,9 @@ const AnswerTypeMapping: Record<string, string> = {
   // 'my-role-is': 'My Role',
 }
 
-const TableContent1 = ({ userData }: any) => {
+const TableContent1 = ({ userData, setReload }: any) => {
   const [user, setUser] = React.useState<any>(null)
-  const [data, setData] = React.useState<any>(null)
-  console.log(data)
+  const [connect, setConnect] = React.useState<boolean>(false)
   const [requestSentMap, setRequestSentMap] = React.useState<
     Record<string, string>
   >({})
@@ -41,15 +40,16 @@ const TableContent1 = ({ userData }: any) => {
   }, [])
 
   const handleClick = async (userId: string, searchId: string) => {
+    setConnect(true)
     try {
       const params = {
         company_id: user?.company_id,
         user_id: userId,
         search_id: searchId,
       }
-      const response = await connectRequest(params)
-      setData(response?.data?.data?.[0])
-      window.location.reload()
+      await connectRequest(params)
+      setReload(true)
+      //setConnect(false)
       const updatedStatus =
         requestSentMap[userId] === 'Request Sent'
           ? 'Request Declined'
@@ -169,6 +169,13 @@ const TableContent1 = ({ userData }: any) => {
                       <p className="fs-18 fw-semibold text-success pt-2 m-3 w-100">
                         Accepted
                       </p>
+                    ) : connect ? (
+                      <button
+                        type="button"
+                        className="act-btn act-btn-primary w-fit fs-12"
+                      >
+                        Loading...
+                      </button>
                     ) : (
                       <button
                         type="button"

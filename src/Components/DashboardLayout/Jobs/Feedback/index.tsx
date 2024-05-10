@@ -179,7 +179,7 @@ const AcceptFeedback = () => {
       })
       if (response?.data?.success) {
         showToast('Thanks for the feedback', 'success')
-        router.push('executive-dashboard/jobs')
+        router.push('/executive-dashboard/jobs')
       } else {
         showToast('Error while sending feeback', 'error')
       }
