@@ -239,3 +239,15 @@ export const getExecNews = async () => {
     return err.response
   }
 }
+
+export const offerFeedback = async (params: any) => {
+  try {
+    const response = await api.post(
+      base_url_app + '/shortlisted-candidatelist/create-feedback',
+      params,
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}

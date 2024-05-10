@@ -24,7 +24,7 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
       router.push(
         {
           pathname: '/executive-dashboard/feedback',
-          query: { data: JSON.stringify(data) },
+          query: { data: JSON.stringify(data), key: 'Accept' },
         },
         '/executive-dashboard/feedback',
       )
@@ -32,7 +32,7 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
       router.push(
         {
           pathname: '/executive-dashboard/feedback',
-          query: { data: JSON.stringify(data) },
+          query: { data: JSON.stringify(data), key: 'Decline' },
         },
         '/executive-dashboard/feedback',
       )
@@ -235,7 +235,7 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
                   }`}
                   onClick={() => handleAcceptOffer('Offer Accepted')}
                 >
-                  Accept Offer sdd
+                  Accept Offer
                 </button>
               )}
 
