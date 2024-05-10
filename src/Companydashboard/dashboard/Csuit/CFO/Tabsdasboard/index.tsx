@@ -40,7 +40,17 @@ const TabsDasboard: React.FC<TabsDasboardProps> = ({
     }
     shortlistedCompany(params).then((res: any) => {
       setUser(res?.data?.data)
-      setFiltData(res?.data?.data)
+     
+    })
+  }, [searchId])
+
+  React.useEffect(() => {
+    const params = {
+      key: 'move_to_shortlist',
+      value: 'shortlisted',
+      search_id: searchId,
+    }
+    shortlistedCompany(params).then((res: any) => {
       const shortlistedData = res?.data?.data?.filter(
         (user: any) => user.interview_status === null,
       )
@@ -48,7 +58,6 @@ const TabsDasboard: React.FC<TabsDasboardProps> = ({
       setFiltData(shortlistedData)
     })
   }, [searchId])
-
   React.useEffect(() => {
     const params = {
       key: 'interview_status',
@@ -71,7 +80,6 @@ const TabsDasboard: React.FC<TabsDasboardProps> = ({
     }
 
     shortlistedCompany(params).then((res: any) => {
-      console.log(res?.data?.data, 'res?.data?.data')
       const interData = res?.data?.data?.filter(
         (user: any) => user.offer_status === 'Offer Sent',
       )

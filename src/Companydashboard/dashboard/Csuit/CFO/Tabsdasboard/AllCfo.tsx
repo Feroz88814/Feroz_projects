@@ -20,7 +20,7 @@ const AllCfo = (props: any) => {
   const filteredUserData = props.userData?.filter(
     (userData: any) => userData.shortlisted_id === activeTab,
   )
-console.log('raju',props.userData)
+
   return (
     <>
       {props.userData?.length > 0 ? (

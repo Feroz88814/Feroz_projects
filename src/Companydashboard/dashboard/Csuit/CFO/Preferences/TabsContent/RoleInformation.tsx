@@ -72,6 +72,7 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
   const [min, setMin] = useState(userData?.min_compensation / 1000000 || 0)
   const [max, setMax] = useState(userData?.max_compensation / 1000000 || 0)
 
+
   const selectedRange = slider[0]
   const handleSliderChange = (value: any) => {
     setSliderValue(value)
@@ -148,6 +149,7 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
                 value={sliderValue}
                 onChange={handleSliderChange}
                 unit={selectedRange.unit_for_min}
+
               />
               <div className="d-flex justify-content-between mt-1">
                 <span>

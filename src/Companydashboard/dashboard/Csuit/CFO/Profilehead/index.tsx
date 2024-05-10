@@ -65,6 +65,23 @@ const ProfileHead = ({
       console.error(error)
     }
   }
+
+  const handleKeepToShortlist = async () => {
+    const data = {
+      shortlisted_id: profileData1[0].shortlisted_id,
+      key: 'move_to_shortlist',
+      value: 'shortlisted',
+    }
+    try {
+      const response = await interviewCompany(data)
+      console.log(response)
+      window.location.reload()
+    } catch (error) {
+      console.error(error)
+    }
+  }
+
+  
   const handleOffer = async () => {
     const data = {
       shortlisted_id: profileData1[0].shortlisted_id,
@@ -202,6 +219,7 @@ const ProfileHead = ({
               tabkey !== 'Interview' &&
               tabkey !== 'Selected' && (
                 <button
+                onClick={handleKeepToShortlist}
                   className={`act-btn act-border-pri-info py-2 d-flex gap-2 ${styles['act-btntab-item']}`}
                 >
                   <Image src={StarIcon} alt="download icon" />

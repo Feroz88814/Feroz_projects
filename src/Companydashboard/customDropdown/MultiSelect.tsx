@@ -69,6 +69,7 @@ export default function MultiSelect({
       }}
       placeholder="Select Options"
       classNamePrefix="multi-select"
+
       value={selectedvalues}
       isMulti
       closeMenuOnSelect={false}
