@@ -7,7 +7,7 @@ const RolesPage = () => {
   const router = useRouter()
   const { userData } = router.query
   const [userDataObj, setUserDataObj] = useState(null)
-console.log('raj',userData)
+
   useEffect(() => {
     if (userData) {
       try {

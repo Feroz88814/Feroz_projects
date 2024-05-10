@@ -106,7 +106,7 @@ const Dashboard = ({ userData }: any) => {
         <div
           className={`${styles['act-dashboard-list']} flex-wrap gap-3 pb-md-2 pt-md-4`}
         >
-          <div className="d-flex ">
+          <div className="d-flex">
             <div
               className={styles.act_backBtn}
               style={{ marginTop: '5px' }}

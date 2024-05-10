@@ -20,10 +20,10 @@ const AllCfo = (props: any) => {
   const filteredUserData = props.userData?.filter(
     (userData: any) => userData.shortlisted_id === activeTab,
   )
-
+console.log('raju',props.userData)
   return (
     <>
-      {props.userData ? (
+      {props.userData?.length > 0 ? (
         <div className="row">
           <CustomTabs
             tabsData={props.userData}
@@ -34,9 +34,7 @@ const AllCfo = (props: any) => {
           <div
             className={`${styles['act-cardtab-content']} col-lg-8 mt-3 mt-md-0`}
           >
-            <ProfileContent
-              filteredUserData={filteredUserData}
-            />
+            <ProfileContent filteredUserData={filteredUserData} />
           </div>
         </div>
       ) : (

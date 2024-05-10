@@ -23,12 +23,13 @@ const FilterModal: FC<FilterModalProps> = ({
   const [selectedIndustry, setSelectedIndustry] = useState<string | null>(null) // Changed to string type
   const [enteredYears, setEnteredYears] = useState<number>(0)
   const modalRef = useRef<HTMLDivElement>(null)
-  const [filteredResults, setFilteredResults] = useState<any[]>(filterData)
-  console.log(filteredResults, 'filteredResults')
+  const [countries, setCountries] = useState([])
+
+  console.log(filterData, 'raj')
   useEffect(() => {
     searchCompanyLocationData().then((res: any) => {
       if (res?.data.success) {
-        setLocation(res?.data?.data)
+        setCountries(res?.data?.data)
       } else {
         console.log('Failed to fetch company data')
       }
@@ -44,7 +45,6 @@ const FilterModal: FC<FilterModalProps> = ({
           .filter(filterByLocation)
           .filter(filterByYears)
       onFilter(filteredData)
-      setFilteredResults(filteredData)
     }
 
     applyFilters()
@@ -92,7 +92,7 @@ const FilterModal: FC<FilterModalProps> = ({
       label: el.items,
     }),
   )
-  const locationState = location?.map((el: any) => ({
+  const locationState = countries?.map((el: any) => ({
     value: el.state,
     label: el.state,
   }))
@@ -111,7 +111,7 @@ const FilterModal: FC<FilterModalProps> = ({
         top: '155px',
         left: '54%',
         display: isOpen ? 'block' : 'none',
-        transform:'translateX(25%)' ,
+        transform: 'translateX(25%)',
       }}
     >
       <div className="m-4">
@@ -132,7 +132,9 @@ const FilterModal: FC<FilterModalProps> = ({
         <CustomDropdown
           placeholder="Select Location"
           values={location}
-          onChange={(selected: any) => setLocation(selected || [])} // Changed to handle empty array
+          onChange={(selected: any) => {
+            setLocation(selected)
+          }} // Changed to handle empty array
           options={locationState}
         />
         <label className="fw-semibold fs-20">Total work experience</label>
