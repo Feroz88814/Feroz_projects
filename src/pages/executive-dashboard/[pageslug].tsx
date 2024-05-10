@@ -1,16 +1,26 @@
 // pages/dashboard/[slug].js
 import React from 'react'
-import dynamic from 'next/dynamic';
+import dynamic from 'next/dynamic'
 import { useRouter } from 'next/router'
-const Insights = dynamic(() => import('../../Components/DashboardLayout/Insights'));
-const Portfolio = dynamic(() => import('../../Components/DashboardLayout/Portfolio'));
-const News = dynamic(() => import('../../Components/DashboardLayout/News'));
-const Dashboard = dynamic(() => import('../../Components/DashboardLayout/dashboard'));
-const Jobs = dynamic(() => import('../../Components/DashboardLayout/Jobs'));
-const MyAccountExecutive = dynamic(() => import('../../Components/MyAccount/Executive'));
-const Feedback = dynamic(() => import('../../Components/DashboardLayout/Jobs/Feedback'));
+const Insights = dynamic(
+  () => import('../../Components/DashboardLayout/Insights'),
+)
+const Portfolio = dynamic(
+  () => import('../../Components/DashboardLayout/Portfolio'),
+)
+const News = dynamic(() => import('../../Components/DashboardLayout/News'))
+const Dashboard = dynamic(
+  () => import('../../Components/DashboardLayout/dashboard'),
+)
+const Jobs = dynamic(() => import('../../Components/DashboardLayout/Jobs'))
+const MyAccountExecutive = dynamic(
+  () => import('../../Components/MyAccount/Executive'),
+)
+const Feedback = dynamic(
+  () => import('../../Components/DashboardLayout/Jobs/Feedback'),
+)
 import { isuserLoggedIn } from '../../Components/Common/Methods'
-import DashboardLayout from '../../Components/DashboardLayout/DashboardLayout';
+import DashboardLayout from '../../Components/DashboardLayout/DashboardLayout'
 
 const DashboardPage = () => {
   const router = useRouter()
@@ -18,7 +28,7 @@ const DashboardPage = () => {
 
   React.useEffect(() => {
     if (!isuserLoggedIn()) {
-      router.push('/')
+      router.push('/login')
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -26,7 +36,7 @@ const DashboardPage = () => {
   const getPageContent = () => {
     switch (pageslug) {
       case 'insights':
-        return <Insights  />
+        return <Insights />
       case 'portfolio':
         return <Portfolio />
       case 'news':

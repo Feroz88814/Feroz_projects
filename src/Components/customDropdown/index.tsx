@@ -23,6 +23,12 @@ export const CustomDropdown = (props: any) => {
     updateLabel()
   }
 
+  const [text, setText] = useState('')
+
+  React.useEffect(() => {
+    if (text.length > 0 && props.values?.length === 0) setIsFocused(true)
+  }, [text])
+
   return (
     <div
       className={`${styles['floating-label-select']} ${
@@ -34,6 +40,7 @@ export const CustomDropdown = (props: any) => {
         placeholder=" "
         onDropdownOpen={handleFocus}
         onDropdownClose={handleBlur}
+        handleKeyDownFn={(e) => setText(e.state.search)}
       />
       {(props.values === undefined ||
         props.values?.length === 0 ||
