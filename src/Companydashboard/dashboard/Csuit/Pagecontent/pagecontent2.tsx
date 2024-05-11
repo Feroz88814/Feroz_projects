@@ -14,7 +14,10 @@ const PageContent2 = (props: any) => {
   const { data2, handleChange, selected } = props
 
   const options = data2?.onboardingOption[0]?.onboading_dropdown?.map(
-    (el: any) => ({ value: el.items, label: el.items }),
+    (el: any) => ({
+      value: el.items.replaceAll(',', '').replaceAll(' ', '_'),
+      label: el.items,
+    }),
   )
 
   // const [selectedvalues, setSelectedvalues] = React.useState([])
@@ -129,7 +132,9 @@ const PageContent2 = (props: any) => {
           </h4>
           <div className="row justify-content-around mx-1">
             <Col xl={6}>
-              <div className={`${styles['field-label-suit']} form-floating mb-2`}>
+              <div
+                className={`${styles['field-label-suit']} form-floating mb-2`}
+              >
                 <Field
                   type="text"
                   className="form-control"

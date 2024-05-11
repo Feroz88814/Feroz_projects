@@ -14,6 +14,8 @@ interface TabsDasboardProps {
   onTabChange: any
   setFiltData: any
   filterData: any
+  setLoading: any
+  loading: any
 }
 
 const TabsDasboard: React.FC<TabsDasboardProps> = ({
@@ -21,6 +23,8 @@ const TabsDasboard: React.FC<TabsDasboardProps> = ({
   userData,
   setFiltData,
   filterData,
+  setLoading,
+  loading,
 }) => {
   const [user, setUser] = React.useState<any>([])
   const [interviewData, setInterviewData] = React.useState<any>([])
@@ -40,9 +44,8 @@ const TabsDasboard: React.FC<TabsDasboardProps> = ({
     }
     shortlistedCompany(params).then((res: any) => {
       setUser(res?.data?.data)
-     
     })
-  }, [searchId])
+  }, [searchId, loading])
 
   React.useEffect(() => {
     const params = {
@@ -57,7 +60,7 @@ const TabsDasboard: React.FC<TabsDasboardProps> = ({
       setShortlistedUsers(shortlistedData)
       setFiltData(shortlistedData)
     })
-  }, [searchId])
+  }, [searchId, loading])
   React.useEffect(() => {
     const params = {
       key: 'interview_status',
@@ -71,7 +74,7 @@ const TabsDasboard: React.FC<TabsDasboardProps> = ({
       setInterviewData(interData)
       setFiltData(interData)
     })
-  }, [searchId])
+  }, [searchId, loading])
   React.useEffect(() => {
     const params = {
       key: 'offer_status',
@@ -89,7 +92,7 @@ const TabsDasboard: React.FC<TabsDasboardProps> = ({
       setSelectedData([...interData, ...interAcceptData])
       setFiltData([...interData, ...interAcceptData])
     })
-  }, [searchId])
+  }, [searchId, loading])
 
   React.useEffect(() => {
     const params = {
@@ -104,9 +107,9 @@ const TabsDasboard: React.FC<TabsDasboardProps> = ({
       )
       setDeclineData(interData)
       setFiltData(interData)
+      setLoading(false)
     })
-  }, [searchId])
-
+  }, [searchId, loading])
   // const allCfoComponent = lazy(() =>
   //   import('./AllCfo').then((module) => ({
   //     default: (props: any) => (
@@ -171,6 +174,7 @@ const TabsDasboard: React.FC<TabsDasboardProps> = ({
         <AllCfo
           data="All CFO’s"
           userData={filterData?.length === 0 ? user : filterData}
+          setLoading={setLoading}
         />
       ),
     },
@@ -181,6 +185,7 @@ const TabsDasboard: React.FC<TabsDasboardProps> = ({
         <ShortListed
           data="Shortlisted"
           userData={filterData?.length === 0 ? shortlistedUsers : filterData}
+          setLoading={setLoading}
         />
       ),
     },
@@ -191,6 +196,7 @@ const TabsDasboard: React.FC<TabsDasboardProps> = ({
         <Interview
           data="Interview"
           userData={filterData?.length === 0 ? interviewData : filterData}
+          setLoading={setLoading}
         />
       ),
     },
@@ -201,6 +207,7 @@ const TabsDasboard: React.FC<TabsDasboardProps> = ({
         <Selected
           data="Selected"
           userData={filterData?.length === 0 ? selectedData : filterData}
+          setLoading={setLoading}
         />
       ),
     },
@@ -211,6 +218,7 @@ const TabsDasboard: React.FC<TabsDasboardProps> = ({
         <Declined
           data="Offer Declined"
           userData={filterData?.length === 0 ? declineData : filterData}
+          setLoading={setLoading}
         />
       ),
     },

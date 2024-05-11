@@ -3,7 +3,7 @@ import ProfileHead from '../../Profilehead'
 // import styles from '../../Tabsdasboard/tabsdashboard.module.scss';
 import TotalExprience from '../../Tabsdasboard/Totalexp'
 
-const Profile1 = ({ filteredUserData }: any) => {
+const Profile1 = ({ filteredUserData, setLoading }: any) => {
   return (
     <div>
       {filteredUserData && filteredUserData.length > 0 && (
@@ -18,6 +18,7 @@ const Profile1 = ({ filteredUserData }: any) => {
                 subTitle={filteredUserData && filteredUserData[0]?.user_role}
                 email={filteredUserData && filteredUserData[0]?.user_email}
                 profileData1={filteredUserData}
+                setLoading={setLoading}
               />
             )}
           </div>

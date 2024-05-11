@@ -35,6 +35,7 @@ const ProfileHead = ({
   imageMain,
   showButtons = true,
   profileData1,
+  setLoading,
 }: any) => {
   const router = useRouter()
   const handleMoveToInterview = async () => {
@@ -44,9 +45,9 @@ const ProfileHead = ({
       value: true,
     }
     try {
-      const response = await interviewCompany(data)
-      console.log(response)
-      window.location.reload()
+      await interviewCompany(data)
+      setLoading(true)
+      //window.location.reload()
     } catch (error) {
       console.error(error)
     }
@@ -58,9 +59,8 @@ const ProfileHead = ({
       value: 'drop',
     }
     try {
-      const response = await interviewCompany(data)
-      console.log(response)
-      window.location.reload()
+      await interviewCompany(data)
+      setLoading(true)
     } catch (error) {
       console.error(error)
     }
@@ -73,15 +73,13 @@ const ProfileHead = ({
       value: 'shortlisted',
     }
     try {
-      const response = await interviewCompany(data)
-      console.log(response)
-      window.location.reload()
+      await interviewCompany(data)
+      setLoading(true)
     } catch (error) {
       console.error(error)
     }
   }
 
-  
   const handleOffer = async () => {
     const data = {
       shortlisted_id: profileData1[0].shortlisted_id,
@@ -89,9 +87,8 @@ const ProfileHead = ({
       value: 'Offer Sent',
     }
     try {
-      const response = await interviewCompany(data)
-      console.log(response)
-      window.location.reload()
+      await interviewCompany(data)
+      setLoading(true)
     } catch (error) {
       console.error(error)
     }
@@ -219,7 +216,7 @@ const ProfileHead = ({
               tabkey !== 'Interview' &&
               tabkey !== 'Selected' && (
                 <button
-                onClick={handleKeepToShortlist}
+                  onClick={handleKeepToShortlist}
                   className={`act-btn act-border-pri-info py-2 d-flex gap-2 ${styles['act-btntab-item']}`}
                 >
                   <Image src={StarIcon} alt="download icon" />

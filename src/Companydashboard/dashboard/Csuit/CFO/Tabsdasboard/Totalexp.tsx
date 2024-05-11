@@ -11,7 +11,6 @@ const ProgressBarComponent = dynamic(
 )
 
 const TotalExperience = ({ companiesData12 }: any) => {
-  console.log(companiesData12, 'companiesData12companiesData12companiesData12')
   const [numColumns, setNumColumns] = useState(4) // Initially 2 columns
   const totalExperience = companiesData12
     ? companiesData12.map((item: any) =>
@@ -98,7 +97,9 @@ const TotalExperience = ({ companiesData12 }: any) => {
                     <div>
                       {exp?.experience_years ? exp?.experience_years : 0}
                     </div>
-                    <div>{exp?.industry && exp?.industry}</div>
+                    <div>
+                      {exp?.industry && exp?.industry?.replaceAll('_', ' ')}
+                    </div>
                     <div>{exp?.location && exp?.location}</div>
                   </li>
                 </>

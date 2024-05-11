@@ -5,6 +5,7 @@ import ProfileContent from '../Tabscontent/Profile/Profile1'
 import { useWindowSize } from '../../../../../Components/Common/Methods'
 
 const ShortListed = (props: any) => {
+  const { setLoading } = props
   const [activeTab, setActiveTab] = useState<string>(
     (props?.userData && props?.userData[0]?.shortlisted_id) || '',
   )
@@ -39,7 +40,10 @@ const ShortListed = (props: any) => {
           <div
             className={`${styles['act-cardtab-content']} col-md-8 mt-3 mt-lg-0`}
           >
-            <ProfileContent filteredUserData={filteredUserData} />
+            <ProfileContent
+              filteredUserData={filteredUserData}
+              setLoading={setLoading}
+            />
           </div>
         </div>
       )}

@@ -169,23 +169,25 @@ const Dashboard = ({ userData }: any) => {
           userData={userData}
           setFiltData={setFiltData}
           filterData={filterData}
+          setLoading={setLoading}
+          loading={loading}
         />
       </DashboardLayout>
 
-        <TermsModal
-          show={showCloseSearchModal}
-          headingContent={[
-            'We noticed that you did not progress with your search.',
-            'You must have good reason.',
-          ]}
-          content={radioOptions}
-          buttonText="Close Search"
-          showCloseSearchButton={true}
-          onSubmit={handleCloseSearch}
-          onCancel={handleCloseModal}
-          handleRadioChange={handleRadioChange}
-          userData={userData}
-        />
+      <TermsModal
+        show={showCloseSearchModal}
+        headingContent={[
+          'We noticed that you did not progress with your search.',
+          'You must have good reason.',
+        ]}
+        content={radioOptions}
+        buttonText="Close Search"
+        showCloseSearchButton={true}
+        onSubmit={handleCloseSearch}
+        onCancel={handleCloseModal}
+        handleRadioChange={handleRadioChange}
+        userData={userData}
+      />
 
       <Modal
         show={show}

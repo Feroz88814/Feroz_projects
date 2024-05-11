@@ -4,18 +4,19 @@ import { useRouter } from 'next/router'
 import { useRemoveBodyBorder } from '../../../../Components/Common/Methods'
 import MatchSuit from '../../../../Companydashboard/dashboard/MatchSuit'
 import { getSearchData } from '../../../api/companiesLite'
+import ModalOverlay from '../../../../Onboarding/Common/screenOverlay'
 
 const MatchedPage = () => {
   const router = useRouter()
   const { match } = router.query
   const [data, setData] = useState<any>(null)
-  //const [loading, setLoading] = useState<boolean>(true)
+  const [loading, setLoading] = useState<boolean>(true)
   const searchId = match?.[1]
   const [reload, setReload] = useState(true)
   React.useEffect(() => {
     const fetchData = async () => {
       try {
-        //setLoading(true)
+        setLoading(true)
         if (searchId && reload) {
           const response = await getSearchData(searchId)
           if (response && response.data) {
@@ -25,10 +26,10 @@ const MatchedPage = () => {
           }
           setReload(false)
         }
-        //setLoading(false)
+        setLoading(false)
       } catch (error) {
         console.error('Error fetching data:', error)
-        //setLoading(false)
+        setLoading(false)
       }
     }
 
@@ -40,6 +41,7 @@ const MatchedPage = () => {
   return (
     <div>
       <MatchSuit userData={data?.data} setReload={setReload} />
+      {loading && <ModalOverlay />}
     </div>
   )
 }

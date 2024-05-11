@@ -6,7 +6,7 @@ import { useWindowSize } from '../../../../../Components/Common/Methods'
 
 const AllCfo = (props: any) => {
   const [activeTab, setActiveTab] = useState<string>('')
-
+  const { setLoading } = props
   React.useEffect(() => {
     setActiveTab(props?.userData?.[0]?.shortlisted_id)
   }, [props?.userData])
@@ -16,7 +16,6 @@ const AllCfo = (props: any) => {
   }
 
   const { width } = useWindowSize()
-
   const filteredUserData = props.userData?.filter(
     (userData: any) => userData.shortlisted_id === activeTab,
   )
@@ -34,7 +33,10 @@ const AllCfo = (props: any) => {
           <div
             className={`${styles['act-cardtab-content']} col-lg-8 mt-3 mt-md-0`}
           >
-            <ProfileContent filteredUserData={filteredUserData} />
+            <ProfileContent
+              filteredUserData={filteredUserData}
+              setLoading={setLoading}
+            />
           </div>
         </div>
       ) : (

@@ -6,10 +6,10 @@ import WarningIcon from '../../../../../../public/images/svg/warning.svg'
 import Profile2 from '../Tabscontent/Profile/Profile2'
 
 const Selected = (props: any) => {
-
+  const { setLoading } = props
   return (
     <>
-      { props.userData && props.userData?.length === 0 ? (
+      {props.userData && props.userData?.length === 0 ? (
         <p className="d-flex justify-content-center align-items-center fw-semibold fs-32 mt-4 ">
           NO DATA FOUND
         </p>
@@ -22,7 +22,10 @@ const Selected = (props: any) => {
           />
           <div className={`${styles['act-interview-grid']} col-md-12`}>
             <div className={`${styles['act-cardtab-content']}`}>
-              <Profile2 user={props.userData} />
+              <Profile2
+                user={props.userData?.reverse()}
+                setLoading={setLoading}
+              />
             </div>
           </div>
         </>
