@@ -11,15 +11,18 @@
   padding: 25px;
   align-items: flex-start;
   justify-content: space-between;
+
   @include respond(mobile) {
     padding: 10px;
     flex-direction: column;
+
     img {
       width: 50px;
       height: 50px;
     }
   }
-  > div {
+
+  >div {
     @include respond(mobile) {
       width: 100%;
     }
@@ -41,9 +44,11 @@
   mask-composite: exclude;
   z-index: -1;
 }
+
 .column {
   width: 100%;
 }
+
 .column:last-child {
   border-right: none;
   /* Remove right border for the last column */
@@ -67,6 +72,7 @@
     background-color: rgba(228, 228, 229, 1);
     /* Use your preferred border color */
     transform: translateY(-50%);
+
     @include respond(mobile) {
       right: 5%;
       top: 70%;
@@ -76,7 +82,7 @@
   }
 }
 
-.request_button_color {
-  background-color: #336cdc;
-  color: #fff;
+.request_button_color:disabled {
+  background-color: #336cdc !important;
+  color: #fff !important;
 }

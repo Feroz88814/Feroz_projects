@@ -74,7 +74,7 @@ const TableHeading = ({
           <h1 className="act-dashboard-heading fs-26 fw-semibold">{title}</h1>
         </div>
       </div>
-      <div className="btn-drop-down d-flex gap-3 mx-lg-5 mt-lg-0 mt-5" >
+      <div className="btn-drop-down d-flex gap-3 mx-lg-3  mt-lg-0 mt-5" >
         <Dropdown className="txt-blue-50 fw-semibold">
           <Dropdown.Toggle
             variant=""
@@ -105,7 +105,7 @@ const TableHeading = ({
         <div>
           <button
             type="submit"
-            className="act-btn act-btn-primary fs-18 me-2"
+            className="act-btn act-btn-primary fs-18 mx-1"
             value="search"
             onClick={handleClick}
           >

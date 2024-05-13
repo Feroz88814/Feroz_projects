@@ -153,10 +153,11 @@ const TableContent = ({ userData }: { userData: any }) => {
                       type="button"
                       className={`${styles.request_button_color} act-btn act-btn-primary fs-12 m-3 w-100`}
                       //onClick={() => handleClick(ele.user_id, item.searchdata._id)}
+                      disabled
                     >
                       Request Sent
                     </button>
-                  ) : ele.shortlisted_status === 'Request Declined' ? (
+                  ) : ele.shortlisted_status === 'Decline' ? (
                     <p className="fs-18 fw-semibold txt-red m-3 w-100">
                       Request Declined
                     </p>
