@@ -157,12 +157,60 @@
   margin-top: rem(24px);
   gap: rem(16px);
 
+
   @include respond(small) {
     flex-direction: column;
     margin-top: rem(35px);
     gap: rem(24px);
   }
 }
+.act_radiogroup1 {
+  display: grid;
+  margin-top: rem(24px);
+  gap: rem(16px);
+  grid-template-columns: 40% 40%;
+
+  @include respond(small) {
+    flex-direction: column;
+    margin-top: rem(35px);
+    gap: rem(24px);
+  }
+}.act_radiogroup1 {
+  display: grid;
+  margin-top: rem(24px);
+  gap: rem(16px);
+  grid-template-columns: 40% 40%;
+
+  @include respond(small) {
+    flex-direction: column;
+    margin-top: rem(35px);
+    gap: rem(24px);
+  }
+}.act_radiogroup1 {
+  display: grid;
+  margin-top: rem(24px);
+  gap: rem(16px);
+  grid-template-columns: 40% 40%;
+
+  @include respond(small) {
+    flex-direction: column;
+    margin-top: rem(35px);
+    gap: rem(24px);
+  }
+}.act_radiogroup1 {
+  display: grid;
+  margin-top: rem(24px);
+  gap: rem(16px);
+  grid-template-columns: 40% 40%;
+
+  @include respond(small) {
+    flex-direction: column;
+    margin-top: rem(35px);
+    gap: rem(24px);
+  }
+}
+
+
 
 .act_btn_group {
   position: absolute;

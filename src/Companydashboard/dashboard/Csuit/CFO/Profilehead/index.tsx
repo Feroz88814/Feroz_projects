@@ -124,8 +124,8 @@ const ProfileHead = ({
   }
 
   return (
-    <div className={`${styles.act_profile_head} act - cardrec gap - 4`}>
-      <span className={`${styles.act_recCard__number} fw - medium`}>
+    <div className={`${styles.act_profile_head} act-cardrec gap-4 `}>
+      <span className={`${styles.act_recCard__number} fw-medium`}>
         {imageMain && (
           <Image src={imageMain} alt="download icon" width={109} height={109} />
         )}

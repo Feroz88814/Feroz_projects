@@ -10,7 +10,7 @@ const RecentNews = ({ cardData }: any) => {
     <div
       className={`act-panel act-panel--shadow ${styles['act-panelcard-group']}`}
     >
-      <h4 className="txt-blue-50 fs-20 mb-3 pb-md-1">Recent News</h4>
+      <h4 className="mb-3 pb-md-1">Recent News</h4>
       {cardData.map((card: any) => (
         <React.Fragment key={card._id}>
           <div className={styles['act-panel-card']}>

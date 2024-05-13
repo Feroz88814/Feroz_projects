@@ -23,7 +23,7 @@ const AllCfo = (props: any) => {
   return (
     <>
       {props.userData?.length > 0 ? (
-        <div className="row">
+        <div className="row d-flex px-0">
           <CustomTabs
             tabsData={props.userData}
             onTabSelect={handleTabSelect}
@@ -31,7 +31,7 @@ const AllCfo = (props: any) => {
           />
 
           <div
-            className={`${styles['act-cardtab-content']} col-lg-8 mt-3 mt-md-0`}
+            className={`${styles['act-cardtab-content']} col-lg-8 mt-3 mt-md-0 px-0`}
           >
             <ProfileContent
               filteredUserData={filteredUserData}

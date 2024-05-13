@@ -23,6 +23,15 @@
   gap: 20px;
 }
 
+.act-panelcard-group {
+  h4 {
+    color: #04102B;
+    font-weight: bolder;
+    font-size: 20px;
+
+  }
+}
+
 .act-panel-card {
   display: grid;
   grid-template-columns: 1fr minmax(0, 234px);
@@ -32,16 +41,19 @@
   padding: 1.2rem;
   gap: 20px;
 }
+
 @media (min-width: 1200px) {
   .act-panel-card {
     gap: 30px;
   }
 }
+
 @media (min-width: 1600px) {
   .act-panel-card {
     gap: 150px;
   }
 }
+
 .act-panel-card__des {
   color: var(--gray-400);
 }
@@ -63,6 +75,7 @@
 .act-panel-hr {
   background: var(--border-gray100) !important;
 }
+
 .act-panel-hr:last-child {
   display: none;
 }
@@ -70,4 +83,6 @@
 .act-cardgroup {
   display: grid;
   gap: 30px;
-}/*# sourceMappingURL=News.module.css.map */
+}
+
+/*# sourceMappingURL=News.module.css.map */

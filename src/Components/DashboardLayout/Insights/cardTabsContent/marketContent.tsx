@@ -158,7 +158,7 @@ const MarketContent = ({ dashData }: any) => {
               max={100}
               units={'%'}
             /> */}
-            <div className="act-flexVr">
+            <div className="act-flexVr px-2">
               <AnimatedGaugeChart
                 dataSet={targetBonus}
                 containerId={'annualcash'}

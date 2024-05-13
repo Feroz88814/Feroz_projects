@@ -4,7 +4,8 @@ input[type="number"]::-webkit-outer-spin-button {
   -webkit-appearance: none;
   margin: 0;
 }
-input[type="password"]{
+
+input[type="password"] {
   padding-right: 30px !important;
 }
 
@@ -24,14 +25,14 @@ input[type="password"]{
 // Input
 
 .act-otpinput {
-    background: transparent !important;
-    border: 1px solid var(--gray-400) !important;
-    height: rem(60px) !important;
-    width: rem(60px) !important;
-    border-radius: rem(12px) !important;
-    text-align: center;
-    font-size: rem(24px);
-    padding: .8rem;
+  background: transparent !important;
+  border: 1px solid var(--gray-400) !important;
+  height: rem(60px) !important;
+  width: rem(60px) !important;
+  border-radius: rem(12px) !important;
+  text-align: center;
+  font-size: rem(24px);
+  padding: .8rem;
 }
 
 // Password restrutions 
@@ -55,11 +56,13 @@ input[type="password"]{
     display: grid;
     // gap: rem(20px);
     padding-top: rem(50px);
+
     @include respond(small) {
       gap: rem(30px);
     }
+
     @include respond(mobile) {
-      padding-top: rem(0px);
+      padding-top: rem(68px);
     }
   }
 }
@@ -74,17 +77,19 @@ input[type="password"]{
 .act-vaildlist {
   display: grid;
   gap: rem(5px);
-  
+
   @include respond(small) {
     gap: rem(15px);
     display: grid;
     grid-template-columns: 1fr 1fr;
   }
+
   &__item {
     position: relative;
     display: flex;
     align-items: center;
     gap: rem(10px);
+
     @include respond(mobile) {
       font-size: rem(14px);
       line-height: 26px;
@@ -95,6 +100,7 @@ input[type="password"]{
 .act-createaccount {
   &__body {
     display: grid;
+
     @include respond(small) {
       gap: rem(20px);
     }
@@ -109,4 +115,3 @@ input[type="password"]{
     top: 1rem;
   }
 }
-
