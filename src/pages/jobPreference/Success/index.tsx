@@ -14,7 +14,7 @@ function Index() {
     if (isuserLoggedIn()) {
       router.push('/executive-dashboard/dashboard')
     } else {
-      router.push('/')
+      router.push('/executive-dashboard/dashboard')
     }
   }
 

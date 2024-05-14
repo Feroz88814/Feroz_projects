@@ -91,7 +91,12 @@ const JobRolesCard: React.FC<JobRolesCardProps> = ({
           {selectedOptions.length > 0 && (
             <div className={styles.selected}>
               {selectedOptions.map((option: any, index: any) => (
-                <p className={`${styles.textContent} fs-36`} key={index}>
+                <p
+                  className={`${styles.textContent} ${
+                    fromStep ? 'fs-16' : 'fs-36'
+                  }`}
+                  key={index}
+                >
                   {option.value}
                 </p>
               ))}

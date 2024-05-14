@@ -9,6 +9,7 @@ import { Container } from 'react-bootstrap'
 import axios from 'axios'
 import { base_url } from '../api/base'
 import Link from 'next/link'
+import { isuserLoggedIn } from '../../Components/Common/Methods'
 
 function JobQuestions({ data, error }: any) {
   gsap.registerPlugin(ScrollTrigger)
@@ -24,6 +25,9 @@ function JobQuestions({ data, error }: any) {
   }
 
   useEffect(() => {
+    if (!isuserLoggedIn()) {
+      router.push('/login')
+    }
     if (textRef1.current && textRef2.current && textRef3.current) {
       const tl = gsap.timeline()
 
@@ -77,7 +81,7 @@ function JobQuestions({ data, error }: any) {
         duration: 1, // Duration of the fade-in animation
       })
     }
-  }, [])
+  }, [isuserLoggedIn()])
 
   if (error) {
     return (

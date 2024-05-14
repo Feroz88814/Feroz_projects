@@ -1,6 +1,6 @@
 // JobPreference component
 
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Leftvideo from '../../../Onboarding/Common/leftVideo'
 import styles from '../../../Onboarding/Common/Onboarding.module.scss'
 import BackIcon from '../../../Components/Common/BackIcon'
@@ -14,14 +14,17 @@ import axios from 'axios'
 import { showToast } from '../../../Components/Common/Methods'
 import { base_url } from '../../api/base'
 import { jobpreferenceQuetions } from '../../../pages/api/dashboard' // Import the function to get auth token
+import { createSearchCompanyData } from '../../api/companiesLite'
+import { updateUserdetails } from '../../api/onboarding'
 
-function JobPreference({ data, error }: any) {
+function JobPreference({ data }: any) {
   useRemoveBodyBorder()
-  console.log(error, 'error')
   const totalSteps = 3
   const [currentStep, setCurrentStep] = useState(1)
   const [selectedJobRoles, setSelectedJobRoles] = useState<any[]>([])
+  const [defaultRole, setDefaultRole] = useState<any[]>([])
   const [step2Selection, setStep2Selection] = useState<any[]>([])
+  const [defaultCompanies, setDefaultCompanies] = useState<any[]>([])
   const [sliderRangeValue, setSliderRangeValue] = useState<[number, number]>([
     0, 0,
   ])
@@ -30,24 +33,44 @@ function JobPreference({ data, error }: any) {
 
   const isButtonDisabled = () => {
     if (currentStep === 1) {
-      return selectedJobRoles.length === 0 // Disable button if no job roles are selected
+      return (selectedJobRoles.length || defaultRole.length) === 0 // Disable button if no job roles are selected
     } else if (currentStep === 2) {
-      return step2Selection.length === 0 // Disable button if no companies are selected
+      return (step2Selection.length || defaultCompanies.length) === 0 // Disable button if no companies are selected
     } else {
       return false // Enable button for step 3
     }
   }
+
+  const addCompany = async (newCompy: any) => {
+    const reqBody = {
+      name: newCompy,
+    }
+    createSearchCompanyData(reqBody)
+      .then((res) => console.log(res.data.message, 'success'))
+      .catch((err) => console.log(err.message))
+  }
+
   const handleNextStep = async () => {
     setLoading(true)
     try {
       if (currentStep < totalSteps) setCurrentStep(currentStep + 1)
       else {
+        let selectedComp: any = []
+        Object.keys(step2Selection).map(async (key: any) => {
+          selectedComp.push(step2Selection[key]?.value?.trim())
+          if (step2Selection[key]?.verified === false) {
+            await addCompany(step2Selection[key]?.value?.trim())
+          }
+        })
         const data = {
-          job_role: selectedJobRoles,
-          job_companies: step2Selection,
+          job_role: selectedJobRoles
+            ? Object.keys(selectedJobRoles).map(
+                (key: any) => selectedJobRoles[key]?.value,
+              )
+            : defaultRole,
+          job_companies: selectedComp,
           job_total_compenstion: sliderRangeValue[0],
         }
-
         const res = await jobpreferenceQuetions(data)
         if (res.data.success) {
           showToast('Job preferences saved successfully!', 'success')
@@ -71,6 +94,17 @@ function JobPreference({ data, error }: any) {
     else router.push('/jobPreference')
   }
 
+  useEffect(() => {
+    updateUserdetails().then((res: any) => {
+      const getJobPref = res?.data?.data?.[0].job_preference?.[0]
+      setDefaultRole(getJobPref?.job_role)
+      setDefaultCompanies(getJobPref?.job_companies)
+      setSliderRangeValue([
+        getJobPref?.job_total_compenstion,
+        getJobPref?.job_total_compenstion,
+      ])
+    })
+  }, [])
   return (
     <div className={`${styles.act_gridsplit} ${styles['split-small']}`}>
       <Leftvideo />
@@ -85,6 +119,7 @@ function JobPreference({ data, error }: any) {
                 data={data[1]}
                 selectedJobRoles={selectedJobRoles}
                 onSelectChange={setSelectedJobRoles}
+                defaultRole={defaultRole}
               />
             )}
             {currentStep === 2 && (
@@ -92,10 +127,15 @@ function JobPreference({ data, error }: any) {
                 data={data[2]}
                 step2Selection={step2Selection}
                 onSelectChange={setStep2Selection}
+                defaultCompanies={defaultCompanies}
               />
             )}
             {currentStep === 3 && (
-              <Step3 data={data[3]} onSliderRangeChange={setSliderRangeValue} />
+              <Step3
+                data={data[3]}
+                sliderRangeValue={sliderRangeValue}
+                onSliderRangeChange={setSliderRangeValue}
+              />
             )}
 
             <div>

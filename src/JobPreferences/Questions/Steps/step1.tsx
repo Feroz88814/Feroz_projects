@@ -13,18 +13,40 @@ interface Step1Props {
     }[]
   }
   selectedJobRoles: any[] // Prop to receive selected job roles from parent component
-  onSelectChange: any
+  onSelectChange?: any
+  defaultRole: any
 }
 
 const Step1: React.FC<Step1Props> = ({
   data,
   selectedJobRoles,
   onSelectChange,
+  defaultRole,
 }) => {
   const [jobRoles, setJobRoles] = useState<any[]>([])
 
   useEffect(() => {
-    setJobRoles(selectedJobRoles) // Update local state with selected job roles from props
+    const defaultData = data.onboardingOption[0].onboading_dropdown.filter(
+      (va: any) => {
+        const matchResult = va.items.match(/(.+)\s+\(([^)]+)\)/)
+        if (defaultRole.includes(matchResult[2])) {
+          return va.items
+        }
+      },
+    )
+    const defaultOptions = defaultData?.map((option) => {
+      const matchResult = option.items.match(/(.+)\s+\(([^)]+)\)/)
+      return {
+        label: matchResult ? matchResult[0] : option.items, // Full job title
+        value: matchResult ? matchResult[2] : option.items, // Abbreviation
+      }
+    })
+    onSelectChange(defaultOptions)
+    setJobRoles(defaultOptions) // Update local state with selected job roles from props
+  }, [defaultRole])
+
+  useEffect(() => {
+    setJobRoles(selectedJobRoles)
   }, [selectedJobRoles])
 
   const options = useMemo(
@@ -40,11 +62,9 @@ const Step1: React.FC<Step1Props> = ({
   )
 
   const handleSelectChange = (selectedValues: any[]) => {
-    console.log('--31--', selectedValues)
     setJobRoles(selectedValues)
     onSelectChange(selectedValues) // Pass selected values to parent component
   }
-
 
   return (
     <Row className="justify-content-between">

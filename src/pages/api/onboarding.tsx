@@ -210,15 +210,11 @@ export const updateBatchNo = async () => {
 }
 
 export const updateUserdetails = async () => {
-  const token = localStorage.getItem('actu_token')
   try {
     const response: any = await api.get(
       base_url_app + '/token/get-user-details',
-      {
-        headers: { Authorization: `Bearer ${token}` },
-      },
     )
-    if (token && response?.data?.success) {
+    if (response?.data?.success) {
       localStorage.setItem(
         'userDetails',
         JSON.stringify(response?.data?.data?.[0]),
@@ -229,4 +225,3 @@ export const updateUserdetails = async () => {
     return err.response
   }
 }
-

@@ -17,11 +17,16 @@ interface Step3Props {
       label: string
     }[]
   }
+  sliderRangeValue: any
   // eslint-disable-next-line no-unused-vars
   onSliderRangeChange: (value: [number, number]) => void // Change the type of the function parameter to [number, number]
 }
 
-const Step3: React.FC<Step3Props> = ({ data, onSliderRangeChange }) => {
+const Step3: React.FC<Step3Props> = ({
+  data,
+  sliderRangeValue,
+  onSliderRangeChange,
+}) => {
   const { title, subContent, onboardingOption } = data
   // eslint-disable-next-line no-unused-vars
   const [selectedRange, setSelectedRange] = useState({
@@ -46,6 +51,9 @@ const Step3: React.FC<Step3Props> = ({ data, onSliderRangeChange }) => {
       setSliderValue([newValue, sliderValue[1]]) // Update the first value of the tuple, keep the second value unchanged
     }
   }
+  useEffect(() => {
+    setSliderValue(sliderRangeValue)
+  }, [])
 
   return (
     <Row className="justify-content-between">
