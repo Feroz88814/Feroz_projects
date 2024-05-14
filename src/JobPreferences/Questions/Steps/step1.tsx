@@ -29,7 +29,7 @@ const Step1: React.FC<Step1Props> = ({
     const defaultData = data.onboardingOption[0].onboading_dropdown.filter(
       (va: any) => {
         const matchResult = va.items.match(/(.+)\s+\(([^)]+)\)/)
-        if (defaultRole.includes(matchResult[2])) {
+        if (defaultRole?.includes(matchResult[2])) {
           return va.items
         }
       },

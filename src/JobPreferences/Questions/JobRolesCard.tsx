@@ -40,9 +40,9 @@ const JobRolesCard: React.FC<JobRolesCardProps> = ({
     setActiveSlideIndex(Math.floor(sliderValue / 10))
     // Scroll to the center slide programmatically
     if (swiperInstance) {
-      swiperInstance.slideTo(Math.floor(sliderValue / 10))
+      swiperInstance?.slideTo(Math.floor(sliderValue / 10))
     }
-  }, [sliderValue, swiperInstance])
+  }, [swiperInstance, sliderValue])
 
   useEffect(() => {
     // Set renderSelected to true after a brief delay to trigger the transition
@@ -88,7 +88,7 @@ const JobRolesCard: React.FC<JobRolesCardProps> = ({
               </p>
             ))}
           </div>
-          {selectedOptions.length > 0 && (
+          {selectedOptions?.length > 0 && (
             <div className={styles.selected}>
               {selectedOptions.map((option: any, index: any) => (
                 <p

@@ -37,8 +37,8 @@ const Step2: React.FC<Step2Props> = ({
   useEffect(() => {
     const defaultOptions = defaultCompanies?.map((option: any) => {
       return {
-        label: option, // Full job title
-        value: option.trim(), // Abbreviation
+        label: option.value || option, // Full job title
+        value: option.value || option.trim(), // Abbreviation
       }
     })
     setJobRoles(defaultOptions)
@@ -49,8 +49,8 @@ const Step2: React.FC<Step2Props> = ({
   const options = useMemo(
     () =>
       data.onboardingOption[0].onboading_dropdown.map((option) => ({
-        label: option.items,
-        value: option.items?.trim(),
+        label: option?.items,
+        value: option?.items?.trim(),
       })),
     [data.onboardingOption],
   )

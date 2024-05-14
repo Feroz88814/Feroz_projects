@@ -33,9 +33,9 @@ function JobPreference({ data }: any) {
 
   const isButtonDisabled = () => {
     if (currentStep === 1) {
-      return (selectedJobRoles.length || defaultRole.length) === 0 // Disable button if no job roles are selected
+      return (selectedJobRoles?.length || defaultRole?.length) === 0 // Disable button if no job roles are selected
     } else if (currentStep === 2) {
-      return (step2Selection.length || defaultCompanies.length) === 0 // Disable button if no companies are selected
+      return (step2Selection?.length || defaultCompanies?.length) === 0 // Disable button if no companies are selected
     } else {
       return false // Enable button for step 3
     }

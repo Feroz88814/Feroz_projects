@@ -37,8 +37,8 @@ const Step3: React.FC<Step3Props> = ({
   })
 
   const [sliderValue, setSliderValue] = useState<[number, number]>([
-    parseInt(selectedRange.min),
-    parseInt(selectedRange.max),
+    parseInt(sliderRangeValue) || parseInt(selectedRange.min),
+    parseInt(sliderRangeValue) || parseInt(selectedRange.max),
   ])
 
   useEffect(() => {
@@ -51,9 +51,6 @@ const Step3: React.FC<Step3Props> = ({
       setSliderValue([newValue, sliderValue[1]]) // Update the first value of the tuple, keep the second value unchanged
     }
   }
-  useEffect(() => {
-    setSliderValue(sliderRangeValue)
-  }, [])
 
   return (
     <Row className="justify-content-between">
