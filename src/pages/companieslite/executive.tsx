@@ -115,10 +115,10 @@ const Executive = () => {
                 textAlign={true}
               />
 
-              <h3 className="d-md-none fs-32 fw-semibold mt-3 ps-3">
+              <h3 className="d-md-none fs-32 fw-semibold mt-3 ">
                 Select Role
               </h3>
-              <div className={`${styles.act_radiogroup} p-2`}>
+              <div className={`${styles.act_radiogroup} py-2`}>
                 {onboardingOptions.map((option) => (
                   <label
                     className={`${styles.act_selectionlabel} act-radiolabel ${

@@ -11,8 +11,8 @@ const NewSearch = () => {
           <Image
             src={dashboardIcon}
             alt="dashboardIcon"
-            width={316}
-            height={279}
+            width={174}
+            height={174}
           />
         </div>
         <span className={`d-flex justify-content-center fw-medium fs-24`}>

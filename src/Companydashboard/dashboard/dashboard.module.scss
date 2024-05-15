@@ -30,6 +30,10 @@
 .act_backBtn {
   margin-right: 10px;
   cursor: pointer;
+
+  @include respond(mobile) {
+    margin-top: 12px;
+  }
 }
 
 .act-dashboard-content {

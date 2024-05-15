@@ -7,7 +7,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/router'
 import DashboardLayout from '../../Companydashboard'
 import { showToast } from '../../Components/Common/Methods'
-import dashboardIcon from '../../../public/images/dashboard/search_Logo.png'
+import dashboardIcon from '../../../public/images/dashboard/search.gif'
 import { getSearchDashboarddata } from '../api/companiesLite'
 import ModalOverlay from '../../Onboarding/Common/screenOverlay'
 
@@ -139,7 +139,7 @@ const RolesList = () => {
           <Link
             href="/companieslite/executive?modal=true"
             style={{ width: 'fit-content' }}
-            className="act-btn act-btn-primary d-block mx-auto mt-3 "
+            className="act-btn act-btn-primary d-block mx-auto mt-3 px-3"
           >
             Start New Search
           </Link>

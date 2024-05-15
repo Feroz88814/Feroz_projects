@@ -51,7 +51,7 @@ const PortfolioBanners = () => {
         <div
           key={index}
           className="d-flex justify-content-end flex-column"
-          // style={{ height: '40vh' }}
+        // style={{ height: '40vh' }}
         >
           <div className="act-portfolio-grid">
             <Image src={item.icon} alt={item.title} width={300} height={190} />
@@ -62,11 +62,10 @@ const PortfolioBanners = () => {
           <div className="d-flex justify-content-center">
             <button
               type="button"
-              className={`act-btn ${
-                item.button === 'Coming Soon'
+              className={`act-btn ${item.button === 'Coming Soon'
                   ? 'act-btn-grey'
                   : 'act-btn-primary'
-              }`}
+                }`}
               disabled={item.disabled}
               onClick={() =>
                 handleButtonClick(item.button, item.action, item.disabled)
