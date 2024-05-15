@@ -4,17 +4,21 @@ import dynamic from 'next/dynamic'
 import { Col, Container, Row } from 'react-bootstrap'
 import Insights from '../insigts.module.scss'
 import NavBarGroup from '../navbarGroup'
+import { useWindowSize } from '../../../Common/Methods'
 const BarChart = dynamic(() => import('../../../Common/BarGraph/BarChart'), {
   ssr: false,
 })
 
 const PotentialContent = ({ dashData }: any) => {
   console.log(dashData, 'Potential Comp')
+  const { width } = useWindowSize()
+
+  const isDesktop = width >= 768
   return (
     <div className="act-border-rec">
       <div className={`${Insights['act-mob-flexVr']} act-flexVr justify-content-lg-between mb-4 mb-md-0`}>
         <HeadingComponent title="Potential Career Earnings" subTitle={true} />
-        <NavBarGroup />
+        {isDesktop && <NavBarGroup />}
       </div>
       <Container fluid>
         <Row className="my-md-4 py-lg-2">
@@ -33,6 +37,9 @@ const PotentialContent = ({ dashData }: any) => {
               <span className="act-chart-tagline">
                 Based on data of public companies
               </span>
+              {!isDesktop && <div className='d-flex mt-4 justify-content-center'>
+                <NavBarGroup />
+              </div>}
             </div>
           </Col>
         </Row>

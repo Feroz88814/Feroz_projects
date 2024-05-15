@@ -9,6 +9,7 @@
     display: grid;
     gap: 0px;
   }
+
   &-content {
     border: 1px solid var(--tab-border-color);
     border-radius: var(--bs-brrd-12);
@@ -21,7 +22,8 @@
 .act-buttonTabs-container {
   display: flex;
   gap: 15px;
-  > div {
+
+  >div {
     min-width: fit-content;
   }
 }
@@ -53,16 +55,24 @@
   width: 423px;
   max-width: 100%;
 }
+
 .act-animated-maincontent {
   border: 1px solid var(--tab-border-color);
   border-radius: var(--bs-brrd-12);
 }
+
 .act-dismiss-alert {
-  border-left: 8px solid rgba(11, 157, 11, 1); /* Adjust the color and thickness as needed */
+  border-left: 8px solid rgba(11, 157, 11, 1);
+  /* Adjust the color and thickness as needed */
   border-top: none !important;
   border-right: none !important;
   border-bottom: none !important;
   background: rgba(239, 255, 235, 1);
+
+  .btn-close {
+    color: #000 !important;
+    --bs-btn-close-color: #000 !important;
+  }
 }
 
 .act-profile-grid {

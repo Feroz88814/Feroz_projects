@@ -9,6 +9,7 @@ import {
   getBonusToTotSalRatio,
   getAnualStockGrant2TotSalRatio,
 } from '../../../../pages/api/dashboard'
+import { useWindowSize } from '../../../Common/Methods'
 //import { calculatePercentages } from '../../../Common/Methods'
 
 const CompensationContent = ({ dashData }: any) => {
@@ -156,11 +157,14 @@ const CompensationContent = ({ dashData }: any) => {
       highlight: 'yes',
     },
   ]
+  const { width } = useWindowSize()
+
+  const isDesktop = width >= 768
   return (
     <div className="act-border-rec">
       <div className="act-flexVr justify-content-lg-between act-mob-flexVr">
         <HeadingComponent title="Compensation Structure" subTitle={true} />
-        <NavBarGroup />
+        {isDesktop && <NavBarGroup />}
       </div>
       <div className={styles['act-panelcards-group']}>
         {panelCardData.map((card, index) => (
@@ -174,6 +178,9 @@ const CompensationContent = ({ dashData }: any) => {
           />
         ))}
       </div>
+      {!isDesktop && <div className='d-flex mt-4 justify-content-center'>
+        <NavBarGroup />
+      </div>}
     </div>
   )
 }

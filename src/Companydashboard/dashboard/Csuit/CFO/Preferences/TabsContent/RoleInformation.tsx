@@ -1,10 +1,11 @@
 import React, { useRef, useState } from 'react'
 import styles from '../ModalContent/modal.module.scss'
 import Accordion from 'react-bootstrap/Accordion'
-import RangeSlider from '../../../../../../Components/Common/rangeInput'
+
 import { companyUpdateSearch } from '../../../../../../pages/api/companiesLite'
 import { FloatingLabel, Form } from 'react-bootstrap'
 import { showToast } from '../../../../../../Components/Common/Methods'
+import RangeSlider from '../../../../../../Components/Common/rangeInput'
 
 function RoleInformation({ userData, data, handleClose, setLoading }: any) {
   const selectedRole = userData?.candidate_role
@@ -149,7 +150,6 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
                 value={sliderValue}
                 onChange={handleSliderChange}
                 unit={selectedRange.unit_for_min}
-
               />
               <div className="d-flex justify-content-between mt-1">
                 <span>

@@ -9,6 +9,7 @@ import {
   //getEmpsalaryRatio,
   getProfitRatio,
 } from '../../../../pages/api/dashboard'
+import { useWindowSize } from '../../../Common/Methods'
 //import { calculatePercentages } from '../../../Common/Methods'
 
 const SalaryContent = ({ dashData }: any) => {
@@ -149,6 +150,9 @@ const SalaryContent = ({ dashData }: any) => {
       highlight: 'yes',
     },
   ]
+  const { width } = useWindowSize()
+
+  const isDesktop = width >= 768
   return (
     <div>
       <div
@@ -157,7 +161,7 @@ const SalaryContent = ({ dashData }: any) => {
       >
         <div className="act-flexVr justify-content-lg-between act-mob-flexVr">
           <HeadingComponent title="Productivity Ratios" subTitle={true} />
-          <NavBarGroup />
+          {isDesktop && <NavBarGroup />}
         </div>
         <div className={styles['act-panelcards-group']}>
           {panelCardData.map((card, index) => {
@@ -173,6 +177,9 @@ const SalaryContent = ({ dashData }: any) => {
             )
           })}
         </div>
+        {!isDesktop && <div className='d-flex mt-4 justify-content-center'>
+          <NavBarGroup />
+        </div>}
       </div>
     </div>
   )
