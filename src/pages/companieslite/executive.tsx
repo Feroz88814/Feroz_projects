@@ -9,6 +9,7 @@ import TermsModal from '../../Companydashboard/Common/Termsmodal'
 import USAMapChart from '../../Components/Common/MapChart'
 import dynamic from 'next/dynamic'
 import { Col } from 'react-bootstrap'
+import Datafetch from '../../Onboarding/DataFetching'
 
 const DashboardLayout = dynamic(
   () => {
@@ -62,6 +63,11 @@ const Executive = () => {
   const handleRadioChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSelectedOption(event.target.value)
   }
+  const { data } = Datafetch('c-level-leader')
+  const getPriceAmt = data?.filter(
+    (va: any) => va.keyAttr === 'pricing-for-companies',
+  )
+  const getAmt = getPriceAmt?.[0]?.onboardingOption?.[0]?.text_content
 
   const headingContent = (
     <>
@@ -72,9 +78,9 @@ const Executive = () => {
   const specificContent = (
     <ol className={`${styles['custom-list']} fw-medium`}>
       <li className="mb-3">
-        You agree to pay a fee of $60,000.00, when you offer the CFO job, within
-        one year of starting this search, to any leader on the Actualized
-        candidate list.
+        You agree to pay a fee of ${getAmt}, when you offer the job, within one
+        year of starting this search, to any leader on the Actualized candidate
+        list.
       </li>
       <li className="mb-3">
         If a leader, after accepting your offer, does not join, or leaves within
@@ -151,7 +157,7 @@ const Executive = () => {
             </div>
           </Col>
         </div>
-        {showTermsModal && (
+        {showTermsModal && getAmt && (
           <TermsModal
             show={showTermsModal}
             headingContent={headingContent}
