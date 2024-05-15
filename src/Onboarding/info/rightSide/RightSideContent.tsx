@@ -37,7 +37,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
   const [currentStep, setCurrentStep] = React.useState(1)
   const [showError, setshowError] = useState<any>()
   const [alldata, setAllData] = useState<any>([])
-  const [allnewdata, setAllNewData] = useState<any>([])
+  //const [allnewdata, setAllNewData] = useState<any>([])
   const [loading, setLoading] = useState(false)
   const [question, setQuestion] = useState({
     question_id: '',
@@ -163,41 +163,41 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     }
   }, [])
 
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      getDashboarddata()
-        .then((res: any) => {
-          if (
-            res &&
-            res.data &&
-            res.data.answersdata &&
-            res.data.answersdata.length > 0
-          ) {
-            //localStorage.setItem('80%data', JSON.stringify(res.data.answersdata))
-            const newData: { [key: string]: any } = {}
-            res.data.answersdata.forEach((answer: any) => {
-              newData[answer.question_id] = {
-                _id: answer._id,
-                user_id: answer.user_id,
-                question_id: answer.question_id,
-                key_attribute: answer.key_attribute,
-                answer_type: answer.answer_type,
-                answer: answer.answer,
-                sec_data: answer.sec_data,
-                user_token: answer.user_token,
-                createdAt: answer.createdAt,
-                updatedAt: answer.updatedAt,
-                __v: answer.__v,
-              }
-            })
-            setAllNewData(newData)
-          } else {
-            console.log('No data found')
-          }
-        })
-        .catch((err) => console.error('Error fetching dashboard data:', err))
-    }
-  }, [router.query.info])
+  // useEffect(() => {
+  //   if (typeof window !== 'undefined') {
+  //     getDashboarddata()
+  //       .then((res: any) => {
+  //         if (
+  //           res &&
+  //           res.data &&
+  //           res.data.answersdata &&
+  //           res.data.answersdata.length > 0
+  //         ) {
+  //           //localStorage.setItem('80%data', JSON.stringify(res.data.answersdata))
+  //           const newData: { [key: string]: any } = {}
+  //           res.data.answersdata.forEach((answer: any) => {
+  //             newData[answer.question_id] = {
+  //               _id: answer._id,
+  //               user_id: answer.user_id,
+  //               question_id: answer.question_id,
+  //               key_attribute: answer.key_attribute,
+  //               answer_type: answer.answer_type,
+  //               answer: answer.answer,
+  //               sec_data: answer.sec_data,
+  //               user_token: answer.user_token,
+  //               createdAt: answer.createdAt,
+  //               updatedAt: answer.updatedAt,
+  //               __v: answer.__v,
+  //             }
+  //           })
+  //           setAllNewData(newData)
+  //         } else {
+  //           console.log('No data found')
+  //         }
+  //       })
+  //       .catch((err) => console.error('Error fetching dashboard data:', err))
+  //   }
+  // }, [router.query.info])
 
   const [percentShare, setPercentShare] = useState<any>(null)
   const handleNextStep = () => {
@@ -877,7 +877,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
             <Step stepNumber={30 - 1} currentStep={currentStep}>
               <CapturedValues
                 setIsVideoSmall={setIsVideoSmall}
-                alldata={allnewdata}
+                alldata={alldata}
               />
             </Step>
             <Step stepNumber={31 - 1} currentStep={currentStep}>
