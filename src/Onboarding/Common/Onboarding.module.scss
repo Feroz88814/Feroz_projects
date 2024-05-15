@@ -245,6 +245,7 @@
   @include respond(mobile) {
     margin-top: rem(18px);
     gap: rem(42px);
+    // align-items: center;
   }
 
   @include respond(small) {
@@ -252,6 +253,23 @@
   }
 }
 
+.act_stepsthanks{
+  @include respond(mobile) {
+    margin-top: 8.125rem;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+ 
+    // align-items: center;
+  }
+  @include respond(small) {
+    margin-top: 8.125rem;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    text-wrap: nowrap;
+  }
+}
 .act_backBtn {
   cursor: pointer;
   width: fit-content;

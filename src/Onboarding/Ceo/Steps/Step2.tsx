@@ -110,20 +110,20 @@ const Step2 = (props: any) => {
         setSliderData(null)
       })
   }
+
   return (
     <div className={`${styles.act_stepsgrid} `}>
       <div>
         <StepComponent heading={data?.title} description={data?.subContent} />
 
-        <div className={`${styles.act_radiogroup} align-items-md-start`}>
+        <div className={`${styles.act_radiogroup1} align-items-md-start`}>
           {rcsliderOptions.map((option: any) => (
             <label
               key={option.label}
-              className={`${styles.act_selectionlabel} act-radiolabel ${
-                selectedOption === option.label
-                  ? 'act-selectionlabel-checked'
-                  : ''
-              }`}
+              className={`${styles.act_selectionlabel} act-radiolabel ${selectedOption === option.label
+                ? 'act-selectionlabel-checked'
+                : ''
+                }`}
             >
               <input
                 type="radio"

@@ -30,7 +30,7 @@ import {
   updateCompany,
 } from '../../pages/api/companiesOnboarding'
 import CompanyProfile from '../../Components/Common/UserProfile/CompanyProfile'
-import { showToast } from '../../Components/Common/Methods'
+import { showToast, useWindowSize } from '../../Components/Common/Methods'
 
 const PublicPage = () => {
   const router = useRouter()
@@ -107,7 +107,9 @@ const PublicPage = () => {
   // const { width } = useWindowSize()
   // const desktopWidthThreshold = 768
   // const isDesktop = width >= desktopWidthThreshold
-
+  const { width } = useWindowSize()
+  const desktopWidthThreshold = 768
+  const isDesktop = width >= desktopWidthThreshold
   return (
     <div
       className={`${styles.act_onboardContent} ${styles.act_onboardContent__steps} position-relative`}
@@ -136,13 +138,13 @@ const PublicPage = () => {
               <div className={styles.act_backBtn}></div>
               <CompanyProfile />
             </div>
-            <Image
+          {isDesktop &&  <Image
               src={ThanksImage}
               alt="Description of the image"
               width={200}
               height={200}
               style={{ marginLeft: '-45px' }}
-            />
+            />}
           </>
         ) : (
           ''
@@ -234,7 +236,9 @@ const PublicPage = () => {
             alldata={alldata}
           />
         )}
-        {currentStep === 15 && <ThanksPage />}
+        {currentStep === 15 && <div className={styles.act_stepsthanks}>
+        <ThanksPage />
+        </div> }
         {showError && (
           <div style={{ color: 'red', marginTop: '-2rem' }}>
             <div>{showError}</div>

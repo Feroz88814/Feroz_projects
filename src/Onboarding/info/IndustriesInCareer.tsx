@@ -45,6 +45,7 @@ const IndustriesInCareer = ({
         setSelectedvalues={setSelectedvalues}
         selectedvalues={selectedvalues}
         isClearable={false}
+        placeholder="Select Industry Sector"
       />
     </div>
   )
