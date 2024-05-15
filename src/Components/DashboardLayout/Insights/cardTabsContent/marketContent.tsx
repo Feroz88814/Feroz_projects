@@ -116,6 +116,7 @@ const MarketContent = ({ dashData }: any) => {
         })
     }
   }, [dashData])
+  console.log(annualStock, "annualStock")
   return (
     <div className={`${Insights['act-thumbnail-group']} row`}>
       <div className="act-border-rec">

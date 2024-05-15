@@ -26,23 +26,24 @@ const Commonpage3 = (props: any) => {
       </div>
       <div className="form-floating form-group act-bgtransparent my-3 me-xl-5 pe-xl-5">
         {data?.onboardingOption[0]?.onboading_dropdown?.map((data: any) => (
-          <div key={data.items} className="d-flex gap-3 mb-3">
+          <div key={data.items} className={`d-flex gap-3 mb-3 `}>
             <input
               type="radio"
               name="onboardingOption"
               style={{ height: '23px', width: '17px' }}
-              checked={data.items === yourRole ? true : false}
+              checked={data.items === yourRole}
               onChange={() => {
                 SetYourrole(data.items)
               }}
             />
             {/* &nbsp;&nbsp;&nbsp;&nbsp; */}
-            <span className="fs-20 text-light-emphasis fw-medium">
+            <span className={`fs-20  fw-medium ${data.items === yourRole ? 'selected' : ''}`}>
               {data.items || 'Loading...'}
             </span>
           </div>
         ))}
       </div>
+
     </div>
   )
 }

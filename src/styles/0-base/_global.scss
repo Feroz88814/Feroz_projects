@@ -11,6 +11,7 @@ body {
   @include respond(small) {
     border: calc(var(--body-border-width, 18px) * 1 / 1) solid transparent;
     background: var(--white);
+
     &::before,
     &::after {
       content: '';
@@ -73,12 +74,15 @@ p {
 .text-swiper {
   .swiper {
     height: 50px;
+
     @include respond(small) {
       width: 450px;
       height: 100px;
     }
+
     .swiper-slide {
       @extend .h1;
+
       @include respond(small) {
         text-align: left;
       }
@@ -162,55 +166,70 @@ section {
   border-radius: 5px;
   transition: all 0.3s ease;
   scale: 0;
+
   &.visible {
     top: 100px;
     scale: 1;
   }
+
   &.hidden {
     opacity: 0;
     scale: 0;
   }
+
   &.success,
   &.error {
     color: white !important;
   }
+
   &.success {
     background-color: #2ecc71;
   }
+
   &.error {
     background-color: #e74c3c;
   }
 }
+
 ::-webkit-scrollbar {
   width: 5px;
 }
+
 .react-datepicker-popper {
   z-index: 999 !important;
 }
+
 .react-datepicker__day--selected,
 .react-datepicker__day--in-range {
   background-color: #214b9c;
+
   &:hover {
     background-color: #214b9c;
   }
 }
+
 .react-datepicker__header {
   background-color: #becef2;
 }
+
 .react-datepicker-wrapper {
   width: 100%;
 }
+
 .tooltip-inner {
   background-color: #0e42aa;
   color: white;
   font-weight: 500;
 }
+
 .tooltip .tooltip-arrow::before {
   border-top-color: #0e42aa;
 }
+
 .w-fit {
   width: fit-content !important;
 }
+
 .react-dropdown-select-content {
   span {
     overflow: hidden;
@@ -219,5 +238,14 @@ section {
     -webkit-line-clamp: 1;
     line-clamp: 1;
     -webkit-box-orient: vertical;
+    color: #336CDC;
   }
+}
+
+.cust-drop .react-dropdown-select-dropdown-handle {
+  color: #336CDC;
+}
+
+.selected {
+  color: #336CDC;
 }
