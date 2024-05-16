@@ -292,10 +292,10 @@ const Executive = () => {
                     />
                   )}
 
-                  <div className={`${styles.act_stepsBtn} gap-3`}>
+                  <div className={`${styles.act_stepsBtn} ${styles.btn_grp} gap-3`}>
                     {currentStep !== 1 && (
                       <button
-                        className={`act-btn act-border-pri-info d-flex gap-2 `}
+                        className={`act-btn act-border-pri-info d-flex gap-2 w-100 d-flex justify-content-center`}
                         onClick={handlePrevStep}
                       >
                         Back
@@ -323,7 +323,7 @@ const Executive = () => {
                                 )
                               : false
                       }
-                      className={`${styles.act_stepNext} ${
+                      className={`w-100 ${styles.act_stepNext} ${
                         currentStep === 1
                           ? formData[currentStep] === ''
                             ? `${styles['act-disabled-btn']}`

@@ -3,6 +3,7 @@ import Companies from '../Tabscontent/Active/Comapnies' // Corrected the import 
 import { Col, Container, Row } from 'react-bootstrap'
 import CompanyCard from '../jobCard'
 import { opportunityRequest } from '../../../../pages/api/companiesOnboarding'
+import { showToast } from '../../../Common/Methods'
 
 interface Job {
   shortlisted_id: string
@@ -15,10 +16,12 @@ interface Job {
   company_logo: string
 }
 
-const Active = () => {
+const Active = ({setLoading}:any) => {
   const [user, setUser] = useState<Job[]>([])
   const [activeTab, setActiveTab] = useState<string | null>(null)
   const [localHasJob, setLocalHasJob] = useState(true)
+
+
   console.log(localHasJob)
   useEffect(() => {
     const fetchData = async () => {
@@ -26,11 +29,19 @@ const Active = () => {
         key: 'record_status',
         value: 'active',
       }
-      const response = await opportunityRequest(params)
-      setUser(response?.data?.data)
-      setActiveTab(response?.data && response?.data?.data?.[0]?.shortlisted_id)
+      setLoading(true)
+      opportunityRequest(params)
+        .then((response) => {
+          setUser(response?.data?.data)
+          setActiveTab(
+            response?.data && response?.data?.data?.[0]?.shortlisted_id,
+          )
+        })
+        .catch((err) => showToast(err.message))
+        .finally(() => setLoading(false))
     }
     fetchData()
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const handleJobUpdate = () => {

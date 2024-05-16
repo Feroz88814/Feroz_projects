@@ -102,7 +102,7 @@ const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
                     <Image src={page.icon} alt="icon" />
                   </ToolTip>
                 )}
-                {isExpanded && <span>{page.name}</span>}
+                {(isExpanded || !isDesktop) && <span>{page.name}</span>}
               </div>
             </li>
           ))}
@@ -123,7 +123,13 @@ const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
       {isDesktop && (
         <div className={styles['act-logout']} onClick={handleLogout}>
           <ToolTip title="Logout">
-            <Image height={22} width={22} src={logoutIcon} alt="back arrow" unoptimized/>
+            <Image
+              height={22}
+              width={22}
+              src={logoutIcon}
+              alt="back arrow"
+              unoptimized
+            />
           </ToolTip>
           <span>Logout</span>
         </div>

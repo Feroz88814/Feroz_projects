@@ -1,20 +1,24 @@
-import React, { lazy } from 'react';
-import MyTabsComponent from '../../../Common/navTabs';
+import React, { lazy } from 'react'
+import MyTabsComponent from '../../../Common/navTabs'
+import ModalOverlay from '../../../../Onboarding/Common/screenOverlay'
 
-const ActiveContent = lazy(() => import('./Active'));
-const ClosedContent = lazy(() => import('./Closed'));
+const ActiveContent = lazy(() => import('./Active'))
+const ClosedContent = lazy(() => import('./Closed'))
 
 const tabsData = [
   { eventKey: 'Active', title: 'Active', component: ActiveContent },
   { eventKey: 'Closed', title: 'Closed', component: ClosedContent },
-];
+]
 
 const TabsDasboard: React.FC = () => {
-  return (
-    <div className='act-tabswrap'>
-      <MyTabsComponent tabs={tabsData} />
-    </div>
-  );
-};
+  const [loading, setLoading] = React.useState(false)
 
-export default TabsDasboard;
+  return (
+    <div className="act-tabswrap">
+      <MyTabsComponent tabs={tabsData} setLoading={setLoading} />
+      {loading && <ModalOverlay />}
+    </div>
+  )
+}
+
+export default TabsDasboard

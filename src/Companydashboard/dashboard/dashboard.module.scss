@@ -80,6 +80,13 @@
   justify-content: center;
 }
 
+.btn_grp {
+  width: auto;
+  @include respond(mobile) {
+    width: 100%;
+  }
+}
+
 .dashboard-btn-txt {
   display: flex;
   justify-content: center;
@@ -100,6 +107,7 @@
     margin-bottom: 20px; // Add spacing between boxes on smaller screens
     border-radius: 0;
     border-width: 0 !important;
+    margin-left: -15px;
   }
 }
 
@@ -435,8 +443,8 @@
   top: 155px;
   left: 54%;
   transform: translateX(25%);
-  @include respond(mobile){
-    top:220px;
+  @include respond(mobile) {
+    top: 220px;
     left: 0;
   }
 }

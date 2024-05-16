@@ -109,12 +109,12 @@ const MyTabsComponent: React.FC<MyTabsComponentProps> = ({
       }, 5000)
       return () => clearTimeout(calldownload)
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeTabs])
 
   return (
     <Tabs
-      className='act-nav-tablines ms-3 overflow-auto flex-nowrap'
+      className="act-nav-tablines ms-3 overflow-auto flex-nowrap"
       activeKey={activeKey}
       onSelect={handleTabSelect}
     >
@@ -129,7 +129,11 @@ const MyTabsComponent: React.FC<MyTabsComponentProps> = ({
           <Suspense fallback={<div>Loading...</div>}>
             {tab.component && (
               <div id={tab.eventKey + 'id'}>
-                <tab.component data={tab.eventKey} dataset={dataset} />
+                <tab.component
+                  data={tab.eventKey}
+                  dataset={dataset}
+                  setLoading={setLoading}
+                />
               </div>
             )}
           </Suspense>

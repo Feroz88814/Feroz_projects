@@ -114,7 +114,7 @@ const FilterModal = ({
           onChange={(selected: any) => setLocation(selected)}
           options={locationState}
         />
-        <label className="fw-semibold fs-20">Total work experience</label>
+        <label className="fw-semibold fs-20">Total experience in the role</label>
         <div className={`form-floating`}>
           <input
             value={enteredYears as number}

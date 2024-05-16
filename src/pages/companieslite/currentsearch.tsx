@@ -55,9 +55,10 @@ const RolesList = () => {
               <div className={styles['act-dashboard-content']}>
                 <HeadingComponent title="Current Searches" />
               </div>
-              <div className="btn-drop-down d-flex align-items-center gap-3 px-3">
+              <div className={`${styles.btn_grp} btn-drop-down d-flex align-items-stretch gap-3 px-3`}>
                 <Link
-                  className={`${styles['act-btn-history']} act-btn act-border d-flex align-items-center gap-2 act-border-pri-info`}
+                  className={`${styles['act-btn-history']} 
+                  act-btn act-border d-flex align-items-center gap-2 act-border-pri-info`}
                   href="/companieslite/history"
                 >
                   <Image
@@ -70,7 +71,7 @@ const RolesList = () => {
                 </Link>
                 <Link
                   href="/companieslite/executive?modal=true"
-                  className="act-btn act-btn-primary fs-14"
+                  className="act-btn act-btn-primary fs-14 d-flex align-items-center justify-content-center w-auto"
                 >
                   Start New Search
                 </Link>

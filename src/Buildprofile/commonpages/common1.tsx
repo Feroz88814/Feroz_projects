@@ -52,7 +52,7 @@ const Commonpage = (props: any) => {
                 {data?.onboardingOption[0]?.onboading_dropdown[0]?.items ||
                   'Loading...'}
               </h1>
-              <div className="form-floating form-group act-bgtransparent my-3 me-xl-5 pe-xl-5">
+              <div className="form-floating form-group act-bgtransparent my-1 my-lg-3 me-xl-5 pe-xl-5">
                 <DynamicCompanies
                   values={companyName}
                   setValues={setCompanyName}
@@ -68,11 +68,11 @@ const Commonpage = (props: any) => {
                 />
               </div>
 
-              <h1 className={` fw-semibold fs-32 mt-4`}>
+              <h1 className={` fw-semibold fs-32 mt-1 mt-lg-4`}>
                 {data?.onboardingOption[0]?.onboading_dropdown[1]?.items ||
                   'Loading...'}
               </h1>
-              <div className="form-floating form-group act-bgtransparent my-3 me-xl-5 pe-xl-5">
+              <div className="form-floating form-group act-bgtransparent my-1 my-lg-3 me-xl-5 pe-xl-5">
                 <Field
                   type="text"
                   className="form-control fs-20"

@@ -124,7 +124,7 @@ const PublicPage = () => {
       )}
 
       {/* steps */}
-      <div className={`${styles.act_stepscontainer} mt-md-0`}>
+      <div className={`${styles.act_stepscontainer} mt-0`}>
         {currentStep !== 15 && currentStep !== 7 ? (
           <div className="d-flex justify-content-between align-items-center">
             <div className={styles.act_backBtn} onClick={handlePrevStep}>
