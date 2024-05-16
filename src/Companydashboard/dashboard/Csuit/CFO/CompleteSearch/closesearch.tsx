@@ -1,7 +1,7 @@
 import React from 'react'
 // import styles from '../../../../../Companydashboard/dashboard/dashboard.module.scss'
 import Link from 'next/link'
-const CloseSearch = ({ title, resPayment }: any) => {
+const CloseSearch = ({ title, resPayment, pricingAmt }: any) => {
   return (
     <div
       className="container d-flex justify-content-end flex-column"
@@ -10,9 +10,12 @@ const CloseSearch = ({ title, resPayment }: any) => {
       <div className={`text-center `}>
         <h2 className="fs-20 mt-2">Transactions ID</h2>
         <div className="fw-semibold">{resPayment?.[0]?.transactions_id}</div>
+        <div className="p-2 fs-18">
+          {pricingAmt && `Paid a fee of $${pricingAmt} `}
+        </div>
       </div>
       <div className={`text-center `}>
-        <h4 className="fs-20 fw-semibold mt-5 text-body-secondary">
+        <h4 className="fs-20 fw-semibold mt-4 text-body-secondary">
           {title} Search Complete
         </h4>
       </div>

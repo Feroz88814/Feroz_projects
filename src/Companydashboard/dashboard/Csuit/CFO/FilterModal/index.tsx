@@ -1,31 +1,21 @@
-import React, { FC, useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { CustomDropdown } from '../../../../../Components/customDropdown'
 import { searchCompanyLocationData } from '../../../../../pages/api/companiesLite'
 import Datafetch from '../../../../../Onboarding/DataFetching'
 
-interface FilterModalProps {
-  isOpen: boolean
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  onClose: () => void
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  filterData: any[]
-  // eslint-disable-next-line react-hooks/exhaustive-deps, no-unused-vars
-  onFilter: (filteredData: any[]) => void
-}
-
-const FilterModal: FC<FilterModalProps> = ({
+const FilterModal = ({
   isOpen,
-  onFilter,
-  filterData,
+  setFilterData,
+  apiData,
   onClose,
-}) => {
+  activeKey,
+}: any) => {
   const [location, setLocation] = useState<any[]>([]) // Changed to initialize as empty array
-  const [selectedIndustry, setSelectedIndustry] = useState<string | null>(null) // Changed to string type
-  const [enteredYears, setEnteredYears] = useState<number>(0)
+  const [selectedIndustry, setSelectedIndustry] = useState<any>([]) // Changed to string type
+  const [enteredYears, setEnteredYears] = useState<number | string>('')
   const modalRef = useRef<HTMLDivElement>(null)
   const [countries, setCountries] = useState([])
 
-  console.log(filterData, 'raj')
   useEffect(() => {
     searchCompanyLocationData().then((res: any) => {
       if (res?.data.success) {
@@ -36,19 +26,6 @@ const FilterModal: FC<FilterModalProps> = ({
     })
   }, [])
 
-  useEffect(() => {
-    const applyFilters = () => {
-      const filteredData =
-        filterData &&
-        filterData
-          .filter(filterByIndustry)
-          .filter(filterByLocation)
-          .filter(filterByYears)
-      onFilter(filteredData)
-    }
-
-    applyFilters()
-  }, [selectedIndustry, location, enteredYears, filterData])
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
@@ -70,21 +47,6 @@ const FilterModal: FC<FilterModalProps> = ({
     }
   }, [isOpen, onClose])
 
-  const filterByIndustry = (item: any) => {
-    return !selectedIndustry || item.target_industry.includes(selectedIndustry)
-  }
-
-  const filterByLocation = (item: any) => {
-    return (
-      location.length === 0 ||
-      location.some((loc: any) => loc.value === item.location)
-    )
-  }
-
-  const filterByYears = (item: any) => {
-    return enteredYears === 0 || item.years_of_experience === enteredYears
-  }
-
   const { data } = Datafetch('c-level-leader')
   const options = data[1]?.onboardingOption[0]?.onboading_dropdown?.map(
     (el: any) => ({
@@ -96,6 +58,36 @@ const FilterModal: FC<FilterModalProps> = ({
     value: el.state,
     label: el.state,
   }))
+
+  useEffect(() => {
+    setSelectedIndustry([])
+    setEnteredYears('')
+    setLocation([])
+  }, [activeKey])
+
+  const applyFilters = () => {
+    let filteredData = [...apiData] 
+    if (selectedIndustry.length > 0) {
+      filteredData = filteredData.filter((el: any) =>
+        el.target_industry.includes(selectedIndustry[0].value),
+      )
+    }
+    if (location.length > 0) {
+      filteredData = filteredData.filter(
+        (el: any) => el.location === location[0].value,
+      )
+    }
+    if (enteredYears !== '') {
+      filteredData = filteredData.filter(
+        (el: any) => el.years_of_experience === enteredYears,
+      )
+    }
+    setFilterData(filteredData) // Update filtered data
+  }
+
+  useEffect(() => {
+    applyFilters()
+  }, [selectedIndustry, location, enteredYears])
 
   return (
     <div
@@ -118,28 +110,21 @@ const FilterModal: FC<FilterModalProps> = ({
         <label className="fw-semibold fs-20">Industry Sector</label>
         <CustomDropdown
           placeholder="Select Industry"
-          values={
-            selectedIndustry
-              ? [{ value: selectedIndustry, label: selectedIndustry }]
-              : []
-          } // Changed to pass an array
-          onChange={(selected: any) =>
-            setSelectedIndustry(selected[0]?.value || null)
-          } // Changed to handle null value
+          values={selectedIndustry}
+          onChange={(selected: any) => setSelectedIndustry(selected)}
           options={options}
         />
         <label className="fw-semibold fs-20">Location</label>
         <CustomDropdown
           placeholder="Select Location"
           values={location}
-          onChange={(selected: any) => {
-            setLocation(selected)
-          }} // Changed to handle empty array
+          onChange={(selected: any) => setLocation(selected)}
           options={locationState}
         />
         <label className="fw-semibold fs-20">Total work experience</label>
         <div className={`form-floating`}>
           <input
+            value={enteredYears as number}
             type="number"
             className="form-control"
             autoComplete="off"

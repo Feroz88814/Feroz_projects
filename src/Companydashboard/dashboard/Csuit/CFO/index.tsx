@@ -1,14 +1,11 @@
 import React, { useState } from 'react'
-// import Button from 'react-bootstrap/Button'
 import Image from 'next/image'
 import DashboardLayout from '../../../../Companydashboard'
 import styles from '../../dashboard.module.scss'
-// import Link from 'next/link'
 import filterIcon from '../../../../../public/images/svg/dashboard/filter.svg'
 import settingsIcon from '../../../../../public/images/svg/dashboard/settings.svg'
 import TabsDasboard from './Tabsdasboard'
 import TermsModal from '../../../../Companydashboard/Common/Termsmodal'
-// import CompleteSearch from '../../../../pages/companieslite/completesearch'
 import { useRouter } from 'next/router'
 import Modal from './Preferences/ModalContent'
 import FilterModal from '../CFO/FilterModal'
@@ -21,7 +18,6 @@ const Dashboard = ({ userData }: any) => {
   const handleShow = () => setShow(true)
   const handleClose = () => setShow(false)
   const router = useRouter()
-  // const [showFilterModal, setShowFilterModal] = useState(false)
   const [activeKey, setActiveKey] = useState<string>('')
   const [radioOptions, setRadioOptions] = useState<
     { id: number; value: string; label: string }[]
@@ -62,10 +58,8 @@ const Dashboard = ({ userData }: any) => {
         value: 'My reason is different. Here it is',
         label: 'My reason is different. Here it is',
       },
-      // Add more options as needed
     ]
 
-    // Set the dynamic content and show the modal
     setRadioOptions(dynamicRadioOptions)
     setShowCloseSearchModal(true)
   }
@@ -84,9 +78,7 @@ const Dashboard = ({ userData }: any) => {
 
   const [filterData, setFilterData] = useState<any[]>([]) // State to hold filtered data
 
-  const handleFilter = (filteredData: any[]) => {
-    setFilterData(filteredData)
-  }
+  const [apiData, setApiData] = useState<any[]>([]) 
 
   const handleRadioChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSelectedRadioOption(event.target.value)
@@ -99,7 +91,6 @@ const Dashboard = ({ userData }: any) => {
     router.push('/companieslite/currentsearch')
   }
 
-  const [filtData, setFiltData] = useState<any>()
   return (
     <div>
       <DashboardLayout>
@@ -136,22 +127,27 @@ const Dashboard = ({ userData }: any) => {
                 Close Search
               </a>
             )}
-            <div
-              className={
-                isCloseSearchVisible
-                  ? 'act-btn act-border act-border-gray p-2'
-                  : 'act-btn act-border act-border-gray'
-              }
-              onClick={() => setIsFilterModalOpen(true)}
-            >
-              <Image src={filterIcon} alt="download icon" />
-              <span>Filter</span>
-            </div>
+            {apiData.length > 1 && (
+              <div
+                className={
+                  isCloseSearchVisible
+                    ? 'act-btn act-border act-border-gray p-2'
+                    : 'act-btn act-border act-border-gray'
+                }
+                onClick={() => setIsFilterModalOpen(true)}
+              >
+                <Image src={filterIcon} alt="download icon" />
+                <span>Filter</span>
+              </div>
+            )}
             <FilterModal
               isOpen={isFilterModalOpen}
               onClose={handleCloseFilterModal}
-              onFilter={handleFilter}
-              filterData={filtData}
+              activeKey={activeKey}
+              setFilterData={setFilterData}
+              filterData={filterData}
+              apiData={apiData}
+              setApiData={setApiData}
             />
             {!isCloseSearchVisible && (
               <div
@@ -166,8 +162,10 @@ const Dashboard = ({ userData }: any) => {
         </div>
         <TabsDasboard
           onTabChange={handleTabChange}
+          activeKey={activeKey}
           userData={userData}
-          setFiltData={setFiltData}
+          setFilterData={setFilterData}
+          setApiData={setApiData}
           filterData={filterData}
           setLoading={setLoading}
           loading={loading}

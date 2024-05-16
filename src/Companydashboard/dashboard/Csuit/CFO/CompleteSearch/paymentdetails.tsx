@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import styles from '../../../../../Companydashboard/dashboard/dashboard.module.scss'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
 import * as Yup from 'yup'
@@ -23,7 +23,20 @@ const PaymentDetails = ({ handleNextStep, loading }: any) => {
   const handleOptionClick = (option: string) => {
     setSelectedOption(option)
   }
+  const [date, setDate] = useState('')
 
+  const handleDateChange = (e: any) => {
+    let inputDate = e.target.value
+    // Remove any non-numeric characters
+    inputDate = inputDate.replace(/\D/g, '')
+
+    // Add slashes based on the length of the input
+    if (inputDate.length > 2 && inputDate.length <= 5) {
+      inputDate = inputDate.slice(0, 2) + '/' + inputDate.slice(2)
+    }
+
+    setDate(inputDate)
+  }
   return (
     <Formik
       initialValues={{
@@ -38,22 +51,27 @@ const PaymentDetails = ({ handleNextStep, loading }: any) => {
           card_number: Yup.number()
             .label('Card number')
             .typeError('Card number must be a numbers')
-            .required('Card number is required'),
-          // .test('card-match', 'Invalid Card number', function (value: any) {
-          //   return value.toString().length === 16
-          // }),
-          expire_date: Yup.number()
+            .required('Card number is required')
+            .test('card-match', 'Invalid Card number', function (value: any) {
+              return value.toString().length === 16
+            }),
+          expire_date: Yup.string()
             .label('Expiry Date')
-            .required('Expiry Date'),
-          // .test('expiry-date', 'Invalid Expiry Date', function (value: any) {
-          //   console.log(value.toString().length)
-          //   return value.toString().length === 4
-          // }),
+            .test('expiry-date', 'Invalid Expiry Date', function () {
+              const date1 = date.replace(/\D/g, '')
+              return date1.length === 4
+            }),
         })
       }}
       onSubmit={(values, {}) => {
+        const exp = date.replace(/\D/g, '')
+        const req = {
+          ...values,
+          paymentOption: selectedOption,
+          expire_date: exp,
+        }
         try {
-          handleNextStep(values)
+          handleNextStep(req)
         } catch (error) {
           console.error('Error:', error) // Log any errors
           showToast('An error occurred') // Show generic error message
@@ -95,9 +113,6 @@ const PaymentDetails = ({ handleNextStep, loading }: any) => {
                 autoComplete="off"
                 placeholder=" Name on card"
               />
-              {/* <label htmlFor="name_on_card" className="form-label px-0">
-                Name on card
-              </label> */}
               <ErrorMessage
                 className="error"
                 name="name_on_card"
@@ -115,9 +130,6 @@ const PaymentDetails = ({ handleNextStep, loading }: any) => {
                   placeholder="Card Number"
                   maxLength="16"
                 />
-                {/* <label htmlFor="card_number" className="form-label">
-                  Card Number
-                </label> */}
                 <ErrorMessage
                   className="error"
                   name="card_number"
@@ -132,32 +144,17 @@ const PaymentDetails = ({ handleNextStep, loading }: any) => {
                   id="expire_date"
                   label="Expiry Date"
                   autoComplete="off"
-                  placeholder="MMYY"
-                  maxLength="4"
+                  placeholder="MM/YY"
+                  maxLength="5"
+                  value={date}
+                  onChange={handleDateChange}
                 />
-                {/* <label htmlFor="expire_date" className="form-label px-0">
-                  Expiry Date
-                </label> */}
                 <ErrorMessage
                   className="error"
                   name="expire_date"
                   component="div"
                 />
               </div>
-              {/* <div className={`${styles['field-label-cvv']} form-floating`}>
-                <Field
-                  type="cvv"
-                  className="form-control"
-                  name="cvv"
-                  id="cvv"
-                  autoComplete="off"
-                  placeholder=" "
-                />
-                <label htmlFor="cvv" className="form-label px-0">
-                  CVV
-                </label>
-                <ErrorMessage className="error" name="cvv" component="div" />
-              </div> */}
             </div>
           </div>
           <div className={`d-flex justify-content-center mt-4`}>
