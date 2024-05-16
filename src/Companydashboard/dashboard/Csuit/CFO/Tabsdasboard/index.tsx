@@ -24,13 +24,13 @@ const TabsDasboard = ({
   const [interviewData, setInterviewData] = React.useState<any>([])
 
   const [shortlistedUsers, setShortlistedUsers] = React.useState<any[]>([])
- 
+
   const [selectedData, setSelectedData] = React.useState<any[]>([])
-  
+
   const [declineData, setDeclineData] = React.useState<any[]>([])
 
   const router = useRouter()
- 
+
   const params = useParams()
 
   const { croles } = router.query
@@ -40,13 +40,14 @@ const TabsDasboard = ({
   React.useEffect(() => {
     const params = {
       key: 'shortlisted_status',
-      value: 'Accepted',
+      value: ['Accepted', 'Withdrawn'],
       search_id: searchId,
     }
     shortlistedCompany(params).then((res: any) => {
       setUser(res?.data?.data)
+      setLoading(false)
     })
-  }, [searchId, loading])
+  }, [searchId, loading, setLoading])
 
   React.useEffect(() => {
     const params = {
@@ -61,7 +62,7 @@ const TabsDasboard = ({
       setShortlistedUsers(shortlistedData)
     })
   }, [searchId, loading])
- 
+
   React.useEffect(() => {
     const params = {
       key: 'interview_status',
@@ -75,7 +76,7 @@ const TabsDasboard = ({
       setInterviewData(interData)
     })
   }, [searchId, loading])
- 
+
   React.useEffect(() => {
     const params = {
       key: 'offer_status',

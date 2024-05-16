@@ -78,7 +78,7 @@ const Dashboard = ({ userData }: any) => {
 
   const [filterData, setFilterData] = useState<any[]>([]) // State to hold filtered data
 
-  const [apiData, setApiData] = useState<any[]>([]) 
+  const [apiData, setApiData] = useState<any[]>([])
 
   const handleRadioChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setSelectedRadioOption(event.target.value)

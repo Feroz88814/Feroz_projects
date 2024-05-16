@@ -170,6 +170,10 @@ const TableContent1 = ({ userData, setReload }: any) => {
                       <p className="fs-18 fw-semibold text-success pt-2 m-3 w-100">
                         Accepted
                       </p>
+                    ) : ele.shortlisted_status === 'Withdrawn' ? (
+                      <p className="fs-18 fw-semibold txt-red pt-2 m-3 w-100">
+                        Withdrawn
+                      </p>
                     ) : connect ? (
                       <button
                         type="button"
@@ -224,8 +228,7 @@ const TableContent1 = ({ userData, setReload }: any) => {
                       // onClick={() =>
                       //   handleClick(ele.user_id, item.searchdata._id)
                       // }
-                        disabled
-
+                      disabled
                     >
                       Request Sent
                     </button>
@@ -236,6 +239,10 @@ const TableContent1 = ({ userData, setReload }: any) => {
                   ) : ele.shortlisted_status === 'Accepted' ? (
                     <p className="fs-18 fw-semibold text-success pt-3 m-3 w-100">
                       Accepted
+                    </p>
+                  ) : ele.shortlisted_status === 'Withdrawn' ? (
+                    <p className="fs-18 fw-semibold txt-red pt-3 m-3 w-100">
+                      Withdrawn
                     </p>
                   ) : (
                     <button

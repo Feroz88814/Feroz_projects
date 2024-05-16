@@ -96,6 +96,12 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
   const isOfferAccepted = data && data[0]?.offer_status === 'Offer Sent'
   const isOfferAccept = data && data[0]?.offer_status === 'Offer Accepted'
   const isOfferDecline = data && data[0]?.offer_status === 'Declined'
+  const isWithdrawn = data && data[0]?.shortlisted_status === 'Withdrawn'
+  const isDecline = data && data[0]?.shortlisted_status === 'Decline'
+  console.log(
+    data && data[0]?.shortlisted_status,
+    'data && data[0]?.shortlisted_status',
+  )
   const progressBarStatus =
     isRequestSent && !isRequestAccept
       ? 1
@@ -185,35 +191,16 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
               {isRequestDeclined && (
                 <span className="fs-18 fw-semibold txt-red">Decline</span>
               )}
+              {isDecline && (
+                <span className="fs-18 fw-semibold txt-red">Declined</span>
+              )}
+              {isWithdrawn && (
+                <span className={styles['act-connection-decline']}>
+                  Withdrawn
+                </span>
+              )}
             </div>
             <div className={styles['act-cardlg__header-right']}>
-              {/* 
-            {data[0].jobstatus === 'Offer Made' && status !== "Offer Accepted" &&
-              status !== "Declined"
-              && (
-                <span
-                  className="fs-18 fw-semibold txt-red"
-                  onClick={() => toggleModal('Decline')}
-                >
-                  Decline
-                </span>
-              )} */}
-
-              {/* {data[0].jobstatus === "Need to Apply" && (
-              <button
-                className={`act-btn act-btn-primary ${styles['act-modaloveride-btn']
-                  } ${status === 'Need to Apply'
-                    ? styles['act-accepted-sucess']
-                    : status === 'Declined'
-                      ? styles['act-decline']
-                      : ''
-                  }`}
-
-                onClick={() => toggleModal('Accept')}
-              >
-                Apply
-              </button>
-            )} */}
               {isOfferAccepted && !isOfferAccept && (
                 <button
                   className={`${styles['act-connection-decline']}`}
@@ -251,6 +238,7 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
                   <span className={styles['act-decline']}>Declined</span>
                 )}
               </div>
+
               {/* {data[0].jobstatus === "In process" &&
               (
                 <button
