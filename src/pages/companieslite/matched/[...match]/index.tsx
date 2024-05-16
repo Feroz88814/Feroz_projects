@@ -5,6 +5,7 @@ import { useRemoveBodyBorder } from '../../../../Components/Common/Methods'
 import MatchSuit from '../../../../Companydashboard/dashboard/MatchSuit'
 import { getSearchData } from '../../../api/companiesLite'
 import ModalOverlay from '../../../../Onboarding/Common/screenOverlay'
+import { Gatekeeper } from '../../../../Components/Common/GateKeeper'
 
 const MatchedPage = () => {
   const router = useRouter()
@@ -40,7 +41,9 @@ const MatchedPage = () => {
   useRemoveBodyBorder()
   return (
     <div>
-      <MatchSuit userData={data?.data} setReload={setReload} />
+      <Gatekeeper>
+        <MatchSuit userData={data?.data} setReload={setReload} />
+      </Gatekeeper>
       {loading && <ModalOverlay />}
     </div>
   )

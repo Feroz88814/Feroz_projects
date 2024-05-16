@@ -10,6 +10,7 @@ import { showToast } from '../../Components/Common/Methods'
 import dashboardIcon from '../../../public/images/dashboard/search.gif'
 import { getSearchDashboarddata } from '../api/companiesLite'
 import ModalOverlay from '../../Onboarding/Common/screenOverlay'
+import { Gatekeeper } from '../../Components/Common/GateKeeper'
 
 const RolesList = () => {
   const [dashData, setDashdata] = useState<any>([])
@@ -46,107 +47,109 @@ const RolesList = () => {
   }, [])
 
   return (
-    <DashboardLayout>
-      {dashData.Users && dashData.Users.length > 0 ? (
-        <>
-          <div className={`${styles['act-list-head']} px-md-5 py-3`}>
-            <div className={styles['act-dashboard-content']}>
-              <HeadingComponent title="Current Searches" />
+    <Gatekeeper>
+      <DashboardLayout>
+        {dashData.Users && dashData.Users.length > 0 ? (
+          <>
+            <div className={`${styles['act-list-head']} px-md-5 py-3`}>
+              <div className={styles['act-dashboard-content']}>
+                <HeadingComponent title="Current Searches" />
+              </div>
+              <div className="btn-drop-down d-flex align-items-center gap-3 px-3">
+                <Link
+                  className={`${styles['act-btn-history']} act-btn act-border d-flex align-items-center gap-2 act-border-pri-info`}
+                  href="/companieslite/history"
+                >
+                  <Image
+                    src={historyIcon}
+                    alt="download icon"
+                    width={20}
+                    height={20}
+                  />
+                  <span>History</span>
+                </Link>
+                <Link
+                  href="/companieslite/executive?modal=true"
+                  className="act-btn act-btn-primary fs-14"
+                >
+                  Start New Search
+                </Link>
+              </div>
             </div>
-            <div className="btn-drop-down d-flex align-items-center gap-3 px-3">
-              <Link
-                className={`${styles['act-btn-history']} act-btn act-border d-flex align-items-center gap-2 act-border-pri-info`}
-                href="/companieslite/history"
-              >
-                <Image
-                  src={historyIcon}
-                  alt="download icon"
-                  width={20}
-                  height={20}
-                />
-                <span>History</span>
-              </Link>
-              <Link
-                href="/companieslite/executive?modal=true"
-                className="act-btn act-btn-primary fs-14"
-              >
-                Start New Search
-              </Link>
+            <div
+              className={`d-flex flex-wrap justify-content-around p-3 p-md-5 gap-3`}
+            >
+              {dashData?.Users &&
+                dashData?.Users?.map((item: any) => (
+                  <>
+                    {item.candidate_role && (
+                      <div
+                        key={item.id}
+                        className={`${styles['view-search-item']} fs-20 fw-semibold d-flex justify-content-between mb-2`}
+                      >
+                        {item.candidate_role}
+                        {item.search_status ? (
+                          <div className="d-flex gap-4">
+                            <div
+                              className={`${styles['view-list']} fs-18`}
+                              onClick={() =>
+                                onViewListClick(item.candidate_type, item)
+                              }
+                            >
+                              Matched List
+                            </div>
+                            <div
+                              className={`${styles['view-list']} fs-18`}
+                              onClick={() =>
+                                onshortListClick(item.candidate_type, item)
+                              }
+                            >
+                              Short List
+                            </div>
+                          </div>
+                        ) : item.complete_search_status ? (
+                          <div>Search Completed</div>
+                        ) : (
+                          <div>Search Closed</div>
+                        )}
+                      </div>
+                    )}
+                  </>
+                ))}
             </div>
-          </div>
+          </>
+        ) : (
           <div
-            className={`d-flex flex-wrap justify-content-around p-3 p-md-5 gap-3`}
+            className="search-content"
+            style={{ height: 'calc(100vh - 76px)', alignContent: 'center' }}
           >
-            {dashData?.Users &&
-              dashData?.Users?.map((item: any) => (
-                <>
-                  {item.candidate_role && (
-                    <div
-                      key={item.id}
-                      className={`${styles['view-search-item']} fs-20 fw-semibold d-flex justify-content-between mb-2`}
-                    >
-                      {item.candidate_role}
-                      {item.search_status ? (
-                        <div className="d-flex gap-4">
-                          <div
-                            className={`${styles['view-list']} fs-18`}
-                            onClick={() =>
-                              onViewListClick(item.candidate_type, item)
-                            }
-                          >
-                            Matched List
-                          </div>
-                          <div
-                            className={`${styles['view-list']} fs-18`}
-                            onClick={() =>
-                              onshortListClick(item.candidate_type, item)
-                            }
-                          >
-                            Short List
-                          </div>
-                        </div>
-                      ) : item.complete_search_status ? (
-                        <div>Search Completed</div>
-                      ) : (
-                        <div>Search Closed</div>
-                      )}
-                    </div>
-                  )}
-                </>
-              ))}
+            <div
+              className={`d-flex justify-content-center`}
+              style={{ margin: '0px 50px 50px 50px' }}
+            >
+              <Image
+                className="p-2 p-md-0"
+                src={dashboardIcon}
+                alt="dashboardIcon"
+                width={316}
+                height={279}
+              />
+            </div>
+            <span className={`d-flex justify-content-center fw-medium fs-24`}>
+              No active searches
+            </span>
+            <Link
+              href="/companieslite/executive?modal=true"
+              style={{ width: 'fit-content' }}
+              className="act-btn act-btn-primary d-block mx-auto mt-3 px-3"
+            >
+              Start New Search
+            </Link>
           </div>
-        </>
-      ) : (
-        <div
-          className="search-content"
-          style={{ height: 'calc(100vh - 76px)', alignContent: 'center' }}
-        >
-          <div
-            className={`d-flex justify-content-center`}
-            style={{ margin: '0px 50px 50px 50px' }}
-          >
-            <Image
-              className="p-2 p-md-0"
-              src={dashboardIcon}
-              alt="dashboardIcon"
-              width={316}
-              height={279}
-            />
-          </div>
-          <span className={`d-flex justify-content-center fw-medium fs-24`}>
-            No active searches
-          </span>
-          <Link
-            href="/companieslite/executive?modal=true"
-            style={{ width: 'fit-content' }}
-            className="act-btn act-btn-primary d-block mx-auto mt-3 px-3"
-          >
-            Start New Search
-          </Link>
-        </div>
-      )}
-      {loading && <ModalOverlay />}
-    </DashboardLayout>
+        )}
+        {loading && <ModalOverlay />}
+      </DashboardLayout>
+    </Gatekeeper>
   )
 }
 

@@ -24,6 +24,7 @@ import TableContent1 from './Pagecontent/tableContent1'
 import { getConnectData } from '../../../pages/api/dashboard'
 import { showToast } from '../../../Components/Common/Methods'
 import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
+import { Gatekeeper } from '../../../Components/Common/GateKeeper'
 
 const initialValues = {
   1: '',
@@ -202,173 +203,180 @@ const Executive = () => {
 
   return (
     <div>
-      <DashboardLayout>
-        <div
-          className={
-            currentStep === 4
-              ? styles['act-table-head']
-              : styles['act-dashboard-head']
-          }
-        >
-          {currentStep == 4 ? (
-            ''
-          ) : (
-            <div className={styles.act_backBtn} onClick={handlePrevStep}>
-              <BackIcon />
-            </div>
-          )}
-          {currentStep !== 4 ? (
-            <div className={styles['act-dashboard-content']}>
-              <HeadingComponent
-                title="Acquire New C-Level Executive"
-                subTitle="Let Actualized know your hiring preferences. We'll connect
+      <Gatekeeper>
+        <DashboardLayout>
+          <div
+            className={
+              currentStep === 4
+                ? styles['act-table-head']
+                : styles['act-dashboard-head']
+            }
+          >
+            {currentStep == 4 ? (
+              ''
+            ) : (
+              <div className={styles.act_backBtn} onClick={handlePrevStep}>
+                <BackIcon />
+              </div>
+            )}
+            {currentStep !== 4 ? (
+              <div className={styles['act-dashboard-content']}>
+                <HeadingComponent
+                  title="Acquire New C-Level Executive"
+                  subTitle="Let Actualized know your hiring preferences. We'll connect
                 you with candidates that meet your criteria."
+                />
+              </div>
+            ) : (
+              <TableHeading
+                title={
+                  userData?.data && userData?.data[0]?.searchdata
+                    ? `Matched ${
+                        filterData.length > 0
+                          ? filterData[0].searchdata.candidate_role
+                          : userData.data[0].searchdata.candidate_role
+                      } (${
+                        filterData.length > 0
+                          ? filterData[0].users.length
+                          : userData.data[0].users.length
+                      })`
+                    : `No data available`
+                }
+                handlesearch={handleViewSearch}
+                industryData={userData.data}
+                // filterData={filterData}
+                onFilterChange={handleFilterChange}
+              />
+            )}
+          </div>
+          {currentStep === 4 && (
+            <TableContent1
+              userData={filterData.length > 0 ? filterData : userData.data}
+              setReload={setReload}
+            />
+          )}
+          {currentStep !== 4 && (
+            <div className="row p-4">
+              <ProgressBar
+                currentStep={currentStep}
+                stepLabels={stepLabels}
+                textAlign={true}
               />
             </div>
-          ) : (
-            <TableHeading
-              title={
-                userData?.data && userData?.data[0]?.searchdata
-                  ? `Matched ${filterData.length > 0
-                    ? filterData[0].searchdata.candidate_role
-                    : userData.data[0].searchdata.candidate_role
-                  } (${filterData.length > 0
-                    ? filterData[0].users.length
-                    : userData.data[0].users.length
-                  })`
-                  : `No data available`
-              }
-              handlesearch={handleViewSearch}
-              industryData={userData.data}
-              // filterData={filterData}
-              onFilterChange={handleFilterChange}
-            />
           )}
-        </div>
-        {currentStep === 4 && (
-          <TableContent1
-            userData={filterData.length > 0 ? filterData : userData.data}
-            setReload={setReload}
-          />
-        )}
-        {currentStep !== 4 && (
-          <div className='row p-4'>
-            <ProgressBar
-              currentStep={currentStep}
-              stepLabels={stepLabels}
-              textAlign={true}
-            />
-          </div>)}
-        {currentStep !== 4 && (
-          <div className="row p-4 flex-column-reverse flex-md-row">
-            <Col xs={12} md={5} className={styles.mobile_dropdown}>
-              <div className={`${styles['squareBox']} border h-100`}>
-
-                {currentStep === 1 && (
-                  <PageContent
-                    data={data[0]}
-                    selected={formData[currentStep]}
-                    handleChange={handleFormData}
-                  />
-                )}
-                {currentStep === 2 && (
-                  <PageContent2
-                    data2={data[1]}
-                    selected={formData[currentStep]}
-                    handleChange={handleFormData}
-                  />
-                )}
-                {currentStep === 3 && (
-                  <PageContent3
-                    data2={data[5]}
-                    selected={formData[currentStep]}
-                    handleChange={handleFormData}
-                    formSelect={formData}
-                    data={formData}
-                  />
-                )}
-
-                <div className={`${styles.act_stepsBtn} gap-3`}>
-                  {currentStep !== 1 && (
-                    <button
-                      className={`act-btn act-border-pri-info d-flex gap-2 `}
-                      onClick={handlePrevStep}
-                    >
-                      Back
-                    </button>
+          {currentStep !== 4 && (
+            <div className="row p-4 flex-column-reverse flex-md-row">
+              <Col xs={12} md={5} className={styles.mobile_dropdown}>
+                <div className={`${styles['squareBox']} border h-100`}>
+                  {currentStep === 1 && (
+                    <PageContent
+                      data={data[0]}
+                      selected={formData[currentStep]}
+                      handleChange={handleFormData}
+                    />
+                  )}
+                  {currentStep === 2 && (
+                    <PageContent2
+                      data2={data[1]}
+                      selected={formData[currentStep]}
+                      handleChange={handleFormData}
+                    />
+                  )}
+                  {currentStep === 3 && (
+                    <PageContent3
+                      data2={data[5]}
+                      selected={formData[currentStep]}
+                      handleChange={handleFormData}
+                      formSelect={formData}
+                      data={formData}
+                    />
                   )}
 
-                  <button
-                    type="submit"
-                    disabled={
-                      currentStep === 1
-                        ? formData[currentStep] === ''
-                        : currentStep === 2
-                          ? formData[currentStep] === '' ||
-                          Object.values(formData[currentStep]).length !== 3 ||
-                          !Object.values(formData[currentStep]).every(
-                            (x) => x !== '' || x.length !== 0,
-                          )
-                          : currentStep === 3
+                  <div className={`${styles.act_stepsBtn} gap-3`}>
+                    {currentStep !== 1 && (
+                      <button
+                        className={`act-btn act-border-pri-info d-flex gap-2 `}
+                        onClick={handlePrevStep}
+                      >
+                        Back
+                      </button>
+                    )}
+
+                    <button
+                      type="submit"
+                      disabled={
+                        currentStep === 1
+                          ? formData[currentStep] === ''
+                          : currentStep === 2
                             ? formData[currentStep] === '' ||
-                            Object.values(formData[currentStep]).length !==
-                            4 ||
-                            !Object.values(formData[currentStep]).every(
-                              (x) => x !== '' || x.length !== 0,
-                            )
-                            : false
-                    }
-                    className={`${styles.act_stepNext} ${currentStep === 1
-                      ? formData[currentStep] === ''
-                        ? `${styles['act-disabled-btn']}`
-                        : `${styles['act-primary-btn']} act-btn-primary`
-                      : currentStep === 2
-                        ? formData[currentStep] === '' ||
-                          Object.values(formData[currentStep]).length !== 3 ||
-                          !Object.values(formData[currentStep]).every(
-                            (x) => x !== '' || x.length !== 0,
-                          )
-                          ? `${styles['act-disabled-btn']}`
-                          : `${styles['act-primary-btn']} act-btn-primary`
-                        : currentStep === 3
-                          ? formData[currentStep] === '' ||
-                            Object.values(formData[currentStep]).length !==
-                            4 ||
-                            !Object.values(formData[currentStep]).every(
-                              (x) => x !== '' || x.length !== 0,
-                            )
+                              Object.values(formData[currentStep]).length !==
+                                3 ||
+                              !Object.values(formData[currentStep]).every(
+                                (x) => x !== '' || x.length !== 0,
+                              )
+                            : currentStep === 3
+                              ? formData[currentStep] === '' ||
+                                Object.values(formData[currentStep]).length !==
+                                  4 ||
+                                !Object.values(formData[currentStep]).every(
+                                  (x) => x !== '' || x.length !== 0,
+                                )
+                              : false
+                      }
+                      className={`${styles.act_stepNext} ${
+                        currentStep === 1
+                          ? formData[currentStep] === ''
                             ? `${styles['act-disabled-btn']}`
                             : `${styles['act-primary-btn']} act-btn-primary`
-                          : ''
+                          : currentStep === 2
+                            ? formData[currentStep] === '' ||
+                              Object.values(formData[currentStep]).length !==
+                                3 ||
+                              !Object.values(formData[currentStep]).every(
+                                (x) => x !== '' || x.length !== 0,
+                              )
+                              ? `${styles['act-disabled-btn']}`
+                              : `${styles['act-primary-btn']} act-btn-primary`
+                            : currentStep === 3
+                              ? formData[currentStep] === '' ||
+                                Object.values(formData[currentStep]).length !==
+                                  4 ||
+                                !Object.values(formData[currentStep]).every(
+                                  (x) => x !== '' || x.length !== 0,
+                                )
+                                ? `${styles['act-disabled-btn']}`
+                                : `${styles['act-primary-btn']} act-btn-primary`
+                              : ''
                       }  fs-16 mt-0 p-3 fw-medium`}
-                    onClick={handleNextStep}
-                  >
-                    Save & Next
-                  </button>
+                      onClick={handleNextStep}
+                    >
+                      Save & Next
+                    </button>
+                  </div>
                 </div>
-              </div>
-            </Col>
-            <Col xs={12} md={7}>
-              <div className={`${styles['squareBox']} border`}>
-                {totlaCounts && (
-                  <>
-                    <h5 className="d-flex text-primary justify-content-end pt-3 px-3">
-                      {totlaCounts}
-                    </h5>
-                    <h6 className="d-flex text-primary justify-content-end px-3">
-                      {undeclared &&
-                        `Undeclared Location : ${undeclared?.undeclared}`}
-                    </h6>
-                  </>
-                )}
-                <div className={styles.act_company_map}>
-                  <USAMapChart className={styles.map} chart={chart} />
+              </Col>
+              <Col xs={12} md={7}>
+                <div className={`${styles['squareBox']} border`}>
+                  {totlaCounts && (
+                    <>
+                      <h5 className="d-flex text-primary justify-content-end pt-3 px-3">
+                        {totlaCounts}
+                      </h5>
+                      <h6 className="d-flex text-primary justify-content-end px-3">
+                        {undeclared &&
+                          `Undeclared Location : ${undeclared?.undeclared}`}
+                      </h6>
+                    </>
+                  )}
+                  <div className={styles.act_company_map}>
+                    <USAMapChart className={styles.map} chart={chart} />
+                  </div>
                 </div>
-              </div>
-            </Col>
-          </div>
-        )}
-      </DashboardLayout>
+              </Col>
+            </div>
+          )}
+        </DashboardLayout>
+      </Gatekeeper>
       {loading && <ModalOverlay />}
     </div>
   )

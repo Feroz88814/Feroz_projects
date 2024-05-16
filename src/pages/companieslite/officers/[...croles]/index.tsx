@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { useRouter } from 'next/router'
 import CFO from '../../../../Companydashboard/dashboard/Csuit/CFO'
 import { useRemoveBodyBorder } from '../../../../Components/Common/Methods'
+import { Gatekeeper } from '../../../../Components/Common/GateKeeper'
 
 const RolesPage = () => {
   const router = useRouter()
@@ -25,7 +26,11 @@ const RolesPage = () => {
 
   useRemoveBodyBorder()
 
-  return <CFO userData={userDataObj} />
+  return (
+    <Gatekeeper>
+      <CFO userData={userDataObj} />
+    </Gatekeeper>
+  )
 }
 
 export default RolesPage

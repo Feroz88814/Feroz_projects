@@ -14,6 +14,7 @@ import ProgressBar from '../../../Companydashboard/Common/ProgressBar'
 import { makePayment } from '../../api/companiesLite'
 import { showToast } from '../../../Components/Common/Methods'
 import Datafetch from '../../../Onboarding/DataFetching'
+import { Gatekeeper } from '../../../Components/Common/GateKeeper'
 const CompleteSearch = () => {
   const stepLabels = ['Enter Salary Details', 'Make Payment', 'Close Search']
   const router = useRouter()
@@ -84,52 +85,55 @@ const CompleteSearch = () => {
     }
   }, [router.query])
 
-  console.log(resPayment, 'resPaymentresPayment')
   return (
-    <DashboardLayout>
-      <div className={styles['act-dashboard-head']}>
-        <div className={styles.act_backBtn} onClick={handlePrevStep}>
-          <BackIcon />
+    <Gatekeeper>
+      <DashboardLayout>
+        <div className={styles['act-dashboard-head']}>
+          <div className={styles.act_backBtn} onClick={handlePrevStep}>
+            <BackIcon />
+          </div>
+          <div className={styles['act-dashboard-content']}>
+            <HeadingComponent title="Complete Search" />
+          </div>
         </div>
-        <div className={styles['act-dashboard-content']}>
-          <HeadingComponent title="Complete Search" />
-        </div>
-      </div>
-      <div className={`${styleCard['act-profile-grid']}`}>
-        <div className={`${styleCard['act-cardtab-content']} col-md-12`}>
-          <ProflieHead
-            title={profileData1?.[0]?.user_name}
-            subTitle={profileData1?.[0]?.user_role}
-            email={profileData1?.[0].user_email}
-            showButtons={false}
-            profileData1={profileData1}
-          />
-          <div className="m-4 d-flex justify-content-around">
-            <div className="act-border-rec col-md-10 ">
-              <ProgressBar
-                currentStep={currentStep}
-                stepLabels={stepLabels}
-                textAlign={false}
-              />
-              {currentStep === 1 && (
-                <SalaryPage
-                  handleNextStep={handleNextStep}
-                  shortlistedId={
-                    (profileData1 && profileData1[0]?.shortlisted_id) || null
-                  }
+        <div className={`${styleCard['act-profile-grid']}`}>
+          <div className={`${styleCard['act-cardtab-content']} col-md-12`}>
+            <ProflieHead
+              title={profileData1?.[0]?.user_name}
+              subTitle={profileData1?.[0]?.user_role}
+              email={profileData1?.[0].user_email}
+              showButtons={false}
+              profileData1={profileData1}
+            />
+            <div className="m-4 d-flex justify-content-around">
+              <div className="act-border-rec col-md-10 ">
+                <ProgressBar
+                  currentStep={currentStep}
+                  stepLabels={stepLabels}
+                  textAlign={false}
                 />
-              )}
-              {currentStep === 2 && (
-                <PayentPage handleNextStep={handleNextStep} loading={loading} />
-              )}
-              {currentStep === 3 && (
-                <CloseSearch
-                  title={currentRole}
-                  resPayment={resPayment}
-                  pricingAmt={pricingAmt}
-                />
-              )}
-              {/* {currentStep !== 3 && (
+                {currentStep === 1 && (
+                  <SalaryPage
+                    handleNextStep={handleNextStep}
+                    shortlistedId={
+                      (profileData1 && profileData1[0]?.shortlisted_id) || null
+                    }
+                  />
+                )}
+                {currentStep === 2 && (
+                  <PayentPage
+                    handleNextStep={handleNextStep}
+                    loading={loading}
+                  />
+                )}
+                {currentStep === 3 && (
+                  <CloseSearch
+                    title={currentRole}
+                    resPayment={resPayment}
+                    pricingAmt={pricingAmt}
+                  />
+                )}
+                {/* {currentStep !== 3 && (
                 <div className={`d-flex justify-content-center mt-4`}>
                   <button
                     type="submit"
@@ -140,11 +144,12 @@ const CompleteSearch = () => {
                   </button>
                 </div>
               )} */}
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </DashboardLayout>
+      </DashboardLayout>
+    </Gatekeeper>
   )
 }
 

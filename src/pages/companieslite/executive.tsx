@@ -10,6 +10,7 @@ import USAMapChart from '../../Components/Common/MapChart'
 import dynamic from 'next/dynamic'
 import { Col } from 'react-bootstrap'
 import Datafetch from '../../Onboarding/DataFetching'
+import { Gatekeeper } from '../../Components/Common/GateKeeper'
 
 const DashboardLayout = dynamic(
   () => {
@@ -97,79 +98,84 @@ const Executive = () => {
 
   return (
     <div>
-      <DashboardLayout>
-        <div className={styles['act-dashboard-head']} onClick={handlePrevStep}>
-          <div className={styles.act_backBtn}>
-            <BackIcon />
-          </div>
-          <div className={styles['act-dashboard-content']}>
-            <HeadingComponent
-              title="Acquire New C-Level Executive"
-              subTitle=" Let Actualized know your hiring preferences. We'll connect you with candidates that meet your criteria."
-            />
-          </div>
-        </div>
-
-        <div
-          className={` ${styles['squareBoxesContainer']} d-flex justify-content-around gap-3 p-4`}
-        >
-          <Col xs={12} md={5}>
-            <div className={`${styles['squareBox']} border h-100`}>
-              <ProgressBar
-                currentStep={1}
-                stepLabels={stepLabels}
-                textAlign={true}
+      <Gatekeeper>
+        <DashboardLayout>
+          <div
+            className={styles['act-dashboard-head']}
+            onClick={handlePrevStep}
+          >
+            <div className={styles.act_backBtn}>
+              <BackIcon />
+            </div>
+            <div className={styles['act-dashboard-content']}>
+              <HeadingComponent
+                title="Acquire New C-Level Executive"
+                subTitle=" Let Actualized know your hiring preferences. We'll connect you with candidates that meet your criteria."
               />
+            </div>
+          </div>
 
-              <h3 className="d-md-none fs-32 fw-semibold mt-3 ">
-                Select Role
-              </h3>
-              <div className={`${styles.act_radiogroup} py-2`}>
-                {onboardingOptions.map((option) => (
-                  <label
-                    className={`${styles.act_selectionlabel} act-radiolabel ${
-                      selectedOption === option.value
-                        ? 'act-selectionlabel-checked'
-                        : ''
-                    }`}
-                    key={option.value}
-                  >
-                    <input
-                      type="radio"
-                      name="onboardingOption"
-                      id={option.id}
-                      value={option.value}
-                      defaultChecked={selectedOption === option.value}
-                      checked={selectedOption === option.value}
-                      onChange={() => handleOptionClick(option.value)}
-                    />
-                    {option.label}
-                  </label>
-                ))}
+          <div
+            className={` ${styles['squareBoxesContainer']} d-flex justify-content-around gap-3 p-4`}
+          >
+            <Col xs={12} md={5}>
+              <div className={`${styles['squareBox']} border h-100`}>
+                <ProgressBar
+                  currentStep={1}
+                  stepLabels={stepLabels}
+                  textAlign={true}
+                />
+
+                <h3 className="d-md-none fs-32 fw-semibold mt-3 ">
+                  Select Role
+                </h3>
+                <div className={`${styles.act_radiogroup} py-2`}>
+                  {onboardingOptions.map((option) => (
+                    <label
+                      className={`${styles.act_selectionlabel} act-radiolabel ${
+                        selectedOption === option.value
+                          ? 'act-selectionlabel-checked'
+                          : ''
+                      }`}
+                      key={option.value}
+                    >
+                      <input
+                        type="radio"
+                        name="onboardingOption"
+                        id={option.id}
+                        value={option.value}
+                        defaultChecked={selectedOption === option.value}
+                        checked={selectedOption === option.value}
+                        onChange={() => handleOptionClick(option.value)}
+                      />
+                      {option.label}
+                    </label>
+                  ))}
+                </div>
               </div>
-            </div>
-          </Col>
-          <Col xs={12} md={7} className="mt-3 mt-md-0 d-none d-lg-block">
-            <div className={`${styles['squareBox']} border`}>
-              <div className={styles.act_company_map}>
-                <USAMapChart className={styles.map} />
+            </Col>
+            <Col xs={12} md={7} className="mt-3 mt-md-0 d-none d-lg-block">
+              <div className={`${styles['squareBox']} border`}>
+                <div className={styles.act_company_map}>
+                  <USAMapChart className={styles.map} />
+                </div>
               </div>
-            </div>
-          </Col>
-        </div>
-        {showTermsModal && getAmt && (
-          <TermsModal
-            show={showTermsModal}
-            headingContent={headingContent}
-            content={specificContent}
-            buttonText="Accept & Start Search"
-            onSubmit={() => setShowTermsModal(false)}
-            showCloseSearchButton={false}
-            handleRadioChange={handleRadioChange}
-            accpet={true}
-          />
-        )}
-      </DashboardLayout>
+            </Col>
+          </div>
+          {showTermsModal && getAmt && (
+            <TermsModal
+              show={showTermsModal}
+              headingContent={headingContent}
+              content={specificContent}
+              buttonText="Accept & Start Search"
+              onSubmit={() => setShowTermsModal(false)}
+              showCloseSearchButton={false}
+              handleRadioChange={handleRadioChange}
+              accpet={true}
+            />
+          )}
+        </DashboardLayout>
+      </Gatekeeper>
     </div>
   )
 }

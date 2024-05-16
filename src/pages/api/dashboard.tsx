@@ -220,7 +220,6 @@ export const setDashCommunicationPref = async (params: any) => {
     const response = await api.post(
       base_url_app + '/token/communication-prefernce',
       params,
-      getAuthToken(),
     )
     return response
   } catch (err: any) {
@@ -230,9 +229,8 @@ export const setDashCommunicationPref = async (params: any) => {
 
 export const getExecNews = async () => {
   try {
-    const response = await api(
+    const response = await api.get(
       base_url_app + '/my-search/excutive-fetch-notification',
-      getAuthToken(),
     )
     return response
   } catch (err: any) {
