@@ -229,15 +229,13 @@ const Executive = () => {
             <TableHeading
               title={
                 userData?.data && userData?.data[0]?.searchdata
-                  ? `Matched ${
-                      filterData.length > 0
-                        ? filterData[0].searchdata.candidate_role
-                        : userData.data[0].searchdata.candidate_role
-                    } (${
-                      filterData.length > 0
-                        ? filterData[0].users.length
-                        : userData.data[0].users.length
-                    })`
+                  ? `Matched ${filterData.length > 0
+                    ? filterData[0].searchdata.candidate_role
+                    : userData.data[0].searchdata.candidate_role
+                  } (${filterData.length > 0
+                    ? filterData[0].users.length
+                    : userData.data[0].users.length
+                  })`
                   : `No data available`
               }
               handlesearch={handleViewSearch}
@@ -254,14 +252,18 @@ const Executive = () => {
           />
         )}
         {currentStep !== 4 && (
+          <div className='row p-4'>
+            <ProgressBar
+              currentStep={currentStep}
+              stepLabels={stepLabels}
+              textAlign={true}
+            />
+          </div>)}
+        {currentStep !== 4 && (
           <div className="row p-4 flex-column-reverse flex-md-row">
             <Col xs={12} md={5} className={styles.mobile_dropdown}>
               <div className={`${styles['squareBox']} border h-100`}>
-                <ProgressBar
-                  currentStep={currentStep}
-                  stepLabels={stepLabels}
-                  textAlign={true}
-                />
+
                 {currentStep === 1 && (
                   <PageContent
                     data={data[0]}
@@ -303,43 +305,42 @@ const Executive = () => {
                         ? formData[currentStep] === ''
                         : currentStep === 2
                           ? formData[currentStep] === '' ||
-                            Object.values(formData[currentStep]).length !== 3 ||
+                          Object.values(formData[currentStep]).length !== 3 ||
+                          !Object.values(formData[currentStep]).every(
+                            (x) => x !== '' || x.length !== 0,
+                          )
+                          : currentStep === 3
+                            ? formData[currentStep] === '' ||
+                            Object.values(formData[currentStep]).length !==
+                            4 ||
                             !Object.values(formData[currentStep]).every(
                               (x) => x !== '' || x.length !== 0,
                             )
-                          : currentStep === 3
-                            ? formData[currentStep] === '' ||
-                              Object.values(formData[currentStep]).length !==
-                                4 ||
-                              !Object.values(formData[currentStep]).every(
-                                (x) => x !== '' || x.length !== 0,
-                              )
                             : false
                     }
-                    className={`${styles.act_stepNext} ${
-                      currentStep === 1
-                        ? formData[currentStep] === ''
+                    className={`${styles.act_stepNext} ${currentStep === 1
+                      ? formData[currentStep] === ''
+                        ? `${styles['act-disabled-btn']}`
+                        : `${styles['act-primary-btn']} act-btn-primary`
+                      : currentStep === 2
+                        ? formData[currentStep] === '' ||
+                          Object.values(formData[currentStep]).length !== 3 ||
+                          !Object.values(formData[currentStep]).every(
+                            (x) => x !== '' || x.length !== 0,
+                          )
                           ? `${styles['act-disabled-btn']}`
                           : `${styles['act-primary-btn']} act-btn-primary`
-                        : currentStep === 2
+                        : currentStep === 3
                           ? formData[currentStep] === '' ||
-                            Object.values(formData[currentStep]).length !== 3 ||
+                            Object.values(formData[currentStep]).length !==
+                            4 ||
                             !Object.values(formData[currentStep]).every(
                               (x) => x !== '' || x.length !== 0,
                             )
                             ? `${styles['act-disabled-btn']}`
                             : `${styles['act-primary-btn']} act-btn-primary`
-                          : currentStep === 3
-                            ? formData[currentStep] === '' ||
-                              Object.values(formData[currentStep]).length !==
-                                4 ||
-                              !Object.values(formData[currentStep]).every(
-                                (x) => x !== '' || x.length !== 0,
-                              )
-                              ? `${styles['act-disabled-btn']}`
-                              : `${styles['act-primary-btn']} act-btn-primary`
-                            : ''
-                    }  fs-16 mt-0 p-3 fw-medium`}
+                          : ''
+                      }  fs-16 mt-0 p-3 fw-medium`}
                     onClick={handleNextStep}
                   >
                     Save & Next
