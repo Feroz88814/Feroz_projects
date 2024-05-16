@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { CustomDropdown } from '../../../../../Components/customDropdown'
 import { searchCompanyLocationData } from '../../../../../pages/api/companiesLite'
 import Datafetch from '../../../../../Onboarding/DataFetching'
+import styles from '../../../dashboard.module.scss'
 
 const FilterModal = ({
   isOpen,
@@ -66,7 +67,7 @@ const FilterModal = ({
   }, [activeKey])
 
   const applyFilters = () => {
-    let filteredData = [...apiData] 
+    let filteredData = [...apiData]
     if (selectedIndustry.length > 0) {
       filteredData = filteredData.filter((el: any) =>
         el.target_industry.includes(selectedIndustry[0].value),
@@ -82,28 +83,20 @@ const FilterModal = ({
         (el: any) => el.years_of_experience === enteredYears,
       )
     }
-    setFilterData(filteredData) // Update filtered data
+    setFilterData(filteredData) 
   }
 
   useEffect(() => {
     applyFilters()
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedIndustry, location, enteredYears])
 
   return (
     <div
       ref={modalRef}
-      className="filter-contect col-md-4"
+      className={`${styles['filter-modal']} filter-contect col-md-4`}
       style={{
-        position: 'absolute',
-        zIndex: 1,
-        backgroundColor: 'white',
-        padding: '10px',
-        borderRadius: '5px',
-        boxShadow: '0px 4px 20px 0px rgba(0, 0, 0, 0.1)',
-        top: '155px',
-        left: '54%',
         display: isOpen ? 'block' : 'none',
-        transform: 'translateX(25%)',
       }}
     >
       <div className="m-4">

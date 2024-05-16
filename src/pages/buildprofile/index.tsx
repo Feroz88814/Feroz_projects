@@ -13,6 +13,7 @@ import {
   createCompany,
   getCompaniesTempToken,
 } from '../api/companiesOnboarding'
+import DynamicCompanies from '../../Components/DynamicCompanies'
 const Leftvideo = dynamic(() => import('../../Onboarding/Common/leftVideo'), {
   ssr: false,
 })
@@ -62,6 +63,8 @@ const PrifileIndexPage: React.FC = () => {
       })
       .catch((err) => showToast(err.message))
   }
+
+  const [companyName, setCompanyName] = useState([])
 
   return (
     <div className={styles.act_gridsplit}>
@@ -113,60 +116,72 @@ const PrifileIndexPage: React.FC = () => {
             handleChange(values) // Proceed to the next step
           }}
         >
-          <Form>
-            <div className={`${styles.act_stepscontainer} `}>
-              <div
-                className={`${styles.act_radiogroup}  act-custom-radio text-center col-md-4`}
-              >
-                {profileOptions.map((option) => (
-                  <label
-                    className={`${styles.act_selectionlabel} act-radiolabel ${
-                      selectedOption === option.value
-                        ? 'act-selectionlabel-checked'
-                        : ''
-                    } px-5`}
-                    key={option.value}
-                  >
-                    <input
-                      type="radio"
-                      name="onboardingOption"
-                      id={option.id}
-                      value={option.value}
-                      defaultChecked={selectedOption === option.value}
-                      checked={selectedOption === option.value}
-                      onChange={() => handleOptionClick(option.value)}
-                    />
-                    {option.label}
-                  </label>
-                ))}
-              </div>
-              <div className={`col-md-9`}>
-                {selectedOption === 'Public' && (
-                  <div className="form-floating form-group act-bgtransparent my-3">
-                    <Field
-                      type="ticket_symbol"
-                      className="form-control fs-20"
-                      name="ticket_symbol"
-                      id="ticket_symbol"
-                      autoComplete="off"
-                      placeholder=" "
-                      maxLength={4}
-                    />
-                    <label htmlFor="ticket_symbol" className="form-label fs-20">
-                      Ticker Symbol*
+          {({ setFieldValue }) => (
+            <Form>
+              <div className={`${styles.act_stepscontainer} `}>
+                <div
+                  className={`${styles.act_radiogroup}  act-custom-radio text-center col-md-4`}
+                >
+                  {profileOptions.map((option) => (
+                    <label
+                      className={`${styles.act_selectionlabel} act-radiolabel ${
+                        selectedOption === option.value
+                          ? 'act-selectionlabel-checked'
+                          : ''
+                      } px-5`}
+                      key={option.value}
+                    >
+                      <input
+                        type="radio"
+                        name="onboardingOption"
+                        id={option.id}
+                        value={option.value}
+                        defaultChecked={selectedOption === option.value}
+                        checked={selectedOption === option.value}
+                        onChange={() => handleOptionClick(option.value)}
+                      />
+                      {option.label}
                     </label>
-                    <ErrorMessage
-                      className="error"
-                      name="ticket_symbol"
-                      component="div"
-                    />
-                  </div>
-                )}
-
-                <div>
-                  {selectedOption === 'Private' && (
-                    <div className="form-floating form-group act-bgtransparent my-3 me-xl-12 pe-xl-12">
+                  ))}
+                </div>
+                <div style={{maxWidth:'530px'}}>
+                  {selectedOption === 'Public' && (
+                    <div className="form-floating form-group act-bgtransparent my-3">
                       <Field
+                        type="ticket_symbol"
+                        className="form-control fs-20"
+                        name="ticket_symbol"
+                        id="ticket_symbol"
+                        autoComplete="off"
+                        placeholder=" "
+                        maxLength={4}
+                      />
+                      <label
+                        htmlFor="ticket_symbol"
+                        className="form-label fs-20"
+                      >
+                        Ticker Symbol*
+                      </label>
+                      <ErrorMessage
+                        className="error"
+                        name="ticket_symbol"
+                        component="div"
+                      />
+                    </div>
+                  )}
+
+                  <div>
+                    {selectedOption === 'Private' && (
+                      <div className="my-3">
+                        <DynamicCompanies
+                          values={companyName}
+                          setValues={setCompanyName}
+                          onChange={(selected: any) => {
+                            setCompanyName(selected)
+                            setFieldValue('company_name', selected[0]?.value)
+                          }}
+                        />
+                        {/* <Field
                         type="company_name"
                         className="form-control fs-20"
                         name="company_name"
@@ -179,59 +194,63 @@ const PrifileIndexPage: React.FC = () => {
                         className="form-label fs-20"
                       >
                         Company Name *
-                      </label>
-                      <ErrorMessage
-                        className="error"
-                        name="company_name"
-                        component="div"
-                      />
-                    </div>
-                  )}
-                </div>
-                <div>
-                  {selectedOption === 'Private' && (
-                    <div className="form-floating form-group act-bgtransparent my-3 me-xl-12 pe-xl-12">
-                      <Field
-                        type="website_url"
-                        className="form-control fs-20"
-                        name="website_url"
-                        id="website_url"
-                        autoComplete="off"
-                        placeholder=" "
-                      />
-                      <label htmlFor="website_url" className="form-label fs-20">
-                        Company Website *
-                      </label>
-                      <ErrorMessage
-                        className="error"
-                        name="website_url"
-                        component="div"
-                      />
-                    </div>
-                  )}
+                      </label> */}
+                        <ErrorMessage
+                          className="error"
+                          name="company_name"
+                          component="div"
+                        />
+                      </div>
+                    )}
+                  </div>
+                  <div>
+                    {selectedOption === 'Private' && (
+                      <div className="form-floating form-group act-bgtransparent my-3 me-xl-12 pe-xl-12">
+                        <Field
+                          type="website_url"
+                          className="form-control fs-20"
+                          name="website_url"
+                          id="website_url"
+                          autoComplete="off"
+                          placeholder=" "
+                        />
+                        <label
+                          htmlFor="website_url"
+                          className="form-label fs-20"
+                        >
+                          Company Website *
+                        </label>
+                        <ErrorMessage
+                          className="error"
+                          name="website_url"
+                          component="div"
+                        />
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
-            <div className={`${styles.act_stepsFooter} `}>
-              <button
-                type="submit"
-                className={`${styles.act_stepNext} act-btn act-btn-primary fs-16 mt-0`}
-                // onClick={handleChange}
-              >
-                Continue
-              </button>
-              <p className="fs-18">
-                Not sure how Actualized works?{' '}
-                <Link
-                  className="act-link act-link--pri text-capitalize"
-                  href={'/contact'}
+              <div className={`${styles.act_stepsFooter} `}>
+                <button
+                  type="submit"
+                  className={`${styles.act_stepNext} act-btn act-btn-primary fs-16 mt-0`}
+                  // onClick={handleChange}
                 >
-                  {' '}
-                  Explore here
-                </Link>
-              </p>
-            </div>
-          </Form>
+                  Continue
+                </button>
+                <p className="fs-18">
+                  Not sure how Actualized works?{' '}
+                  <Link
+                    className="act-link act-link--pri text-capitalize"
+                    href={'/contact'}
+                  >
+                    {' '}
+                    Explore here
+                  </Link>
+                </p>
+              </div>
+            </Form>
+          )}
         </Formik>
       </div>
     </div>

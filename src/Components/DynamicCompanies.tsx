@@ -54,7 +54,7 @@ const DynamicCompanies = ({ values, setValues, onChange }: any) => {
       <CustomDropdown
         placeholder="Enter your Company"
         values={values}
-        labelShow
+        labelShow className='w-100'
         loading={loading}
         options={names}
         noDataLabel={

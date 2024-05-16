@@ -12,6 +12,7 @@ import {
 import { findRange, numberTodollars, showToast } from '../../Common/Methods'
 import { getUserdetails } from '../../../pages/api/companiesOnboarding'
 import RangeSlider from '../../Common/rangeInput'
+import DynamicCompanies from '../../DynamicCompanies'
 
 //import axios from 'axios'
 
@@ -200,6 +201,9 @@ const CompanyInfo = ({ companydata, data, postdata, setLoading }: any) => {
       }
     })
   }, [])
+
+  const [companyName, setCompanyName] = useState([])
+
   return (
     <div>
       <Formik
@@ -207,12 +211,24 @@ const CompanyInfo = ({ companydata, data, postdata, setLoading }: any) => {
         validationSchema={validationSchema}
         onSubmit={onSubmit}
       >
-        <Form>
-          <Card className="mt-4 p-4">
-            <h3>Company Information</h3>
-            <Card.Body className="px-0">
-              <div className="myaccount_form row">
-                <div className="form-floating form-group col-md-6">
+        {({ setFieldValue }) => (
+          <Form>
+            <Card className="mt-4 p-4">
+              <h3>Company Information</h3>
+              <Card.Body className="px-0">
+                <div className="myaccount_form row">
+                  <div className="col-md-6">
+                    <DynamicCompanies
+                      values={companyName}
+                      setValues={setCompanyName}
+                      onChange={(selected: any) => {
+                        setCompanyName(selected)
+                        setFieldValue('company_name', selected[0]?.value)
+                      }}
+                    />
+                  </div>
+                  {/*
+                   <div className="form-floating form-group col-md-6">
                   <Field
                     type="text"
                     className="form-control act-border-gray fs-20"
@@ -229,8 +245,8 @@ const CompanyInfo = ({ companydata, data, postdata, setLoading }: any) => {
                     name="company_name"
                     component="div"
                   />
-                </div>
-                {/* <div className="form-floating form-group col-md-6">
+                </div> */}
+                  {/* <div className="form-floating form-group col-md-6">
                 <Field
                   type="text"
                   className="form-control act-border-gray fs-20"
@@ -248,378 +264,381 @@ const CompanyInfo = ({ companydata, data, postdata, setLoading }: any) => {
                   component="div"
                 />
               </div> */}
-                <div
-                  className={`form-floating form-group customStyle col-md-6`}
-                >
-                  <Field
-                    name="location"
-                    render={({ field }: any) => (
-                      <CustomDropdown
-                        {...field}
-                        placeholder="Location"
-                        className={`${styles.dropdownstyle}`}
-                        values={location}
-                        onChange={(selected: any) => setLocation(selected)}
-                        options={
-                          locationData &&
-                          locationData.map((location: any) => ({
-                            label: location.state,
-                            value: location.state,
-                          }))
-                        }
-                        labelShow
-                      />
-                      // <Field
-                      //   type="text"
-                      //   className="form-control act-border-gray fs-20"
-                      //   name="location"
-                      //   id="location"
-                      //   autocomplete="off"
-                      //   placeholder=" "
-                      // />
-                    )}
-                  />
-                  {/* <label htmlFor="floatingInput" className="form-label fs-20">
+                  <div
+                    className={`form-floating form-group customStyle col-md-6`}
+                  >
+                    <Field
+                      name="location"
+                      render={({ field }: any) => (
+                        <CustomDropdown
+                          {...field}
+                          placeholder="Location"
+                          className={`${styles.dropdownstyle}`}
+                          values={location}
+                          onChange={(selected: any) => setLocation(selected)}
+                          options={
+                            locationData &&
+                            locationData.map((location: any) => ({
+                              label: location.state,
+                              value: location.state,
+                            }))
+                          }
+                          labelShow
+                        />
+                        // <Field
+                        //   type="text"
+                        //   className="form-control act-border-gray fs-20"
+                        //   name="location"
+                        //   id="location"
+                        //   autocomplete="off"
+                        //   placeholder=" "
+                        // />
+                      )}
+                    />
+                    {/* <label htmlFor="floatingInput" className="form-label fs-20">
                     Location
                   </label> */}
-                  <ErrorMessage
-                    className="error"
-                    name="location"
-                    component="div"
-                  />
-                </div>
-                <div className={`form-group col-md-6`}>
-                  <Field
-                    name="company_type"
-                    render={({ field }: any) => (
-                      <CustomDropdown
-                        {...field}
-                        placeholder="Type of Business"
-                        className={`${styles.dropdownstyle}`}
-                        values={typebusiness}
-                        onChange={(selected: any) => setTypeBusiness(selected)}
-                        options={options}
-                        labelShow
-                      />
-                    )}
-                  />
-                  <ErrorMessage
-                    className="error"
-                    name="company_type"
-                    component="div"
-                  />
-                </div>
-
-                <div className={`form-group col-md-6`}>
-                  <Field
-                    name="industry_group"
-                    render={({ field }: any) => (
-                      <CustomDropdown
-                        {...field}
-                        placeholder="Industry"
-                        className={`${styles.dropdownstyle}`}
-                        values={industry}
-                        onChange={(selected: any) => setIndustry(selected)}
-                        options={industryOptions}
-                        labelShow
-                      />
-                    )}
-                  />
-                  <ErrorMessage
-                    className="error"
-                    name="industry_group"
-                    component="div"
-                  />
-                </div>
-
-                <div className="form-floating form-group col-md-6">
-                  <Field
-                    type="text"
-                    className="form-control act-border-gray fs-20"
-                    name="website_url"
-                    id="website_url"
-                    autocomplete="off"
-                    placeholder=" "
-                  />
-                  <label htmlFor="floatingInput" className="form-label fs-20">
-                    Website URL
-                  </label>
-                  <ErrorMessage
-                    className="error"
-                    name="website_url"
-                    component="div"
-                  />
-                </div>
-
-                <div className="form-floating form-group col-md-12">
-                  <Field
-                    component="textarea"
-                    className={`${styles.textarea} fs-20 p-2`}
-                    name="about_redback_networks"
-                    id="about_redback_networks"
-                    multiline
-                    row={5}
-                    placeholder=" "
-                  />
-                  <label
-                    htmlFor="floatingInput"
-                    className="form-label fs-20"
-                    style={{ fontSize: '0.9rem' }}
-                  >
-                    About your company
-                  </label>
-                  <ErrorMessage
-                    className="error"
-                    name="about_redback_networks"
-                    component="div"
-                  />
-                </div>
-
-                <div className={`${styles.company_info} col-md-6`}>
-                  <label htmlFor="floatingInput" className="form-label">
-                    Your company annual revenue is:
-                  </label>
-                  <div>
-                    {revenue.map((option: any) => (
-                      <label
-                        key={option.label}
-                        className={`${
-                          styles.act_selectionlabel
-                        } act-radiolabel ${
-                          selectedOption === option.label
-                            ? 'act-selectionlabel-checked'
-                            : ''
-                        }`}
-                      >
-                        <input
-                          type="radio"
-                          name="onboardingOption"
-                          value={option.label}
-                          checked={selectedOption === option.label}
-                          onChange={() => {
-                            handleOptionClick(option)
-                          }}
+                    <ErrorMessage
+                      className="error"
+                      name="location"
+                      component="div"
+                    />
+                  </div>
+                  <div className={`form-group col-md-6`}>
+                    <Field
+                      name="company_type"
+                      render={({ field }: any) => (
+                        <CustomDropdown
+                          {...field}
+                          placeholder="Type of Business"
+                          className={`${styles.dropdownstyle}`}
+                          values={typebusiness}
+                          onChange={(selected: any) =>
+                            setTypeBusiness(selected)
+                          }
+                          options={options}
+                          labelShow
                         />
-                        {option.label}
-                      </label>
-                    ))}
-                  </div>
-                  <div className="form-floating form-group act-bgtransparent mt-5 mb-3 px-2 me-xl-5 pe-xl-5 col-md-10">
-                    <RangeSlider
-                      min={parseInt(selectedRange.min)}
-                      max={
-                        selectedRange.max === '1'
-                          ? 1000
-                          : parseInt(selectedRange.max)
-                      }
-                      value={sliderValue}
-                      onChange={handleSliderChange}
-                      unit={selectedRange.unit_for_min}
-                      format={'dollars'}
-                      dollarIcon={'$'}
-                      step={convertDollars(selectedRange.steps, 'Mn')}
+                      )}
                     />
-                    <div className="d-flex justify-content-between mt-1">
-                      <span>
-                        {parseInt(numberTodollars(selectedRange.min))}{' '}
-                        {selectedRange.unit_for_min}{' '}
-                      </span>
-                      <span>
-                        {parseInt(numberTodollars(selectedRange.max))}{' '}
-                        {selectedRange.unit_for_max}
-                      </span>
-                    </div>
+                    <ErrorMessage
+                      className="error"
+                      name="company_type"
+                      component="div"
+                    />
                   </div>
-                </div>
-                <div className={`${styles.company_info} col-md-6`}>
-                  <label htmlFor="floatingInput" className="form-label">
-                    Your company operates in:
-                  </label>
 
-                  <div className="orm-floating form-group act-bgtransparent my-3 me-xl-5 pe-xl-5 col-md-10">
-                    <RangeSlider
-                      min={parseInt(companyOperates.min)}
-                      max={
-                        companyOperates.max === '1'
-                          ? 1000
-                          : parseInt(companyOperates.max)
-                      }
-                      value={sliderValue1}
-                      onChange={handleSliderChange1}
-                      unit=""
-                    />
-                    <div className="d-flex justify-content-between mt-1">
-                      <span>
-                        {companyOperates.min} {companyOperates.unit_for_min}{' '}
-                      </span>
-                      <span>
-                        {companyOperates.max} {companyOperates.unit_for_max}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <div className={`${styles.company_info} col-md-6`}>
-                  <label htmlFor="floatingInput" className="form-label">
-                    Number of employees in your company:
-                  </label>
-                  <div>
-                    {noofEmpy.map((option: any) => (
-                      <label
-                        key={option.label}
-                        className={`${
-                          styles.act_selectionlabel
-                        } act-radiolabel ml-2 ${
-                          selectedOption1 === option.label
-                            ? 'act-selectionlabel-checked'
-                            : ''
-                        }`}
-                      >
-                        <input
-                          type="radio"
-                          name="onboardingOption"
-                          value={option.label}
-                          checked={selectedOption1 === option.label}
-                          onChange={() => {
-                            handleOptionClick1(option)
-                          }}
+                  <div className={`form-group col-md-6`}>
+                    <Field
+                      name="industry_group"
+                      render={({ field }: any) => (
+                        <CustomDropdown
+                          {...field}
+                          placeholder="Industry"
+                          className={`${styles.dropdownstyle}`}
+                          values={industry}
+                          onChange={(selected: any) => setIndustry(selected)}
+                          options={industryOptions}
+                          labelShow
                         />
-                        {option.label}
-                      </label>
-                    ))}
-                  </div>
-                  <div className="orm-floating form-group act-bgtransparent mt-5 me-xl-5 pe-xl-5">
-                    <RangeSlider
-                      min={parseInt(selectedRange1.min)}
-                      max={parseInt(selectedRange1.max)}
-                      value={sliderValue2}
-                      onChange={handleSliderChange2}
-                      unit=""
+                      )}
                     />
-                    <div className="d-flex justify-content-between mt-1">
-                      <span>{selectedRange1?.min}</span>
-                      <span>{selectedRange1?.max}</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className={`${styles.company_info} col-md-6`}>
-                  <label htmlFor="floatingInput" className="form-label">
-                    What is the Revenue Growth (CAGR) of your company for the
-                    past 3 years?
-                  </label>
-
-                  <div className="orm-floating form-group act-bgtransparent my-3 me-xl-5 pe-xl-5 col-md-10">
-                    <RangeSlider
-                      min={parseInt(selectedRange2.min)}
-                      max={
-                        selectedRange2.max === '1'
-                          ? 1000
-                          : parseInt(selectedRange2.max)
-                      }
-                      value={sliderValue4}
-                      onChange={handleSliderChange4}
-                      unit={selectedRange2.unit_for_min}
+                    <ErrorMessage
+                      className="error"
+                      name="industry_group"
+                      component="div"
                     />
-                    <div className="d-flex justify-content-between mt-1">
-                      <span>
-                        {selectedRange2.min} {selectedRange2.reportingCount}{' '}
-                      </span>
-                      <span>
-                        {selectedRange2.max} {selectedRange2.reportingCount}
-                      </span>
-                    </div>
                   </div>
-                </div>
-                <div className={`${styles.company_info} col-md-6`}>
-                  <label htmlFor="floatingInput" className="form-label">
-                    Number of employees reporting to the CEO (C-Suite):
-                  </label>
 
-                  <div className="orm-floating form-group act-bgtransparent my-3 me-xl-5 pe-xl-5 col-md-10">
-                    <RangeSlider
-                      min={parseInt(reportingCount.min)}
-                      max={
-                        noofEmpy.max === '1'
-                          ? 1000
-                          : parseInt(reportingCount.max)
-                      }
-                      value={sliderValue3}
-                      onChange={handleSliderChange3}
-                      unit=""
+                  <div className="form-floating form-group col-md-6">
+                    <Field
+                      type="text"
+                      className="form-control act-border-gray fs-20"
+                      name="website_url"
+                      id="website_url"
+                      autocomplete="off"
+                      placeholder=" "
                     />
-                    <div className="d-flex justify-content-between mt-1">
-                      <span>
-                        {reportingCount.min} {reportingCount.reportingCount}{' '}
-                      </span>
-                      <span>
-                        {reportingCount.max} {reportingCount.reportingCount}
-                      </span>
-                    </div>
+                    <label htmlFor="floatingInput" className="form-label fs-20">
+                      Website URL
+                    </label>
+                    <ErrorMessage
+                      className="error"
+                      name="website_url"
+                      component="div"
+                    />
                   </div>
-                </div>
-                <div className={`${styles.company_info} col-md-6`}>
-                  <label htmlFor="floatingInput" className="form-label">
-                    The CEO leading your company is:
-                  </label>
 
-                  <div className="form-floating form-group act-bgtransparent my-3 me-xl-5 pe-xl-5 col-md-10">
-                    <div className="form-floating form-group">
-                      <Field
-                        type="text"
-                        className="form-control act-border-gray fs-20"
-                        name="ceoname"
-                        id="ceoname"
-                        value={ceoname}
-                        placeholder="CEO’s Name"
-                        onChange={handleChangename}
-                      />
-                      <label
-                        htmlFor="floatingInput"
-                        className="form-label fs-20"
-                      >
-                        CEO’s Name
-                      </label>
-                      <ErrorMessage
-                        className="error"
-                        name="ceoname"
-                        component="div"
-                      />
-                    </div>
-                  </div>
-                </div>
-                <div className="company_info col-md-12">
                   <div className="form-floating form-group col-md-12">
-                    <textarea
-                      rows={4}
-                      className={`w-100 p-3 ${styles.textarea}`}
-                      placeholder="A brief overview of your company’s business"
-                      style={{ borderRadius: '12px' }}
-                      value={text}
-                      maxLength={100}
-                      onChange={handleChangeText}
-                    ></textarea>
+                    <Field
+                      component="textarea"
+                      className={`${styles.textarea} fs-20 p-2`}
+                      name="about_redback_networks"
+                      id="about_redback_networks"
+                      multiline
+                      row={5}
+                      placeholder=" "
+                    />
+                    <label
+                      htmlFor="floatingInput"
+                      className="form-label fs-20"
+                      style={{ fontSize: '0.9rem' }}
+                    >
+                      About your company
+                    </label>
+                    <ErrorMessage
+                      className="error"
+                      name="about_redback_networks"
+                      component="div"
+                    />
+                  </div>
+
+                  <div className={`${styles.company_info} col-md-6`}>
+                    <label htmlFor="floatingInput" className="form-label">
+                      Your company annual revenue is:
+                    </label>
                     <div>
-                      {charCount >= 0
-                        ? `${charCount} characters remaining`
-                        : 'Maximum characters reached'}
+                      {revenue.map((option: any) => (
+                        <label
+                          key={option.label}
+                          className={`${
+                            styles.act_selectionlabel
+                          } act-radiolabel ${
+                            selectedOption === option.label
+                              ? 'act-selectionlabel-checked'
+                              : ''
+                          }`}
+                        >
+                          <input
+                            type="radio"
+                            name="onboardingOption"
+                            value={option.label}
+                            checked={selectedOption === option.label}
+                            onChange={() => {
+                              handleOptionClick(option)
+                            }}
+                          />
+                          {option.label}
+                        </label>
+                      ))}
+                    </div>
+                    <div className="form-floating form-group act-bgtransparent mt-5 mb-3 px-2 me-xl-5 pe-xl-5 col-md-10">
+                      <RangeSlider
+                        min={parseInt(selectedRange.min)}
+                        max={
+                          selectedRange.max === '1'
+                            ? 1000
+                            : parseInt(selectedRange.max)
+                        }
+                        value={sliderValue}
+                        onChange={handleSliderChange}
+                        unit={selectedRange.unit_for_min}
+                        format={'dollars'}
+                        dollarIcon={'$'}
+                        step={convertDollars(selectedRange.steps, 'Mn')}
+                      />
+                      <div className="d-flex justify-content-between mt-1">
+                        <span>
+                          {parseInt(numberTodollars(selectedRange.min))}{' '}
+                          {selectedRange.unit_for_min}{' '}
+                        </span>
+                        <span>
+                          {parseInt(numberTodollars(selectedRange.max))}{' '}
+                          {selectedRange.unit_for_max}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className={`${styles.company_info} col-md-6`}>
+                    <label htmlFor="floatingInput" className="form-label">
+                      Your company operates in:
+                    </label>
+
+                    <div className="orm-floating form-group act-bgtransparent my-3 me-xl-5 pe-xl-5 col-md-10">
+                      <RangeSlider
+                        min={parseInt(companyOperates.min)}
+                        max={
+                          companyOperates.max === '1'
+                            ? 1000
+                            : parseInt(companyOperates.max)
+                        }
+                        value={sliderValue1}
+                        onChange={handleSliderChange1}
+                        unit=""
+                      />
+                      <div className="d-flex justify-content-between mt-1">
+                        <span>
+                          {companyOperates.min} {companyOperates.unit_for_min}{' '}
+                        </span>
+                        <span>
+                          {companyOperates.max} {companyOperates.unit_for_max}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className={`${styles.company_info} col-md-6`}>
+                    <label htmlFor="floatingInput" className="form-label">
+                      Number of employees in your company:
+                    </label>
+                    <div>
+                      {noofEmpy.map((option: any) => (
+                        <label
+                          key={option.label}
+                          className={`${
+                            styles.act_selectionlabel
+                          } act-radiolabel ml-2 ${
+                            selectedOption1 === option.label
+                              ? 'act-selectionlabel-checked'
+                              : ''
+                          }`}
+                        >
+                          <input
+                            type="radio"
+                            name="onboardingOption"
+                            value={option.label}
+                            checked={selectedOption1 === option.label}
+                            onChange={() => {
+                              handleOptionClick1(option)
+                            }}
+                          />
+                          {option.label}
+                        </label>
+                      ))}
+                    </div>
+                    <div className="orm-floating form-group act-bgtransparent mt-5 me-xl-5 pe-xl-5">
+                      <RangeSlider
+                        min={parseInt(selectedRange1.min)}
+                        max={parseInt(selectedRange1.max)}
+                        value={sliderValue2}
+                        onChange={handleSliderChange2}
+                        unit=""
+                      />
+                      <div className="d-flex justify-content-between mt-1">
+                        <span>{selectedRange1?.min}</span>
+                        <span>{selectedRange1?.max}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className={`${styles.company_info} col-md-6`}>
+                    <label htmlFor="floatingInput" className="form-label">
+                      What is the Revenue Growth (CAGR) of your company for the
+                      past 3 years?
+                    </label>
+
+                    <div className="orm-floating form-group act-bgtransparent my-3 me-xl-5 pe-xl-5 col-md-10">
+                      <RangeSlider
+                        min={parseInt(selectedRange2.min)}
+                        max={
+                          selectedRange2.max === '1'
+                            ? 1000
+                            : parseInt(selectedRange2.max)
+                        }
+                        value={sliderValue4}
+                        onChange={handleSliderChange4}
+                        unit={selectedRange2.unit_for_min}
+                      />
+                      <div className="d-flex justify-content-between mt-1">
+                        <span>
+                          {selectedRange2.min} {selectedRange2.reportingCount}{' '}
+                        </span>
+                        <span>
+                          {selectedRange2.max} {selectedRange2.reportingCount}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className={`${styles.company_info} col-md-6`}>
+                    <label htmlFor="floatingInput" className="form-label">
+                      Number of employees reporting to the CEO (C-Suite):
+                    </label>
+
+                    <div className="orm-floating form-group act-bgtransparent my-3 me-xl-5 pe-xl-5 col-md-10">
+                      <RangeSlider
+                        min={parseInt(reportingCount.min)}
+                        max={
+                          noofEmpy.max === '1'
+                            ? 1000
+                            : parseInt(reportingCount.max)
+                        }
+                        value={sliderValue3}
+                        onChange={handleSliderChange3}
+                        unit=""
+                      />
+                      <div className="d-flex justify-content-between mt-1">
+                        <span>
+                          {reportingCount.min} {reportingCount.reportingCount}{' '}
+                        </span>
+                        <span>
+                          {reportingCount.max} {reportingCount.reportingCount}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className={`${styles.company_info} col-md-6`}>
+                    <label htmlFor="floatingInput" className="form-label">
+                      The CEO leading your company is:
+                    </label>
+
+                    <div className="form-floating form-group act-bgtransparent my-3 me-xl-5 pe-xl-5 col-md-10">
+                      <div className="form-floating form-group">
+                        <Field
+                          type="text"
+                          className="form-control act-border-gray fs-20"
+                          name="ceoname"
+                          id="ceoname"
+                          value={ceoname}
+                          placeholder="CEO’s Name"
+                          onChange={handleChangename}
+                        />
+                        <label
+                          htmlFor="floatingInput"
+                          className="form-label fs-20"
+                        >
+                          CEO’s Name
+                        </label>
+                        <ErrorMessage
+                          className="error"
+                          name="ceoname"
+                          component="div"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  <div className="company_info col-md-12">
+                    <div className="form-floating form-group col-md-12">
+                      <textarea
+                        rows={4}
+                        className={`w-100 p-3 ${styles.textarea}`}
+                        placeholder="A brief overview of your company’s business"
+                        style={{ borderRadius: '12px' }}
+                        value={text}
+                        maxLength={100}
+                        onChange={handleChangeText}
+                      ></textarea>
+                      <div>
+                        {charCount >= 0
+                          ? `${charCount} characters remaining`
+                          : 'Maximum characters reached'}
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            </Card.Body>
-          </Card>
-          <ImageDropZone
-            image={image}
-            setImage={setImage}
-            title="Upload Company Logo"
-          />
+              </Card.Body>
+            </Card>
+            <ImageDropZone
+              image={image}
+              setImage={setImage}
+              title="Upload Company Logo"
+            />
 
-          <div className="my-3">
-            <button type="submit" className="act-btn act-btn-primary">
-              Save Changes
-            </button>
-          </div>
-        </Form>
+            <div className="my-3">
+              <button type="submit" className="act-btn act-btn-primary">
+                Save Changes
+              </button>
+            </div>
+          </Form>
+        )}
       </Formik>
     </div>
   )
