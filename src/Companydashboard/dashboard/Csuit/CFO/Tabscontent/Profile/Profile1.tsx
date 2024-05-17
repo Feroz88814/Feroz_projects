@@ -1,14 +1,17 @@
 import React from 'react'
 import ProfileHead from '../../Profilehead'
-// import styles from '../../Tabsdasboard/tabsdashboard.module.scss';
+import styles from '../../Tabsdasboard/tabsdashboard.module.scss'
 import TotalExprience from '../../Tabsdasboard/Totalexp'
 
 const Profile1 = ({ filteredUserData, setLoading }: any) => {
+  const isWithdrawn = filteredUserData[0]?.shortlisted_status === 'Withdrawn'
   return (
     <div>
       {filteredUserData && filteredUserData.length > 0 && (
         <>
-          <div>
+          <div
+            className={`${isWithdrawn ? styles['act-profile-withdrawn'] : ''}`}
+          >
             {filteredUserData && filteredUserData.length > 0 && (
               <ProfileHead
                 imageMain={
@@ -22,7 +25,11 @@ const Profile1 = ({ filteredUserData, setLoading }: any) => {
               />
             )}
           </div>
-          <div className="m-lg-4 mt-2">
+          <div
+            className={`m-lg-4 mt-2 ${
+              isWithdrawn ? styles['act-profile-withdrawn'] : ''
+            }`}
+          >
             {filteredUserData && filteredUserData.length > 0 && (
               <TotalExprience companiesData12={filteredUserData} />
             )}

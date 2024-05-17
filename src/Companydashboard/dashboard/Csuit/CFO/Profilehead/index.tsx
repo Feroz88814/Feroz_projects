@@ -38,6 +38,7 @@ const ProfileHead = ({
   setLoading,
 }: any) => {
   const router = useRouter()
+
   const handleMoveToInterview = async () => {
     const data = {
       shortlisted_id: profileData1[0].shortlisted_id,
@@ -122,6 +123,8 @@ const ProfileHead = ({
       `/companieslite/completesearch`,
     )
   }
+  const isWidthdrwan =
+    profileData1 && profileData1?.[0]?.shortlisted_status === 'Withdrawn'
 
   return (
     <div className={`${styles.act_profile_head} act-cardrec gap-4 `}>
@@ -162,7 +165,8 @@ const ProfileHead = ({
           >
             {showButtons &&
               tabkey !== 'Selected' &&
-              tabkey !== 'Offer Declined' && (
+              tabkey !== 'Offer Declined' &&
+              !isWidthdrwan && (
                 <button
                   type="submit"
                   onClick={handleDropToInterview}
@@ -174,7 +178,8 @@ const ProfileHead = ({
               )}
             {profileData1 &&
               profileData1[0].offer_status === null &&
-              tabkey === 'Shortlisted' && (
+              tabkey === 'Shortlisted' &&
+              !isWidthdrwan && (
                 <button
                   type="submit"
                   className="act-btn act-btn-primary py-2 my-2 fs-16 d-flex gap-2 align-items-center"
@@ -183,7 +188,7 @@ const ProfileHead = ({
                   Move to Interview
                 </button>
               )}
-            {tabkey === 'Interview' && (
+            {tabkey === 'Interview' && !isWidthdrwan && (
               <button
                 type="submit"
                 className="act-btn act-btn-primary py-2 my-2 d-flex gap-2 align-items-center"
@@ -214,7 +219,8 @@ const ProfileHead = ({
             {tabkey !== 'Shortlisted' &&
               tabkey !== 'Offer Declined' &&
               tabkey !== 'Interview' &&
-              tabkey !== 'Selected' && (
+              tabkey !== 'Selected' &&
+              !isWidthdrwan && (
                 <button
                   onClick={handleKeepToShortlist}
                   className={`act-btn act-border-pri-info py-2 d-flex gap-2 ${styles['act-btntab-item']}`}
@@ -223,6 +229,9 @@ const ProfileHead = ({
                   Keep
                 </button>
               )}
+            {isWidthdrwan && (
+              <span className={`${styles['act-withdrawn']}`}>Withdrawn</span>
+            )}
           </div>
         </div>
         <div className="d-flex flex-wrap">

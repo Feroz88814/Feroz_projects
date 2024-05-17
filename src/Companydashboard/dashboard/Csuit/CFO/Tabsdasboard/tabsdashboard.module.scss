@@ -23,7 +23,7 @@
   display: flex;
   gap: 15px;
 
-  >div {
+  > div {
     min-width: fit-content;
   }
 }
@@ -78,4 +78,7 @@
 .act-profile-grid {
   padding-block: 1.5rem;
   padding-inline: var(--space-inline) !important;
+}
+.act-profile-withdrawn div {
+  opacity: 0.9;
 }

@@ -18,7 +18,7 @@
     font-size: rem(32px);
     line-height: 140%;
     color: var(--primary-blue-700);
-    img{
+    img {
       border-radius: 8px;
     }
   }
@@ -43,7 +43,7 @@
   );
   @include respond(mobile) {
     flex-direction: column;
-    gap: 20px;;
+    gap: 20px;
   }
 }
 .act_heading_btns {
@@ -62,4 +62,16 @@
 }
 .__offer_text {
   color: rgba(15, 112, 15, 1);
+}
+
+.act-withdrawn {
+  background-color: rgba($color: #ff5b5a, $alpha: 0.3);
+  color: #9e0100;
+  border: 1px solid var(--btn-border);
+  cursor: default !important;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 10px;
 }
