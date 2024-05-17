@@ -5,6 +5,7 @@ import * as Yup from 'yup'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
 import axios from 'axios'
 import { CustomDropdown } from '../customDropdown'
+import { showToast } from '../Common/Methods'
 function ContactUs({ heading, faqheading }: any) {
   const initialValues = {
     labelText: '',
@@ -35,20 +36,26 @@ function ContactUs({ heading, faqheading }: any) {
     selectedOption: Yup.string().required('Select an option'),
   })
 
-const [selected, setSelected] = React.useState()
+  const [selected, setSelected] = React.useState([])
 
-  const onSubmit = (values: any) => {
-    console.log(values)
+  const onSubmit = (values: any, { resetForm }: any) => {
     const formData = new FormData()
     formData.append('email-id', values.email)
     formData.append('full-name', values.labelText)
     formData.append('message', values.message)
     formData.append('lookingfor', values.selectedOption)
     formData.append('company', values.company)
-    axios.post(
-      'https://terra-cms.irepo.in/actualized-cms/wp-json/contact-form-7/v1/contact-forms/6/feedback',
-      formData,
-    )
+    axios
+      .post(
+        'https://terra-cms.irepo.in/actualized-cms/wp-json/contact-form-7/v1/contact-forms/6/feedback',
+        formData,
+      )
+      .then((res) => showToast(res.data.message, 'success'))
+      .catch((err) => showToast(err.message))
+      .finally(() => {
+        resetForm()
+        setSelected([])
+      })
   }
 
   const options = [
@@ -136,7 +143,7 @@ const [selected, setSelected] = React.useState()
                           'selectedOption',
                           selected[0]?.value || '',
                         )
-                        setSelected(selected[0]?.value)
+                        setSelected(selected)
                       }}
                     />
                   )}
@@ -166,7 +173,10 @@ const [selected, setSelected] = React.useState()
                 />
               </div>
               <div className="col-md-12 mt-2 mt-md-3">
-                <button type="submit" className="act-btn act-btn-primary w-auto">
+                <button
+                  type="submit"
+                  className="act-btn act-btn-primary w-auto"
+                >
                   Submit
                 </button>
               </div>

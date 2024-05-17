@@ -264,54 +264,54 @@ const Executive = () => {
               />
             </div>
           )} */}
-       
-        {currentStep === 4 && (
-          <TableContent1
-            userData={filterData.length > 0 ? filterData : userData.data}
-            setReload={setReload}
-          />
-        )}
-        {currentStep !== 4 && (
-          <div className="row pt-4 px-4">
-            <Col xs={12} md={5} className={styles.mobile_dropdown}>
-              <div className={`${styles['squareBox']} border h-100`}>
-                <ProgressBar
-                  currentStep={currentStep}
-                  stepLabels={stepLabels}
-                  textAlign={true}
-                />
-              </div>
-            </Col>
-          </div>)}
-        {currentStep !== 4 && (
-          <div className="row pb-4 px-4 flex-column-reverse flex-md-row">
-            <Col xs={12} md={5} className={styles.mobile_dropdown}>
-              <div className={`${styles['squareBox']} border h-100`}>
 
-                {currentStep === 1 && (
-                  <PageContent
-                    data={data[0]}
-                    selected={formData[currentStep]}
-                    handleChange={handleFormData}
+          {currentStep === 4 && (
+            <TableContent1
+              userData={filterData.length > 0 ? filterData : userData.data}
+              setReload={setReload}
+            />
+          )}
+          {currentStep !== 4 && (
+            <div className="row pt-4 px-4">
+              <Col xs={12} md={5} className={styles.mobile_dropdown}>
+                <div className={`${styles['squareBox']} border h-100`}>
+                  <ProgressBar
+                    currentStep={currentStep}
+                    stepLabels={stepLabels}
+                    textAlign={true}
                   />
-                )}
-                {currentStep === 2 && (
-                  <PageContent2
-                    data2={data[1]}
-                    selected={formData[currentStep]}
-                    handleChange={handleFormData}
-                  />
-                )}
-                {currentStep === 3 && (
-                  <PageContent3
-                    data2={data[5]}
-                    selected={formData[currentStep]}
-                    handleChange={handleFormData}
-                    formSelect={formData}
-                    data={formData}
-                  />
-                )}
-</div>
+                </div>
+              </Col>
+            </div>
+          )}
+          {currentStep !== 4 && (
+            <div className="row pb-4 px-4 flex-column-reverse flex-md-row">
+              <Col xs={12} md={5} className={styles.mobile_dropdown}>
+                <div className={`${styles['squareBox']} border h-100`}>
+                  {currentStep === 1 && (
+                    <PageContent
+                      data={data[0]}
+                      selected={formData[currentStep]}
+                      handleChange={handleFormData}
+                    />
+                  )}
+                  {currentStep === 2 && (
+                    <PageContent2
+                      data2={data[1]}
+                      selected={formData[currentStep]}
+                      handleChange={handleFormData}
+                    />
+                  )}
+                  {currentStep === 3 && (
+                    <PageContent3
+                      data2={data[5]}
+                      selected={formData[currentStep]}
+                      handleChange={handleFormData}
+                      formSelect={formData}
+                      data={formData}
+                    />
+                  )}
+                </div>
                 <div className={`${styles.act_stepsBtn} gap-3`}>
                   {currentStep !== 1 && (
                     <button
@@ -322,7 +322,9 @@ const Executive = () => {
                     </button>
                   )}
 
-                  <div className={`${styles.act_stepsBtn} ${styles.btn_grp} gap-3`}>
+                  <div
+                    className={`${styles.act_stepsBtn} ${styles.btn_grp} gap-3`}
+                  >
                     {currentStep !== 1 && (
                       <button
                         className={`act-btn act-border-pri-info d-flex gap-2 w-100 d-flex justify-content-center`}
@@ -336,7 +338,9 @@ const Executive = () => {
                       type="submit"
                       disabled={
                         currentStep === 1
-                          ? formData[currentStep] === ''
+                          ? Array.isArray(formData[currentStep])
+                            ? formData[currentStep].length === 0
+                            : formData[currentStep] === ''
                           : currentStep === 2
                             ? formData[currentStep] === '' ||
                               Object.values(formData[currentStep]).length !==
@@ -355,7 +359,11 @@ const Executive = () => {
                       }
                       className={`w-100 ${styles.act_stepNext} ${
                         currentStep === 1
-                          ? formData[currentStep] === ''
+                          ? (
+                              Array.isArray(formData[currentStep])
+                                ? formData[currentStep].length === 0
+                                : formData[currentStep] === ''
+                            )
                             ? `${styles['act-disabled-btn']}`
                             : `${styles['act-primary-btn']} act-btn-primary`
                           : currentStep === 2

@@ -102,7 +102,7 @@ const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
                     <Image src={page.icon} alt="icon" />
                   </ToolTip>
                 )}
-                {(isExpanded || !isDesktop) && <span>{page.name}</span>}
+                {(isExpanded || !isDesktop) && <span style={{whiteSpace:'pre'}}>{page.name}</span>}
               </div>
             </li>
           ))}

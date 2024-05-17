@@ -73,7 +73,6 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
   const [min, setMin] = useState(userData?.min_compensation / 1000000 || 0)
   const [max, setMax] = useState(userData?.max_compensation / 1000000 || 0)
 
-
   const selectedRange = slider[0]
   const handleSliderChange = (value: any) => {
     setSliderValue(value)
@@ -98,9 +97,12 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
       .catch((err) => showToast(err.message))
       .finally(() => setLoading(false))
   }
+
+  const [isSliderOpen, setIsSliderOpen] = useState(false)
+
   return (
     <div className={`${styles.btn_btm_align} px-4`}>
-      <Accordion flush className={`${styles.custom_accoirdion} `}>
+      <Accordion flush className={styles.custom_accoirdion}>
         <Accordion.Item eventKey="0">
           <Accordion.Header className="">
             <p className="fs-18 fw-semibold">
@@ -134,7 +136,11 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
               ))}
           </Accordion.Body>
         </Accordion.Item>
-        <Accordion.Item eventKey="1" className="border-bottom">
+        <Accordion.Item
+          eventKey="1"
+          className="border-bottom"
+          onClick={() => setTimeout(() => setIsSliderOpen(!isSliderOpen), 50)}
+        >
           <Accordion.Header className="">
             <p className="fs-18 fw-semibold">Work Experience Information</p>
           </Accordion.Header>
@@ -143,14 +149,16 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
               Minimum years of work experience at a{' '}
               {userData?.candidate_role.match(/\((.*?)\)/)?.[1]} level
             </span>
-            <div className="orm-floating form-group act-bgtransparent my-5 me-xl-8 pe-xl-8">
-              <RangeSlider
-                min={parseInt(selectedRange.min)}
-                max={parseInt(selectedRange.max)}
-                value={sliderValue}
-                onChange={handleSliderChange}
-                unit={selectedRange.unit_for_min}
-              />
+            <div className="my-5 me-xl-8 pe-xl-8">
+              {isSliderOpen && (
+                <RangeSlider
+                  min={parseInt(selectedRange.min)}
+                  max={parseInt(selectedRange.max)}
+                  value={sliderValue}
+                  onChange={handleSliderChange}
+                  unit={sliderValue > 1 ? 'years' : 'year'}
+                />
+              )}
               <div className="d-flex justify-content-between mt-1">
                 <span>
                   {selectedRange.min} {selectedRange.unit_for_min}{' '}
@@ -193,7 +201,7 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
           </Accordion.Body>
         </Accordion.Item>
       </Accordion>
-      <div className="d-flex justify-content-end p-4 gap-4">
+      <div className="d-flex justify-content-end p-md-4 gap-4">
         <button
           onClick={handleClose}
           className="act-btn act-border-pri-info px-5"

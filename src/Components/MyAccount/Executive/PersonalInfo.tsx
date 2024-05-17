@@ -36,7 +36,6 @@ const PersonalInfo = ({ data }: any) => {
     teamsize: curCompany?.team_size,
     dirteamsize: curCompany?.direct_team_size,
   }
-  console.log(initialValues, 'initialValues')
 
   const validationSchema = Yup.object({
     firstname: Yup.string().required('Enter your first name'),
@@ -78,11 +77,14 @@ const PersonalInfo = ({ data }: any) => {
       .then((res) => {
         showToast(res.data.message, 'success')
         updateUserdetails()
+        setTimeout(() => {
+          window.location.reload()
+        }, 800)
       })
       .catch((err) => showToast(err.message))
       .finally(() => setLoading(false))
   }
-
+ 
   const [image, setImage] = useState<any>(null)
 
   // const [date, setDate] = useState<any>(null)

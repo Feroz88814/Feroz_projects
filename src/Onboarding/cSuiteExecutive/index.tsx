@@ -79,15 +79,14 @@ const CsuiteExecutive = (props: VideoTypeProps) => {
   const [loading, setLoading] = useState(false)
 
   const handleNextStep = () => {
-    setLoading(true)
     if (question.answer && typeof question.answer !== 'object') {
       const reqBody = {
         user_id: tempUserId,
         ...question,
       }
+      setLoading(true)
       saveData(reqBody)
         .then((res: any) => {
-          setLoading(false)
           if (
             res?.data?.data?.key_attribute ===
               'industry-group-of-my-company-2' ||
@@ -127,10 +126,8 @@ const CsuiteExecutive = (props: VideoTypeProps) => {
             }
           }
         })
-        .catch((error) => {
-          setLoading(false)
-          showToast(error.message)
-        })
+        .catch((error) => showToast(error.message))
+        .finally(() => setLoading(false))
     } else {
       setshowError('This field is required')
     }

@@ -57,6 +57,8 @@ const Companies = ({ data, error }: any) => {
         buttonText2={!userLoggedIn && data.dashboard.cta.acquire.text}
         videoUrl="video/companies.mp4"
         contentData={contentData}
+        buttonURL={data.dashboard.cta.company.url}
+        buttonURL2={data.dashboard.cta.acquire.url}
       />
       {/* <GalleryComponent /> */}
 

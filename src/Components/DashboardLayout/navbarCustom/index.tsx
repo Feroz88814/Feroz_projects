@@ -49,13 +49,8 @@ const NavbarCustom: React.FC<NavbarCustomProps> = ({
             />
           </Link>
         </div>
-        <div className="position-relative"
-          onMouseEnter={() => setIsOpen(true)}
-          onMouseLeave={() => setIsOpen(false)}
-        >
-          <div
-            className={`${styles['act-navbarcustom__right']}`}
-          >
+        <div className="position-relative">
+          <div className={`${styles['act-navbarcustom__right']}`}>
             {crole === 'dashboard' && (
               <Link
                 className={`${styles['act-navlink']} act-link act-link--info fs-16`}
@@ -64,41 +59,47 @@ const NavbarCustom: React.FC<NavbarCustomProps> = ({
                 Update Job Preferences
               </Link>
             )}
-            <div className={styles.authorInfo}>
-              <Image
-                className={`${styles['act-author-profile']}`}
-                height={40}
-                width={40}
-                src={profileimg || AuthorFig2}
-                alt=""
-                priority
-              />
-              {isDesktop && (
-                <div className={`${styles['act-auther-cnt']}`}>
-                  <h6 className="fs-16 mb-0">{authorName}</h6>
-                  {companyName && (
-                    <p
-                      className={`fs-14 txt-blue-50 ${styles.authorDesignation}`}
-                    >
-                      {companyName}
-                    </p>
-                  )}
+            <div
+              className={`${styles.authorInfo} pb-2`}
+              onMouseEnter={() => setIsOpen(true)}
+              onMouseLeave={() => setIsOpen(false)}
+            >
+              <div className={styles.authorInfo}>
+                <Image
+                  className={styles['act-author-profile']}
+                  height={40}
+                  width={40}
+                  src={profileimg || AuthorFig2}
+                  alt=""
+                  priority
+                />
+                {isDesktop && (
+                  <div className={styles['act-auther-cnt']}>
+                    <h6 className="fs-16 mb-0">{authorName}</h6>
+                    {companyName && (
+                      <p
+                        className={`fs-14 txt-blue-50 ${styles.authorDesignation}`}
+                      >
+                        {companyName}
+                      </p>
+                    )}
 
-                  <span
-                    className={`fs-12 txt-blue-50 ${styles.authorDesignation}`}
-                  >
-                    {authorDesignation}
-                  </span>
-                </div>
-              )}
+                    <span
+                      className={`fs-12 txt-blue-50 ${styles.authorDesignation}`}
+                    >
+                      {authorDesignation}
+                    </span>
+                  </div>
+                )}
+              </div>
+              <div className="position-relative">
+                {isOpen && (
+                  <ul>
+                    <li onClick={handleLogout}>Logout</li>
+                  </ul>
+                )}
+              </div>
             </div>
-          </div>
-          <div className="position-relative">
-            {isOpen && (
-              <ul>
-                <li onClick={handleLogout}>Logout</li>
-              </ul>
-            )}
           </div>
         </div>
       </div>

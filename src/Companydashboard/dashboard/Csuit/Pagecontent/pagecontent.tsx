@@ -22,6 +22,7 @@ const PageContent = (props: any) => {
         <CustomDropdown
           values={industry}
           onChange={(selected: any) => {
+            console.log('raju', selected)
             setIndustry(selected)
             handleChange(selected)
           }}
