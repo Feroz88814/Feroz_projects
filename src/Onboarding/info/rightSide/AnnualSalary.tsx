@@ -104,7 +104,7 @@ const AnnualSalary = ({
       sec_data: Number(sliderValue),
     }
     handleChangeQut && handleChangeQut(qutParam)
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sliderValue])
 
   const [errorLabel, setErrorLabel] = useState(false)
@@ -120,30 +120,29 @@ const AnnualSalary = ({
       const cashBonus = calculatePercentages(test[0]?.answer, sliderValue)
       setAnnualCash(cashBonus)
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sliderValue])
 
   const handleAfterChange = (value: any) => {
     setSliderData(value)
     const user = getUserType('user')
     const userType = user?.match(/\((.*?)\)/)?.[1]
-
     const reqBodyForExecSalaryComp = {
       industry: industryName,
       revenue: revenue,
-      designation: userType != 'CEO' ? getTitle?.[1] || userType : userType,
+      designation: user != 'CEO' ? getTitle?.[1] || userType : user,
       salary: value,
     }
     const reqBodyForExecBonusComp = {
       industry: industryName,
       revenue: revenue,
-      designation: userType != 'CEO' ? getTitle?.[1] || userType : userType,
+      designation: user != 'CEO' ? getTitle?.[1] || userType : user,
       CashBonusVal: parseInt(annualCash) || 0, // need to relook
     }
     const reqBodyForAnnualStockComp = {
       industry: industryName,
       revenue: revenue,
-      designation: userType != 'CEO' ? getTitle?.[1] || userType : userType,
+      designation: user != 'CEO' ? getTitle?.[1] || userType : user,
       AnnualStockGrandVal: value,
     }
 
