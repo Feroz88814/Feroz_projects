@@ -255,7 +255,7 @@ const Executive = () => {
               setReload={setReload}
             />
           )}
-          {currentStep !== 4 && (
+          {/* {currentStep !== 4 && (
             <div className="row p-4">
               <ProgressBar
                 currentStep={currentStep}
@@ -263,7 +263,7 @@ const Executive = () => {
                 textAlign={true}
               />
             </div>
-          )}
+          )} */}
        
         {currentStep === 4 && (
           <TableContent1
