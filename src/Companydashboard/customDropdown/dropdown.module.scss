@@ -2,8 +2,6 @@
 
 .floating-label-select {
   position: relative;
-  margin-bottom: 20px;
-
   input {
     margin-top: 10px;
     margin-left: 20px;
@@ -16,6 +14,7 @@
       line-height: 26px;
       transform: scale(0.85) translateY(-1.2rem) translateX(0.15rem);
     }
+
     .react-dropdown-select {
       border-image: linear-gradient(90deg, #2968e4 0.17%, #d74afe 100.17%);
       border-image-slice: 1;
@@ -27,9 +26,11 @@
 
 .act-dropdownlg {
   max-width: 100%;
+
   @include respond(small) {
     width: 530px;
   }
+
   &__label {
     position: absolute;
     top: 20px;

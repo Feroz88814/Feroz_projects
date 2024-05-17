@@ -12,7 +12,7 @@ const MemberShip = ({ data }: any) => {
   return (
     <div>
       <Card className="mt-4 p-4 pb-3">
-        <h4>Membership Details</h4>
+        <h4 className={styles.head}>Membership Details</h4>
         <Card.Body className="ps-0">
           <div className="row">
             <div className="mb-4 col-lg-4 col-md-6 ">
@@ -29,7 +29,7 @@ const MemberShip = ({ data }: any) => {
         </Card.Body>
       </Card>
       <Card className="mt-4 p-4 pb-3">
-        <h4>Billing Details</h4>
+        <h4 className={styles.head}>Billing Details</h4>
         <Card.Body className="px-0">
           <div className="myaccount_form row gy-3">
             <div className="col-lg-6 col-xl-5 pe-0">

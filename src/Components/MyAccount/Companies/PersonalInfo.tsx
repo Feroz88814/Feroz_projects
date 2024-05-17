@@ -78,7 +78,7 @@ const PersonalInfo = ({ data, predata, setLoading }: any) => {
       >
         <Form>
           <Card className="mt-4 p-4">
-            <h3>Personal Information</h3>
+            <h3 className={styles.head}>Personal Information</h3>
             <Card.Body className="px-0">
               <div className="myaccount_form row">
                 <div className="form-floating form-group col-md-6">
@@ -165,7 +165,7 @@ const PersonalInfo = ({ data, predata, setLoading }: any) => {
             </Card.Body>
           </Card>
           <ImageDropZone image={image} setImage={setImage} />
-          <div className="my-3">
+          <div className="my-3 d-flex justify-content-center">
             <button
               style={{ fontSize: '18px' }}
               type="submit"

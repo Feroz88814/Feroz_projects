@@ -264,32 +264,62 @@ const Executive = () => {
               />
             </div>
           )}
-          {currentStep !== 4 && (
-            <div className="row p-4 flex-column-reverse flex-md-row">
-              <Col xs={12} md={5} className={styles.mobile_dropdown}>
-                <div className={`${styles['squareBox']} border h-100`}>
-                  {currentStep === 1 && (
-                    <PageContent
-                      data={data[0]}
-                      selected={formData[currentStep]}
-                      handleChange={handleFormData}
-                    />
-                  )}
-                  {currentStep === 2 && (
-                    <PageContent2
-                      data2={data[1]}
-                      selected={formData[currentStep]}
-                      handleChange={handleFormData}
-                    />
-                  )}
-                  {currentStep === 3 && (
-                    <PageContent3
-                      data2={data[5]}
-                      selected={formData[currentStep]}
-                      handleChange={handleFormData}
-                      formSelect={formData}
-                      data={formData}
-                    />
+       
+        {currentStep === 4 && (
+          <TableContent1
+            userData={filterData.length > 0 ? filterData : userData.data}
+            setReload={setReload}
+          />
+        )}
+        {currentStep !== 4 && (
+          <div className="row pt-4 px-4">
+            <Col xs={12} md={5} className={styles.mobile_dropdown}>
+              <div className={`${styles['squareBox']} border h-100`}>
+                <ProgressBar
+                  currentStep={currentStep}
+                  stepLabels={stepLabels}
+                  textAlign={true}
+                />
+              </div>
+            </Col>
+          </div>)}
+        {currentStep !== 4 && (
+          <div className="row pb-4 px-4 flex-column-reverse flex-md-row">
+            <Col xs={12} md={5} className={styles.mobile_dropdown}>
+              <div className={`${styles['squareBox']} border h-100`}>
+
+                {currentStep === 1 && (
+                  <PageContent
+                    data={data[0]}
+                    selected={formData[currentStep]}
+                    handleChange={handleFormData}
+                  />
+                )}
+                {currentStep === 2 && (
+                  <PageContent2
+                    data2={data[1]}
+                    selected={formData[currentStep]}
+                    handleChange={handleFormData}
+                  />
+                )}
+                {currentStep === 3 && (
+                  <PageContent3
+                    data2={data[5]}
+                    selected={formData[currentStep]}
+                    handleChange={handleFormData}
+                    formSelect={formData}
+                    data={formData}
+                  />
+                )}
+</div>
+                <div className={`${styles.act_stepsBtn} gap-3`}>
+                  {currentStep !== 1 && (
+                    <button
+                      className={`act-btn act-border-pri-info d-flex gap-2 `}
+                      onClick={handlePrevStep}
+                    >
+                      Back
+                    </button>
                   )}
 
                   <div className={`${styles.act_stepsBtn} ${styles.btn_grp} gap-3`}>

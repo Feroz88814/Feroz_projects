@@ -1,4 +1,4 @@
-const BackIcon = ({ strokeColor = "#717176" }) => (
+const BackIcon = ({ strokeColor = "#000000" }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width="24"

@@ -12,7 +12,7 @@ const MemberShip = ({ data }: any) => {
   return (
     <div>
       <Card className="mt-4 p-4 pb-3">
-        <h4>Membership Details</h4>
+        <h4 className={styles.head}>Membership Details</h4>
         <Card.Body className="ps-0">
           <div className={`row `}>
             <div className="form-floating form-group col ">

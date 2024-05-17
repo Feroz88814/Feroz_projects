@@ -189,7 +189,7 @@ const PersonalInfo = ({ data }: any) => {
         {({ setFieldValue }) => (
           <Form>
             <Card className="mt-4 p-4">
-              <h3 className="fs-24">Personal Information</h3>
+              <h3 className={styles.head}>Personal Information</h3>
               <Card.Body className="ps-0">
                 <div className="myaccount_form row">
                   <div className="form-floating form-group col-md-6">
@@ -693,8 +693,8 @@ const PersonalInfo = ({ data }: any) => {
               </Card.Body>
             </Card>
             <ImageDropZone image={image} setImage={setImage} />
-            <div className="col-12 m-4 ms-0">
-              <button type="submit" className="act-btn act-btn-primary">
+            <div className="col-12 m-4 ms-0 d-flex justify-content-center">
+              <button type="submit" className="act-btn act-btn-primary ">
                 Save Changes
               </button>
             </div>

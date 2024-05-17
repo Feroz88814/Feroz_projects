@@ -25,7 +25,7 @@ const CommunicationsPref = () => {
       .catch((err) => showToast(err.message))
   }
 
- 
+
   React.useEffect(() => {
     getUserdetails()
       .then((res) => setpreferStatus(res.data.data[0]))
@@ -35,7 +35,7 @@ const CommunicationsPref = () => {
   return (
     <div className="communicationPref">
       <Card className="mt-4 p-4 pb-3">
-        <h4>Account Security</h4>
+        <h4 className={styles.head}>Account Security</h4>
         <Card.Body className="px-0">
           <div className={`row align-items-center `}>
             <div className="col">
@@ -60,7 +60,7 @@ const CommunicationsPref = () => {
         </Card.Body>
       </Card>
       <Card className="mt-4 p-4 pb-3">
-        <h4>Updates and News</h4>
+        <h4 className={styles.head}>Updates and News</h4>
         <Card.Body className="px-0">
           <div className={`row align-items-center `}>
             <div className="col">
@@ -128,7 +128,7 @@ const CommunicationsPref = () => {
           </div>
         </Card.Body>
       </Card>
-      <div className="col-md-12 mt-4">
+      <div className="col-md-12 mt-4 d-flex justify-content-center">
         <button onClick={setPreference} className="act-btn act-btn-primary">
           Save Changes
         </button>

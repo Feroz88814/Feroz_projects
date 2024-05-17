@@ -632,13 +632,12 @@ const CompanyInfo = ({ companydata, data, postdata, setLoading }: any) => {
               title="Upload Company Logo"
             />
 
-            <div className="my-3">
-              <button type="submit" className="act-btn act-btn-primary">
-                Save Changes
-              </button>
-            </div>
-          </Form>
-        )}
+          <div className="my-3 d-flex justify-content-center">
+            <button type="submit" className="act-btn act-btn-primary">
+              Save Changes
+            </button>
+          </div>
+        </Form>)}
       </Formik>
     </div>
   )

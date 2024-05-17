@@ -109,7 +109,7 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
             </p>
           </Accordion.Header>
           <Accordion.Body>
-            <span>Prioritize up to 3 choices</span>
+            <span className={styles.priority}>Prioritize up to 3 choices</span>
             {options &&
               options.map((item: any, index: number) => (
                 <div

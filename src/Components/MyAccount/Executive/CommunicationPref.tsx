@@ -39,7 +39,7 @@ const CommunicationsPref = () => {
   return (
     <div className="communicationPref">
       <Card className="mt-4 p-4 pb-3">
-        <h4>Insight and Jobs</h4>
+        <h4 className={styles.head}>Insight and Jobs</h4>
         <Card.Body className="ps-0">
           <div className={`row ${styles.notifications_border}`}>
             <div className="col">
@@ -409,7 +409,7 @@ const CommunicationsPref = () => {
           </Card.Body>
         </Card> */}
 
-      <div className="col-md-12 mt-4">
+      <div className="col-md-12 mt-4 d-flex justify-content-center">
         <button onClick={setPreference} className="act-btn act-btn-primary">
           Save Changes
         </button>

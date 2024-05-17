@@ -66,7 +66,7 @@ const SecurityInfo = ({ data, predata }: any) => {
   return (
     <div>
       <Card className="mt-4 p-4 pb-3">
-        <h4>Security</h4>
+        <h4 className={styles.head}>Security</h4>
         <Card.Body className="px-0">
           <div className={`${styles.security_tab} row `}>
             <div className="form-floating form-group col-md-5 ">
