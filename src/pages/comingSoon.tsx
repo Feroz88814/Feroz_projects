@@ -7,7 +7,7 @@ const ComingSoon = () => {
   return (
     <div className="act-comingsoon-wrap">
       <h1 className="h1 act-textgradient--slide mb-0">Coming soon</h1>
-      <p className="fs-24">Good things takes time.</p>
+      <p className="fs-24">Good things take time.</p>
       <Link className="act-btn act-btn-primary mt-3" href="/">
         Go back
         <svg

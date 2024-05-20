@@ -61,7 +61,7 @@ const Footer: React.FC = () => {
   const executives: (string | { name: string; url: string })[] = [
     { name: 'Executives', url: '/executives' },
     { name: 'Companies', url: '/companies' },
-    { name: 'Boards', url: '/' },
+    { name: 'Boards', url: '/comingSoon' },
     { name: 'About us', url: '/about' },
     { name: 'Privacy Policy', url: '/terms-conditions' },
   ]
@@ -110,9 +110,9 @@ const Footer: React.FC = () => {
                       </Link>
                     <Link
                       className={styles.act_footerlink}
-                      href="mailto:team@actualized.io"
+                      href="mailto:support@actualized.ai"
                     >
-                      team@actualized.io
+                      support@actualized.ai
                     </Link>
                   </div>
 

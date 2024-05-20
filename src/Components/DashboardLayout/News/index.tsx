@@ -2,11 +2,11 @@ import React, { useState } from 'react'
 import { Row, Col, Container } from 'react-bootstrap'
 import styles from './News.module.scss'
 import ActualizedBlogs from './actualizedBlogs'
-import IntroPanel from './introPanel'
 import { news } from '../../../pages/api/cms-api'
 import { showToast, useWindowSize } from '../../../Components/Common/Methods'
 import { getExecNews } from '../../../pages/api/dashboard'
 import RecentNews from '../../../Companydashboard/News/recentNews'
+import IntroPanel from '../../../Companydashboard/News/introPanel'
 
 const News = () => {
   const [cardData, setCardData] = useState<any[]>([])

@@ -62,7 +62,7 @@ const ActualizedDashboard = (props: any) => {
           <p className="fs-20 text-white act-lettrspace1 txt">{subText}</p>
         </Row>
         <Tabs className="actualize_tabs txt">
-          <Tab eventKey="executive" title="Executive">
+          <Tab eventKey="executive" title="Executives">
             <Row className="gap-3 gap-md-4 align-items-md-center">
               <Col md={6}>
                 {/* <Image

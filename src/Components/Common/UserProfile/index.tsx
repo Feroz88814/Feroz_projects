@@ -7,7 +7,7 @@ import { showToast } from '../Methods'
 import { authLogout } from '../../../pages/api/auth'
 import { getUserType } from '../../../pages/api/onboarding'
 
-const UserProfile = () => {
+const UserProfile = ({ role }: any) => {
   const { userLoggedIn, setUserLoggedIn } = React.useContext(CommonContext)
   const [isOpen, setIsOpen] = useState(false)
   const router = useRouter()
@@ -28,6 +28,8 @@ const UserProfile = () => {
     userRole !== 'CEO' ? userRole?.match(/\((.*?)\)/)?.[1] : 'CEO'
   const [user, setUser] = useState<any>(null)
 
+  const myRole = user?.user_type === 'CLevelSuccessor' ? user.user_role : ''
+  // console.log('raj', user?.user_type)
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const token = localStorage.getItem('actu_token')
@@ -40,11 +42,11 @@ const UserProfile = () => {
       } else if (typeof userDetails !== 'undefined')
         setUser({
           ...JSON.parse(userDetails),
-          UserRole: userType, // Adding UserRole to the user object
+          UserRole: myRole || userType, // Adding UserRole to the user object
         })
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [router, userRole])
+  }, [router, userRole, myRole])
 
   return (
     <div className={styles.mContainer}>
@@ -62,7 +64,7 @@ const UserProfile = () => {
                   (user?.last_name ? ' ' + user?.last_name : '')
                 }
                 image={user?.user_profile}
-                role={user?.UserRole}
+                role={role || user?.UserRole}
               />
             </div>
             {isOpen && (

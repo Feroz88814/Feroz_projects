@@ -81,15 +81,14 @@ const CLevelSuccessor = (props: VideoTypeProps) => {
   const [loading, setLoading] = useState(false)
 
   const handleNextStep = () => {
-    setLoading(true)
     if (question.answer && typeof question.answer !== 'object') {
       const reqBody = {
         user_id: tempUserId,
         ...question,
       }
+      setLoading(true)
       saveData(reqBody)
         .then((res: any) => {
-          setLoading(false)
           if (
             res?.data?.data[0]?.key_attribute ===
               'industry-group-of-my-company-3' ||
@@ -127,10 +126,8 @@ const CLevelSuccessor = (props: VideoTypeProps) => {
             }
           }
         })
-        .catch((error) => {
-          setLoading(false)
-          showToast(error.message)
-        })
+        .catch((error) => showToast(error.message))
+        .finally(() => setLoading(false))
     } else {
       setshowError('This field is required')
     }
@@ -157,6 +154,8 @@ const CLevelSuccessor = (props: VideoTypeProps) => {
 
   const [manager, setManager] = useState<any>()
 
+  const [role, setRole] = useState<any>()
+
   return (
     <>
       {data.length > 0 ? (
@@ -171,7 +170,7 @@ const CLevelSuccessor = (props: VideoTypeProps) => {
                 <div className={styles.act_backBtn} onClick={handlePrevStep}>
                   <BackIcon />
                 </div>
-                <UserProfile />
+                <UserProfile role={role?.[0]?.value} />
               </div>
             )}
 
@@ -192,6 +191,7 @@ const CLevelSuccessor = (props: VideoTypeProps) => {
                 data={data[0]}
                 handleChangeQut={handleChangeQut}
                 alldata={alldata}
+                setRole={setRole}
               />
             </Step>
 

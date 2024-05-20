@@ -1,6 +1,7 @@
 // components/IntroPanel.tsx
 import React from 'react'
 import styles from './News.module.scss'
+import { CommonContext } from '../../Components/Common/GlobalContext'
 
 export function formatDate(inputDate: Date) {
   const months = [
@@ -48,6 +49,8 @@ export function formatDate(inputDate: Date) {
 export const formattedDate = formatDate(new Date())
 
 const IntroPanel = () => {
+  const { userDetails } = React.useContext(CommonContext)
+  
   return (
     <div className="act-panel act-panel--shadow mt-3">
       <span
@@ -56,7 +59,7 @@ const IntroPanel = () => {
         {formattedDate}
       </span>
       <h4 className={`${styles['act-panel-leadtxt']} fw-semibold mt-2 mb-0`}>
-        Good day, John!
+        Good day, {userDetails?.first_name} !
       </h4>
     </div>
   )
