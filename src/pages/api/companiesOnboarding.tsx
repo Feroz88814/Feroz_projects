@@ -1,6 +1,6 @@
 import axios from 'axios'
 import { base_url_app } from './base'
-import { getAuthTokenHeader } from './onboarding'
+import { createAccessLogs, getAuthTokenHeader } from './onboarding'
 import Cookies from 'js-cookie'
 import api from './companiesAuthactions'
 
@@ -18,12 +18,20 @@ export const getCompaniesTempToken = async () => {
   }
 }
 export const createCompany = async (params: any) => {
+  const { flow, ...newParams } = params
+  const key = Object.keys(newParams)[0]
   try {
     const response = await axios.post(
       base_url_app + '/company/create-company',
-      params,
+      newParams,
       getAuthTokenHeader(),
     )
+
+    if (flow) {
+      createAccessLogs({
+        page: window.location.pathname + '/' + key,
+      })
+    }
     return response
   } catch (err: any) {
     return err.response
@@ -76,12 +84,19 @@ export const resendOTP = async (params: any) => {
 }
 export const updateCompany = async (params: any) => {
   const token = localStorage.getItem('actu_token')
+  const { flow, ...newParams } = params
+  const key = Object.keys(newParams)[0]
   try {
     const response = await axios.post(
       base_url_app + '/company/update-company',
-      params,
+      newParams,
       { headers: { Authorization: `Bearer ${token}` } },
     )
+    if (flow) {
+      createAccessLogs({
+        page: window.location.pathname + '/' + key,
+      })
+    }
     return response
   } catch (err: any) {
     return err.response

@@ -47,18 +47,26 @@ const PrivatePage = () => {
       Object.values(dataset).every((value) => value !== undefined)
     ) {
       if (currentStep < 6) {
-        createCompany(dataset)
+        const reqbody = {
+          ...dataset,
+          flow: 'company',
+        }
+        createCompany(reqbody)
           .then((res: any) => {
             if (res.data.success) {
               if (currentStep < totalSteps) {
                 setCurrentStep(currentStep + 1)
                 setDataset('')
               }
-            }else showToast(res.data.message)
+            } else showToast(res.data.message)
           })
           .catch(() => showToast('Error while saving data'))
       } else {
-        updateCompany(dataset)
+        const reqbody = {
+          ...dataset,
+          flow: 'company',
+        }
+        updateCompany(reqbody)
           .then((res: any) => {
             if (res.data.success) {
               if (currentStep < totalSteps) {
@@ -253,7 +261,10 @@ const PrivatePage = () => {
 
           <p className="fs-18">
             Not sure how Actualized works?{' '}
-            <Link className="act-link act-link--pri text-capitalize" href={'/contact'}>
+            <Link
+              className="act-link act-link--pri text-capitalize"
+              href={'/contact'}
+            >
               {' '}
               Explore here
             </Link>

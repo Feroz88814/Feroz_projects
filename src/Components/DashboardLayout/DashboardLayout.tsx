@@ -52,8 +52,8 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
       ? user?.user_role[0].match(/\((.*?)\)/)
       : user?.user_role?.match(/\((.*?)\)/)
     : ''
-  const authorDesignation = user?.user_type === 'CEO' ? 'CEO' : role?.[1]
-
+  const authorDesignation =
+    user?.user_type === 'CEO' ? 'CEO' : role ? role?.[1] : user?.user_role
   const companyName = user?.company_name
   const crole = 'dashboard'
   const profileimg = user?.user_profile

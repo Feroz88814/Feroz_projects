@@ -235,6 +235,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     ) {
       const reqBody = {
         ...question,
+        flow: '80',
       }
       setLoading(true)
       saveData(reqBody)
@@ -377,6 +378,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
       const reqBody = {
         ...question,
         answer: [ansObj],
+        flow: '80',
       }
       saveData(reqBody)
         .then(() => {

@@ -51,18 +51,24 @@ const PublicPage = () => {
       )
     ) {
       if (currentStep < 6) {
-        createCompany(dataset)
-          .then((res) => {
-            if (res.data.success) {
-              if (currentStep < totalSteps) {
-                setCurrentStep(currentStep + 1)
-                setDataset('')
-              }
-            } else showToast(res.data.message)
-          })
-          .catch(() => showToast('Error while saving data'))
+        const reqbody = {
+          ...dataset,
+          flow: 'company',
+        }
+        createCompany(reqbody).then((res) => {
+          if (res.data.success) {
+            if (currentStep < totalSteps) {
+              setCurrentStep(currentStep + 1)
+              setDataset('')
+            }
+          } else showToast(res.data.message)
+        })
       } else {
-        updateCompany(dataset)
+        const reqbody = {
+          ...dataset,
+          flow: 'company',
+        }
+        updateCompany(reqbody)
           .then((res: any) => {
             if (res.data.success) {
               if (currentStep < totalSteps) {
@@ -138,13 +144,15 @@ const PublicPage = () => {
               <div className={styles.act_backBtn}></div>
               <CompanyProfile />
             </div>
-          {isDesktop &&  <Image
-              src={ThanksImage}
-              alt="Description of the image"
-              width={200}
-              height={200}
-              style={{ marginLeft: '-45px' }}
-            />}
+            {isDesktop && (
+              <Image
+                src={ThanksImage}
+                alt="Description of the image"
+                width={200}
+                height={200}
+                style={{ marginLeft: '-45px' }}
+              />
+            )}
           </>
         ) : (
           ''
@@ -236,9 +244,11 @@ const PublicPage = () => {
             alldata={alldata}
           />
         )}
-        {currentStep === 15 && <div className={styles.act_stepsthanks}>
-        <ThanksPage />
-        </div> }
+        {currentStep === 15 && (
+          <div className={styles.act_stepsthanks}>
+            <ThanksPage />
+          </div>
+        )}
         {showError && (
           <div style={{ color: 'red', marginTop: '-2rem' }}>
             <div>{showError}</div>

@@ -2,6 +2,8 @@ import axios from 'axios'
 import { base_url_app } from './base'
 import Cookies from 'js-cookie'
 import api from './authActions'
+import bowser from 'bowser'
+import { getLoggedInUser } from './dashboard'
 
 export const getAuthTokenHeader = () => {
   const loggedToken = localStorage.getItem('actu_token')
@@ -76,19 +78,30 @@ export const updateUserType = async (parameter: any) => {
 export const saveData = async (params: any) => {
   const loggedToken = localStorage.getItem('actu_token')
   const viaLogin = localStorage.getItem('identifiy')
+  const { flow, ...newParams } = params
   try {
     if (loggedToken && viaLogin) {
       const response = await api.post(
         base_url_app + '/token/dashboard-update-my-profile',
-        params,
+        newParams,
       )
+      if (!flow) {
+        createAccessLogs({
+          page: window.location.pathname + '/' + newParams?.key_attribute,
+        })
+      }
       return response
     } else {
       const response = await axios.post(
         base_url_app + '/token/store_data',
-        params,
+        newParams,
         getAuthTokenHeader(),
       )
+      if (!flow) {
+        createAccessLogs({
+          page: window.location.pathname + '/' + newParams?.key_attribute,
+        })
+      }
       return response
     }
   } catch (err: any) {
@@ -220,6 +233,36 @@ export const updateUserdetails = async () => {
         JSON.stringify(response?.data?.data?.[0]),
       )
     }
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
+
+export const createAccessLogs = async (params: any) => {
+  const loggedInuser: any = getLoggedInUser()
+  const userId = loggedInuser
+    ? JSON.parse(loggedInuser).user_id ||
+      JSON.parse(loggedInuser).company_user_id
+    : ''
+  try {
+    const getUserAgent = await axios.get('https://api.ipify.org?format=json')
+    const ipAddress = getUserAgent?.data?.ip
+    const browser = bowser.getParser(window.navigator.userAgent)
+    const browserName = browser.getBrowserName()
+    const reqBody = {
+      utm_source: params?.utm_value ? 'Referal Link' : null,
+      utm_value: params?.utm_value || null,
+      ip_address: ipAddress,
+      browser: browserName,
+      user_id: userId || null,
+      page: params?.page,
+    }
+    console.log(reqBody, 'reqBody')
+    const response = await axios.post(
+      base_url_app + '/user-access-log/create-user-access-log',
+      reqBody,
+    )
     return response
   } catch (err: any) {
     return err.response
