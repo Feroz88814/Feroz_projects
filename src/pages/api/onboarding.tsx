@@ -241,10 +241,7 @@ export const updateUserdetails = async () => {
 
 export const createAccessLogs = async (params: any) => {
   const loggedInuser: any = getLoggedInUser()
-  const userId = loggedInuser
-    ? JSON.parse(loggedInuser).user_id ||
-      JSON.parse(loggedInuser).company_user_id
-    : ''
+  const userId = loggedInuser ? JSON.parse(loggedInuser)._id : ''
   try {
     const getUserAgent = await axios.get('https://api.ipify.org?format=json')
     const ipAddress = getUserAgent?.data?.ip
