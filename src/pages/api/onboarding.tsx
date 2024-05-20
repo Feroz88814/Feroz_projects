@@ -10,7 +10,6 @@ export const getAuthTokenHeader = () => {
 
   const cookieToken = Cookies.get('authToken')
   const token = cookieToken || loggedToken
-  console.log('rajes', loggedToken, loggedToken)
   const config = {
     headers: {
       'x-clientfingerprint': `${token}`,
@@ -255,7 +254,6 @@ export const createAccessLogs = async (params: any) => {
       user_id: userId || null,
       page: params?.page,
     }
-    console.log(reqBody, 'reqBody')
     const response = await axios.post(
       base_url_app + '/user-access-log/create-user-access-log',
       reqBody,

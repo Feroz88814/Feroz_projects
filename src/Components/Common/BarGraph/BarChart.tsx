@@ -8,7 +8,6 @@ am4core.useTheme(am4themes_animated)
 function BarChart({ containerId, value, min, max, units, errorLabel }: any) {
   const unitsvalue = units === undefined ? '' : units
   const chartRef = useRef<any>(null)
-  console.log(value, 'value')
   useEffect(() => {
     let chart = am4core.create(containerId, am4charts.XYChart)
     chart.logo.__disabled = true

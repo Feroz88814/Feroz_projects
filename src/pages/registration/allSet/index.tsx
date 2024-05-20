@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import Leftvideo from '../../../Onboarding/Common/leftVideo'
 import styles from '../../../Onboarding/Common/Onboarding.module.scss'
 import StepComponent from '../../../Onboarding/Common/StepComponent'
@@ -22,8 +22,17 @@ const AllSet = () => {
       //router.push('/myaccount')
       window.location.href = formUrl
       //router.push(formUrl)
+    } else {
+      window.location.href = '/login'
     }
   }
+  useEffect(() => {
+    const user = getUserType('user')
+    const userType = user !== 'CEO' ? user?.match(/\((.*?)\)/)?.[1] : 'CEO'
+    if (!userType) {
+      window.location.href = '/login'
+    }
+  }, [])
   return (
     <div className={`${styles.act_gridsplit}`}>
       <Leftvideo />

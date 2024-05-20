@@ -119,7 +119,12 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
       const pageIndex = pageSlugs.findIndex((x) => x === router.query.info)
       setCurrentStep(pageIndex + 1)
       setAllData(storedData)
-    } else router.push(`/onboarding/${userType}/${pageSlugs[0]}`)
+    } else {
+      userType
+        ? router.push(`/onboarding/${userType}/${pageSlugs[0]}`)
+        : router.push('/login')
+    }
+
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, router.query.info, currentStep])
 
@@ -397,7 +402,10 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     } else {
       if (currentStep > 1) {
         setCurrentStep(currentStep + 1)
-        router.push(`/onboarding/${userType}/${pageSlugs[currentStep]}`)
+
+        userType
+          ? router.push(`/onboarding/${userType}/${pageSlugs[currentStep]}`)
+          : router.push('/login')
       }
     }
   }

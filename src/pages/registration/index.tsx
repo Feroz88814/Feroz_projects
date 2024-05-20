@@ -43,7 +43,6 @@ const Registration = () => {
   const inputRefs = useRef<(HTMLInputElement | null)[]>([])
 
   React.useEffect(() => {
-    console.log(router?.query, 'router?.query')
     // if (!router.query.data && !router?.query?.uId && !router?.query?.userType) {
     //   router.push('/onboarding')
     // }
@@ -183,9 +182,9 @@ const Registration = () => {
 
   useEffect(() => {
     if (router.query?.userType === undefined) {
-      router.push('/onboarding');
+      router.push('/onboarding')
     }
-  }, [router]);
+  }, [router])
 
   return (
     <div className={styles.act_gridsplit}>
