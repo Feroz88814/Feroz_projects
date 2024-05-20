@@ -80,6 +80,13 @@ const CLevelSuccessor = (props: VideoTypeProps) => {
 
   const [loading, setLoading] = useState(false)
 
+  useEffect(() => {
+    if (router?.query?.data) {
+      setCurrentStep(6)
+      setAllData(router.query.data ? JSON.parse(router.query.data as any) : '')
+    }
+  }, [router.query])
+
   const handleNextStep = () => {
     if (question.answer && typeof question.answer !== 'object') {
       const reqBody = {

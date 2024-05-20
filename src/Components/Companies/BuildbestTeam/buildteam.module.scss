@@ -1,5 +1,7 @@
 @import '../../../styles/0-base/functions';
 @import '../../../styles/utilities/text';
+@import '../../../styles/utilities/backgrounds';
+
 
 .act_secgap {
   display: grid;
@@ -21,8 +23,18 @@
 // Best team build
 
 .act_gridv {
-  display: grid;
-  gap: 2.5rem;
+  h1{
+    @extend .fs-40;
+    @extend .fw-semibold;
+    @extend .act-textgradient--sec;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+  p{
+    @extend .fs-20;
+    @extend .act-builddescription;
+    margin-bottom: 2rem !important;
+  }
 }
 
 .act-builddescription {

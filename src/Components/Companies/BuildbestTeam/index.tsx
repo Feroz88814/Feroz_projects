@@ -50,7 +50,7 @@ const BuildbestTeam = (props: any) => {
     //     start: 'top 80%', // Adjust the start position as needed
     //   },
     // })
-    gsap.from('.gsap-row .blockcateg', {
+    gsap.from('.gsap-row li', {
       opacity: 0,
       y: 80,
       stagger: 0.3,
@@ -112,19 +112,8 @@ const BuildbestTeam = (props: any) => {
             />
             <Row className="flex-column-reverse flex-md-row mt-5 pt-md-3 gsap-row gap-4 gap-md-5">
               <Col md={5} className={`${styles.act_gridv} pe-md-0`}>
-                {contentData.map((item: any) => (
-                  <React.Fragment key={item.title}>
-                    <div className={`${styles.act_gridv_item} blockcateg`}>
-                      <h3 className="fs-40 fw-semibold act-textgradient--sec d-inline-block mb-2">
-                        {item.heading}
-                      </h3>
-                      <p className={`${styles['act-builddescription']} fs-20`}>
-                        {item.subText}
-                      </p>
-                    </div>
-                  </React.Fragment>
-                ))}
-                <div className={`${styles['act-link-grid']} blockcateg`}>
+                <div dangerouslySetInnerHTML={{ __html: contentData }} />
+                <li className={`${styles['act-link-grid']}`}>
                   {buttonText && (
                     <Link
                       href={buttonURL}
@@ -141,7 +130,7 @@ const BuildbestTeam = (props: any) => {
                       {buttonText2}
                     </Link>
                   )}
-                </div>
+                </li>
               </Col>
               <Col md={6}>
                 <div className="act-thumbnail-videowrap gsp-fig">

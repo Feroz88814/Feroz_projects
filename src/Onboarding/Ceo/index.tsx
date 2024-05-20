@@ -31,10 +31,13 @@ const CEOPage = (props: VideoTypeProps) => {
     key_attribute: '',
     sec_data: '',
   })
-  if (router?.query?.tempId) {
-    setCurrentStep(4)
-    setAllData(router.query.data ? JSON.parse(router.query.data as any) : '')
-  }
+
+  useEffect(() => {
+    if (router?.query?.data) {
+      setCurrentStep(4)
+      setAllData(router.query.data ? JSON.parse(router.query.data as any) : '')
+    }
+  }, [router.query])
 
   useEffect(() => {
     if (isuserLoggedIn()) {

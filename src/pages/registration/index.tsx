@@ -173,14 +173,20 @@ const Registration = () => {
       //router.push('/onboarding')
       router.push(
         {
-          pathname: `/onboarding`,
+          pathname: `/onboarding/${router.query?.userType}`,
           query: { tempId: tempUserId, data: JSON.stringify(alldata) },
         },
-        `/onboarding`,
+        `/onboarding/${router.query?.userType}`,
       )
     }
   }
-  console.log(showErrorMsg, 'showErrorMsg')
+
+  useEffect(() => {
+    if (router.query?.userType === undefined) {
+      router.push('/onboarding');
+    }
+  }, [router]);
+
   return (
     <div className={styles.act_gridsplit}>
       <Leftvideo />

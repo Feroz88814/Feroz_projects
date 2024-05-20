@@ -11,23 +11,6 @@ import { CommonContext } from '../Components/Common/GlobalContext'
 // import GalleryComponent from '../Components/Common/ScrollSticky'
 
 const Companies = ({ data, error }: any) => {
-  const contentData = [
-    {
-      heading: 'The modern way to hire',
-      subText:
-        'Access the full market for the C-suite talent, based on real performance and price data.',
-      buttonURL: '/',
-    },
-    {
-      heading: 'Create an ‘Always-ready’ Successor Bench',
-      subText:
-        'Identify an engage with future C-suite talent in the market. Build your brand.e market.',
-      buttonText: 'Acquire Talent',
-      buttonURL2: '/',
-    },
-    // Add more items as needed
-  ]
-
   const { userLoggedIn } = React.useContext(CommonContext)
 
   if (error) {
@@ -56,7 +39,7 @@ const Companies = ({ data, error }: any) => {
         buttonText={!userLoggedIn && data.dashboard.cta.company.text}
         buttonText2={!userLoggedIn && data.dashboard.cta.acquire.text}
         videoUrl="video/companies.mp4"
-        contentData={contentData}
+        contentData={data.dashboard.content}
         buttonURL={data.dashboard.cta.company.url}
         buttonURL2={data.dashboard.cta.acquire.url}
       />

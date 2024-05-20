@@ -33,6 +33,14 @@ const CsuiteExecutive = (props: VideoTypeProps) => {
     key_attribute: '',
     sec_data: '',
   })
+
+  useEffect(() => {
+    if (router?.query?.data) {
+      setCurrentStep(5)
+      setAllData(router.query.data ? JSON.parse(router.query.data as any) : '')
+    }
+  }, [router.query])
+
   useEffect(() => {
     if (isuserLoggedIn()) {
       if (typeof window !== 'undefined') {
