@@ -23,7 +23,6 @@ import {
 const PersonalInfo = ({ data }: any) => {
   const [savedData, setSavedData] = useState<any>({})
   const [curCompany, setCurCompany] = useState<any>({})
-
   const initialValues = {
     firstname: savedData?.first_name,
     lastname: savedData?.last_name,
@@ -84,7 +83,7 @@ const PersonalInfo = ({ data }: any) => {
       .catch((err) => showToast(err.message))
       .finally(() => setLoading(false))
   }
- 
+
   const [image, setImage] = useState<any>(null)
 
   // const [date, setDate] = useState<any>(null)
@@ -325,19 +324,18 @@ const PersonalInfo = ({ data }: any) => {
                     <CustomDropdown
                       placeholder="Location"
                       className={`${styles.dropdownstyle}`}
-                      values={
-                        locationData &&
-                        locationData.map((location: any) => ({
+                      labelShow
+                      onChange={(selected: any) => {
+                        setFieldValue('location', selected[0]?.value)
+                      }}
+                      values={locationData
+                        ?.map((location: any) => ({
                           label: location.state,
                           value: location.state,
                         }))
-                      }
-                      value={initialValues.location}
-                      labelShow
-                      onChange={(selected: any) => {
-                        console.log(selected[0].value)
-                        setFieldValue('location', selected[0]?.value)
-                      }}
+                        ?.filter(
+                          (st: any) => st.label === initialValues.location,
+                        )}
                       options={
                         locationData &&
                         locationData.map((location: any) => ({
