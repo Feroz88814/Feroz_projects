@@ -54,11 +54,16 @@ const DynamicCompanies = ({ values, setValues, onChange }: any) => {
       <CustomDropdown
         placeholder="Enter your Company"
         values={values}
-        labelShow className='w-100'
+        labelShow
+        className="w-100"
         loading={loading}
         options={names}
         noDataLabel={
-          loading ? 'Please wait...' : 'No Company Found? you can add it'
+          loading
+            ? 'Please wait...'
+            : searchtext.length < 5
+              ? 'Type to search Companies'
+              : 'No Company Found? you can add it'
         }
         onChange={onChange}
         searchFn={(e: any) => setSearchtext(e.state.search)}
