@@ -82,6 +82,7 @@
 
 .btn_grp {
   width: auto;
+
   @include respond(mobile) {
     width: 100%;
   }
@@ -162,8 +163,10 @@
 }
 
 .act_stepsBtn {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto auto;
   justify-content: end;
+  align-items: center;
   // align-items: end;
   // height: 50vh;
   // margin: 25px;
@@ -381,11 +384,9 @@
   border-top-left-radius: 8px;
   border-top-right-radius: 8px;
   padding: 65px;
-  background: linear-gradient(
-    90deg,
-    rgba(41, 104, 228, 0.4) 0.17%,
-    rgba(215, 74, 254, 0.4) 100.17%
-  );
+  background: linear-gradient(90deg,
+      rgba(41, 104, 228, 0.4) 0.17%,
+      rgba(215, 74, 254, 0.4) 100.17%);
 
   @include respond(mobile) {
     padding: 30px 10px;
@@ -433,6 +434,7 @@
   font-weight: 600;
   color: #112c61;
 }
+
 .filter-modal {
   position: absolute;
   z-index: 1;
@@ -443,6 +445,7 @@
   top: 155px;
   left: 54%;
   transform: translateX(25%);
+
   @include respond(mobile) {
     top: 220px;
     left: 0;
