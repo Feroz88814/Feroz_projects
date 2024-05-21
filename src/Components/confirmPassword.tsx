@@ -10,7 +10,13 @@ import { showToast } from './Common/Methods'
 
 const ConfirmPassword = ({ token, type }: any) => {
   const validationSchema = Yup.object({
-    password: Yup.string().required('Password is required'),
+    // password: Yup.string().required('Password is required'),
+    password: Yup.string()
+      .required('Password is required')
+      .matches(
+        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
+        'Password must contain at least 8 characters, one uppercase, one lowercase, one number and one special case character',
+      ),
     confirmpassword: Yup.string()
       .oneOf([Yup.ref('password')], 'Passwords must match')
       .required('Confirm Password is required'),

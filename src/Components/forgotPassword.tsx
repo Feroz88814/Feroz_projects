@@ -28,41 +28,29 @@ const ForgotPassword = (props: any) => {
       axios
         .post(base_url_app + '/company/forgot-password-send-otp', values)
         .then((res) => {
-          setLoading(false)
-          if (res.data.token) {
+          if (res.data.success) {
             setToken(res.data.token)
             setstep(2)
-          } 
-          //else alert('something went wrong')
+          } else showToast(res.data.message)
         })
-        .catch(() => {
-          setLoading(false)
-          // alert(err.message)
-        })
+        .catch((err) => showToast(err.message))
+        .finally(() => setLoading(false))
     } else {
       axios
         .post(base_url_app + '/token/forgot-password-send-otp', values)
         .then((res) => {
-          setLoading(false)
           if (res.data.token) {
             setToken(res.data.token)
             setstep(2)
           } else showToast('something went wrong')
         })
-        .catch((err) => {
-          setLoading(false)
-          showToast(err.message)
-        })
+        .catch((err) => showToast(err.message))
+        .finally(() => setLoading(false))
     }
   }
 
-  const handleClick = () => {
-    if (type === 'company') {
-      router.push('/companies/login')
-    } else {
-      router.push('/login')
-    }
-  }
+  const handleClick = () =>
+    router.push(type === 'company' ? '/companies/login' : '/login')
 
   const [arrayValue, setArrayValue] = React.useState<(string | number)[]>([
     '',
@@ -151,8 +139,7 @@ const ForgotPassword = (props: any) => {
           },
         )
         .then((res) => {
-          setLoading(false)
-          if (res.data.token) {
+          if (res.data.success) {
             router.push(
               {
                 pathname: `/companies/login/change-password`,
@@ -160,13 +147,10 @@ const ForgotPassword = (props: any) => {
               },
               `/companies/login/change-password`,
             )
-          } 
-          // else alert('technical error, please try again')
+          } else showToast(res.data.message)
         })
-        .catch(() => {
-          setLoading(false)
-          // alert(err.message)
-        })
+        .catch((err) => showToast(err.message))
+        .finally(() => setLoading(false))
     } else {
       axios
         .post(
@@ -179,7 +163,6 @@ const ForgotPassword = (props: any) => {
           },
         )
         .then((res) => {
-          setLoading(false)
           if (res.data.token) {
             authLogout()
             router.push(
@@ -191,12 +174,11 @@ const ForgotPassword = (props: any) => {
             )
           } else showToast('technical error, please try again')
         })
-        .catch((err) => {
-          setLoading(false)
-          showToast(err.message)
-        })
+        .catch((err) => showToast(err.message))
+        .finally(() => setLoading(false))
     }
   }
+
   return (
     <Formik
       initialValues={{
