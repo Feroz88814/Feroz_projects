@@ -15,13 +15,15 @@ function CustomBarChart({
 }: any) {
   const unitsvalue = units === undefined ? '' : units
   const chartRef = useRef<any>(null)
+  const yours = value?.Yours
   useEffect(() => {
     let chart = am4core.create(containerId, am4charts.XYChart)
     chart.logo.__disabled = true
+
     chart.data = [
       {
         category: 'You',
-        value: value?.Yours ? (value?.Yours).toFixed(2) : 0,
+        value: yours ? parseFloat(yours).toFixed(2) : 0,
       },
       {
         category: 'Average',
@@ -119,7 +121,7 @@ function CustomBarChart({
     range.label.margin(0, 10, 0, 0)
     chartRef.current = chart
 
-    if (errorLabel && (value?.Yours === 0 || value?.Yours === undefined)) {
+    if (errorLabel && (yours === 0 || yours === undefined)) {
       const noDataMessagecontainer = chart.chartContainer.createChild(
         am4core.Container,
       )
@@ -156,9 +158,9 @@ function CustomBarChart({
       chart.invalidateRawData()
 
       let range = chart.yAxes.getIndex(0).axisRanges.getIndex(0)
-      range.value = value?.Yours
-      range.label.text = value?.Yours
-        ? (value?.Yours).toFixed(0) // replaced fixed(2) to 0
+      range.value = yours
+      range.label.text = yours
+        ? parseFloat(yours).toFixed(0) // replaced fixed(2) to 0
         : // + unitsvalue
           0
 
