@@ -101,7 +101,8 @@ export default function MultiSelect({
         menu: (provided) => ({ ...provided, zIndex: 9999 }),
         placeholder: (provided) => ({
           ...provided,
-          color: '#04102B', // Change the color to your desired color
+          color: '#04102B',
+          fontWeight:"500"
         }),
       }}
     />

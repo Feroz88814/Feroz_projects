@@ -313,14 +313,14 @@ const Executive = () => {
                   )}
                 </div>
                 <div className={`${styles.act_stepsBtn} gap-3`}>
-                  {currentStep !== 1 && (
+                  {/* {currentStep !== 1 && (
                     <button
                       className={`act-btn act-border-pri-info d-flex gap-2 `}
                       onClick={handlePrevStep}
                     >
                       Back
                     </button>
-                  )}
+                  )} */}
 
                   <div
                     className={`${styles.act_stepsBtn} ${styles.btn_grp} gap-3`}

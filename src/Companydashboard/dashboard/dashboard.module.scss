@@ -40,7 +40,7 @@
   flex-grow: 1;
 
   @include respond(mobile) {
-    border-bottom: 1px solid #8080803d;
+    // border-bottom: 1px solid #8080803d;
     padding: 10px 20px;
   }
 }
@@ -166,7 +166,7 @@
   justify-content: end;
   // align-items: end;
   // height: 50vh;
-  margin: 25px;
+  // margin: 25px;
 
   @media (max-width: 768px) {
     right: 10px; // Adjust as needed for smaller screens
@@ -422,11 +422,11 @@
   }
 }
 
-.mobile_dropdown {
-  @include respond(mobile) {
-    min-height: 70vh;
-  }
-}
+// .mobile_dropdown {
+//   @include respond(mobile) {
+//     min-height: 70vh;
+//   }
+// }
 
 .close_righside {
   font-size: 18px;
