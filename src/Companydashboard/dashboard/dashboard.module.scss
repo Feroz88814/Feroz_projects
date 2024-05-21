@@ -108,7 +108,7 @@
     margin-bottom: 20px; // Add spacing between boxes on smaller screens
     border-radius: 0;
     border-width: 0 !important;
-    margin-left: -15px;
+    // margin-left: -15px;
   }
 }
 
@@ -199,7 +199,17 @@
 // }
 .custom-dropdown label {
   left: -12px;
+
   /* Adjust the values based on your preference for top/bottom and left/right margins */
+}
+
+.custom-dropdown {
+  margin: 16px;
+
+  @include respond(mobile) {
+    margin: 4px;
+  }
+
 }
 
 .slide-range-1 {

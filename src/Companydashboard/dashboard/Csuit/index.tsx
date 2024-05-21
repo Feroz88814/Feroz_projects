@@ -310,7 +310,7 @@ const Executive = () => {
                     />
                   )}
                 </div>
-                <div className={`${styles.act_stepsBtn} gap-3`}>
+                <div className={`${styles.act_stepsBtn} `}>
                   {/* {currentStep !== 1 && (
                     <button
                       className={`act-btn act-border-pri-info d-flex gap-2 `}

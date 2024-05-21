@@ -59,7 +59,7 @@ const PageContent2 = (props: any) => {
         }}
       >
         <Form>
-          <div className={`${styles['custom-dropdown']} m-3`}>
+          <div className={`${styles['custom-dropdown']} `}>
             <h4 className={` fs-20 fw-semibold mt-5`}>
               Target Industry Sector
             </h4>

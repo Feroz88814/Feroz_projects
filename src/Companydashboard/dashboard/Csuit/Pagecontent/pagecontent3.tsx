@@ -96,7 +96,7 @@ const PageContent2 = (props: any) => {
         }}
       >
         <Form>
-          <div className={`${styles['custom-dropdown']} m-4`}>
+          <div className={`${styles['custom-dropdown']} `}>
             <h5 className="fs-20 fw-semibold mt-5">
               Your {roleABBR} is expected to focus most on
               <br /> the following areas

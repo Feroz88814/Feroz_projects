@@ -17,7 +17,7 @@ const PageContent = (props: any) => {
 
   return (
     <>
-      <div className={`${styles['custom-dropdown']} m-4`}>
+      <div className={`${styles['custom-dropdown']}`}>
         <h4 className="fs-20 fw-semibold mt-5">C-Suite Leaders</h4>
         <CustomDropdown
           values={industry}
