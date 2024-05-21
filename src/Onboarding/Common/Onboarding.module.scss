@@ -300,7 +300,6 @@
   display: inline-flex;
   flex-direction: column;
   gap: rem(25px);
-  padding-top: rem(30px);
 
   @include respond(mobile) {
     height: 37vh;
@@ -312,8 +311,7 @@
   @include respond(medium) {
     align-items: flex-start;
     gap: rem(40px);
-    padding-top: rem(80px);
-    margin-top: 160px;
+
   }
 }
 
