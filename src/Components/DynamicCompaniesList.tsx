@@ -56,6 +56,7 @@ const DynamicCompaniesList = ({
           noOptionsMessage={`${
             loading ? 'Please wait...' : 'No Company Found? you can add it'
           } `}
+          placeholder={'Search and choose companies'}
           selectedvalues={values}
           setSelectedvalues={setSelectedvalues}
           setSearchtext={setSearchtext}

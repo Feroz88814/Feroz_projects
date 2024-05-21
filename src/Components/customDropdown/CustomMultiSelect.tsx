@@ -73,7 +73,6 @@ export default function CustomMultiSelect({
   const inputtext = (e: any) => {
     setSearchtext(e)
   }
-  console.log(selectedvalues, 'selectedvaluesselectedvalues')
   return (
     <Select
       placeholder={

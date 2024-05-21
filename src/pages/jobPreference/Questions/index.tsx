@@ -23,7 +23,7 @@ function JobPreference({ data }: any) {
   const [currentStep, setCurrentStep] = useState(1)
   const [selectedJobRoles, setSelectedJobRoles] = useState<any[]>([])
   const [defaultRole, setDefaultRole] = useState<any[]>([])
-  const [step2Selection, setStep2Selection] = useState<any[]>([])
+  const [step2Selection, setStep2Selection] = useState<any>()
   const [defaultCompanies, setDefaultCompanies] = useState<any[]>([])
   const [sliderRangeValue, setSliderRangeValue] = useState<[number, number]>([
     0, 0,
@@ -33,9 +33,9 @@ function JobPreference({ data }: any) {
 
   const isButtonDisabled = () => {
     if (currentStep === 1) {
-      return (selectedJobRoles?.length || defaultRole?.length) === 0 // Disable button if no job roles are selected
+      return selectedJobRoles?.length === 0 // Disable button if no job roles are selected
     } else if (currentStep === 2) {
-      return (step2Selection?.length || defaultCompanies?.length) === 0 // Disable button if no companies are selected
+      return step2Selection?.length > 0 ? false : true // Disable button if no companies are selected
     } else {
       return false // Enable button for step 3
     }
@@ -71,6 +71,7 @@ function JobPreference({ data }: any) {
           job_companies: selectedComp,
           job_total_compenstion: sliderRangeValue[0],
         }
+
         const res = await jobpreferenceQuetions(data)
         if (res.data.success) {
           showToast('Job preferences saved successfully!', 'success')
