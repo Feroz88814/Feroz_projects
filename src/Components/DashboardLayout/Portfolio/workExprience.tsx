@@ -39,7 +39,6 @@ const WorkExperience = ({ companiesData }: any) => {
         <ul className={`${styles['act-companies-list']} pt-3`}>
           {companyData.map((company: any, index: number) => (
             <li className={styles['act-companies-list__item']} key={index}>
-              {/* Render company details */}
               <div
                 className={styles['act-gradient-circle']}
                 style={{
@@ -51,9 +50,15 @@ const WorkExperience = ({ companiesData }: any) => {
               <span
                 className={`${styles['act-pieyear']} fw-semibold fs-20 txt-blue-70`}
               >
-                {company.company_name} - {company.experience} years
+                {company.company_name} -{' '}
+                {company.total_experience
+                  ? company.total_experience
+                  : company.overall_experience}{' '}
+                years
               </span>
-              <span className="fs-12">{company.industry}</span>
+              <span className="fs-12">
+                {company.industry?.replaceAll('_', ' ')}
+              </span>
               <span className="fs-12">{company.location}</span>
             </li>
           ))}

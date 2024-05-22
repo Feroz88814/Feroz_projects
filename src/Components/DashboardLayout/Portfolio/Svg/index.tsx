@@ -7,7 +7,8 @@ interface GradientColor {
 }
 
 interface CompanyData {
-  experience: number
+  total_experience: number
+  overall_experience: number
 }
 
 interface DmbChartProps {
@@ -40,26 +41,35 @@ const DmbChart: React.FC<DmbChartProps> = ({
     const ctx = canvas.getContext('2d')
     if (!ctx) return
 
-    const scaleFactor = window.devicePixelRatio
-
+    //const scaleFactor = window.devicePixelRatio
+    const scaleFactor = 2
     const width = canvas.clientWidth * scaleFactor
     const height = canvas.clientHeight * scaleFactor
     canvas.width = width
     canvas.height = height
 
-    const radius =  29 * scaleFactor
+    const radius = 29 * scaleFactor
 
-    ctx.scale(scaleFactor, scaleFactor);
-    ctx.imageSmoothingEnabled = true;
+    ctx.scale(scaleFactor, scaleFactor)
+    ctx.imageSmoothingEnabled = true
 
     const PI = Math.PI
     const PI2 = PI * 2
     const totalExperience = companiesData.reduce(
-      (total, exp) => total + Number(exp.experience),
+      (total, exp) =>
+        total +
+        Number(
+          exp.total_experience ? exp.total_experience : exp.overall_experience,
+        ),
       0,
     )
     const cleanCompaniesData = companiesData.map(
-      (exp) => (Number(exp.experience) / totalExperience) * 100,
+      (exp) =>
+        (Number(
+          exp.total_experience ? exp.total_experience : exp.overall_experience,
+        ) /
+          totalExperience) *
+        100,
     )
 
     let accum = 0
@@ -79,12 +89,7 @@ const DmbChart: React.FC<DmbChartProps> = ({
         startAngle,
         endAngle,
       )
-      const gradient = ctx.createLinearGradient(
-        0,
-        0,
-        radius,
-        radius,
-      )
+      const gradient = ctx.createLinearGradient(0, 0, radius, radius)
       gradient.addColorStop(0, gradientColors[i].colorPair[0])
       gradient.addColorStop(1, gradientColors[i].colorPair[1])
       ctx.strokeStyle = gradient
@@ -92,15 +97,7 @@ const DmbChart: React.FC<DmbChartProps> = ({
 
       accum += cleanCompaniesData[i]
     }
-  }, [
-    companiesData,
-    gradientColors,
-    cx,
-    cy,
-    radius,
-    arcWidth,
-    isDesktop,
-  ]) // Include width as a dependency
+  }, [companiesData, gradientColors, cx, cy, radius, arcWidth, isDesktop]) // Include width as a dependency
 
   return (
     <div className="text-center position-relative">
@@ -111,8 +108,7 @@ const DmbChart: React.FC<DmbChartProps> = ({
           // height: isDesktopLarge ? radius * 7 : radius * 5.5,
 
           width: isDesktop ? radius * 6 : radius * 6,
-          height: isDesktop ? radius * 6 : radius * 6
-          
+          height: isDesktop ? radius * 6 : radius * 6,
         }}
       />
       <div className={styles['act-circles-group']}>
