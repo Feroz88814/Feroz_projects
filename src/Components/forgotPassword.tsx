@@ -42,7 +42,7 @@ const ForgotPassword = (props: any) => {
           if (res.data.token) {
             setToken(res.data.token)
             setstep(2)
-          } else showToast('something went wrong')
+          } else showToast(res.data.message)
         })
         .catch((err) => showToast(err.message))
         .finally(() => setLoading(false))
@@ -172,7 +172,7 @@ const ForgotPassword = (props: any) => {
               },
               `/login/change-password`,
             )
-          } else showToast('technical error, please try again')
+          } else showToast(res.data.message)
         })
         .catch((err) => showToast(err.message))
         .finally(() => setLoading(false))

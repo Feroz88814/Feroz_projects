@@ -40,15 +40,16 @@ api.interceptors.response.use(
         originalRequest.headers.Authorization = `Bearer ${accessToken}`
         return axios(originalRequest)
       } catch (error) {
-        localStorage.removeItem('actu_token')
-        localStorage.removeItem('userDetails')
-        localStorage.removeItem('refreshToken')
+        // localStorage.removeItem('actu_token')
+        // localStorage.removeItem('userDetails')
+        // localStorage.removeItem('refreshToken')
         Cookies.remove('authToken', { path: '' })
-        localStorage.removeItem('80%data')
-        localStorage.removeItem('user')
-        localStorage.removeItem('revenue')
-        localStorage.removeItem('industry')
+        // localStorage.removeItem('80%data')
+        // localStorage.removeItem('user')
+        // localStorage.removeItem('revenue')
+        // localStorage.removeItem('industry')
         // Handle refresh token error or redirect to login
+        localStorage.clear()
         window.location.href = '/login'
       }
     }

@@ -40,10 +40,11 @@ api.interceptors.response.use(
         originalRequest.headers.Authorization = `Bearer ${accessToken}`
         return axios(originalRequest)
       } catch (error) {
-        localStorage.removeItem('actu_token')
-        localStorage.removeItem('userDetails')
-        localStorage.removeItem('refreshToken')
+        // localStorage.removeItem('actu_token')
+        // localStorage.removeItem('userDetails')
+        // localStorage.removeItem('refreshToken')
         Cookies.remove('authToken', { path: '' })
+        localStorage.clear()
         // Handle refresh token error or redirect to login
         window.location.href = '/companies/login'
       }

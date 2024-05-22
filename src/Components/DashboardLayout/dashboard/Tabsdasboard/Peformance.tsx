@@ -100,7 +100,7 @@ const PeformanceContent = ({ dataset }: any) => {
     },
     {
       title: 'Profit',
-      description: `Your company's profit growth, compared to peers in the industry group.`,
+      description: `Your company's profit, compared to peers in the industry group.`,
       number: `${profit_growth}`,
       content: <Content2 chartData={marGrow} />,
     },

@@ -1,0 +1,308 @@
+import React from 'react'
+import { Form, ErrorMessage, FieldArray, Formik } from 'formik'
+import * as Yup from 'yup'
+import { Accordion, FloatingLabel, Form as BForm } from 'react-bootstrap'
+import { CustomDropdown } from '../../customDropdown'
+import DatePicker from 'react-datepicker'
+import { prevCompanyDetails } from '../../../pages/api/dashboard'
+import { showToast, sortDate } from '../../Common/Methods'
+
+const DynamicForm = ({
+  styles,
+  data,
+  options,
+  locationData,
+  setLoading,
+  setCurStatusChanged,
+}: any) => {
+  const initialValues: any = {
+    prevCompanies: [],
+  }
+
+  const validationSchema = Yup.object({
+    prevCompanies: Yup.array().of(
+      Yup.object({
+        company_name: Yup.string().required('Enter your company name'),
+        role: Yup.string().required('Enter your role'),
+        start_date: Yup.date().required('Enter the start date'),
+        end_date: Yup.date().required('Enter the end date'),
+        location: Yup.string().required('Enter your location'),
+        industry: Yup.string().required('Enter your industry'),
+      }),
+    ),
+  })
+
+  const onSubmit = (values: any, { resetForm }: any) => {
+    setLoading(true)
+    prevCompanyDetails(values.prevCompanies)
+      .then((res) => {
+        showToast(res.data.message, 'success')
+        setCurStatusChanged((prev: any) => !prev)
+        resetForm()
+      })
+      .catch((err) => showToast(err.message))
+      .finally(() => setLoading(false))
+  }
+  const CustomDatePickerInput = (props: any) => (
+    <FloatingLabel label={props.label} className={styles.float_label}>
+      <BForm.Control {...props} placeholder="Enter your input" />
+    </FloatingLabel>
+  )
+
+  return (
+    <Formik
+      initialValues={initialValues}
+      validationSchema={validationSchema}
+      onSubmit={onSubmit}
+    >
+      {({ values, submitForm, setFieldValue }) => (
+        <div>
+          <Form>
+            <FieldArray name="prevCompanies">
+              {({ push, remove }) => (
+                <>
+                  {values.prevCompanies.map((_: any, index: any) => (
+                    <Accordion
+                      defaultActiveKey={index + 'key'}
+                      key={index}
+                      className={`${styles.previous} mt-3`}
+                    >
+                      <Accordion.Item eventKey={index + 'key'}>
+                        <Accordion.Header>
+                          {values.prevCompanies[index].company_name ||
+                            'Company Info'}{' '}
+                        </Accordion.Header>
+                        <Accordion.Body>
+                          <div className="myaccount_form row">
+                            <div
+                              className={`form-floating form-group customStyle col-md-6`}
+                            >
+                              <CustomDropdown
+                                placeholder="Role"
+                                className={styles.dropdownstyle}
+                                labelShow
+                                values={data?.options?.roles?.filter(
+                                  (role: any) =>
+                                    role.value ===
+                                    values.prevCompanies[index].role,
+                                )}
+                                onChange={(selected: any) =>
+                                  setFieldValue(
+                                    `prevCompanies[${index}].role`,
+                                    selected[0]?.value,
+                                  )
+                                }
+                                options={data?.options?.roles}
+                              />
+                              <ErrorMessage
+                                name={`prevCompanies[${index}].role`}
+                                component="div"
+                                className="error"
+                              />
+                            </div>
+
+                            <div
+                              className={`form-floating form-group customStyle col-md-6`}
+                            >
+                              <CustomDropdown
+                                placeholder="Company"
+                                className={styles.dropdownstyle}
+                                values={options?.filter(
+                                  (role: any) =>
+                                    role.value ===
+                                    values.prevCompanies[index].company_name,
+                                )}
+                                onChange={(selected: any) =>
+                                  setFieldValue(
+                                    `prevCompanies[${index}].company_name`,
+                                    selected[0]?.value,
+                                  )
+                                }
+                                options={options}
+                              />
+                              <ErrorMessage
+                                name={`prevCompanies[${index}].company_name`}
+                                component="div"
+                                className="error"
+                              />
+                            </div>
+
+                            <div
+                              className={`form-floating form-group customStyle col-md-6`}
+                            >
+                              <DatePicker
+                                selectsStart
+                                selected={
+                                  values.prevCompanies[index].start_date
+                                }
+                                startDate={
+                                  values.prevCompanies[index].start_date
+                                }
+                                endDate={values.prevCompanies[index].end_date}
+                                onChange={(d) => {
+                                  const end =
+                                    values.prevCompanies[index].end_date
+                                  if (d && end) {
+                                    if (d > new Date(end)) {
+                                      setFieldValue(
+                                        `prevCompanies[${index}].end_date`,
+                                        null,
+                                      )
+                                    }
+                                  }
+                                  setFieldValue(
+                                    `prevCompanies[${index}].start_date`,
+                                    sortDate(d),
+                                  )
+                                }}
+                                customInput={
+                                  <CustomDatePickerInput label="Start Date" />
+                                }
+                              />
+                              <ErrorMessage
+                                name={`prevCompanies[${index}].start_date`}
+                                component="div"
+                                className="error"
+                              />
+                            </div>
+
+                            <div
+                              className={`form-floating form-group customStyle col-md-6`}
+                            >
+                              <DatePicker
+                                selectsEnd
+                                selected={values.prevCompanies[index].end_date}
+                                startDate={
+                                  values.prevCompanies[index].start_date
+                                }
+                                minDate={values.prevCompanies[index].start_date}
+                                endDate={values.prevCompanies[index].end_date}
+                                onChange={(d) =>
+                                  setFieldValue(
+                                    `prevCompanies[${index}].end_date`,
+                                    sortDate(d),
+                                  )
+                                }
+                                customInput={
+                                  <CustomDatePickerInput label="End Date" />
+                                }
+                              />
+                              <ErrorMessage
+                                name={`prevCompanies[${index}].end_date`}
+                                component="div"
+                                className="error"
+                              />
+                            </div>
+
+                            <div className="form-floating form-group customStyle col-md-6">
+                              <CustomDropdown
+                                placeholder="Location"
+                                className={`${styles.dropdownstyle}`}
+                                labelShow
+                                values={locationData
+                                  ?.map((location: any) => ({
+                                    label: location.state,
+                                    value: location.state,
+                                  }))
+                                  ?.filter(
+                                    (st: any) =>
+                                      st.label ===
+                                      values.prevCompanies[index].location,
+                                  )}
+                                options={
+                                  locationData &&
+                                  locationData.map((location: any) => ({
+                                    label: location.state,
+                                    value: location.state,
+                                  }))
+                                }
+                                onChange={(selected: any) =>
+                                  setFieldValue(
+                                    `prevCompanies[${index}].location`,
+                                    selected[0]?.value,
+                                  )
+                                }
+                              />
+                              <ErrorMessage
+                                name={`prevCompanies[${index}].location`}
+                                component="div"
+                                className="error"
+                              />
+                            </div>
+
+                            <div
+                              className={`form-floating form-group customStyle col-md-6`}
+                            >
+                              <CustomDropdown
+                                placeholder="Industry"
+                                className={`${styles.dropdownstyle}`}
+                                labelShow
+                                values={data?.options?.industry?.filter(
+                                  (ind: any) =>
+                                    ind.value ===
+                                    values.prevCompanies[index].industry,
+                                )}
+                                onChange={(selected: any) =>
+                                  setFieldValue(
+                                    `prevCompanies[${index}].industry`,
+                                    selected[0]?.value,
+                                  )
+                                }
+                                options={data?.options?.industry}
+                              />
+                              <ErrorMessage
+                                name={`prevCompanies[${index}].industry`}
+                                component="div"
+                                className="error"
+                              />
+                            </div>
+                            <div>
+                              {values.prevCompanies.length - 1 === index && (
+                                <button
+                                  onClick={submitForm}
+                                  type="reset"
+                                  className="act-btn act-btn-primary px-5 fs-16 me-3"
+                                >
+                                  Save
+                                </button>
+                              )}
+                              <button
+                                onClick={() => remove(index)}
+                                type="reset"
+                                className="act-btn px-5 fs-16 act-border-pri-info"
+                              >
+                                Delete
+                              </button>
+                            </div>
+                          </div>
+                        </Accordion.Body>
+                      </Accordion.Item>
+                    </Accordion>
+                  ))}
+                  <button
+                    type="button"
+                    className="act-btn px-4 fs-14 act-border-pri-info mt-3"
+                    onClick={() =>
+                      push({
+                        company_name: '',
+                        role: '',
+                        start_date: null,
+                        end_date: null,
+                        location: '',
+                        industry: '',
+                      })
+                    }
+                  >
+                    Add Another Company
+                  </button>
+                </>
+              )}
+            </FieldArray>
+          </Form>
+        </div>
+      )}
+    </Formik>
+  )
+}
+
+export default DynamicForm
