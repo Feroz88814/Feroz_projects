@@ -24,7 +24,7 @@ function JobPreference({ data }: any) {
   const [selectedJobRoles, setSelectedJobRoles] = useState<any[]>([])
   const [defaultRole, setDefaultRole] = useState<any[]>([])
   const [step2Selection, setStep2Selection] = useState<any>()
-  const [defaultCompanies, setDefaultCompanies] = useState<any[]>([])
+  const [defaultCompanies, setDefaultCompanies] = useState<any>([])
   const [sliderRangeValue, setSliderRangeValue] = useState<[number, number]>([
     0, 0,
   ])
@@ -52,16 +52,29 @@ function JobPreference({ data }: any) {
 
   const handleNextStep = async () => {
     setLoading(true)
-    try {
-      if (currentStep < totalSteps) setCurrentStep(currentStep + 1)
-      else {
-        let selectedComp: any = []
-        Object.keys(step2Selection).map(async (key: any) => {
+    let selectedComp: any = []
+    step2Selection && step2Selection !== undefined
+      ? Object.keys(step2Selection).map(async (key: any) => {
           selectedComp.push(step2Selection[key]?.value?.trim())
           if (step2Selection[key]?.verified === false) {
             await addCompany(step2Selection[key]?.value?.trim())
           }
         })
+      : defaultCompanies
+        ? selectedComp.push(...defaultCompanies)
+        : []
+    try {
+      if (currentStep < totalSteps) {
+        setDefaultRole(
+          selectedJobRoles
+            ? Object.keys(selectedJobRoles).map(
+                (key: any) => selectedJobRoles[key]?.value,
+              )
+            : defaultRole,
+        )
+        setDefaultCompanies(selectedComp)
+        setCurrentStep(currentStep + 1)
+      } else {
         const data = {
           job_role: selectedJobRoles
             ? Object.keys(selectedJobRoles).map(

@@ -82,7 +82,7 @@ const PlayContent = ({ dataset }: any) => {
       no_of_emp: sizeOfEmp[0]?.answer,
     }).then((res) => {
       const value = res?.data || 0
-      const secRes = value?.replace(/[^0-9\.]+/g, '')
+      const secRes = value.toString()?.replace(/[^0-9\.]+/g, '')
       const setChartVa =
         secRes < 25
           ? 25
