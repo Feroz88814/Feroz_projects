@@ -23,6 +23,14 @@
   @include respond(mobile) {
     margin: 20px 10px;
   }
+  .sticky_card {
+    position: sticky;
+    top: -10px;
+    z-index: 999;
+    // @include respond(mobile) {
+    //   top: 60px;
+    // }
+  }
 }
 
 .textarea {
@@ -153,7 +161,6 @@
 }
 
 .previous {
-
   // border: 1px solid #bcbcbe;
   // border-radius: 6px;
   h2 {
@@ -226,7 +233,6 @@
 
   tbody {
     tr {
-
       // &:last-child{
       //   background-color: red;
       //   td{
@@ -251,6 +257,6 @@
 
 .head {
   font-weight: 600;
-  color: #112C61 !important;
+  color: #112c61 !important;
   font-size: 20px;
 }

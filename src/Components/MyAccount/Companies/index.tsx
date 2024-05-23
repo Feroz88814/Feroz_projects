@@ -115,7 +115,7 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
     <div className={`${myacccountStyle.main_layout}`}>
       <div className={`${myacccountStyle.inner_layout}`}>
         <Tab.Container id="myaccount" defaultActiveKey="0">
-          <Card className="p-4 pb-0">
+        <Card className={`p-4 pb-0 ${myacccountStyle.sticky_card}`}>
             <h1 className="h2 fw-semibold fs-32">
               {myaccount?.personalInfo.firstname +
                 ' ' +

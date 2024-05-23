@@ -42,7 +42,7 @@ const PersonalInfo = ({ data, predata, setLoading }: any) => {
     const reqBody = {
       ...values,
       designation: roles?.[0]?.value,
-      user_profile: image,
+      ...(image ? { company_logo: image } : {}),
     }
     setLoading(true)
 

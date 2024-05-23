@@ -295,7 +295,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
       setCurrentStep(currentStep - 1)
       router.push(`/onboarding/${userType}/${pageSlugs[currentStep - 2]}`)
     } else {
-      router.push(`/onboarding/`)
+      router.push(`/registration/createAccount`)
     }
   }
 

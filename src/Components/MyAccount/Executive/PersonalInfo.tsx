@@ -78,7 +78,9 @@ const PersonalInfo = ({ data }: any) => {
     formData.append('mobile', values.phone)
     formData.append('location', values.location)
     // formData.append('company', values.company)
-    formData.append('user_profile', image)
+    if (image) {
+      formData.append('user_profile', image)
+    }
     formData.append('team_size', values.teamsize)
     formData.append('direct_team_size', values.dirteamsize)
     setLoading(true)
@@ -162,7 +164,7 @@ const PersonalInfo = ({ data }: any) => {
         validationSchema={validationSchema}
         onSubmit={onSubmit}
       >
-        {({ setFieldValue }) => (
+        {({ setFieldValue, values, errors }) => (
           <Form>
             <Card className="mt-4 p-4">
               <h3 className={styles.head}>Personal Information</h3>
@@ -205,7 +207,7 @@ const PersonalInfo = ({ data }: any) => {
                     />
                   </div>
                   <StaticValue desc="Email" value={savedData?.user_email} />
-                  <div className="form-floating form-group col-md-6">
+                  <div className="form-floating form-group col-md-6"  id='current-company-info'>
                     <Field
                       type="text"
                       className="form-control act-border-gray fs-18"
@@ -249,14 +251,9 @@ const PersonalInfo = ({ data }: any) => {
                       onChange={(selected: any) => {
                         setFieldValue('location', selected[0]?.value)
                       }}
-                      values={locationData
-                        ?.map((location: any) => ({
-                          label: location.state,
-                          value: location.state,
-                        }))
-                        ?.filter(
-                          (st: any) => st.label === initialValues.location,
-                        )}
+                      values={[
+                        { label: values.location, value: values.location },
+                      ]}
                       options={
                         locationData &&
                         locationData.map((location: any) => ({
@@ -265,11 +262,14 @@ const PersonalInfo = ({ data }: any) => {
                         }))
                       }
                     />
-                    <ErrorMessage
+                    {/* <ErrorMessage
                       className="error"
                       name="location"
                       component="div"
-                    />
+                    /> */}
+                    {errors.location && (
+                      <p className="error">{errors.location as string}</p>
+                    )}
                   </div>
 
                   <StaticValue desc="Industry" value={curCompany?.industry} />

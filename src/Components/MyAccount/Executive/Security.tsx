@@ -29,14 +29,11 @@ const SecurityInfo = ({ data }: any) => {
       )
       .matches(
         /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
-        'New password must contain at least 8 characters, one letter, one number, and one special character',
+        'Password must contain at least 8 characters, one letter, one number, and one special character',
       ),
     retypePass: Yup.string()
-      .required('Enter retype your password')
-      .oneOf(
-        [Yup.ref('newPass'), ''],
-        'Retyped password must match the new password',
-      ),
+      .required('Re-enter your password')
+      .oneOf([Yup.ref('newPass'), ''], 'Passwords must match'),
   })
 
   const handleChangePassword = (data: any) => {
@@ -46,10 +43,12 @@ const SecurityInfo = ({ data }: any) => {
       confirm_password: data.retypePass,
     }
     changeCurPassword(pwdData)
-      .then(() => {
-        localStorage.removeItem('actu_token')
-        localStorage.removeItem('userDetails')
-        router.push('/login')
+      .then((res) => {
+        if (res.data.success) {
+          showToast(res.data.message, 'success')
+          localStorage.clear()
+          router.push('/login')
+        } else showToast(res.data.message)
       })
       .catch((err) => showToast(err.message))
   }

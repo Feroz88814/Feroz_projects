@@ -96,7 +96,7 @@ export const CompanyCards = ({ companyData }: any) => {
                 item.text === 'Direct Team Size') && (
                 <Link
                   className={`${styles['act-linkedit']} fs-16 act-link act-link--info`}
-                  href={'/executive-dashboard/account'}
+                  href={'/executive-dashboard/account#current-company-info'}
                 >
                   Edit
                 </Link>

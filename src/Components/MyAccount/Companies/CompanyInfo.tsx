@@ -166,7 +166,7 @@ const CompanyInfo = ({ companydata, data, postdata, setLoading }: any) => {
       ...values,
       location: location?.[0]?.value,
       industry_group: industry?.[0]?.value,
-      company_logo: image,
+      ...(image ? { company_logo: image } : {}),
       annual_revenue: sliderValue,
       company_operates_in: sliderValue1,
       ceo_name: ceoname || '',
@@ -632,12 +632,13 @@ const CompanyInfo = ({ companydata, data, postdata, setLoading }: any) => {
               title="Upload Company Logo"
             />
 
-          <div className="my-3 d-flex justify-content-center">
-            <button type="submit" className="act-btn act-btn-primary">
-              Save Changes
-            </button>
-          </div>
-        </Form>)}
+            <div className="my-3 d-flex justify-content-center">
+              <button type="submit" className="act-btn act-btn-primary">
+                Save Changes
+              </button>
+            </div>
+          </Form>
+        )}
       </Formik>
     </div>
   )

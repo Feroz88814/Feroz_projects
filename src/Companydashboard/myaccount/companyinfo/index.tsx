@@ -44,7 +44,9 @@ const PersonalInfo = ({ data }: any) => {
     formData.append('mobile', values.phone)
     formData.append('location', values.location)
     formData.append('company', values.company)
-    formData.append('user_profile', image)
+    if (image) {
+      formData.append('user_profile', image)
+    }
     console.log(formData)
   }
 
