@@ -59,9 +59,7 @@ const CStep3 = (props: any) => {
   )
 
   const [sliderValue, setSliderValue] = useState<any>(sliderValuedefault)
-  const [activeUnit, setActiveUnit] = useState<any>(
-    defaultOptions?.unit_for_min || reDefault.unit_for_min,
-  )
+
   const handleSliderChange = (value: number | number[]) => {
     setSliderValue(value)
   }
@@ -73,7 +71,7 @@ const CStep3 = (props: any) => {
   const handleOptionClick = (option: any) => {
     setSelectedOption(option.label)
     setSelectedRange(option)
-    setActiveUnit(option.unit_for_min)
+    setSliderValue(option.min)
   }
   React.useEffect(() => {
     const convertValue = sliderValue
@@ -91,7 +89,7 @@ const CStep3 = (props: any) => {
 
   React.useEffect(() => {
     handleAfterChange(sliderValue)
-  }, [activeUnit, selectedRange])
+  }, [selectedRange])
 
   const handleAfterChange = (value: any) => {
     const convertValue = value
@@ -132,7 +130,6 @@ const CStep3 = (props: any) => {
                 checked={selectedOption === option.label}
                 onChange={() => {
                   handleOptionClick(option)
-                  setSliderValue(0 as any)
                 }}
               />
               {option.label}
