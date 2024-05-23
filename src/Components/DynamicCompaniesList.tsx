@@ -50,7 +50,7 @@ const DynamicCompaniesList = ({
 
   return (
     <div className="d-flex align-items-center gap-2">
-      <div className="form-floating form-group act-bgtransparent my-3 me-xl-5 pe-xl-5">
+      <div className="form-floating form-group act-bgtransparent my-3 me-xl-5 pe-xl-5 w-100">
         <CustomMultiSelect
           options={names || ''}
           noOptionsMessage={`${

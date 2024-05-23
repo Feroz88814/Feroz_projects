@@ -23,7 +23,7 @@ const AnnualSalary = ({
   answerType,
   industryName,
   revenue,
-  dollarIcon,
+  
 }: any) => {
   const convertDollars = (dollars: any, unit: any) => {
     if (unit === 'K') {
@@ -226,7 +226,7 @@ const AnnualSalary = ({
             onChangeComplete={handleAfterChange}
             unit=""
             format={'dollars'}
-            dollarIcon={dollarIcon}
+            // dollarIcon={dollarIcon}
             step={convertDollars(selectedRange.steps, 'K')}
           />
 

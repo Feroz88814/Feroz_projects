@@ -57,6 +57,7 @@ function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
                 options={options}
                 setSelectedvalues={setJobRoles}
                 selectedvalues={jobRoles}
+                placeholder="Select Industry Sector"
               />
             </div>
 

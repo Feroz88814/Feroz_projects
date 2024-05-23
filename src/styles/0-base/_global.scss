@@ -249,3 +249,7 @@ section {
 .selected {
   color: #336CDC;
 }
+
+.multi-select__clear-indicator {
+  display: none !important;
+}

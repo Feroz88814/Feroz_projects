@@ -37,7 +37,7 @@ const Commonpage3 = (props: any) => {
               }}
             />
             {/* &nbsp;&nbsp;&nbsp;&nbsp; */}
-            <span className={`fs-20  fw-medium ${data.items === yourRole ? 'selected' : ''}`}>
+            <span className={`fs-20 fw-medium ${data.items === yourRole ? 'selected' : ''}`}>
               {data.items || 'Loading...'}
             </span>
           </div>

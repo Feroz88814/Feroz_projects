@@ -24,10 +24,6 @@ const Step2: React.FC<Step2Props> = ({
   defaultCompanies,
 }) => {
   const [jobRoles, setJobRoles] = useState<any[]>([])
-  // const [optionsData, setOptionsData] = useState<any[]>()
-  // const [searchText, setSearchText] = useState<string>('')
-  // const [loading, setLoading] = useState(false)
-  // const [timeoutId, setTimeoutId] = useState<NodeJS.Timeout | null>(null)
   const [companyName, setCompanyName] = useState<any>()
   useEffect(() => {
     setJobRoles(step2Selection)

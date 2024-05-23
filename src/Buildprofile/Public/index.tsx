@@ -286,7 +286,7 @@ const PublicPage = () => {
           )}
 
           {currentStep !== 15 && (
-            <p className="fs-18">
+            <p className="fs-18 ml-2">
               Not sure how Actualized works?{' '}
               <Link
                 className="act-link act-link--pri text-capitalize"
