@@ -11,6 +11,7 @@ import dynamic from 'next/dynamic'
 import { Col } from 'react-bootstrap'
 import Datafetch from '../../Onboarding/DataFetching'
 import { Gatekeeper } from '../../Components/Common/GateKeeper'
+import { currencyFormat } from '../../Components/Common/Methods'
 
 const DashboardLayout = dynamic(
   () => {
@@ -76,12 +77,13 @@ const Executive = () => {
       <h2>Fast, Secure, Easy, and Cost-Effective</h2>
     </>
   )
+
   const specificContent = (
     <ol className={`${styles['custom-list']} fw-medium`}>
       <li className="mb-3">
-        You agree to pay a fee of ${getAmt}, when you offer the job, within one
-        year of starting this search, to any leader on the Actualized candidate
-        list.
+        You agree to pay a fee of {currencyFormat(getAmt)}, when you offer the
+        job, within one year of starting this search, to any leader on the
+        Actualized candidate list.
       </li>
       <li className="mb-3">
         If a leader, after accepting your offer, does not join, or leaves within

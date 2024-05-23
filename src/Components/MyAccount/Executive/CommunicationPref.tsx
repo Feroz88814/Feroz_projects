@@ -335,7 +335,7 @@ const CommunicationsPref = () => {
           </div>
         </Card.Body>
       </Card>
-      <Card className="mt-4 p-4 pb-3">
+      {/* <Card className="mt-4 p-4 pb-3">
         <h4>Updates and News</h4>
         <Card.Body className="ps-0">
           <div className={`row `}>
@@ -382,7 +382,7 @@ const CommunicationsPref = () => {
             </div>
           </div>
         </Card.Body>
-      </Card>
+      </Card> */}
       {/* <Card className="mt-4 p-4 pb-3">
           <h4>Privacy and Data</h4>
           <Card.Body className="ps-0">

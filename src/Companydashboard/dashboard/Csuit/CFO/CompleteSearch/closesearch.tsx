@@ -1,6 +1,7 @@
 import React from 'react'
 // import styles from '../../../../../Companydashboard/dashboard/dashboard.module.scss'
 import Link from 'next/link'
+import { currencyFormat } from '../../../../../Components/Common/Methods'
 const CloseSearch = ({ title, resPayment, pricingAmt }: any) => {
   return (
     <div
@@ -11,7 +12,7 @@ const CloseSearch = ({ title, resPayment, pricingAmt }: any) => {
         <h2 className="fs-20 mt-2">Transactions ID</h2>
         <div className="fw-semibold">{resPayment?.[0]?.transactions_id}</div>
         <div className="p-2 fs-18">
-          {pricingAmt && `Paid a fee of $${pricingAmt} `}
+          {pricingAmt && `Paid a fee of ${currencyFormat(pricingAmt)} `}
         </div>
       </div>
       <div className={`text-center `}>
