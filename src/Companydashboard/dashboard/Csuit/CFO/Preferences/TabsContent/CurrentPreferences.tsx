@@ -23,9 +23,8 @@ function CurrentPreferences({ userData }: any) {
         // },
         {
           name: 'Target Annual Revenue Range',
-          value: `$ ${userData.min_revenue / 1000000 || '--'}M - $ ${
-            userData.max_revenue / 1000000 || '--'
-          }M`,
+          value: `$ ${userData.min_revenue / 1000000 || '--'}M - $ ${userData.max_revenue / 1000000 || '--'
+            }M`,
         },
         {
           name: `Your ${userData?.candidate_role.match(
@@ -34,10 +33,10 @@ function CurrentPreferences({ userData }: any) {
           value: userData.expected_focus_area
             ? userData.expected_focus_area.join(',')
             : [
-                'Margin Expansion',
-                'M&A Experience',
-                'Controls & Risk Management',
-              ],
+              'Margin Expansion',
+              'M&A Experience',
+              'Controls & Risk Management',
+            ],
         },
       ],
     },

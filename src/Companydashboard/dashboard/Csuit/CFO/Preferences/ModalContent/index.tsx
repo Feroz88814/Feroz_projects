@@ -4,6 +4,7 @@ import styles from './modal.module.scss'
 import MyTabsComponent from '../../../../../../Components/Common/navTabs'
 // import MyTabsComponent from '../../../../Common/navTabs';
 import Datafetch from '../../../../../../Onboarding/DataFetching'
+import BackIcon from '../../../../../../Components/Common/BackIcon'
 const CurrentPreferences = lazy(
   () => import('../TabsContent/CurrentPreferences'),
 )
@@ -63,8 +64,9 @@ function ModalContent({ show, handleClose, userData, setLoading }: any) {
         <Offcanvas.Header
           className={`${styles.preferencesModalHead} py-3 px-4`}
           closeButton
+
         >
-          <Offcanvas.Title>Preferences</Offcanvas.Title>
+          <Offcanvas.Title className={styles.modalhead}><BackIcon strokeColor="#000000" onClick={handleClose} className={styles.backicon_style}/>Preferences</Offcanvas.Title>
         </Offcanvas.Header>
         <Offcanvas.Body className={`${styles.preferencesModalBody} p-0`}>
           <div className={`${styles.preferencesTabs}`}>

@@ -253,3 +253,7 @@ section {
 .multi-select__clear-indicator {
   display: none !important;
 }
+
+.offcanvas-backdrop.show {
+  opacity: 0;
+}
