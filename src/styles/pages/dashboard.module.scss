@@ -4,6 +4,7 @@
     width: var(--leftbar-width);
     min-width: var(--leftbar-width);
   }
+
   .act-sideexpand {
     transition: all 0.25s ease-in-out;
     margin-left: var(--leftbar-width);
@@ -17,12 +18,13 @@
   background: var(--white);
   // padding-bottom: 80px;
 
-    &--space {
-        padding: 1.4rem 1.2rem;
-        @include respond(small) {
-            padding: 2.4rem 2.5rem;
-        }
+  &--space {
+    padding: 1.4rem 1.2rem;
+
+    @include respond(small) {
+      padding: 2.4rem 2.5rem;
     }
+  }
 }
 
 .no-border-mobile {
@@ -45,6 +47,7 @@
   color: var(--primary-blue-700);
   display: flex;
   gap: rem(10px);
+
   // text-transform: capitalize;
   @include respond(small) {
     font-size: rem(28px);
@@ -55,20 +58,34 @@
 .act-btnContainer {
   display: flex;
   gap: rem(20px);
+
   .act-btn {
     padding-block: 0.7rem;
   }
 }
 
+.act-backtick {
+  padding: 0 16px !important;
+
+  @include respond(small) {
+    padding: 0 !important;
+  }
+}
+
+.btn-drop-down{
+  padding-left: 16px !important;
+}
 .act-btndownload {
   display: inline-flex;
   align-items: center;
   gap: rem(10px);
   padding-block: 0.6rem;
+
   @include respond(mobile) {
     font-size: rem(14px) !important;
     padding-inline: 1rem;
   }
+
   @include respond(small) {
     padding-block: 0.7rem;
   }
@@ -83,42 +100,48 @@
     .act-card-gradient {
       background: var(--bg-linegradient-trans) !important;
     }
+
     .act-cardrec {
       background: transparent;
     }
+
     .act-btn {
       background: var(--primary-blue-600);
       color: var(--white);
     }
+
     .act-mobile-accordian {
       transform: rotate(0deg);
     }
   }
 }
-@include respond(mobile)  {
-  .act-resp-card{
+
+@include respond(mobile) {
+  .act-resp-card {
     padding: 40px 20px 55px 20px !important;
-    .resp-button-card{
+
+    .resp-button-card {
       margin-top: 45px;
     }
-    .resp-button-card-h1{
+
+    .resp-button-card-h1 {
       font-size: 18px;
     }
+  }
 }
-}
-@include respond(mobile)  {
-  .jobs-resp-card{
-      padding: 0px 17px !important;
-  } 
+
+@include respond(mobile) {
+  .jobs-resp-card {
+    padding: 0px 17px !important;
+  }
 }
 
 
 input[type="number"] {
   -moz-appearance: textfield;
 }
+
 input[type="number"]:hover,
 input[type="number"]:focus {
   -moz-appearance: number-input;
 }
-
-

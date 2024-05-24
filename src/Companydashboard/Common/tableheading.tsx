@@ -67,14 +67,14 @@ const TableHeading = ({
   return (
     <>
       <div className={styles['act-dashboard-content']}>
-        <div className="d-flex align-items-center gap-2">
+        <div className="act-backtick d-flex align-items-center gap-2 ">
           <div className={styles.act_backBtn} onClick={handlePrevStep}>
             <BackIcon strokeColor="#000000" />
           </div>
           <h1 className="act-dashboard-heading fs-26 fw-semibold">{title}</h1>
         </div>
       </div>
-      <div className="btn-drop-down d-flex gap-3 mx-lg-3  mt-lg-0 mt-5" >
+      <div className="btn-drop-down d-flex gap-3 mx-lg-3  mt-lg-0 mt-4" >
         <Dropdown className="txt-blue-50 fw-semibold">
           <Dropdown.Toggle
             variant=""
@@ -82,7 +82,7 @@ const TableHeading = ({
           >
             All Selectors
           </Dropdown.Toggle>
-          <Dropdown.Menu className="fs-16 ">
+          <Dropdown.Menu className="fs-16 w-100 dropdown-style">
             <Dropdown.Item
               key="all"
               className="txt-blue-50 fw-semibold"

@@ -166,6 +166,7 @@
     gap: rem(24px);
   }
 }
+
 .act_radiogroup1 {
   display: grid;
   margin-top: rem(24px);
@@ -177,7 +178,9 @@
     margin-top: rem(35px);
     gap: rem(24px);
   }
-}.act_radiogroup1 {
+}
+
+.act_radiogroup1 {
   display: grid;
   margin-top: rem(24px);
   gap: rem(16px);
@@ -188,7 +191,9 @@
     margin-top: rem(35px);
     gap: rem(24px);
   }
-}.act_radiogroup1 {
+}
+
+.act_radiogroup1 {
   display: grid;
   margin-top: rem(24px);
   gap: rem(16px);
@@ -199,7 +204,9 @@
     margin-top: rem(35px);
     gap: rem(24px);
   }
-}.act_radiogroup1 {
+}
+
+.act_radiogroup1 {
   display: grid;
   margin-top: rem(24px);
   gap: rem(16px);
@@ -255,15 +262,16 @@
   }
 }
 
-.act_stepsthanks{
+.act_stepsthanks {
   @include respond(mobile) {
     margin-top: 8.125rem;
     align-items: center;
     display: flex;
     justify-content: center;
- 
+
     // align-items: center;
   }
+
   @include respond(small) {
     margin-top: 8.125rem;
     align-items: center;
@@ -272,6 +280,7 @@
     text-wrap: nowrap;
   }
 }
+
 .act_backBtn {
   cursor: pointer;
   width: fit-content;
@@ -303,6 +312,7 @@
   flex-direction: column;
   gap: rem(25px);
 
+
   @include respond(mobile) {
     height: 40vh;
     justify-content: flex-end;
@@ -313,6 +323,8 @@
   @include respond(medium) {
     align-items: flex-start;
     gap: rem(40px);
+    height: 100vh;
+    justify-content: end;
 
   }
 }
