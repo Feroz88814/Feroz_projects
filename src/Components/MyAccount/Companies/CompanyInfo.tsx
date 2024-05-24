@@ -57,7 +57,10 @@ const CompanyInfo = ({ companydata, data, postdata, setLoading }: any) => {
   const validationSchema = Yup.object({
     company_name: Yup.string().required('Enter your organization name'),
     website_url: Yup.string().required('Enter your company URL'),
-    about_redback_networks: Yup.string().required('Write about you company'),
+    about_redback_networks: Yup.string()
+      .required('Write about you company')
+      .min(50, 'Description must be at least 50 characters')
+      .max(1000, 'Description must be less than 1000 characters'),
   })
 
   const convertDollars = (dollars: any, unit: any) => {
@@ -202,7 +205,12 @@ const CompanyInfo = ({ companydata, data, postdata, setLoading }: any) => {
     })
   }, [])
 
-  const [companyName, setCompanyName] = useState([])
+  const [companyName, setCompanyName] = useState([
+    {
+      value: companydata?.company_name,
+      label: companydata?.company_name,
+    },
+  ])
 
   return (
     <div>
@@ -360,7 +368,7 @@ const CompanyInfo = ({ companydata, data, postdata, setLoading }: any) => {
                       placeholder=" "
                     />
                     <label htmlFor="floatingInput" className="form-label fs-20">
-                      Website URL
+                      Website URL *
                     </label>
                     <ErrorMessage
                       className="error"
@@ -384,7 +392,7 @@ const CompanyInfo = ({ companydata, data, postdata, setLoading }: any) => {
                       className="form-label fs-20"
                       style={{ fontSize: '0.9rem' }}
                     >
-                      About your company
+                      About your company *
                     </label>
                     <ErrorMessage
                       className="error"

@@ -1,6 +1,7 @@
 @import '../../styles/0-base/functions';
 @import '../../styles/utilities/utilities';
 @import '../../styles/utilities/colors';
+@import '../../styles/components/button.scss';
 
 .company_info {
   .act-rcslider-box {
@@ -259,4 +260,11 @@
   font-weight: 600;
   color: #112c61 !important;
   font-size: 20px;
+}
+.save_btn{
+  width: fit-content !important;
+  padding-left:  40px;
+  padding-right:  40px;
+  @extend .act-btn;
+  @extend .act-btn-primary;
 }

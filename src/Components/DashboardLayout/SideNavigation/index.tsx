@@ -68,7 +68,7 @@ const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
   return (
     <div
       className={`${styles['act-leftside-menu']} ${
-        isExpanded ? styles['act-expanedMenu'] : null
+        isExpanded ? styles['act-expanedMenu'] : ''
       } act-gb-dashboard`}
     >
       {isDesktop && (

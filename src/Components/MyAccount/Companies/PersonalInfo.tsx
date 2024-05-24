@@ -33,8 +33,23 @@ const PersonalInfo = ({ data, predata, setLoading }: any) => {
   }, [])
 
   const validationSchema = Yup.object({
-    first_name: Yup.string().required('Enter your first name'),
-    last_name: Yup.string().required('Enter your last name'),
+    first_name: Yup.string()
+      .required('Enter your first name')
+      .matches(
+        /^[A-Za-z]+$/,
+        'First name must contain only alphabetic characters',
+      )
+      .min(3, 'First name must be at least 3 characters')
+      .max(50, 'First name must be less than 50 characters'),
+
+      last_name: Yup.string()
+      .required('Enter your last name')
+      .matches(
+        /^[A-Za-z]+$/,
+        'Last name must contain only alphabetic characters',
+      )
+      .min(3, 'Last name must be at least 3 characters')
+      .max(50, 'Last name must be less than 50 characters'),
     designation: Yup.string().required('Select your role'),
     phone: Yup.string().required('Enter your phone'),
   })
@@ -42,7 +57,7 @@ const PersonalInfo = ({ data, predata, setLoading }: any) => {
     const reqBody = {
       ...values,
       designation: roles?.[0]?.value,
-      ...(image ? { company_logo: image } : {}),
+      ...(image ? { user_profile: image } : {}),
     }
     setLoading(true)
 
@@ -76,105 +91,106 @@ const PersonalInfo = ({ data, predata, setLoading }: any) => {
         validationSchema={validationSchema}
         onSubmit={onSubmit}
       >
-        <Form>
-          <Card className="mt-4 p-4">
-            <h3 className={styles.head}>Personal Information</h3>
-            <Card.Body className="px-0">
-              <div className="myaccount_form row">
-                <div className="form-floating form-group col-md-6">
-                  <Field
-                    type="text"
-                    className="form-control act-border-gray fs-20"
-                    name="first_name"
-                    id="first_name"
-                    autocomplete="off"
-                    placeholder=" "
-                  />
-                  <label htmlFor="floatingInput" className="form-label fs-20">
-                    First Name*
-                  </label>
-                  <ErrorMessage
-                    className="error"
-                    name="first_name"
-                    component="div"
-                  />
+        {({ dirty, setFieldValue }) => (
+          <Form>
+            <Card className="mt-4 p-4">
+              <h3 className={styles.head}>Personal Information</h3>
+              <Card.Body className="px-0">
+                <div className="myaccount_form row">
+                  <div className="form-floating form-group col-md-6">
+                    <Field
+                      type="text"
+                      className="form-control act-border-gray fs-20"
+                      name="first_name"
+                      id="first_name"
+                      autocomplete="off"
+                      placeholder=" "
+                    />
+                    <label htmlFor="floatingInput" className="form-label fs-20">
+                      First Name*
+                    </label>
+                    <ErrorMessage
+                      className="error"
+                      name="first_name"
+                      component="div"
+                    />
+                  </div>
+                  <div className="form-floating form-group col-md-6">
+                    <Field
+                      type="text"
+                      className="form-control act-border-gray fs-20"
+                      name="last_name"
+                      id="last_name"
+                      autocomplete="off"
+                      placeholder=" "
+                    />
+                    <label htmlFor="floatingInput" className="form-label fs-20">
+                      Last Name*
+                    </label>
+                    <ErrorMessage
+                      className="error"
+                      name="last_name"
+                      component="div"
+                    />
+                  </div>
+                  <div className={`form-group col-md-6`}>
+                    <CustomDropdown
+                      placeholder="Select Role"
+                      className={`${styles.dropdownstyle}`}
+                      values={roles}
+                      onChange={(selected: any) => {
+                        setFieldValue('designation', selected[0]?.value)
+                        setRoles(selected)
+                      }}
+                      options={options}
+                      labelShow
+                      searchable={false}
+                    />
+                    <ErrorMessage
+                      className="error"
+                      name="designation"
+                      component="div"
+                    />
+                  </div>
+                  <div className="form-floating form-group col-md-6">
+                    <Field
+                      type="text"
+                      className="form-control act-border-gray fs-20"
+                      name="phone"
+                      id="phone"
+                      autoComplete="off"
+                      placeholder=" "
+                      onKeyDown={handlePhoneChange}
+                    />
+                    <label htmlFor="floatingInput" className="form-label fs-20">
+                      Phone Number
+                    </label>
+                    <ErrorMessage
+                      className="error"
+                      name="phone"
+                      component="div"
+                    />
+                  </div>
+                  <div className="form-floating form-group col-md-6">
+                    <div className="static-text">Email</div>
+                    <p className="fs-20 fw-medium txt-primary">{data?.email}</p>
+                  </div>
                 </div>
-                <div className="form-floating form-group col-md-6">
-                  <Field
-                    type="text"
-                    className="form-control act-border-gray fs-20"
-                    name="last_name"
-                    id="last_name"
-                    autocomplete="off"
-                    placeholder=" "
-                  />
-                  <label htmlFor="floatingInput" className="form-label fs-20">
-                    Last Name*
-                  </label>
-                  <ErrorMessage
-                    className="error"
-                    name="last_name"
-                    component="div"
-                  />
-                </div>
-                <div className={`form-group col-md-6`}>
-                  <Field
-                    name="designation"
-                    render={({ field }: any) => (
-                      <CustomDropdown
-                        {...field}
-                        placeholder="Select Role"
-                        className={`${styles.dropdownstyle}`}
-                        values={roles}
-                        onChange={(selected: any) => setRoles(selected)}
-                        options={options}
-                        labelShow
-                      />
-                    )}
-                  />
-                  <ErrorMessage
-                    className="error"
-                    name="designation"
-                    component="div"
-                  />
-                </div>
-                <div className="form-floating form-group col-md-6">
-                  <Field
-                    type="text"
-                    className="form-control act-border-gray fs-20"
-                    name="phone"
-                    id="phone"
-                    autoComplete="off"
-                    placeholder=" "
-                    onKeyDown={handlePhoneChange}
-                  />
-                  <label htmlFor="floatingInput" className="form-label fs-20">
-                    Phone Number
-                  </label>
-                  <ErrorMessage
-                    className="error"
-                    name="phone"
-                    component="div"
-                  />
-                </div>
-                <div className="form-floating form-group col-md-6">
-                  <div className="static-text">Email</div>
-                  <p className="fs-20 fw-medium txt-primary">{data?.email}</p>
-                </div>
-              </div>
-            </Card.Body>
-          </Card>
-          <ImageDropZone image={image} setImage={setImage} />
-          <div className="my-3 d-flex justify-content-center">
-            <button
-              style={{ fontSize: '18px' }}
-              type="submit"
-              className="act-btn act-btn-primary"
-            >
-              Save Changes
-            </button>
-          </div>
-        </Form>
+              </Card.Body>
+            </Card>
+            <ImageDropZone image={image} setImage={setImage} />
+            <div className="my-3 d-lg-flex justify-content-center">
+              <button
+                disabled={!dirty}
+                style={{ fontSize: '18px',width:'fit-content' }}
+                type="submit"
+                className={styles.save_btn}
+              >
+                Save Changes
+              </button>
+            </div>
+          </Form>
+        )}
       </Formik>
     </div>
   )

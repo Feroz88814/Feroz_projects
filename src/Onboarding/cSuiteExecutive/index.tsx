@@ -13,7 +13,7 @@ import FifthStep from '../cSuiteExecutive/steps/FifthStep'
 import { VideoTypeProps } from '../../Components/Common/commonTypes'
 import { getDashboarddata } from '../../pages/api/dashboard'
 import Datafetch from '../DataFetching'
-import { saveData } from '../../pages/api/onboarding'
+import { saveData, updateUserdetails } from '../../pages/api/onboarding'
 import BackIcon from '../../Components/Common/BackIcon'
 import { isuserLoggedIn, showToast } from '../../Components/Common/Methods'
 import UserProfile from '../../Components/Common/UserProfile'
@@ -132,6 +132,9 @@ const CsuiteExecutive = (props: VideoTypeProps) => {
                 pathname: `/registration/createAccount`,
               })
             }
+          }
+          if (currentStep === 1) {
+            updateUserdetails()
           }
         })
         .catch((error) => showToast(error.message))
