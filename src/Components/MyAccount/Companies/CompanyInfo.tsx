@@ -62,7 +62,10 @@ const CompanyInfo = ({
   )
   const validationSchema = Yup.object({
     company_name: Yup.string().required('Enter your organization name'),
-    website_url: Yup.string().required('Enter your company URL'),
+    website_url: Yup.string()
+      .url('Invalid URL format')
+      .required('Company Website is required'),
+
     about_redback_networks: Yup.string()
       .required('Write about you company')
       .min(50, 'Description must be at least 50 characters')
