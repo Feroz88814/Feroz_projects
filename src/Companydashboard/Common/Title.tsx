@@ -10,10 +10,16 @@ const HeadingComponent = ({ title, subTitle, crole }: any) => {
           <p>{subTitle}</p>
         </>
       ) : (
-        <div className="d-flex gap-1">
+        <div className="d-flex gap-1 align-items-center">
           <h1 className="act-dashboard-heading fs-26 fw-semibold">{title}</h1>
           {crole && (
-            <h6 className={`${styles.__role_title} fs-16 text-center mx-md-4 `}>{crole}</h6>
+            <h6 className={`${styles.__role_title} fs-16 text-center mx-md-4 `}>
+              {(() => {
+                const start = crole.indexOf('(');
+                const end = crole.indexOf(')');
+                return start !== -1 && end !== -1 ? crole.substring(start + 1, end) : '';
+              })()}
+            </h6>
           )}
         </div>
       )}

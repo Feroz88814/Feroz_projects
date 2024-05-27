@@ -358,7 +358,9 @@
   padding: 0px 24px 0px 40px;
 
   @include respond(mobile) {
-    justify-content: center;
+    display: grid;
+    justify-content: space-between;
+    grid-template-columns: auto auto;
     padding: 20px;
   }
 }

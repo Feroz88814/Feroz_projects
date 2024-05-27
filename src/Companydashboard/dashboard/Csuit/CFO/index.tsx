@@ -12,6 +12,9 @@ import FilterModal from '../CFO/FilterModal'
 import BackIcon from '../../../../Components/Common/BackIcon'
 import HeadingComponent from '../../../Common/Title'
 import ModalOverlay from '../../../../Onboarding/Common/screenOverlay'
+import { Dropdown } from 'react-bootstrap'
+import ThreeDots from '../../../../Components/ThreeDots'
+import { useWindowSize } from '../../../../Components/Common/Methods'
 
 const Dashboard = ({ userData }: any) => {
   const [show, setShow] = useState(false)
@@ -91,12 +94,17 @@ const Dashboard = ({ userData }: any) => {
     router.push('/companieslite/currentsearch')
   }
 
+
+  const { width } = useWindowSize()
+  const desktopWidthThreshold = 768
+  const isDesktop = width >= desktopWidthThreshold
   return (
     <div>
       <DashboardLayout>
         <div
           className={`${styles['act-dashboard-list']} flex-wrap gap-3 pb-md-2 pt-md-4`}
         >
+   
           <div className="d-flex">
             <div
               className={styles.act_backBtn}
@@ -109,56 +117,74 @@ const Dashboard = ({ userData }: any) => {
               title="Current Search"
               crole={userData && userData.candidate_role}
             />
+         </div>
+         <div>
+            {!isDesktop && <Dropdown>
+              <Dropdown.Toggle variant="link" bsPrefix="p-0">
+                <ThreeDots />
+              </Dropdown.Toggle>
+              <Dropdown.Menu>
+
+                <Dropdown.Item onClick={() => setIsFilterModalOpen(true)}>
+                  Filter
+                </Dropdown.Item>
+                <Dropdown.Item onClick={handleShow}>
+                  Preferences
+                </Dropdown.Item>
+              </Dropdown.Menu>
+            </Dropdown>}
           </div>
-          <div
-            className={
-              isCloseSearchVisible
-                ? 'flex-column d-flex gap-2'
-                : 'act-btnContainer'
-            }
-            style={isCloseSearchVisible ? { height: '7vh' } : {}}
-          >
-            {isCloseSearchVisible && (
-              <a
-                className={`${styles['close_righside']}`}
-                href="#"
-                onClick={openCloseSearchModal}
-              >
-                Close Search
-              </a>
-            )}
-            {apiData.length > 1 && (
-              <div
-                className={
-                  isCloseSearchVisible
-                    ? 'act-btn act-border act-border-gray p-2'
-                    : 'act-btn act-border act-border-gray'
-                }
-                onClick={() => setIsFilterModalOpen(true)}
-              >
-                <Image src={filterIcon} alt="download icon" />
-                <span>Filter</span>
-              </div>
-            )}
-            <FilterModal
-              isOpen={isFilterModalOpen}
-              onClose={handleCloseFilterModal}
-              activeKey={activeKey}
-              setFilterData={setFilterData}
-              filterData={filterData}
-              apiData={apiData}
-              setApiData={setApiData}
-            />
-            {!isCloseSearchVisible && (
-              <div
-                className="act-btn act-border act-border-gray"
-                onClick={handleShow}
-              >
-                <Image src={settingsIcon} alt="download icon" />
-                <span>Preferences</span>
-              </div>
-            )}
-          </div>
+          {isDesktop &&
+            <div
+              className={
+                isCloseSearchVisible
+                  ? 'flex-column d-flex gap-2'
+                  : 'act-btnContainer'
+              }
+              style={isCloseSearchVisible ? { height: '7vh' } : {}}
+            >
+              {isCloseSearchVisible && (
+                <a
+                  className={`${styles['close_righside']}`}
+                  href="#"
+                  onClick={openCloseSearchModal}
+                >
+                  Close Search
+                </a>
+              )}
+              {apiData.length > 1 && (
+                <div
+                  className={
+                    isCloseSearchVisible
+                      ? 'act-btn act-border act-border-gray p-2'
+                      : 'act-btn act-border act-border-gray'
+                  }
+                  onClick={() => setIsFilterModalOpen(true)}
+                >
+                  <Image src={filterIcon} alt="download icon" />
+                  <span>Filter</span>
+                </div>
+              )}
+              <FilterModal
+                isOpen={isFilterModalOpen}
+                onClose={handleCloseFilterModal}
+                activeKey={activeKey}
+                setFilterData={setFilterData}
+                filterData={filterData}
+                apiData={apiData}
+                setApiData={setApiData}
+              />
+              {!isCloseSearchVisible && (
+                <div
+                  className="act-btn act-border act-border-gray"
+                  onClick={handleShow}
+                >
+                  <Image src={settingsIcon} alt="download icon" />
+                  <span>Preferences</span>
+                </div>
+              )}
+
+            </div>}
         </div>
         <TabsDasboard
           onTabChange={handleTabChange}
