@@ -16,7 +16,13 @@ import DynamicCompanies from '../../DynamicCompanies'
 
 //import axios from 'axios'
 
-const CompanyInfo = ({ companydata, data, postdata, setLoading }: any) => {
+const CompanyInfo = ({
+  companydata,
+  data,
+  postdata,
+  setLoading,
+  setReload,
+}: any) => {
   const [image, setImage] = useState<any>()
   const [typebusiness, setTypeBusiness] = useState([
     {
@@ -184,9 +190,10 @@ const CompanyInfo = ({ companydata, data, postdata, setLoading }: any) => {
         if (res?.data.success) {
           getUserdetails()
           showToast('Profile updated successfully', 'success')
-          setTimeout(() => {
-            window.location.reload()
-          }, 100)
+          setReload(true)
+          // setTimeout(() => {
+          //   window.location.reload()
+          // }, 100)
         } else {
           showToast('Something went wrong, please try again later')
         }

@@ -23,19 +23,24 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
   const [users, SetUsers] = useState<any>()
 
   const [loading, setLoading] = useState(false)
+  const [reLoad, setReload] = useState<any>()
 
   useEffect(() => {
-    getLoggedInUser().then(() => {
-      setLoading(true)
-      getProfileData()
-        .then((res: any) => {
-          if (res?.data?.success) SetUsers(res?.data?.data[0])
-          else showToast(res.data.message)
-        })
-        .catch((err) => showToast(err.message))
-        .finally(() => setLoading(false))
-    })
-  }, [])
+    if (reLoad || reLoad === undefined) {
+      getLoggedInUser().then(() => {
+        setLoading(true)
+        getProfileData()
+          .then((res: any) => {
+            if (res?.data?.success) {
+              SetUsers(res?.data?.data[0])
+              setReload(false)
+            } else showToast(res.data.message)
+          })
+          .catch((err) => showToast(err.message))
+          .finally(() => setLoading(false))
+      })
+    }
+  }, [reLoad])
   const myaccount = {
     personalInfo: {
       firstname: users?.first_name || '',
@@ -76,6 +81,7 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
       key: 'preferences',
     },
   ]
+
   // Tab components
   const Tab1Content = () => (
     <PersonalInfo
@@ -83,6 +89,7 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
       predata={data}
       postdata={postdata}
       setLoading={setLoading}
+      setReload={setReload}
     />
   )
   const Tab2Content = () => (
@@ -91,6 +98,7 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
       data={data}
       postdata={postdata}
       setLoading={setLoading}
+      setReload={setReload}
     />
   )
   const Tab3Content = () => <SecurityInfo data={users} predata={data} />
@@ -115,7 +123,7 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
     <div className={`${myacccountStyle.main_layout}`}>
       <div className={`${myacccountStyle.inner_layout}`}>
         <Tab.Container id="myaccount" defaultActiveKey="0">
-        <Card className={`p-4 pb-0 ${myacccountStyle.sticky_card}`}>
+          <Card className={`p-4 pb-0 ${myacccountStyle.sticky_card}`}>
             <h1 className="h2 fw-semibold fs-32">
               {myaccount?.personalInfo.firstname +
                 ' ' +
