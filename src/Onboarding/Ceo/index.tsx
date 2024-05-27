@@ -13,7 +13,7 @@ import Datafetch from '../DataFetching'
 import { saveData } from '../../pages/api/onboarding'
 import { getDashboarddata } from '../../pages/api/dashboard'
 import BackIcon from '../../Components/Common/BackIcon'
-import { isuserLoggedIn, showToast } from '../../Components/Common/Methods'
+import { isuserLoggedIn, scrollTop, showToast } from '../../Components/Common/Methods'
 import UserProfile from '../../Components/Common/UserProfile'
 const CEOPage = (props: VideoTypeProps) => {
   const { setIsVideoSmall } = props
@@ -127,6 +127,7 @@ const CEOPage = (props: VideoTypeProps) => {
               })
             }
           }
+          scrollTop()
         })
         .catch((error) => showToast(error.message))
         .finally(() => setLoading(false))
@@ -158,7 +159,7 @@ const CEOPage = (props: VideoTypeProps) => {
   return (
     <>
       {data.length > 0 ? (
-        <div
+        <div id='div'
           className={`${styles.act_onboardContent} ${styles.act_onboardContent__steps} position-relative`}
         >
           {/* Steps container */}

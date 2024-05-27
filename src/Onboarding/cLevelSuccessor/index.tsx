@@ -18,7 +18,11 @@ import { getDashboarddata } from '../../pages/api/dashboard'
 import { saveData } from '../../pages/api/onboarding'
 import BackIcon from '../../Components/Common/BackIcon'
 import UserProfile from '../../Components/Common/UserProfile'
-import { isuserLoggedIn, showToast } from '../../Components/Common/Methods'
+import {
+  isuserLoggedIn,
+  scrollTop,
+  showToast,
+} from '../../Components/Common/Methods'
 const CLevelSuccessor = (props: VideoTypeProps) => {
   const { setIsVideoSmall } = props
 
@@ -132,6 +136,7 @@ const CLevelSuccessor = (props: VideoTypeProps) => {
               })
             }
           }
+          scrollTop()
         })
         .catch((error) => showToast(error.message))
         .finally(() => setLoading(false))
@@ -167,6 +172,7 @@ const CLevelSuccessor = (props: VideoTypeProps) => {
     <>
       {data.length > 0 ? (
         <div
+          id="div"
           className={`${styles.act_onboardContent} ${styles.act_onboardContent__steps} position-relative`}
         >
           <ProgressBar totalSteps={totalSteps} currentStep={currentStep} />

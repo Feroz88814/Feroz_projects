@@ -194,3 +194,11 @@ export const currencyFormat = (value: number) =>
     style: 'currency',
     currency: 'USD',
   }).format(value)
+
+export const scrollTop = () => {
+  let target = document.getElementById('scroll')
+  document.getElementById('div')?.scroll({
+    top: target?.offsetTop,
+    behavior: 'smooth',
+  })
+}

@@ -28,7 +28,7 @@ import {
   getUserdetails,
   saveData,
 } from '../../../pages/api/onboarding'
-import { showToast } from '../../../Components/Common/Methods'
+import { scrollTop, showToast } from '../../../Components/Common/Methods'
 import AnnualSalary from './AnnualSalary'
 
 const RightSideContent = ({ setIsVideoSmall }: any) => {
@@ -77,18 +77,10 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     'ready-to-go',
   ]
 
-  const scroll = () => {
-    let target = document.getElementById('scroll')
-    document.getElementById('div')?.scroll({
-      top: target?.offsetTop,
-      behavior: 'smooth',
-    })
-  }
-
   React.useEffect(() => {
     const pageIndex = pageSlugs.findIndex((x) => x === router.query.info)
     setCurrentStep(pageIndex + 1)
-    scroll()
+    scrollTop()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, router.query.info])
 

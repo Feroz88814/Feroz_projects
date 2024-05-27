@@ -15,7 +15,7 @@ import { getDashboarddata } from '../../pages/api/dashboard'
 import Datafetch from '../DataFetching'
 import { saveData, updateUserdetails } from '../../pages/api/onboarding'
 import BackIcon from '../../Components/Common/BackIcon'
-import { isuserLoggedIn, showToast } from '../../Components/Common/Methods'
+import { isuserLoggedIn, scrollTop, showToast } from '../../Components/Common/Methods'
 import UserProfile from '../../Components/Common/UserProfile'
 const CsuiteExecutive = (props: VideoTypeProps) => {
   const { setIsVideoSmall } = props
@@ -136,6 +136,7 @@ const CsuiteExecutive = (props: VideoTypeProps) => {
           if (currentStep === 1) {
             updateUserdetails()
           }
+          scrollTop()
         })
         .catch((error) => showToast(error.message))
         .finally(() => setLoading(false))
@@ -166,7 +167,7 @@ const CsuiteExecutive = (props: VideoTypeProps) => {
   return (
     <>
       {data.length > 0 ? (
-        <div
+        <div id='div'
           className={`${styles.act_onboardContent} ${styles.act_onboardContent__steps} position-relative`}
         >
           <ProgressBar totalSteps={totalSteps} currentStep={currentStep} />

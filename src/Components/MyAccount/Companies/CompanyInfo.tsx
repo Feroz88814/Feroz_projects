@@ -647,7 +647,7 @@ const CompanyInfo = ({
             <ImageDropZone
               image={image}
               setImage={setImage}
-              title="Upload Company Logo"
+              title="Change Company Logo"
             />
 
             <div className="my-3 d-flex justify-content-center">

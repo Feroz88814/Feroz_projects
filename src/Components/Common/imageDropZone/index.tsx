@@ -7,7 +7,7 @@ import Drop from '../../../../public/images/drop-icon.png'
 const ImageDropZone = ({
   image,
   setImage,
-  title = 'Upload Profile Image',
+  title = 'Change Profile Image',
 }: any) => {
   const handleDrop = (e: React.DragEvent<HTMLLabelElement>) => {
     e.preventDefault()
@@ -22,7 +22,9 @@ const ImageDropZone = ({
 
   const imageOnChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files
-    if (files && files.length > 0) setImage(files[0])
+    if (files && files.length > 0)
+      if (files[0].type.startsWith('image/')) setImage(files[0])
+      else showToast('please select image only')
   }
   return (
     <Card className="mt-4 p-4">

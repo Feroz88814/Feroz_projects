@@ -18,6 +18,7 @@ import {
   getRevenueGrowthData,
 } from '../../../../../pages/api/onboardingSec'
 import { getLoggedInUser } from '../../../../../pages/api/dashboard'
+import ToolTip from '../../../../Common/ToolTip'
 const AnimatedGaugeChart = dynamic(
   () => import('../../../../Common/SpeedMeter/AnimatedGaugeChart'),
   {
@@ -253,12 +254,16 @@ const SeeAllIndex = ({ dataset }: any) => {
           value: revenue,
           dataSet: revChart < 1 ? 0 : revChart,
           containerId: 'revenue_size',
+          description:
+            'Your company revenue, compared to companies in your sector.',
         },
         {
           name: 'Employee Size',
           value: emp,
           dataSet: 0,
           containerId: 'employeeSize',
+          description:
+            'Your company employees, compared to companies in your sector.',
         },
         {
           name: 'Time In Role',
@@ -270,6 +275,8 @@ const SeeAllIndex = ({ dataset }: any) => {
             ),
           },
           containerId: 'timeRole',
+          description:
+            'Your time in role compared to your peers in companies similar to yours in revenue.',
         },
       ],
     },
@@ -281,6 +288,7 @@ const SeeAllIndex = ({ dataset }: any) => {
           value: revenueValue,
           dataSet: revGrow < 1 ? 0 : revGrow,
           containerId: 'revenueGrowth',
+          description: `Your company's revenue growth, compared to peers in the industry group.`,
         },
         {
           name: 'Profit',
@@ -288,6 +296,7 @@ const SeeAllIndex = ({ dataset }: any) => {
           dataSet: marGrow,
           containerId: 'profitGrowth',
           bar_chart: true,
+          description: `Your company's profit, compared to peers in the industry group.`,
         },
         {
           name: 'Value Growth',
@@ -295,6 +304,7 @@ const SeeAllIndex = ({ dataset }: any) => {
           dataSet: valGrow,
           containerId: 'valueRevenue',
           bar_chart: true,
+          description: `Your company's EPS growth, compared to peers in the industry group.`,
         },
       ],
     },
@@ -306,18 +316,22 @@ const SeeAllIndex = ({ dataset }: any) => {
           value: `${pvIndex}`,
           dataSet: pvIndex,
           containerId: 'pvIndex',
+          description: 'Your pay matched with performance in your sector.',
         },
         {
           name: 'PM Index',
           value: `${pmIndex}`,
           dataSet: pmIndex,
           containerId: 'pmIndex',
+          description: `Your pay matched with companies similar in size to your company.`,
         },
         {
           name: 'MA Index',
           value: `${maIndex}`,
           dataSet: maIndex,
           containerId: 'maIndex',
+          description: `Your Market Attractiveness based on pay, 
+          performance and size of your current role..`,
         },
       ],
     },
@@ -346,11 +360,16 @@ const SeeAllIndex = ({ dataset }: any) => {
                         <h6 className="fs-20 fw-semibold">
                           {metric.name}
                           <span>
-                            <Image
-                              className={`${styles.info_circle}`}
-                              src={info}
-                              alt=""
-                            />
+                            <ToolTip title={metric.description}>
+                              <Image
+                                // onClick={() =>
+                                //   showToast(metric.description, 'success')
+                                // }
+                                className={`${styles.info_circle}`}
+                                src={info}
+                                alt=""
+                              />
+                            </ToolTip>
                           </span>
                         </h6>
                         <h6 className="fs-24 txt-blue-50 fw-semibold">
