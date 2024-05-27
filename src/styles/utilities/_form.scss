@@ -72,7 +72,7 @@ textarea.form-control:not(:placeholder-shown) {
 
   // margin-top: 40px;
   @include respond(mobile) {
-    width: 80% !important;
+    width: 100% !important;
     // margin-top: 40px;
   }
 }

@@ -16,6 +16,10 @@
   border-radius: var(--bs-brrd-12);
   padding: 1.2rem 1rem;
   background: var(--white);
+  margin-top: 20px;
+  @include respond(small) {
+    margin-top: 0px;
+}
   // padding-bottom: 80px;
 
   &--space {
@@ -72,9 +76,10 @@
   }
 }
 
-.btn-drop-down{
+.btn-drop-down {
   padding-left: 16px !important;
 }
+
 .act-btndownload {
   display: inline-flex;
   align-items: center;

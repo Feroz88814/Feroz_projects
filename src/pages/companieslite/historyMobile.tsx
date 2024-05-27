@@ -1,0 +1,181 @@
+import React, { useEffect, useState } from 'react'
+import DashboardLayout from '../../Companydashboard'
+import { useRouter } from 'next/router'
+import HeadingComponent from '../../Companydashboard/Common/Title'
+import styles from '../../Companydashboard/dashboard/dashboard.module.scss'
+import { Dropdown, Form } from 'react-bootstrap'
+import BackIcon from '../../Components/Common/BackIcon'
+import Link from 'next/link'
+import { getShortlistedhistory } from '../api/companiesLite'
+import { formatDate } from '../../Components/Common/Methods'
+import { Gatekeeper } from '../../Components/Common/GateKeeper'
+
+const RolesList = () => {
+  const router = useRouter()
+
+  const [history, setHistory] = useState<any>()
+  const [filterData, setFilterData] = useState<any>(history)
+  useEffect(() => {
+    getShortlistedhistory().then((res: any) => {
+      if (res?.data?.status) {
+        setHistory(res?.data?.data)
+      }
+    })
+  }, [])
+  const uniqueYears: Set<number> = new Set()
+  history &&
+    history?.forEach((va: any) => {
+      const dateObj = new Date(va?.search_start_date)
+      uniqueYears.add(dateObj.getFullYear())
+    })
+  const years: number[] = Array.from(uniqueYears)
+
+  const handlePrevStep = () => {
+    router.push('/companieslite/roleslist')
+  }
+  const [checkedYears, setCheckedYears] = React.useState<any[]>([])
+
+  const handleCheckboxChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const { value, checked } = event.target
+    if (checked) {
+      setCheckedYears((prevCheckedYears) => [...prevCheckedYears, value])
+    } else {
+      setCheckedYears((prevCheckedYears) =>
+        prevCheckedYears.filter((year) => year !== value),
+      )
+    }
+  }
+
+  useEffect(() => {
+    const yearFiltered: any = []
+    if (checkedYears.length > 0) {
+      history &&
+        history?.map((va: any) => {
+          const getdate = new Date(va?.search_start_date).getFullYear()
+          if (checkedYears.includes(getdate.toString())) {
+            yearFiltered.push(va)
+          }
+        })
+      setFilterData(yearFiltered)
+    } else {
+      setFilterData(history)
+    }
+  }, [checkedYears, history])
+
+  return (
+    <div>
+      <Gatekeeper>
+        <DashboardLayout>
+          <div className={`${styles['act-list-head']} px-3`}>
+            <div className={styles.act_backBtn} onClick={handlePrevStep}>
+              <BackIcon />
+            </div>
+            <div className={styles['act-dashboard-content']}>
+              <HeadingComponent title="History" />
+            </div>
+            <div className="btn-drop-down1 d-flex gap-3 ">
+              <Dropdown className="d-flex">
+                <Dropdown.Toggle
+                  variant=""
+                  className={` border-black px-5 m-1`}
+                >
+                  All Time
+                </Dropdown.Toggle>
+                <Dropdown.Menu style={{ minWidth: '170px' }} className="p-3">
+                  <Form className="fs-18">
+                    {years &&
+                      years?.map((item: any, index: any) => (
+                        <div key={index}>
+                          <Form.Check
+                            type="checkbox"
+                            label={item}
+                            value={item}
+                            onChange={handleCheckboxChange}
+                          />
+                        </div>
+                      ))}
+                  </Form>
+                </Dropdown.Menu>
+              </Dropdown>
+              <div>
+                <Link
+                  href="/companieslite/executive?modal=true"
+                  className="act-btn act-btn-primary fs-14"
+                >
+                  Start New Search
+                </Link>
+              </div>
+            </div>
+          </div>
+          <div className={`${styles['history-table']} px-3 mb-4`}>
+            <div className={`${styles['history-table-head']} `}>
+              <div className={`${styles['col_3']} align-self-center`}>
+                <p className="fs-16 fw-semibold">Search Start Date</p>
+              </div>
+              <div className={`${styles['col_4']} align-self-center`}>
+                <p className="fs-16 fw-semibold">Name</p>
+              </div>
+              <div className={`${styles['col_5']} align-self-center`}>
+                <p className="fs-16 fw-semibold">Role</p>
+              </div>
+              <div className={`${styles['col_6']} align-self-center`}>
+                <p className="fs-16 fw-semibold">Decision Date</p>
+              </div>
+              <div className={`${styles['col_2']} align-self-center`}>
+                <p className="fs-16 fw-semibold">Processing days</p>
+              </div>
+              <div className={`${styles['col_1']} align-self-center`}>
+                <p className="fs-16 fw-semibold">Status</p>
+              </div>
+            </div>
+            {filterData?.map((item: any, index: number) => (
+              <div
+                key={index}
+                className={`${styles['history-table-body']} d-flex`}
+              >
+                <div className={`${styles['col_3']} align-self-center`}>
+                  <p className="fs-16 fw-semibold">
+                    {item.search_start_date
+                      ? formatDate(item.search_start_date)
+                      : '--'}
+                  </p>
+                </div>
+                <div className={`${styles['col_4']} align-self-center`}>
+                  <p className="fs-16 fw-semibold">{item.name || '--'}</p>
+                </div>
+                <div className={`${styles['col_5']} align-self-center`}>
+                  <p className="fs-16 fw-semibold">{item.role}</p>
+                </div>
+                <div className={`${styles['col_6']} align-self-center`}>
+                  <p className="fs-16 fw-semibold">
+                    {item.decision_date ? formatDate(item.decision_date) : '--'}
+                  </p>
+                </div>
+                <div className={`${styles['col_2']} align-self-center`}>
+                  <p className="fs-16 fw-semibold">
+                    {item.processing_days || '--'}
+                  </p>
+                </div>
+                <div className={`${styles['col_1']} align-self-center`}>
+                  <p
+                    className={`${item.status === 'Accepted' ||
+                      item.status === 'Offer Accepted'
+                      ? styles['accepted']
+                      : item.status === 'Declined'
+                        ? styles['declined']
+                        : ''
+                      } fs-16 fw-semibold `}
+                  >
+                    {item.status || '--'}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </DashboardLayout>
+      </Gatekeeper>
+    </div>
+  )
+}
+
+export default RolesList

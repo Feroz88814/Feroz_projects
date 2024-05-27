@@ -6,9 +6,13 @@
     &__header {
         padding-inline: 1.5rem;
         padding-block: 1.5rem;
-        display: flex;
+        display: block !important;
         align-items: flex-end;
         justify-content: space-between;
+
+        @include respond(small) {
+            display: flex !important;
+        }
     }
 
     &__header-right {
