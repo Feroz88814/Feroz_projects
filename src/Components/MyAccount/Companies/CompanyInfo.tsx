@@ -16,7 +16,13 @@ import DynamicCompanies from '../../DynamicCompanies'
 
 //import axios from 'axios'
 
-const CompanyInfo = ({ companydata, data, postdata, setLoading }: any) => {
+const CompanyInfo = ({
+  companydata,
+  data,
+  postdata,
+  setLoading,
+  setReload,
+}: any) => {
   const [image, setImage] = useState<any>()
   const [typebusiness, setTypeBusiness] = useState([
     {
@@ -56,7 +62,10 @@ const CompanyInfo = ({ companydata, data, postdata, setLoading }: any) => {
   )
   const validationSchema = Yup.object({
     company_name: Yup.string().required('Enter your organization name'),
-    website_url: Yup.string().required('Enter your company URL'),
+    website_url: Yup.string()
+      .url('Invalid URL format')
+      .required('Company Website is required'),
+
     about_redback_networks: Yup.string()
       .required('Write about you company')
       .min(50, 'Description must be at least 50 characters')
@@ -184,9 +193,10 @@ const CompanyInfo = ({ companydata, data, postdata, setLoading }: any) => {
         if (res?.data.success) {
           getUserdetails()
           showToast('Profile updated successfully', 'success')
-          setTimeout(() => {
-            window.location.reload()
-          }, 100)
+          setReload(true)
+          // setTimeout(() => {
+          //   window.location.reload()
+          // }, 100)
         } else {
           showToast('Something went wrong, please try again later')
         }

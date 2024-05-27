@@ -9,7 +9,7 @@ import { showToast } from '../../Common/Methods'
 import { updateMyprofile } from '../../../pages/api/companiesLite'
 import { getUserdetails } from '../../../pages/api/companiesOnboarding'
 
-const PersonalInfo = ({ data, predata, setLoading }: any) => {
+const PersonalInfo = ({ data, predata, setLoading, setReload }: any) => {
   const [roles, setRoles] = useState<any>([])
   const [image, setImage] = useState<any>()
 
@@ -42,7 +42,7 @@ const PersonalInfo = ({ data, predata, setLoading }: any) => {
       .min(3, 'First name must be at least 3 characters')
       .max(50, 'First name must be less than 50 characters'),
 
-      last_name: Yup.string()
+    last_name: Yup.string()
       .required('Enter your last name')
       .matches(
         /^[A-Za-z]+$/,
@@ -66,9 +66,10 @@ const PersonalInfo = ({ data, predata, setLoading }: any) => {
         if (res?.data.success) {
           getUserdetails()
           showToast('Profile updated successfully', 'success')
-          setTimeout(() => {
-            window.location.reload()
-          }, 1000)
+          // setTimeout(() => {
+          //   window.location.reload()
+          // }, 1000)
+          setReload(true)
         } else {
           showToast('Something went wrong, please try again later', 'error')
         }
@@ -182,7 +183,7 @@ const PersonalInfo = ({ data, predata, setLoading }: any) => {
             <div className="my-3 d-lg-flex justify-content-center">
               <button
                 disabled={!dirty}
-                style={{ fontSize: '18px',width:'fit-content' }}
+                style={{ fontSize: '18px', width: 'fit-content' }}
                 type="submit"
                 className={styles.save_btn}
               >

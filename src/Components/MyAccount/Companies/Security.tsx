@@ -30,10 +30,25 @@ const SecurityInfo = ({ data, predata }: any) => {
     { value: 'C-Suite Executive', label: 'C-Suite Executive' },
     { value: 'C-Level Successor', label: 'C-Level Successor' },
   ]
-  const passwordSchema = Yup.object({
+  const passwordSchema = Yup.object().shape({
     oldPass: Yup.string().required('Enter current password'),
-    newPass: Yup.string().required('Enter new password'),
-    retypePass: Yup.string().required('Enter retype your password'),
+    newPass: Yup.string()
+      .required('Enter new password')
+      .test(
+        'passwords-match',
+        'New password must not match old password',
+        function (value) {
+          const oldPassword = this.parent.oldPass
+          return oldPassword && value !== oldPassword
+        },
+      )
+      .matches(
+        /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
+        'Password must contain at least 8 characters, one letter, one number, and one special character',
+      ),
+    retypePass: Yup.string()
+      .required('Re-enter your password')
+      .oneOf([Yup.ref('newPass'), ''], 'Passwords must match'),
   })
 
   const [roles, setRoles] = useState()
@@ -44,10 +59,12 @@ const SecurityInfo = ({ data, predata }: any) => {
       confirm_password: data.retypePass,
     }
     changeCompanyPassword(pwdData)
-      .then(() => {
-        localStorage.removeItem('actu_token')
-        localStorage.removeItem('userDetails')
-        router.push('/login')
+      .then((res) => {
+        if (res.data.success) {
+          showToast(res.data.message, 'success')
+          localStorage.clear()
+          router.push('/companies/login')
+        } else showToast(res.data.message)
       })
       .catch((err) => showToast(err.message))
   }
@@ -71,9 +88,7 @@ const SecurityInfo = ({ data, predata }: any) => {
           <div className={`${styles.security_tab} row `}>
             <div className="form-floating form-group col-md-5 ">
               <div className="static-text">Email Id</div>
-              <p className="fs-18 fw-semibold">
-                {data?.email }
-              </p>
+              <p className="fs-18 fw-semibold">{data?.email}</p>
             </div>
             <div className="form-floating form-group col-md-5">
               <div className="static-text">Phone Number</div>
@@ -157,7 +172,10 @@ const SecurityInfo = ({ data, predata }: any) => {
                   </button>
                 </div>
                 <div className="ms-md-3 mt-md-0 mt-3">
-                  <button type="button" className="act-btn act-border act-border-gray">
+                  <button
+                    type="button"
+                    className="act-btn act-border act-border-gray"
+                  >
                     Forgot password
                   </button>
                 </div>
@@ -295,8 +313,10 @@ const SecurityInfo = ({ data, predata }: any) => {
         </h6>
         <div className="my-3">
           <button
-              onClick={handleDeleteAccount}
-              type="submit" className="act-btn act-border act-border-pri">
+            onClick={handleDeleteAccount}
+            type="submit"
+            className="act-btn act-border act-border-pri"
+          >
             Delete Account
           </button>
         </div>
