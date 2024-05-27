@@ -148,7 +148,7 @@ const SecurityInfo = ({ data, predata }: any) => {
                 </div>
                 <div className="form-floating col-md-4">
                   <Field
-                    type="text"
+                    type="password"
                     className="form-control act-border-gray fs-20"
                     name="retypePass"
                     id="retypePass"
