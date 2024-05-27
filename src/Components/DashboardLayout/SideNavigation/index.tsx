@@ -95,14 +95,18 @@ const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
                 className={`${styles.sidemenulink} fs-18`}
                 onClick={() => router.push(`/${module}/${page.slug}`)}
               >
-                {width < 768 || isExpanded ? (
+                {width < 768 ||
+                isExpanded ||
+                router.asPath === `/${module}/${page.slug}` ? (
                   <Image src={page.icon} alt="icon" />
                 ) : (
                   <ToolTip title={page.name}>
                     <Image src={page.icon} alt="icon" />
                   </ToolTip>
                 )}
-                {(isExpanded || !isDesktop) && <span style={{whiteSpace:'pre'}}>{page.name}</span>}
+                {(isExpanded || !isDesktop) && (
+                  <span style={{ whiteSpace: 'pre' }}>{page.name}</span>
+                )}
               </div>
             </li>
           ))}

@@ -156,7 +156,7 @@ const SecurityInfo = ({ data, predata }: any) => {
                     placeholder=" "
                   />
                   <label htmlFor="floatingInput" className="form-label fs-20">
-                    Re-typeyour password
+                    Re-type your password
                   </label>
                   <ErrorMessage
                     className="error"
@@ -173,6 +173,7 @@ const SecurityInfo = ({ data, predata }: any) => {
                 </div>
                 <div className="ms-md-3 mt-md-0 mt-3">
                   <button
+                  onClick={()=>router.push('/companies/login/forgot-password')}
                     type="button"
                     className="act-btn act-border act-border-gray"
                   >
@@ -309,7 +310,7 @@ const SecurityInfo = ({ data, predata }: any) => {
       <Card className="mt-4 p-4 pb-3 security_tab">
         <h4>Remove this account from Actualized</h4>
         <h6 className="fs-18 subtitle  txt-gray-40 fw-reg">
-          The new password should be 8 characters long
+        If removed, {data?.first_name} will lose access to connected experience. 
         </h6>
         <div className="my-3">
           <button
