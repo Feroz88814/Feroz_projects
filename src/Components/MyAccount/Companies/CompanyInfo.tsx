@@ -385,7 +385,7 @@ const CompanyInfo = ({ companydata, data, postdata, setLoading }: any) => {
                       id="about_redback_networks"
                       multiline
                       row={5}
-                      placeholder=" "
+                      placeholder="Enter your message here"
                     />
                     <label
                       htmlFor="floatingInput"
@@ -440,7 +440,7 @@ const CompanyInfo = ({ companydata, data, postdata, setLoading }: any) => {
                         }
                         value={sliderValue}
                         onChange={handleSliderChange}
-                        unit={selectedRange.unit_for_min}
+                        unit={'MN'}
                         format={'dollars'}
                         dollarIcon={'$'}
                         step={convertDollars(selectedRange.steps, 'Mn')}

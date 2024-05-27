@@ -59,9 +59,9 @@ export const useWindowSize = (): WindowSize => {
 
 export const currencyConverter = (number: any) => {
   if (number >= 1000000000) {
-    return (number / 1000000000).toFixed(2) + 'B'
+    return (number / 1000000000).toFixed(2) + 'Bn'
   } else if (number >= 1000000) {
-    return (number / 1000000).toFixed(2) + 'M'
+    return (number / 1000000).toFixed(2) + 'Mn'
   } else if (number >= 1000) {
     return (number / 1000).toFixed(2) + 'k'
   } else {
@@ -70,9 +70,9 @@ export const currencyConverter = (number: any) => {
 }
 export const currConvPointValues = (number: any) => {
   if (number >= 1000000000) {
-    return (number / 1000000000).toFixed(2) + 'B'
+    return (number / 1000000000).toFixed(2) + 'Bn'
   } else if (number >= 1000000) {
-    return (number / 1000000).toFixed(2) + 'M'
+    return (number / 1000000).toFixed(2) + 'Mn'
   } else if (number >= 1000) {
     return (number / 1000).toFixed(2) + 'k'
   } else {

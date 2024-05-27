@@ -318,12 +318,13 @@
     justify-content: flex-end;
     width: 100%;
     padding-top: rem(62px);
+    height: 100vh;
   }
 
   @include respond(medium) {
     align-items: flex-start;
     gap: rem(40px);
-    height: 100vh;
+
     justify-content: end;
 
   }

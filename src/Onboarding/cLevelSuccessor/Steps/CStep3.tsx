@@ -166,7 +166,7 @@ const CStep3 = (props: any) => {
           </p>
         </div> */}
         {selectedRange.label !== 'Above $100 Bn' && (
-          <div className="mt-5 pt-4 pt-md-2">
+          <div className="mt-5 pt-4 pt-md-2" style={{marginRight:"20px"}}>
             <RangeSlider
               min={parseInt(selectedRange.min)}
               max={parseInt(selectedRange.max)}
