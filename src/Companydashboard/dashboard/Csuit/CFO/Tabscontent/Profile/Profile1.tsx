@@ -1,10 +1,12 @@
 import React from 'react'
 import ProfileHead from '../../Profilehead'
 import styles from '../../Tabsdasboard/tabsdashboard.module.scss'
-import TotalExprience from '../../Tabsdasboard/Totalexp'
+import TotalExprience from '../../../../../../Components/DashboardLayout/Portfolio/totalExprience'
+// import TotalExprience from '../../Tabsdasboard/Totalexp'
 
 const Profile1 = ({ filteredUserData, setLoading }: any) => {
   const isWithdrawn = filteredUserData[0]?.shortlisted_status === 'Withdrawn'
+  console.log('raj', filteredUserData)
   return (
     <div>
       {filteredUserData && filteredUserData.length > 0 && (
@@ -31,7 +33,12 @@ const Profile1 = ({ filteredUserData, setLoading }: any) => {
             }`}
           >
             {filteredUserData && filteredUserData.length > 0 && (
-              <TotalExprience companiesData12={filteredUserData} />
+              <TotalExprience
+                companiesData12={
+                  filteredUserData?.[0]?.user_experience?.[1]?.totalExperienceByUserId
+                    // .totalExperienceByRole?.[0] 
+                }
+              />
             )}
           </div>
         </>

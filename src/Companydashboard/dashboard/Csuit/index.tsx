@@ -96,6 +96,12 @@ const Executive = () => {
           .catch((err) => showToast(err.message))
           .finally(() => setLoading(false))
       } else if (currentStep == 2) {
+        if (+formData[2].inp3 > +formData[2].inp4) {
+          showToast('minimum range cannot be greater than the maximum range')
+          setLoading(false)
+          return
+        }
+        setLoading(true)
         const reqPayload: any = {
           search_id: searchId,
           target_industry: formData[2].select.map((x: any) => x.value),
@@ -111,6 +117,13 @@ const Executive = () => {
           .catch((err) => showToast(err.message))
           .finally(() => setLoading(false))
       } else if (currentStep == 3) {
+        if (+formData[3].inp4 > +formData[3].inp5) {
+          showToast('minimum range cannot be greater than the maximum range')
+          setLoading(false)
+          return
+        }
+        setLoading(true)
+
         const reqPayload: any = {
           search_id: searchId,
           target_industry: formData[2].select.map((x: any) => x.value),

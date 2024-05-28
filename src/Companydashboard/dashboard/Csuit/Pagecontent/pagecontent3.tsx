@@ -78,9 +78,9 @@ const PageContent2 = (props: any) => {
 
   useEffect(() => {
     handleChange(formData)
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [formData])
-  
+
   return (
     <>
       <Formik
@@ -104,7 +104,9 @@ const PageContent2 = (props: any) => {
 
             <MultiSelect
               options={options}
-              setSelectedvalues={(v: never[]) => handleInput('select', v)}
+              setSelectedvalues={(v: never[]) =>
+                handleInput('select', v?.length > 0 ? v : '')
+              }
               selectedvalues={formData['select']}
             />
 

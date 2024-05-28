@@ -65,7 +65,9 @@ const PageContent2 = (props: any) => {
             </h4>
             <MultiSelect
               options={options}
-              setSelectedvalues={(v: never[]) => handleInput('select', v)}
+              setSelectedvalues={(v: never[]) =>
+                handleInput('select', v?.length > 0 ? v : '')
+              }
               selectedvalues={formData['select']}
               isClearable={false}
               placeholder="Select Industry Sector"
