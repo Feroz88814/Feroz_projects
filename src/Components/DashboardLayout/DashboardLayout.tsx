@@ -3,7 +3,11 @@ import React, { ReactNode, useEffect, useState } from 'react'
 import styles from '../../Components/DashboardLayout/dashboardLayout.module.scss'
 import SideNavigation from './SideNavigation'
 import NavbarCustom from './navbarCustom'
-import { useRemoveBodyBorder, useWindowSize } from '../Common/Methods'
+import {
+  CapitalizeFirstLetter,
+  useRemoveBodyBorder,
+  useWindowSize,
+} from '../Common/Methods'
 import dashboardIcon from '../../../public/images/svg/dashboard/dashboard.svg'
 // import insightsIcon from '../../../public/images/svg/dashboard/insights.svg'
 import newsIcon from '../../../public/images/svg/dashboard/news.svg'
@@ -45,7 +49,11 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
   useRemoveBodyBorder()
   const [user, setUser] = useState<any>(null)
   const authorName =
-    user?.first_name + (user?.last_name ? ' ' + user?.last_name : '') ||
+    (user &&
+      CapitalizeFirstLetter(user?.first_name) +
+        (user?.last_name
+          ? ' ' + CapitalizeFirstLetter(user?.last_name)
+          : '')) ||
     'John Doe'
   const role = user?.user_role
     ? typeof user?.user_role === 'object'

@@ -29,8 +29,12 @@ const Dashboard = () => {
       .catch((err) => console.log(err))
     const loggedInuser: any = getLoggedInUser()
     if (loggedInuser) {
-      const user = JSON.parse(loggedInuser)
-      setName(user?.first_name + ' ' + user?.last_name)
+      const usera = JSON.parse(loggedInuser)
+      setName(
+        CapitalizeFirstLetter(usera?.first_name) +
+          ' ' +
+          CapitalizeFirstLetter(usera?.last_name),
+      )
     }
   }, [])
 
@@ -58,11 +62,7 @@ const Dashboard = () => {
       <div
         className={`${styles['act-dashboard-head']} py-2 py-md-2 mt-3 mt-md-3`}
       >
-        {name && (
-          <HeadingComponent
-            title={`${CapitalizeFirstLetter(name)}'s Dashboard`}
-          />
-        )}
+        {name && <HeadingComponent title={`${name}'s Dashboard`} />}
         {isDesktop ? (
           <div className="act-btnContainer">
             <div
