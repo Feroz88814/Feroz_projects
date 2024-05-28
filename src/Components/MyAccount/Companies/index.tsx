@@ -1,6 +1,10 @@
 import React, { ReactNode, useEffect, useState } from 'react'
 import { Card, Tab } from 'react-bootstrap'
-import { showToast, useRemoveBodyBorder } from '../../Common/Methods'
+import {
+  CapitalizeFirstLetter,
+  showToast,
+  useRemoveBodyBorder,
+} from '../../Common/Methods'
 import myacccountStyle from '../Myaccount.module.scss'
 import CustomTabs from '../../DashboardLayout/Common/customTabs'
 import PersonalInfo from './PersonalInfo'
@@ -125,9 +129,9 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
         <Tab.Container id="myaccount" defaultActiveKey="0">
           <Card className={`p-4 pb-0 ${myacccountStyle.sticky_card}`}>
             <h1 className="h2 fw-semibold fs-32">
-              {myaccount?.personalInfo.firstname +
+              {CapitalizeFirstLetter(myaccount?.personalInfo.firstname) +
                 ' ' +
-                myaccount?.personalInfo.lastname +
+                CapitalizeFirstLetter(myaccount?.personalInfo.lastname) +
                 "'s Account"}{' '}
             </h1>
             <CustomTabs

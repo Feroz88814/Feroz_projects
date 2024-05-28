@@ -18,10 +18,12 @@ import {
   searchLocationData,
 } from '../../../pages/api/companiesLite'
 import DynamicForm from './PrevCompanyInfo'
+import { useRouter } from 'next/router'
 
 const PersonalInfo = ({ data }: any) => {
   const [savedData, setSavedData] = useState<any>({})
   const [curCompany, setCurCompany] = useState<any>({})
+  const router = useRouter()
   const initialValues = {
     firstname: savedData?.first_name,
     lastname: savedData?.last_name,
@@ -88,9 +90,13 @@ const PersonalInfo = ({ data }: any) => {
       .then((res) => {
         showToast(res.data.message, 'success')
         updateUserdetails()
-        setTimeout(() => {
-          window.location.reload()
-        }, 800)
+        if (window.location.hash === '#current-company-info') {
+          router.push('/executive-dashboard/portfolio')
+        } else {
+          setTimeout(() => {
+            window.location.reload()
+          }, 800)
+        }
       })
       .catch((err) => showToast(err.message))
       .finally(() => setLoading(false))
@@ -109,7 +115,6 @@ const PersonalInfo = ({ data }: any) => {
     }
     searchCompanyData(reqBody).then((res: any) => {
       if (res?.data.success) {
-        console.log('', res.data.success)
         setOptionsData(res.data.data.results)
       } else {
         console.log('Failed to fetch company data')
@@ -207,7 +212,10 @@ const PersonalInfo = ({ data }: any) => {
                     />
                   </div>
                   <StaticValue desc="Email" value={savedData?.user_email} />
-                  <div className="form-floating form-group col-md-6"  id='current-company-info'>
+                  <div
+                    className="form-floating form-group col-md-6"
+                    id="current-company-info"
+                  >
                     <Field
                       type="text"
                       className="form-control act-border-gray fs-18"

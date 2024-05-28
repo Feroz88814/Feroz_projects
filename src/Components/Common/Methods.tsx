@@ -202,3 +202,7 @@ export const scrollTop = () => {
     behavior: 'smooth',
   })
 }
+
+export const CapitalizeFirstLetter = (str: any) => {
+  return str.length ? str.charAt(0).toUpperCase() + str.slice(1) : str
+}
