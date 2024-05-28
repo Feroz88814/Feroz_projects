@@ -15,10 +15,14 @@ import ModalOverlay from '../../../../Onboarding/Common/screenOverlay'
 import { Dropdown } from 'react-bootstrap'
 import ThreeDots from '../../../../Components/ThreeDots'
 import { useWindowSize } from '../../../../Components/Common/Methods'
+import MobileFilter from './Preferences/MobileFilter'
 
 const Dashboard = ({ userData }: any) => {
   const [show, setShow] = useState(false)
+  const [shows, setShows] = useState(false);
   const handleShow = () => setShow(true)
+  const handleShoww = () => setShows(true)
+  const handleClos = () => setShows(false)
   const handleClose = () => setShow(false)
   const router = useRouter()
   const [activeKey, setActiveKey] = useState<string>('')
@@ -104,7 +108,7 @@ const Dashboard = ({ userData }: any) => {
         <div
           className={`${styles['act-dashboard-list']} flex-wrap gap-3 pb-md-2 pt-md-4`}
         >
-   
+
           <div className="d-flex">
             <div
               className={styles.act_backBtn}
@@ -117,15 +121,15 @@ const Dashboard = ({ userData }: any) => {
               title="Current Search"
               crole={userData && userData.candidate_role}
             />
-         </div>
-         <div>
+          </div>
+          <div>
             {!isDesktop && <Dropdown>
               <Dropdown.Toggle variant="link" bsPrefix="p-0">
                 <ThreeDots />
               </Dropdown.Toggle>
               <Dropdown.Menu>
 
-                <Dropdown.Item onClick={() => setIsFilterModalOpen(true)}>
+                <Dropdown.Item onClick={handleShoww}>
                   Filter
                 </Dropdown.Item>
                 <Dropdown.Item onClick={handleShow}>
@@ -165,7 +169,7 @@ const Dashboard = ({ userData }: any) => {
                   <span>Filter</span>
                 </div>
               )}
-              <FilterModal
+              {isDesktop && <FilterModal
                 isOpen={isFilterModalOpen}
                 onClose={handleCloseFilterModal}
                 activeKey={activeKey}
@@ -173,7 +177,8 @@ const Dashboard = ({ userData }: any) => {
                 filterData={filterData}
                 apiData={apiData}
                 setApiData={setApiData}
-              />
+              />}
+
               {!isCloseSearchVisible && (
                 <div
                   className="act-btn act-border act-border-gray"
@@ -219,6 +224,14 @@ const Dashboard = ({ userData }: any) => {
         userData={userData}
         setLoading={setLoading}
       />
+      {!isDesktop && <MobileFilter
+        show={shows}
+        handleClose={handleClos}
+        setFilterData={setFilterData}
+        filterData={filterData}
+        apiData={apiData}
+        setApiData={setApiData}
+        activeKey={activeKey} />}
       {loading && <ModalOverlay />}
     </div>
   )
