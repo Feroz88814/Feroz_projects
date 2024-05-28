@@ -61,11 +61,13 @@ const CompanyInfo = ({
     }),
   )
   const validationSchema = Yup.object({
-    company_name: Yup.string().required('Enter your organization name'),
+    company_name: Yup.string().required('Enter your company name'),
     website_url: Yup.string()
       .url('Invalid URL format')
-      .required('Company Website is required'),
-
+      .required('Company website is required'),
+    location: Yup.string().required('Enter your location'),
+    company_type: Yup.string().required('Choose your type of business'),
+    industry_group: Yup.string().required('Choose your industry'),
     about_redback_networks: Yup.string()
       .required('Write about you company')
       .min(50, 'Description must be at least 50 characters')
@@ -221,7 +223,6 @@ const CompanyInfo = ({
       label: companydata?.company_name,
     },
   ])
-
   return (
     <div>
       <Formik
@@ -241,47 +242,19 @@ const CompanyInfo = ({
                       setValues={setCompanyName}
                       onChange={(selected: any) => {
                         setCompanyName(selected)
-                        setFieldValue('company_name', selected[0]?.value)
+                        setFieldValue(
+                          'company_name',
+                          selected[0]?.value || null,
+                        )
                       }}
                     />
+                    <ErrorMessage
+                      className="error"
+                      name="company_name"
+                      component="div"
+                    />
                   </div>
-                  {/*
-                   <div className="form-floating form-group col-md-6">
-                  <Field
-                    type="text"
-                    className="form-control act-border-gray fs-20"
-                    name="company_name"
-                    id="company_name"
-                    autocomplete="off"
-                    placeholder=" "
-                  />
-                  <label htmlFor="floatingInput" className="form-label fs-20">
-                    Name of the organization
-                  </label>
-                  <ErrorMessage
-                    className="error"
-                    name="company_name"
-                    component="div"
-                  />
-                </div> */}
-                  {/* <div className="form-floating form-group col-md-6">
-                <Field
-                  type="text"
-                  className="form-control act-border-gray fs-20"
-                  name="location"
-                  id="location"
-                  autocomplete="off"
-                  placeholder=" "
-                />
-                <label htmlFor="floatingInput" className="form-label fs-20">
-                  Location
-                </label>
-                <ErrorMessage
-                  className="error"
-                  name="location"
-                  component="div"
-                />
-              </div> */}
+
                   <div
                     className={`form-floating form-group customStyle col-md-6`}
                   >
@@ -293,7 +266,13 @@ const CompanyInfo = ({
                           placeholder="Location"
                           className={`${styles.dropdownstyle}`}
                           values={location}
-                          onChange={(selected: any) => setLocation(selected)}
+                          onChange={(selected: any) => {
+                            setLocation(selected),
+                              setFieldValue(
+                                'location',
+                                selected[0]?.value || null,
+                              )
+                          }}
                           options={
                             locationData &&
                             locationData.map((location: any) => ({
@@ -303,19 +282,9 @@ const CompanyInfo = ({
                           }
                           labelShow
                         />
-                        // <Field
-                        //   type="text"
-                        //   className="form-control act-border-gray fs-20"
-                        //   name="location"
-                        //   id="location"
-                        //   autocomplete="off"
-                        //   placeholder=" "
-                        // />
                       )}
                     />
-                    {/* <label htmlFor="floatingInput" className="form-label fs-20">
-                    Location
-                  </label> */}
+
                     <ErrorMessage
                       className="error"
                       name="location"
@@ -331,9 +300,13 @@ const CompanyInfo = ({
                           placeholder="Type of Business"
                           className={`${styles.dropdownstyle}`}
                           values={typebusiness}
-                          onChange={(selected: any) =>
+                          onChange={(selected: any) => {
                             setTypeBusiness(selected)
-                          }
+                            setFieldValue(
+                              'company_type',
+                              selected[0]?.value || null,
+                            )
+                          }}
                           options={options}
                           labelShow
                         />
@@ -355,7 +328,13 @@ const CompanyInfo = ({
                           placeholder="Industry"
                           className={`${styles.dropdownstyle}`}
                           values={industry}
-                          onChange={(selected: any) => setIndustry(selected)}
+                          onChange={(selected: any) => {
+                            setIndustry(selected),
+                              setFieldValue(
+                                'industry_group',
+                                selected[0]?.value || null,
+                              )
+                          }}
                           options={industryOptions}
                           labelShow
                         />
