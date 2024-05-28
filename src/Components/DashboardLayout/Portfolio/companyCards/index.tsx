@@ -14,21 +14,23 @@ interface companyDataItem {
   icon: any
 }
 
-export const CompanyCards = ({ companyData }: any) => {
+export const CompanyCards = ({ companyData, edit }: any) => {
   // const revenue = companyData?.filter(
   //   (va: any) => va.answer_type === 'revenue',
   // )?.[0]?.answers
-  const rev = companyData?.revenue ? currencyConverter(companyData?.revenue) : '--'
+  const rev = companyData?.revenue
+    ? currencyConverter(companyData?.revenue)
+    : '--'
   // const noOfemp = companyData?.filter(
   //   (va: any) =>
   //     va.answer_type === 'employees' || va.answer_type === 'cEmployees',
   // )?.[0]?.answers
-  const emp = companyData?.employees|| '--'
+  const emp = companyData?.employees || '--'
   // const teamSize = companyData?.filter((va: any) => va.user_data)?.[0]
   //   ?.user_data?.[0]
-  const sizeOfteam = companyData?.teamSize|| '--'
+  const sizeOfteam = companyData?.teamSize || '--'
 
-  const directTeam = companyData?.directTeam||'--'
+  const directTeam = companyData?.directTeam || '--'
 
   const companyDatas: companyDataItem[] = [
     {
@@ -93,14 +95,15 @@ export const CompanyCards = ({ companyData }: any) => {
               {/* condition to apply*/}
 
               {(item.text === 'Team Size' ||
-                item.text === 'Direct Team Size') && (
-                <Link
-                  className={`${styles['act-linkedit']} fs-16 act-link act-link--info`}
-                  href={'/executive-dashboard/account#current-company-info'}
-                >
-                  Edit
-                </Link>
-              )}
+                item.text === 'Direct Team Size') &&
+                edit && (
+                  <Link
+                    className={`${styles['act-linkedit']} fs-16 act-link act-link--info`}
+                    href={'/executive-dashboard/account#current-company-info'}
+                  >
+                    Edit
+                  </Link>
+                )}
             </div>
           </div>
         </li>

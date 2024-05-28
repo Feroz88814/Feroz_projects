@@ -2,11 +2,42 @@ import React from 'react'
 import ProfileHead from '../../Profilehead'
 import styles from '../../Tabsdasboard/tabsdashboard.module.scss'
 import TotalExprience from '../../../../../../Components/DashboardLayout/Portfolio/totalExprience'
+import CompanySize from '../../../../../../Components/DashboardLayout/Portfolio/companySize'
+import WorkExperience from '../../../../../../Components/DashboardLayout/Portfolio/workExprience'
+import axios from 'axios'
+import { base_url } from '../../../../../../pages/api/base'
+import Achievements from '../../../../../../Components/DashboardLayout/Portfolio/Achievements'
 // import TotalExprience from '../../Tabsdasboard/Totalexp'
 
 const Profile1 = ({ filteredUserData, setLoading }: any) => {
   const isWithdrawn = filteredUserData[0]?.shortlisted_status === 'Withdrawn'
-  console.log('raj', filteredUserData)
+  const companyInfo =
+    filteredUserData?.[0]?.user_experience?.[0]?.totalExperienceByRole?.[0]
+      ?.userData?.[0]
+
+  const companySize = {
+    revenue: companyInfo?.revenue,
+    employees: companyInfo?.number_of_employees,
+    teamSize: companyInfo?.team_size,
+    directTeam: companyInfo?.direct_team_size,
+  }
+
+  const [options, setOptions] = React.useState<any>([])
+
+  React.useEffect(() => {
+    axios
+      .post(base_url + '/csute-onboarding-eighty', {
+        csutes: ['ceo'],
+      })
+      .then((res: any) => {
+        const findOptions: any = res?.data?.data?.filter(
+          (itm: any) => itm.keyAttr === 'my-top-three-achievements',
+        )
+        setOptions(findOptions)
+      })
+      .catch((err: any) => alert(err.message))
+  }, [])
+
   return (
     <div>
       {filteredUserData && filteredUserData.length > 0 && (
@@ -28,16 +59,32 @@ const Profile1 = ({ filteredUserData, setLoading }: any) => {
             )}
           </div>
           <div
-            className={`m-lg-4 mt-2 ${
+            className={`d-flex flex-column gap-3 m-lg-4 mt-2 ${
               isWithdrawn ? styles['act-profile-withdrawn'] : ''
             }`}
           >
             {filteredUserData && filteredUserData.length > 0 && (
               <TotalExprience
                 companiesData12={
-                  filteredUserData?.[0]?.user_experience?.[1]?.totalExperienceByUserId
-                    // .totalExperienceByRole?.[0] 
+                  filteredUserData?.[0]?.user_experience?.[0]
+                    ?.totalExperienceByRole?.[0]
                 }
+              />
+            )}
+            {companyInfo && <CompanySize data={companySize} />}
+            <WorkExperience
+              companiesData={
+                filteredUserData?.[0]?.user_experience?.[0]
+                  ?.totalExperienceByUserId
+              }
+            />
+            {options.length > 0 && (
+              <Achievements
+                achimentData={
+                  filteredUserData?.[0]?.user_experience?.[0]
+                    ?.totalExperienceByRole?.[0]?.userData?.[0]?.achivements
+                }
+                data={options}
               />
             )}
           </div>

@@ -7,7 +7,6 @@ const ProgressBarComponent = dynamic(() => import('./Svg/halfPie'), {
 })
 
 const TotalExperience = ({ companiesData12 }: any) => {
-  console.log('raj',companiesData12)
   const totalExperience = companiesData12?.totalExperience
   const companyData = React.useMemo(
     () => companiesData12?.userData || [],

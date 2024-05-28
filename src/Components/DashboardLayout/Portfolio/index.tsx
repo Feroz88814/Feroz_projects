@@ -56,7 +56,7 @@ const Portfolio = () => {
             companiesData12={workExp?.[0]?.totalExperienceByRole?.[0]}
           />
         )}
-        <CompanySize data={companySize} />
+        <CompanySize data={companySize} edit />
         <div className={styles['act-grid2']}>
           {workExp && (
             <WorkExprience
