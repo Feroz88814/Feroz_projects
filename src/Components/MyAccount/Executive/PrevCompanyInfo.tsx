@@ -293,7 +293,7 @@ const DynamicForm = ({
                       })
                     }
                   >
-                    Add Another Company
+                    Add Company
                   </button>
                 </>
               )}
