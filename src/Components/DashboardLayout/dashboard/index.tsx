@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 //import Button from 'react-bootstrap/Button'
-import { useWindowSize } from '../../Common/Methods'
+import { CapitalizeFirstLetter, useWindowSize } from '../../Common/Methods'
 import { Dropdown } from 'react-bootstrap'
 import { getDashboarddata, getLoggedInUser } from '../../../pages/api/dashboard'
 import Image from 'next/image'
@@ -17,7 +17,7 @@ import { updateBatchNo } from '../../../pages/api/onboarding'
 const Dashboard = () => {
   const router = useRouter()
   const [dashData, setDashdata] = useState()
-  const [name, setName] = useState()
+  const [name, setName] = useState<any>()
   const [getId, setId] = useState<any>()
   const [loading, setLoading] = useState(false)
 
@@ -29,7 +29,8 @@ const Dashboard = () => {
       .catch((err) => console.log(err))
     const loggedInuser: any = getLoggedInUser()
     if (loggedInuser) {
-      setName(JSON.parse(loggedInuser).first_name)
+      const user = JSON.parse(loggedInuser)
+      setName(user?.first_name + ' ' + user?.last_name)
     }
   }, [])
 
@@ -57,7 +58,11 @@ const Dashboard = () => {
       <div
         className={`${styles['act-dashboard-head']} py-2 py-md-2 mt-3 mt-md-3`}
       >
-        {name && <HeadingComponent title={`${name}'s Dashboard`} />}
+        {name && (
+          <HeadingComponent
+            title={`${CapitalizeFirstLetter(name)}'s Dashboard`}
+          />
+        )}
         {isDesktop ? (
           <div className="act-btnContainer">
             <div

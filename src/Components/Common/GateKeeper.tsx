@@ -25,7 +25,9 @@ export const Gatekeeper = ({ children }: any) => {
   if (loading) return <div>Loading...</div>
   // Redirect to login page if not logged in
   if (!isLoggedIn) {
+    localStorage.clear()
     showToast('Session Expired. Please log in again..', 'error')
+
     router.push('/companies/login')
     return null
   }

@@ -2,6 +2,7 @@
 import React from 'react'
 import styles from './News.module.scss'
 import { CommonContext } from '../../Components/Common/GlobalContext'
+import { CapitalizeFirstLetter } from '../../Components/Common/Methods'
 
 export function formatDate(inputDate: Date) {
   const months = [
@@ -50,7 +51,7 @@ export const formattedDate = formatDate(new Date())
 
 const IntroPanel = () => {
   const { userDetails } = React.useContext(CommonContext)
-  
+
   return (
     <div className="act-panel act-panel--shadow mt-3">
       <span
@@ -59,7 +60,12 @@ const IntroPanel = () => {
         {formattedDate}
       </span>
       <h4 className={`${styles['act-panel-leadtxt']} fw-semibold mt-2 mb-0`}>
-        Good day, {userDetails?.first_name} !
+        Good day,
+        {' ' +
+          CapitalizeFirstLetter(userDetails?.first_name) +
+          (userDetails?.last_name
+            ? ' ' + CapitalizeFirstLetter(userDetails?.last_name)
+            : '')!}
       </h4>
     </div>
   )

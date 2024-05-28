@@ -3,7 +3,7 @@ import { CommonContext } from '../GlobalContext'
 import { useRouter } from 'next/router'
 import UserInfo from '../UserInfo'
 import styles from './Userprofile.module.scss'
-import { showToast } from '../Methods'
+import { CapitalizeFirstLetter, showToast } from '../Methods'
 import { authLogout } from '../../../pages/api/auth'
 import { getUserType } from '../../../pages/api/onboarding'
 
@@ -61,7 +61,9 @@ const UserProfile = ({ role }: any) => {
               <UserInfo
                 name={
                   user?.first_name +
-                  (user?.last_name ? ' ' + user?.last_name : '')
+                  (CapitalizeFirstLetter(user?.last_name)
+                    ? ' ' + CapitalizeFirstLetter(user?.last_name)
+                    : '')
                 }
                 image={user?.user_profile}
                 role={role || user?.UserRole}

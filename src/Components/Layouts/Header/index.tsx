@@ -9,7 +9,11 @@ import styles from './header.module.scss'
 import { usePathname } from 'next/navigation'
 import logoImg from '../../../../public/images/svg/mobile-logo.svg'
 import ScrollUp from '../../ScrollUp'
-import { showToast, useWindowSize } from '../../Common/Methods'
+import {
+  CapitalizeFirstLetter,
+  showToast,
+  useWindowSize,
+} from '../../Common/Methods'
 import { CommonContext } from '../../Common/GlobalContext'
 import UserInfo from '../../Common/UserInfo'
 import Logo from './Logo'
@@ -104,7 +108,9 @@ const Header: React.FC = () => {
   }, [])
 
   const [isOpen, setIsOpen] = useState(false)
-
+  const userType =
+    user?.user_role !== 'CEO' ? user?.user_role?.match(/\((.*?)\)/)?.[1] : 'CEO'
+  const myRole = user?.user_type === 'CLevelSuccessor' ? user.user_role : ''
   return (
     <>
       {isMobileOverlayVisible && <div className={styles.mobileoverlay}></div>}
@@ -205,14 +211,32 @@ const Header: React.FC = () => {
                       onMouseLeave={() => setIsOpen(false)}
                     >
                       <div className={styles.user}>
-                        <UserInfo
+                        {userDetails?.company_id ? (
+                          <UserInfo
+                            name={user?.company_name}
+                            image={user?.user_profile}
+                            role={user?.designation}
+                          />
+                        ) : (
+                          <UserInfo
+                            name={
+                              CapitalizeFirstLetter(user?.first_name) +
+                              (user?.last_name
+                                ? ' ' + CapitalizeFirstLetter(user?.last_name)
+                                : '')
+                            }
+                            image={user?.user_profile}
+                            role={userType || myRole}
+                          />
+                        )}
+                        {/* <UserInfo
                           name={
                             user?.first_name +
                             (user?.last_name ? ' ' + user?.last_name : '')
                           }
                           image={user?.user_profile}
-                          role={user?.user_type}
-                        />
+                          role={userType || myRole}
+                        /> */}
                       </div>
                       {isOpen && (
                         <ul>

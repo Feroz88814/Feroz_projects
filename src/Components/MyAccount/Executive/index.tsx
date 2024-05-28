@@ -83,22 +83,24 @@ const MyAccountExecutive: React.FC<DashboardLayoutProps> = () => {
   return (
     <div className={`${myacccountStyle.main_layout}`}>
       <div className={`${myacccountStyle.inner_layout}`}>
-        <Tab.Container id="myaccount" defaultActiveKey="0">
-          <Card className={`p-4 pb-0 ${myacccountStyle.sticky_card}`}>
-            <h1 className="h2 fw-semibold fs-32">
-              {CapitalizeFirstLetter(myaccount?.personalInfo.firstname) +
-                ' ' +
-                CapitalizeFirstLetter(myaccount?.personalInfo.lastname) +
-                "'s Account"}{' '}
-            </h1>
-            <CustomTabs
-              tabsData={tabsData}
-              onTabSelect={handleTabSelect}
-              layout="navLink"
-            />
-          </Card>
-          {TabContentComponent && <TabContentComponent />}
-        </Tab.Container>
+        {users && (
+          <Tab.Container id="myaccount" defaultActiveKey="0">
+            <Card className={`p-4 pb-0 ${myacccountStyle.sticky_card}`}>
+              <h1 className="h2 fw-semibold fs-32">
+                {CapitalizeFirstLetter(myaccount?.personalInfo.firstname) +
+                  ' ' +
+                  CapitalizeFirstLetter(myaccount?.personalInfo.lastname) +
+                  "'s Account"}{' '}
+              </h1>
+              <CustomTabs
+                tabsData={tabsData}
+                onTabSelect={handleTabSelect}
+                layout="navLink"
+              />
+            </Card>
+            {TabContentComponent && <TabContentComponent />}
+          </Tab.Container>
+        )}
       </div>
     </div>
   )
