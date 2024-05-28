@@ -143,7 +143,7 @@ const MarketContent = ({ dashData }: any) => {
       <div className="act-border-rec">
         <div className={`${Insights['act-market-title']}`}>
           <HeadingComponent
-            title="Your actual annual cash bonus"
+            title="Your Actual annual cash bonus"
             subTitle={true}
           />
         </div>

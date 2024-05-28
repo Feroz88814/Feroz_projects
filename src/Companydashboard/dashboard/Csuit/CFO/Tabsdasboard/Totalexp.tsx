@@ -87,11 +87,11 @@ const TotalExperience = ({ companiesData12 }: any) => {
                       className={`${styles['act-companyexp']} fw-semibold fs-20 txt-blue-70`}
                     >
                       {' '}
-                      {exp.company_name +
+                      {exp.company_name ? exp.company_name : "No Company Found" +
                         '-' +
                         (exp.experience_years > 1
-                          ? exp.experience_years + ' years'
-                          : exp.experience_years + ' year')}
+                          ? exp.experience_years ? exp.experience_years : 0 + ' years'
+                          : exp.experience_years ? exp.experience_years : 0 + ' year')}
                     </div>
                     {/* <div>{exp?.start_date && exp?.start_date?.slice(0, 4) + " - " + exp?.end_date?.slice(0, 4)}</div> */}
                     <div>

@@ -20,6 +20,10 @@ import {
 import DynamicForm from './PrevCompanyInfo'
 import { useRouter } from 'next/router'
 
+interface StaticValueProps {
+  desc: string;
+  value: any; 
+}
 const PersonalInfo = ({ data }: any) => {
   const [savedData, setSavedData] = useState<any>({})
   const [curCompany, setCurCompany] = useState<any>({})
@@ -149,12 +153,16 @@ const PersonalInfo = ({ data }: any) => {
       .finally(() => setLoading(false))
   }, [curStatusChanged])
 
-  const StaticValue = ({ desc, value }: any) => (
-    <div className="form-floating form-group col-md-6">
-      <div className="static-text">{desc}</div>
-      <p className="fs-20">{value}</p>
-    </div>
-  )
+  const StaticValue: React.FC<StaticValueProps> = ({ desc, value }) => {
+    const formattedValue = String(value).replace(/_/g, ' ');
+
+    return (
+      <div className="form-floating form-group col-md-6">
+        <div className="static-text">{desc}</div>
+        <p className="fs-20">{formattedValue}</p>
+      </div>
+    );
+  };
   const options = optionsData?.map((el: any, index: number) => ({
     value: el.name,
     label: el.name,
@@ -329,9 +337,8 @@ const PersonalInfo = ({ data }: any) => {
                     .map((item: any, index: any) => (
                       <Accordion
                         key={index}
-                        className={`${styles.previous} ${
-                          index > 0 ? 'mt-3' : ''
-                        }`}
+                        className={`${styles.previous} ${index > 0 ? 'mt-3' : ''
+                          }`}
                       >
                         <Accordion.Item eventKey={index + 'key'}>
                           <Accordion.Header>
