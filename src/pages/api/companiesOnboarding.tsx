@@ -146,30 +146,7 @@ export const opportunityRequest = async (params: any) => {
     return err.response
   }
 }
-export const acceptConnectionRequest = async (params: any) => {
-  const token = localStorage.getItem('actu_token')
-  try {
-    const response = await axios.post(
-      base_url_app + '/shortlisted-candidatelist/update-request-status',
-      params,
-      { headers: { Authorization: `Bearer ${token}` } },
-    )
-    return response
-  } catch (err: any) {
-    return err.response
-  }
-}
-export const offerAccept = async (params: any) => {
-  try {
-    const response = await api.post(
-      base_url_app + '/shortlisted-candidatelist/update-offer-status-by-user',
-      params,
-    )
-    return response
-  } catch (err: any) {
-    return err.response
-  }
-}
+
 export const shortlistedCompany = async (params: any) => {
   try {
     const response = await api.post(

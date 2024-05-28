@@ -31,7 +31,11 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
   fetchActiveTab,
 }) => {
   const getStatusColorClass = () => {
-    if (status === 'Request Declined') {
+    if (
+      status === 'Request Declined' ||
+      status === 'Declined' ||
+      status === 'Decline'
+    ) {
       return styles.declinedStatus
     } else if (status === 'Approved') {
       return styles.approvedStatus

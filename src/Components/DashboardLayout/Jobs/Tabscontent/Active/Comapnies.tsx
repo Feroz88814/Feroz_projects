@@ -5,7 +5,7 @@ import teslaIcon from '../../../../../../public/images/dashboard/Jobs/tesla.png'
 import {
   acceptConnectionRequest,
   offerAccept,
-} from '../../../../../pages/api/companiesOnboarding'
+} from '../../../../../pages/api/dashboard'
 import CustomModal from '../../../../Common/modal'
 import Accepted from '../../modalPopups/Accepted'
 import CateogrieSteps from '../../cateogrieSteps'
@@ -98,10 +98,6 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
   const isOfferDecline = data && data[0]?.offer_status === 'Declined'
   const isWithdrawn = data && data[0]?.shortlisted_status === 'Withdrawn'
   const isDecline = data && data[0]?.shortlisted_status === 'Decline'
-  console.log(
-    data && data[0]?.shortlisted_status,
-    'data && data[0]?.shortlisted_status',
-  )
   const progressBarStatus =
     isRequestSent && !isRequestAccept
       ? 1
@@ -149,7 +145,7 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
 
   return (
     <div>
-      {!isRequestDeclined && (
+      {!isRequestDeclined && !isOfferDecline && (
         <div className={`${styles['act-cardlg']} act-border-rec p-0`}>
           <div
             className={`${styles['act-cardlg__header']} act-card-gradient act-card-gradient--transparent h-100`}

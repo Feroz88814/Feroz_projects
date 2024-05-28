@@ -273,3 +273,26 @@ export const addNewCompany = async (params: any) => {
     return err.response
   }
 }
+export const acceptConnectionRequest = async (params: any) => {
+  try {
+    const response = await api.post(
+      base_url_app + '/shortlisted-candidatelist/update-request-status',
+      params,
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
+
+export const offerAccept = async (params: any) => {
+  try {
+    const response = await api.post(
+      base_url_app + '/shortlisted-candidatelist/update-offer-status-by-user',
+      params,
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}

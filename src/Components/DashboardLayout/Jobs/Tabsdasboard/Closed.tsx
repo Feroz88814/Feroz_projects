@@ -25,12 +25,22 @@ const Closed = () => {
     <div className={user?.length > 0 ? styles['act-card-group'] : ''}>
       {user && user?.length > 0 ? (
         user
-          .filter((job: any) => job.shortlisted_status === 'Request Declined')
+          .filter(
+            (job: any) =>
+              job.shortlisted_status === 'Request Declined' ||
+              job.shortlisted_status === 'Decline' ||
+              job.offer_status === 'Declined',
+          )
           .map((job: any) => (
             <CompanyCard
               key={job.shortlisted_id}
               companycard="vertical"
-              status={job.shortlisted_status}
+              status={
+                job.offer_status === 'Offer Accepted' ||
+                job.offer_status === 'Declined'
+                  ? job.offer_status
+                  : job.shortlisted_status
+              }
               companyname={job.company_name}
               location={job.location}
               jobposition={job.candidate_role}

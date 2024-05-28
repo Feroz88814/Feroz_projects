@@ -16,11 +16,10 @@ interface Job {
   company_logo: string
 }
 
-const Active = ({setLoading}:any) => {
+const Active = ({ setLoading }: any) => {
   const [user, setUser] = useState<Job[]>([])
   const [activeTab, setActiveTab] = useState<string | null>(null)
   const [localHasJob, setLocalHasJob] = useState(true)
-
 
   console.log(localHasJob)
   useEffect(() => {
@@ -41,7 +40,7 @@ const Active = ({setLoading}:any) => {
         .finally(() => setLoading(false))
     }
     fetchData()
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const handleJobUpdate = () => {
@@ -58,14 +57,21 @@ const Active = ({setLoading}:any) => {
       <Row>
         <Col md={user?.length > 0 ? 4 : 12}>
           {user && user?.length > 0 ? (
-            user.map((job, index) =>
-              job.shortlisted_status !== 'Request Declined' ? (
+            user.map((job: any, index) =>
+              job.shortlisted_status !== 'Request Declined' &&
+              job.shortlisted_status !== 'Decline' &&
+              job.offer_status !== 'Declined' ? (
                 <div className="" key={job.shortlisted_id}>
                   <CompanyCard
                     key={index}
                     id={job.shortlisted_id}
                     companycard="vertical"
-                    status={job.shortlisted_status}
+                    status={
+                      job.offer_status === 'Offer Accepted' ||
+                      job.offer_status === 'Declined'
+                        ? job.offer_status
+                        : job.shortlisted_status
+                    }
                     companyname={job.company_name}
                     location={job.location}
                     jobposition={job.candidate_role}
