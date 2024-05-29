@@ -6,17 +6,22 @@ import { showToast } from '../../../../../Components/Common/Methods'
 interface SalaryPageProps {
   handleNextStep: () => void
   shortlistedId: string | null // Ensure shortlistedId is defined in the prop types
+  setSalaryDetails: any
+  salaryDetails: any
 }
 
 const SalaryPage: React.FC<SalaryPageProps> = ({
   handleNextStep,
   shortlistedId,
+  setSalaryDetails,
+  salaryDetails,
 }) => {
   const [isLoading, setIsLoading] = useState(false)
 
   const handleSubmit = async (values: any, { setSubmitting }: any) => {
     try {
       setIsLoading(true) // Start loading
+      setSalaryDetails(values)
       values.shortlisted_id = shortlistedId
       const response = await usersalaryDetails(values)
       if (response.data.status === true) {
@@ -38,10 +43,10 @@ const SalaryPage: React.FC<SalaryPageProps> = ({
   return (
     <Formik
       initialValues={{
-        annual_base_salary: '',
-        annual_cash_bonus: '',
-        annual_stock_grant_value: '',
-        stock_option_units: '',
+        annual_base_salary: salaryDetails?.annual_base_salary || '',
+        annual_cash_bonus: salaryDetails?.annual_cash_bonus || '',
+        annual_stock_grant_value: salaryDetails?.annual_stock_grant_value || '',
+        stock_option_units: salaryDetails?.stock_option_units || '',
       }}
       onSubmit={handleSubmit}
     >
@@ -136,7 +141,7 @@ const SalaryPage: React.FC<SalaryPageProps> = ({
             <button
               type="submit"
               className={`${styles.act_stepNext} act-btn act-btn-primary fs-16 mt-0`}
-              disabled={!dirty || !isValid || isLoading} // Disable button when loading
+              disabled={(!dirty || !isValid || isLoading) && !salaryDetails} // Disable button when loading
             >
               {isLoading ? 'Loading...' : 'Save & Next'}
             </button>

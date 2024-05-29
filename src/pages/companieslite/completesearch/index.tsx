@@ -25,6 +25,7 @@ const CompleteSearch = () => {
   const [loading, setLoading] = useState(false)
   const [resPayment, setRespayment] = useState<any>()
   const [pricingAmt, setPricingamt] = useState<any>()
+  const [salaryDetails, setSalaryDetails] = useState<any>()
   const { data } = Datafetch('c-level-leader')
   const getPriceAmt = data?.filter(
     (va: any) => va.keyAttr === 'pricing-for-companies',
@@ -118,6 +119,8 @@ const CompleteSearch = () => {
                     shortlistedId={
                       (profileData1 && profileData1[0]?.shortlisted_id) || null
                     }
+                    setSalaryDetails={setSalaryDetails}
+                    salaryDetails={salaryDetails}
                   />
                 )}
                 {currentStep === 2 && (
