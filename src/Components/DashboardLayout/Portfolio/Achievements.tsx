@@ -6,14 +6,18 @@ import Spider from '../../../../public/images/spider-chart.svg'
 import center from '../../../../public/images/svg/slider-knob.svg'
 import Horizon from '../../../../public/images/svg/Horizontal.svg'
 const Achievements = (props: any) => {
-  const { achimentData, data, userDetails } = props
+  const { achimentData, data, userDetails, userRole } = props
   const user = userDetails ? JSON.parse(userDetails) : ''
   const role = user?.user_role
     ? typeof user?.user_role === 'object'
       ? user?.user_role[0]
       : user?.user_role
     : 'Chief Executive Officer (CEO)'
-  const checkRole = role === 'CEO' ? 'Chief Executive Officer (CEO)' : role
+  const checkRole = !userRole
+    ? role === 'CEO'
+      ? 'Chief Executive Officer (CEO)'
+      : role
+    : userRole
   const selectedAchievements = data[0]?.onboardingOption
     .find((option: any) => option.acf_fc_layout === 'multilevel_dropdown')
     ?.multilevel_dropdown?.find((obj: any) => obj.main_option === checkRole)

@@ -5,7 +5,7 @@ import ProfileContent from '../Tabscontent/Profile/Profile1'
 import { useWindowSize } from '../../../../../Components/Common/Methods'
 
 const ShortListed = (props: any) => {
-  const { setLoading } = props
+  const { setLoading, searchParams } = props
   const [activeTab, setActiveTab] = useState<string>(
     (props?.userData && props?.userData[0]?.shortlisted_id) || '',
   )
@@ -43,6 +43,7 @@ const ShortListed = (props: any) => {
             <ProfileContent
               filteredUserData={filteredUserData}
               setLoading={setLoading}
+              searchParams={searchParams}
             />
           </div>
         </div>

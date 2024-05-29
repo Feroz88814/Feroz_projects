@@ -6,7 +6,7 @@ import WarningIcon from '../../../../../../public/images/svg/warning.svg'
 import Profile2 from '../Tabscontent/Profile/Profile2'
 
 const Selected = (props: any) => {
-  const { setLoading } = props
+  const { setLoading, searchParams } = props
   return (
     <>
       {props.userData && props.userData?.length === 0 ? (
@@ -25,6 +25,7 @@ const Selected = (props: any) => {
               <Profile2
                 user={props.userData?.reverse()}
                 setLoading={setLoading}
+                searchParams={searchParams}
               />
             </div>
           </div>
