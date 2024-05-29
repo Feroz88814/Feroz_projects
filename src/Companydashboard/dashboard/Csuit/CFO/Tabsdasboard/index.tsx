@@ -162,6 +162,7 @@ const TabsDasboard = ({
           data="All CFO’s"
           userData={filterData}
           setLoading={setLoading}
+          searchParams={userData}
         />
       ),
     },
@@ -173,6 +174,7 @@ const TabsDasboard = ({
           data="Shortlisted"
           userData={filterData}
           setLoading={setLoading}
+          searchParams={userData}
         />
       ),
     },
@@ -184,6 +186,7 @@ const TabsDasboard = ({
           data="Interview"
           userData={filterData}
           setLoading={setLoading}
+          searchParams={userData}
         />
       ),
     },
@@ -195,6 +198,7 @@ const TabsDasboard = ({
           data="Selected"
           userData={filterData}
           setLoading={setLoading}
+          searchParams={userData}
         />
       ),
     },
@@ -206,6 +210,7 @@ const TabsDasboard = ({
           data="Offer Declined"
           userData={filterData}
           setLoading={setLoading}
+          searchParams={userData}
         />
       ),
     },

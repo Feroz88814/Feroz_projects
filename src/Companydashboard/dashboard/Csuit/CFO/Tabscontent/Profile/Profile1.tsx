@@ -9,7 +9,7 @@ import { base_url } from '../../../../../../pages/api/base'
 import Achievements from '../../../../../../Components/DashboardLayout/Portfolio/Achievements'
 // import TotalExprience from '../../Tabsdasboard/Totalexp'
 
-const Profile1 = ({ filteredUserData, setLoading }: any) => {
+const Profile1 = ({ filteredUserData, setLoading, searchParams }: any) => {
   const isWithdrawn = filteredUserData[0]?.shortlisted_status === 'Withdrawn'
   const companyInfo =
     filteredUserData?.[0]?.user_experience?.[0]?.totalExperienceByRole?.[0]
@@ -23,6 +23,7 @@ const Profile1 = ({ filteredUserData, setLoading }: any) => {
   }
 
   const [options, setOptions] = React.useState<any>([])
+  const [userRole, setUserRole] = React.useState<any>()
 
   React.useEffect(() => {
     axios
@@ -33,6 +34,11 @@ const Profile1 = ({ filteredUserData, setLoading }: any) => {
         const findOptions: any = res?.data?.data?.filter(
           (itm: any) => itm.keyAttr === 'my-top-three-achievements',
         )
+        const role = searchParams?.candidate_role
+        const checkRole =
+          role === 'CEO' ? 'Chief Executive Officer (CEO)' : role
+
+        setUserRole(checkRole)
         setOptions(findOptions)
       })
       .catch((err: any) => alert(err.message))
@@ -85,6 +91,7 @@ const Profile1 = ({ filteredUserData, setLoading }: any) => {
                     ?.totalExperienceByRole?.[0]?.userData?.[0]?.achivements
                 }
                 data={options}
+                userRole={userRole}
               />
             )}
           </div>

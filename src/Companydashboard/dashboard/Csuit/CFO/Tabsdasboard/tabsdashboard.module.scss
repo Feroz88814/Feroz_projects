@@ -82,3 +82,8 @@
 .act-profile-withdrawn div {
   opacity: 0.9;
 }
+.exp_grid{
+  display: grid;
+  grid-template-columns:  2fr 1fr;
+  
+}

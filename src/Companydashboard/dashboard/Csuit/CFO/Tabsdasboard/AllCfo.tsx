@@ -6,7 +6,7 @@ import { useWindowSize } from '../../../../../Components/Common/Methods'
 
 const AllCfo = (props: any) => {
   const [activeTab, setActiveTab] = useState<string>('')
-  const { setLoading } = props
+  const { setLoading, searchParams } = props
   React.useEffect(() => {
     setActiveTab(props?.userData?.[0]?.shortlisted_id)
   }, [props?.userData])
@@ -36,6 +36,7 @@ const AllCfo = (props: any) => {
             <ProfileContent
               filteredUserData={filteredUserData}
               setLoading={setLoading}
+              searchParams={searchParams}
             />
           </div>
         </div>
