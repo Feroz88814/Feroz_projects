@@ -2,7 +2,10 @@ import React, { useState } from 'react'
 import styles from '../../../../../Companydashboard/dashboard/dashboard.module.scss'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
 import * as Yup from 'yup'
-import { showToast } from '../../../../../Components/Common/Methods'
+import {
+  currencyFormat,
+  showToast,
+} from '../../../../../Components/Common/Methods'
 interface PaymentOptions {
   id: any
   value: string
@@ -15,7 +18,7 @@ const PaymentOption: PaymentOptions[] = [
   // { id: 3, value: 'Stripe', label: 'Stripe' },
 ]
 
-const PaymentDetails = ({ handleNextStep, loading }: any) => {
+const PaymentDetails = ({ handleNextStep, loading, pricingAmt }: any) => {
   const [selectedOption, setSelectedOption] = React.useState<string | null>(
     'Credit/Debit Card',
   )
@@ -155,6 +158,10 @@ const PaymentDetails = ({ handleNextStep, loading }: any) => {
                   component="div"
                 />
               </div>
+            </div>
+            <div className="p-5 fs-18 text-center">
+              {pricingAmt &&
+                `You agreed to pay of ${currencyFormat(pricingAmt)} `}
             </div>
           </div>
           <div className={`d-flex justify-content-center mt-4`}>

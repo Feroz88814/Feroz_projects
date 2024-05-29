@@ -127,6 +127,7 @@ const CompleteSearch = () => {
                   <PayentPage
                     handleNextStep={handleNextStep}
                     loading={loading}
+                    pricingAmt={pricingAmt}
                   />
                 )}
                 {currentStep === 3 && (
