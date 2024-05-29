@@ -9,6 +9,7 @@ import Link from 'next/link'
 import { createAccount } from '../../api/onboarding'
 import { useRemoveBodyBorder } from '../../../Components/Common/Methods'
 import { getUserType } from '../../api/onboarding'
+import { CommonContext } from '../../../Components/Common/GlobalContext'
 // import UserProfile from '../../../Components/Common/UserProfile'
 const CreateAccountSchema = Yup.object().shape({
   fullName: Yup.string().required('Full Name is required'),
@@ -79,6 +80,8 @@ const CreateAccount = () => {
     })
   }
 
+  const { userLoggedIn } = React.useContext(CommonContext)
+
   return (
     <div className={`${styles.act_gridsplit} act-createaccount`}>
       <Leftvideo />
@@ -101,8 +104,9 @@ const CreateAccount = () => {
                 <UserProfile />
               </div> */}
                 <StepComponent
-                  heading="Let's create your account"
-                  // description="Share your name and the name of your company"
+                  heading={`${
+                    userLoggedIn ? 'Please confirm' : "Let's create"
+                  } your account`}
                 />
                 {/* Full Name field */}
                 <div className="form-floating form-group act-bgtransparent my-3 act-inpumax500">

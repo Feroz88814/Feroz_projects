@@ -24,7 +24,13 @@ function ModalContent({ show, handleClose, userData, setLoading }: any) {
     {
       eventKey: 'Current Preferences',
       title: 'Current Preferences',
-      component: () => <CurrentPreferences userData={userData} />,
+      component: () => (
+        <CurrentPreferences
+          userData={userData}
+          activeKey={activeKey}
+          setActiveKey={setActiveKey}
+        />
+      ),
     },
     {
       eventKey: 'Target Companies',
@@ -53,6 +59,8 @@ function ModalContent({ show, handleClose, userData, setLoading }: any) {
     },
   ]
 
+  const [activeKey, setActiveKey] = React.useState(tabsData[0]?.eventKey)
+
   return (
     <div>
       <Offcanvas
@@ -64,13 +72,23 @@ function ModalContent({ show, handleClose, userData, setLoading }: any) {
         <Offcanvas.Header
           className={`${styles.preferencesModalHead} py-3 px-4`}
           closeButton
-
         >
-          <Offcanvas.Title className={styles.modalhead}><BackIcon strokeColor="#000000" onClick={handleClose} className={styles.backicon_style}/>Preferences</Offcanvas.Title>
+          <Offcanvas.Title className={styles.modalhead}>
+            <BackIcon
+              strokeColor="#000000"
+              onClick={handleClose}
+              className={styles.backicon_style}
+            />
+            Preferences
+          </Offcanvas.Title>
         </Offcanvas.Header>
         <Offcanvas.Body className={`${styles.preferencesModalBody} p-0`}>
           <div className={`${styles.preferencesTabs}`}>
-            <MyTabsComponent tabs={tabsData} />
+            <MyTabsComponent
+              tabs={tabsData}
+              activeKey={activeKey}
+              setActiveKey={setActiveKey}
+            />
           </div>
         </Offcanvas.Body>
       </Offcanvas>

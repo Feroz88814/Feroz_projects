@@ -19,7 +19,7 @@ import MobileFilter from './Preferences/MobileFilter'
 
 const Dashboard = ({ userData }: any) => {
   const [show, setShow] = useState(false)
-  const [shows, setShows] = useState(false);
+  const [shows, setShows] = useState(false)
   const handleShow = () => setShow(true)
   const handleShoww = () => setShows(true)
   const handleClos = () => setShows(false)
@@ -70,7 +70,8 @@ const Dashboard = ({ userData }: any) => {
     setRadioOptions(dynamicRadioOptions)
     setShowCloseSearchModal(true)
   }
-  const [selectedRadioOption, setSelectedRadioOption] = useState<string>('All CFO’s')
+  const [selectedRadioOption, setSelectedRadioOption] =
+    useState<string>('All CFO’s')
   const [isFilterModalOpen, setIsFilterModalOpen] = useState(false)
   const handleCloseSearch = (selectedOption: string) => {
     setSelectedRadioOption(selectedOption)
@@ -98,7 +99,6 @@ const Dashboard = ({ userData }: any) => {
     router.push('/companieslite/currentsearch')
   }
 
-
   const { width } = useWindowSize()
   const desktopWidthThreshold = 768
   const isDesktop = width >= desktopWidthThreshold
@@ -108,7 +108,6 @@ const Dashboard = ({ userData }: any) => {
         <div
           className={`${styles['act-dashboard-list']} flex-wrap gap-3 pb-md-2 pt-md-4`}
         >
-
           <div className="d-flex">
             <div
              
@@ -123,22 +122,21 @@ const Dashboard = ({ userData }: any) => {
             />
           </div>
           <div>
-            {!isDesktop && <Dropdown>
-              <Dropdown.Toggle variant="link" bsPrefix="p-0">
-                <ThreeDots />
-              </Dropdown.Toggle>
-              <Dropdown.Menu>
-
-                <Dropdown.Item onClick={handleShoww}>
-                  Filter
-                </Dropdown.Item>
-                <Dropdown.Item onClick={handleShow}>
-                  Preferences
-                </Dropdown.Item>
-              </Dropdown.Menu>
-            </Dropdown>}
+            {!isDesktop && (
+              <Dropdown>
+                <Dropdown.Toggle variant="link" bsPrefix="p-0">
+                  <ThreeDots />
+                </Dropdown.Toggle>
+                <Dropdown.Menu>
+                  <Dropdown.Item onClick={handleShoww}>Filter</Dropdown.Item>
+                  <Dropdown.Item onClick={handleShow}>
+                    Preferences
+                  </Dropdown.Item>
+                </Dropdown.Menu>
+              </Dropdown>
+            )}
           </div>
-          {isDesktop &&
+          {isDesktop && (
             <div
               className={
                 isCloseSearchVisible
@@ -169,15 +167,17 @@ const Dashboard = ({ userData }: any) => {
                   <span>Filter</span>
                 </div>
               )}
-              {isDesktop && <FilterModal
-                isOpen={isFilterModalOpen}
-                onClose={handleCloseFilterModal}
-                activeKey={activeKey}
-                setFilterData={setFilterData}
-                filterData={filterData}
-                apiData={apiData}
-                setApiData={setApiData}
-              />}
+              {isDesktop && (
+                <FilterModal
+                  isOpen={isFilterModalOpen}
+                  onClose={handleCloseFilterModal}
+                  activeKey={activeKey}
+                  setFilterData={setFilterData}
+                  filterData={filterData}
+                  apiData={apiData}
+                  setApiData={setApiData}
+                />
+              )}
 
               {!isCloseSearchVisible && (
                 <div
@@ -188,8 +188,8 @@ const Dashboard = ({ userData }: any) => {
                   <span>Preferences</span>
                 </div>
               )}
-
-            </div>}
+            </div>
+          )}
         </div>
         <TabsDasboard
           onTabChange={handleTabChange}
@@ -224,14 +224,17 @@ const Dashboard = ({ userData }: any) => {
         userData={userData}
         setLoading={setLoading}
       />
-      {!isDesktop && <MobileFilter
-        show={shows}
-        handleClose={handleClos}
-        setFilterData={setFilterData}
-        filterData={filterData}
-        apiData={apiData}
-        setApiData={setApiData}
-        activeKey={activeKey} />}
+      {!isDesktop && (
+        <MobileFilter
+          show={shows}
+          handleClose={handleClos}
+          setFilterData={setFilterData}
+          filterData={filterData}
+          apiData={apiData}
+          setApiData={setApiData}
+          activeKey={activeKey}
+        />
+      )}
       {loading && <ModalOverlay />}
     </div>
   )

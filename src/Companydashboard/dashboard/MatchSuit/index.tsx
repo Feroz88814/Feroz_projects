@@ -4,6 +4,9 @@ import { useRouter } from 'next/router'
 import TableHeading from '../../Common/tableheading'
 import styles from '../../../Companydashboard/dashboard/dashboard.module.scss'
 import TableContent1 from '../Csuit/Pagecontent/tableContent1'
+import ModalContent from '../Csuit/CFO/Preferences/ModalContent'
+import settingsIcon from '../../../../public/images/svg/dashboard/settings.svg'
+import Image from 'next/image'
 
 const MatchSuit = ({ userData, setReload }: any) => {
   const router = useRouter()
@@ -17,6 +20,10 @@ const MatchSuit = ({ userData, setReload }: any) => {
     console.log('Filtered Data:', filteredData)
     setFilterData(filteredData)
   }
+
+  const [show, setShow] = useState(false)
+  const handleShow = () => setShow(true)
+  const handleClose = () => setShow(false)
 
   return (
     <div>
@@ -47,6 +54,13 @@ const MatchSuit = ({ userData, setReload }: any) => {
             filterData={filterData}
             onFilterChange={handleFilterChange}
           />
+          <div
+            className="act-btn act-border act-border-gray"
+            onClick={handleShow}
+          >
+            <Image src={settingsIcon} alt="download icon" />
+            <span>Preferences</span>
+          </div>
         </div>
 
         <TableContent1
@@ -54,6 +68,12 @@ const MatchSuit = ({ userData, setReload }: any) => {
           setReload={setReload}
         />
       </DashboardLayout>
+      <ModalContent
+        show={show}
+        handleClose={handleClose}
+        userData={userData?.[0]?.searchdata}
+        // setLoading={setLoading}
+      />
     </div>
   )
 }

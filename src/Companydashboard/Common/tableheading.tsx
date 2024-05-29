@@ -80,7 +80,7 @@ const TableHeading = ({
             variant=""
             className={`${styles['act-dropdown-content']} border-black p-3 fw-semibold`}
           >
-            All Selectors
+            All Sectors
           </Dropdown.Toggle>
           <Dropdown.Menu className="fs-16 w-100 dropdown-style">
             <Dropdown.Item
@@ -102,7 +102,6 @@ const TableHeading = ({
           </Dropdown.Menu>
         </Dropdown>
 
-        <div>
           <button
             type="submit"
             className="act-btn act-btn-primary fs-18 mx-1"
@@ -112,7 +111,6 @@ const TableHeading = ({
             View Current Searches
           </button>
         </div>
-      </div>
     </>
   )
 }

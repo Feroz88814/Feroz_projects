@@ -66,9 +66,9 @@ const PersonalInfo = ({ data, predata, setLoading, setReload }: any) => {
         if (res?.data.success) {
           getUserdetails()
           showToast('Profile updated successfully', 'success')
-          // setTimeout(() => {
-          //   window.location.reload()
-          // }, 1000)
+          setTimeout(() => {
+            window.location.reload()
+          }, 1000)
           setReload(true)
         } else {
           showToast('Something went wrong, please try again later', 'error')
