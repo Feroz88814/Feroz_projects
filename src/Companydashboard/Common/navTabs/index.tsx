@@ -39,7 +39,7 @@ const MyTabsComponent: React.FC<MyTabsComponentProps> = ({
     if (storedTabKey) {
       setActiveKey(storedTabKey)
       onTabChange(storedTabKey)
-    }
+    } else onTabChange('All CFO’s')
   }, [storedTabKey, onTabChange])
   return (
     <Tabs

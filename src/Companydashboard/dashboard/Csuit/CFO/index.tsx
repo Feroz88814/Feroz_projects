@@ -70,7 +70,7 @@ const Dashboard = ({ userData }: any) => {
     setRadioOptions(dynamicRadioOptions)
     setShowCloseSearchModal(true)
   }
-  const [selectedRadioOption, setSelectedRadioOption] = useState<string>('')
+  const [selectedRadioOption, setSelectedRadioOption] = useState<string>('All CFO’s')
   const [isFilterModalOpen, setIsFilterModalOpen] = useState(false)
   const handleCloseSearch = (selectedOption: string) => {
     setSelectedRadioOption(selectedOption)
