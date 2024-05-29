@@ -101,14 +101,17 @@
 
 .cust-icon {
 
-  .react-dropdown-select-input,
-  .react-dropdown-select-content {
-    padding-left: 27px;
+  .react-dropdown-select-input{
+    padding-left: 0px;
     flex-wrap: nowrap;
 
     @include respond(mobile) {
       font-size: 18px;
     }
+  }
+  .react-dropdown-select-content {
+    padding-left: 27px;
+    flex-wrap: nowrap;
   }
 }
 

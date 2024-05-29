@@ -68,8 +68,8 @@ const TableHeading = ({
     <>
       <div className={styles['act-dashboard-content']}>
         <div className="act-backtick d-flex align-items-center gap-2 ">
-          <div className={styles.act_backBtn} onClick={handlePrevStep}>
-            <BackIcon strokeColor="#000000" />
+          <div >
+            <BackIcon strokeColor="#000000"  className={styles.act_backBtn} onClick={handlePrevStep}/>
           </div>
           <h1 className="act-dashboard-heading fs-26 fw-semibold">{title}</h1>
         </div>

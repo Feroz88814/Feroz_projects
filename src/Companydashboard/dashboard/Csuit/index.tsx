@@ -228,8 +228,8 @@ const Executive = () => {
             {currentStep == 4 ? (
               ''
             ) : (
-              <div className={styles.act_backBtn} onClick={handlePrevStep}>
-                <BackIcon />
+              <div >
+                <BackIcon className={styles.act_backBtn} onClick={handlePrevStep}/>
               </div>
             )}
             {currentStep !== 4 ? (

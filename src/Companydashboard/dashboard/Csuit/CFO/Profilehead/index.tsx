@@ -171,6 +171,7 @@ const ProfileHead = ({
                   type="submit"
                   onClick={handleDropToInterview}
                   className={`act-btn act-border-pri-info py-2 my-2 d-flex gap-3 ${styles['act-btntab-item']}`}
+                
                 >
                   <Image src={Trash} alt="download icon" className="mt-1" />
                   Drop
@@ -224,6 +225,7 @@ const ProfileHead = ({
                 <button
                   onClick={handleKeepToShortlist}
                   className={`act-btn act-border-pri-info py-2 d-flex gap-2 ${styles['act-btntab-item']}`}
+                  disabled={profileData1[0].move_to_shortlist === "shortlisted" ? true : false}
                 >
                   <Image src={StarIcon} alt="download icon" />
                   Keep

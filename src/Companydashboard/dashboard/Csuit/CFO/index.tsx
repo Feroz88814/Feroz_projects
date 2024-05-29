@@ -111,11 +111,11 @@ const Dashboard = ({ userData }: any) => {
 
           <div className="d-flex">
             <div
-              className={styles.act_backBtn}
-              style={{ marginTop: '5px' }}
-              onClick={handlePrevStep}
+             
             >
-              <BackIcon strokeColor="#000000" />
+              <BackIcon strokeColor="#000000"  className={styles.act_backBtn1}
+              
+              onClick={handlePrevStep} />
             </div>
             <HeadingComponent
               title="Current Search"
