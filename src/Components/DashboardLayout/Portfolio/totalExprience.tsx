@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import HeadingComponent from '../Common/Title'
 import styles from './portfolio.module.scss'
 import dynamic from 'next/dynamic'
+import { removeUnderscore } from '../../Common/Methods'
 const ProgressBarComponent = dynamic(() => import('./Svg/halfPie'), {
   ssr: false,
 })
@@ -80,9 +81,9 @@ const TotalExperience = ({ companiesData12 }: any) => {
                 <span
                   className={`${styles['act-companyexp']} fw-semibold fs-20 txt-blue-70`}
                 >
-                  {company.company_name} - {company.experience} years
+                  {company.company_name} - {company.total_experience} years
                 </span>
-                <span className="fs-12">{company.industry}</span>
+                <span className="fs-12">{removeUnderscore(company.industry)}</span>
                 <span className="fs-12">{company.location}</span>
               </li>
             ))}

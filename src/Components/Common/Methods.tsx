@@ -206,3 +206,4 @@ export const scrollTop = () => {
 export const CapitalizeFirstLetter = (str: any) => {
   return str?.length ? str?.charAt(0).toUpperCase() + str?.slice(1) : ''
 }
+export const removeUnderscore = (str: any) => str?.replaceAll('_', ' ')

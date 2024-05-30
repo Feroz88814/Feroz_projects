@@ -86,8 +86,8 @@ function ModalContent({ show, handleClose, userData, setLoading }: any) {
           <div className={`${styles.preferencesTabs}`}>
             <MyTabsComponent
               tabs={tabsData}
-              activeKey={activeKey}
-              setActiveKey={setActiveKey}
+              propactiveKey={activeKey}
+              propsetActiveKey={setActiveKey}
             />
           </div>
         </Offcanvas.Body>
