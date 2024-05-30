@@ -32,38 +32,38 @@ const FooterList: React.FC<FooterListProps> = ({ items }) => (
 )
 
 const Footer: React.FC = () => {
-  const { width } = useWindowSize();
-  
+  const { width } = useWindowSize()
+
   useEffect(() => {
     if (typeof window !== 'undefined' && window.innerWidth > 768) {
       const unwrapChildren = () => {
-        const parentDiv = document.querySelector('.act-Footermobile-div');
-  
+        const parentDiv = document.querySelector('.act-Footermobile-div')
+
         if (parentDiv && parentDiv.parentNode) {
-          const parentContainer = parentDiv.parentNode;
-  
+          const parentContainer = parentDiv.parentNode
+
           // Loop through and move each child to the parent's parent
           while (parentDiv.firstChild) {
-            parentContainer.insertBefore(parentDiv.firstChild, parentDiv);
+            parentContainer.insertBefore(parentDiv.firstChild, parentDiv)
           }
 
           // Remove the empty parentDiv
-          parentDiv.parentNode.removeChild(parentDiv);
-          console.log('ParentDiv removed from the DOM, leaving its children.');
+          parentDiv.parentNode.removeChild(parentDiv)
+          console.log('ParentDiv removed from the DOM, leaving its children.')
         } else {
-          console.error('ParentDiv or its parent not found.');
+          console.error('ParentDiv or its parent not found.')
         }
-      };
-      unwrapChildren();
+      }
+      unwrapChildren()
     }
-  }, [width]);
+  }, [width])
 
   const executives: (string | { name: string; url: string })[] = [
     { name: 'Executives', url: '/executives' },
     { name: 'Companies', url: '/companies' },
     { name: 'Boards', url: '/comingSoon' },
     { name: 'About us', url: '/about' },
-    { name: 'Privacy Policy', url: '/terms-conditions' },
+    { name: 'Privacy Policy', url: '/privacy-policy' },
   ]
 
   const socialLinks: { icon?: any; url: string }[] = [
@@ -100,14 +100,11 @@ const Footer: React.FC = () => {
               <div className={styles.act_footer__rightwrap}>
                 <FooterList items={executives} />
 
-                <div className='act-Footermobile-div'>
-                  <div className='act-footeremail'>
-                      <Link href='/contact' >
-                    <h6>
-
-                      Contact us
-                      </h6>
-                      </Link>
+                <div className="act-Footermobile-div">
+                  <div className="act-footeremail">
+                    <Link href="/contact">
+                      <h6>Contact us</h6>
+                    </Link>
                     <Link
                       className={styles.act_footerlink}
                       href="mailto:support@actualized.ai"
@@ -133,7 +130,6 @@ const Footer: React.FC = () => {
                       ))}
                     </ul>
                   </div>
-
                 </div>
               </div>
             </div>

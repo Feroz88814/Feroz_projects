@@ -26,7 +26,7 @@ const Header: React.FC = () => {
   const [addHeaderClass, setAddHeaderClass] = useState(false)
   const [isMobileOverlayVisible, setIsMobileOverlayVisible] = useState(false)
   const pathname = usePathname()
-  const videoLessPages = ['/terms-conditions', '/contact']
+  const videoLessPages = ['/terms-conditions', '/privacy-policy', '/contact']
   const scrollOffsetToShowBgWhite = 100
 
   const router = useRouter()
