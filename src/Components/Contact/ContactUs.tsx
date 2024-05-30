@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import styles from './Contact.module.scss'
 import { Container } from 'react-bootstrap'
 import * as Yup from 'yup'
@@ -6,7 +6,7 @@ import { ErrorMessage, Field, Form, Formik } from 'formik'
 import axios from 'axios'
 import { CustomDropdown } from '../customDropdown'
 import { showToast } from '../Common/Methods'
-function ContactUs({ heading, faqheading }: any) {
+function ContactUs({ heading, faqheading, lookingfor }: any) {
   const initialValues = {
     labelText: '',
     email: '',
@@ -17,7 +17,7 @@ function ContactUs({ heading, faqheading }: any) {
 
   const validationSchema = Yup.object({
     labelText: Yup.string()
-      .required('Enter label text')
+      .required('Enter your name')
       .min(3, 'Label text must be at least 3 characters')
       .matches(/^[^0-9\s]/, 'Name must not start with a number or space'),
 
@@ -57,13 +57,19 @@ function ContactUs({ heading, faqheading }: any) {
         setSelected([])
       })
   }
-
-  const options = [
-    { value: 'option1', label: 'Option 1' },
-    { value: 'option2', label: 'Option 2' },
-    { value: 'option3', label: 'Option 3' },
-  ]
-
+  const [options, setOptions] = useState()
+  // const options = [
+  //   { value: 'option1', label: 'Option 1' },
+  //   { value: 'option2', label: 'Option 2' },
+  //   { value: 'option3', label: 'Option 3' },
+  // ]
+  useEffect(() => {
+    const lookingOptions = lookingfor?.map((el: any) => ({
+      value: el.form_option,
+      label: el.form_option,
+    }))
+    setOptions(lookingOptions)
+  }, [lookingfor])
   return (
     <div>
       <div className={styles.emptyHeight}></div>

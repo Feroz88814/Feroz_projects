@@ -19,6 +19,7 @@ function contact({ data, error }: any) {
       <ContactUs
         heading={data?.banner?.heading}
         faqheading={data?.form?.heading}
+        lookingfor={data?.form?.dropdown}
       />
     </>
   )
