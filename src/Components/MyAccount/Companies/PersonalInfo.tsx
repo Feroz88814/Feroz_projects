@@ -179,7 +179,11 @@ const PersonalInfo = ({ data, predata, setLoading, setReload }: any) => {
                 </div>
               </Card.Body>
             </Card>
-            <ImageDropZone image={image} setImage={setImage} />
+            <ImageDropZone
+              image={image}
+              setImage={setImage}
+              prevImg={data?.user_profile}
+            />
             <div className="my-3 d-lg-flex justify-content-center">
               <button
                 disabled={!dirty}

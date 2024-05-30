@@ -10,6 +10,8 @@ import CustomModal from '../../../../Common/modal'
 import Accepted from '../../modalPopups/Accepted'
 import CateogrieSteps from '../../cateogrieSteps'
 import { useRouter } from 'next/router'
+import { CommonContext } from '../../../../Common/GlobalContext'
+import { CapitalizeFirstLetter } from '../../../../Common/Methods'
 
 interface CompaniesProps {
   data?: any
@@ -142,6 +144,8 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
   // }
 
   // console.log('data', data[0].jobstatus , withdrawn , setCurrentStep)
+
+  const { userDetails } = React.useContext(CommonContext)
 
   return (
     <div>
@@ -280,10 +284,13 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
             ) : (
               <div
                 dangerouslySetInnerHTML={{
-                  __html: `Hello ,<br/> 
-                  We have an exciting opportunity for you to join our dynamic 
-                  leadership team and be at the forefront of transformative technologies,
-                   driving the future of electric vehicles, renewable energy, and beyond.`,
+                  __html: `<p>Hello ${CapitalizeFirstLetter(userDetails.first_name)+' '+ CapitalizeFirstLetter(userDetails.last_name)},<br/> 
+                  We are searching for a ${data[0]?.candidate_role} to join our leadership team. Would you like to consider the opportunity? If you are interested, 
+                  we would love to connect with you, provide more details and discuss next steps.</p>
+                  <p>Please click the ‘Accept’ button to our reach-out if you want to procced further.
+                  Looking forward to your response and further conversations.</p>
+                  <p class='mt-2'>Best,<br>${data[0]?.ceo_name}</p>
+                  `,
                 }}
                 className="${`${styles['act-unorderlist']} pt-2 pt-md-3`}"
               />
