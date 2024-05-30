@@ -5,7 +5,7 @@ import { Container, Row, Col } from 'react-bootstrap'
 import styles from '../styles/pages/TermsConditions.module.scss'
 function PrivacyPolicy({ data }: any) {
   return (
-    <section className={styles.terms_conditions}>
+    <section className={`${styles.privacy_policy}`}>
       <Container>
         <div className="col-md-11 mx-auto">
           <Row>

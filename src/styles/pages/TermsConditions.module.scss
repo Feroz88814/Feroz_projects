@@ -30,13 +30,43 @@
 }
 
 .act_sidesticky {
-  position: sticky ;
+  position: sticky;
   top: 150px;
   left: 0;
   right: 0;
 
   @media only screen and (max-width: 767px) {
     margin-bottom: 40px;
-    top: 100px ;
+    top: 100px;
+  }
+}
+.privacy_policy {
+  padding: 218px 0 188px 0;
+  background-image: url(../../../public/images/TermsConditions/waves.svg);
+  background-repeat: no-repeat;
+  background-size: auto;
+  background-position: top -72px left;
+  @media only screen and (max-width: 425px) {
+    padding: 140px 0;
+    background-image: none;
+  }
+  p {
+    font-size: 1.2rem;
+    margin: 10px 0 15px !important;
+  }
+
+  ul {
+    @media only screen and (max-width: 425px) {
+      padding-left: 20px !important;
+    }
+    li {
+      list-style-type: disc;
+      @extend .txt-gray-60;
+      @extend .fs-18;
+      @media only screen and (max-width: 767px) {
+        margin-bottom: 1rem !important;
+        padding-left: 4px !important;
+      }
+    }
   }
 }
