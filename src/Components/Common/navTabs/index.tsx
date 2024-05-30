@@ -1,4 +1,4 @@
-import React, {  Suspense, useEffect } from 'react'
+import React, { Suspense, useEffect } from 'react'
 import { Tabs, Tab } from 'react-bootstrap'
 import html2canvas from 'html2canvas'
 import jsPDF from 'jspdf'
@@ -16,8 +16,8 @@ interface MyTabsComponentProps {
   setLoading?: any
   setId?: any
   name?: any
-  activeKey?: any
-  setActiveKey?: any
+  propactiveKey?: any
+  propsetActiveKey?: any
 }
 
 const MyTabsComponent: React.FC<MyTabsComponentProps> = ({
@@ -26,9 +26,11 @@ const MyTabsComponent: React.FC<MyTabsComponentProps> = ({
   activeTabs,
   setLoading,
   setId,
-  name,activeKey, setActiveKey
+  name,
+  propactiveKey,
+  propsetActiveKey,
 }) => {
-  // const [activeKey, setActiveKey] = useState(tabs[0]?.eventKey)
+  const [activeKey, setActiveKey] = React.useState(tabs[0]?.eventKey)
   const downloadPdfComp = () => {
     const input: any = document.getElementById(`See Allid`)
 
@@ -96,7 +98,7 @@ const MyTabsComponent: React.FC<MyTabsComponentProps> = ({
 
   const handleTabSelect = (key: string | null) => {
     if (key) {
-      setActiveKey(key)
+      propsetActiveKey ? propsetActiveKey(key) : setActiveKey(key)
     }
   }
 
@@ -117,7 +119,7 @@ const MyTabsComponent: React.FC<MyTabsComponentProps> = ({
   return (
     <Tabs
       className="act-nav-tablines ms-3 overflow-auto flex-nowrap"
-      activeKey={activeKey}
+      activeKey={propactiveKey || activeKey}
       onSelect={handleTabSelect}
     >
       {tabs.map((tab) => (

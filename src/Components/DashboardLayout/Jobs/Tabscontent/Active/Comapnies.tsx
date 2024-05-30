@@ -281,7 +281,9 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
               <div
                 dangerouslySetInnerHTML={{
                   __html: `Hello ,<br/> 
-                  We have an exciting opportunity for you to join our dynamic leadership team and be at the forefront of transformative technologies, driving the future of electric vehicles, renewable energy, and beyond.`,
+                  We have an exciting opportunity for you to join our dynamic 
+                  leadership team and be at the forefront of transformative technologies,
+                   driving the future of electric vehicles, renewable energy, and beyond.`,
                 }}
                 className="${`${styles['act-unorderlist']} pt-2 pt-md-3`}"
               />

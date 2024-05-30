@@ -69,7 +69,7 @@ const Achievements = (props: any) => {
       window.removeEventListener('resize', calculateTextPositions)
     }
   }, [options])
-
+console.log('raj',role)
   return (
     <div className="act-border-rec act-border-rec--space">
       <HeadingComponent title="Achievements" subTitle={true} />
