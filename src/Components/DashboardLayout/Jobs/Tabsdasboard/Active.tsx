@@ -70,7 +70,9 @@ const Active = ({ setLoading }: any) => {
                       job.offer_status === 'Offer Accepted' ||
                       job.offer_status === 'Declined'
                         ? job.offer_status
-                        : job.shortlisted_status
+                        : job.offer_status === 'Offer Sent'
+                          ? 'Offer Made'
+                          : job.shortlisted_status
                     }
                     companyname={job.company_name}
                     location={job.location}
