@@ -28,41 +28,42 @@ const MatchSuit = ({ userData, setReload }: any) => {
   return (
     <div>
       <DashboardLayout>
-        <div className={styles['act-table-head']}>
-          <TableHeading
-            title={
-              userData && userData[0]?.searchdata
-                ? `Matched ${
-                    filterData.length > 0
-                      ? filterData &&
-                        filterData[0]?.searchdata?.candidate_role
-                          .match(/\(([^)]+)\)/)[1]
-                          .trim()
-                      : userData &&
-                        userData[0]?.searchdata?.candidate_role
-                          .match(/\(([^)]+)\)/)[1]
-                          .trim()
-                  } (${
-                    filterData.length > 0
-                      ? filterData[0]?.users.length
-                      : userData[0]?.users.length
-                  })`
-                : `No data available`
-            }
-            handlesearch={handleViewSearch}
-            industryData={userData}
-            filterData={filterData}
-            onFilterChange={handleFilterChange}
-          />
-          <div
-            className="act-btn act-border act-border-gray"
-            onClick={handleShow}
-          >
-            <Image src={settingsIcon} alt="download icon" />
-            <span>Preferences</span>
+        {userData && (
+          <div className={styles['act-table-head']}>
+            <TableHeading
+              title={
+                userData && userData[0]?.searchdata
+                  ? `Matched ${
+                      filterData.length > 0
+                        ? filterData &&
+                          filterData[0]?.searchdata?.candidate_role
+                            .match(/\(([^)]+)\)/)[1]
+                            .trim()
+                        : userData &&
+                          userData[0]?.searchdata?.candidate_role
+                            .match(/\(([^)]+)\)/)[1]
+                            .trim()
+                    } (${
+                      filterData.length > 0
+                        ? filterData[0]?.users.length
+                        : userData[0]?.users.length
+                    })`
+                  : `No data available`
+              }
+              handlesearch={handleViewSearch}
+              industryData={userData}
+              filterData={filterData}
+              onFilterChange={handleFilterChange}
+            />
+            <div
+              className="act-btn act-border act-border-gray"
+              onClick={handleShow}
+            >
+              <Image src={settingsIcon} alt="download icon" />
+              <span>Preferences</span>
+            </div>
           </div>
-        </div>
-
+        )}
         <TableContent1
           userData={filterData.length > 0 ? filterData : userData}
           setReload={setReload}
