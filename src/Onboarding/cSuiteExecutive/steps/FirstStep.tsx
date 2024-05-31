@@ -37,9 +37,8 @@ const FirstStep = ({ data, handleChangeQut, alldata }: any) => {
           placeholder="Select Role"
           values={role}
           onChange={(selected: any) => {
-            //const matches = selected[0].value.match(/\((.*?)\)/)
-            //const role= matches ? matches[1] : null
-            localStorage.setItem('user', selected[0].value)
+            selected.length > 0 &&
+              localStorage.setItem('user', selected?.[0].value)
             setRole(selected)
           }}
           options={options}
