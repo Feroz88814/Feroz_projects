@@ -49,7 +49,7 @@ const Portfolio = () => {
       <div className={`${styles['act-portfolio-container']}`}>
         <AuthorPanel
           data={userDetails}
-          role={workExp?.[0]?.totalExperienceByRole?.[0]?.userData?.[0]?.role}
+          role={workExp?.[0]?.totalExperienceByRole?.[0]?.userData?.[0]?.user_role}
         />
         {workExp && (
           <TotalExprience
@@ -71,6 +71,8 @@ const Portfolio = () => {
                   ?.achivements
               }
               data={options}
+          successorRole={workExp?.[0]?.totalExperienceByRole?.[0]?.userData?.[0]?.role}
+
             />
           )}
         </div>

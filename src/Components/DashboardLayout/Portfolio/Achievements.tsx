@@ -6,7 +6,7 @@ import Spider from '../../../../public/images/spider-chart.svg'
 import center from '../../../../public/images/svg/slider-knob.svg'
 import Horizon from '../../../../public/images/svg/Horizontal.svg'
 const Achievements = (props: any) => {
-  const { achimentData, data, userDetails, userRole } = props
+  const { achimentData, data, userDetails, userRole, successorRole } = props
   const user = userDetails ? JSON.parse(userDetails) : ''
   const role = user?.user_role
     ? typeof user?.user_role === 'object'
@@ -20,7 +20,9 @@ const Achievements = (props: any) => {
     : userRole
   const selectedAchievements = data[0]?.onboardingOption
     .find((option: any) => option.acf_fc_layout === 'multilevel_dropdown')
-    ?.multilevel_dropdown?.find((obj: any) => obj.main_option === checkRole)
+    ?.multilevel_dropdown?.find(
+      (obj: any) => obj.main_option === (successorRole || checkRole),
+    )
 
   const [options, setOptions] = useState<any>([])
   React.useEffect(() => {
@@ -69,7 +71,7 @@ const Achievements = (props: any) => {
       window.removeEventListener('resize', calculateTextPositions)
     }
   }, [options])
-console.log('raj',role)
+  console.log('raj', role)
   return (
     <div className="act-border-rec act-border-rec--space">
       <HeadingComponent title="Achievements" subTitle={true} />

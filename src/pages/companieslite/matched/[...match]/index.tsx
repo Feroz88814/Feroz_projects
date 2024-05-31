@@ -42,7 +42,11 @@ const MatchedPage = () => {
   return (
     <div>
       <Gatekeeper>
-        <MatchSuit userData={data?.data} setReload={setReload} />
+        <MatchSuit
+          userData={data?.data}
+          setReload={setReload}
+          setLoading={setLoading}
+        />
       </Gatekeeper>
       {loading && <ModalOverlay />}
     </div>

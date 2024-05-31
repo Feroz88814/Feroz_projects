@@ -51,7 +51,7 @@ const TotalExperience = ({ companiesData12 }: any) => {
       <div className={`${styles['act-panelhead-row']} mb-4 mb-md-0`}>
         <HeadingComponent
           title={`Total Experience  ${
-            companyData?.[0]?.role ? 'as a ' + companyData?.[0]?.role : ''
+            companyData?.[0]?.role ? 'as a ' + companyData?.[0]?.user_role : ''
           }`}
           subTitle={true}
         />

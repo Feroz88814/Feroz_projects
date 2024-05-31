@@ -8,7 +8,7 @@ import ModalContent from '../Csuit/CFO/Preferences/ModalContent'
 import settingsIcon from '../../../../public/images/svg/dashboard/settings.svg'
 import Image from 'next/image'
 
-const MatchSuit = ({ userData, setReload }: any) => {
+const MatchSuit = ({ userData, setReload, setLoading }: any) => {
   const router = useRouter()
   const [filterData, setFilterData] = useState<any>([]) // State to hold the filtered data
 
@@ -24,6 +24,7 @@ const MatchSuit = ({ userData, setReload }: any) => {
   const [show, setShow] = useState(false)
   const handleShow = () => setShow(true)
   const handleClose = () => setShow(false)
+  // const [loading, setLoading] = useState(false)
 
   return (
     <div>
@@ -56,7 +57,7 @@ const MatchSuit = ({ userData, setReload }: any) => {
               onFilterChange={handleFilterChange}
             />
             <div
-              className="act-btn act-border act-border-gray"
+              className="act-btn act-border act-border-gray me-3"
               onClick={handleShow}
             >
               <Image src={settingsIcon} alt="download icon" />
@@ -73,7 +74,7 @@ const MatchSuit = ({ userData, setReload }: any) => {
         show={show}
         handleClose={handleClose}
         userData={userData?.[0]?.searchdata}
-        // setLoading={setLoading}
+        setLoading={setLoading}
       />
     </div>
   )

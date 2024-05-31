@@ -91,7 +91,7 @@ const ProgressBarComponent: React.FC<ProgressBarProps> = ({
         <span className={`${styles['act-piedisplay-txt__number']} txt-blue-40`}>
           {totalExperience}yrs
         </span>
-        <p className="fs-18 txt-gray-40">{role?.[0].role}</p>
+        <p className="fs-18 txt-gray-40">{role?.[0].user_role}</p>
       </div>
     </div>
   )

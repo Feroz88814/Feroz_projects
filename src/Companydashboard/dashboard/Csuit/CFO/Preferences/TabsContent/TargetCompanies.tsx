@@ -4,6 +4,7 @@ import { Field, Form, Formik } from 'formik'
 import MultiSelect from '../../../../../../Companydashboard/customDropdown/MultiSelect'
 import { companyUpdateSearch } from '../../../../../../pages/api/companiesLite'
 import { showToast } from '../../../../../../Components/Common/Methods'
+import { useRouter } from 'next/router'
 
 function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
   const options = data[1]?.onboardingOption[0]?.onboading_dropdown?.map(
@@ -26,6 +27,7 @@ function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
   }, [userData])
 
   let joinArray = jobRoles?.map((item) => item.value)
+  const router = useRouter()
 
   const handleSubmit = (values: any) => {
     const reqPayload: any = {
@@ -39,7 +41,12 @@ function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
       .then((res) => {
         if (res.data.success) {
           showToast(res.data.message, 'success')
-          handleClose()
+          // handleClose()
+          router.pathname.includes('matched')
+            ? setTimeout(() => {
+                router.reload()
+              }, 400)
+            : router.push('/companieslite/currentsearch')
         } else showToast('Something went wrong')
       })
       .catch((err) => showToast(err.message))

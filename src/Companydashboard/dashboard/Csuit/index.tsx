@@ -148,7 +148,10 @@ const Executive = () => {
               getConnectData(searchId)
                 .then((res: any) => {
                   setUserData(res?.data)
-                  setCurrentStep(currentStep + 1)
+                  // setCurrentStep(currentStep + 1)
+                  router.push(
+                    '/companieslite/matched/c-suite-successor/' + searchId,
+                  )
                 })
                 .catch((err) => showToast(err.message))
             }
@@ -343,7 +346,7 @@ const Executive = () => {
                   )}
                   <div className="p-2 error">{validate} </div>
                 </div>
-                <div className={` `}>
+                <div className="mt-3">
                   <div
                     className={`${styles.act_stepsBtn} ${styles.btn_grp} gap-3 `}
                   >
