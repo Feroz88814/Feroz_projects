@@ -33,29 +33,24 @@ const PageContent2 = (props: any) => {
   //   setFormData({ ...formData, [type]: val })
   // }
   const handleInput = (type: string, val: string | never[]) => {
-    let filteredValue = val
+    let filteredValue: any = val
     if (typeof val === 'string') {
       filteredValue = val.replace(/[^0-9$.]/g, '') // Allow only numbers and dollar sign
     }
+
     setFormData({ ...formData, [type]: filteredValue })
   }
 
   useEffect(() => {
     handleChange(formData)
   }, [formData])
-
   return (
     <>
       <Formik
         initialValues={{}}
-        // validationSchema={() => {
-        //   // Default empty schema if none of the conditions match
-        // }}
         onSubmit={(values, {}) => {
           // Add your form submission logic here
           console.log(values)
-
-          // Proceed to the next step
         }}
       >
         <Form>
@@ -74,59 +69,6 @@ const PageContent2 = (props: any) => {
             />
           </div>
 
-          {/* <h4 className={`m-3 mt-4 fs-20 fw-semibold`}>
-            Target Companies: Market Cap Range
-          </h4>
-
-          <div className="d-flex justify-content-around">
-            <div className={`${styles['field-label-suit']} form-floating`}>
-              <Field
-                type="text"
-                className="form-control"
-                name="ticket_symbol"
-                id="ticket_symbol"
-                // autoComplete="off"
-                placeholder=" $"
-                value={formData['inp1']}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                  handleInput('inp1', e.target.value)
-                }
-              />
-
-           
-              <label htmlFor="ticket_symbol" className="form-label">
-                Min (in millions of dollars)
-              </label>
-              <ErrorMessage
-                className="error"
-                name="ticket_symbol"
-                component="div"
-              />
-            </div>
-
-            <div className={`${styles['field-label-suit']} form-floating`}>
-              <Field
-                type="text"
-                className="form-control"
-                name="company_name"
-                id="company_name"
-                // autoComplete="off"
-                placeholder=" "
-                value={formData['inp2']}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                  handleInput('inp2', e.target.value)
-                }
-              />
-              <label htmlFor="company_name" className="form-label">
-                Max (in millions of dollars)
-              </label>
-              <ErrorMessage
-                className="error"
-                name="company_name"
-                component="div"
-              />
-            </div>
-          </div> */}
           <h4
             className={`${styles['field-heading']} m-3 mt-4 fs-20 fw-semibold`}
           >
@@ -176,11 +118,6 @@ const PageContent2 = (props: any) => {
                 <label htmlFor="company_name" className="form-label">
                   Max (in millions of dollars)
                 </label>
-                <ErrorMessage
-                  className="error"
-                  name="company_name"
-                  component="div"
-                />
               </div>
             </Col>
           </div>

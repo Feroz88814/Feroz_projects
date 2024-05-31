@@ -186,6 +186,7 @@ const Executive = () => {
 
   const stepLabels = ['Role', 'Target Companies', 'Role Information']
   const handlePrevStep = () => {
+    setValidate('')
     if (currentStep > 1) {
       setCurrentStep(currentStep - 1)
       setFormData({ ...formData, [currentStep]: '' })
@@ -197,10 +198,23 @@ const Executive = () => {
   const handleViewSearch = () => router.push(`/companieslite/currentsearch`)
 
   const { data } = Datafetch('c-level-leader')
-
-  const handleFormData = (val: any) =>
+  const [validate, setValidate] = useState<any>()
+  const handleFormData = (val: any) => {
+    if (
+      currentStep === 2 &&
+      (val?.inp3 <= 0 || val?.inp4 <= 0 || val?.inp3 > val?.inp4)
+    ) {
+      setValidate('Invalid revenue range')
+    } else if (
+      currentStep === 3 &&
+      (val?.inp4 <= 0 || val?.inp5 <= 0 || val?.inp4 > val?.inp5)
+    ) {
+      setValidate('Invalid compensation range')
+    } else {
+      setValidate('')
+    }
     setFormData({ ...formData, [currentStep]: val })
-
+  }
   const [filterData, setFilterData] = useState<any>([])
   const handleFilterChange = (filteredData: any) => {
     setFilterData(filteredData)
@@ -228,8 +242,11 @@ const Executive = () => {
             {currentStep == 4 ? (
               ''
             ) : (
-              <div >
-                <BackIcon className={styles.act_backBtn} onClick={handlePrevStep}/>
+              <div>
+                <BackIcon
+                  className={styles.act_backBtn}
+                  onClick={handlePrevStep}
+                />
               </div>
             )}
             {currentStep !== 4 ? (
@@ -324,17 +341,9 @@ const Executive = () => {
                       data={formData}
                     />
                   )}
+                  <div className="p-2 error">{validate} </div>
                 </div>
-                <div className={`${styles.act_stepsBtn} `}>
-                  {/* {currentStep !== 1 && (
-                    <button
-                      className={`act-btn act-border-pri-info d-flex gap-2 `}
-                      onClick={handlePrevStep}
-                    >
-                      Back
-                    </button>
-                  )} */}
-
+                <div className={` `}>
                   <div
                     className={`${styles.act_stepsBtn} ${styles.btn_grp} gap-3 `}
                   >
@@ -385,7 +394,8 @@ const Executive = () => {
                                 3 ||
                               !Object.values(formData[currentStep]).every(
                                 (x) => x !== '' || x.length !== 0,
-                              )
+                              ) ||
+                              validate !== ''
                               ? `${styles['act-disabled-btn']}`
                               : `${styles['act-primary-btn']} act-btn-primary`
                             : currentStep === 3
@@ -394,7 +404,8 @@ const Executive = () => {
                                   4 ||
                                 !Object.values(formData[currentStep]).every(
                                   (x) => x !== '' || x.length !== 0,
-                                )
+                                ) ||
+                                validate !== ''
                                 ? `${styles['act-disabled-btn']}`
                                 : `${styles['act-primary-btn']} act-btn-primary`
                               : ''
