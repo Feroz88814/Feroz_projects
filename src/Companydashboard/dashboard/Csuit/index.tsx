@@ -20,8 +20,8 @@ import {
   searchCompanyLocationData,
 } from '../../../pages/api/companiesLite'
 import dynamic from 'next/dynamic'
-import TableContent1 from './Pagecontent/tableContent1'
-import { getConnectData } from '../../../pages/api/dashboard'
+//import TableContent1 from './Pagecontent/tableContent1'
+
 import { showToast } from '../../../Components/Common/Methods'
 import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
 import { Gatekeeper } from '../../../Components/Common/GateKeeper'
@@ -145,19 +145,19 @@ const Executive = () => {
           .then((res: any) => {
             setSearchFilter(res?.data)
             if (res?.data?.success) {
-              getConnectData(searchId)
+              getSearchData(searchId)
                 .then((res: any) => {
                   setUserData(res?.data)
                   // setCurrentStep(currentStep + 1)
-                  router.push(
-                    '/companieslite/matched/c-suite-successor/' + searchId,
-                  )
+                  const link = `/companieslite/matched/${res?.data?.data?.[0]?.searchdata?.candidate_type}/${res?.data?.data?.[0]?.searchdata?._id}`
+                  //router.push(link)
+                  window.location.href = link
                 })
                 .catch((err) => showToast(err.message))
             }
           })
           .catch((err) => showToast(err.message))
-          .finally(() => setLoading(false))
+        //.finally(() => setLoading(false))
       }
     }
   }
@@ -282,12 +282,12 @@ const Executive = () => {
               />
             )}
           </div>
-          {currentStep === 4 && (
+          {/* {currentStep === 4 && (
             <TableContent1
               userData={filterData.length > 0 ? filterData : userData.data}
               setReload={setReload}
             />
-          )}
+          )} */}
           {/* {currentStep !== 4 && (
             <div className="row p-4">
               <ProgressBar
