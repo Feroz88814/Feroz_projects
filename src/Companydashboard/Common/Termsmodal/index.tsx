@@ -24,7 +24,7 @@ const TermsModal: React.FC<TermsModalProps> = ({
   show,
   onSubmit,
   userData,
-  onCancel = () => {},
+  onCancel = () => { },
   headingContent,
   content,
   buttonText,
@@ -65,9 +65,10 @@ const TermsModal: React.FC<TermsModalProps> = ({
           ))}
 
           <div>
-            <Form.Group controlId="exampleForm.ControlTextarea1">
-              <Form.Control as="textarea" style={{ borderRadius: '10px' }} />
-            </Form.Group>
+            {selectedRadioOption === "My reason is different. Here it is" && (
+              <Form.Group controlId="exampleForm.ControlTextarea1">
+                <Form.Control as="textarea" style={{ borderRadius: '10px' }} />
+              </Form.Group>)}
           </div>
         </div>
       )
@@ -149,6 +150,8 @@ const TermsModal: React.FC<TermsModalProps> = ({
         <button
           className={`act-btn act-btn-primary fs-16 mt-0 px-5`}
           onClick={handleCloseSearch}
+          disabled={!selectedRadioOption}
+
         >
           {buttonText}
         </button>

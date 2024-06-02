@@ -57,12 +57,12 @@ const TabsDasboard = ({
     }
     shortlistedCompany(params).then((res: any) => {
       const shortlistedData = res?.data?.data?.filter(
-        (user: any) => user.interview_status === null,
+        (user: any) => user.interview_status === false,
       )
       setShortlistedUsers(shortlistedData)
     })
   }, [searchId, loading])
-
+  console.log(shortlistedUsers, "shortlistedUsers")
   React.useEffect(() => {
     const params = {
       key: 'interview_status',

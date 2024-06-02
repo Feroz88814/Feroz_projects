@@ -29,7 +29,7 @@ const CloseSearch = ({ title, resPayment, pricingAmt }: any) => {
         </Link>
         <Link
           className="act-btn act-border-pri-info"
-          href="/companieslite/currentsearch"
+          href="/companieslite/executive?modal=true"
         >
           <span>Start New Search</span>
         </Link>

@@ -273,10 +273,10 @@
   }
 
   @include respond(small) {
-    margin-top: 8.125rem;
+  
     align-items: center;
     display: flex;
-    justify-content: center;
+ 
     text-wrap: nowrap;
   }
 }
