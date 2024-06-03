@@ -162,7 +162,8 @@ const TermsModal: React.FC<TermsModalProps> = ({
         <button
           className={`act-btn act-btn-primary fs-16 mt-0 px-5`}
           onClick={handleCloseSearch}
-          disabled={!selectedRadioOption}
+          // disabled={!selectedRadioOption}
+
         >
           {buttonText}
         </button>
