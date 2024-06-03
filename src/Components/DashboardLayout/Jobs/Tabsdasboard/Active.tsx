@@ -4,7 +4,7 @@ import { Col, Container, Row } from 'react-bootstrap'
 import CompanyCard from '../jobCard'
 import { opportunityRequest } from '../../../../pages/api/companiesOnboarding'
 import { showToast } from '../../../Common/Methods'
-
+import { useRouter } from 'next/router';
 interface Job {
   shortlisted_id: string
   shortlisted_status: string
@@ -20,7 +20,7 @@ const Active = ({ setLoading }: any) => {
   const [user, setUser] = useState<Job[]>([])
   const [activeTab, setActiveTab] = useState<string | null>(null)
   const [localHasJob, setLocalHasJob] = useState(true)
-
+  const router = useRouter(); 
   console.log(localHasJob)
   useEffect(() => {
     const fetchData = async () => {
@@ -42,10 +42,10 @@ const Active = ({ setLoading }: any) => {
     fetchData()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-
   const handleJobUpdate = () => {
-    setLocalHasJob(true)
-  }
+    setLocalHasJob(true);
+    router.push('/jobPreference'); // Navigate to the /jobPreference route
+  };
 
   const companyFilterData =
     user &&

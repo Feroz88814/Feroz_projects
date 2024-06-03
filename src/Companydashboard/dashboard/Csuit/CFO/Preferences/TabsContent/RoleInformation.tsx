@@ -156,7 +156,7 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
               {userData?.candidate_role.match(/\((.*?)\)/)?.[1]} level
             </span>
             <div className="my-5 me-xl-8 pe-xl-8">
-              {isSliderOpen && (
+             
                 <RangeSlider
                   min={parseInt(selectedRange.min)}
                   max={parseInt(selectedRange.max)}
@@ -164,7 +164,7 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
                   onChange={handleSliderChange}
                   unit={sliderValue > 1 ? 'years' : 'year'}
                 />
-              )}
+            
               <div className="d-flex justify-content-between mt-1">
                 <span>
                   {selectedRange.min} {selectedRange.unit_for_min}{' '}
