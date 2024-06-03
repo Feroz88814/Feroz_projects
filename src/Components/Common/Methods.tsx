@@ -207,3 +207,9 @@ export const CapitalizeFirstLetter = (str: any) => {
   return str?.length ? str?.charAt(0).toUpperCase() + str?.slice(1) : ''
 }
 export const removeUnderscore = (str: any) => str?.replaceAll('_', ' ')
+
+export const numberOfDaysCalc = (date1: any, date2: any) => {
+  let diff_In_Time = date2?.getTime() - date1?.getTime()
+  let diff_In_Days = Math.round(diff_In_Time / (1000 * 3600 * 24))
+  return diff_In_Days
+}

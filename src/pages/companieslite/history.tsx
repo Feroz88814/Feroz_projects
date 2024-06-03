@@ -7,7 +7,11 @@ import { Dropdown, Form } from 'react-bootstrap'
 import BackIcon from '../../Components/Common/BackIcon'
 import Link from 'next/link'
 import { getShortlistedhistory } from '../api/companiesLite'
-import { formatDate, useWindowSize } from '../../Components/Common/Methods'
+import {
+  formatDate,
+  numberOfDaysCalc,
+  useWindowSize,
+} from '../../Components/Common/Methods'
 import { Gatekeeper } from '../../Components/Common/GateKeeper'
 import Left from '../../../public/images/svg/left.svg'
 import Image from 'next/image'
@@ -131,93 +135,120 @@ const RolesList = () => {
                 <p className="fs-16 fw-semibold">Status</p>
               </div>
             </div>
-          
-            { isDesktop && filterData?.map((item: any, index: number) => (
-              <div
-                key={index}
-                className={`${styles['history-table-body']} d-flex`}
-              >
-                <div className={`${styles['col_3']} align-self-center`}>
-                  <p className="fs-16 fw-semibold">
-                    {item.search_start_date
-                      ? formatDate(item.search_start_date)
-                      : '--'}
-                  </p>
-                </div>
-                <div className={`${styles['col_4']} align-self-center`}>
-                  <p className="fs-16 fw-semibold">{item.name || '--'}</p>
-                </div>
-                <div className={`${styles['col_5']} align-self-center`}>
-                  <p className="fs-16 fw-semibold">{item.role}</p>
-                </div>
-                <div className={`${styles['col_6']} align-self-center`}>
-                  <p className="fs-16 fw-semibold">
-                    {item.decision_date ? formatDate(item.decision_date) : '--'}
-                  </p>
-                </div>
-                <div className={`${styles['col_2']} align-self-center`}>
-                  <p className="fs-16 fw-semibold">
-                    {item.processing_days || '--'}
-                  </p>
-                </div>
-                <div className={`${styles['col_1']} align-self-center`}>
-                  <p
-                    className={`${item.status === 'Accepted' ||
-                      item.status === 'Offer Accepted'
-                      ? styles['accepted']
-                      : item.status === 'Declined'
-                        ? styles['declined']
-                        : ''
-                      } fs-16 fw-semibold `}
-                  >
-                    {item.status || '--'}
-                  </p>
-                </div>
-              </div>
-            ))}
-            { !isDesktop &&  filterData?.map((item: any, index: number) => (
-              <div className={styles.bodymain} key={index}>
-                <div className='flex flex-column'>
-                  <div className={`align-self-center`}>
-                    <p className="fs-16 fw-semibold">{item.name || '--'}</p>
-                  </div>
-                  <div className={`align-self-center`}>
-                    <h4 className="fs-16">{(() => {
-                      const start = item.role.indexOf('(');
-                      const end = item.role.indexOf(')');
-                      return start !== -1 && end !== -1 ? item.role.substring(start + 1, end) : '';
-                    })()}</h4>
-                  </div>
-                  <div className={` align-self-center`}>
-                    <h5 className="fs-16 fw-semibold">
-                      Search Start Date: {item.search_start_date
+
+            {isDesktop &&
+              filterData?.map((item: any, index: number) => (
+                <div
+                  key={index}
+                  className={`${styles['history-table-body']} d-flex`}
+                >
+                  <div className={`${styles['col_3']} align-self-center`}>
+                    <p className="fs-16 fw-semibold">
+                      {item.search_start_date
                         ? formatDate(item.search_start_date)
                         : '--'}
-                    </h5>
-                  </div>
-                </div>
-                <div className={styles.view}>
-                  <div className={`align-self-center`}>
-                    <p
-                      className={`${item.status === 'Accepted' ||
-                        item.status === 'Offer Accepted'
-                        ? styles['accepted']
-                        : item.status === 'Declined'
-                          ? styles['declined']
-                          : ''
-                        } fs-16 fw-semibold `}
-                    >
-                      {item.status || '--'}
                     </p>
                   </div>
-                  <div className={styles.viewDetails}>
-                    <h6 className={`flex align-item-center fs-16 fw-semibold`}>View details <span><Image src={Left} alt='' /></span></h6>
+                  <div className={`${styles['col_4']} align-self-center`}>
+                    <p className="fs-16 fw-semibold">{item.name || '--'}</p>
+                  </div>
+                  <div className={`${styles['col_5']} align-self-center`}>
+                    <p className="fs-16 fw-semibold">{item.role}</p>
+                  </div>
+                  <div className={`${styles['col_6']} align-self-center`}>
+                    <p className="fs-16 fw-semibold">
+                      {item.decision_date
+                        ? formatDate(item.decision_date)
+                        : '--'}
+                    </p>
+                  </div>
+                  <div className={`${styles['col_2']} align-self-center`}>
+                    <p className="fs-16 fw-semibold">
+                      {item.status === 'Offer Accepted' ||
+                      item.status === 'Declined'
+                        ? (item.decision_date &&
+                            item.search_start_date &&
+                            numberOfDaysCalc(
+                              new Date(item.search_start_date),
+                              new Date(item.decision_date),
+                            )) ||
+                          '--'
+                        : item.processing_days || '--'}
+                    </p>
+                  </div>
+                  <div className={`${styles['col_1']} align-self-center`}>
+                    <p
+                      className={`${
+                        item.status === 'Accepted' ||
+                        item.status === 'Offer Accepted'
+                          ? styles['accepted']
+                          : item.status === 'Declined'
+                            ? styles['declined']
+                            : ''
+                      } fs-16 fw-semibold `}
+                    >
+                      {item?.status === 'Inprogress'
+                        ? 'In Progress'
+                        : item?.status || '--'}
+                    </p>
                   </div>
                 </div>
-              </div>
-
-            ))}
-          
+              ))}
+            {!isDesktop &&
+              filterData?.map((item: any, index: number) => (
+                <div className={styles.bodymain} key={index}>
+                  <div className="flex flex-column">
+                    <div className={`align-self-center`}>
+                      <p className="fs-16 fw-semibold">{item.name || '--'}</p>
+                    </div>
+                    <div className={`align-self-center`}>
+                      <h4 className="fs-16">
+                        {(() => {
+                          const start = item.role.indexOf('(')
+                          const end = item.role.indexOf(')')
+                          return start !== -1 && end !== -1
+                            ? item.role.substring(start + 1, end)
+                            : ''
+                        })()}
+                      </h4>
+                    </div>
+                    <div className={` align-self-center`}>
+                      <h5 className="fs-16 fw-semibold">
+                        Search Start Date:{' '}
+                        {item.search_start_date
+                          ? formatDate(item.search_start_date)
+                          : '--'}
+                      </h5>
+                    </div>
+                  </div>
+                  <div className={styles.view}>
+                    <div className={`align-self-center`}>
+                      <p
+                        className={`${
+                          item.status === 'Accepted' ||
+                          item.status === 'Offer Accepted'
+                            ? styles['accepted']
+                            : item.status === 'Declined'
+                              ? styles['declined']
+                              : ''
+                        } fs-16 fw-semibold `}
+                      >
+                        {item.status || '--'}
+                      </p>
+                    </div>
+                    <div className={styles.viewDetails}>
+                      <h6
+                        className={`flex align-item-center fs-16 fw-semibold`}
+                      >
+                        View details{' '}
+                        <span>
+                          <Image src={Left} alt="" />
+                        </span>
+                      </h6>
+                    </div>
+                  </div>
+                </div>
+              ))}
           </div>
         </DashboardLayout>
       </Gatekeeper>

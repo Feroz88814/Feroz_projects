@@ -57,12 +57,11 @@ const TabsDasboard = ({
     }
     shortlistedCompany(params).then((res: any) => {
       const shortlistedData = res?.data?.data?.filter(
-        (user: any) => user.interview_status === false,
+        (user: any) => user.interview_status === null,
       )
       setShortlistedUsers(shortlistedData)
     })
   }, [searchId, loading])
-  console.log(shortlistedUsers, "shortlistedUsers")
   React.useEffect(() => {
     const params = {
       key: 'interview_status',
@@ -97,14 +96,14 @@ const TabsDasboard = ({
 
   React.useEffect(() => {
     const params = {
-      key: 'shortlisted_status',
-      value: 'Decline',
+      key: 'offer_status',
+      value: 'Declined',
       search_id: searchId,
     }
 
     shortlistedCompany(params).then((res: any) => {
       const interData = res?.data?.data?.filter(
-        (user: any) => user.shortlisted_status === 'Decline',
+        (user: any) => user.offer_status === 'Declined',
       )
       setDeclineData(interData)
     })
