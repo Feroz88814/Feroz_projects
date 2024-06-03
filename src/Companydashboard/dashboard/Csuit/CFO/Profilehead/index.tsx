@@ -76,10 +76,10 @@ const ProfileHead = ({
     try {
       await interviewCompany(data)
       setLoading(true)
-      router.push({
-        pathname: router.pathname,
-        query: { ...router.query, tabkey: 'Shortlisted' },
-      })
+      // router.push({
+      //   pathname: router.pathname,
+      //   query: { ...router.query, tabkey: 'Shortlisted' },
+      // })
     } catch (error) {
       console.error(error)
     }
@@ -154,7 +154,7 @@ const ProfileHead = ({
 
                     <span className={`${styles.__offer_text} fs-12 mx-1`}>
                       {profileData1 &&
-                        profileData1[0].offer_status === 'Offer Sent'
+                      profileData1[0].offer_status === 'Offer Sent'
                         ? 'Offer Sent'
                         : 'Offer Accepted'}
                     </span>
@@ -175,24 +175,20 @@ const ProfileHead = ({
                   type="submit"
                   onClick={handleDropToInterview}
                   className={`act-btn act-border-pri-info py-2 my-2 d-flex gap-3 ${styles['act-btntab-item']}`}
-
                 >
                   <Image src={Trash} alt="download icon" className="mt-1" />
                   Drop
                 </button>
               )}
-            {profileData1 &&
-
-              tabkey === 'Shortlisted' &&
-              (
-                <button
-                  type="submit"
-                  className="act-btn act-btn-primary py-2 my-2 fs-16 d-flex gap-2 align-items-center"
-                  onClick={handleMoveToInterview}
-                >
-                  Move to Interview
-                </button>
-              )}
+            {profileData1 && tabkey === 'Shortlisted' && (
+              <button
+                type="submit"
+                className="act-btn act-btn-primary py-2 my-2 fs-16 d-flex gap-2 align-items-center"
+                onClick={handleMoveToInterview}
+              >
+                Move to Interview
+              </button>
+            )}
             {tabkey === 'Interview' && !isWidthdrwan && (
               <button
                 type="submit"
@@ -229,7 +225,6 @@ const ProfileHead = ({
                 <button
                   onClick={handleKeepToShortlist}
                   className={`act-btn act-border-pri-info py-2 d-flex gap-2 ${styles['act-btntab-item']}`}
-                
                 >
                   <Image src={StarIcon} alt="download icon" />
                   Keep
