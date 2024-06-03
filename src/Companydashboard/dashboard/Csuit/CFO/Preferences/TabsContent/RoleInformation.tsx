@@ -71,8 +71,12 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
     },
   ]
 
-  const [min, setMin] = useState(userData?.min_compensation / 1000000 || 0)
-  const [max, setMax] = useState(userData?.max_compensation / 1000000 || 0)
+  const [min, setMin] = useState<any>(
+    userData?.min_compensation / 1000000 || '',
+  )
+  const [max, setMax] = useState<any>(
+    userData?.max_compensation / 1000000 || '',
+  )
 
   const selectedRange = slider[0]
   const handleSliderChange = (value: any) => {
@@ -82,12 +86,22 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
   const router = useRouter()
 
   const handleSubmit = () => {
+    if (!min || !max) {
+      setError('range is required')
+      return
+    } else if (+min > +max) {
+      setError('max value should be greater than min value')
+      return
+    } else if (selectedOptions.length === 0) {
+      setError('choices are required')
+      return
+    }
     const reqPayload: any = {
       search_id: userData._id,
       expected_focus_area: selectedOptions,
       work_experience: sliderValue,
-      min_compensation: min * 1000000,
-      max_compensation: max * 1000000,
+      min_compensation: +min * 1000000,
+      max_compensation: +max * 1000000,
     }
     setLoading(true)
     companyUpdateSearch(reqPayload)
@@ -107,12 +121,16 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
   }
 
   const [isSliderOpen, setIsSliderOpen] = useState(false)
-  console.log('raj', isSliderOpen)
+
+  const [error, setError] = useState('')
+
   return (
     <div className={`${styles.btn_btm_align} px-4`}>
       <Accordion flush className={styles.custom_accoirdion}>
         <Accordion.Item eventKey="0">
-          <Accordion.Header className="">
+          <Accordion.Header
+            onClick={() => setIsSliderOpen(isSliderOpen && !isSliderOpen)}
+          >
             <p className="fs-18 fw-semibold">
               Your {userData?.candidate_role.match(/\((.*?)\)/)?.[1]} is
               expected to focus most on the following areas
@@ -131,7 +149,10 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
                     name="onboardingOption"
                     className={`${styles.checkbox_border_primary} fs-20 border-primary`}
                     value={item.label}
-                    onChange={() => handleCheckboxChange(item.label)}
+                    onChange={() => {
+                      handleCheckboxChange(item.label)
+                      setError('')
+                    }}
                     checked={selectedOptions.includes(item.label)}
                     disabled={
                       selectedOptions.length === 3 &&
@@ -146,7 +167,9 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
         </Accordion.Item>
         <Accordion.Item eventKey="1" className="border-bottom">
           <Accordion.Header
-            onClick={() => setTimeout(() => setIsSliderOpen(!isSliderOpen), 50)}
+            onClick={() =>
+              setTimeout(() => setIsSliderOpen(!isSliderOpen), 200)
+            }
           >
             <p className="fs-18 fw-semibold">Work Experience Information</p>
           </Accordion.Header>
@@ -156,7 +179,7 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
               {userData?.candidate_role.match(/\((.*?)\)/)?.[1]} level
             </span>
             <div className="my-5 me-xl-8 pe-xl-8">
-             
+              {isSliderOpen && (
                 <RangeSlider
                   min={parseInt(selectedRange.min)}
                   max={parseInt(selectedRange.max)}
@@ -164,7 +187,7 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
                   onChange={handleSliderChange}
                   unit={sliderValue > 1 ? 'years' : 'year'}
                 />
-            
+              )}
               <div className="d-flex justify-content-between mt-1">
                 <span>
                   {selectedRange.min} {selectedRange.unit_for_min}{' '}
@@ -189,7 +212,10 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
                 <Form.Control
                   type="number"
                   value={min}
-                  onChange={(e) => setMin(+e.target.value)}
+                  onChange={(e) => {
+                    setMin(e.target.value)
+                    setError('')
+                  }}
                 />
               </FloatingLabel>
               <FloatingLabel
@@ -200,13 +226,17 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
                 <Form.Control
                   type="number"
                   value={max}
-                  onChange={(e) => setMax(+e.target.value)}
+                  onChange={(e) => {
+                    setMax(e.target.value)
+                    setError('')
+                  }}
                 />
               </FloatingLabel>
             </div>
           </Accordion.Body>
         </Accordion.Item>
       </Accordion>
+      {error && <p className="error">{error}</p>}
       <div className="d-flex justify-content-end p-md-4 gap-4">
         <button
           onClick={handleClose}

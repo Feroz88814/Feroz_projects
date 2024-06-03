@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import styles from '../ModalContent/modal.module.scss'
-import { Field, Form, Formik } from 'formik'
+import { ErrorMessage, Field, Form, Formik } from 'formik'
 import MultiSelect from '../../../../../../Companydashboard/customDropdown/MultiSelect'
 import { companyUpdateSearch } from '../../../../../../pages/api/companiesLite'
 import {
@@ -8,6 +8,7 @@ import {
   showToast,
 } from '../../../../../../Components/Common/Methods'
 import { useRouter } from 'next/router'
+import * as Yup from 'yup'
 
 function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
   const options = data[1]?.onboardingOption[0]?.onboading_dropdown?.map(
@@ -56,70 +57,94 @@ function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
       .finally(() => setLoading(false))
   }
 
+  const schema = Yup.object().shape({
+    ticket_symbol: Yup.number().required('Minimum value is required'),
+    company_name: Yup.number()
+      .required('Maximum value is required')
+      .test(
+        'is-greater',
+        'Maximum value must be greater than minimum value',
+        function (value) {
+          const { min } = this.parent
+          return value > min
+        },
+      ),
+  })
+
   return (
     <div>
-      <Formik initialValues={initialValues} onSubmit={handleSubmit}>
-        <Form className={`${styles.btn_btm_align}`}>
-          <div className={`${styles.targetCompanies} border-0`}>
-            <div className="m-3 mt-4">
-              <h4 className="fs-20 fw-semibold">Target Industry Sector</h4>
-              <MultiSelect
-                options={options}
-                setSelectedvalues={setJobRoles}
-                selectedvalues={jobRoles}
-                placeholder="Select Industry Sector"
-              />
-            </div>
-
-            <h4 className="m-3 mt-4 fs-20 fw-semibold">
-              Target Companies: Annual Revenue Range
-            </h4>
-            <div className="row mx-2">
-              <div className={`${styles.fixed_label} form-floating col-md-6`}>
-                <label htmlFor="ticket_symbol" className="form-label">
-                  Min (in millions of dollars)
-                </label>
-                <Field
-                  type="number"
-                  className="form-control"
-                  name="ticket_symbol"
-                  id="ticket_symbol"
-                  autoComplete="off"
-                  placeholder=" "
+      <Formik
+        initialValues={initialValues}
+        onSubmit={handleSubmit}
+        validationSchema={schema}
+      >
+          <Form className={`${styles.btn_btm_align}`}>
+            <div className={`${styles.targetCompanies} border-0`}>
+              <div className="m-3 mt-4">
+                <h4 className="fs-20 fw-semibold">Target Industry Sector</h4>
+                <MultiSelect
+                  options={options}
+                  setSelectedvalues={setJobRoles}
+                  selectedvalues={jobRoles}
+                  placeholder="Select Industry Sector"
                 />
-                <span>$</span>
               </div>
 
-              <div
-                className={`${styles.fixed_label} form-floating col-md-6 mt-3 mt-md-0`}
+              <h4 className="m-3 mt-4 fs-20 fw-semibold">
+                Target Companies: Annual Revenue Range
+              </h4>
+              <div className="row mx-2">
+                <div className={`${styles.fixed_label} form-floating col-md-6`}>
+                  <label htmlFor="ticket_symbol" className="form-label">
+                    Min (in millions of dollars)
+                  </label>
+                  <Field
+                    type="number"
+                    className="form-control"
+                    name="ticket_symbol"
+                    id="ticket_symbol"
+                    autoComplete="off"
+                    placeholder=" "
+                  />
+                  <span>$</span>
+                  <ErrorMessage name="ticket_symbol" className='error' component="div" />
+                </div>
+
+                <div
+                  className={`${styles.fixed_label} form-floating col-md-6 mt-3 mt-md-0`}
+                >
+                  <label htmlFor="company_name" className="form-label">
+                    Max (in millions of dollars)
+                  </label>
+                  <Field
+                    type="number"
+                    className="form-control"
+                    name="company_name"
+                    id="company_name"
+                    autoComplete="off"
+                    placeholder=" "
+                  />
+                  <ErrorMessage name="company_name" className='error' component="div" />
+                  
+                </div>
+              </div>
+            </div>
+            <div className="d-flex justify-content-end p-4 gap-4">
+              <button
+                onClick={handleClose}
+                className="act-btn act-border-pri-info px-5"
               >
-                <label htmlFor="company_name" className="form-label">
-                  Max (in millions of dollars)
-                </label>
-                <Field
-                  type="number"
-                  className="form-control"
-                  name="company_name"
-                  id="company_name"
-                  autoComplete="off"
-                  placeholder=" "
-                />
-                <span>$</span>
-              </div>
+                Cancel
+              </button>
+              <button
+                disabled={jobRoles.length === 0}
+                type="submit"
+                className="act-btn act-btn-primary py-2"
+              >
+                Save Changes
+              </button>
             </div>
-          </div>
-          <div className="d-flex justify-content-end p-4 gap-4">
-            <button
-              onClick={handleClose}
-              className="act-btn act-border-pri-info px-5"
-            >
-              Cancel
-            </button>
-            <button type="submit" className="act-btn act-btn-primary py-2">
-              Save Changes
-            </button>
-          </div>
-        </Form>
+          </Form>
       </Formik>
     </div>
   )

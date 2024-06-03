@@ -4,6 +4,7 @@ import PropTypes from 'prop-types'
 import styles from '../../../Companydashboard/dashboard/dashboard.module.scss'
 import { Form } from 'react-bootstrap'
 import { companyUpdateSearch } from '../../../pages/api/companiesLite'
+import { showToast } from '../../../Components/Common/Methods'
 
 interface TermsModalProps {
   show: boolean
@@ -24,7 +25,7 @@ const TermsModal: React.FC<TermsModalProps> = ({
   show,
   onSubmit,
   userData,
-  onCancel = () => { },
+  onCancel = () => {},
   headingContent,
   content,
   buttonText,
@@ -65,10 +66,11 @@ const TermsModal: React.FC<TermsModalProps> = ({
           ))}
 
           <div>
-            {selectedRadioOption === "My reason is different. Here it is" && (
+            {selectedRadioOption === 'My reason is different. Here it is' && (
               <Form.Group controlId="exampleForm.ControlTextarea1">
                 <Form.Control as="textarea" style={{ borderRadius: '10px' }} />
-              </Form.Group>)}
+              </Form.Group>
+            )}
           </div>
         </div>
       )
@@ -89,6 +91,10 @@ const TermsModal: React.FC<TermsModalProps> = ({
       search_closure_comment: comment ? comment : '',
       search_status: false,
     }
+    if (comment.length < 20) {
+      showToast('please describe your reason in not less than 20 characters')
+      return
+    }
 
     try {
       if (!accpet) {
@@ -108,7 +114,10 @@ const TermsModal: React.FC<TermsModalProps> = ({
   return (
     <Modal
       show={show}
-      onHide={onCancel}
+      onHide={() => {
+        onCancel()
+        setSelectedRadioOption('')
+      }}
       centered
       size="lg"
       dialogClassName={`${styles['custom-modal']}`}
@@ -142,7 +151,10 @@ const TermsModal: React.FC<TermsModalProps> = ({
         {showCloseSearchButton && (
           <button
             className="act-btn act-border-pri-info px-5"
-            onClick={() => onCancel()}
+            onClick={() => {
+              onCancel()
+              setSelectedRadioOption('')
+            }}
           >
             Cancel
           </button>
@@ -151,7 +163,6 @@ const TermsModal: React.FC<TermsModalProps> = ({
           className={`act-btn act-btn-primary fs-16 mt-0 px-5`}
           onClick={handleCloseSearch}
           disabled={!selectedRadioOption}
-
         >
           {buttonText}
         </button>
