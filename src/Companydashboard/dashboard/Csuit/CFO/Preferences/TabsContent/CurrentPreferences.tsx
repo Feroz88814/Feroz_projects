@@ -2,6 +2,7 @@ import React from 'react'
 import styles from '../ModalContent/modal.module.scss'
 import EditIcon from '../../../../../../../public/images/svg/EditIcon.svg'
 import Image from 'next/image'
+import { removeUnderscore } from '../../../../../../Components/Common/Methods'
 
 function CurrentPreferences({ userData, setActiveKey }: any) {
   const preferencesData = [
@@ -83,7 +84,7 @@ function CurrentPreferences({ userData, setActiveKey }: any) {
                         {preference.value.map((item, itemIndex) => (
                           <li key={itemIndex} className="me-3 mb-3">
                             <div className={`${styles.grdient_bg}`}>
-                              <p className="fs-18 fw-semibold">{item}</p>
+                              <p className="fs-18 fw-semibold">{removeUnderscore(item)}</p>
                             </div>
                           </li>
                         ))}

@@ -196,9 +196,9 @@ const CompanyInfo = ({
           getUserdetails()
           showToast('Profile updated successfully', 'success')
           setReload(true)
-          // setTimeout(() => {
-          //   window.location.reload()
-          // }, 100)
+          setTimeout(() => {
+            window.location.reload()
+          }, 100)
         } else {
           showToast('Something went wrong, please try again later')
         }
@@ -627,6 +627,7 @@ const CompanyInfo = ({
               image={image}
               setImage={setImage}
               title="Change Company Logo"
+              prevImg={companydata?.company_logo}
             />
 
             <div className="my-3 d-flex justify-content-center">

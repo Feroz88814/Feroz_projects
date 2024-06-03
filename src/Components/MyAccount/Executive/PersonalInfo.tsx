@@ -19,10 +19,11 @@ import {
 } from '../../../pages/api/companiesLite'
 import DynamicForm from './PrevCompanyInfo'
 import { useRouter } from 'next/router'
+import { CommonContext } from '../../Common/GlobalContext'
 
 interface StaticValueProps {
-  desc: string;
-  value: any; 
+  desc: string
+  value: any
 }
 const PersonalInfo = ({ data }: any) => {
   const [savedData, setSavedData] = useState<any>({})
@@ -36,6 +37,8 @@ const PersonalInfo = ({ data }: any) => {
     teamsize: curCompany?.team_size,
     dirteamsize: curCompany?.direct_team_size,
   }
+
+  const { userDetails } = React.useContext(CommonContext)
 
   const validationSchema = Yup.object({
     firstname: Yup.string()
@@ -84,7 +87,7 @@ const PersonalInfo = ({ data }: any) => {
     formData.append('mobile', values.phone)
     formData.append('location', values.location)
     // formData.append('company', values.company)
-    if (image) {
+    if (image !== undefined) {
       formData.append('user_profile', image)
     }
     formData.append('team_size', values.teamsize)
@@ -154,15 +157,15 @@ const PersonalInfo = ({ data }: any) => {
   }, [curStatusChanged])
 
   const StaticValue: React.FC<StaticValueProps> = ({ desc, value }) => {
-    const formattedValue = String(value).replace(/_/g, ' ');
+    const formattedValue = String(value).replace(/_/g, ' ')
 
     return (
       <div className="form-floating form-group col-md-6">
         <div className="static-text">{desc}</div>
         <p className="fs-20">{formattedValue}</p>
       </div>
-    );
-  };
+    )
+  }
   const options = optionsData?.map((el: any, index: number) => ({
     value: el.name,
     label: el.name,
@@ -337,8 +340,9 @@ const PersonalInfo = ({ data }: any) => {
                     .map((item: any, index: any) => (
                       <Accordion
                         key={index}
-                        className={`${styles.previous} ${index > 0 ? 'mt-3' : ''
-                          }`}
+                        className={`${styles.previous} ${
+                          index > 0 ? 'mt-3' : ''
+                        }`}
                       >
                         <Accordion.Item eventKey={index + 'key'}>
                           <Accordion.Header>
@@ -392,7 +396,11 @@ const PersonalInfo = ({ data }: any) => {
                 />
               </Card.Body>
             </Card>
-            <ImageDropZone image={image} setImage={setImage} />
+            <ImageDropZone
+              image={image}
+              setImage={setImage}
+              prevImg={userDetails?.user_profile}
+            />
             <div className="col-12 m-4 ms-0 d-flex justify-content-center">
               <button type="submit" className="act-btn act-btn-primary ">
                 Save Changes

@@ -9,6 +9,7 @@ const ImageDropZone = ({
   setImage,
   title = 'Change Profile Image',
   prevImg,
+  setFieldValue,
 }: any) => {
   const handleDrop = (e: React.DragEvent<HTMLLabelElement>) => {
     e.preventDefault()
@@ -16,21 +17,28 @@ const ImageDropZone = ({
 
     if (files && files.length > 0) {
       const droppedFile = files[0]
-      if (droppedFile.type.startsWith('image/')) setImage(files[0])
-      else showToast('please select image only')
+      if (droppedFile.type.startsWith('image/')) {
+        setImage(files[0])
+        setFieldValue && setFieldValue('pic', 'image')
+      } else showToast('please select image only')
     }
   }
 
   const imageOnChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files
     if (files && files.length > 0)
-      if (files[0].type.startsWith('image/')) setImage(files[0])
-      else showToast('please select image only')
+      if (files[0].type.startsWith('image/')) {
+        setImage(files[0])
+        setFieldValue && setFieldValue('pic', 'image')
+      } else showToast('please select image only')
   }
+  const [removeImage, setRemoveImage] = React.useState(false)
 
-  const CloseIcon = (onClick: any) => (
+  const CloseIcon = ({ onClick, className }: any) => (
     <svg
-      onClick={() => onClick}
+      onClick={() => onClick()}
+      style={{ cursor: 'pointer' }}
+      className={className}
       fill-rule="evenodd"
       viewBox="64 64 896 896"
       focusable="false"
@@ -55,24 +63,34 @@ const ImageDropZone = ({
   return (
     <Card className="mt-4 p-4">
       <h3 className={styles.head}>{title}</h3>
-      {prevImg ? (
+      {prevImg && !removeImage ? (
         <div className="position-relative">
           <Image
-            className="position-relative"
+            className="position-relative rounded border"
             src={prevImg}
             alt="profile-pic"
             width={200}
             height={200}
           />
+          <CloseIcon
+            className="position-absolute top-0"
+            onClick={() => {
+              confirm('Do you really want to remove profile image?') &&
+                setRemoveImage(true)
+              setImage('null')
+              setFieldValue && setFieldValue('pic', 'image')
+            }}
+          />
         </div>
       ) : (
         <Card.Body className="px-0">
-          {image ? (
+          {image !== 'null' && image !== null && image !== undefined ? (
             <div className={styles.chosen_pic}>
               <p className="fs-20">{image?.name} </p>
               <CloseIcon
+                className=""
                 onClick={() =>
-                  confirm('Do you really want to remove this image') &&
+                  confirm('Do you really want to remove selected image') &&
                   setImage(undefined)
                 }
               />

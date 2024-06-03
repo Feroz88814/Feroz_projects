@@ -3,7 +3,10 @@ import styles from '../ModalContent/modal.module.scss'
 import { Field, Form, Formik } from 'formik'
 import MultiSelect from '../../../../../../Companydashboard/customDropdown/MultiSelect'
 import { companyUpdateSearch } from '../../../../../../pages/api/companiesLite'
-import { showToast } from '../../../../../../Components/Common/Methods'
+import {
+  removeUnderscore,
+  showToast,
+} from '../../../../../../Components/Common/Methods'
 import { useRouter } from 'next/router'
 
 function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
@@ -20,8 +23,8 @@ function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
   React.useEffect(() => {
     const initial =
       userData?.target_industry?.map((el: any) => ({
-        label: el,
-        value: el,
+        label: removeUnderscore(el),
+        value: removeUnderscore(el),
       })) || []
     setJobRoles(initial)
   }, [userData])

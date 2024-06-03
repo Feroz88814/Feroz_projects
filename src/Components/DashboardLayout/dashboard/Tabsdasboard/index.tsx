@@ -8,7 +8,7 @@ const PayContent = lazy(() => import('./Pay'))
 const SeeAllContent = lazy(() => import('./seeAll'))
 
 const tabsData = [
-  { eventKey: 'Play', title: 'Play', component: PlayContent },
+  { eventKey: 'Play', title: 'Level', component: PlayContent },
   {
     eventKey: 'Performance',
     title: 'Performance',

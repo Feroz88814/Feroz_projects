@@ -26,7 +26,7 @@ const SpeedoMeter: React.FC<SpeedoMeterProps> = ({
           <AnimatedGaugeChart
             dataSet={dataSet}
             containerId="chartId"
-            errorLabel={errorLabel}
+            errorLabel={errorLabel} title={title}
           />
           <p className={styles.act_chartBox__txt}>
             Based on data of public companies

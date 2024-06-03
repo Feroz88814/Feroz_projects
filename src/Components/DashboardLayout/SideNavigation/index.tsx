@@ -8,6 +8,8 @@ import { showToast, useWindowSize } from '../../Common/Methods'
 import { authLogout } from '../../../pages/api/auth'
 import ToolTip from '../../Common/ToolTip'
 import { getPortfolio } from '../../../pages/api/companiesLite'
+import defaultCompanyLogo from '../../../../public/images/company_logo.jpg'
+
 interface Page {
   icon: string
   name: string
@@ -112,12 +114,12 @@ const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
           ))}
         </ul>
       </nav>
-      {module === 'companieslite' && isDesktop && companyImg && (
+      {module === 'companieslite' && isDesktop &&  (
         <div className="d-flex justify-content-center">
           <Image
             height={64}
             width={64}
-            src={companyImg}
+            src={companyImg || defaultCompanyLogo}
             alt="company logo"
             style={{ borderRadius: '9px' }}
           />

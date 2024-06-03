@@ -19,6 +19,7 @@ const PersonalInfo = ({ data, predata, setLoading, setReload }: any) => {
     designation: data?.designation,
     phone: data?.phone,
     email: data?.email,
+    pic: '',
   }
   const options = predata[0]?.onboardingOption[0]?.onboading_dropdown?.map(
     (el: any) => ({ value: el.items, label: el.items }),
@@ -53,14 +54,18 @@ const PersonalInfo = ({ data, predata, setLoading, setReload }: any) => {
     designation: Yup.string().required('Select your role'),
     phone: Yup.string().required('Enter your phone'),
   })
-  const onSubmit = (values: any) => {
+
+  const onSubmit = (formValues: any) => {
+    // eslint-disable-next-line no-unused-vars
+    const { pic, ...values } = formValues
     const reqBody = {
       ...values,
       designation: roles?.[0]?.value,
-      ...(image ? { user_profile: image } : {}),
+      ...(image !== undefined ? {
+         user_profile: image 
+        } : {}),
     }
     setLoading(true)
-
     updateMyprofile(reqBody)
       .then((res: any) => {
         if (res?.data.success) {
@@ -183,6 +188,7 @@ const PersonalInfo = ({ data, predata, setLoading, setReload }: any) => {
               image={image}
               setImage={setImage}
               prevImg={data?.user_profile}
+              setFieldValue={setFieldValue}
             />
             <div className="my-3 d-lg-flex justify-content-center">
               <button

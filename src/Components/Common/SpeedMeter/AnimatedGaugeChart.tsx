@@ -15,7 +15,7 @@ function AnimatedGaugeChart({
   containerId,
   min,
   max,
-  errorLabel,
+  errorLabel,title
 }: any) {
   const [hand, setHand] = useState<any>(null)
   //  const [isDesktop, setIsDesktop] = useState(true)
@@ -202,7 +202,7 @@ function AnimatedGaugeChart({
       noDataMessagecontainer.layout = 'vertical'
 
       const messageLabel = noDataMessagecontainer.createChild(am4core.Label)
-      messageLabel.text = 'Not enough results to compare'
+      messageLabel.text =title==='Annual cash bonus'?'It maybe that many of your peers did not get any bonus this year': 'Not enough results to compare'
       messageLabel.textAlign = 'middle'
       messageLabel.maxWidth = 300
       messageLabel.wrap = true

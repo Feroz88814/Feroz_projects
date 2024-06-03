@@ -107,7 +107,7 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
   }
 
   const [isSliderOpen, setIsSliderOpen] = useState(false)
-
+  console.log('raj', isSliderOpen)
   return (
     <div className={`${styles.btn_btm_align} px-4`}>
       <Accordion flush className={styles.custom_accoirdion}>
@@ -144,12 +144,10 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
               ))}
           </Accordion.Body>
         </Accordion.Item>
-        <Accordion.Item
-          eventKey="1"
-          className="border-bottom"
-          onClick={() => setTimeout(() => setIsSliderOpen(!isSliderOpen), 50)}
-        >
-          <Accordion.Header className="">
+        <Accordion.Item eventKey="1" className="border-bottom">
+          <Accordion.Header
+            onClick={() => setTimeout(() => setIsSliderOpen(!isSliderOpen), 50)}
+          >
             <p className="fs-18 fw-semibold">Work Experience Information</p>
           </Accordion.Header>
           <Accordion.Body className="border-bottom">
