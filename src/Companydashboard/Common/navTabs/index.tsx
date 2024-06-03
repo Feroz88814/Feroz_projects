@@ -25,8 +25,8 @@ const MyTabsComponent: React.FC<MyTabsComponentProps> = ({
   tabs,
   onTabChange,
 }) => {
-  const storedTabKey = getTabkey()
-  const [activeKey, setActiveKey] = useState(storedTabKey || tabs[0]?.eventKey)
+
+  const [activeKey, setActiveKey] = useState(tabs[0]?.eventKey)
 
   const handleTabSelect = (key: string | null) => {
     if (key) {
@@ -35,12 +35,11 @@ const MyTabsComponent: React.FC<MyTabsComponentProps> = ({
       onTabChange(key)
     }
   }
+
   useEffect(() => {
-    if (storedTabKey) {
-      setActiveKey(storedTabKey)
-      onTabChange(storedTabKey)
-    } else onTabChange('All CFO’s')
-  }, [storedTabKey, onTabChange])
+    onTabChange('All CFO’s')
+  }, [])
+
   return (
     <Tabs
       className="act-nav-tablines flex-nowrap ps-4 ps-md-0"

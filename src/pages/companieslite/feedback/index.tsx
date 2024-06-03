@@ -60,7 +60,7 @@ const CompleteSearch = () => {
           <div className="d-flex justify-content-center gap-4 m-4">
             <Link
               className="act-btn act-border-pri-info"
-              href="/companieslite/executive"
+              href="/companieslite/currentsearch"
             >
               <span>View Current Searches</span>
             </Link>

@@ -47,15 +47,17 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
     closeModal()
   }
   const handleConnectionAction = async (action: string) => {
-    try {
-      const response = await acceptConnectionRequest({
-        shortlisted_id: data[0].shortlisted_id,
-        shortlisted_status: action,
-      })
-      console.log('Response:', response.data)
-      window.location.reload()
-    } catch (error) {
-      console.error('Error:', error)
+    if (confirm('Are you sure you want to ' + action)) {
+      try {
+        const response = await acceptConnectionRequest({
+          shortlisted_id: data[0].shortlisted_id,
+          shortlisted_status: action,
+        })
+        console.log('Response:', response.data)
+        window.location.reload()
+      } catch (error) {
+        console.error('Error:', error)
+      }
     }
   }
   const handleAcceptOffer = async (action: string) => {
@@ -284,8 +286,13 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
             ) : (
               <div
                 dangerouslySetInnerHTML={{
-                  __html: `<p>Hello ${CapitalizeFirstLetter(userDetails.first_name)+' '+ CapitalizeFirstLetter(userDetails.last_name)},<br/> 
-                  We are searching for a ${data[0]?.candidate_role} to join our leadership team. Would you like to consider the opportunity? If you are interested, 
+                  __html: `<p>Hello ${
+                    CapitalizeFirstLetter(userDetails.first_name) +
+                    ' ' +
+                    CapitalizeFirstLetter(userDetails.last_name)
+                  },<br/> 
+                  We are searching for a ${data[0]
+                    ?.candidate_role} to join our leadership team. Would you like to consider the opportunity? If you are interested, 
                   we would love to connect with you, provide more details and discuss next steps.</p>
                   <p>Please click the ‘Accept’ button to our reach-out if you want to procced further.
                   Looking forward to your response and further conversations.</p>

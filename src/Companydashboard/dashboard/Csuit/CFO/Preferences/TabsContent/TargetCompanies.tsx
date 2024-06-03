@@ -58,15 +58,17 @@ function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
   }
 
   const schema = Yup.object().shape({
-    ticket_symbol: Yup.number().required('Minimum value is required'),
+    ticket_symbol: Yup.number().required('Minimum value is required')
+    .typeError('Minimum value must be a number'),
     company_name: Yup.number()
       .required('Maximum value is required')
+      .typeError('Maximum value must be a number')
       .test(
         'is-greater',
         'Maximum value must be greater than minimum value',
         function (value) {
-          const { min } = this.parent
-          return value > min
+          const { ticket_symbol } = this.parent
+          return value > ticket_symbol
         },
       ),
   })
@@ -106,7 +108,6 @@ function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
                     autoComplete="off"
                     placeholder=" "
                   />
-                  <span>$</span>
                   <ErrorMessage name="ticket_symbol" className='error' component="div" />
                 </div>
 

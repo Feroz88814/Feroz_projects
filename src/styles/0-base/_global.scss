@@ -238,16 +238,16 @@ section {
     -webkit-line-clamp: 1;
     line-clamp: 1;
     -webkit-box-orient: vertical;
-    color: #336CDC;
+    color: #336cdc;
   }
 }
 
 .cust-drop .react-dropdown-select-dropdown-handle {
-  color: #336CDC;
+  color: #336cdc;
 }
 
 .selected {
-  color: #336CDC;
+  color: #336cdc;
 }
 
 .multi-select__clear-indicator {
@@ -256,4 +256,12 @@ section {
 
 .offcanvas-backdrop.show {
   opacity: 0;
+}
+.jobs-list {
+  @include respond(small) {
+    height: 500px;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #2968e4 rgb(225, 221, 221);
+  }
 }

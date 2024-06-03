@@ -4,7 +4,7 @@ import { Col, Container, Row } from 'react-bootstrap'
 import CompanyCard from '../jobCard'
 import { opportunityRequest } from '../../../../pages/api/companiesOnboarding'
 import { showToast } from '../../../Common/Methods'
-import { useRouter } from 'next/router';
+import { useRouter } from 'next/router'
 interface Job {
   shortlisted_id: string
   shortlisted_status: string
@@ -20,7 +20,7 @@ const Active = ({ setLoading }: any) => {
   const [user, setUser] = useState<Job[]>([])
   const [activeTab, setActiveTab] = useState<string | null>(null)
   const [localHasJob, setLocalHasJob] = useState(true)
-  const router = useRouter(); 
+  const router = useRouter()
   console.log(localHasJob)
   useEffect(() => {
     const fetchData = async () => {
@@ -43,9 +43,9 @@ const Active = ({ setLoading }: any) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   const handleJobUpdate = () => {
-    setLocalHasJob(true);
-    router.push('/jobPreference'); // Navigate to the /jobPreference route
-  };
+    setLocalHasJob(true)
+    router.push('/jobPreference') // Navigate to the /jobPreference route
+  }
 
   const companyFilterData =
     user &&
@@ -55,7 +55,7 @@ const Active = ({ setLoading }: any) => {
   return (
     <Container fluid>
       <Row>
-        <Col md={user?.length > 0 ? 4 : 12}>
+        <Col md={user?.length > 0 ? 4 : 12} className="jobs-list pe-md-0">
           {user && user?.length > 0 ? (
             user.map((job: any, index) =>
               job.shortlisted_status !== 'Request Declined' &&
