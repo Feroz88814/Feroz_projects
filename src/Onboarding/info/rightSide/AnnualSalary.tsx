@@ -257,6 +257,7 @@ const AnnualSalary = ({
           errorLabel={errorLabel}
         />
       </div>
+      
     </div>
   )
 }
