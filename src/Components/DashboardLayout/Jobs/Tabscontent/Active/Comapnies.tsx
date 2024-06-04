@@ -1,7 +1,6 @@
 import React from 'react'
 import styles from './companies.module.scss'
 import CompanyCard from '../../jobCard'
-import teslaIcon from '../../../../../../public/images/dashboard/Jobs/tesla.png'
 import {
   acceptConnectionRequest,
   offerAccept,
@@ -11,13 +10,9 @@ import Accepted from '../../modalPopups/Accepted'
 import CateogrieSteps from '../../cateogrieSteps'
 import { useRouter } from 'next/router'
 import { CommonContext } from '../../../../Common/GlobalContext'
-import { CapitalizeFirstLetter } from '../../../../Common/Methods'
+import { CapitalizeFirstLetter, showToast } from '../../../../Common/Methods'
 
-interface CompaniesProps {
-  data?: any
-}
-
-const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
+const Comapnies = ({ data, setActiveKey, setLoading }: any) => {
   const [modalIsOpen, setModalIsOpen] = React.useState(false)
   const [modalContent, setModalContent] = React.useState<any>()
   const router = useRouter()
@@ -46,18 +41,26 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
   const handleLaterClick = () => {
     closeModal()
   }
-  const handleConnectionAction = async (action: string) => {
+  const handleConnectionAction = (action: string) => {
     if (confirm('Are you sure you want to ' + action)) {
-      try {
-        const response = await acceptConnectionRequest({
-          shortlisted_id: data[0].shortlisted_id,
-          shortlisted_status: action,
+      setLoading(true)
+      acceptConnectionRequest({
+        shortlisted_id: data[0].shortlisted_id,
+        shortlisted_status: action,
+      })
+        .then((res) => {
+          showToast(res.data.message)
+          if (action === 'Decline') {
+            setActiveKey('Closed')
+          }
         })
-        console.log('Response:', response.data)
-        window.location.reload()
-      } catch (error) {
-        console.error('Error:', error)
-      }
+        .catch((err) => showToast(err.message))
+        .finally(() => setLoading(false))
+      //   console.log('Response:', response.data)
+      //   window.location.reload()
+      // } catch (error) {
+      //   console.error('Error:', error)
+      // }
     }
   }
   const handleAcceptOffer = async (action: string) => {
@@ -159,7 +162,7 @@ const Comapnies: React.FC<CompaniesProps> = ({ data }) => {
             <CompanyCard
               companycard="horizontal"
               jobposition={data ? data[0]?.candidate_role : 'CFO'}
-              logoUrl={data ? data[0]?.company_logo : teslaIcon}
+              logoUrl={data[0]?.company_logo}
               location={data ? data[0].location : 'India'}
             />
             <div className={styles['act-cardlg__header-right']}>

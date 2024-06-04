@@ -16,7 +16,7 @@ interface Job {
   company_logo: string
 }
 
-const Active = ({ setLoading }: any) => {
+const Active = ({ setLoading ,setActiveKey}: any) => {
   const [user, setUser] = useState<Job[]>([])
   const [activeTab, setActiveTab] = useState<string | null>(null)
   const [localHasJob, setLocalHasJob] = useState(true)
@@ -55,7 +55,7 @@ const Active = ({ setLoading }: any) => {
   return (
     <Container fluid>
       <Row>
-        <Col md={user?.length > 0 ? 4 : 12} className="jobs-list pe-md-0">
+        <Col md={user?.length > 0 ? 5 : 12} className="jobs-list">
           {user && user?.length > 0 ? (
             user.map((job: any, index) =>
               job.shortlisted_status !== 'Request Declined' &&
@@ -108,8 +108,8 @@ const Active = ({ setLoading }: any) => {
         </Col>
 
         {user?.length > 0 ? (
-          <Col md={8}>
-            <Companies data={companyFilterData} />
+          <Col md={7}>
+            <Companies data={companyFilterData} setActiveKey={setActiveKey} setLoading={setLoading} />
           </Col>
         ) : null}
       </Row>

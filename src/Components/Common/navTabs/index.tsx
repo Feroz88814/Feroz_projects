@@ -137,6 +137,7 @@ const MyTabsComponent: React.FC<MyTabsComponentProps> = ({
                   data={tab.eventKey}
                   dataset={dataset}
                   setLoading={setLoading}
+                  setActiveKey={setActiveKey}
                 />
               </div>
             )}

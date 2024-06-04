@@ -6,7 +6,6 @@ import { companyUpdateSearch } from '../../../../../../pages/api/companiesLite'
 import { FloatingLabel, Form } from 'react-bootstrap'
 import { showToast } from '../../../../../../Components/Common/Methods'
 import RangeSlider from '../../../../../../Components/Common/rangeInput'
-import { useRouter } from 'next/router'
 
 function RoleInformation({ userData, data, handleClose, setLoading }: any) {
   const selectedRole = userData?.candidate_role
@@ -83,7 +82,7 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
     setSliderValue(value)
   }
 
-  const router = useRouter()
+
 
   const handleSubmit = () => {
     if (!min || !max) {
@@ -107,13 +106,10 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
     companyUpdateSearch(reqPayload)
       .then((res) => {
         if (res.data.success) {
-          showToast(res.data.message, 'success')
-          // handleClose()
-          router.pathname.includes('matched')
-            ? setTimeout(() => {
-                router.reload()
-              }, 400)
-            : router.push('/companieslite/currentsearch')
+        
+          const link = `/companieslite/officers/${res?.data?.data?.[0]?.candidate_type}/${res?.data?.data?.[0]?._id}`
+          window.location.href = link
+          
         } else showToast('Something went wrong')
       })
       .catch((err) => showToast(err.message))

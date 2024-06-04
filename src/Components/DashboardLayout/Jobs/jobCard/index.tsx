@@ -2,6 +2,7 @@ import React from 'react'
 import Image from 'next/image'
 import styles from './jobsCard.module.scss'
 import markerIcon from '../../../../../public/images/svg/dashboard/jobs/marker.svg'
+import defaultCompanyLogo from '../../../../../public/images/company_logo.jpg'
 
 interface CompanyCardProps {
   companycard?: 'vertical' | 'horizontal'
@@ -64,14 +65,14 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
                     <div
                       className={`${styles['act-cardmedia__left']} act-flexVr justify-content-center`}
                     >
-                      {logoUrl && (
+                      {/* {logoUrl && ( */}
                         <Image
-                          src={logoUrl}
+                          src={logoUrl||defaultCompanyLogo}
                           alt={`Logo`}
                           width={100}
                           height={100}
                         />
-                      )}
+                      {/* )} */}
                     </div>
 
                     <div className={styles['act-cardmedia__body']}>
@@ -131,14 +132,14 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
               <div
                 className={`${styles['act-cardmedia__left']} ${styles['act-cardradius-lg']} act-flexVr justify-content-center`}
               >
-                {logoUrl && (
+                {/* {logoUrl && ( */}
                   <Image
-                    src={logoUrl}
+                    src={logoUrl||defaultCompanyLogo}
                     alt={`${jobposition} Logo`}
                     width={100}
                     height={100}
                   />
-                )}
+                {/* )} */}
               </div>
               <div
                 className={`${styles['act-cardmedia__body']} ${styles['act-mediabody-gap']}`}

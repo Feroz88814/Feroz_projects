@@ -7,7 +7,6 @@ import {
   removeUnderscore,
   showToast,
 } from '../../../../../../Components/Common/Methods'
-import { useRouter } from 'next/router'
 import * as Yup from 'yup'
 
 function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
@@ -31,7 +30,7 @@ function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
   }, [userData])
 
   let joinArray = jobRoles?.map((item) => item.value)
-  const router = useRouter()
+
 
   const handleSubmit = (values: any) => {
     const reqPayload: any = {
@@ -42,15 +41,13 @@ function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
     }
     setLoading(true)
     companyUpdateSearch(reqPayload)
-      .then((res) => {
+      .then((res: any) => {
+        console.log(res.data, "resss")
         if (res.data.success) {
-          showToast(res.data.message, 'success')
-          // handleClose()
-          router.pathname.includes('matched')
-            ? setTimeout(() => {
-                router.reload()
-              }, 400)
-            : router.push('/companieslite/currentsearch')
+         
+          const link = `/companieslite/officers/${res?.data?.data?.[0]?.candidate_type}/${res?.data?.data?.[0]?._id}`
+        
+          window.location.href = link
         } else showToast('Something went wrong')
       })
       .catch((err) => showToast(err.message))
@@ -59,7 +56,7 @@ function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
 
   const schema = Yup.object().shape({
     ticket_symbol: Yup.number().required('Minimum value is required')
-    .typeError('Minimum value must be a number'),
+      .typeError('Minimum value must be a number'),
     company_name: Yup.number()
       .required('Maximum value is required')
       .typeError('Maximum value must be a number')
@@ -80,72 +77,72 @@ function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
         onSubmit={handleSubmit}
         validationSchema={schema}
       >
-          <Form className={`${styles.btn_btm_align}`}>
-            <div className={`${styles.targetCompanies} border-0`}>
-              <div className="m-3 mt-4">
-                <h4 className="fs-20 fw-semibold">Target Industry Sector</h4>
-                <MultiSelect
-                  options={options}
-                  setSelectedvalues={setJobRoles}
-                  selectedvalues={jobRoles}
-                  placeholder="Select Industry Sector"
+        <Form className={`${styles.btn_btm_align}`}>
+          <div className={`${styles.targetCompanies} border-0`}>
+            <div className="m-3 mt-4">
+              <h4 className="fs-20 fw-semibold">Target Industry Sector</h4>
+              <MultiSelect
+                options={options}
+                setSelectedvalues={setJobRoles}
+                selectedvalues={jobRoles}
+                placeholder="Select Industry Sector"
+              />
+            </div>
+
+            <h4 className="m-3 mt-4 fs-20 fw-semibold">
+              Target Companies: Annual Revenue Range
+            </h4>
+            <div className="row mx-2">
+              <div className={`${styles.fixed_label} form-floating col-md-6`}>
+                <label htmlFor="ticket_symbol" className="form-label">
+                  Min (in millions of dollars)
+                </label>
+                <Field
+                  type="number"
+                  className="form-control"
+                  name="ticket_symbol"
+                  id="ticket_symbol"
+                  autoComplete="off"
+                  placeholder=" "
                 />
+                <ErrorMessage name="ticket_symbol" className='error' component="div" />
               </div>
 
-              <h4 className="m-3 mt-4 fs-20 fw-semibold">
-                Target Companies: Annual Revenue Range
-              </h4>
-              <div className="row mx-2">
-                <div className={`${styles.fixed_label} form-floating col-md-6`}>
-                  <label htmlFor="ticket_symbol" className="form-label">
-                    Min (in millions of dollars)
-                  </label>
-                  <Field
-                    type="number"
-                    className="form-control"
-                    name="ticket_symbol"
-                    id="ticket_symbol"
-                    autoComplete="off"
-                    placeholder=" "
-                  />
-                  <ErrorMessage name="ticket_symbol" className='error' component="div" />
-                </div>
+              <div
+                className={`${styles.fixed_label} form-floating col-md-6 mt-3 mt-md-0`}
+              >
+                <label htmlFor="company_name" className="form-label">
+                  Max (in millions of dollars)
+                </label>
+                <Field
+                  type="number"
+                  className="form-control"
+                  name="company_name"
+                  id="company_name"
+                  autoComplete="off"
+                  placeholder=" "
+                />
+                <ErrorMessage name="company_name" className='error' component="div" />
 
-                <div
-                  className={`${styles.fixed_label} form-floating col-md-6 mt-3 mt-md-0`}
-                >
-                  <label htmlFor="company_name" className="form-label">
-                    Max (in millions of dollars)
-                  </label>
-                  <Field
-                    type="number"
-                    className="form-control"
-                    name="company_name"
-                    id="company_name"
-                    autoComplete="off"
-                    placeholder=" "
-                  />
-                  <ErrorMessage name="company_name" className='error' component="div" />
-                  
-                </div>
               </div>
             </div>
-            <div className="d-flex justify-content-end p-4 gap-4">
-              <button
-                onClick={handleClose}
-                className="act-btn act-border-pri-info px-5"
-              >
-                Cancel
-              </button>
-              <button
-                disabled={jobRoles.length === 0}
-                type="submit"
-                className="act-btn act-btn-primary py-2"
-              >
-                Save Changes
-              </button>
-            </div>
-          </Form>
+          </div>
+          <div className="d-flex justify-content-end p-4 gap-4">
+            <button
+              onClick={handleClose}
+              className="act-btn act-border-pri-info px-5"
+            >
+              Cancel
+            </button>
+            <button
+              disabled={jobRoles.length === 0}
+              type="submit"
+              className="act-btn act-btn-primary py-2"
+            >
+              Save Changes
+            </button>
+          </div>
+        </Form>
       </Formik>
     </div>
   )
