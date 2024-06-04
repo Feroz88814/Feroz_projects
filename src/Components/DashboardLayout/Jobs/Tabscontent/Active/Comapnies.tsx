@@ -12,7 +12,7 @@ import { useRouter } from 'next/router'
 import { CommonContext } from '../../../../Common/GlobalContext'
 import { CapitalizeFirstLetter, showToast } from '../../../../Common/Methods'
 
-const Comapnies = ({ data, setActiveKey, setLoading }: any) => {
+const Comapnies = ({ data, setActiveKey, setLoading, setStateChange }: any) => {
   const [modalIsOpen, setModalIsOpen] = React.useState(false)
   const [modalContent, setModalContent] = React.useState<any>()
   const router = useRouter()
@@ -49,18 +49,14 @@ const Comapnies = ({ data, setActiveKey, setLoading }: any) => {
         shortlisted_status: action,
       })
         .then((res) => {
-          showToast(res.data.message)
+          showToast(res.data.message, 'success')
+          setStateChange((prev:any) => !prev)
           if (action === 'Decline') {
             setActiveKey('Closed')
           }
         })
         .catch((err) => showToast(err.message))
         .finally(() => setLoading(false))
-      //   console.log('Response:', response.data)
-      //   window.location.reload()
-      // } catch (error) {
-      //   console.error('Error:', error)
-      // }
     }
   }
   const handleAcceptOffer = async (action: string) => {

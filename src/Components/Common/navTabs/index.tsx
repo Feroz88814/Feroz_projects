@@ -31,6 +31,9 @@ const MyTabsComponent: React.FC<MyTabsComponentProps> = ({
   propsetActiveKey,
 }) => {
   const [activeKey, setActiveKey] = React.useState(tabs[0]?.eventKey)
+
+  const [stateChange,setStateChange]=React.useState(false)
+
   const downloadPdfComp = () => {
     const input: any = document.getElementById(`See Allid`)
 
@@ -138,6 +141,8 @@ const MyTabsComponent: React.FC<MyTabsComponentProps> = ({
                   dataset={dataset}
                   setLoading={setLoading}
                   setActiveKey={setActiveKey}
+                  stateChange={stateChange}
+                  setStateChange={setStateChange}
                 />
               </div>
             )}

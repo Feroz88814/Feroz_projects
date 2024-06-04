@@ -16,7 +16,12 @@ interface Job {
   company_logo: string
 }
 
-const Active = ({ setLoading ,setActiveKey}: any) => {
+const Active = ({
+  setLoading,
+  setActiveKey,
+  stateChange,
+  setStateChange,
+}: any) => {
   const [user, setUser] = useState<Job[]>([])
   const [activeTab, setActiveTab] = useState<string | null>(null)
   const [localHasJob, setLocalHasJob] = useState(true)
@@ -41,7 +46,8 @@ const Active = ({ setLoading ,setActiveKey}: any) => {
     }
     fetchData()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [stateChange])
+
   const handleJobUpdate = () => {
     setLocalHasJob(true)
     router.push('/jobPreference') // Navigate to the /jobPreference route
@@ -109,7 +115,12 @@ const Active = ({ setLoading ,setActiveKey}: any) => {
 
         {user?.length > 0 ? (
           <Col md={7}>
-            <Companies data={companyFilterData} setActiveKey={setActiveKey} setLoading={setLoading} />
+            <Companies
+              data={companyFilterData}
+              setActiveKey={setActiveKey}
+              setLoading={setLoading}
+              setStateChange={setStateChange}
+            />
           </Col>
         ) : null}
       </Row>

@@ -4,20 +4,6 @@ import HeadingComponent from '../Common/Title'
 import TabsDasboard from './Tabsdasboard'
 
 const Jobs = () => {
-  // const [showFeedback, setShowFeedback] = useState(true)
-
-  // eslint-disable-next-line no-unused-vars
-  // const toggleFeedback = () => {
-  //   setShowFeedback(!showFeedback)
-  // }
-  const [user, setUser] = React.useState<any>(null)
-  React.useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const userDetails: any = localStorage.getItem('userDetails')
-      setUser(JSON.parse(userDetails))
-    }
-  }, [])
-  console.log('anillll', user)
   return (
     <div>
       {/* main head */}

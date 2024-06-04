@@ -2,25 +2,30 @@ import React from 'react'
 import CompanyCard from '../jobCard'
 import styles from '../jobs.module.scss'
 import { opportunityRequest } from '../../../../pages/api/companiesOnboarding'
-import { useRouter } from 'next/router';
-const Closed = () => {
+import { useRouter } from 'next/router'
+import { showToast } from '../../../Common/Methods'
+const Closed = ({ stateChange }: any) => {
   const [user, setUser] = React.useState<any>([])
-  const router = useRouter();
+  const router = useRouter()
+
   React.useEffect(() => {
     const params = {
       key: 'record_status',
       value: 'active',
     }
-    opportunityRequest(params).then((res: any) => {
-      setUser(res?.data?.data)
-    })
-  }, [])
+    opportunityRequest(params)
+      .then((res: any) => {
+        setUser(res?.data?.data)
+      })
+      .catch((err) => showToast(err.message))
+  }, [stateChange])
+
   const [localHasJob, setLocalHasJob] = React.useState(true)
 
   const handleJobUpdate = () => {
-    setLocalHasJob(true);
-    router.push('/jobPreference'); // Navigate to the /jobPreference route
-  };
+    setLocalHasJob(true)
+    router.push('/jobPreference') // Navigate to the /jobPreference route
+  }
   console.log(localHasJob)
   return (
     <div className={user?.length > 0 ? styles['act-card-group'] : ''}>
