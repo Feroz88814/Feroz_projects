@@ -25,7 +25,7 @@ const TermsModal: React.FC<TermsModalProps> = ({
   show,
   onSubmit,
   userData,
-  onCancel = () => {},
+  onCancel = () => { },
   headingContent,
   content,
   buttonText,
@@ -91,7 +91,7 @@ const TermsModal: React.FC<TermsModalProps> = ({
       search_closure_comment: comment ? comment : '',
       search_status: false,
     }
-    if (comment.length < 20) {
+    if (selectedRadioOption === 'My reason is different. Here it is' && comment.length < 20) {
       showToast('please describe your reason in not less than 20 characters')
       return
     }
@@ -162,7 +162,7 @@ const TermsModal: React.FC<TermsModalProps> = ({
         <button
           className={`act-btn act-btn-primary fs-16 mt-0 px-5`}
           onClick={handleCloseSearch}
-          // disabled={!selectedRadioOption}
+        // disabled={!selectedRadioOption}
 
         >
           {buttonText}

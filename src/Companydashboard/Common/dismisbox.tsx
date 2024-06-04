@@ -19,6 +19,7 @@ const DismissibleAlert = ({ title, title2, icon }: any) => {
           onClose={handleAlertClose}
           dismissible
           className={`${styles['act-dismiss-alert']}`} // Apply your custom class for the left border
+          
         >
           <div className="d-flex  ">
             <div className={`ms-md-5`}>
