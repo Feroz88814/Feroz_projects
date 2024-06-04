@@ -17,13 +17,18 @@ const MatchSuit = ({ userData, setReload, setLoading }: any) => {
   }
 
   const handleFilterChange = (filteredData: any) => {
-    console.log('Filtered Data:', filteredData)
     setFilterData(filteredData)
   }
 
   const [show, setShow] = useState(false)
   const handleShow = () => setShow(true)
   const handleClose = () => setShow(false)
+  const candidate_role = userData?.[0]?.searchdata?.candidate_role
+    ?.match(/\(([^)]+)\)/)?.[1]
+    .trim()
+  const filter_candidate_role = filterData[0]?.searchdata?.candidate_role
+    ?.match(/\(([^)]+)\)/)?.[1]
+    .trim()
   // const [loading, setLoading] = useState(false)
 
   return (
@@ -36,14 +41,12 @@ const MatchSuit = ({ userData, setReload, setLoading }: any) => {
                 userData && userData[0]?.searchdata
                   ? `Matched ${
                       filterData.length > 0
-                        ? filterData &&
-                          filterData[0]?.searchdata?.candidate_role
-                            .match(/\(([^)]+)\)/)[1]
-                            .trim()
-                        : userData &&
-                          userData[0]?.searchdata?.candidate_role
-                            .match(/\(([^)]+)\)/)[1]
-                            .trim()
+                        ? filterData && filter_candidate_role !== undefined
+                          ? filter_candidate_role
+                          : filterData[0]?.searchdata?.candidate_role
+                        : userData && candidate_role !== undefined
+                          ? candidate_role
+                          : userData[0]?.searchdata?.candidate_role
                     } (${
                       filterData.length > 0
                         ? filterData[0]?.users.length

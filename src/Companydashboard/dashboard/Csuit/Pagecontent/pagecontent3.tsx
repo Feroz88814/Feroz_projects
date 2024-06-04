@@ -15,9 +15,9 @@ const intialValues = {
 }
 
 const PageContent2 = (props: any) => {
-  const { data2, handleChange, selected, data, formSelect } = props
+  const { data2, handleChange, selected, data, formSelect, userRoles } = props
 
-  const selectedRole = data[1]?.[0]?.value
+  const selectedRole = userRoles || data[1]?.[0]?.value
   const selectedAchievements = data2?.onboardingOption
     .find((option: any) => option.acf_fc_layout === 'multilevel_dropdown')
     ?.multilevel_dropdown?.find((obj: any) => obj.main_option === selectedRole)
@@ -74,7 +74,7 @@ const PageContent2 = (props: any) => {
   }
   const role = formSelect['1'][0].value
 
-  const roleABBR = role.match(/\((.*?)\)/)[1]
+  const roleABBR = role?.match(/\((.*?)\)/)?.[1]
 
   useEffect(() => {
     handleChange(formData)
@@ -98,7 +98,8 @@ const PageContent2 = (props: any) => {
         <Form>
           <div className={`${styles['custom-dropdown']} `}>
             <h5 className="fs-20 fw-semibold mt-5">
-              Your {roleABBR} is expected to focus most on
+              Your {roleABBR !== undefined ? roleABBR : role} is expected to
+              focus most on
               <br /> the following areas
             </h5>
 
@@ -144,7 +145,8 @@ const PageContent2 = (props: any) => {
               <p
                 className={`${styles['slide-range-1']} m-2  mt-4 fs-16 fw-medium`}
               >
-                Minimum years of work experience as a {roleABBR}
+                Minimum years of work experience as a{' '}
+                {roleABBR !== undefined ? roleABBR : role}
               </p>
               <div className=" act-bgtransparent my-5 me-xl-8 pe-xl-8">
                 <RangeSlider

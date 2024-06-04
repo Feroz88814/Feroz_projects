@@ -36,11 +36,12 @@ const Executive = () => {
   const [selectedOption, setSelectedOption] = useState<string | null>('')
   const [showTermsModal, setShowTermsModal] = useState(false) // State for managing modal visibility
 
-  const handleOptionClick = (option: string) => {
+  const handleOptionClick = (option: string, label: string) => {
     setSelectedOption(option)
     router.push(
       {
         pathname: `/companieslite/executives/${option}`,
+        query: { title: label },
       },
       `/companieslite/executives/${option}`,
     )
@@ -148,7 +149,9 @@ const Executive = () => {
                         value={option.value}
                         defaultChecked={selectedOption === option.value}
                         checked={selectedOption === option.value}
-                        onChange={() => handleOptionClick(option.value)}
+                        onChange={() =>
+                          handleOptionClick(option.value, option.label)
+                        }
                       />
                       {option.label}
                     </label>

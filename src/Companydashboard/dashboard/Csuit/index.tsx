@@ -25,6 +25,8 @@ import dynamic from 'next/dynamic'
 import { showToast } from '../../../Components/Common/Methods'
 import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
 import { Gatekeeper } from '../../../Components/Common/GateKeeper'
+import axios from 'axios'
+import { base_url } from '../../../pages/api/base'
 
 const initialValues = {
   1: '',
@@ -37,7 +39,7 @@ const DashboardLayout = dynamic(
   },
   { ssr: false },
 )
-const Executive = () => {
+const Executive = ({ heading }: any) => {
   const router = useRouter()
   const [userData, setUserData] = React.useState<any>([])
   const totalSteps = 4
@@ -49,7 +51,7 @@ const Executive = () => {
   const [countries, setCountries] = useState<
     { state: string; state_code: string; _id: string }[] | undefined
   >()
-
+  const checkType = router?.query?.exe
   React.useEffect(() => {
     searchCompanyLocationData()
       .then((res) => setCountries(res.data.data))
@@ -148,9 +150,8 @@ const Executive = () => {
               getSearchData(searchId)
                 .then((res: any) => {
                   setUserData(res?.data)
-                  // setCurrentStep(currentStep + 1)
                   const link = `/companieslite/matched/${res?.data?.data?.[0]?.searchdata?.candidate_type}/${res?.data?.data?.[0]?.searchdata?._id}`
-                  //router.push(link)
+
                   window.location.href = link
                 })
                 .catch((err) => showToast(err.message))
@@ -225,11 +226,43 @@ const Executive = () => {
   const getTitle = formData[1]?.[0]?.value?.match(/\((.*?)\)/)
   const totlaCounts =
     searchFilter?.toatalCount > 0
-      ? searchFilter?.toatalCount + ' ' + getTitle?.[1] + 's'
+      ? searchFilter?.toatalCount +
+        ' ' +
+        (getTitle?.[1] === undefined
+          ? formData[1]?.[0]?.value
+          : getTitle?.[1]) +
+        's'
       : ''
   const undeclared = searchFilter?.locations?.filter(
     (va: any) => va.undeclared || va.undefined,
   )?.[0]
+  const [dataSuccessor, setDataSuccessor] = useState<any>()
+  React.useEffect(() => {
+    if (checkType === 'CLevelSuccessor') {
+      axios
+        .post(base_url + '/csute-onboarding', {
+          csutes: ['c-level-successor'],
+        })
+        .then((response: any) => {
+          const findOptions: any = response?.data?.data?.filter(
+            (itm: any) => itm.keyAttr === 'my-direct-manager-is',
+          )?.[0]?.onboardingOption?.[1]?.multilevel_dropdown
+          setDataSuccessor(findOptions)
+        })
+    }
+  }, [])
+
+  const getMainOptionsForSubOption = (subOptionName: any) => {
+    return (dataSuccessor &&
+      dataSuccessor
+        .filter((mainOption: any) =>
+          mainOption.sub_options.some(
+            (sub: { sub_options: any }) =>
+              sub.sub_options === subOptionName?.trim(),
+          ),
+        )
+        .map((mainOption: { main_option: any }) => mainOption.main_option))?.[0]
+  }
 
   return (
     <div>
@@ -255,7 +288,9 @@ const Executive = () => {
             {currentStep !== 4 ? (
               <div className={styles['act-dashboard-content']}>
                 <HeadingComponent
-                  title="Acquire New C-Level Executive"
+                  title={`Acquire New ${
+                    heading ? heading : 'C-Level Executive'
+                  }`}
                   subTitle="Let Actualized know your hiring preferences. We'll connect
                 you with candidates that meet your criteria."
                 />
@@ -323,9 +358,10 @@ const Executive = () => {
                 <div className={`${styles['squareBox']} border h-100`}>
                   {currentStep === 1 && (
                     <PageContent
-                      data={data[0]}
+                      data={checkType === 'CLevelSuccessor' ? data[6] : data[0]}
                       selected={formData[currentStep]}
                       handleChange={handleFormData}
+                      heading={heading ? heading : 'C-Level Executive'}
                     />
                   )}
                   {currentStep === 2 && (
@@ -342,6 +378,9 @@ const Executive = () => {
                       handleChange={handleFormData}
                       formSelect={formData}
                       data={formData}
+                      userRoles={getMainOptionsForSubOption(
+                        formData[1]?.[0]?.value,
+                      )}
                     />
                   )}
                   <div className="p-2 error">{validate} </div>

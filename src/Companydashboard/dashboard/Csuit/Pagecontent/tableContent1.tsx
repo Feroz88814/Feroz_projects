@@ -102,6 +102,7 @@ const TableContent1 = ({ userData, setReload }: any) => {
       case 'my-experience Chief Financial Officer (CFO)':
       case 'i-have-been-in-my-role':
       case 'i-have-been-in-my-role-for':
+      case 'i-have-been-in-my-role-3':
         return (
           <p className="fw-semibold my-md-2">
             {column.answer || 0} {column.answer <= 1 ? 'year' : 'years'}
