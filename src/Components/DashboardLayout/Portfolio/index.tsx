@@ -10,6 +10,7 @@ import { getUserType } from '../../../pages/api/onboarding'
 import axios from 'axios'
 import { base_url } from '../../../pages/api/base'
 import { showToast } from '../../Common/Methods'
+import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
 
 const Portfolio = () => {
   const userDetails = getUserType('userDetails')
@@ -27,6 +28,8 @@ const Portfolio = () => {
       workExp?.[0]?.totalExperienceByRole?.[0]?.userData?.[0]?.direct_team_size,
   }
 
+  const [loading, setLoading] = useState(false)
+
   React.useEffect(() => {
     axios
       .post(base_url + '/csute-onboarding-eighty', {
@@ -39,9 +42,12 @@ const Portfolio = () => {
         setOptions(findOptions)
       })
       .catch((err: any) => alert(err.message))
+
+    setLoading(true)
     getPortfolioexperience()
       .then((res: any) => setWorkExp(res?.data?.data))
       .catch((err) => showToast(err.message))
+      .finally(() => setLoading(false))
   }, [])
 
   return (
@@ -49,7 +55,9 @@ const Portfolio = () => {
       <div className={`${styles['act-portfolio-container']}`}>
         <AuthorPanel
           data={userDetails}
-          role={workExp?.[0]?.totalExperienceByRole?.[0]?.userData?.[0]?.user_role}
+          role={
+            workExp?.[0]?.totalExperienceByRole?.[0]?.userData?.[0]?.user_role
+          }
         />
         {workExp && (
           <TotalExprience
@@ -71,12 +79,15 @@ const Portfolio = () => {
                   ?.achivements
               }
               data={options}
-          successorRole={workExp?.[0]?.totalExperienceByRole?.[0]?.userData?.[0]?.role}
-
+              successorRole={
+                workExp?.[0]?.totalExperienceByRole?.[0]?.userData?.[0]?.role
+              }
             />
           )}
         </div>
       </div>
+      {loading && <ModalOverlay />}
+
     </div>
   )
 }

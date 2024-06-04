@@ -13,6 +13,7 @@ import TabsDasboard from './Tabsdasboard'
 import dotIcon from '../../../../public/images/svg/dashboard/dots-icon.svg'
 import { useRouter } from 'next/router'
 import { updateBatchNo } from '../../../pages/api/onboarding'
+import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
 
 const Dashboard = () => {
   const router = useRouter()
@@ -21,12 +22,14 @@ const Dashboard = () => {
   const [getId, setId] = useState<any>()
   const [loading, setLoading] = useState(false)
 
+  const [initialLoading, setInitialLoading] = useState(false)
+
   useEffect(() => {
+    setInitialLoading(true)
     getDashboarddata()
-      .then((res: any) => {
-        setDashdata(res.data?.answersdata)
-      })
+      .then((res: any) => setDashdata(res.data?.answersdata))
       .catch((err) => console.log(err))
+      .finally(() => setInitialLoading(false))
     const loggedInuser: any = getLoggedInUser()
     if (loggedInuser) {
       const usera = JSON.parse(loggedInuser)
@@ -111,6 +114,7 @@ const Dashboard = () => {
           name={name}
         />
       )}
+      {initialLoading && <ModalOverlay />}
     </div>
   )
 }

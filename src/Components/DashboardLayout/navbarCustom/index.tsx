@@ -51,14 +51,15 @@ const NavbarCustom: React.FC<NavbarCustomProps> = ({
         </div>
         <div className="position-relative">
           <div className={`${styles['act-navbarcustom__right']}`}>
-            {crole === 'dashboard' && (
-              <Link
-                className={`${styles['act-navlink']} act-link act-link--info fs-16`}
-                href="/jobPreference"
-              >
-                Update Job Preferences
-              </Link>
-            )}
+            {crole === 'dashboard' &&
+              (!isDesktop || !router.asPath.includes('jobs')) && (
+                <Link
+                  className={`${styles['act-navlink']} act-link act-link--info fs-16`}
+                  href="/jobPreference"
+                >
+                  Update Job Preferences
+                </Link>
+              )}
             <div
               className={`${styles.authorInfo} pb-2`}
               onMouseEnter={() => setIsOpen(true)}
