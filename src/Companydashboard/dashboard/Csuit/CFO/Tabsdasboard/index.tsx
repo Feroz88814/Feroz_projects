@@ -62,6 +62,7 @@ const TabsDasboard = ({
       setShortlistedUsers(shortlistedData)
     })
   }, [searchId, loading])
+  console.log(shortlistedUsers, "shortlistedUsers")
   React.useEffect(() => {
     const params = {
       key: 'interview_status',
@@ -162,6 +163,7 @@ const TabsDasboard = ({
           userData={filterData}
           setLoading={setLoading}
           searchParams={userData}
+
         />
       ),
     },

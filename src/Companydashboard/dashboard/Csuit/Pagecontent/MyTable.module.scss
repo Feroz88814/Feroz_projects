@@ -85,4 +85,9 @@
 .request_button_color:disabled {
   background-color: #336cdc !important;
   color: #fff !important;
+  margin: 12px;
+
+  @include respond(mobile) {
+    margin: 0px;
+  }
 }

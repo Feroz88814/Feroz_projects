@@ -88,7 +88,7 @@ const RolesList = () => {
                 >
                   All Time
                 </Dropdown.Toggle>
-                <Dropdown.Menu style={{ minWidth: '170px' }} className="p-3">
+                <Dropdown.Menu style={{ minWidth: '170px' }} className={styles.dropdowwn}>
                   <Form className="fs-18">
                     {years &&
                       years?.map((item: any, index: any) => (

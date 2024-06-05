@@ -151,7 +151,7 @@ const TableContent = ({ userData }: { userData: any }) => {
                   {ele.shortlisted_status === 'Request Sent' ? (
                     <button
                       type="button"
-                      className={`${styles.request_button_color} act-btn act-btn-primary fs-12 m-3 w-100`}
+                      className={`${styles.request_button_color} act-btn act-btn-primary fs-12 w-100`}
                       //onClick={() => handleClick(ele.user_id, item.searchdata._id)}
                       disabled
                     >

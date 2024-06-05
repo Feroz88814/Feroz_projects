@@ -9,7 +9,7 @@ import { base_url } from '../../../../../../pages/api/base'
 import Achievements from '../../../../../../Components/DashboardLayout/Portfolio/Achievements'
 // import TotalExprience from '../../Tabsdasboard/Totalexp'
 
-const Profile1 = ({ filteredUserData, setLoading, searchParams }: any) => {
+const Profile1 = ({ filteredUserData, setLoading, searchParams,onTabChange }: any) => {
   const isWithdrawn = filteredUserData[0]?.shortlisted_status === 'Withdrawn'
   const companyInfo =
     filteredUserData?.[0]?.user_experience?.[0]?.totalExperienceByRole?.[0]
@@ -61,6 +61,8 @@ const Profile1 = ({ filteredUserData, setLoading, searchParams }: any) => {
                 email={filteredUserData && filteredUserData[0]?.user_email}
                 profileData1={filteredUserData}
                 setLoading={setLoading}
+                onTabChange={onTabChange}
+              
               />
             )}
           </div>

@@ -265,3 +265,7 @@ section {
     scrollbar-color: #2968e4 rgb(225, 221, 221);
   }
 }
+
+.accordion-button::after {
+  margin-bottom: 14px !important;
+}

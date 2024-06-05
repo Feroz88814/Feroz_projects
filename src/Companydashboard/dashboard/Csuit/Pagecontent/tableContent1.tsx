@@ -134,7 +134,7 @@ const TableContent1 = ({ userData, setReload }: any) => {
   }
 
   return (
-    <div className="container-fluid px-4">
+    <div className="container-fluid px-3">
       {userData?.map((item: any) => (
         <div key={item.searchdata._id}>
           {item.users?.length === 0 ? (
@@ -156,7 +156,7 @@ const TableContent1 = ({ userData, setReload }: any) => {
                       <button
                         type="button"
                         disabled
-                        className={`${styles.request_button_color} act-btn act-btn-primary fs-12 m-3 w-100`}
+                        className={`${styles.request_button_color} act-btn act-btn-primary fs-12 w-100`}
                         // onClick={() =>
                         //   handleClick(ele.user_id, item.searchdata._id)
                         // }
@@ -225,7 +225,7 @@ const TableContent1 = ({ userData, setReload }: any) => {
                   {ele.shortlisted_status === 'Request Sent' ? (
                     <button
                       type="button"
-                      className={`${styles.request_button_color} act-btn act-btn-primary fs-12 m-3 w-100`}
+                      className={`${styles.request_button_color} act-btn act-btn-primary fs-12  w-100`}
                       // onClick={() =>
                       //   handleClick(ele.user_id, item.searchdata._id)
                       // }

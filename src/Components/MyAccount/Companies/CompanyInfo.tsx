@@ -233,7 +233,7 @@ const CompanyInfo = ({
         {({ setFieldValue }) => (
           <Form>
             <Card className="mt-4 p-4">
-              <h3>Company Information</h3>
+              <h3 className={styles.head}>Company Information</h3>
               <Card.Body className="px-0">
                 <div className="myaccount_form row">
                   <div className="col-md-6">
@@ -398,13 +398,11 @@ const CompanyInfo = ({
                       {revenue.map((option: any) => (
                         <label
                           key={option.label}
-                          className={`${
-                            styles.act_selectionlabel
-                          } act-radiolabel ${
-                            selectedOption === option.label
+                          className={`${styles.act_selectionlabel
+                            } act-radiolabel ${selectedOption === option.label
                               ? 'act-selectionlabel-checked'
                               : ''
-                          }`}
+                            }`}
                         >
                           <input
                             type="radio"
@@ -481,13 +479,11 @@ const CompanyInfo = ({
                       {noofEmpy.map((option: any) => (
                         <label
                           key={option.label}
-                          className={`${
-                            styles.act_selectionlabel
-                          } act-radiolabel ml-2 ${
-                            selectedOption1 === option.label
+                          className={`${styles.act_selectionlabel
+                            } act-radiolabel ml-2 ${selectedOption1 === option.label
                               ? 'act-selectionlabel-checked'
                               : ''
-                          }`}
+                            }`}
                         >
                           <input
                             type="radio"
@@ -630,8 +626,10 @@ const CompanyInfo = ({
               prevImg={companydata?.company_logo}
             />
 
-            <div className="my-3 d-flex justify-content-center">
-              <button type="submit" className="act-btn act-btn-primary">
+            <div className="my-3 d-flex ">
+              <button style={{ fontSize: '18px', width: 'fit-content' }}
+                type="submit"
+                className={styles.save_btn}>
                 Save Changes
               </button>
             </div>

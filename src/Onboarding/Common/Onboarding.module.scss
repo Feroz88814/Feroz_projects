@@ -273,10 +273,10 @@
   }
 
   @include respond(small) {
-  
+
     align-items: center;
     display: flex;
- 
+
     text-wrap: nowrap;
   }
 }
@@ -324,7 +324,7 @@
   @include respond(medium) {
     align-items: flex-start;
     gap: rem(40px);
-
+    padding-top: 24px;
     justify-content: end;
 
   }
@@ -619,7 +619,7 @@
 
 .act-eligble-container {
   @include respond(mobile) {
-    height: 70vh;
+    height: 66vh;
     display: flex;
     align-items: center;
     text-align: center;

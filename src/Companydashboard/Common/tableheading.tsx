@@ -72,7 +72,7 @@ const TableHeading = ({
         <Dropdown className="txt-blue-50 fw-semibold">
           <Dropdown.Toggle
             variant=""
-            className={`${styles['act-dropdown-content']} border-black p-3 fw-semibold`}
+            className={`${styles['act-dropdown-content']} border-black fw-semibold`}
           >
             All Sectors
           </Dropdown.Toggle>

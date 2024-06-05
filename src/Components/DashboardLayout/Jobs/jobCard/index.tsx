@@ -54,11 +54,12 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
               onClick={() => fetchActiveTab(id)}
             >
               <div
-                className={`${
-                  activeTab === id
-                    ? `${styles['act-card-info-active']}`
-                    : `${styles['act-card-info-blank']}`
-                }`}
+                className={`${(status === 'Request Declined' || status === 'Declined' || status === 'Decline')
+                    ? styles['act-card-info-blank']
+                    : activeTab === id
+                      ? styles['act-card-info-active']
+                      : styles['act-card-info-blank']
+                  }`}
               >
                 <div className={styles['act-card-gradient__head']}>
                   <div className={styles['act-cardmedia']}>
@@ -66,12 +67,12 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
                       className={`${styles['act-cardmedia__left']} act-flexVr justify-content-center`}
                     >
                       {/* {logoUrl && ( */}
-                        <Image
-                          src={logoUrl||defaultCompanyLogo}
-                          alt={`Logo`}
-                          width={100}
-                          height={100}
-                        />
+                      <Image
+                        src={logoUrl || defaultCompanyLogo}
+                        alt={`Logo`}
+                        width={100}
+                        height={100}
+                      />
                       {/* )} */}
                     </div>
 
@@ -89,9 +90,8 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
                           {location}
                         </span>
                         <span
-                          className={`${
-                            styles['act-status']
-                          } ${getStatusColorClass()} fw-semibold`}
+                          className={`${styles['act-status']
+                            } ${getStatusColorClass()} fw-semibold`}
                         >
                           {status === 'Request Sent'
                             ? 'Request Pending'
@@ -133,12 +133,12 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
                 className={`${styles['act-cardmedia__left']} ${styles['act-cardradius-lg']} act-flexVr justify-content-center`}
               >
                 {/* {logoUrl && ( */}
-                  <Image
-                    src={logoUrl||defaultCompanyLogo}
-                    alt={`${jobposition} Logo`}
-                    width={100}
-                    height={100}
-                  />
+                <Image
+                  src={logoUrl || defaultCompanyLogo}
+                  alt={`${jobposition} Logo`}
+                  width={100}
+                  height={100}
+                />
                 {/* )} */}
               </div>
               <div

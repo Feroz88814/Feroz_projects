@@ -106,7 +106,7 @@
 .act-dashboard-content {
   flex-grow: 1;
   border: none !important;
-  padding: 10px 20px !important;
+  padding: 10px 10px !important;
 
   @include respond(mobile) {
 
@@ -331,9 +331,10 @@
 .act-dropdown-content {
   color: rgba(17, 44, 97, 1);
   border-radius: 12px;
-
+  padding: 24px 10px;
   @include respond(small) {
     width: 200px;
+    padding:17px;
   }
 }
 
@@ -538,4 +539,10 @@
     top: 220px;
     left: 0;
   }
+}
+
+.dropdowwn {
+  padding-left: 24px;
+  padding-top: 10px;
+  padding-bottom: 10px;
 }

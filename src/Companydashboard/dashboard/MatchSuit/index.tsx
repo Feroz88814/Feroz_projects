@@ -60,7 +60,7 @@ const MatchSuit = ({ userData, setReload, setLoading }: any) => {
               onFilterChange={handleFilterChange}
             />
             <div
-              className="act-btn act-border act-border-gray me-3"
+              className="act-btn act-border1 act-border-gray"
               onClick={handleShow}
             >
               <Image src={settingsIcon} alt="download icon" />

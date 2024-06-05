@@ -5,6 +5,7 @@ import ProfileContent from '../Tabscontent/Profile/Profile1'
 import { useWindowSize } from '../../../../../Components/Common/Methods'
 
 const Interview = (props: any) => {
+  console.log(props, "props")
   const { setLoading, searchParams } = props
   const [activeTab, setActiveTab] = useState<string>(
     (props?.userData && props?.userData[0]?.shortlisted_id) || '',

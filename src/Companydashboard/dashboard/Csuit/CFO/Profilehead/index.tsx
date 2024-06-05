@@ -36,6 +36,7 @@ const ProfileHead = ({
   showButtons = true,
   profileData1,
   setLoading,
+  onTabChange
 }: any) => {
   const router = useRouter()
 
@@ -48,11 +49,12 @@ const ProfileHead = ({
     try {
       await interviewCompany(data)
       setLoading(true)
-      //window.location.reload()
+      onTabChange("Interview")
     } catch (error) {
       console.error(error)
     }
   }
+
   const handleDropToInterview = async () => {
     const data = {
       shortlisted_id: profileData1[0].shortlisted_id,
@@ -61,6 +63,7 @@ const ProfileHead = ({
     }
     try {
       await interviewCompany(data)
+      onTabChange("Interview")
       setLoading(true)
     } catch (error) {
       console.error(error)
@@ -76,10 +79,7 @@ const ProfileHead = ({
     try {
       await interviewCompany(data)
       setLoading(true)
-      // router.push({
-      //   pathname: router.pathname,
-      //   query: { ...router.query, tabkey: 'Shortlisted' },
-      // })
+      onTabChange("Shortlisted")
     } catch (error) {
       console.error(error)
     }
@@ -94,6 +94,7 @@ const ProfileHead = ({
     try {
       await interviewCompany(data)
       setLoading(true)
+      onTabChange("Selected")
     } catch (error) {
       console.error(error)
     }
@@ -154,7 +155,7 @@ const ProfileHead = ({
 
                     <span className={`${styles.__offer_text} fs-12 mx-1`}>
                       {profileData1 &&
-                      profileData1[0].offer_status === 'Offer Sent'
+                        profileData1[0].offer_status === 'Offer Sent'
                         ? 'Offer Sent'
                         : 'Offer Accepted'}
                     </span>
