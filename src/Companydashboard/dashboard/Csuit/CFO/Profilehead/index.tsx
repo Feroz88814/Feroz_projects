@@ -12,6 +12,7 @@ import emailIcon from '../../../../../../public/images/CFO/mail.png'
 import { getTabkey } from '../../../../../Companydashboard/Common/navTabs'
 import { interviewCompany } from '../../../../../pages/api/companiesOnboarding'
 import { useRouter } from 'next/router'
+import { showToast } from '../../../../../Components/Common/Methods'
 
 const ProfileDataItem = ({ imageUrl, title, isLast }: any) => (
   <div className={`act_profile_data mt-1 ${isLast ? '' : 'mb-1'}`}>
@@ -36,7 +37,7 @@ const ProfileHead = ({
   showButtons = true,
   profileData1,
   setLoading,
-  onTabChange
+  onTabChange,
 }: any) => {
   const router = useRouter()
 
@@ -49,7 +50,7 @@ const ProfileHead = ({
     try {
       await interviewCompany(data)
       setLoading(true)
-      onTabChange("Interview")
+      onTabChange('Interview')
     } catch (error) {
       console.error(error)
     }
@@ -63,7 +64,7 @@ const ProfileHead = ({
     }
     try {
       await interviewCompany(data)
-      onTabChange("Interview")
+      onTabChange('Interview')
       setLoading(true)
     } catch (error) {
       console.error(error)
@@ -76,13 +77,17 @@ const ProfileHead = ({
       key: 'move_to_shortlist',
       value: 'shortlisted',
     }
-    try {
-      await interviewCompany(data)
+    interviewCompany(data).then((res) => {
+      showToast(res.data.message,'success')
       setLoading(true)
-      onTabChange("Shortlisted")
-    } catch (error) {
-      console.error(error)
-    }
+      onTabChange('Shortlisted')
+    })
+    .catch(err=>showToast(err.message))
+    .finally(()=>setLoading(false))
+    // console.log('raj tested')
+    // } catch (error) {
+    //   console.error(error)
+    // }
   }
 
   const handleOffer = async () => {
@@ -94,7 +99,7 @@ const ProfileHead = ({
     try {
       await interviewCompany(data)
       setLoading(true)
-      onTabChange("Selected")
+      onTabChange('Selected')
     } catch (error) {
       console.error(error)
     }
@@ -155,7 +160,7 @@ const ProfileHead = ({
 
                     <span className={`${styles.__offer_text} fs-12 mx-1`}>
                       {profileData1 &&
-                        profileData1[0].offer_status === 'Offer Sent'
+                      profileData1[0].offer_status === 'Offer Sent'
                         ? 'Offer Sent'
                         : 'Offer Accepted'}
                     </span>

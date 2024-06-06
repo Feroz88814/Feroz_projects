@@ -1,13 +1,14 @@
-import React, { useState, useEffect } from 'react'
+import React, {  useEffect } from 'react'
 import { Tabs, Tab } from 'react-bootstrap'
 // import Link from 'next/link'
 interface TabData {
   eventKey: string
   title: string
   component: any
+  
 }
-
 interface MyTabsComponentProps {
+  activeKey: string
   tabs: TabData[]
   // eslint-disable-next-line no-unused-vars
   onTabChange: (key: any) => void
@@ -24,14 +25,15 @@ export const getTabkey = () => {
 const MyTabsComponent: React.FC<MyTabsComponentProps> = ({
   tabs,
   onTabChange,
+  activeKey
 }) => {
 
-  const [activeKey, setActiveKey] = useState(tabs[0]?.eventKey)
+  // const [activeKey, setActiveKey] = useState(tabs[0]?.eventKey)
 
   const handleTabSelect = (key: string | null) => {
     if (key) {
       localStorage.setItem('tabKeys', key)
-      setActiveKey(key)
+      // setActiveKey(key)
       onTabChange(key)
     }
   }
