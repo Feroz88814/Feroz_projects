@@ -47,7 +47,7 @@ export const CustomDropdown = (props: any) => {
       />
       <label
         htmlFor="floatingInput"
-        className={`fs-20 mx-4 ${styles['act-dropdownlg__label']}  ${styles.label} customlabel mx-4`}
+        className={`fs-20 ${styles['act-dropdownlg__label']}  ${styles.label} customlabel mx-0`}
       >
         {props?.placeholder || ''}
       </label>

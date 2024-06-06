@@ -14,20 +14,20 @@ interface DashboardLayoutProps {
   children?: ReactNode
 }
 
-const dashboardPages = [
+const allPages = [
   { icon: dashboardIcon, name: 'Acquire Talent', slug: 'dashboard' },
   { icon: portfolioIcon, name: 'Portfolio', slug: 'portfolio' },
   { icon: newsIcon, name: 'News', slug: 'news' },
   { icon: accounts, name: 'My Account', slug: 'account' },
 ]
 
+const acquireTalentSlugs = ['currentsearch', 'dashboard', 'executives/CSuiteLeader']
+
 const Companydashboard: React.FC<DashboardLayoutProps> = ({ children }) => {
   const [user, setUser] = useState<any>(null)
   const router = useRouter()
   const authorName = user?.company_name
-
   const authorDesignation = user?.designation
-
   const crole = 'companieslite'
   const profileimg = user?.user_profile
 
@@ -38,7 +38,8 @@ const Companydashboard: React.FC<DashboardLayoutProps> = ({ children }) => {
     } else {
       router.push('/companies/login')
     }
-  }, [])
+  }, [router])
+
   useRemoveBodyBorder()
 
   const navbarCustomProps: NavbarCustomProps = {
@@ -47,6 +48,18 @@ const Companydashboard: React.FC<DashboardLayoutProps> = ({ children }) => {
     crole,
     profileimg,
   }
+
+  // Ensure we have a valid slug as string
+  const currentPageSlug = router.asPath.split('/').pop() || ''
+
+  // Update the "Acquire Talent" page slug dynamically if it matches any in acquireTalentSlugs
+  const dashboardPages = allPages.map(page => {
+    if (page.name === 'Acquire Talent' && acquireTalentSlugs.includes(currentPageSlug)) {
+      return { ...page, slug: currentPageSlug }
+    }
+    return page
+  })
+
   return (
     <div className={styles.act_dashboardwraper}>
       <NavbarCustom {...navbarCustomProps} />

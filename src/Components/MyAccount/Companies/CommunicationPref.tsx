@@ -104,7 +104,7 @@ const CommunicationsPref = () => {
         </Card.Body>
       </Card>
       <Card className="mt-4 p-4 pb-3">
-        <h4>Privacy and Data</h4>
+        <h4 className={styles.head}>Privacy and Data</h4>
         <Card.Body className="px-0">
           <div className={`row align-items-center `}>
             <div className="col">

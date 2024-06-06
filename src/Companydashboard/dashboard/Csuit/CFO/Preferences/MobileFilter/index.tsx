@@ -120,7 +120,7 @@ function ModalContent({ show, handleClose, activeKey, apiData, setFilterData, }:
                                         placeholder=" "
                                         onChange={(e: any) => setEnteredYears(parseInt(e.target.value))}
                                     />
-                                    <label htmlFor="no_of_years" className="form-label">
+                                    <label htmlFor="no_of_years" className="form-label px-0">
                                         Enter number of years
                                     </label>
                                 </div>

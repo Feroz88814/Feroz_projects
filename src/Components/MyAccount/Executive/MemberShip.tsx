@@ -94,7 +94,7 @@ const MemberShip = ({ data }: any) => {
         </div>
       </Card>
       <Card className="mt-4 p-4 pb-3">
-        <h4>Invoice Details</h4>
+        <h4 className={styles.head}>Invoice Details</h4>
         <Card.Body className="ps-0">
           <div className="row">
             <div className={`${styles.invoicedetails} col-md-8 `}>

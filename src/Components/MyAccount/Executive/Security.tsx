@@ -75,7 +75,7 @@ const SecurityInfo = ({ data }: any) => {
         </Card.Body>
       </Card>
       <Card className="mt-4 p-4 pb-3 security_tab">
-        <h4>Change password</h4>
+        <h4 className={styles.head}>Change password</h4>
         <h6 className="fs-18 subtitle">
           The new password should be 8 characters long
         </h6>

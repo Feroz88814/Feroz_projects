@@ -15,7 +15,7 @@ const PortData = [
     icon: Aquire_Img,
     title: 'Start looking for talent',
     button: 'Acquire New Talent',
-    action: '/companieslite/executive?modal=true', // Update with the actual path
+    action: '/companieslite/executive?modal=true',
   },
   {
     icon: Portfolio_Img,
