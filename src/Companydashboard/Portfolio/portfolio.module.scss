@@ -20,6 +20,13 @@ $gap-inline: 25px;
 .act-panelheading {
   font-size: rem(28px);
   line-height: 140%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+
 }
 
 .act-grid2 {

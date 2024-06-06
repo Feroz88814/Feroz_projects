@@ -47,7 +47,7 @@ const Step3 = ({ handleSelectedvalues, alldata }: any) => {
               id="name"
               value={name}
               autoComplete="off"
-              placeholder="Company Name"
+              placeholder="CEO's Name"
               onChange={handleChangename}
             />
           </Form.Group>

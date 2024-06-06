@@ -44,8 +44,8 @@ const Closed = ({ stateChange }: any) => {
               status={
                 job.offer_status === 'Offer Accepted' ||
                 job.offer_status === 'Declined'
-                  ? job.offer_status
-                  : job.shortlisted_status
+                  ? job.offer_status+'D'
+                  : job.shortlisted_status+'D'
               }
               companyname={job.company_name}
               location={job.location}

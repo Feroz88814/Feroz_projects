@@ -132,7 +132,7 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
               expected to focus most on the following areas
             </p>
           </Accordion.Header>
-          <Accordion.Body>
+          <Accordion.Body className='px-2'>
             <span className={styles.priority}>Prioritize up to 3 choices</span>
             {options &&
               options.map((item: any, index: number) => (
@@ -169,7 +169,7 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
           >
             <p className="fs-18 fw-semibold">Work Experience Information</p>
           </Accordion.Header>
-          <Accordion.Body className="border-bottom">
+          <Accordion.Body className="border-bottom px-2">
             <span className="fs-16 fw-semibold text-light-emphasis">
               Minimum years of work experience at a{' '}
               {userData?.candidate_role.match(/\((.*?)\)/)?.[1]} level

@@ -74,6 +74,9 @@
 .act-barchart-wrap {
   width: 423px;
   max-width: 100%;
+  @include respond(mobile) {
+    width: 300px;
+  }
 }
 
 .more_btn {
