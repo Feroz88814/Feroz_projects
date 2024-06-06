@@ -139,12 +139,12 @@ function BarChart({ containerId, value, min, max, units, errorLabel }: any) {
       messageLabel.fill = am4core.color('#326DE0')
     }
 
-    return () => {
-      chart.dispose()
-    }
-  }, [containerId, value, min, max, errorLabel])
+  //   return () => {
+  //     chart.dispose()
+  //   }
+  // }, [containerId, value, min, max, errorLabel])
 
-  useEffect(() => {
+  // useEffect(() => {
     if (chartRef.current) {
       let chart = chartRef.current
 
