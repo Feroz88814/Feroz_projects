@@ -98,7 +98,7 @@ const SecurityInfo = ({ data, predata }: any) => {
         </Card.Body>
       </Card>
       <Card className="mt-4 p-4 pb-3 security_tab">
-        <h4>Change password</h4>
+        <h4 className={styles.head}>Change password</h4>
         <h6 className="fs-18 subtitle txt-gray-40 fw-reg">
           The new password should be 8 characters long
         </h6>
@@ -173,7 +173,7 @@ const SecurityInfo = ({ data, predata }: any) => {
                 </div>
                 <div className="ms-md-3 mt-md-0 mt-3">
                   <button
-                  onClick={()=>router.push('/companies/login/forgot-password')}
+                    onClick={() => router.push('/companies/login/forgot-password')}
                     type="button"
                     className="act-btn act-border act-border-gray"
                   >
@@ -186,7 +186,7 @@ const SecurityInfo = ({ data, predata }: any) => {
         </Card.Body>
       </Card>
       <Card className="mt-4 p-4 pb-3 security_tab">
-        <h4>Account Control</h4>
+        <h4 className={styles.head}>Account Control</h4>
         <Card.Body className="ps-0">
           <Formik
             initialValues={initialValues}
@@ -308,9 +308,9 @@ const SecurityInfo = ({ data, predata }: any) => {
         </Card.Body>
       </Card>
       <Card className="mt-4 p-4 pb-3 security_tab">
-        <h4>Remove this account from Actualized</h4>
+        <h4 className={styles.head}>Remove this account from Actualized</h4>
         <h6 className="fs-18 subtitle  txt-gray-40 fw-reg">
-        If removed, {data?.first_name} will lose access to connected experience. 
+          If removed, {data?.first_name} will lose access to connected experience.
         </h6>
         <div className="my-3">
           <button

@@ -54,6 +54,7 @@
   h6 {
     float: right;
     color: #112C61 !important;
+    text-wrap: balance;
   }
 }
 
@@ -332,9 +333,10 @@
   color: rgba(17, 44, 97, 1);
   border-radius: 12px;
   padding: 24px 10px;
+
   @include respond(small) {
     width: 200px;
-    padding:17px;
+    padding: 17px;
   }
 }
 
