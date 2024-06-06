@@ -121,7 +121,7 @@ function JobQuestions({ data, error }: any) {
         <p class="fs-20 text-black-50 p-2" style="letter-spacing: normal;">
           ${data?.subContent}
         </p>
-        ${data?.onboardingOption[0]?.text_content}
+        ${data?.onboardingOption[0][0]?.text_content}
       `,
               }}
             />
@@ -133,7 +133,7 @@ function JobQuestions({ data, error }: any) {
               <p>
                 {/* Let us help you find opportunities that maximize the value of
                 your career. */}
-                {data?.onboardingOption[1]?.text_content}
+                {data?.onboardingOption[0][1]?.text_content}
               </p>
               <button
                 onClick={handleClick}

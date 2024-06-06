@@ -7,10 +7,7 @@ import DynamicCompaniesList from '../../../Components/DynamicCompaniesList'
 interface Step2Props {
   data: {
     title: string
-    onboardingOption: {
-      acf_fc_layout: string
-      onboading_dropdown: { items: string }[]
-    }[]
+    onboardingOption: any
   }
   step2Selection: any[]
   onSelectChange: any
@@ -44,7 +41,7 @@ const Step2: React.FC<Step2Props> = ({
 
   const options = useMemo(
     () =>
-      data.onboardingOption[0].onboading_dropdown.map((option) => ({
+      data?.onboardingOption[0]?.[0].onboading_dropdown.map((option: any) => ({
         label: option?.items,
         value: option?.items?.trim(),
       })),

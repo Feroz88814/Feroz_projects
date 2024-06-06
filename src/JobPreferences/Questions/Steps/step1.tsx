@@ -7,10 +7,7 @@ import JobRolesCard from '../JobRolesCard'
 interface Step1Props {
   data: {
     title: string
-    onboardingOption: {
-      acf_fc_layout: string
-      onboading_dropdown: { items: string }[]
-    }[]
+    onboardingOption: any
   }
   selectedJobRoles: any[] // Prop to receive selected job roles from parent component
   onSelectChange?: any
@@ -26,15 +23,14 @@ const Step1: React.FC<Step1Props> = ({
   const [jobRoles, setJobRoles] = useState<any[]>([])
 
   useEffect(() => {
-    const defaultData = data.onboardingOption[0].onboading_dropdown.filter(
-      (va: any) => {
+    const defaultData =
+      data?.onboardingOption[0]?.[0].onboading_dropdown.filter((va: any) => {
         const matchResult = va.items.match(/(.+)\s+\(([^)]+)\)/)
         if (defaultRole?.includes(matchResult[2])) {
           return va.items
         }
-      },
-    )
-    const defaultOptions = defaultData?.map((option) => {
+      })
+    const defaultOptions = defaultData?.map((option: any) => {
       const matchResult = option.items.match(/(.+)\s+\(([^)]+)\)/)
       return {
         label: matchResult ? matchResult[0] : option.items, // Full job title
@@ -51,7 +47,7 @@ const Step1: React.FC<Step1Props> = ({
 
   const options = useMemo(
     () =>
-      data.onboardingOption[0].onboading_dropdown.map((option) => {
+      data?.onboardingOption[0]?.[0].onboading_dropdown?.map((option: any) => {
         const matchResult = option.items.match(/(.+)\s+\(([^)]+)\)/)
         return {
           label: matchResult ? matchResult[0] : option.items, // Full job title

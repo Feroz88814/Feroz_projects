@@ -8,14 +8,7 @@ interface Step3Props {
   data: {
     title: string
     subContent: string
-    onboardingOption: {
-      acf_fc_layout: string
-      min: string
-      unit_for_min: string
-      max: string
-      unit_for_max: string
-      label: string
-    }[]
+    onboardingOption: any
   }
   sliderRangeValue: any
   // eslint-disable-next-line no-unused-vars
@@ -28,12 +21,13 @@ const Step3: React.FC<Step3Props> = ({
   onSliderRangeChange,
 }) => {
   const { title, subContent, onboardingOption } = data
+
   // eslint-disable-next-line no-unused-vars
   const [selectedRange, setSelectedRange] = useState({
-    min: onboardingOption[0].min,
-    max: onboardingOption[0].max,
-    unit_for_min: onboardingOption[0].unit_for_min,
-    unit_for_max: onboardingOption[0].unit_for_max,
+    min: onboardingOption[0]?.[0].min,
+    max: onboardingOption?.[0]?.[0].max,
+    unit_for_min: onboardingOption?.[0]?.[0].unit_for_min,
+    unit_for_max: onboardingOption?.[0]?.[0].unit_for_max,
   })
 
   const [sliderValue, setSliderValue] = useState<[number, number]>([
