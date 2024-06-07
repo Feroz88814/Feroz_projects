@@ -4,7 +4,6 @@ import dynamic from 'next/dynamic'
 const BarChart = dynamic(() => import('./BarChart'), { ssr: false })
 
 const BarGraph = ({ value, min, max, heading, units, errorLabel }: any) => {
-  console.log(value, 'valuevaluevaluevaluevalue')
   return (
     <div className={styles.act_chartBox}>
       <div className={`${styles.act_chartBox__inner} text-center`}>

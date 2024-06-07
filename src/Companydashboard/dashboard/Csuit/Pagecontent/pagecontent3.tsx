@@ -155,6 +155,7 @@ const PageContent2 = (props: any) => {
                   value={formData['inp2']}
                   onChange={(e: any) => handleInput('inp2', e)}
                   unit={selectedRange.unit_for_min}
+                  step={1}
                 />
                 <div className="d-flex justify-content-between mt-1">
                   <span>
