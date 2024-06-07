@@ -18,7 +18,6 @@ import { useWindowSize } from '../../../../Components/Common/Methods'
 import MobileFilter from './Preferences/MobileFilter'
 
 const Dashboard = ({ userData }: any) => {
- 
   const [show, setShow] = useState(false)
   const [shows, setShows] = useState(false)
   const handleShow = () => setShow(true)
@@ -32,6 +31,7 @@ const Dashboard = ({ userData }: any) => {
   >([])
   const [showCloseSearchModal, setShowCloseSearchModal] = useState(false)
   const handleTabChange = (key: string) => {
+    localStorage.setItem('tabKeys', key)
     setActiveKey(key)
   }
   const [loading, setLoading] = React.useState(false)
@@ -110,12 +110,12 @@ const Dashboard = ({ userData }: any) => {
           className={`${styles['act-dashboard-list']} flex-wrap gap-3 pb-md-2 pt-md-4`}
         >
           <div className="d-flex">
-            <div
-             
-            >
-              <BackIcon strokeColor="#000000"  className={styles.act_backBtn1}
-              
-              onClick={handlePrevStep} />
+            <div>
+              <BackIcon
+                strokeColor="#000000"
+                className={styles.act_backBtn1}
+                onClick={handlePrevStep}
+              />
             </div>
             <HeadingComponent
               title="Current Search"

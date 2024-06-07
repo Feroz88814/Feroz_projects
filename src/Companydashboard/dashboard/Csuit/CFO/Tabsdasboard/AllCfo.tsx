@@ -38,7 +38,6 @@ const AllCfo = (props: any) => {
               setLoading={setLoading}
               searchParams={searchParams}
               onTabChange={props.onTabChange}
-
             />
           </div>
         </div>

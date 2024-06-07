@@ -47,13 +47,19 @@ const ProfileHead = ({
       key: 'interview_status',
       value: true,
     }
-    try {
-      await interviewCompany(data)
-      setLoading(true)
-      onTabChange('Interview')
-    } catch (error) {
-      console.error(error)
-    }
+    interviewCompany(data)
+      .then(() => {
+        setLoading(true)
+        onTabChange('Interview')
+      })
+      .catch((err) => showToast(err.message))
+    // try {
+    //   await interviewCompany(data)
+    //   setLoading(true)
+    //   onTabChange('Interview')
+    // } catch (error) {
+    //   console.error(error)
+    // }
   }
 
   const handleDropToInterview = async () => {
@@ -77,17 +83,12 @@ const ProfileHead = ({
       key: 'move_to_shortlist',
       value: 'shortlisted',
     }
-    interviewCompany(data).then((res) => {
-      showToast(res.data.message,'success')
-      setLoading(true)
-      onTabChange('Shortlisted')
-    })
-    .catch(err=>showToast(err.message))
-    .finally(()=>setLoading(false))
-    // console.log('raj tested')
-    // } catch (error) {
-    //   console.error(error)
-    // }
+    interviewCompany(data)
+      .then(() => {
+        setLoading(true)
+        onTabChange('Shortlisted')
+      })
+      .catch((err) => showToast(err.message))
   }
 
   const handleOffer = async () => {
@@ -96,13 +97,19 @@ const ProfileHead = ({
       key: 'offer_status',
       value: 'Offer Sent',
     }
-    try {
-      await interviewCompany(data)
-      setLoading(true)
-      onTabChange('Selected')
-    } catch (error) {
-      console.error(error)
-    }
+    // try {
+    //   await interviewCompany(data)
+    //   setLoading(true)
+    //   onTabChange('Selected')
+    // } catch (error) {
+    //   console.error(error)
+    // }
+    interviewCompany(data)
+      .then(() => {
+        setLoading(true)
+        onTabChange('Selected')
+      })
+      .catch((err) => showToast(err.message))
   }
 
   const profileData = [
@@ -120,7 +127,6 @@ const ProfileHead = ({
     },
   ]
   const tabkey = getTabkey()
-
   const handleCompleteSearch = async () => {
     router.push(
       {

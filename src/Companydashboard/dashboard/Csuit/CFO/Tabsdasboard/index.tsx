@@ -62,16 +62,17 @@ const TabsDasboard = ({
       setShortlistedUsers(shortlistedData)
     })
   }, [searchId, loading])
-  console.log(shortlistedUsers, 'shortlistedUsers')
+
   React.useEffect(() => {
     const params = {
       key: 'interview_status',
-      value: 'true',
+      value: true,
       search_id: searchId,
     }
     shortlistedCompany(params).then((res: any) => {
       const interData = res?.data?.data?.filter(
-        (user: any) => user.offer_status === null,
+        (user: any) =>
+          user.offer_status === null || user.offer_status === 'Not Selected',
       )
       setInterviewData(interData)
     })
@@ -176,6 +177,7 @@ const TabsDasboard = ({
           userData={filterData}
           setLoading={setLoading}
           searchParams={userData}
+          onTabChange={onTabChange}
         />
       ),
     },
@@ -188,6 +190,7 @@ const TabsDasboard = ({
           userData={filterData}
           setLoading={setLoading}
           searchParams={userData}
+          onTabChange={onTabChange}
         />
       ),
     },
@@ -200,6 +203,7 @@ const TabsDasboard = ({
           userData={filterData}
           setLoading={setLoading}
           searchParams={userData}
+          onTabChange={onTabChange}
         />
       ),
     },
