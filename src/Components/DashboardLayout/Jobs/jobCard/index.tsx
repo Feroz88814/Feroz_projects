@@ -55,10 +55,10 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
             >
               <div
                 className={`${(status === 'Request Declined' || status === 'Declined' || status === 'Decline')
-                    ? styles['act-card-info-blank']
-                    : activeTab === id
-                      ? styles['act-card-info-active']
-                      : styles['act-card-info-blank']
+                  ? styles['act-card-info-blank']
+                  : activeTab === id
+                    ? styles['act-card-info-active']
+                    : styles['act-card-info-blank']
                   }`}
               >
                 <div className={styles['act-card-gradient__head']}>
@@ -79,7 +79,7 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
                     <div className={styles['act-cardmedia__body']}>
                       <div className={`${styles['act-inline-list']} fs-14`}>
                         <span>{companyname}</span>
-                        <span>
+                        {location && <span>
                           <Image
                             className="me-1"
                             height={14}
@@ -88,7 +88,7 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
                             alt="Location icon"
                           />
                           {location}
-                        </span>
+                        </span>}
                         <span
                           className={`${styles['act-status']
                             } ${getStatusColorClass()} fw-semibold`}
@@ -151,7 +151,7 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
                 </h4>
                 <div className={`${styles['act-inline-list']} fs-16`}>
                   <span className="fw-semibold txt-blue-40">About Company</span>
-                  <span>
+                  {location && <span>
                     <Image
                       className="me-1"
                       height={14}
@@ -160,7 +160,7 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
                       alt="Location icon"
                     />
                     {location}
-                  </span>
+                  </span>}
                 </div>
               </div>
             </div>

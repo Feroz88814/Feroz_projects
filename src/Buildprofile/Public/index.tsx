@@ -274,14 +274,14 @@ const PublicPage = () => {
               >
                 Continue
               </button>
-              {currentStep === 10 && (
+              {/* {currentStep === 10 && (
                 <button
                   className={`${styles.act_stepNext} act-btn act-border-pri-info gap-2`}
                   onClick={() => setCurrentStep(currentStep + 1)}
                 >
                   Skip
                 </button>
-              )}
+              )} */}
             </div>
           )}
 

@@ -30,6 +30,8 @@ const CompanyInfo = ({
       label: companydata?.company_type,
     },
   ])
+
+  console.log(companydata, "data")
   const [location, setLocation] = useState<any>([
     {
       value: companydata?.location,
@@ -49,6 +51,7 @@ const CompanyInfo = ({
     industry_group: companydata?.industry_group,
     website_url: companydata?.website_url,
     about_redback_networks: companydata?.about_redback_networks,
+    ceo_name: companydata?.ceo_name
   }
   const options = [
     { value: 'Pubilc', label: 'Public' },
@@ -60,6 +63,8 @@ const CompanyInfo = ({
       label: el.items,
     }),
   )
+
+
   const validationSchema = Yup.object({
     company_name: Yup.string().required('Enter your company name'),
     website_url: Yup.string()
@@ -72,6 +77,7 @@ const CompanyInfo = ({
       .required('Write about you company')
       .min(50, 'Description must be at least 50 characters')
       .max(1000, 'Description must be less than 1000 characters'),
+    ceo_name: Yup.string().required('CEO name is required'),
   })
 
   const convertDollars = (dollars: any, unit: any) => {
@@ -126,10 +132,7 @@ const CompanyInfo = ({
     setSliderValue1(value)
   }
 
-  const [ceoname, setCEOName] = useState(companydata?.ceo_name || '')
-  const handleChangename = (event: any) => {
-    setCEOName(event.target.value)
-  }
+ 
   const [text, setText] = useState<any>(companydata?.company_overview || '')
   const [charCount, setCharCount] = useState<number>(0)
   const handleChangeText = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -183,7 +186,7 @@ const CompanyInfo = ({
       ...(image ? { company_logo: image } : {}),
       annual_revenue: sliderValue,
       company_operates_in: sliderValue1,
-      ceo_name: ceoname || '',
+      ceo_name: values.ceo_name,
       company_overview: text || '',
       employee_count: sliderValue2,
       employee_reporting_ceo: sliderValue3,
@@ -578,11 +581,11 @@ const CompanyInfo = ({
                         <Field
                           type="text"
                           className="form-control act-border-gray fs-20"
-                          name="ceoname"
-                          id="ceoname"
-                          value={ceoname}
+                          name="ceo_name"
+                          id="ceo_name"
+
                           placeholder="CEO’s Name"
-                          onChange={handleChangename}
+
                         />
                         <label
                           htmlFor="floatingInput"
@@ -592,7 +595,7 @@ const CompanyInfo = ({
                         </label>
                         <ErrorMessage
                           className="error"
-                          name="ceoname"
+                          name="ceo_name"
                           component="div"
                         />
                       </div>

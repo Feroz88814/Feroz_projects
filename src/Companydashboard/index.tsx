@@ -21,7 +21,8 @@ const allPages = [
   { icon: accounts, name: 'My Account', slug: 'account' },
 ]
 
-const acquireTalentSlugs = ['currentsearch', 'dashboard', 'executives/CSuiteLeader']
+const acquireTalentSlugs = ['currentsearch', 'dashboard', 'officers/c-suite-executive', 'executive',
+  'executives/CSuiteLeader', 'executives/CLevelSuccessor']
 
 const Companydashboard: React.FC<DashboardLayoutProps> = ({ children }) => {
   const [user, setUser] = useState<any>(null)
@@ -49,16 +50,20 @@ const Companydashboard: React.FC<DashboardLayoutProps> = ({ children }) => {
     profileimg,
   }
 
-  // Ensure we have a valid slug as string
-  const currentPageSlug = router.asPath.split('/').pop() || ''
+  // Extract the relevant part of the current path for comparison
+  const currentPath = router.asPath.replace('/companieslite/', '')
 
-  // Update the "Acquire Talent" page slug dynamically if it matches any in acquireTalentSlugs
+  // Check if the current path matches any of the acquireTalentSlugs
+  const shouldShowAcquireTalent = acquireTalentSlugs.some(slug => currentPath.includes(slug))
+
   const dashboardPages = allPages.map(page => {
-    if (page.name === 'Acquire Talent' && acquireTalentSlugs.includes(currentPageSlug)) {
-      return { ...page, slug: currentPageSlug }
+    if (page.name === 'Acquire Talent' && shouldShowAcquireTalent) {
+      return { ...page, slug: currentPath }
     }
     return page
   })
+
+  console.log(currentPath, "currentPath", dashboardPages)
 
   return (
     <div className={styles.act_dashboardwraper}>
