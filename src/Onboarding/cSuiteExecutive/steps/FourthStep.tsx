@@ -62,7 +62,7 @@ const FourthStep = ({ data, handleChangeQut, alldata }: any) => {
       industry_grp: getSelectCompany?.answer,
       no_of_emp: Number(convertValue),
     }
-    setSliderData('')
+    setSliderData(undefined)
     getNoofEmployee(reqBody)
       .then((res: any) => {
         const value = res?.data || 0
@@ -75,12 +75,9 @@ const FourthStep = ({ data, handleChangeQut, alldata }: any) => {
               : secRes > 75 && secRes <= 100
                 ? 100
                 : 0
-        setSliderData(setChartVa || 0)
+        setSliderData(setChartVa)
       })
-      .catch((error: any) => {
-        console.log('error', error)
-        setSliderData(0)
-      })
+      .catch(() => {})
   }
   React.useEffect(() => {
     handleAfterChange(sliderValue)

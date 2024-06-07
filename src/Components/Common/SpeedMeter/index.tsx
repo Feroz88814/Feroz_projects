@@ -26,12 +26,21 @@ const SpeedoMeter: React.FC<SpeedoMeterProps> = ({
         <div className={`${styles.act_chartBox__inner} text-center`}>
           <h2 className={styles.act_chartBox__heading}>{title}</h2>
           <div>
-            <AnimatedGaugeChart
-              dataSet={dataSet}
-              containerId="chartId"
-              errorLabel={errorLabel}
-              title={title}
-            />
+            {dataSet !== undefined ? (
+              <AnimatedGaugeChart
+                dataSet={dataSet}
+                containerId="chartId"
+                errorLabel={errorLabel}
+                title={title}
+              />
+            ) : (
+              <h3
+                style={{ width: '360px', height: '300px', padding: '3rem 0' }}
+                className="act-textgradient--slide"
+              >
+                Loading...
+              </h3>
+            )}
             <p className={styles.act_chartBox__txt}>
               Based on data of public companies
             </p>
@@ -40,7 +49,7 @@ const SpeedoMeter: React.FC<SpeedoMeterProps> = ({
       </div>
       {title === 'Annual Base Salary' &&
         userDetails?.user_type === 'CLevelSuccessor' && (
-          <p className='text-center'>
+          <p className="text-center">
             Current comparision with C-level-executives. Successor comparision
             will be available soon
           </p>

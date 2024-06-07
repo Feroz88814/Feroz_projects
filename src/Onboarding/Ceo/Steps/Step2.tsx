@@ -100,7 +100,7 @@ const Step2 = (props: any) => {
       industry: getSelectCompany?.answer,
       revenue: Number(convertValue),
     }
-
+    setSliderData(undefined)
     getRevenueComparisonData(reqBody)
       .then((res: any) => {
         setSliderData(res?.data as number)
@@ -120,10 +120,11 @@ const Step2 = (props: any) => {
           {rcsliderOptions.map((option: any) => (
             <label
               key={option.label}
-              className={`${styles.act_selectionlabel} act-radiolabel ${selectedOption === option.label
-                ? 'act-selectionlabel-checked'
-                : ''
-                }`}
+              className={`${styles.act_selectionlabel} act-radiolabel ${
+                selectedOption === option.label
+                  ? 'act-selectionlabel-checked'
+                  : ''
+              }`}
             >
               <input
                 type="radio"
@@ -139,7 +140,7 @@ const Step2 = (props: any) => {
           ))}
         </div>
         {selectedRange.label !== 'Above $100 Bn' && (
-          <div className="mt-5 pt-4 pt-md-2" style={{marginRight:"20px"}}>
+          <div className="mt-5 pt-4 pt-md-2" style={{ marginRight: '20px' }}>
             <RangeSlider
               min={parseInt(selectedRange.min)}
               max={parseInt(selectedRange.max)}

@@ -23,7 +23,6 @@ const AnnualSalary = ({
   answerType,
   industryName,
   revenue,
-  
 }: any) => {
   const convertDollars = (dollars: any, unit: any) => {
     if (unit === 'K') {
@@ -217,7 +216,7 @@ const AnnualSalary = ({
           ))}
         </div>
 
-        <div className="mt-5 pt-4 pt-md-2" style={{marginRight:"20px"}}>
+        <div className="mt-5 pt-4 pt-md-2" style={{ marginRight: '20px' }}>
           <RangeSlider
             min={parseInt(selectedRange.min)}
             max={parseInt(selectedRange.max)}
@@ -250,14 +249,13 @@ const AnnualSalary = ({
       </div>
       <div className={`${industryName ? 'act-panelcard-highlight' : ''}`}>
         <SpeedoMeter
-          dataSet={silderData?.Yours || silderData}
+          dataSet={silderData?.Yours}
           title={
             chartHeading ? chartHeading : `Your tenure compared to your peers`
           }
           errorLabel={errorLabel}
         />
       </div>
-      
     </div>
   )
 }

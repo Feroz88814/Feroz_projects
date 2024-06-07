@@ -83,6 +83,7 @@ const ScreenWithBarGraph = ({
     }
 
     if (answerType === 'revenueGrowth') {
+      setSliderData(undefined)
       getRevenueGrowthData(reqBodyforGrowthData)
         .then((res: any) => {
           setSliderData(res?.data as number)
@@ -92,6 +93,7 @@ const ScreenWithBarGraph = ({
           setSliderData(null)
         })
     } else if (answerType === 'grossMargin') {
+      setSliderData(undefined)
       getGrossMarginValue(reqBodyForMarginValue)
         .then((res: any) => {
           setSliderData(res?.data as number)
@@ -101,6 +103,7 @@ const ScreenWithBarGraph = ({
           setSliderData(null)
         })
     } else if (answerType === 'epsGrowth') {
+      setSliderData(undefined)
       getEPSGrowthData(reqBodyForEpsGrowthData)
         .then((res: any) => {
           setSliderData(res?.data as number)
@@ -110,6 +113,7 @@ const ScreenWithBarGraph = ({
           setSliderData(null)
         })
     } else if (answerType === 'ebitda') {
+      setSliderData(undefined)
       getEBITAShare(reqBodyForEBITAData)
         .then((res: any) => {
           setSliderData(res?.data as number)

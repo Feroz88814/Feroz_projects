@@ -101,12 +101,13 @@ const ThirdStep = (props: any) => {
       industry: getSelectCompany?.answer,
       revenue: Number(convertValue),
     }
+    setSliderData(undefined)
     getRevenueComparisonData(reqBody)
       .then((res: any) => {
         setSliderData(res?.data as number)
       })
       .catch(() => {
-        setSliderData(null)
+        setSliderData('')
       })
   }
   return (
@@ -139,7 +140,7 @@ const ThirdStep = (props: any) => {
         </div>
 
         {selectedRange.label !== 'Above $100 Bn' && (
-          <div className="mt-5 pt-4 pt-md-2" style={{marginRight:"20px"}}>
+          <div className="mt-5 pt-4 pt-md-2" style={{ marginRight: '20px' }}>
             <RangeSlider
               min={parseInt(selectedRange.min)}
               max={parseInt(selectedRange.max)}
