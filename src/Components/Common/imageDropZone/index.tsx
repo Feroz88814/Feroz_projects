@@ -25,13 +25,25 @@ const ImageDropZone = ({
   }
 
   const imageOnChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files
-    if (files && files.length > 0)
-      if (files[0].type.startsWith('image/')) {
-        setImage(files[0])
-        setFieldValue && setFieldValue('pic', 'image')
-      } else showToast('please select image only')
-  }
+    const files = e.target.files;
+    const maxSize = 4 * 1024 * 1024; // 4MB in bytes
+
+    if (files && files.length > 0) {
+      const file = files[0];
+      if (file.size > maxSize) {
+        showToast('File size exceeds the maximum limit of 4MB.');
+        return;
+      }
+
+      if (file.type.startsWith('image/')) {
+        setImage(file);
+        setFieldValue && setFieldValue('pic', 'image');
+      } else {
+        showToast('Please select an image only.');
+      }
+    }
+  };
+
   const [removeImage, setRemoveImage] = React.useState(false)
 
   const CloseIcon = ({ onClick, className }: any) => (
@@ -105,10 +117,16 @@ const ImageDropZone = ({
               <h3 className="fs-24">
                 Drag and drop or <span>browse</span> your files
               </h3>
+              <p className="fs-18">
+                File Supported: <span>JPEG (or JPG)</span> your files
+              </p>
+              <p className="fs-18 pt-2">
+                Maximium upload file size: <span>4MB</span>
+              </p>
               <input
                 hidden
                 type="file"
-                accept="image/*"
+                accept="image/jpeg, image/jpg"
                 onChange={imageOnChange}
               />
             </label>
