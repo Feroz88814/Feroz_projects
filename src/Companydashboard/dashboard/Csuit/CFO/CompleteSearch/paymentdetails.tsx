@@ -107,7 +107,7 @@ const PaymentDetails = ({ handleNextStep, loading, pricingAmt }: any) => {
             <div className={`${styles['custom-dropdown']}`}>
               <h4 className="fs-20 fw-semibold mt-5">Card Details</h4>
             </div>
-            <div>
+            <div className={`${styles['field-label-card']}`}>
               <Field
                 type="name_on_card"
                 className="form-control"

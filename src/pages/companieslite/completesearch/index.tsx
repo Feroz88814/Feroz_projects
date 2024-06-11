@@ -106,7 +106,7 @@ const CompleteSearch = () => {
               showButtons={false}
               profileData1={profileData1}
             />
-            <div className="m-4 d-flex justify-content-around">
+            <div className="m-3 d-flex justify-content-around">
               <div className="act-border-rec col-md-10 ">
                 <ProgressBar
                   currentStep={currentStep}
