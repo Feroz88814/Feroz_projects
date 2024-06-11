@@ -185,7 +185,7 @@ const SecurityInfo = ({ data, predata }: any) => {
                     onClick={toggleConfirmPasswordVisibility}
                   >
                     {/* <FontAwesomeIcon icon={showPassword ? faEyeSlash : faEye} /> */}
-                    {showConfirmPassword ? <Image src={EyeCLose} alt="" style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }} /> : <Image src={EyeOpen} alt="" style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }} />}
+                    {showConfirmPassword ? <Image src={EyeOpen} alt="" style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }} /> : <Image src={EyeCLose} alt="" style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }} />}
                   </span>
                   <ErrorMessage
                     className="error"

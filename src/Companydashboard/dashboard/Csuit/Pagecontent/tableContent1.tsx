@@ -48,8 +48,9 @@ const TableContent1 = ({ userData, setReload }: any) => {
         search_id: searchId,
       }
       await connectRequest(params)
+      
       setReload(true)
-      //setConnect(false)
+      setConnect(false)
       const updatedStatus =
         requestSentMap[userId] === 'Request Sent'
           ? 'Request Declined'

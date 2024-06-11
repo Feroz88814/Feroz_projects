@@ -115,7 +115,7 @@ const ConfirmPassword = ({ token, type }: any) => {
                   onClick={togglePasswordVisibility}
                 >
                   {/* <FontAwesomeIcon icon={showPassword ? faEyeSlash : faEye} /> */}
-                  {showPassword ? <Image src={EyeClose} alt="" style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }} /> : <Image src={EyeOpen} alt="" style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }} />}
+                  {showPassword ? <Image src={EyeOpen} alt="" style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }} /> : <Image src={EyeClose} alt="" style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }} />}
                 </span>
                 <ErrorMessage
                   className="error"
@@ -142,7 +142,7 @@ const ConfirmPassword = ({ token, type }: any) => {
                   onClick={toggleConfirmPasswordVisibility}
                 >
                   {/* <FontAwesomeIcon icon={showPassword ? faEyeSlash : faEye} /> */}
-                  {showConfirmPassword ? <Image src={EyeClose} alt="" style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }} /> : <Image src={EyeOpen} alt="" style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }} />}
+                  {showConfirmPassword ? <Image src={EyeOpen} alt="" style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }} /> : <Image src={EyeClose} alt="" style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }} />}
                 </span>
                 <ErrorMessage
                   className="error"

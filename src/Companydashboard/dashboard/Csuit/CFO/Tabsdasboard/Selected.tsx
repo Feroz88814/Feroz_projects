@@ -15,10 +15,7 @@ const Selected = (props: any) => {
   const { setLoading, searchParams } = props
   // const { setLoading } = props
   const isWithdrawn = props?.userData[0]?.shortlisted_status === 'Withdrawn'
-  console.log(
-    'raj',
-    props.userData?.[0]?.user_experience?.[0]?.totalExperienceByUserId,
-  )
+
 
   const companyInfo =
     props.userData?.[0]?.user_experience?.[0]?.totalExperienceByRole?.[0]
@@ -87,8 +84,8 @@ const Selected = (props: any) => {
                 />
               </div>
               {companyInfo && <CompanySize data={companySize} />}
-              <div className="d-flex gap-2 align-items-stretch">
-                <div className="w-50">
+              <div className={styles['act-profile-work']} >
+                <div className={styles['act-profile-div']}>
                   <WorkExperience
                     companiesData={
                       props.userData?.[0]?.user_experience?.[0]
@@ -96,7 +93,7 @@ const Selected = (props: any) => {
                     }
                   />
                 </div>
-                <div className="w-50">
+                <div className={styles['act-profile-div']}>
                   {options.length > 0 && (
                     <Achievements
                       achimentData={

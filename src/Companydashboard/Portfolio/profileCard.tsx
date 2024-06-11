@@ -4,10 +4,11 @@ import styles from './portfolio.module.scss'
 import Network from '../../../public/images/svg/network.svg'
 import mapPicker from '../../../public/images/svg/dashboard/jobs/marker.svg'
 import Image from 'next/image'
+import Company from '../../../public/images/company_logo.jpg'
 
 const AuthorPanel = (props: any) => {
   const { data } = props
-
+  console.log(data, 'data')
   return (
     <Card className="act-profile-container border-0">
       <div className="act-profile-gradient"></div>
@@ -21,7 +22,13 @@ const AuthorPanel = (props: any) => {
               height={100}
             />
           ) : (
-            <p>No image</p>
+
+            <Image
+              src={Company}
+              alt="Company Logo"
+              width={100}
+              height={100}
+            />
           )}
         </div>
         <div

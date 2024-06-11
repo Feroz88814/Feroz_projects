@@ -138,7 +138,7 @@ const LoginForm = (props: any) => {
                 onClick={togglePasswordVisibility}
               >
                 {/* <FontAwesomeIcon icon={showPassword ? faEyeSlash : faEye} /> */}
-                {showPassword ? <Image src={EyeCLose} alt="" style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }} /> : <Image src={EyeOpen} alt="" style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }} />}
+                {showPassword ? <Image src={EyeOpen} alt="" style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }} /> : <Image src={EyeCLose} alt="" style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }} />}
               </span>
               <ErrorMessage className="error" name="password" component="div" />
             </div>

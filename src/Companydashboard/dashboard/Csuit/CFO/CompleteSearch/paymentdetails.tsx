@@ -122,7 +122,7 @@ const PaymentDetails = ({ handleNextStep, loading, pricingAmt }: any) => {
                 component="div"
               />
             </div>
-            <div className="d-flex justify-content-between mt-3">
+            <div className={`${styles['field-label-main']}`}>
               <div className={`${styles['field-label-suit']}`}>
                 <Field
                   type="card_number"

@@ -248,13 +248,30 @@
   }
 }
 
+.field-label-main {
+  display: flex !important;
+  justify-content: space-between;
+  margin-top: 12px;
+
+  @include respond(mobile) {
+    display: block !important;
+  }
+}
+
 .field-label-suit {
   width: 100%; // Set the width to 50% minus half of the gap
 }
 
 .field-label-expire {
-  width: calc(14% - 30px); // Set the width to 50% minus half of the gap
-  margin-left: 10px;
+  width: calc(14% - 30px) !important; // Set the width to 50% minus half of the gap
+  margin-left: 10px !important;
+  margin-top: 0px !important;
+
+  @include respond(mobile) {
+    width: 100% !important;
+    margin-top: 12px !important;
+    margin-left: 0 !important;
+  }
 }
 
 .field-label-cvv {
@@ -347,6 +364,19 @@
   border-radius: 12px;
   border: 1px solid rgba(170, 186, 246, 1);
   box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.1);
+
+  @include respond(mobile) {
+    display: block !important;
+
+  }
+
+}
+
+.view-data {
+  @include respond(mobile) {
+    margin-top: 10px;
+  }
+
 }
 
 .view-list {
@@ -354,6 +384,10 @@
   right: 50px;
   color: rgba(17, 44, 97, 1);
   cursor: pointer;
+
+  @include respond(mobile) {
+    margin-top: 10px;
+  }
 }
 
 .act-btn-history {

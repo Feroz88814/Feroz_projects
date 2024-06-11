@@ -1,3 +1,5 @@
+@import '../../../../../styles/0-base/functions';
+
 .act-tabs-grid {
   display: flex;
   grid-template-columns: minmax(0, 440px) 1fr;
@@ -23,7 +25,7 @@
   display: flex;
   gap: 15px;
 
-  > div {
+  >div {
     min-width: fit-content;
   }
 }
@@ -76,14 +78,40 @@
 }
 
 .act-profile-grid {
+  @include respond(mobile) {
+    padding-inline: 10px !important;
+  }
+
   padding-block: 1.5rem;
   padding-inline: var(--space-inline) !important;
+
+
 }
+
+.act-profile-work {
+  display: flex !important;
+  gap: 10px;
+  align-items: stretch;
+
+  @include respond(mobile) {
+    display: block !important;
+  }
+}
+
+.act-profile-div {
+  width: 50% !important;
+
+  @include respond(mobile) {
+    width: 100% !important;
+  }
+}
+
 .act-profile-withdrawn div {
   opacity: 0.9;
 }
-.exp_grid{
+
+.exp_grid {
   display: grid;
-  grid-template-columns:  2fr 1fr;
-  
+  grid-template-columns: 2fr 1fr;
+
 }
