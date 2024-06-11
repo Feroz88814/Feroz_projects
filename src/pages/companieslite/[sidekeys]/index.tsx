@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { useRouter } from 'next/router'
 import Dashboard from '../../../Companydashboard/dashboard'
 import Portfolio from '../../../Companydashboard/Portfolio'
@@ -6,10 +6,28 @@ import News from '../../../Companydashboard/News'
 import MyAccountCompanies from '../../../Components/MyAccount/Companies'
 import Companydashboard from '../../../Companydashboard'
 import { Gatekeeper } from '../../../Components/Common/GateKeeper'
+import { getLoggedInUser, getNews } from '../../api/companiesLite'
 
 const DashboardPage = () => {
   const router = useRouter()
   const { sidekeys } = router.query
+  const [newMsg, setnewMsg] = useState<any>()
+  const [cardData, setCardData] = useState<any[]>([])
+  const [loader, setLoader] = useState<any>(true)
+
+  React.useEffect(() => {
+    if (!getLoggedInUser()) {
+      router.push('/login')
+    } else {
+      getNews().then((res) => {
+        setCardData(res.data.data)
+        const notify = cardData?.filter((va: any) => va.read_status === false)
+        setLoader(false)
+        setnewMsg(notify?.length)
+      })
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loader, sidekeys])
 
   const getPageContent = () => {
     switch (sidekeys) {
@@ -18,7 +36,7 @@ const DashboardPage = () => {
       case 'portfolio':
         return <Portfolio />
       case 'news':
-        return <News />
+        return cardData && <News cardData={cardData} setLoader={setLoader} />
       case 'account':
         return <MyAccountCompanies />
 
@@ -29,7 +47,9 @@ const DashboardPage = () => {
 
   return (
     <Gatekeeper>
-      <Companydashboard>{getPageContent()}</Companydashboard>
+      <Companydashboard otherProps={newMsg}>
+        {getPageContent()}
+      </Companydashboard>
     </Gatekeeper>
   )
 }

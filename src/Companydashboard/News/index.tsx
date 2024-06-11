@@ -3,17 +3,17 @@ import { Row, Col, Container } from 'react-bootstrap'
 import styles from './News.module.scss'
 import IntroPanel from './introPanel'
 import RecentNews from './recentNews'
-import { showToast, useRemoveBodyBorder } from '../../Components/Common/Methods'
-import { getNews } from '../../pages/api/companiesLite'
+import { useRemoveBodyBorder } from '../../Components/Common/Methods'
+//import { getNews } from '../../pages/api/companiesLite'
 
-const News = () => {
+const News = ({ cardData, setLoader }: any) => {
   useRemoveBodyBorder()
-  const [cardData, setCardData] = React.useState<any[]>([])
-  React.useEffect(() => {
-    getNews()
-      .then((res) => setCardData(res.data.data))
-      .catch((err) => showToast(err.message))
-  }, [])
+  // const [cardData, setCardData] = React.useState<any[]>([])
+  // React.useEffect(() => {
+  //   getNews()
+  //     .then((res) => setCardData(res.data.data))
+  //     .catch((err) => showToast(err.message))
+  // }, [])
 
   return (
     <div className={styles['act-news-container']}>
@@ -22,7 +22,9 @@ const News = () => {
           <Col md={12} xl={12}>
             <div className={styles['act-blockgrid']}>
               <IntroPanel />
-              <RecentNews cardData={cardData} />
+              {cardData && (
+                <RecentNews cardData={cardData} setLoader={setLoader} />
+              )}
             </div>
           </Col>
         </Row>

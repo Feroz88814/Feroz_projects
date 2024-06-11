@@ -16,6 +16,7 @@ import jobsIcon from '../../../public/images/svg/dashboard/jobs.svg'
 import accounts from '../../../public/images/svg/dashboard/accounts.svg'
 
 interface DashboardLayoutProps {
+  otherProps?: any
   children?: ReactNode
 }
 
@@ -27,24 +28,44 @@ export interface NavbarCustomProps {
   profileimg?: any
 }
 
-const DashboardLayout: React.FC<DashboardLayoutProps> = ({ children }) => {
+const DashboardLayout: React.FC<DashboardLayoutProps> = ({
+  otherProps,
+  children,
+}) => {
   const { width } = useWindowSize()
 
   const desktopWidthThreshold = 768
   const isDesktop = width >= desktopWidthThreshold
-
   const dashboardPages = [
-    { icon: dashboardIcon, name: 'Dashboard', slug: 'dashboard' },
-    // { icon: insightsIcon, name: 'Insights', slug: 'insights' },
-    { icon: newsIcon, name: 'News', slug: 'news', disabled: false },
+    { icon: dashboardIcon, name: 'Dashboard', slug: 'dashboard', details: '' },
+    {
+      icon: newsIcon,
+      name: 'News',
+      slug: 'news',
+      disabled: false,
+      details: otherProps,
+    },
     {
       icon: portfolioIcon,
       name: 'Portfolio',
       slug: 'portfolio',
       disabled: false,
+      details: '',
     },
-    { icon: jobsIcon, name: 'Jobs', slug: 'jobs', disabled: false },
-    { icon: accounts, name: 'My Account', slug: 'account', disabled: false },
+    {
+      icon: jobsIcon,
+      name: 'Jobs',
+      slug: 'jobs',
+      disabled: false,
+      details: '',
+    },
+    {
+      icon: accounts,
+      name: 'My Account',
+      slug: 'account',
+      disabled: false,
+      details: '',
+    },
   ]
   useRemoveBodyBorder()
   const [user, setUser] = useState<any>(null)

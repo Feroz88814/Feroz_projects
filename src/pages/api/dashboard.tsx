@@ -296,3 +296,15 @@ export const offerAccept = async (params: any) => {
     return err.response
   }
 }
+
+export const markasReadUnread = async (params: any) => {
+  try {
+    const response = await api.post(
+      base_url_app + '/my-search/executive-read-status',
+      params,
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}

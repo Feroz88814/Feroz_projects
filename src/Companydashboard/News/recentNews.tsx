@@ -4,8 +4,14 @@ import Image from 'next/image'
 import styles from './News.module.scss'
 import tickIcon from '../../../public/images/svg/dashboard/news/tick.svg'
 import decline from '../../../public/images/svg/dashboard/news/decline.svg'
+import { markasReadUnread } from '../../pages/api/companiesLite'
 
-const RecentNews = ({ cardData }: any) => {
+const RecentNews = ({ cardData, setLoader }: any) => {
+  const handleMarkread = (id: any) => {
+    markasReadUnread({ notification_id: id, read_status: true }).then(() => {
+      setLoader(true)
+    })
+  }
   return (
     <div
       className={`act-panel act-panel--shadow ${styles['act-panelcard-group']}`}
@@ -13,7 +19,12 @@ const RecentNews = ({ cardData }: any) => {
       <h4 className={`${styles.news} mb-3 pb-md-1`}>Recent News</h4>
       {cardData.map((card: any) => (
         <React.Fragment key={card._id}>
-          <div className={styles['act-panel-card']}>
+          <div
+            className={`${styles['act-panel-card']} ${
+              !card?.read_status ? styles['newsOnclick'] : 'readColor'
+            }`}
+            onClick={() => handleMarkread(card._id)}
+          >
             <div className={styles['act-media']}>
               <div className={`${styles['act-icon-sqr']} act-flexVr`}>
                 <Image
@@ -32,9 +43,9 @@ const RecentNews = ({ cardData }: any) => {
             </div>
             <Link
               className="act-link act-link--pri text-center text-decoration-underline ms-5 ps-4 ms-lg-0 ps-lg-0"
-              href={`/${card.link}`}
+              href={`/${card.link_name}`}
             >
-              View Profile
+              View More
             </Link>
           </div>
           <hr className={`m-0 ${styles['act-panel-hr']}`} />

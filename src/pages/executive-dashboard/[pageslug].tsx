@@ -1,5 +1,5 @@
 // pages/dashboard/[slug].js
-import React from 'react'
+import React, { useState } from 'react'
 import dynamic from 'next/dynamic'
 import { useRouter } from 'next/router'
 const Insights = dynamic(
@@ -21,17 +21,27 @@ const Feedback = dynamic(
 )
 import { isuserLoggedIn } from '../../Components/Common/Methods'
 import DashboardLayout from '../../Components/DashboardLayout/DashboardLayout'
+import { getExecNews } from '../api/dashboard'
 
 const DashboardPage = () => {
   const router = useRouter()
   const { pageslug } = router.query
-
+  const [newMsg, setnewMsg] = useState<any>()
+  const [cardData, setCardData] = useState<any[]>([])
+  const [loader, setLoader] = useState<any>(true)
   React.useEffect(() => {
     if (!isuserLoggedIn()) {
       router.push('/login')
+    } else {
+      getExecNews().then((res) => {
+        setCardData(res.data.data)
+        const notify = cardData?.filter((va: any) => va.read_status === false)
+        setLoader(false)
+        setnewMsg(notify?.length)
+      })
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [loader, pageslug])
 
   const getPageContent = () => {
     switch (pageslug) {
@@ -40,7 +50,7 @@ const DashboardPage = () => {
       case 'portfolio':
         return <Portfolio />
       case 'news':
-        return <News />
+        return cardData && <News cardData={cardData} setLoader={setLoader} />
       case 'jobs':
         return <Jobs />
       case 'account':
@@ -52,7 +62,9 @@ const DashboardPage = () => {
     }
   }
 
-  return <DashboardLayout>{getPageContent()}</DashboardLayout>
+  return (
+    <DashboardLayout otherProps={newMsg}>{getPageContent()}</DashboardLayout>
+  )
 }
 
 export default DashboardPage

@@ -15,6 +15,7 @@ interface Page {
   name: string
   slug: string
   disabled?: boolean
+  details?: any
 }
 
 interface SideNavigationProps {
@@ -100,11 +101,33 @@ const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
                 {width < 768 ||
                 isExpanded ||
                 router.asPath === `/${module}/${page.slug}` ? (
-                  <Image src={page.icon} alt="icon" />
-                ) : (
-                  <ToolTip title={page.name}>
+                  <>
                     <Image src={page.icon} alt="icon" />
-                  </ToolTip>
+                    {page.name === 'News' && page.details > 0 && (
+                      <div className={`${styles['act-notification']}`}>
+                        <span
+                          className={`${styles['badge-act-notification']} badge badge-danger`}
+                        >
+                          {page.details}
+                        </span>
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <>
+                    <ToolTip title={page.name}>
+                      <Image src={page.icon} alt="icon dfdf" />
+                    </ToolTip>
+                    {page.name === 'News' && page.details > 0 && (
+                      <div className={`${styles['act-notification']}`}>
+                        <span
+                          className={`${styles['badge-act-notification']} badge badge-danger`}
+                        >
+                          {page.details}
+                        </span>
+                      </div>
+                    )}
+                  </>
                 )}
                 {(isExpanded || !isDesktop) && (
                   <span style={{ whiteSpace: 'pre' }}>{page.name}</span>
@@ -114,7 +137,7 @@ const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
           ))}
         </ul>
       </nav>
-      {module === 'companieslite' && isDesktop &&  (
+      {module === 'companieslite' && isDesktop && (
         <div className="d-flex justify-content-center">
           <Image
             height={64}

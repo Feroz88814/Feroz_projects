@@ -270,3 +270,14 @@ export const getSearchData = async (searchId: string) => {
     return err.response
   }
 }
+export const markasReadUnread = async (params: any) => {
+  try {
+    const response = await api.post(
+      base_url_app + '/my-search/company-read-status',
+      params,
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}

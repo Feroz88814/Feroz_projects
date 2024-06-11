@@ -11,20 +11,23 @@ import { NavbarCustomProps } from '../Components/DashboardLayout/DashboardLayout
 import { useRouter } from 'next/router'
 
 interface DashboardLayoutProps {
+  otherProps?: any
   children?: ReactNode
 }
 
-const allPages = [
-  { icon: dashboardIcon, name: 'Acquire Talent', slug: 'dashboard' },
-  { icon: portfolioIcon, name: 'Portfolio', slug: 'portfolio' },
-  { icon: newsIcon, name: 'News', slug: 'news' },
-  { icon: accounts, name: 'My Account', slug: 'account' },
+const acquireTalentSlugs = [
+  'currentsearch',
+  'dashboard',
+  'officers/c-suite-executive',
+  'executive',
+  'executives/CSuiteLeader',
+  'executives/CLevelSuccessor',
 ]
 
-const acquireTalentSlugs = ['currentsearch', 'dashboard', 'officers/c-suite-executive', 'executive',
-  'executives/CSuiteLeader', 'executives/CLevelSuccessor']
-
-const Companydashboard: React.FC<DashboardLayoutProps> = ({ children }) => {
+const Companydashboard: React.FC<DashboardLayoutProps> = ({
+  otherProps,
+  children,
+}) => {
   const [user, setUser] = useState<any>(null)
   const router = useRouter()
   const authorName = user?.company_name
@@ -43,6 +46,28 @@ const Companydashboard: React.FC<DashboardLayoutProps> = ({ children }) => {
 
   useRemoveBodyBorder()
 
+  const allPages = [
+    {
+      icon: dashboardIcon,
+      name: 'Acquire Talent',
+      slug: 'dashboard',
+      details: '',
+    },
+    {
+      icon: portfolioIcon,
+      name: 'Portfolio',
+      slug: 'portfolio',
+      details: '',
+    },
+    { icon: newsIcon, name: 'News', slug: 'news', details: otherProps },
+    {
+      icon: accounts,
+      name: 'My Account',
+      slug: 'account',
+      details: '',
+    },
+  ]
+
   const navbarCustomProps: NavbarCustomProps = {
     authorName,
     authorDesignation,
@@ -54,16 +79,18 @@ const Companydashboard: React.FC<DashboardLayoutProps> = ({ children }) => {
   const currentPath = router.asPath.replace('/companieslite/', '')
 
   // Check if the current path matches any of the acquireTalentSlugs
-  const shouldShowAcquireTalent = acquireTalentSlugs.some(slug => currentPath.includes(slug))
+  const shouldShowAcquireTalent = acquireTalentSlugs.some((slug) =>
+    currentPath.includes(slug),
+  )
 
-  const dashboardPages = allPages.map(page => {
+  const dashboardPages = allPages.map((page) => {
     if (page.name === 'Acquire Talent' && shouldShowAcquireTalent) {
       return { ...page, slug: currentPath }
     }
     return page
   })
 
-  console.log(currentPath, "currentPath", dashboardPages)
+  console.log(currentPath, 'currentPath', dashboardPages)
 
   return (
     <div className={styles.act_dashboardwraper}>

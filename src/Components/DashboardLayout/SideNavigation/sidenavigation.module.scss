@@ -152,3 +152,15 @@
   pointer-events: none;
   opacity: 0.5;
 }
+.act-notification {
+  margin-top: -3rem;
+  margin-left: -0.7rem;
+  @include respond(mobile) {
+    margin-top: -2rem;
+    margin-left: 3.2rem;
+  }
+}
+
+.badge-act-notification {
+  background-color: red;
+}

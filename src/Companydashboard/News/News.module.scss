@@ -48,9 +48,8 @@
     color: var(--gray-400);
   }
   @include respond(tablet) {
-    display: block;;
+    display: block;
   }
-
 }
 
 .act-media {
@@ -84,9 +83,15 @@
   gap: 30px;
 }
 
-.news{
-  color: #04102B;
+.news {
+  color: #04102b;
   font-size: 20px;
   font-weight: 600;
   line-height: 28px;
+}
+.newsOnclick {
+  cursor: pointer;
+}
+.readColor {
+  background: none;
 }

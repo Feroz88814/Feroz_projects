@@ -3,26 +3,28 @@ import { Row, Col, Container } from 'react-bootstrap'
 import styles from './News.module.scss'
 import ActualizedBlogs from './actualizedBlogs'
 import { news } from '../../../pages/api/cms-api'
-import { showToast, useWindowSize } from '../../../Components/Common/Methods'
-import { getExecNews } from '../../../pages/api/dashboard'
+import { useWindowSize } from '../../../Components/Common/Methods'
+//import { getExecNews } from '../../../pages/api/dashboard'
 import RecentNews from '../../../Companydashboard/News/recentNews'
 import IntroPanel from '../../../Companydashboard/News/introPanel'
 import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
 
-const News = () => {
-  const [cardData, setCardData] = useState<any[]>([])
+const News = ({ cardData, setLoader }: any) => {
   const [blogsData, setBlogsData] = useState<any>()
   const [loading, setLoading] = useState(false)
 
   React.useEffect(() => {
     setLoading(true)
-    getExecNews()
-      .then((res) => setCardData(res.data.data))
-      .catch((err) => showToast(err.message))
-      .finally(() => setLoading(false))
+    // getExecNews()
+    //   .then((res) => {
+    //     setCardData(res.data.data)
+    //   })
+    //   .catch((err) => showToast(err.message))
+    //   .finally(() => setLoading(false))
     const fetchNews = async () => {
       const newsData = await news()
       setBlogsData(newsData)
+      setLoading(false)
     }
     fetchNews()
   }, [])
@@ -36,7 +38,9 @@ const News = () => {
           <Col md={7} xl={8}>
             <div className={styles['act-blockgrid']}>
               <IntroPanel />
-              <RecentNews cardData={cardData} />
+              {cardData && (
+                <RecentNews cardData={cardData} setLoader={setLoader} />
+              )}
             </div>
           </Col>
           <Col md={5} xl={4}>
