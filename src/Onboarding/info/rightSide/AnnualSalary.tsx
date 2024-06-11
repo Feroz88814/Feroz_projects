@@ -162,8 +162,8 @@ const AnnualSalary = ({
 
       getExecutiveBonusComparisonData(reqBody)
         .then((res: any) => {
-          if (res === null) {
-            setSliderData(0)
+          if (res === null || res === 0) {
+            setSliderData({ Yours: 0 })
             return
           }
           setSliderData(res?.data as number)
@@ -249,7 +249,7 @@ const AnnualSalary = ({
       </div>
       <div className={`${industryName ? 'act-panelcard-highlight' : ''}`}>
         <SpeedoMeter
-          dataSet={silderData?.Yours}
+          dataSet={silderData?.Yours || 0}
           title={
             chartHeading ? chartHeading : `Your tenure compared to your peers`
           }
