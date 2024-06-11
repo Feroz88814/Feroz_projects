@@ -11,8 +11,16 @@ import { getUserdetails } from '../pages/api/onboarding'
 import Image from 'next/image'
 import Brandlogo from '../../public/images/svg/mobile-logo.svg'
 // import NavbarLogo from '../../public/images/svg/mobile-logo.svg'
+import EyeCLose from '../../public/images/eyeclose.svg';
+import EyeOpen from '../../public/images/eyeopen.svg';
 
 const LoginForm = (props: any) => {
+  const [showPassword, setShowPassword] = React.useState(false);
+
+
+  const togglePasswordVisibility = () => {
+    setShowPassword(!showPassword);
+  };
   const { title, type } = props
   const validationSchema = Yup.object({
     email: Yup.string()
@@ -107,14 +115,14 @@ const LoginForm = (props: any) => {
                 placeholder=" "
               />
               <label htmlFor="email" className="form-label fs-20">
-                Email Address<sup style={{color:"#2E2E32", fontWeight:"500", fontSize:"20px", top:"-3px"}}>*</sup>
+                Email Address<sup style={{ color: "#2E2E32", fontWeight: "500", fontSize: "20px", top: "-3px" }}>*</sup>
               </label>
               <ErrorMessage className="error" name="email" component="div" />
             </div>
 
             <div className="form-floating form-group act-bgtransparent my-3">
               <Field
-                type="password"
+                type={showPassword ? 'text' : 'password'}
                 className="form-control fs-20"
                 name="password"
                 id="password"
@@ -122,8 +130,16 @@ const LoginForm = (props: any) => {
                 placeholder=" "
               />
               <label htmlFor="password" className="form-label fs-20">
-                Password<sup style={{color:"#2E2E32", fontWeight:"500", fontSize:"20px",top:"-5px"}}>*</sup>
+                Password<sup style={{ color: "#2E2E32", fontWeight: "500", fontSize: "20px", top: "-5px" }}>*</sup>
               </label>
+              <span
+                className="position-absolute"
+                style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }}
+                onClick={togglePasswordVisibility}
+              >
+                {/* <FontAwesomeIcon icon={showPassword ? faEyeSlash : faEye} /> */}
+                {showPassword ? <Image src={EyeCLose} alt="" style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }} /> : <Image src={EyeOpen} alt="" style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }} />}
+              </span>
               <ErrorMessage className="error" name="password" component="div" />
             </div>
           </div>

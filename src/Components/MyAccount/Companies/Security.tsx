@@ -8,8 +8,21 @@ import { changeCompanyPassword } from '../../../pages/api/companyMyAccount'
 import { useRouter } from 'next/router'
 import { showToast } from '../../Common/Methods'
 //import { deleteMyaccount } from '../../../pages/api/companiesLite'
+import EyeCLose from '../../../../public/images/eyeclose.svg';
+import EyeOpen from '../../../../public/images/eyeopen.svg';
+import Image from 'next/image'
 
 const SecurityInfo = ({ data, predata }: any) => {
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+  const togglePasswordVisibility = () => {
+    setShowPassword(!showPassword);
+  };
+
+  const toggleConfirmPasswordVisibility = () => {
+    setShowConfirmPassword(!showConfirmPassword);
+  };
   const router = useRouter()
   const changePassword = {
     oldPass: '',
@@ -122,6 +135,14 @@ const SecurityInfo = ({ data, predata }: any) => {
                   <label htmlFor="floatingInput" className="form-label fs-20">
                     Type your current password
                   </label>
+                  <span
+                    className="position-absolute"
+                    style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }}
+                    onClick={togglePasswordVisibility}
+                  >
+                    {/* <FontAwesomeIcon icon={showPassword ? faEyeSlash : faEye} /> */}
+                    {showPassword ? <Image src={EyeCLose} alt="" style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }} /> : <Image src={EyeOpen} alt="" style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }} />}
+                  </span>
                   <ErrorMessage
                     className="error"
                     name="oldPass"
@@ -158,6 +179,14 @@ const SecurityInfo = ({ data, predata }: any) => {
                   <label htmlFor="floatingInput" className="form-label fs-20">
                     Re-type your password
                   </label>
+                  <span
+                    className="position-absolute"
+                    style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }}
+                    onClick={toggleConfirmPasswordVisibility}
+                  >
+                    {/* <FontAwesomeIcon icon={showPassword ? faEyeSlash : faEye} /> */}
+                    {showConfirmPassword ? <Image src={EyeCLose} alt="" style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }} /> : <Image src={EyeOpen} alt="" style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }} />}
+                  </span>
                   <ErrorMessage
                     className="error"
                     name="retypePass"

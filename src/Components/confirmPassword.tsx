@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Formik, Form, Field, ErrorMessage } from 'formik'
 import * as Yup from 'yup'
 import styles from '../styles/pages/Login.module.scss'
@@ -7,8 +7,21 @@ import axios from 'axios'
 import { base_url_app } from '../pages/api/base'
 import { useRouter } from 'next/router'
 import { showToast } from './Common/Methods'
+import EyeClose from '../../public/images/eyeclose.svg';
+import EyeOpen from '../../public/images/eyeopen.svg';
+import Image from 'next/image'
 
 const ConfirmPassword = ({ token, type }: any) => {
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+  const togglePasswordVisibility = () => {
+    setShowPassword(!showPassword);
+  };
+
+  const toggleConfirmPasswordVisibility = () => {
+    setShowConfirmPassword(!showConfirmPassword);
+  };
   const validationSchema = Yup.object({
     // password: Yup.string().required('Password is required'),
     password: Yup.string()
@@ -86,7 +99,7 @@ const ConfirmPassword = ({ token, type }: any) => {
               <StepComponent heading="Enter New Password" />
               <div className="form-floating form-group act-bgtransparent my-3">
                 <Field
-                  type="password"
+                  type={showPassword ? 'text' : 'password'}
                   className="form-control fs-20"
                   name="password"
                   id="password"
@@ -96,6 +109,14 @@ const ConfirmPassword = ({ token, type }: any) => {
                 <label htmlFor="password" className="form-label fs-20">
                   New Password<sup>*</sup>
                 </label>
+                <span
+                  className="position-absolute"
+                  style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }}
+                  onClick={togglePasswordVisibility}
+                >
+                  {/* <FontAwesomeIcon icon={showPassword ? faEyeSlash : faEye} /> */}
+                  {showPassword ? <Image src={EyeClose} alt="" style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }} /> : <Image src={EyeOpen} alt="" style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }} />}
+                </span>
                 <ErrorMessage
                   className="error"
                   name="password"
@@ -105,7 +126,7 @@ const ConfirmPassword = ({ token, type }: any) => {
 
               <div className="form-floating form-group act-bgtransparent my-3">
                 <Field
-                  type="password"
+                  type={showConfirmPassword ? 'text' : 'password'}
                   className="form-control fs-20"
                   name="confirmpassword"
                   id="confirmpassword"
@@ -115,6 +136,14 @@ const ConfirmPassword = ({ token, type }: any) => {
                 <label htmlFor="confirmpassword" className="form-label fs-20">
                   Confirm Password<sup>*</sup>
                 </label>
+                <span
+                  className="position-absolute"
+                  style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }}
+                  onClick={toggleConfirmPasswordVisibility}
+                >
+                  {/* <FontAwesomeIcon icon={showPassword ? faEyeSlash : faEye} /> */}
+                  {showConfirmPassword ? <Image src={EyeClose} alt="" style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }} /> : <Image src={EyeOpen} alt="" style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }} />}
+                </span>
                 <ErrorMessage
                   className="error"
                   name="confirmpassword"

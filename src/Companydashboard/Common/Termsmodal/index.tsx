@@ -68,7 +68,7 @@ const TermsModal: React.FC<TermsModalProps> = ({
           <div>
             {selectedRadioOption === 'My reason is different. Here it is' && (
               <Form.Group controlId="exampleForm.ControlTextarea1">
-                <Form.Control as="textarea" style={{ borderRadius: '10px' }} />
+                <Form.Control as="textarea" style={{ borderRadius: '10px',resize: 'none' }}   maxLength={2000}  />
               </Form.Group>
             )}
           </div>
