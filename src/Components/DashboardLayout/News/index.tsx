@@ -39,7 +39,11 @@ const News = ({ cardData, setLoader }: any) => {
             <div className={styles['act-blockgrid']}>
               <IntroPanel />
               {cardData && (
-                <RecentNews cardData={cardData} setLoader={setLoader} />
+                <RecentNews
+                  cardData={cardData}
+                  setLoader={setLoader}
+                  type={'executive'}
+                />
               )}
             </div>
           </Col>

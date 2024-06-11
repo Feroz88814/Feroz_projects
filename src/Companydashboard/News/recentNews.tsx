@@ -5,12 +5,21 @@ import styles from './News.module.scss'
 import tickIcon from '../../../public/images/svg/dashboard/news/tick.svg'
 import decline from '../../../public/images/svg/dashboard/news/decline.svg'
 import { markasReadUnread } from '../../pages/api/companiesLite'
+import { markasReadUnreadexe } from '../../pages/api/dashboard'
 
-const RecentNews = ({ cardData, setLoader }: any) => {
+const RecentNews = ({ cardData, setLoader, type }: any) => {
   const handleMarkread = (id: any) => {
-    markasReadUnread({ notification_id: id, read_status: true }).then(() => {
-      setLoader(true)
-    })
+    if (type) {
+      markasReadUnreadexe({ notification_id: id, read_status: true }).then(
+        () => {
+          setLoader(true)
+        },
+      )
+    } else {
+      markasReadUnread({ notification_id: id, read_status: true }).then(() => {
+        setLoader(true)
+      })
+    }
   }
   return (
     <div
@@ -23,7 +32,7 @@ const RecentNews = ({ cardData, setLoader }: any) => {
             className={`${styles['act-panel-card']} ${
               !card?.read_status ? styles['newsOnclick'] : 'readColor'
             }`}
-            onClick={() => handleMarkread(card._id)}
+            onClick={() => (!card?.read_status ? handleMarkread(card._id) : '')}
           >
             <div className={styles['act-media']}>
               <div className={`${styles['act-icon-sqr']} act-flexVr`}>
@@ -43,7 +52,7 @@ const RecentNews = ({ cardData, setLoader }: any) => {
             </div>
             <Link
               className="act-link act-link--pri text-center text-decoration-underline ms-5 ps-4 ms-lg-0 ps-lg-0"
-              href={`/${card.link_name}`}
+              href={`/${card.link}`}
             >
               View More
             </Link>

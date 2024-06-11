@@ -297,7 +297,7 @@ export const offerAccept = async (params: any) => {
   }
 }
 
-export const markasReadUnread = async (params: any) => {
+export const markasReadUnreadexe = async (params: any) => {
   try {
     const response = await api.post(
       base_url_app + '/my-search/executive-read-status',
