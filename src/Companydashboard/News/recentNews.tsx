@@ -55,7 +55,7 @@ const RecentNews = ({ cardData, setLoader, type }: any) => {
               className="act-link act-link--pri text-center text-decoration-underline ms-5 ps-4 ms-lg-0 ps-lg-0"
               href={`/${type ? card?.link : card?.link}`}
             >
-              View More {card?.search_id}
+              View More
             </Link>
           </div>
           <hr className={`m-0 ${styles['act-panel-hr']}`} />
