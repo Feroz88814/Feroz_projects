@@ -251,15 +251,32 @@
 .field-label-main {
   display: flex !important;
   justify-content: space-between;
-  margin-top: 12px;
+  margin-top: 16px;
 
   @include respond(mobile) {
     display: block !important;
+
+  }
+}
+
+.field-label-card {
+  margin-top: 0px !important;
+
+  @include respond(mobile) {
+    margin-top: 16px !important;
+
   }
 }
 
 .field-label-suit {
   width: 100%; // Set the width to 50% minus half of the gap
+  margin-top: 0px !important;
+
+  @include respond(mobile) {
+    margin-top: 16px !important;
+
+  }
+
 }
 
 .field-label-expire {
@@ -270,7 +287,7 @@
   @include respond(mobile) {
     width: 100% !important;
     margin-top: 12px !important;
-    margin-left: 0 !important;
+    margin-left: 2px !important;
   }
 }
 
