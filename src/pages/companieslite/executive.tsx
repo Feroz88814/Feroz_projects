@@ -105,9 +105,9 @@ const Executive = () => {
         <DashboardLayout>
           <div
             className={styles['act-dashboard-head']}
-            onClick={handlePrevStep}
+
           >
-            <div className={styles.act_backBtn}>
+            <div className={styles.act_backBtn} onClick={handlePrevStep}>
               <BackIcon />
             </div>
             <div className={styles['act-dashboard-content']}>
@@ -135,11 +135,10 @@ const Executive = () => {
                 <div className={`${styles.act_radiogroup} py-2`}>
                   {onboardingOptions.map((option) => (
                     <label
-                      className={`${styles.act_selectionlabel} act-radiolabel ${
-                        selectedOption === option.value
-                          ? 'act-selectionlabel-checked'
-                          : ''
-                      }`}
+                      className={`${styles.act_selectionlabel} act-radiolabel ${selectedOption === option.value
+                        ? 'act-selectionlabel-checked'
+                        : ''
+                        }`}
                       key={option.value}
                     >
                       <input

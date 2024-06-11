@@ -66,7 +66,7 @@ const CompleteSearch = () => {
             </Link>
             <Link
               className="act-btn act-border-pri-info"
-              href="/companieslite/roleslist"
+              href="/companieslite/executive?modal=true"
             >
               <span>Start New Search</span>
             </Link>
