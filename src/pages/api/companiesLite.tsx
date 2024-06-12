@@ -281,3 +281,14 @@ export const markasReadUnread = async (params: any) => {
     return err.response
   }
 }
+
+export const getsShortListedByID = async (searchId: string) => {
+  try {
+    const response = await api.get(
+      base_url_app + '/shortlisted-candidatelist/all-data/' + searchId,
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
