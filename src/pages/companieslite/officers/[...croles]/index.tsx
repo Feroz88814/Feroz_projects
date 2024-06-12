@@ -3,33 +3,41 @@ import { useRouter } from 'next/router'
 import CFO from '../../../../Companydashboard/dashboard/Csuit/CFO'
 import { useRemoveBodyBorder } from '../../../../Components/Common/Methods'
 import { Gatekeeper } from '../../../../Components/Common/GateKeeper'
+import { useParams } from 'next/navigation'
+import { getsShortListedByID } from '../../../api/companiesLite'
+import ModalOverlay from '../../../../Onboarding/Common/screenOverlay'
 
 const RolesPage = () => {
   const router = useRouter()
-  const { userData } = router.query
+  const { userData }: any = router.query
   const [userDataObj, setUserDataObj] = useState(null)
+  const [loading, setLoading] = useState<boolean>(true)
+  const { croles } = router.query
 
+  const params = useParams()
+  const searchId = params?.croles?.[1] || croles?.[1] || userData?._id
   useEffect(() => {
-    if (userData) {
-      try {
-        const userDataString = Array.isArray(userData)
-          ? userData.join(',')
-          : userData.toString()
-        const parsedUserData = JSON.parse(userDataString)
-        setUserDataObj(parsedUserData)
-      } catch (error) {
-        console.error('Error parsing userData:', error)
+    try {
+      if (searchId) {
+        setLoading(true)
+        getsShortListedByID(searchId).then((res: any) => {
+          setUserDataObj(res?.data?.data?.[0]?.searchData)
+          setLoading(false)
+        })
       }
-    } else router.push('/companieslite/currentsearch')
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [userData])
+    } catch (error) {
+      console.error('Error parsing userData:', error)
+      setLoading(false)
+    }
+  }, [searchId])
 
   useRemoveBodyBorder()
 
   return (
-    <Gatekeeper>
-      <CFO userData={userDataObj} />
-    </Gatekeeper>
+    <div>
+      <Gatekeeper>{userDataObj && <CFO userData={userDataObj} />}</Gatekeeper>
+      {loading && <ModalOverlay />}
+    </div>
   )
 }
 

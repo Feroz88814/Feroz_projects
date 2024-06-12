@@ -97,10 +97,10 @@ const Dashboard = () => {
             </Dropdown.Toggle>
 
             <Dropdown.Menu>
-              <Dropdown.Item href="#/action-1" onClick={download}>
-                Download
+              <Dropdown.Item onClick={download}>Download</Dropdown.Item>
+              <Dropdown.Item onClick={updateMyprofile}>
+                Update My Profile
               </Dropdown.Item>
-              <Dropdown.Item href="#/action-2">Update My Profile</Dropdown.Item>
             </Dropdown.Menu>
           </Dropdown>
         )}

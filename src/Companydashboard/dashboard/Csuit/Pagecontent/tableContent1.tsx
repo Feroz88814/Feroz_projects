@@ -13,21 +13,18 @@ const AnswerTypeMapping: Record<string, string> = {
   'my-experience Chief Data Officer (CDO)': 'Years as CDO',
   'my-experience Chief Financial Officer (CFO)': 'Years as CFO',
   'my-total-years-of-work-experience-are': 'Total Work Experience',
-  // 'my-total-years-of-work-experience-are': 'Total Work Experience',
   'my-companies-annual-revenue': 'Company’s Annual Revenue',
   'my-companys-annual-revenue-is': 'Company’s Annual Revenue',
   'number-of-employees-in-my-comapany': 'Employee Size',
   'number-of-employees-in-my-company': 'Employee Size',
   'number-of-employees-in-my-comapany-2': 'Employee Size',
-  // 'my-role-is': 'My Role',
 }
 
 const TableContent1 = ({ userData, setReload }: any) => {
   const [user, setUser] = React.useState<any>(null)
-  const [connect, setConnect] = React.useState<boolean>(false)
-  const [requestSentMap, setRequestSentMap] = React.useState<
-    Record<string, string>
-  >({})
+  const [requestSentMap, setRequestSentMap] = React.useState<Record<string, string>>({})
+  const [loadingMap, setLoadingMap] = React.useState<Record<string, boolean>>({})
+
   React.useEffect(() => {
     if (typeof window !== 'undefined') {
       const userDetails: any = localStorage.getItem('userDetails')
@@ -40,7 +37,9 @@ const TableContent1 = ({ userData, setReload }: any) => {
   }, [])
 
   const handleClick = async (userId: string, searchId: string) => {
-    setConnect(true)
+    if (loadingMap[userId]) return // Prevent multiple clicks
+    setLoadingMap((prevState) => ({ ...prevState, [userId]: true }))
+
     try {
       const params = {
         company_id: user?.company_id,
@@ -50,7 +49,6 @@ const TableContent1 = ({ userData, setReload }: any) => {
       await connectRequest(params)
       
       setReload(true)
-      setConnect(false)
       const updatedStatus =
         requestSentMap[userId] === 'Request Sent'
           ? 'Request Declined'
@@ -61,39 +59,11 @@ const TableContent1 = ({ userData, setReload }: any) => {
       }))
     } catch (error) {
       console.error('Error connecting:', error)
+    } finally {
+      setLoadingMap((prevState) => ({ ...prevState, [userId]: false }))
     }
   }
-  // const renderButton = (
-  //     shortlistedStatus: string,
-  //     userId: string,
-  //     searchId: string,
-  // ) => {
-  //     if (shortlistedStatus === 'Request Sent') {
-  //         return (
-  //             <button
-  //                 type="button"
-  //                 className="act-btn act-btn-primary fs-12 m-3 w-100"
-  //                 onClick={() => handleClick(userId, searchId)}
-  //             >
-  //                 Request Sent
-  //             </button>
-  //         )
-  //     } else if (shortlistedStatus === 'Request Declined') {
-  //         return <p className="fs-18 fw-semibold txt-red">Request Declined</p>
-  //     } else if (shortlistedStatus === 'Accepted') {
-  //         return <p className="fs-18 fw-semibold txt-green">Accepted</p>
-  //     } else {
-  //         return (
-  //             <button
-  //                 type="button"
-  //                 className="act-btn act-btn-primary fs-12 m-3 w-100"
-  //                 onClick={() => handleClick(userId, searchId)}
-  //             >
-  //                 Connect
-  //             </button>
-  //         )
-  //     }
-  // }
+
   const renderAnswer = (column: any) => {
     switch (column.key_attribute) {
       case 'my-total-years-of-work-experience-are':
@@ -158,9 +128,6 @@ const TableContent1 = ({ userData, setReload }: any) => {
                         type="button"
                         disabled
                         className={`${styles.request_button_color} act-btn act-btn-primary fs-12 w-100`}
-                        // onClick={() =>
-                        //   handleClick(ele.user_id, item.searchdata._id)
-                        // }
                       >
                         Request Sent
                       </button>
@@ -176,10 +143,11 @@ const TableContent1 = ({ userData, setReload }: any) => {
                       <p className="fs-18 fw-semibold txt-red pt-2 m-3 w-100">
                         Withdrawn
                       </p>
-                    ) : connect ? (
+                    ) : loadingMap[ele.user_id] ? (
                       <button
                         type="button"
                         className="act-btn act-btn-primary w-fit fs-12"
+                        disabled
                       >
                         Loading...
                       </button>
@@ -227,9 +195,6 @@ const TableContent1 = ({ userData, setReload }: any) => {
                     <button
                       type="button"
                       className={`${styles.request_button_color} act-btn act-btn-primary fs-12  w-100`}
-                      // onClick={() =>
-                      //   handleClick(ele.user_id, item.searchdata._id)
-                      // }
                       disabled
                     >
                       Request Sent
@@ -246,6 +211,14 @@ const TableContent1 = ({ userData, setReload }: any) => {
                     <p className="fs-18 fw-semibold txt-red pt-3 m-3 w-100">
                       Withdrawn
                     </p>
+                  ) : loadingMap[ele.user_id] ? (
+                    <button
+                      type="button"
+                      className="act-btn act-btn-primary fs-12 m-3 w-fit"
+                      disabled
+                    >
+                      Loading...
+                    </button>
                   ) : (
                     <button
                       type="button"
