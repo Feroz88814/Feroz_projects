@@ -21,14 +21,23 @@ const Commonpage = (props: any) => {
           company_name: alldata?.company_name || '',
           website_url: alldata?.website_url || '',
         }}
-        validationSchema={() => {
-          return Yup.object().shape({
-            company_name: Yup.string().required('Company Name is required'),
-            website_url: Yup.string()
-              .url('Invalid URL format')
-              .required('Company Website is required'),
-          })
-        }}
+        // validationSchema={() => {
+        //   return Yup.object().shape({
+        //     company_name: Yup.string().required('Company Name is required'),
+        //     website_url: Yup.string()
+        //       .url('Invalid URL format')
+        //       .required('Company Website is required'),
+        //   })
+        // }}
+        validationSchema={Yup.object().shape({
+          company_name: Yup.string().required('Company Name is required'),
+          website_url: Yup.string()
+            .matches(
+              /^(https?:\/\/)?(www\.)?([a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)+.*)$/,
+              'Invalid URL format',
+            )
+            .required('Company Website is required'),
+        })}
         onSubmit={(values, { setSubmitting }) => {
           // Add your form submission logic here
           handleSelectedvalues(values)

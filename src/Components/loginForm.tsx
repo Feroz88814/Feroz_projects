@@ -13,6 +13,7 @@ import Brandlogo from '../../public/images/svg/mobile-logo.svg'
 // import NavbarLogo from '../../public/images/svg/mobile-logo.svg'
 import EyeCLose from '../../public/images/eyeclose.svg';
 import EyeOpen from '../../public/images/eyeopen.svg';
+import Link from 'next/link'
 
 const LoginForm = (props: any) => {
   const [showPassword, setShowPassword] = React.useState(false);
@@ -97,7 +98,9 @@ const LoginForm = (props: any) => {
         <div className={styles.act_formconatiner}>
           <div>
             <div className={styles.act_mobileLogo}>
-              <Image src={Brandlogo} alt="brand logo" />
+             <Link href='/'>
+             <Image src={Brandlogo} alt="brand logo" />
+             </Link>
             </div>
             <h1 className="fs-26 fw-semibold act-textgradient--slide d-inline-block mb-3 mb-md-4 pb-md-3">
               Welcome back!
