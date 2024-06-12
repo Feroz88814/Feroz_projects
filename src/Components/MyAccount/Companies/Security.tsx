@@ -8,23 +8,21 @@ import { changeCompanyPassword } from '../../../pages/api/companyMyAccount'
 import { useRouter } from 'next/router'
 import { showToast } from '../../Common/Methods'
 //import { deleteMyaccount } from '../../../pages/api/companiesLite'
-import EyeCLose from '../../../../public/images/eyeclose.svg';
-import EyeOpen from '../../../../public/images/eyeopen.svg';
+import EyeClose from '../../../../public/images/eyeclose.svg'
+import EyeOpen from '../../../../public/images/eyeopen.svg'
 import Image from 'next/image'
 
-const SecurityInfo = ({ data, predata }: any) => {
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+const SecurityInfo = ({ data, predata }:any) => {
+  const [showPassword, setShowPassword] = useState(false)
+  const [showNewPassword, setShowNewPassword] = useState(false)
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false)
 
-  const togglePasswordVisibility = () => {
-    setShowPassword(!showPassword);
-  };
+  const togglePasswordVisibility = () => setShowPassword(!showPassword)
+  const toggleNewPasswordVisibility = () => setShowNewPassword(!showNewPassword)
+  const toggleConfirmPasswordVisibility = () => setShowConfirmPassword(!showConfirmPassword)
 
-  const toggleConfirmPasswordVisibility = () => {
-    setShowConfirmPassword(!showConfirmPassword);
-  };
   const router = useRouter()
-  const changePassword = {
+  const initialPasswordValues = {
     oldPass: '',
     newPass: '',
     retypePass: '',
@@ -39,7 +37,7 @@ const SecurityInfo = ({ data, predata }: any) => {
     ],
   }
   const options = [
-    { value: 'Chief Exectutive Officer', label: 'Chief Exectutive Officer' },
+    { value: 'Chief Executive Officer', label: 'Chief Executive Officer' },
     { value: 'C-Suite Executive', label: 'C-Suite Executive' },
     { value: 'C-Level Successor', label: 'C-Level Successor' },
   ]
@@ -47,17 +45,13 @@ const SecurityInfo = ({ data, predata }: any) => {
     oldPass: Yup.string().required('Enter current password'),
     newPass: Yup.string()
       .required('Enter new password')
-      .test(
-        'passwords-match',
-        'New password must not match old password',
-        function (value) {
-          const oldPassword = this.parent.oldPass
-          return oldPassword && value !== oldPassword
-        },
-      )
+      .test('passwords-match', 'New password must not match old password', function (value) {
+        const oldPassword = this.parent.oldPass
+        return oldPassword && value !== oldPassword
+      })
       .matches(
         /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
-        'Password must contain at least 8 characters, one letter, one number, and one special character',
+        'Password must contain at least 8 characters, one letter, one number, and one special character'
       ),
     retypePass: Yup.string()
       .required('Re-enter your password')
@@ -65,7 +59,7 @@ const SecurityInfo = ({ data, predata }: any) => {
   })
 
   const [roles, setRoles] = useState()
-  const handleChangePassword = (data: any) => {
+  const handleChangePassword = (data:any) => {
     const pwdData = {
       current_password: data.oldPass,
       new_password: data.newPass,
@@ -84,7 +78,7 @@ const SecurityInfo = ({ data, predata }: any) => {
 
   const handleDeleteAccount = () => {
     console.log(predata)
-    // deleteMyaccount(data?.company_id).then((res: any) => {
+    // deleteMyaccount(data?.company_id).then((res) => {
     //   if (res?.data.success) {
     //     showToast('Account deleted successfully', 'success')
     //   } else {
@@ -98,8 +92,8 @@ const SecurityInfo = ({ data, predata }: any) => {
       <Card className="mt-4 p-4 pb-3">
         <h4 className={styles.head}>Security</h4>
         <Card.Body className="px-0">
-          <div className={`${styles.security_tab} row `}>
-            <div className="form-floating form-group col-md-5 ">
+          <div className={`${styles.security_tab} row`}>
+            <div className="form-floating form-group col-md-5">
               <div className="static-text">Email Id</div>
               <p className="fs-18 fw-semibold">{data?.email}</p>
             </div>
@@ -110,6 +104,7 @@ const SecurityInfo = ({ data, predata }: any) => {
           </div>
         </Card.Body>
       </Card>
+
       <Card className="mt-4 p-4 pb-3 security_tab">
         <h4 className={styles.head}>Change password</h4>
         <h6 className="fs-18 subtitle txt-gray-40 fw-reg">
@@ -117,22 +112,22 @@ const SecurityInfo = ({ data, predata }: any) => {
         </h6>
         <Card.Body className="ps-0">
           <Formik
-            initialValues={changePassword}
+            initialValues={initialPasswordValues}
             validationSchema={passwordSchema}
             onSubmit={handleChangePassword}
           >
             <Form className="myaccount_form">
-              <div className={`${styles.security_tab} row `}>
+              <div className={`${styles.security_tab} row`}>
                 <div className="form-floating col-md-4">
                   <Field
-                    type="password"
+                    type={showPassword ? 'text' : 'password'}
                     className="form-control act-border-gray fs-20"
                     name="oldPass"
                     id="oldPass"
-                    autocomplete="off"
+                    autoComplete="off"
                     placeholder=" "
                   />
-                  <label htmlFor="floatingInput" className="form-label fs-20">
+                  <label htmlFor="oldPass" className="form-label fs-20">
                     Type your current password
                   </label>
                   <span
@@ -140,43 +135,49 @@ const SecurityInfo = ({ data, predata }: any) => {
                     style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }}
                     onClick={togglePasswordVisibility}
                   >
-                    {/* <FontAwesomeIcon icon={showPassword ? faEyeSlash : faEye} /> */}
-                    {showPassword ? <Image src={EyeCLose} alt="" style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }} /> : <Image src={EyeOpen} alt="" style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }} />}
+                    <Image
+                      src={showPassword ? EyeOpen : EyeClose}
+                      alt="Toggle visibility"
+                      style={{ cursor: 'pointer' }}
+                    />
                   </span>
-                  <ErrorMessage
-                    className="error"
-                    name="oldPass"
-                    component="div"
-                  />
+                  <ErrorMessage className="error" name="oldPass" component="div" />
                 </div>
                 <div className="form-floating col-md-4">
                   <Field
-                    type="password"
+                    type={showNewPassword ? 'text' : 'password'}
                     className="form-control act-border-gray fs-20"
                     name="newPass"
                     id="newPass"
-                    autocomplete="off"
+                    autoComplete="off"
                     placeholder=" "
                   />
-                  <label htmlFor="floatingInput" className="form-label fs-20">
+                  <label htmlFor="newPass" className="form-label fs-20">
                     Type your new password
                   </label>
-                  <ErrorMessage
-                    className="error"
-                    name="newPass"
-                    component="div"
-                  />
+                  <span
+                    className="position-absolute"
+                    style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }}
+                    onClick={toggleNewPasswordVisibility}
+                  >
+                    <Image
+                      src={showNewPassword ? EyeOpen : EyeClose}
+                      alt="Toggle visibility"
+                      style={{ cursor: 'pointer' }}
+                    />
+                  </span>
+                  <ErrorMessage className="error" name="newPass" component="div" />
                 </div>
                 <div className="form-floating col-md-4">
                   <Field
-                    type="password"
+                    type={showConfirmPassword ? 'text' : 'password'}
                     className="form-control act-border-gray fs-20"
                     name="retypePass"
                     id="retypePass"
-                    autocomplete="off"
+                    autoComplete="off"
                     placeholder=" "
                   />
-                  <label htmlFor="floatingInput" className="form-label fs-20">
+                  <label htmlFor="retypePass" className="form-label fs-20">
                     Re-type your password
                   </label>
                   <span
@@ -184,18 +185,17 @@ const SecurityInfo = ({ data, predata }: any) => {
                     style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }}
                     onClick={toggleConfirmPasswordVisibility}
                   >
-                    {/* <FontAwesomeIcon icon={showPassword ? faEyeSlash : faEye} /> */}
-                    {showConfirmPassword ? <Image src={EyeOpen} alt="" style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }} /> : <Image src={EyeCLose} alt="" style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }} />}
+                    <Image
+                      src={showConfirmPassword ? EyeOpen : EyeClose}
+                      alt="Toggle visibility"
+                      style={{ cursor: 'pointer' }}
+                    />
                   </span>
-                  <ErrorMessage
-                    className="error"
-                    name="retypePass"
-                    component="div"
-                  />
+                  <ErrorMessage className="error" name="retypePass" component="div" />
                 </div>
               </div>
               <div className="d-md-flex mt-4 gy-3">
-                <div className="">
+                <div>
                   <button type="submit" className="act-btn act-btn-primary">
                     Save password
                   </button>
@@ -214,6 +214,7 @@ const SecurityInfo = ({ data, predata }: any) => {
           </Formik>
         </Card.Body>
       </Card>
+
       <Card className="mt-4 p-4 pb-3 security_tab">
         <h4 className={styles.head}>Account Control</h4>
         <Card.Body className="ps-0">
@@ -240,7 +241,7 @@ const SecurityInfo = ({ data, predata }: any) => {
                                 className="form-control act-border-gray fs-20"
                                 name={`teamMember.${index}.name`}
                                 id={`teamMember.${index}.name`}
-                                autocomplete="off"
+                                autoComplete="off"
                                 placeholder=" "
                               />
                               <label
@@ -258,14 +259,12 @@ const SecurityInfo = ({ data, predata }: any) => {
                             <div className="form-floating col-md-4">
                               <Field
                                 name={`teamMember.${index}.designation`}
-                                render={({ field }: any) => (
+                                render={({ field }:any) => (
                                   <CustomDropdown
                                     {...field}
                                     placeholder="Select designation"
                                     values={roles}
-                                    onChange={(selected: any) =>
-                                      setRoles(selected)
-                                    }
+                                    onChange={(selected:any) => setRoles(selected)}
                                     options={options}
                                   />
                                 )}
@@ -282,7 +281,7 @@ const SecurityInfo = ({ data, predata }: any) => {
                                 className="form-control act-border-gray fs-20"
                                 name={`teamMember.${index}.email`}
                                 id={`teamMember.${index}.email`}
-                                autocomplete="off"
+                                autoComplete="off"
                                 placeholder=" "
                               />
                               <label
@@ -326,25 +325,21 @@ const SecurityInfo = ({ data, predata }: any) => {
                     </div>
                   )}
                 </FieldArray>
-                {/* <div>
-                  <button type="submit" className="act-btn act-btn-primary">
-                    Save password
-                  </button>
-                </div> */}
               </Form>
             )}
           </Formik>
         </Card.Body>
       </Card>
+
       <Card className="mt-4 p-4 pb-3 security_tab">
         <h4 className={styles.head}>Remove this account from Actualized</h4>
-        <h6 className="fs-18 subtitle  txt-gray-40 fw-reg">
+        <h6 className="fs-18 subtitle txt-gray-40 fw-reg">
           If removed, {data?.first_name} will lose access to connected experience.
         </h6>
         <div className="my-3">
           <button
             onClick={handleDeleteAccount}
-            type="submit"
+            type="button"
             className="act-btn act-border act-border-pri"
           >
             Delete Account
@@ -354,4 +349,5 @@ const SecurityInfo = ({ data, predata }: any) => {
     </div>
   )
 }
+
 export default SecurityInfo
