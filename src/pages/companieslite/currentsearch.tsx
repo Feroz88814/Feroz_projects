@@ -17,6 +17,10 @@ const RolesList = () => {
   const [loading, setLoading] = React.useState(false)
 
   const router = useRouter()
+  const currentPath: any = router.asPath.replace(
+    '/companieslite/currentsearch#',
+    '',
+  )
   const onViewListClick = (selectedItem: string, userData: any) => {
     router.push(
       {
@@ -44,8 +48,20 @@ const RolesList = () => {
         setDashdata(res.data)
       })
       .catch((err) => showToast(err.message))
-  }, [])
+  }, [currentPath])
 
+  React.useEffect(() => {
+    scrollToDiv(currentPath)
+  }, [currentPath, dashData])
+  const scrollToDiv = (id: any) => {
+    const element = document.getElementById(id)
+    if (element) {
+      window.scrollTo({
+        top: element.offsetTop - 300,
+        behavior: 'smooth',
+      })
+    }
+  }
   return (
     <Gatekeeper>
       <DashboardLayout>
@@ -55,7 +71,9 @@ const RolesList = () => {
               <div className={styles['act-dashboard-content']}>
                 <HeadingComponent title="Current Searches" />
               </div>
-              <div className={`${styles.btn_grp} btn-drop-down d-flex align-items-stretch gap-3 px-3`}>
+              <div
+                className={`${styles.btn_grp} btn-drop-down d-flex align-items-stretch gap-3 px-3`}
+              >
                 <Link
                   className={`${styles['act-btn-history']} 
                   act-btn act-border d-flex align-items-center gap-2 act-border-pri-info`}
@@ -85,7 +103,8 @@ const RolesList = () => {
                   <>
                     {item.candidate_role && (
                       <div
-                        key={item.id}
+                        key={item._id}
+                        id={item._id}
                         className={`${styles['view-search-item']} fs-20 fw-semibold d-flex justify-content-between mb-2`}
                       >
                         {item.candidate_role}
@@ -109,9 +128,13 @@ const RolesList = () => {
                             </div>
                           </div>
                         ) : item.complete_search_status ? (
-                          <div className={`${styles['view-data']}`}>Search Completed</div>
+                          <div className={`${styles['view-data']}`}>
+                            Search Completed
+                          </div>
                         ) : (
-                          <div className={`${styles['view-data']} `}>Search Closed</div>
+                          <div className={`${styles['view-data']} `}>
+                            Search Closed
+                          </div>
                         )}
                       </div>
                     )}

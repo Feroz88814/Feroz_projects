@@ -9,6 +9,7 @@ import portfolioIcon from '../../public/images/svg/dashboard/portfolio.svg'
 import accounts from '../../public/images/svg/dashboard/accounts.svg'
 import { NavbarCustomProps } from '../Components/DashboardLayout/DashboardLayout'
 import { useRouter } from 'next/router'
+import { getNews } from '../pages/api/companiesLite'
 
 interface DashboardLayoutProps {
   otherProps?: any
@@ -29,6 +30,7 @@ const Companydashboard: React.FC<DashboardLayoutProps> = ({
   children,
 }) => {
   const [user, setUser] = useState<any>(null)
+  const [newMsg, setnewMsg] = useState<any>()
   const router = useRouter()
   const authorName = user?.company_name
   const authorDesignation = user?.designation
@@ -46,6 +48,17 @@ const Companydashboard: React.FC<DashboardLayoutProps> = ({
 
   useRemoveBodyBorder()
 
+  useEffect(() => {
+    getNews()
+      .then((res) => {
+        const notify = res.data.data?.filter(
+          (va: any) => va.read_status === false,
+        )
+        setnewMsg(notify?.length)
+      })
+      .catch((err) => console.log(err.message))
+  }, [otherProps])
+
   const allPages = [
     {
       icon: dashboardIcon,
@@ -59,7 +72,12 @@ const Companydashboard: React.FC<DashboardLayoutProps> = ({
       slug: 'portfolio',
       details: '',
     },
-    { icon: newsIcon, name: 'News', slug: 'news', details: otherProps },
+    {
+      icon: newsIcon,
+      name: 'News',
+      slug: 'news',
+      details: otherProps || newMsg,
+    },
     {
       icon: accounts,
       name: 'My Account',
@@ -90,7 +108,7 @@ const Companydashboard: React.FC<DashboardLayoutProps> = ({
     return page
   })
 
-  console.log(currentPath, 'currentPath', dashboardPages)
+  console.log(newMsg, 'currentPath')
 
   return (
     <div className={styles.act_dashboardwraper}>
