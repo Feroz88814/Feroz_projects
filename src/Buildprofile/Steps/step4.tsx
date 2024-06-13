@@ -3,6 +3,7 @@ import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import RangeSlider from '../../Components/Common/rangeInput'
 import styles2 from '../../Onboarding/Common/StepComponent/StepsComponent.module.scss'
 import { useRemoveBodyBorder } from '../../Components/Common/Methods'
+import { OverlayTrigger, Tooltip } from 'react-bootstrap'
 const Step4 = ({ data, handleSelectedvalues, alldata }: any) => {
   useRemoveBodyBorder()
 
@@ -42,25 +43,39 @@ const Step4 = ({ data, handleSelectedvalues, alldata }: any) => {
           </h1>
           <div className={`${styles.act_radiogroup} align-items-md-start mb-4`}>
             {rcsliderOptions.map((option: any) => (
-              <label
-                key={option.label}
-                className={`${styles.act_selectionlabel} act-radiolabel ${
-                  selectedOption === option.label
-                    ? 'act-selectionlabel-checked'
-                    : ''
-                }`}
-              >
-                <input
-                  type="radio"
-                  name="onboardingOption"
-                  value={option.label}
-                  checked={selectedOption === option.label}
-                  onChange={() => {
-                    handleOptionClick(option)
-                  }}
-                />
-                {option.label}
-              </label>
+              <>
+                <OverlayTrigger
+                  overlay={(props) => (
+                    <Tooltip {...props} className="onboardingTooltip">
+                      Pick a band, then move the slider
+                    </Tooltip>
+                  )}
+                  delay={{ show: 250, hide: 0 }}
+                  show={selectedOption === option.label ? true : false}
+                  defaultShow={selectedOption === option.label ? true : false}
+                  placement="right"
+                >
+                  <label
+                    key={option.label}
+                    className={`${styles.act_selectionlabel} act-radiolabel ${
+                      selectedOption === option.label
+                        ? 'act-selectionlabel-checked'
+                        : ''
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="onboardingOption"
+                      value={option.label}
+                      checked={selectedOption === option.label}
+                      onChange={() => {
+                        handleOptionClick(option)
+                      }}
+                    />
+                    {option.label}
+                  </label>
+                </OverlayTrigger>
+              </>
             ))}
           </div>
           <div className="form-group act-bgtransparent py-5 pe-xl-5 col-md-9">

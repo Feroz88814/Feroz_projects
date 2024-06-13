@@ -269,3 +269,12 @@ section {
 .accordion-button::after {
   margin-bottom: 14px !important;
 }
+.onboardingTooltip {
+  .tooltip-inner {
+    background-color: var(--bs-tooltip-bg);
+    max-width: 400px;
+  }
+  .tooltip-arrow::before {
+    border-top-color: transparent;
+  }
+}

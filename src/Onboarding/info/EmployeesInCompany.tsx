@@ -3,6 +3,7 @@ import StepComponent from '../Common/StepComponent'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import BarGraph from '../../Components/Common/BarGraph'
 import RangeSliderComponent from '../Common/RangeSliderComponent'
+import { OverlayTrigger, Tooltip } from 'react-bootstrap'
 
 const EmployeesInCompany = ({
   data,
@@ -33,7 +34,7 @@ const EmployeesInCompany = ({
   const handleAfterChange = (value: any) => {
     setSliderData(value)
   }
-console.log('raj',options[0].min)
+  console.log('raj', options[0].min)
   React.useEffect(() => {
     const selectedOptions =
       defaultValue <= 100
@@ -68,24 +69,48 @@ console.log('raj',options[0].min)
         <StepComponent heading={data?.title} />
 
         <div className={`${styles.employee_radio} align-items-md-start`}>
-          {options.map((option: any) => (
-            <label
-              key={option.label}
-              className={`${styles.act_selectionlabel} act-radiolabel ${
-                selectedOption === option.label
-                  ? 'act-selectionlabel-checked'
-                  : ''
-              }`}
-            >
-              <input
-                type="radio"
-                name="onboardingOption"
-                value={option.label}
-                checked={selectedOption === option.label}
-                onChange={() => handleOptionClick(option)}
-              />
-              {option.label}
-            </label>
+          {options.map((option: any, index: any) => (
+            <>
+              <OverlayTrigger
+                overlay={(props) => (
+                  <Tooltip {...props} className="onboardingTooltip">
+                    Pick a band, then move the slider
+                  </Tooltip>
+                )}
+                delay={{ show: 250, hide: 0 }}
+                show={
+                  selectedOption === option.label &&
+                  options.length !== index + 1
+                    ? true
+                    : false
+                }
+                defaultShow={
+                  selectedOption === option.label &&
+                  options.length !== index + 1
+                    ? true
+                    : false
+                }
+                placement="right"
+              >
+                <label
+                  key={option.label}
+                  className={`${styles.act_selectionlabel} act-radiolabel ${
+                    selectedOption === option.label
+                      ? 'act-selectionlabel-checked'
+                      : ''
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="onboardingOption"
+                    value={option.label}
+                    checked={selectedOption === option.label}
+                    onChange={() => handleOptionClick(option)}
+                  />
+                  {option.label}
+                </label>
+              </OverlayTrigger>
+            </>
           ))}
           <RangeSliderComponent
             min={selectedRange.min}
