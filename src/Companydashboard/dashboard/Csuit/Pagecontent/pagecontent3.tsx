@@ -61,7 +61,7 @@ const PageContent2 = (props: any) => {
   //   console.log(type, val)
   //   setFormData({ ...formData, [type]: val })
   // }
-  const handleInput = (type: string, val: string | never[]) => {
+  const handleInput = (type: string, val: any | never[]) => {
     let filteredValue = val
     if (typeof val === 'string') {
       if (!isNaN(parseFloat(val))) {
@@ -229,9 +229,12 @@ const PageContent2 = (props: any) => {
                       autoComplete="off"
                       placeholder=" "
                       value={formData['inp4']}
-                      onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                        handleInput('inp4', e.target.value)
-                      }
+                      onChange={(e: any) => {
+                        const value = isNaN(e.target.value)
+                          ? ''
+                          : parseInt(e.target.value)
+                        handleInput('inp4', value)
+                      }}
                     />
                     <label htmlFor="ticket_symbol" className="form-label">
                       Min (in millions of dollars)
@@ -255,9 +258,12 @@ const PageContent2 = (props: any) => {
                       autoComplete="off"
                       placeholder=" "
                       value={formData['inp5']}
-                      onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
-                        handleInput('inp5', e.target.value)
-                      }
+                      onChange={(e: any) => {
+                        const value = isNaN(e.target.value)
+                          ? ''
+                          : parseInt(e.target.value)
+                        handleInput('inp5', value)
+                      }}
                     />
                     <label htmlFor="company_name" className="form-label">
                       Max (in millions of dollars)

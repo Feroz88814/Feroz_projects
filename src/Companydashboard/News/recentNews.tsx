@@ -51,14 +51,25 @@ const RecentNews = ({ cardData, setLoader, type }: any) => {
               </div>
             </div>
 
-            <Link
-              className="act-link act-link--pri text-center text-decoration-underline ms-5 ps-4 ms-lg-0 ps-lg-0"
-              href={`/${
-                type ? card?.link : card?.link + '/#' + card?.search_id
-              }`}
-            >
-              View More
-            </Link>
+            {!card?.isCMSNotification ? (
+              <Link
+                className="act-link act-link--pri text-center text-decoration-underline ms-5 ps-4 ms-lg-0 ps-lg-0"
+                href={`/${
+                  type ? card?.link : card?.link + '/#' + card?.search_id
+                }`}
+              >
+                View More
+              </Link>
+            ) : (
+              card?.link && (
+                <Link
+                  className="act-link act-link--pri text-center text-decoration-underline ms-5 ps-4 ms-lg-0 ps-lg-0"
+                  href={`${card?.link ? card?.link : ''}`}
+                >
+                  View More
+                </Link>
+              )
+            )}
           </div>
           <hr className={`m-0 ${styles['act-panel-hr']}`} />
         </React.Fragment>
