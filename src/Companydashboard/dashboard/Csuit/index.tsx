@@ -206,12 +206,16 @@ const Executive = ({ heading }: any) => {
   const handleFormData = (val: any) => {
     if (
       currentStep === 2 &&
-      (val?.inp3 <= 0 || val?.inp4 <= 0 || val?.inp3 > val?.inp4)
+      (parseFloat(val?.inp3) <= 0 ||
+        parseFloat(val?.inp4) <= 0 ||
+        parseFloat(val?.inp3) > parseFloat(val?.inp4))
     ) {
       setValidate('Invalid revenue range')
     } else if (
       currentStep === 3 &&
-      (val?.inp4 <= 0 || val?.inp5 <= 0 || val?.inp4 > val?.inp5)
+      (parseFloat(val?.inp4) <= 0 ||
+        parseFloat(val?.inp5) <= 0 ||
+        parseFloat(val?.inp4) > parseFloat(val?.inp5))
     ) {
       setValidate('Invalid compensation range')
     } else {

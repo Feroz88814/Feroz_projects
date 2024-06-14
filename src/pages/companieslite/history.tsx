@@ -166,17 +166,14 @@ const RolesList = () => {
                     </p>
                   </div>
                   <div className={`${styles['col_2']} align-self-center`}>
-                    <p className="fs-16 fw-semibold">
-                      {item.status === 'Offer Accepted' ||
-                      item.status === 'Declined'
-                        ? (item.decision_date &&
-                            item.search_start_date &&
-                            numberOfDaysCalc(
-                              new Date(item.search_start_date),
-                              new Date(item.decision_date),
-                            )) ||
-                          '--'
-                        : item.processing_days || '--'}
+                    <p className="fs-16 fw-semibold text-center">
+                      {(item.decision_date &&
+                        item.search_start_date &&
+                        numberOfDaysCalc(
+                          new Date(item.search_start_date),
+                          new Date(item.decision_date),
+                        )) ||
+                        1}
                     </p>
                   </div>
                   <div className={`${styles['col_1']} align-self-center`}>
@@ -188,7 +185,7 @@ const RolesList = () => {
                           : item.status === 'Declined'
                             ? styles['declined']
                             : ''
-                      } fs-16 fw-semibold `}
+                      } fs-16 fw-semibold text-center `}
                     >
                       {item?.status === 'Inprogress'
                         ? 'In Progress'

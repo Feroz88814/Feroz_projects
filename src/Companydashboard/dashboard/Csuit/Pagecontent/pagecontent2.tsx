@@ -32,12 +32,11 @@ const PageContent2 = (props: any) => {
   //   console.log(type, val)
   //   setFormData({ ...formData, [type]: val })
   // }
-  const handleInput = (type: string, val: string | never[]) => {
+  const handleInput = (type: string, val: any | never[]) => {
     let filteredValue: any = val
     if (typeof val === 'string') {
       filteredValue = val.replace(/[^0-9$.]/g, '') // Allow only numbers and dollar sign
     }
-
     setFormData({ ...formData, [type]: filteredValue })
   }
 
@@ -87,9 +86,9 @@ const PageContent2 = (props: any) => {
                   autoComplete="off"
                   placeholder=" "
                   value={formData['inp3']}
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                  onChange={(e: any) => {
                     handleInput('inp3', e.target.value)
-                  }
+                  }}
                 />
                 <label htmlFor="ticket_symbol" className="form-label">
                   Min (in millions of dollars)
@@ -111,9 +110,9 @@ const PageContent2 = (props: any) => {
                   // autoComplete="off"
                   placeholder=" "
                   value={formData['inp4']}
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                  onChange={(e: any) => {
                     handleInput('inp4', e.target.value)
-                  }
+                  }}
                 />
                 <label htmlFor="company_name" className="form-label">
                   Max (in millions of dollars)

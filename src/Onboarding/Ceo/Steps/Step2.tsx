@@ -6,6 +6,7 @@ import styles from '../../Common/Onboarding.module.scss'
 import RangeSlider from '../../../Components/Common/rangeInput'
 import { getRevenueComparisonData } from '../../../pages/api/onboardingSec'
 import { numberTodollars } from '../../../Components/Common/Methods'
+import { OverlayTrigger, Tooltip } from 'react-bootstrap'
 
 const Step2 = (props: any) => {
   const { setIsVideoSmall, data, handleChangeQut, alldata } = props
@@ -116,27 +117,51 @@ const Step2 = (props: any) => {
       <div>
         <StepComponent heading={data?.title} description={data?.subContent} />
 
-        <div className={`${styles.act_radiogroup1} align-items-md-start`}>
-          {rcsliderOptions.map((option: any) => (
-            <label
-              key={option.label}
-              className={`${styles.act_selectionlabel} act-radiolabel ${
-                selectedOption === option.label
-                  ? 'act-selectionlabel-checked'
-                  : ''
-              }`}
-            >
-              <input
-                type="radio"
-                name="onboardingOption"
-                value={option.label}
-                checked={selectedOption === option.label}
-                onChange={() => {
-                  handleOptionClick(option)
-                }}
-              />
-              {option.label}
-            </label>
+        <div className={`${styles.act_radiogroup} align-items-md-start`}>
+          {rcsliderOptions.map((option: any, index: any) => (
+            <>
+              <OverlayTrigger
+                overlay={(props) => (
+                  <Tooltip {...props} className="onboardingTooltip">
+                    Pick a band, then move the slider
+                  </Tooltip>
+                )}
+                delay={{ show: 250, hide: 0 }}
+                show={
+                  selectedOption === option.label &&
+                  rcsliderOptions.length !== index + 1
+                    ? true
+                    : false
+                }
+                defaultShow={
+                  selectedOption === option.label &&
+                  rcsliderOptions.length !== index + 1
+                    ? true
+                    : false
+                }
+                placement="right"
+              >
+                <label
+                  key={option.label}
+                  className={`${styles.act_selectionlabel} act-radiolabel ${
+                    selectedOption === option.label
+                      ? 'act-selectionlabel-checked'
+                      : ''
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="onboardingOption"
+                    value={option.label}
+                    checked={selectedOption === option.label}
+                    onChange={() => {
+                      handleOptionClick(option)
+                    }}
+                  />
+                  {option.label}
+                </label>
+              </OverlayTrigger>
+            </>
           ))}
         </div>
         {selectedRange.label !== 'Above $100 Bn' && (

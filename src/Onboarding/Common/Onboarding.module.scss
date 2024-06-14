@@ -159,67 +159,12 @@
   margin-top: rem(24px);
   gap: rem(16px);
 
-
   @include respond(small) {
     flex-direction: column;
     margin-top: rem(35px);
     gap: rem(24px);
   }
 }
-
-.act_radiogroup1 {
-  display: grid;
-  margin-top: rem(24px);
-  gap: rem(16px);
-  grid-template-columns: 40% 40%;
-
-  @include respond(small) {
-    flex-direction: column;
-    margin-top: rem(35px);
-    gap: rem(24px);
-  }
-}
-
-.act_radiogroup1 {
-  display: grid;
-  margin-top: rem(24px);
-  gap: rem(16px);
-  grid-template-columns: 40% 40%;
-
-  @include respond(small) {
-    flex-direction: column;
-    margin-top: rem(35px);
-    gap: rem(24px);
-  }
-}
-
-.act_radiogroup1 {
-  display: grid;
-  margin-top: rem(24px);
-  gap: rem(16px);
-  grid-template-columns: 40% 40%;
-
-  @include respond(small) {
-    flex-direction: column;
-    margin-top: rem(35px);
-    gap: rem(24px);
-  }
-}
-
-.act_radiogroup1 {
-  display: grid;
-  margin-top: rem(24px);
-  gap: rem(16px);
-  grid-template-columns: 40% 40%;
-
-  @include respond(small) {
-    flex-direction: column;
-    margin-top: rem(35px);
-    gap: rem(24px);
-  }
-}
-
-
 
 .act_btn_group {
   position: absolute;
@@ -273,7 +218,6 @@
   }
 
   @include respond(small) {
-
     align-items: center;
     display: flex;
 
@@ -312,13 +256,11 @@
   flex-direction: column;
   gap: rem(25px);
 
-
   @include respond(mobile) {
     height: 33vh;
     justify-content: flex-end;
     width: 100%;
     padding-top: rem(62px);
- 
   }
 
   @include respond(medium) {
@@ -326,7 +268,6 @@
     gap: rem(40px);
     padding-top: 24px;
     justify-content: end;
-
   }
 }
 
@@ -355,7 +296,6 @@
 //80% flow
 .multi-select {
   max-width: 530px;
-
 }
 
 .employee_radio {
