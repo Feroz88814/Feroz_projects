@@ -11,10 +11,13 @@ import CateogrieSteps from '../../cateogrieSteps'
 import { useRouter } from 'next/router'
 import { CommonContext } from '../../../../Common/GlobalContext'
 import { CapitalizeFirstLetter, showToast } from '../../../../Common/Methods'
+import Decline from '../../modalPopups/Decline'
 
 const Comapnies = ({ data, setActiveKey, setLoading, setStateChange }: any) => {
   const [modalIsOpen, setModalIsOpen] = React.useState(false)
   const [modalContent, setModalContent] = React.useState<any>()
+  const [DeclineModal, setDeclineModal] = React.useState(false)
+  const [contentModal, setContentModal] = React.useState<any>()
   const router = useRouter()
   const handleSureClick = () => {
     if (modalContent === 'Accept') {
@@ -38,27 +41,88 @@ const Comapnies = ({ data, setActiveKey, setLoading, setStateChange }: any) => {
     closeModal()
   }
 
+  const handleClick = async () => {
+    if (contentModal === 'Accept') {
+      const response = await acceptConnectionRequest({
+        shortlisted_id: data[0].shortlisted_id,
+        shortlisted_status: 'Accepted',
+      }).then((res) => {
+      showToast("Connection is Accepted",'success')
+      setStateChange((prev: any) => !prev)
+      setLoading(true)
+      setTimeout(()=>{
+        setLoading(false)
+      }, 5000)
+      })
+      console.log(response, 'Accept')
+    } else if (contentModal === 'Decline') {
+      const response = await acceptConnectionRequest({
+        shortlisted_id: data[0].shortlisted_id,
+        shortlisted_status: 'Decline',
+      }).then((res) => {
+        showToast("Connection is Declined")
+        setStateChange((prev: any) => !prev)
+        setActiveKey('Closed')
+      })
+    }
+
+    modalClose()
+  }
   const handleLaterClick = () => {
     closeModal()
   }
-  const handleConnectionAction = (action: string) => {
-    if (confirm('Are you sure you want to ' + action)) {
-      setLoading(true)
-      acceptConnectionRequest({
-        shortlisted_id: data[0].shortlisted_id,
-        shortlisted_status: action,
-      })
-        .then((res) => {
-          showToast(res.data.message, 'success')
-          setStateChange((prev:any) => !prev)
-          if (action === 'Decline') {
-            setActiveKey('Closed')
-          }
+
+  const handleNoClick = () => {
+    modalClose()
+  }
+  // const handleConnectionAction = (action: string) => {
+  //   if (action === 'Accepted') {
+  //     setLoading(true)
+  //     acceptConnectionRequest({
+  //       shortlisted_id: data[0].shortlisted_id,
+  //       shortlisted_status: 'Accepted',
+  //     })
+  //       .then((res) => {
+  //         showToast(res.data.message, 'success')
+  //       })
+  //       .catch((err) => showToast(err.message))
+  //       .finally(() => setLoading(false))
+  //   } else if (action === 'Decline') {
+  //     setLoading(true)
+  //     acceptConnectionRequest({
+  //       shortlisted_id: data[0].shortlisted_id,
+  //       shortlisted_status: 'Decline',
+  //     })
+  //       .then((res) => {
+  //         showToast(res.data.message, 'success')
+  //         setStateChange((prev: any) => !prev)
+  //         if (action === 'Decline') {
+  //           setActiveKey('Closed')
+  //         }
+  //       })
+  //       .catch((err) => showToast(err.message))
+  //       .finally(() => setLoading(false))
+  //   }
+  // }
+  const handleConnectionAction = async (action: string) => {
+    try {
+      if (action === 'Accepted') {
+        toggleDecline('Accept')
+      } else if (action === 'Decline') {
+        toggleDecline('Decline')
+      } else {
+        const response = await acceptConnectionRequest({
+          shortlisted_id: data[0].shortlisted_id,
+          offer_status: action,
         })
-        .catch((err) => showToast(err.message))
-        .finally(() => setLoading(false))
+        console.log(response)
+      }
+    } catch (error) {
+      console.error('Error:', error)
+      // Handle error
     }
   }
+
   const handleAcceptOffer = async (action: string) => {
     try {
       if (action === 'Offer Accepted') {
@@ -91,6 +155,10 @@ const Comapnies = ({ data, setActiveKey, setLoading, setStateChange }: any) => {
   const toggleModal = (content: 'Accept' | 'Decline') => {
     setModalContent(content)
     setModalIsOpen(true)
+  }
+  const toggleDecline = (content: 'Accept' | 'Decline') => {
+    setContentModal(content)
+    setDeclineModal(true)
   }
   const isRequestSent = data && data[0]?.shortlisted_status === 'Request Sent'
   const isRequestDeclined =
@@ -140,6 +208,10 @@ const Comapnies = ({ data, setActiveKey, setLoading, setStateChange }: any) => {
     setModalIsOpen(false)
   }
 
+  const modalClose = () => {
+    setDeclineModal(false)
+  }
+
   // const incrementClick = () => {
   //   setCurrentStep(currentStep + 1)
   // }
@@ -151,7 +223,7 @@ const Comapnies = ({ data, setActiveKey, setLoading, setStateChange }: any) => {
   return (
     <div>
       {!isRequestDeclined && !isOfferDecline && (
-        <div className={`${styles['act-cardlg']} act-border-rec p-0`}>
+      <div className={`${styles['act-cardlg']} act-border-rec p-0`}>
           <div
             className={`${styles['act-cardlg__header']} act-card-gradient act-card-gradient--transparent h-100`}
           >
@@ -262,6 +334,19 @@ const Comapnies = ({ data, setActiveKey, setLoading, setStateChange }: any) => {
                     onSureClick={handleSureClick}
                     onCloseModal={handleLaterClick}
                     type={modalContent}
+                    data={data?.[0]}
+                  />
+                }
+              />
+              <CustomModal
+                dynamicClass="act-modal-sm"
+                isOpen={DeclineModal}
+                closeModal={modalClose}
+                content={
+                  <Decline
+                    onSureClick={handleClick}
+                    onCloseModal={handleNoClick}
+                    type={contentModal}
                     data={data?.[0]}
                   />
                 }

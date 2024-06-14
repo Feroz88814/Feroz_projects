@@ -61,8 +61,10 @@ const Active = ({
   return (
     <Container fluid>
       <Row>
+        {user.some(u => u.shortlisted_status !== 'Decline') ?
+        <>
         <Col md={user?.length > 0 ? 5 : 12} className="jobs-list">
-          {user && user?.length > 0 ? (
+          {user && user?.length > 0   ? (
             user.map((job: any, index) =>
               job.shortlisted_status !== 'Request Declined' &&
               job.shortlisted_status !== 'Decline' &&
@@ -113,7 +115,7 @@ const Active = ({
           )}
         </Col>
 
-        {user?.length > 0 ? (
+        {user?.length > 0  && user.some(u => u.shortlisted_status !== 'Decline') ? (
           <Col md={7}>
             <Companies
               data={companyFilterData}
@@ -123,6 +125,24 @@ const Active = ({
             />
           </Col>
         ) : null}
+    </>
+       : <div
+    className="act-border-rec act-resp-card act-border-rec--space text-center"
+    key=""
+  >
+    <h3 className="fs-32 fw-semibold txt-blue-60 resp-button-card-h1">
+      There is no job outreach for you
+    </h3>
+    <p className="fs-20 txt-gray-60 pb-3">
+      Are you looking for opportunities?
+    </p>
+    <button
+      className="act-btn act-btn-primary mt-md-4 resp-button-card"
+      onClick={handleJobUpdate}
+    >
+      Update job preferences
+    </button>
+  </div> }
       </Row>
     </Container>
   )
