@@ -37,7 +37,6 @@ const PageContent2 = (props: any) => {
     if (typeof val === 'string') {
       filteredValue = val.replace(/[^0-9$.]/g, '') // Allow only numbers and dollar sign
     }
-
     setFormData({ ...formData, [type]: filteredValue })
   }
 
@@ -88,10 +87,7 @@ const PageContent2 = (props: any) => {
                   placeholder=" "
                   value={formData['inp3']}
                   onChange={(e: any) => {
-                    const value = isNaN(e.target.value)
-                      ? ''
-                      : parseInt(e.target.value)
-                    handleInput('inp3', value)
+                    handleInput('inp3', e.target.value)
                   }}
                 />
                 <label htmlFor="ticket_symbol" className="form-label">
@@ -115,10 +111,7 @@ const PageContent2 = (props: any) => {
                   placeholder=" "
                   value={formData['inp4']}
                   onChange={(e: any) => {
-                    const value = isNaN(e.target.value)
-                      ? ''
-                      : parseInt(e.target.value)
-                    handleInput('inp4', value)
+                    handleInput('inp4', e.target.value)
                   }}
                 />
                 <label htmlFor="company_name" className="form-label">

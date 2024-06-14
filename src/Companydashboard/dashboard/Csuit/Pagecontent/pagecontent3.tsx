@@ -230,10 +230,7 @@ const PageContent2 = (props: any) => {
                       placeholder=" "
                       value={formData['inp4']}
                       onChange={(e: any) => {
-                        const value = isNaN(e.target.value)
-                          ? ''
-                          : parseInt(e.target.value)
-                        handleInput('inp4', value)
+                        handleInput('inp4', e.target.value)
                       }}
                     />
                     <label htmlFor="ticket_symbol" className="form-label">
@@ -259,10 +256,7 @@ const PageContent2 = (props: any) => {
                       placeholder=" "
                       value={formData['inp5']}
                       onChange={(e: any) => {
-                        const value = isNaN(e.target.value)
-                          ? ''
-                          : parseInt(e.target.value)
-                        handleInput('inp5', value)
+                        handleInput('inp5', e.target.value)
                       }}
                     />
                     <label htmlFor="company_name" className="form-label">
