@@ -261,7 +261,7 @@ const PublicPage = () => {
             <button
               className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
               onClick={goToPortfolio}
-              // disabled={currentStep === totalSteps}
+            // disabled={currentStep === totalSteps}
             >
               Go to Portfolio
             </button>
@@ -270,7 +270,7 @@ const PublicPage = () => {
               <button
                 className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
                 onClick={handleNextStep}
-                // disabled={currentStep === totalSteps}
+              // disabled={currentStep === totalSteps}
               >
                 Continue
               </button>

@@ -15,7 +15,7 @@ const BackIcon: React.FC<BackIconProps> = ({ strokeColor = "#000000", onClick, c
     fill="none"
     onClick={onClick}
     className={className}
-    style={{ cursor: onClick ? 'pointer' : 'default' }}
+    style={{ cursor: 'pointer' }}
   >
     <path
       d="M20 12H4M4 12L10 18M4 12L10 6"
