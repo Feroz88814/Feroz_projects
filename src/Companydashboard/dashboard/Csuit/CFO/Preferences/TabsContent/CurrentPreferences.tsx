@@ -46,9 +46,9 @@ function CurrentPreferences({ userData, setActiveKey }: any) {
       preferences: [
         {
           name: 'Minimum years of work experience at a VP level or above',
-          value: userData.work_experience
-            ? userData.work_experience
-            : '10 years',
+          value: userData.min_experience_in_role
+            ? userData.min_experience_in_role + ' years'
+            : '0 year',
         },
         { name: 'Candidate Role', value: userData.candidate_role },
         { name: 'Candidate Type', value: userData.candidate_type },
@@ -84,7 +84,9 @@ function CurrentPreferences({ userData, setActiveKey }: any) {
                         {preference.value.map((item, itemIndex) => (
                           <li key={itemIndex} className="me-3 mb-3">
                             <div className={`${styles.grdient_bg}`}>
-                              <p className="fs-18 fw-semibold">{removeUnderscore(item)}</p>
+                              <p className="fs-18 fw-semibold">
+                                {removeUnderscore(item)}
+                              </p>
                             </div>
                           </li>
                         ))}

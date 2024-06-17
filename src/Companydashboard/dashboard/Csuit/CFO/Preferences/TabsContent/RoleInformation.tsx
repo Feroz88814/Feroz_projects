@@ -82,14 +82,17 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
     setSliderValue(value)
   }
 
-
-
   const handleSubmit = () => {
-    if (!min || !max) {
-      setError('range is required')
+    if (
+      !parseFloat(min) ||
+      parseFloat(min) < 0 ||
+      !parseFloat(max) ||
+      parseFloat(max) < 0
+    ) {
+      setError('Invalid compensation range')
       return
     } else if (+min > +max) {
-      setError('max value should be greater than min value')
+      setError('Max value should be greater than min value')
       return
     } else if (selectedOptions.length === 0) {
       setError('choices are required')
@@ -98,7 +101,7 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
     const reqPayload: any = {
       search_id: userData._id,
       expected_focus_area: selectedOptions,
-      work_experience: sliderValue,
+      min_experience_in_role: sliderValue,
       min_compensation: +min * 1000000,
       max_compensation: +max * 1000000,
     }
@@ -106,10 +109,8 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
     companyUpdateSearch(reqPayload)
       .then((res) => {
         if (res.data.success) {
-        
           const link = `/companieslite/officers/${res?.data?.data?.[0]?.candidate_type}/${res?.data?.data?.[0]?._id}`
           window.location.href = link
-          
         } else showToast('Something went wrong')
       })
       .catch((err) => showToast(err.message))
@@ -132,7 +133,7 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
               expected to focus most on the following areas
             </p>
           </Accordion.Header>
-          <Accordion.Body className='px-2'>
+          <Accordion.Body className="px-2">
             <span className={styles.priority}>Prioritize up to 3 choices</span>
             {options &&
               options.map((item: any, index: number) => (
@@ -244,6 +245,7 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
           type="submit"
           className="act-btn act-btn-primary py-2"
           onClick={handleSubmit}
+          disabled={error ? true : false}
         >
           Save Changes
         </button>

@@ -31,7 +31,6 @@ function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
 
   let joinArray = jobRoles?.map((item) => item.value)
 
-
   const handleSubmit = (values: any) => {
     const reqPayload: any = {
       search_id: userData._id,
@@ -42,11 +41,9 @@ function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
     setLoading(true)
     companyUpdateSearch(reqPayload)
       .then((res: any) => {
-        console.log(res.data, "resss")
         if (res.data.success) {
-         
           const link = `/companieslite/officers/${res?.data?.data?.[0]?.candidate_type}/${res?.data?.data?.[0]?._id}`
-        
+
           window.location.href = link
         } else showToast('Something went wrong')
       })
@@ -55,11 +52,15 @@ function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
   }
 
   const schema = Yup.object().shape({
-    ticket_symbol: Yup.number().required('Minimum value is required')
-      .typeError('Minimum value must be a number'),
+    ticket_symbol: Yup.number()
+      .required('Minimum value is required')
+      .typeError('Minimum value must be a number')
+      .moreThan(0, 'Minimum value must be a greater than 0'),
+
     company_name: Yup.number()
       .required('Maximum value is required')
       .typeError('Maximum value must be a number')
+      .moreThan(0, 'Maximum value must be a greater than 0')
       .test(
         'is-greater',
         'Maximum value must be greater than minimum value',
@@ -105,7 +106,11 @@ function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
                   autoComplete="off"
                   placeholder=" "
                 />
-                <ErrorMessage name="ticket_symbol" className='error' component="div" />
+                <ErrorMessage
+                  name="ticket_symbol"
+                  className="error"
+                  component="div"
+                />
               </div>
 
               <div
@@ -122,8 +127,11 @@ function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
                   autoComplete="off"
                   placeholder=" "
                 />
-                <ErrorMessage name="company_name" className='error' component="div" />
-
+                <ErrorMessage
+                  name="company_name"
+                  className="error"
+                  component="div"
+                />
               </div>
             </div>
           </div>

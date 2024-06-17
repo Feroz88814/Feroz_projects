@@ -25,7 +25,6 @@
       @include respond(mobile) {
         display: flex;
       }
-
     }
 
     button {
@@ -74,7 +73,7 @@
 
           .grdient_bg {
             padding: 11px 20px !important;
-            background-color: #FFF7F7;
+            background-color: #fff7f7;
             border-radius: 12px;
           }
 
@@ -109,7 +108,7 @@
 
 .targetCompanies {
   border-bottom: 1px solid var(--border-gray100);
-  // height: 60vh; 
+  // height: 60vh;
 }
 
 .checkbox_border_primary .form-check-input {
@@ -130,7 +129,6 @@
   box-shadow: none;
   /* remove the box shadow */
 }
-
 
 .btn_btm_align {
   height: calc(100vh - 177.2px);
@@ -155,7 +153,7 @@
   position: relative;
 
   label {
-    color: #2E2E32;
+    color: #2e2e32;
     font-size: 14px;
     font-weight: 400;
     line-height: 140%;
@@ -165,7 +163,7 @@
   }
 
   input {
-    padding: 0 0 0 16px !important;
+    padding: 0 0 0 3px !important;
     min-height: 32px !important;
     height: 32px !important;
   }
@@ -174,7 +172,7 @@
     position: absolute;
     top: 29px;
     left: 12px;
-    color: #04102B;
+    color: #04102b;
     font-size: 20px;
     font-weight: 500;
     line-height: 140%;
