@@ -56,10 +56,10 @@ const TabsDasboard = ({
       search_id: searchId,
     }
     shortlistedCompany(params).then((res: any) => {
-      const shortlistedData = res?.data?.data?.filter(
-        (user: any) => user.interview_status === null,
-      )
-      setShortlistedUsers(shortlistedData)
+      // const shortlistedData = res?.data?.data?.filter(
+      //   (user: any) => user.interview_status === null,
+      // )
+      setShortlistedUsers(res?.data?.data)
     })
   }, [searchId, loading])
 
@@ -70,11 +70,11 @@ const TabsDasboard = ({
       search_id: searchId,
     }
     shortlistedCompany(params).then((res: any) => {
-      const interData = res?.data?.data?.filter(
-        (user: any) =>
-          user.offer_status === null || user.offer_status === 'Not Selected',
-      )
-      setInterviewData(interData)
+      // const interData = res?.data?.data?.filter(
+      //   (user: any) =>
+      //     user.offer_status === null || user.offer_status === 'Not Selected',
+      // )
+      setInterviewData(res?.data?.data)
     })
   }, [searchId, loading])
 

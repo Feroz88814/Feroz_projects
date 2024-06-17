@@ -1,11 +1,12 @@
 import React from 'react'
 import styles from './modalpops.module.scss'
-
+//import Image from 'next/image'
+//import bellIcon from '../../../../../public/images/svg/dashboard/jobs/bell.svg'
 
 interface DeclineProps {
   onCloseModal: () => void
   onSureClick: () => void
-  type: 'Accept' | 'Decline'
+  type: 'Accept' | 'Decline' | 'Withdrawn'
   data: any
 }
 
@@ -18,7 +19,7 @@ const Decline: React.FC<DeclineProps> = ({
   const handleLaterClick = () => {
     onCloseModal()
   }
-console.log(data)
+  console.log(data)
   // const handleSureClick = () => {
   //   if (type === 'Accept') {
   //     onSureClick(); // Call the onSureClick prop
@@ -31,11 +32,20 @@ console.log(data)
   // };
 
   const getContent = () => {
+    console.log(data)
     if (type === 'Accept') {
       return (
         <>
           <h4 className="fs-18 fw-semibold mt-4 pt-2">
-            Are you sure you want accepted the Connection!
+            Are you sure you want accept the connection!
+          </h4>
+        </>
+      )
+    } else if (type === 'Withdrawn') {
+      return (
+        <>
+          <h4 className="fs-18 fw-semibold mt-4 pt-2">
+            Are you sure you want to withdraw the connection?
           </h4>
         </>
       )
@@ -43,7 +53,7 @@ console.log(data)
       return (
         <>
           <h4 className="fs-18 fw-semibold mt-4 pt-2">
-            Are you sure you want to decline the Connection!
+            Are you sure you want to decline the connection!
           </h4>
         </>
       )

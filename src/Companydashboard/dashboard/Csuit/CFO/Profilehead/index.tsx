@@ -141,6 +141,11 @@ const ProfileHead = ({
   }
   const isWidthdrwan =
     profileData1 && profileData1?.[0]?.shortlisted_status === 'Withdrawn'
+  const isDeclined =
+    profileData1 && profileData1?.[0]?.offer_status === 'Declined'
+  const dropStatus =
+    (profileData1 && profileData1?.[0]?.offer_status === 'drop') ||
+    profileData1?.[0]?.record_status === 'inactive'
 
   return (
     <div className={`${styles.act_profile_head} act-cardrec gap-4 `}>
@@ -182,7 +187,8 @@ const ProfileHead = ({
             {showButtons &&
               tabkey !== 'Selected' &&
               tabkey !== 'Offer Declined' &&
-              !isWidthdrwan && (
+              !isWidthdrwan &&
+              !dropStatus && (
                 <button
                   type="submit"
                   onClick={handleDropToInterview}
@@ -192,24 +198,36 @@ const ProfileHead = ({
                   Drop
                 </button>
               )}
-            {profileData1 && tabkey === 'Shortlisted' && (
+            {profileData1 && tabkey === 'Shortlisted' && !dropStatus && (
               <button
                 type="submit"
                 className="act-btn act-btn-primary py-2 my-2 fs-16 d-flex gap-2 align-items-center"
                 onClick={handleMoveToInterview}
+                disabled={
+                  profileData1[0].interview_status === true ? true : false
+                }
               >
                 Move to Interview
               </button>
             )}
-            {tabkey === 'Interview' && !isWidthdrwan && (
-              <button
-                type="submit"
-                className="act-btn act-btn-primary py-2 my-2 d-flex gap-2 align-items-center"
-                onClick={handleOffer}
-              >
-                Offer Job
-              </button>
-            )}
+            {tabkey === 'Interview' &&
+              !isWidthdrwan &&
+              !dropStatus &&
+              !isDeclined && (
+                <button
+                  type="submit"
+                  className="act-btn act-btn-primary py-2 my-2 d-flex gap-2 align-items-center"
+                  onClick={handleOffer}
+                  disabled={
+                    profileData1[0].offer_status === 'Offer Sent' ||
+                    profileData1[0].offer_status === 'Offer Accepted'
+                      ? true
+                      : false
+                  }
+                >
+                  Offer Job
+                </button>
+              )}
             {showButtons && tabkey === 'Selected' && (
               // <Link
               //   href={{
@@ -229,14 +247,22 @@ const ProfileHead = ({
               </button>
               // </Link>
             )}
+            {console.log(profileData1[0], 'profileData1[0]')}
             {tabkey !== 'Shortlisted' &&
               tabkey !== 'Offer Declined' &&
               tabkey !== 'Interview' &&
               tabkey !== 'Selected' &&
-              !isWidthdrwan && (
+              !isWidthdrwan &&
+              !dropStatus &&
+              !isDeclined && (
                 <button
                   onClick={handleKeepToShortlist}
                   className={`act-btn act-border-pri-info py-2 d-flex gap-2 ${styles['act-btntab-item']}`}
+                  disabled={
+                    profileData1[0].move_to_shortlist === 'shortlisted'
+                      ? true
+                      : false
+                  }
                 >
                   <Image src={StarIcon} alt="download icon" />
                   Keep
@@ -244,6 +270,14 @@ const ProfileHead = ({
               )}
             {isWidthdrwan && (
               <span className={`${styles['act-withdrawn']}`}>Withdrawn</span>
+            )}
+            {dropStatus && (
+              <span className={`${styles['act-withdrawn']}`}>Dropped</span>
+            )}
+            {isDeclined && (
+              <span className={`${styles['act-withdrawn']}`}>
+                Offer Declined
+              </span>
             )}
           </div>
         </div>
