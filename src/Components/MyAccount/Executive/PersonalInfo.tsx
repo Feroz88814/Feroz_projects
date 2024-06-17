@@ -20,7 +20,8 @@ import {
 import DynamicForm from './PrevCompanyInfo'
 import { useRouter } from 'next/router'
 import { CommonContext } from '../../Common/GlobalContext'
-
+import EditIcon from '../../../../public/images/svg/EditIcon.svg';
+import Image from 'next/image'
 interface StaticValueProps {
   desc: string
   value: any
@@ -223,6 +224,7 @@ const PersonalInfo = ({ data }: any) => {
                     />
                   </div>
                   <StaticValue desc="Email" value={savedData?.user_email} />
+                  <Image src={EditIcon} alt="" className="mt-1" />
                   <div
                     className="form-floating form-group col-md-6"
                     id="current-company-info"
@@ -340,9 +342,8 @@ const PersonalInfo = ({ data }: any) => {
                     .map((item: any, index: any) => (
                       <Accordion
                         key={index}
-                        className={`${styles.previous} ${
-                          index > 0 ? 'mt-3' : ''
-                        }`}
+                        className={`${styles.previous} ${index > 0 ? 'mt-3' : ''
+                          }`}
                       >
                         <Accordion.Item eventKey={index + 'key'}>
                           <Accordion.Header>

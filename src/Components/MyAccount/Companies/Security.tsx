@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { BaseSyntheticEvent, useRef, useState, KeyboardEvent } from 'react'
 import { Card } from 'react-bootstrap'
 import * as Yup from 'yup'
 import { ErrorMessage, Field, Form, Formik, FieldArray } from 'formik'
@@ -7,16 +7,26 @@ import { CustomDropdown } from '../../customDropdown'
 import { changeCompanyPassword } from '../../../pages/api/companyMyAccount'
 import { useRouter } from 'next/router'
 import { showToast } from '../../Common/Methods'
-//import { deleteMyaccount } from '../../../pages/api/companiesLite'
 import EyeClose from '../../../../public/images/eyeclose.svg'
 import EyeOpen from '../../../../public/images/eyeopen.svg'
 import Image from 'next/image'
 
-const SecurityInfo = ({ data, predata }:any) => {
+const SecurityInfo = ({ data, predata }: any) => {
   const [showPassword, setShowPassword] = useState(false)
   const [showNewPassword, setShowNewPassword] = useState(false)
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
-
+  const [isEditingEmail, setIsEditingEmail] = useState(false)
+  const [email, setEmail] = useState(data?.email || '')
+  const [showOtpInput, setShowOtpInput] = useState(false) // State for OTP input visibility
+  const [arrayValue, setArrayValue] = useState<(string | number)[]>([
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+  ])
+  const [showError, setshowError] = useState(false)
   const togglePasswordVisibility = () => setShowPassword(!showPassword)
   const toggleNewPasswordVisibility = () => setShowNewPassword(!showNewPassword)
   const toggleConfirmPasswordVisibility = () => setShowConfirmPassword(!showConfirmPassword)
@@ -59,7 +69,7 @@ const SecurityInfo = ({ data, predata }:any) => {
   })
 
   const [roles, setRoles] = useState()
-  const handleChangePassword = (data:any) => {
+  const handleChangePassword = (data: any) => {
     const pwdData = {
       current_password: data.oldPass,
       new_password: data.newPass,
@@ -87,6 +97,75 @@ const SecurityInfo = ({ data, predata }:any) => {
     // })
   }
 
+  const inputRefs = useRef<(HTMLInputElement | null)[]>([])
+  const onChange = (e: BaseSyntheticEvent, index: number) => {
+    const input = e.target.value
+
+    if (!isNaN(input)) {
+      setArrayValue((preValue: (string | number)[]) => {
+        const newArray = [...preValue]
+        newArray[index] = input
+        return newArray
+      })
+      if (input !== '' && index < arrayValue.length - 1) {
+        inputRefs.current[index + 1]?.focus()
+      }
+    }
+  }
+  const onPaste = (e: React.ClipboardEvent, index: number) => {
+    e.preventDefault()
+    const paste = e.clipboardData.getData('text/plain').split('')
+    if (paste.every((item) => !isNaN(Number(item)))) {
+      let newInputValue = [...arrayValue]
+      for (let i = 0; i < paste.length; i++) {
+        if (index + i < arrayValue.length) {
+          newInputValue[index + i] = paste[i]
+        }
+      }
+      setArrayValue(newInputValue)
+    }
+  }
+
+  const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    const keyCode = parseInt(e.key)
+    if (
+      e.key !== 'Backspace' &&
+      e.key !== 'Delete' &&
+      e.key !== 'Tab' &&
+      !(e.metaKey && e.key === 'v') &&
+      !(keyCode >= 0 && keyCode <= 9)
+    ) {
+      e.preventDefault()
+      arrayValue.join('').length === 6
+        ? setshowError(false)
+        : setshowError(true)
+    }
+  }
+
+  const onKeyUp = (e: KeyboardEvent<HTMLInputElement>, index: number) => {
+    if (e.key === 'Backspace' || e.key === 'Delete') {
+      setArrayValue((prevValue: (string | number)[]) => {
+        const newArray = [...prevValue]
+        newArray[index] = ''
+        return newArray
+      })
+      if (index > 0) {
+        inputRefs.current[index - 1]?.focus()
+      }
+    }
+  }
+
+  const handleSaveEmail = () => {
+    console.log('Save button clicked') // Console log for save button click
+    setShowOtpInput(true) // Show OTP input on save button click
+    setIsEditingEmail(false)
+    showToast('Email updated successfully', 'success')
+    // Optionally, you can also send the updated email to the server here.
+  }
+  const handleCancelEmail =()=>{
+    setIsEditingEmail(false)
+  }
+console.log(showError)
   return (
     <div>
       <Card className="mt-4 p-4 pb-3">
@@ -95,7 +174,61 @@ const SecurityInfo = ({ data, predata }:any) => {
           <div className={`${styles.security_tab} row`}>
             <div className="form-floating form-group col-md-5">
               <div className="static-text">Email Id</div>
-              <p className="fs-18 fw-semibold">{data?.email}</p>
+              {isEditingEmail ? (
+                <div>
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="form-control fs-18"
+                  />
+                  <div className='d-flex gap-2'>
+                    <button className="act-btn act-btn-primary mt-2" onClick={handleSaveEmail}>
+                      Save
+                    </button>
+                    <button className="act-btn mt-2" onClick={handleCancelEmail}>
+                      Cancel
+                    </button>
+                  </div>
+
+                </div>
+              ) : (
+                <p className="fs-18 fw-semibold" onClick={() => setIsEditingEmail(true)}>
+                  {data?.email}
+                </p>
+              )}
+              {showOtpInput && ( // OTP input visibility logic
+                <div className="act-otp-inputgroup my-2">
+                  {arrayValue.map((value: string | number, index: number) => (
+                    <input
+                      key={`index-${index}`}
+                      ref={(el) => el && (inputRefs.current[index] = el)}
+                      inputMode="numeric"
+                      maxLength={1}
+                      name="otp"
+                      type="text"
+                      value={String(value)}
+                      onChange={(e) => onChange(e, index)}
+                      onKeyUp={(e) => onKeyUp(e, index)}
+                      onKeyDown={(e) => onKeyDown(e)}
+                      onPaste={(e) => onPaste(e, index)}
+                      className="form-control border-bottom-0 act-otpinput"
+                      autoComplete="off"
+                      accessKey={String(index)}
+                    />
+                  ))}
+
+                </div>
+
+
+
+              )}
+              {showOtpInput &&
+                <button
+                  className="act-btn act-btn-primary"
+                >
+                  Verify OTP
+                </button>}
             </div>
             <div className="form-floating form-group col-md-5">
               <div className="static-text">Phone Number</div>
@@ -259,12 +392,12 @@ const SecurityInfo = ({ data, predata }:any) => {
                             <div className="form-floating col-md-4">
                               <Field
                                 name={`teamMember.${index}.designation`}
-                                render={({ field }:any) => (
+                                render={({ field }: any) => (
                                   <CustomDropdown
                                     {...field}
                                     placeholder="Select designation"
                                     values={roles}
-                                    onChange={(selected:any) => setRoles(selected)}
+                                    onChange={(selected: any) => setRoles(selected)}
                                     options={options}
                                   />
                                 )}

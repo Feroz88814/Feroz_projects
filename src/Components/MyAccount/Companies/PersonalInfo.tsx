@@ -8,6 +8,8 @@ import ImageDropZone from '../../Common/imageDropZone'
 import { showToast } from '../../Common/Methods'
 import { updateMyprofile } from '../../../pages/api/companiesLite'
 import { getUserdetails } from '../../../pages/api/companiesOnboarding'
+import EditIcon from '../../../../public/images/svg/EditIcon.svg'
+import Image from 'next/image'
 
 const PersonalInfo = ({ data, predata, setLoading, setReload }: any) => {
   const [roles, setRoles] = useState<any>([])
@@ -62,8 +64,8 @@ const PersonalInfo = ({ data, predata, setLoading, setReload }: any) => {
       ...values,
       designation: roles?.[0]?.value,
       ...(image !== undefined ? {
-         user_profile: image 
-        } : {}),
+        user_profile: image
+      } : {}),
     }
     setLoading(true)
     updateMyprofile(reqBody)
@@ -177,10 +179,17 @@ const PersonalInfo = ({ data, predata, setLoading, setReload }: any) => {
                       component="div"
                     />
                   </div>
-                  <div className="form-floating form-group col-md-6">
-                    <div className="static-text">Email</div>
-                    <p className="fs-20 fw-medium txt-primary">{data?.email}</p>
+                  <div className='d-flex'>
+                    <div className="form-floating form-group col-md-6">
+
+                      <div className="static-text">Email</div>
+                      <p className="fs-20 fw-medium txt-primary">{data?.email}</p>
+
+                    </div>
+                    <Image src={EditIcon} alt="" className={styles.edit} />
                   </div>
+
+
                 </div>
               </Card.Body>
             </Card>

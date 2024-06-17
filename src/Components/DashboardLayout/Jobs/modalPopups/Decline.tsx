@@ -1,7 +1,6 @@
 import React from 'react'
 import styles from './modalpops.module.scss'
-import Image from 'next/image'
-import bellIcon from '../../../../../public/images/svg/dashboard/jobs/bell.svg'
+
 
 interface DeclineProps {
   onCloseModal: () => void
@@ -19,7 +18,7 @@ const Decline: React.FC<DeclineProps> = ({
   const handleLaterClick = () => {
     onCloseModal()
   }
-
+console.log(data)
   // const handleSureClick = () => {
   //   if (type === 'Accept') {
   //     onSureClick(); // Call the onSureClick prop

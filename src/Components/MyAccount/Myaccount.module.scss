@@ -9,6 +9,10 @@
   }
 }
 
+.edit {
+  cursor: pointer;
+}
+
 .communicationPref .card {
   background-color: red;
 }
@@ -24,6 +28,7 @@
   @include respond(mobile) {
     margin: 20px 10px;
   }
+
   .sticky_card {
     position: sticky;
     top: -10px;
@@ -163,6 +168,7 @@
 }
 
 .previous {
+
   // border: 1px solid #bcbcbe;
   // border-radius: 6px;
   h2 {
@@ -235,6 +241,7 @@
 
   tbody {
     tr {
+
       // &:last-child{
       //   background-color: red;
       //   td{
@@ -262,10 +269,11 @@
   color: #112c61 !important;
   font-size: 20px;
 }
-.save_btn{
+
+.save_btn {
   width: fit-content !important;
-  padding-left:  40px;
-  padding-right:  40px;
+  padding-left: 40px;
+  padding-right: 40px;
   @extend .act-btn;
   @extend .act-btn-primary;
 }

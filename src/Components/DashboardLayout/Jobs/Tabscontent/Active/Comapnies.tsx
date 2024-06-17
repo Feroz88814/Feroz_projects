@@ -46,15 +46,19 @@ const Comapnies = ({ data, setActiveKey, setLoading, setStateChange }: any) => {
       const response = await acceptConnectionRequest({
         shortlisted_id: data[0].shortlisted_id,
         shortlisted_status: 'Accepted',
+       
       }).then((res) => {
-      showToast("Connection is Accepted",'success')
-      setStateChange((prev: any) => !prev)
-      setLoading(true)
-      setTimeout(()=>{
-        setLoading(false)
-      }, 5000)
+        console.log(res)
+        showToast("Connection is Accepted", 'success')
+        setStateChange((prev: any) => !prev)
+        setLoading(true)
+        setTimeout(() => {
+          setLoading(false)
+        }, 5000)
+
       })
-      console.log(response, 'Accept')
+      console.log(response)
+
     } else if (contentModal === 'Decline') {
       const response = await acceptConnectionRequest({
         shortlisted_id: data[0].shortlisted_id,
@@ -63,14 +67,19 @@ const Comapnies = ({ data, setActiveKey, setLoading, setStateChange }: any) => {
         showToast("Connection is Declined")
         setStateChange((prev: any) => !prev)
         setActiveKey('Closed')
+        console.log(res)
       })
+      console.log(response)
     }
+    
 
     modalClose()
   }
+
   const handleLaterClick = () => {
     closeModal()
   }
+
 
   const handleNoClick = () => {
     modalClose()
@@ -175,9 +184,9 @@ const Comapnies = ({ data, setActiveKey, setLoading, setStateChange }: any) => {
       : isRequestSent && isRequestAccept && !isOfferAccepted && !isOfferAccept
         ? 2
         : isRequestAccept &&
-            !isOfferAccept &&
-            !isOfferAccepted &&
-            !isOfferAccept
+          !isOfferAccept &&
+          !isOfferAccepted &&
+          !isOfferAccept
           ? 3
           : isRequestAccept && isOfferAccepted
             ? 4
@@ -223,7 +232,7 @@ const Comapnies = ({ data, setActiveKey, setLoading, setStateChange }: any) => {
   return (
     <div>
       {!isRequestDeclined && !isOfferDecline && (
-      <div className={`${styles['act-cardlg']} act-border-rec p-0`}>
+        <div className={`${styles['act-cardlg']} act-border-rec p-0`}>
           <div
             className={`${styles['act-cardlg__header']} act-card-gradient act-card-gradient--transparent h-100`}
           >
@@ -284,15 +293,13 @@ const Comapnies = ({ data, setActiveKey, setLoading, setStateChange }: any) => {
               )}
               {isOfferAccepted && !isOfferAccept && (
                 <button
-                  className={`act-btn act-btn-primary ${
-                    styles['act-modaloveride-btn']
-                  } ${
-                    status === 'Offer Accepted'
+                  className={`act-btn act-btn-primary ${styles['act-modaloveride-btn']
+                    } ${status === 'Offer Accepted'
                       ? styles['act-accepted-sucess']
                       : status === 'Declined'
                         ? styles['act-decline']
                         : ''
-                  }`}
+                    }`}
                   onClick={() => handleAcceptOffer('Offer Accepted')}
                 >
                   Accept Offer
@@ -370,13 +377,12 @@ const Comapnies = ({ data, setActiveKey, setLoading, setStateChange }: any) => {
             ) : (
               <div
                 dangerouslySetInnerHTML={{
-                  __html: `<p>Hello ${
-                    CapitalizeFirstLetter(userDetails.first_name) +
+                  __html: `<p>Hello ${CapitalizeFirstLetter(userDetails.first_name) +
                     ' ' +
                     CapitalizeFirstLetter(userDetails.last_name)
-                  },<br/> 
+                    },<br/> 
                   We are searching for a ${data[0]
-                    ?.candidate_role} to join our leadership team. Would you like to consider the opportunity? If you are interested, 
+                      ?.candidate_role} to join our leadership team. Would you like to consider the opportunity? If you are interested, 
                   we would love to connect with you, provide more details and discuss next steps.</p>
                   <p>Please click the ‘Accept’ button to our reach-out if you want to procced further.
                   Looking forward to your response and further conversations.</p>
