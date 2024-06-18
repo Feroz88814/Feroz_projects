@@ -131,7 +131,7 @@ const TableContent1 = ({ userData, setReload }: any) => {
                         disabled
                         className={`${styles.request_button_color} act-btn act-btn-primary fs-12 w-100`}
                       >
-                        Request Sent
+                        Request&nbsp;Sent
                       </button>
                     ) : ele.shortlisted_status === 'Decline' ? (
                       <p className="fs-18 fw-semibold txt-red m-3 w-100">
@@ -196,10 +196,10 @@ const TableContent1 = ({ userData, setReload }: any) => {
                   {ele.shortlisted_status === 'Request Sent' ? (
                     <button
                       type="button"
-                      className={`${styles.request_button_color} act-btn act-btn-primary fs-12  w-100`}
+                      className={`${styles.request_button_color} act-btn act-btn-primary fs-12 mt-4  w-100`}
                       disabled
                     >
-                      Request Sent
+                      Request&nbsp;Sent
                     </button>
                   ) : ele.shortlisted_status === 'Decline' ? (
                     <p className="fs-18 fw-semibold txt-red m-3 w-100">
@@ -224,7 +224,7 @@ const TableContent1 = ({ userData, setReload }: any) => {
                   ) : (
                     <button
                       type="button"
-                      className="act-btn act-btn-primary fs-12 m-3 w-fit"
+                      className="act-btn act-btn-primary fs-12 m-3 mt-4 w-100"
                       onClick={() =>
                         handleClick(ele.user_id, item.searchdata._id)
                       }
