@@ -102,7 +102,7 @@ const TableHeading = ({
           value="search"
           onClick={handleClick}
         >
-          View Current Searches
+          View Shortlisted
         </button>
       </div>
     </>

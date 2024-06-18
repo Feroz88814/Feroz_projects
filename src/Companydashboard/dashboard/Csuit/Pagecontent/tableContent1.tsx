@@ -22,17 +22,21 @@ const AnswerTypeMapping: Record<string, string> = {
 
 const TableContent1 = ({ userData, setReload }: any) => {
   const [user, setUser] = React.useState<any>(null)
-  const [requestSentMap, setRequestSentMap] = React.useState<Record<string, string>>({})
-  const [loadingMap, setLoadingMap] = React.useState<Record<string, boolean>>({})
+  // const [requestSentMap, setRequestSentMap] = React.useState<
+  //   Record<string, string>
+  // >({})
+  const [loadingMap, setLoadingMap] = React.useState<Record<string, boolean>>(
+    {},
+  )
 
   React.useEffect(() => {
     if (typeof window !== 'undefined') {
       const userDetails: any = localStorage.getItem('userDetails')
       setUser(JSON.parse(userDetails))
-      const storedRequests: any = localStorage.getItem('sentRequests')
-      if (storedRequests) {
-        setRequestSentMap(JSON.parse(storedRequests))
-      }
+      // const storedRequests: any = localStorage.getItem('sentRequests')
+      // if (storedRequests) {
+      //   setRequestSentMap(JSON.parse(storedRequests))
+      // }
     }
   }, [])
 
@@ -47,20 +51,18 @@ const TableContent1 = ({ userData, setReload }: any) => {
         search_id: searchId,
       }
       await connectRequest(params)
-      
       setReload(true)
-      const updatedStatus =
-        requestSentMap[userId] === 'Request Sent'
-          ? 'Request Declined'
-          : 'Request Sent'
-      setRequestSentMap((prevState) => ({
-        ...prevState,
-        [userId]: updatedStatus,
-      }))
+
+      // const updatedStatus =
+      //   requestSentMap[userId] === 'Request Sent'
+      //     ? 'Request Declined'
+      //     : 'Request Sent'
+      // setRequestSentMap((prevState) => ({
+      //   ...prevState,
+      //   [userId]: updatedStatus,
+      // }))
     } catch (error) {
       console.error('Error connecting:', error)
-    } finally {
-      setLoadingMap((prevState) => ({ ...prevState, [userId]: false }))
     }
   }
 

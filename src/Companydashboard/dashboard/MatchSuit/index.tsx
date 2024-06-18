@@ -13,7 +13,8 @@ const MatchSuit = ({ userData, setReload, setLoading }: any) => {
   const [filterData, setFilterData] = useState<any>([]) // State to hold the filtered data
 
   const handleViewSearch = () => {
-    router.push(`/companieslite/currentsearch`)
+    const link = `/companieslite/officers/${userData[0]?.searchdata?.candidate_type}/${userData[0]?.searchdata?._id}`
+    router.push(link)
   }
 
   const handleFilterChange = (filteredData: any) => {
