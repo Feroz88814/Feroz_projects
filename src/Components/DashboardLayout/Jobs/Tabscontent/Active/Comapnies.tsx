@@ -268,7 +268,7 @@ const Comapnies = ({ data, setActiveKey, setLoading, setStateChange }: any) => {
                     className={`act-btn act-btn-primary ${`${styles['act_withdraw_connection']}`}`}
                     onClick={() => handleConnectionAction('Withdrawn')}
                   >
-                    Withdraw connection dfdfdf
+                    Withdraw connection
                   </button>
                 )}
               {isRequestDeclined && (
