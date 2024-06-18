@@ -65,12 +65,12 @@ const ProfileHead = ({
   const handleDropToInterview = async () => {
     const data = {
       shortlisted_id: profileData1[0].shortlisted_id,
-      key: 'offer_status',
+      key: null,
       value: 'drop',
     }
     try {
       await interviewCompany(data)
-      onTabChange('Interview')
+      //onTabChange('Interview')
       setLoading(true)
     } catch (error) {
       console.error(error)
@@ -247,7 +247,6 @@ const ProfileHead = ({
               </button>
               // </Link>
             )}
-            {console.log(profileData1[0], 'profileData1[0]')}
             {tabkey !== 'Shortlisted' &&
               tabkey !== 'Offer Declined' &&
               tabkey !== 'Interview' &&

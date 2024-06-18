@@ -48,6 +48,8 @@ const CompleteSearch = () => {
         amount_total: pricingAmt,
         card_type: 'debitcard',
         name_on_card: values?.name_on_card,
+        search_id: profileData1?.[0]?.search_id,
+        shortlisted_id: profileData1?.[0]?.shortlisted_id,
       }
       setLoading(true)
       makePayment(newRequest).then((res: any) => {

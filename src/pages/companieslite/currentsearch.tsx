@@ -127,7 +127,8 @@ const RolesList = () => {
                               Short List
                             </div>
                           </div>
-                        ) : item.complete_search_status ? (
+                        ) : item.search_completion_status ===
+                          'Completed Search' ? (
                           <div className={`${styles['view-data']}`}>
                             Search Completed
                           </div>
