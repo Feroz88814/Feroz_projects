@@ -152,12 +152,7 @@ const TabsDasboard = ({
   const tabsData = [
     {
       eventKey: 'All CFO’s',
-      title:
-        croles === 'CFO'
-          ? `${userData && userData.candidate_role} (${user?.length})`
-          : croles === 'CHRO'
-            ? `${userData && userData.candidate_role} (${user?.length})`
-            : `${userData && userData.candidate_role} (${user?.length})`,
+      title: `Accepted (${user?.length})`,
       component: (
         <AllCfo
           data="All CFO’s"

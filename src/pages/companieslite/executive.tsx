@@ -107,7 +107,7 @@ const Executive = () => {
             className={styles['act-dashboard-head']}
 
           >
-            <div className={styles.act_backBtn} onClick={handlePrevStep}>
+            <div className={styles.act_backBtn1} onClick={handlePrevStep}>
               <BackIcon />
             </div>
             <div className={styles['act-dashboard-content']}>

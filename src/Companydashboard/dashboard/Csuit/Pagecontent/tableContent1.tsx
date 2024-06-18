@@ -12,9 +12,11 @@ const AnswerTypeMapping: Record<string, string> = {
   'my-experience Chief Operating Officer (COO)': 'Years as COO',
   'my-experience Chief Data Officer (CDO)': 'Years as CDO',
   'my-experience Chief Financial Officer (CFO)': 'Years as CFO',
+  'my-experience Financial Controller': "Years as FC",
   'my-total-years-of-work-experience-are': 'Total Work Experience',
   'my-companies-annual-revenue': 'Company’s Annual Revenue',
   'my-companys-annual-revenue-is': 'Company’s Annual Revenue',
+  'my-companies-annual-revenue-2':'Company’s Annual Revenue',
   'number-of-employees-in-my-comapany': 'Employee Size',
   'number-of-employees-in-my-company': 'Employee Size',
   'number-of-employees-in-my-comapany-2': 'Employee Size',
@@ -73,6 +75,7 @@ const TableContent1 = ({ userData, setReload }: any) => {
       case 'my-experience Chief Operating Officer (COO)':
       case 'my-experience Chief Data Officer (CDO)':
       case 'my-experience Chief Financial Officer (CFO)':
+      case 'my-experience Financial Controller':
       case 'i-have-been-in-my-role':
       case 'i-have-been-in-my-role-for':
       case 'i-have-been-in-my-role-3':
@@ -87,6 +90,7 @@ const TableContent1 = ({ userData, setReload }: any) => {
         return <p className="fw-semibold my-md-2">{column.answer || '--'} </p>
       case 'my-companies-annual-revenue':
       case 'my-companys-annual-revenue-is':
+      case 'my-companies-annual-revenue-2':
         return <p className="fw-semibold my-md-2">${column.answer || '--'}</p>
       case 'industry-group-of-my-company':
       case 'my-direct-manager-is':

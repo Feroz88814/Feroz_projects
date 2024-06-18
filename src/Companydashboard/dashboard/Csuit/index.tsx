@@ -231,11 +231,11 @@ const Executive = ({ heading }: any) => {
   const totlaCounts =
     searchFilter?.toatalCount > 0
       ? searchFilter?.toatalCount +
-        ' ' +
-        (getTitle?.[1] === undefined
-          ? formData[1]?.[0]?.value
-          : getTitle?.[1]) +
-        's'
+      ' ' +
+      (getTitle?.[1] === undefined
+        ? formData[1]?.[0]?.value
+        : getTitle?.[1]) +
+      's'
       : ''
   const undeclared = searchFilter?.locations?.filter(
     (va: any) => va.undeclared || va.undefined,
@@ -284,7 +284,7 @@ const Executive = ({ heading }: any) => {
             ) : (
               <div>
                 <BackIcon
-                  className={styles.act_backBtn}
+                  className={styles.act_backBtn1}
                   onClick={handlePrevStep}
                 />
               </div>
@@ -292,9 +292,8 @@ const Executive = ({ heading }: any) => {
             {currentStep !== 4 ? (
               <div className={styles['act-dashboard-content']}>
                 <HeadingComponent
-                  title={`Acquire New ${
-                    heading ? heading : 'C-Level Executive'
-                  }`}
+                  title={`Acquire New ${heading ? heading : 'C-Level Executive'
+                    }`}
                   subTitle="Let Actualized know your hiring preferences. We'll connect
                 you with candidates that meet your criteria."
                 />
@@ -303,15 +302,13 @@ const Executive = ({ heading }: any) => {
               <TableHeading
                 title={
                   userData?.data && userData?.data[0]?.searchdata
-                    ? `Matched ${
-                        filterData.length > 0
-                          ? filterData[0].searchdata.candidate_role
-                          : userData.data[0].searchdata.candidate_role
-                      } (${
-                        filterData.length > 0
-                          ? filterData[0].users.length
-                          : userData.data[0].users.length
-                      })`
+                    ? `Matched ${filterData.length > 0
+                      ? filterData[0].searchdata.candidate_role
+                      : userData.data[0].searchdata.candidate_role
+                    } (${filterData.length > 0
+                      ? filterData[0].users.length
+                      : userData.data[0].users.length
+                    })`
                     : `No data available`
                 }
                 handlesearch={handleViewSearch}
@@ -411,33 +408,32 @@ const Executive = ({ heading }: any) => {
                             : formData[currentStep] === ''
                           : currentStep === 2
                             ? formData[currentStep] === '' ||
+                            Object.values(formData[currentStep]).length !==
+                            3 ||
+                            !Object.values(formData[currentStep]).every(
+                              (x) => x !== '' || x.length !== 0,
+                            )
+                            : currentStep === 3
+                              ? formData[currentStep] === '' ||
                               Object.values(formData[currentStep]).length !==
-                                3 ||
+                              4 ||
                               !Object.values(formData[currentStep]).every(
                                 (x) => x !== '' || x.length !== 0,
                               )
-                            : currentStep === 3
-                              ? formData[currentStep] === '' ||
-                                Object.values(formData[currentStep]).length !==
-                                  4 ||
-                                !Object.values(formData[currentStep]).every(
-                                  (x) => x !== '' || x.length !== 0,
-                                )
                               : false
                       }
-                      className={`${styles.act_stepNext} ${
-                        currentStep === 1
+                      className={`${styles.act_stepNext} ${currentStep === 1
                           ? (
-                              Array.isArray(formData[currentStep])
-                                ? formData[currentStep].length === 0
-                                : formData[currentStep] === ''
-                            )
+                            Array.isArray(formData[currentStep])
+                              ? formData[currentStep].length === 0
+                              : formData[currentStep] === ''
+                          )
                             ? `${styles['act-disabled-btn']}`
                             : `${styles['act-primary-btn']} act-btn-primary`
                           : currentStep === 2
                             ? formData[currentStep] === '' ||
                               Object.values(formData[currentStep]).length !==
-                                3 ||
+                              3 ||
                               !Object.values(formData[currentStep]).every(
                                 (x) => x !== '' || x.length !== 0,
                               ) ||
@@ -447,7 +443,7 @@ const Executive = ({ heading }: any) => {
                             : currentStep === 3
                               ? formData[currentStep] === '' ||
                                 Object.values(formData[currentStep]).length !==
-                                  4 ||
+                                4 ||
                                 !Object.values(formData[currentStep]).every(
                                   (x) => x !== '' || x.length !== 0,
                                 ) ||
@@ -455,7 +451,7 @@ const Executive = ({ heading }: any) => {
                                 ? `${styles['act-disabled-btn']}`
                                 : `${styles['act-primary-btn']} act-btn-primary`
                               : ''
-                      }  fs-16 mt-0 p-3 fw-medium w-100`}
+                        }  fs-16 mt-0 p-3 fw-medium w-100`}
                       onClick={handleNextStep}
                     >
                       Save & Next
