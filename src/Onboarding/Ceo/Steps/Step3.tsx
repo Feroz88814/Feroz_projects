@@ -5,7 +5,7 @@ import styles from '../../Common/Onboarding.module.scss'
 import RangeSlider from '../../../Components/Common/rangeInput'
 import { findRange, formatNumber } from '../../../Components/Common/Methods'
 import { getNoofEmployee } from '../../../pages/api/onboardingSec'
-import { OverlayTrigger, Tooltip } from 'react-bootstrap'
+//import { OverlayTrigger, Tooltip } from 'react-bootstrap'
 
 const Step3 = ({ data, handleChangeQut, alldata }: any) => {
   const rcsliderOptions1 = data?.onboardingOption
@@ -92,9 +92,12 @@ const Step3 = ({ data, handleChangeQut, alldata }: any) => {
       <div>
         <StepComponent heading={data?.title} description={data?.subContent} />
         <div className={`${styles.act_radiogroup} align-items-md-start`}>
-          {rcsliderOptions.map((option: any, index: any) => (
+          <p className={`${styles.act_pick_a_band}`}>
+            <span>*</span> Pick a band, then move the slider
+          </p>
+          {rcsliderOptions.map((option: any) => (
             <>
-              <OverlayTrigger
+              {/* <OverlayTrigger
                 overlay={(props) => (
                   <Tooltip {...props} className="onboardingTooltip">
                     Pick a band, then move the slider
@@ -114,27 +117,27 @@ const Step3 = ({ data, handleChangeQut, alldata }: any) => {
                     : false
                 }
                 placement="right"
+              > */}
+              <label
+                key={option.value}
+                className={`${styles.act_selectionlabel} act-radiolabel ${
+                  selectedOption === option.label
+                    ? 'act-selectionlabel-checked'
+                    : ''
+                }`}
               >
-                <label
-                  key={option.value}
-                  className={`${styles.act_selectionlabel} act-radiolabel ${
-                    selectedOption === option.label
-                      ? 'act-selectionlabel-checked'
-                      : ''
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="onboardingOption"
-                    value={option.label}
-                    checked={selectedOption === option.label}
-                    onChange={() => {
-                      handleOptionClick(option)
-                    }}
-                  />
-                  {option.label}
-                </label>
-              </OverlayTrigger>
+                <input
+                  type="radio"
+                  name="onboardingOption"
+                  value={option.label}
+                  checked={selectedOption === option.label}
+                  onChange={() => {
+                    handleOptionClick(option)
+                  }}
+                />
+                {option.label}
+              </label>
+              {/* </OverlayTrigger> */}
             </>
           ))}
         </div>

@@ -100,8 +100,14 @@ const PrifileIndexPage: React.FC = () => {
             } else if (selectedOption === 'Private') {
               return Yup.object().shape({
                 company_name: Yup.string().required('Company Name is required'),
+                //   website_url: Yup.string()
+                //     .url('Invalid URL format')
+                //     .required('Company Website is required'),
                 website_url: Yup.string()
-                  .url('Invalid URL format')
+                  .matches(
+                    /^((ftp|http|https):\/\/)?(www.)?(?!.*(ftp|http|https|www.))[a-zA-Z0-9_-]+(\.[a-zA-Z]+)+((\/)[\w#]+)*(\/\w+\?[a-zA-Z0-9_]+=\w+(&[a-zA-Z0-9_]+=\w+)*)?$/gm,
+                    'Invalid URL format',
+                  )
                   .required('Company Website is required'),
               })
             }
@@ -120,7 +126,7 @@ const PrifileIndexPage: React.FC = () => {
             <Form>
               <div className={`${styles.act_stepscontainer} `}>
                 <div
-                  className={`${styles.act_radiogroup}  act-custom-radio text-center col-md-4`}
+                  className={`${styles.act_radiogroup1}  act-custom-radio text-center col-md-4`}
                 >
                   {profileOptions.map((option) => (
                     <label
@@ -144,7 +150,7 @@ const PrifileIndexPage: React.FC = () => {
                     </label>
                   ))}
                 </div>
-                <div style={{maxWidth:'530px'}}>
+                <div style={{ maxWidth: '530px' }}>
                   {selectedOption === 'Public' && (
                     <div className="form-floating form-group act-bgtransparent my-3">
                       <Field

@@ -33,7 +33,7 @@ const Commonpage = (props: any) => {
           company_name: Yup.string().required('Company Name is required'),
           website_url: Yup.string()
             .matches(
-              /^(https?:\/\/)?(www\.)?([a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)+.*)$/,
+              /^((ftp|http|https):\/\/)?(www.)?(?!.*(ftp|http|https|www.))[a-zA-Z0-9_-]+(\.[a-zA-Z]+)+((\/)[\w#]+)*(\/\w+\?[a-zA-Z0-9_]+=\w+(&[a-zA-Z0-9_]+=\w+)*)?$/gm,
               'Invalid URL format',
             )
             .required('Company Website is required'),

@@ -131,11 +131,11 @@ const OnboardingIndexPage: React.FC = () => {
           I am a:
         </span>
         <div
-          className={`${styles.act_radiogroup} act-custom-radio text-center flex-column`}
+          className={`${styles.act_radiogroup1} act-custom-radio text-center flex-column`}
         >
           {onboardingOptions.map((option) => (
             <label
-              className={`${styles.act_selectionlabel} act-radiolabel ${
+              className={`${styles.act_selectionlabel1} act-radiolabel ${
                 user?.user_type === option.value
                   ? 'act-selectionlabel-checked'
                   : ''
