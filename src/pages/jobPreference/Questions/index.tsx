@@ -16,6 +16,7 @@ import { base_url } from '../../api/base'
 import { jobpreferenceQuetions } from '../../../pages/api/dashboard' // Import the function to get auth token
 import { createSearchCompanyData } from '../../api/companiesLite'
 import { updateUserdetails } from '../../api/onboarding'
+import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
 
 function JobPreference({ data }: any) {
   useRemoveBodyBorder()
@@ -29,6 +30,7 @@ function JobPreference({ data }: any) {
     0, 0,
   ])
   const [loading, setLoading] = useState(false)
+  const [loader, setLoader] = useState(true)
   const router = useRouter()
 
   const isButtonDisabled = () => {
@@ -73,7 +75,19 @@ function JobPreference({ data }: any) {
             : defaultRole,
         )
         setDefaultCompanies(selectedComp)
-        setCurrentStep(currentStep + 1)
+        const data = {
+          job_role: selectedJobRoles
+            ? Object.keys(selectedJobRoles).map(
+                (key: any) => selectedJobRoles[key]?.value,
+              )
+            : defaultRole,
+          job_companies: selectedComp || '',
+          job_total_compenstion: sliderRangeValue[0] || '',
+        }
+
+        jobpreferenceQuetions(data).then(() => {
+          setCurrentStep(currentStep + 1)
+        })
       } else {
         const data = {
           job_role: selectedJobRoles
@@ -90,14 +104,13 @@ function JobPreference({ data }: any) {
           showToast('Job preferences saved successfully!', 'success')
           setTimeout(() => {
             router.push('/jobPreference/Success')
-          }, 2000)
+          }, 1000)
         } else {
           showToast(res.data.message)
         }
       }
     } catch (error) {
       console.error('Error:', error)
-      alert(error)
     } finally {
       setLoading(false)
     }
@@ -117,6 +130,7 @@ function JobPreference({ data }: any) {
         getJobPref?.job_total_compenstion,
         getJobPref?.job_total_compenstion,
       ])
+      setLoader(false)
     })
   }, [])
   return (
@@ -163,6 +177,7 @@ function JobPreference({ data }: any) {
             </div>
           </div>
         </div>
+        {loader && <ModalOverlay />}
       </div>
     </div>
   )
