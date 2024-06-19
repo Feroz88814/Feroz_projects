@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import React from 'react'
+import React, { useState } from 'react'
 import styles from '../../../Onboarding/Common/Onboarding.module.scss'
 import Leftvideo from '../../../Onboarding/Common/leftVideo'
 import Confirm from '../../../Components/confirmPassword'
@@ -9,19 +9,21 @@ import { useRouter } from 'next/router'
 const ConfirmPassword = () => {
   useRemoveBodyBorder()
   const router = useRouter()
-
   const token = router.query.token
+  const [tokenVal, setTokenVal] = useState<any>()
   React.useEffect(() => {
     if (!token) {
-      router.push('/companies')
+      router.push('/companies/login/forgot-password')
+    } else {
+      setTokenVal(token)
+      router.replace(router.pathname)
     }
-  }, [router, token])
-
+  }, [])
   return (
     <div className={styles.act_gridsplit}>
       <Leftvideo />
       <div className={`${styles.act_onboardContent} onboardContentbetween`}>
-        <Confirm token={token} type={'company'} />
+        <Confirm token={tokenVal} type={'company'} />
       </div>
     </div>
   )

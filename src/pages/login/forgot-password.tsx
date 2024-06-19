@@ -6,7 +6,7 @@ import Forgot from '../../Components/forgotPassword'
 import { useRemoveBodyBorder } from '../../Components/Common/Methods'
 
 const ForgotPassword = () => {
-useRemoveBodyBorder()
+  useRemoveBodyBorder()
 
   return (
     <div className={styles.act_gridsplit}>

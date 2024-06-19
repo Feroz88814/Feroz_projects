@@ -1,5 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
-import React from 'react'
+import React, { useState } from 'react'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import Leftvideo from '../../Onboarding/Common/leftVideo'
 import Confirm from '../../Components/confirmPassword'
@@ -11,17 +11,21 @@ const ConfirmPassword = () => {
   const router = useRouter()
 
   const token = router.query.token
+  const [tokenVal, setTokenVal] = useState<any>()
   React.useEffect(() => {
     if (!token) {
       router.push('/')
+    } else {
+      setTokenVal(token)
+      router.replace(router.pathname)
     }
-  }, [router, token])
+  }, [])
 
   return (
     <div className={styles.act_gridsplit}>
       <Leftvideo />
       <div className={`${styles.act_onboardContent} onboardContentbetween`}>
-        <Confirm token={token} />
+        <Confirm token={tokenVal} />
       </div>
     </div>
   )
