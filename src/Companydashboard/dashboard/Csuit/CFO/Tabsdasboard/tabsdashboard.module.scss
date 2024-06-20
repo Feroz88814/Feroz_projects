@@ -71,10 +71,12 @@
   border-bottom: none !important;
   background: rgba(239, 255, 235, 1);
 
-  .btn-close {
-    color: #000 !important;
-    --bs-btn-close-color: #000 !important;
-  }
+
+}
+
+.btn-close {
+  color: #000 !important;
+  opacity: 1;
 }
 
 .act-profile-grid {

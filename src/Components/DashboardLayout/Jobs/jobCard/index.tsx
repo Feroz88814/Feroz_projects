@@ -50,7 +50,7 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
         <>
           {companycard === 'vertical' && (
             <div
-              className={`${styles['act-bgtransparent']} act-card-gradient h-auto bg-none`}
+              className={`${styles['act-bgtransparent']} act-card-gradient h-auto bg-none mb-2`}
               onClick={() => fetchActiveTab(id)}
             >
               <div

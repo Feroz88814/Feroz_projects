@@ -70,9 +70,8 @@ const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
 
   return (
     <div
-      className={`${styles['act-leftside-menu']} ${
-        isExpanded ? styles['act-expanedMenu'] : ''
-      } act-gb-dashboard`}
+      className={`${styles['act-leftside-menu']} ${isExpanded ? styles['act-expanedMenu'] : ''
+        } act-gb-dashboard`}
     >
       {isDesktop && (
         <div
@@ -86,12 +85,11 @@ const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
         <ul className={styles.sidemenu_list}>
           {pages.map((page) => (
             <li
-              style={{ width: width < 768 ? `${100 / pages.length}%` : 'auto' }}
-              className={`${styles.sidemenu_list__item} ${
-                router.asPath === `/${module}/${page.slug}`
-                  ? styles.active
-                  : null
-              } ${page.disabled ? styles.disabled : null}`}
+              style={{ width: width < 768 ? `25%` : 'auto' }}
+              className={`${styles.sidemenu_list__item} ${router.asPath === `/${module}/${page.slug}`
+                ? styles.active
+                : null
+                } ${page.disabled ? styles.disabled : null}`}
               key={page.slug}
             >
               <div
@@ -99,8 +97,8 @@ const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
                 onClick={() => router.push(`/${module}/${page.slug}`)}
               >
                 {width < 768 ||
-                isExpanded ||
-                router.asPath === `/${module}/${page.slug}` ? (
+                  isExpanded ||
+                  router.asPath === `/${module}/${page.slug}` ? (
                   <>
                     <Image src={page.icon} alt="icon" />
                     {page.name === 'News' && page.details > 0 && (

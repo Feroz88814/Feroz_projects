@@ -43,7 +43,7 @@ const BuildCompany = () => {
               Build Company Profile
             </button>{' '}
           </Link>
-          <p className="fs-18">
+          <p className="fs-18 text-center">
             Are you a registered user?{' '}
             <Link
               className="act-link act-link--pri text-capitalize"

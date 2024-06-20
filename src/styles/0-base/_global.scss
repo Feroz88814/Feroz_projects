@@ -257,6 +257,7 @@ section {
 .offcanvas-backdrop.show {
   opacity: 0;
 }
+
 .jobs-list {
   @include respond(small) {
     height: 500px;
@@ -269,12 +270,19 @@ section {
 .accordion-button::after {
   margin-bottom: 14px !important;
 }
+
 .onboardingTooltip {
   .tooltip-inner {
     background-color: var(--bs-tooltip-bg);
     max-width: 400px;
   }
+
   .tooltip-arrow::before {
     border-top-color: transparent;
   }
+}
+
+.btn-close {
+  color: black !important;
+  opacity: 1;
 }

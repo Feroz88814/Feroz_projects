@@ -60,89 +60,89 @@ const Active = ({
 
   return (
     <Container fluid>
-      <Row>
+      <Row style={{ paddingLeft: "0 !important", paddingRight: "0 !important" }}>
         {user.some(u => u.shortlisted_status !== 'Decline') ?
-        <>
-        <Col md={user?.length > 0 ? 5 : 12} className="jobs-list">
-          {user && user?.length > 0   ? (
-            user.map((job: any, index) =>
-              job.shortlisted_status !== 'Request Declined' &&
-              job.shortlisted_status !== 'Decline' &&
-              job.offer_status !== 'Declined' ? (
-                <div className="" key={job.shortlisted_id}>
-                  <CompanyCard
-                    key={index}
-                    id={job.shortlisted_id}
-                    companycard="vertical"
-                    status={
-                      job.offer_status === 'Offer Accepted' ||
-                      job.offer_status === 'Declined'
-                        ? job.offer_status
-                        : job.offer_status === 'Offer Sent'
-                          ? 'Offer Made'
-                          : job.shortlisted_status
-                    }
-                    companyname={job.company_name}
-                    location={job.location}
-                    jobposition={job.candidate_role}
-                    ceo={job.ceo_name}
-                    headquarters={job.company_headquaters}
-                    logoUrl={job.company_logo}
-                    activeTab={activeTab}
-                    fetchActiveTab={setActiveTab}
-                  />
+          <>
+            <Col md={user?.length > 0 ? 5 : 12} className="jobs-list" style={{ paddingLeft: "0 !important", paddingRight: "0 !important" }}>
+              {user && user?.length > 0 ? (
+                user.map((job: any, index) =>
+                  job.shortlisted_status !== 'Request Declined' &&
+                    job.shortlisted_status !== 'Decline' &&
+                    job.offer_status !== 'Declined' ? (
+                    <div className="" key={job.shortlisted_id}>
+                      <CompanyCard
+                        key={index}
+                        id={job.shortlisted_id}
+                        companycard="vertical"
+                        status={
+                          job.offer_status === 'Offer Accepted' ||
+                            job.offer_status === 'Declined'
+                            ? job.offer_status
+                            : job.offer_status === 'Offer Sent'
+                              ? 'Offer Made'
+                              : job.shortlisted_status
+                        }
+                        companyname={job.company_name}
+                        location={job.location}
+                        jobposition={job.candidate_role}
+                        ceo={job.ceo_name}
+                        headquarters={job.company_headquaters}
+                        logoUrl={job.company_logo}
+                        activeTab={activeTab}
+                        fetchActiveTab={setActiveTab}
+                      />
+                    </div>
+                  ) : null,
+                )
+              ) : (
+                <div
+                  className="act-border-rec act-resp-card act-border-rec--space text-center"
+                  key=""
+                >
+                  <h3 className="fs-32 fw-semibold txt-blue-60 resp-button-card-h1">
+                    There is no job outreach for you
+                  </h3>
+                  <p className="fs-20 txt-gray-60 pb-3">
+                    Are you looking for opportunities?
+                  </p>
+                  <button
+                    className="act-btn act-btn-primary mt-md-4 resp-button-card"
+                    onClick={handleJobUpdate}
+                  >
+                    Update job preferences
+                  </button>
                 </div>
-              ) : null,
-            )
-          ) : (
-            <div
-              className="act-border-rec act-resp-card act-border-rec--space text-center"
-              key=""
-            >
-              <h3 className="fs-32 fw-semibold txt-blue-60 resp-button-card-h1">
-                There is no job outreach for you
-              </h3>
-              <p className="fs-20 txt-gray-60 pb-3">
-                Are you looking for opportunities?
-              </p>
-              <button
-                className="act-btn act-btn-primary mt-md-4 resp-button-card"
-                onClick={handleJobUpdate}
-              >
-                Update job preferences
-              </button>
-            </div>
-          )}
-        </Col>
+              )}
+            </Col>
 
-        {user?.length > 0  && user.some(u => u.shortlisted_status !== 'Decline') ? (
-          <Col md={7}>
-            <Companies
-              data={companyFilterData}
-              setActiveKey={setActiveKey}
-              setLoading={setLoading}
-              setStateChange={setStateChange}
-            />
-          </Col>
-        ) : null}
-    </>
-       : <div
-    className="act-border-rec act-resp-card act-border-rec--space text-center"
-    key=""
-  >
-    <h3 className="fs-32 fw-semibold txt-blue-60 resp-button-card-h1">
-      There is no job outreach for you
-    </h3>
-    <p className="fs-20 txt-gray-60 pb-3">
-      Are you looking for opportunities?
-    </p>
-    <button
-      className="act-btn act-btn-primary mt-md-4 resp-button-card"
-      onClick={handleJobUpdate}
-    >
-      Update job preferences
-    </button>
-  </div> }
+            {user?.length > 0 && user.some(u => u.shortlisted_status !== 'Decline') ? (
+              <Col md={7}>
+                <Companies
+                  data={companyFilterData}
+                  setActiveKey={setActiveKey}
+                  setLoading={setLoading}
+                  setStateChange={setStateChange}
+                />
+              </Col>
+            ) : null}
+          </>
+          : <div
+            className="act-border-rec act-resp-card act-border-rec--space text-center"
+            key=""
+          >
+            <h3 className="fs-32 fw-semibold txt-blue-60 resp-button-card-h1">
+              There is no job outreach for you
+            </h3>
+            <p className="fs-20 txt-gray-60 pb-3">
+              Are you looking for opportunities?
+            </p>
+            <button
+              className="act-btn act-btn-primary mt-md-4 resp-button-card"
+              onClick={handleJobUpdate}
+            >
+              Update job preferences
+            </button>
+          </div>}
       </Row>
     </Container>
   )

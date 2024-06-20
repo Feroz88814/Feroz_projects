@@ -122,7 +122,7 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
   const [error, setError] = useState('')
 
   return (
-    <div className={`${styles.btn_btm_align} px-4`}>
+    <div className={`${styles.btn_btm_align} px-3`}>
       <Accordion flush className={styles.custom_accoirdion}>
         <Accordion.Item eventKey="0">
           <Accordion.Header
@@ -170,7 +170,7 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
           >
             <p className="fs-18 fw-semibold">Work Experience Information</p>
           </Accordion.Header>
-          <Accordion.Body className="border-bottom px-2">
+          <Accordion.Body className="border-bottom px-0">
             <span className="fs-16 fw-semibold text-light-emphasis">
               Minimum years of work experience at a{' '}
               {userData?.candidate_role.match(/\((.*?)\)/)?.[1]} level

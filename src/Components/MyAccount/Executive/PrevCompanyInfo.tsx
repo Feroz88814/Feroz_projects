@@ -1,11 +1,10 @@
 import React from 'react'
-import { Form, ErrorMessage, FieldArray, Formik, Field } from 'formik'
+import { Form, ErrorMessage, FieldArray, Formik } from 'formik'
 import * as Yup from 'yup'
-import { Accordion, FloatingLabel, Form as BForm } from 'react-bootstrap'
+import { Accordion, Form as BForm } from 'react-bootstrap'
 import { CustomDropdown } from '../../customDropdown'
-import DatePicker from 'react-datepicker'
 import { prevCompanyDetails } from '../../../pages/api/dashboard'
-import { showToast, sortDate } from '../../Common/Methods'
+import { showToast } from '../../Common/Methods'
 
 const DynamicForm = ({
   styles,
@@ -15,6 +14,14 @@ const DynamicForm = ({
   setLoading,
   setCurStatusChanged,
 }: any) => {
+  const [prevValues, setPrevValues] = React.useState({
+    prevCompanies: [
+      {
+        start_date: '',
+        end_date: '',
+      },
+    ],
+  });
   const initialValues: any = {
     prevCompanies: [
       {
@@ -46,21 +53,17 @@ const DynamicForm = ({
         company_name: Yup.string().required('Enter your company name'),
         role: Yup.string().required('Enter your role'),
         start_date: Yup.string()
-          .required('Enter the start date')
-          .test('is-valid-date', 'Invalid Start Date', (value) => {
-            if (!value) return false
-            const datePattern =
-              /^(0[1-9]|1[0-2])\/(0[1-9]|[12][0-9]|3[01])\/\d{4}$/
-            return datePattern.test(value)
-          }),
-        end_date: Yup.string()
-          .required('Enter the end date')
-          .test('is-valid-date', 'Invalid End Date', (value) => {
-            if (!value) return false
-            const datePattern =
-              /^(0[1-9]|1[0-2])\/(0[1-9]|[12][0-9]|3[01])\/\d{4}$/
-            return datePattern.test(value)
-          }),
+        .required('Enter the start date')
+        .matches(
+          /^(0[1-9]|1[0-2])\/(0[1-9]|[12][0-9]|3[01])\/\d{4}$/,
+          'Invalid Start Date'
+        ),
+      end_date: Yup.string()
+        .required('Enter the end date')
+        .matches(
+          /^(0[1-9]|1[0-2])\/(0[1-9]|[12][0-9]|3[01])\/\d{4}$/,
+          'Invalid End Date'
+        ),
         location: Yup.string().required('Enter your location'),
         industry: Yup.string().required('Enter your industry'),
       }),
@@ -78,11 +81,11 @@ const DynamicForm = ({
       .catch((err) => showToast(err.message))
       .finally(() => setLoading(false))
   }
-  const CustomDatePickerInput = (props: any) => (
-    <FloatingLabel label={props.label} className={styles.float_label}>
-      <BForm.Control {...props} placeholder="Enter your input" />
-    </FloatingLabel>
-  )
+  // const CustomDatePickerInput = (props: any) => (
+  //   <FloatingLabel label={props.label} className={styles.float_label}>
+  //     <BForm.Control {...props} placeholder="Enter your input" />
+  //   </FloatingLabel>
+  // )
 
   return (
     <Formik
@@ -200,20 +203,49 @@ const DynamicForm = ({
                                 className="error"
                               />
                             </div> */}
-                            <div
-                              className={`form-group customStyle col-md-6`}
-                            >
+                            <div className={`form-group customStyle col-md-6`}>
                               <label>Start Date</label>
                               <BForm.Control
                                 type="text"
                                 placeholder="MM/DD/YYYY"
                                 value={values.prevCompanies[index].start_date}
-                                onChange={(e) =>
-                                  setFieldValue(
-                                    `prevCompanies[${index}].start_date`,
-                                    e.target.value,
-                                  )
-                                }
+                                onChange={(e) => {
+                                  let input = e.target.value;
+                                  const prevInput = prevValues.prevCompanies[index]?.start_date || '';
+
+                                  if (input.length < prevInput.length) {
+                                    if (prevInput.slice(1) === '/') {
+                                      input = input.slice(0, 1);
+                                    }
+                                  } else {
+                                    input = input.replace(/\D/g, '').slice(0, 8);
+                                    if (input.length >= 2) {
+                                      input = `${input.slice(0, 2)}/${input.slice(2)}`;
+                                    }
+                                    if (input.length >= 5) {
+                                      input = `${input.slice(0, 5)}/${input.slice(5)}`;
+                                    }
+                                  }
+
+                                  setFieldValue(`prevCompanies[${index}].start_date`, input);
+                                  setPrevValues((prev) => {
+                                    const updatedValues = [...prev.prevCompanies];
+                                    updatedValues[index] = {
+                                      ...updatedValues[index],
+                                      start_date: input,
+                                    };
+                                    return { prevCompanies: updatedValues };
+                                  });
+                                }}
+                                onBlur={(e) => {
+                                  const value = e.target.value;
+                                  if (value.length === 7) {
+                                    setFieldValue(
+                                      `prevCompanies[${index}].start_date`,
+                                      value.replace(/(\d{2})\/(\d{2})\/(\d{2})$/, '$1/$2/20$3')
+                                    );
+                                  }
+                                }}
                               />
                               <ErrorMessage
                                 name={`prevCompanies[${index}].start_date`}
@@ -222,20 +254,49 @@ const DynamicForm = ({
                               />
                             </div>
 
-                            <div
-                              className={`form-group customStyle col-md-6`}
-                            >
+                            <div className={`form-group customStyle col-md-6`}>
                               <label>End Date</label>
                               <BForm.Control
                                 type="text"
                                 placeholder="MM/DD/YYYY"
                                 value={values.prevCompanies[index].end_date}
-                                onChange={(e) =>
-                                  setFieldValue(
-                                    `prevCompanies[${index}].end_date`,
-                                    e.target.value,
-                                  )
-                                }
+                                onChange={(e) => {
+                                  let input = e.target.value;
+                                  const prevInput = prevValues.prevCompanies[index]?.end_date || '';
+
+                                  if (input.length < prevInput.length) {
+                                    if (prevInput.slice(1) === '/') {
+                                      input = input.slice(0, 1);
+                                    }
+                                  } else {
+                                    input = input.replace(/\D/g, '').slice(0, 8);
+                                    if (input.length >= 2) {
+                                      input = `${input.slice(0, 2)}/${input.slice(2)}`;
+                                    }
+                                    if (input.length >= 5) {
+                                      input = `${input.slice(0, 5)}/${input.slice(5)}`;
+                                    }
+                                  }
+
+                                  setFieldValue(`prevCompanies[${index}].end_date`, input);
+                                  setPrevValues((prev) => {
+                                    const updatedValues = [...prev.prevCompanies];
+                                    updatedValues[index] = {
+                                      ...updatedValues[index],
+                                      end_date: input,
+                                    };
+                                    return { prevCompanies: updatedValues };
+                                  });
+                                }}
+                                onBlur={(e) => {
+                                  const value = e.target.value;
+                                  if (value.length === 7) {
+                                    setFieldValue(
+                                      `prevCompanies[${index}].end_date`,
+                                      value.replace(/(\d{2})\/(\d{2})\/(\d{2})$/, '$1/$2/20$3')
+                                    );
+                                  }
+                                }}
                               />
                               <ErrorMessage
                                 name={`prevCompanies[${index}].end_date`}
