@@ -30,7 +30,7 @@ const Commonpage3 = (props: any) => {
             <input
               type="radio"
               name="onboardingOption"
-              style={{ height: '23px', width: '17px' }}
+              style={{ height: '23px', width: '17px', cursor: "pointer" }}
               checked={data.items === yourRole}
               onChange={() => {
                 SetYourrole(data.items)
