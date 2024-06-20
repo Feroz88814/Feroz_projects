@@ -522,7 +522,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
           <div className={`${styles.act_stepscontainer}`}>
             {currentStep > 0 && currentStep !== 32 && currentStep !== 31 && (
               <div className="d-flex justify-content-between align-items-center">
-                <div className={styles.act_backBtn} onClick={handlePrevStep}>
+                <div className={styles.act_backBtn2} onClick={handlePrevStep}>
                   <BackIcon />
                 </div>
                 <UserProfile />

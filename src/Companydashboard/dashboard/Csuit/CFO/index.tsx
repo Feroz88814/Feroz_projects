@@ -129,8 +129,9 @@ const Dashboard = ({ userData }: any) => {
                   <ThreeDots />
                 </Dropdown.Toggle>
                 <Dropdown.Menu>
-                  <Dropdown.Item onClick={handleShoww}>Filter</Dropdown.Item>
+                  <Dropdown.Item onClick={handleShoww}><Image src={filterIcon} alt="download icon" style={{ marginRight: "5px" }} />Filter</Dropdown.Item>
                   <Dropdown.Item onClick={handleShow}>
+                    <Image src={settingsIcon} alt="download icon" style={{ marginRight: "5px" }} />
                     Preferences
                   </Dropdown.Item>
                 </Dropdown.Menu>

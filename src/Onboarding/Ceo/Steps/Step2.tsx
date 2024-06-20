@@ -177,7 +177,7 @@ const Step2 = (props: any) => {
               format={'dollars'}
               unit={''}
               step={convertDollars(selectedRange.steps, 'Mn')}
-              dollarIcon="$"
+              // dollarIcon="$"
             />
             <div className="d-flex justify-content-between mt-1">
               <span>{numberTodollars(selectedRange.min)}</span>
