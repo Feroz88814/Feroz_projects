@@ -54,7 +54,9 @@ const PersonalInfo = ({ data, predata, setLoading, setReload }: any) => {
       .min(3, 'Last name must be at least 3 characters')
       .max(50, 'Last name must be less than 50 characters'),
     designation: Yup.string().required('Select your role'),
-    phone: Yup.string().required('Enter your phone'),
+    phone: Yup.string()
+      .required('Enter your phone number')
+      .matches(/^[0-9]{10}$/, 'Invalid Number'),
   })
 
   const onSubmit = (formValues: any) => {
@@ -63,9 +65,11 @@ const PersonalInfo = ({ data, predata, setLoading, setReload }: any) => {
     const reqBody = {
       ...values,
       designation: roles?.[0]?.value,
-      ...(image !== undefined ? {
-        user_profile: image
-      } : {}),
+      ...(image !== undefined
+        ? {
+            user_profile: image,
+          }
+        : {}),
     }
     setLoading(true)
     updateMyprofile(reqBody)
@@ -99,7 +103,7 @@ const PersonalInfo = ({ data, predata, setLoading, setReload }: any) => {
         validationSchema={validationSchema}
         onSubmit={onSubmit}
       >
-        {({ dirty, setFieldValue }) => (
+        {({dirty, setFieldValue }) => (
           <Form>
             <Card className="mt-4 p-4">
               <h3 className={styles.head}>Personal Information</h3>
@@ -162,7 +166,7 @@ const PersonalInfo = ({ data, predata, setLoading, setReload }: any) => {
                   </div>
                   <div className="form-floating form-group col-md-6">
                     <Field
-                      type="text"
+                      type="number"
                       className="form-control act-border-gray fs-20"
                       name="phone"
                       id="phone"
@@ -179,17 +183,15 @@ const PersonalInfo = ({ data, predata, setLoading, setReload }: any) => {
                       component="div"
                     />
                   </div>
-                  <div className='d-flex'>
+                  <div className="d-flex">
                     <div className="form-floating form-group col-md-6">
-
                       <div className="static-text">Email</div>
-                      <p className="fs-20 fw-medium txt-primary">{data?.email}</p>
-
+                      <p className="fs-20 fw-medium txt-primary">
+                        {data?.email}
+                      </p>
                     </div>
                     <Image src={EditIcon} alt="" className={styles.edit} />
                   </div>
-
-
                 </div>
               </Card.Body>
             </Card>

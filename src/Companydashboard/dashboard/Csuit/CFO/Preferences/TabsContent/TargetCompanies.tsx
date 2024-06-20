@@ -8,6 +8,7 @@ import {
   showToast,
 } from '../../../../../../Components/Common/Methods'
 import * as Yup from 'yup'
+import { position } from 'html2canvas/dist/types/css/property-descriptors/position'
 
 function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
   const options = data[1]?.onboardingOption[0]?.onboading_dropdown?.map(
@@ -98,19 +99,22 @@ function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
                 <label htmlFor="ticket_symbol" className="form-label">
                   Min (in millions of dollars)
                 </label>
-                <Field
-                  type="number"
-                  className="form-control"
-                  name="ticket_symbol"
-                  id="ticket_symbol"
-                  autoComplete="off"
-                  placeholder=" "
-                />
-                <ErrorMessage
-                  name="ticket_symbol"
-                  className="error"
-                  component="div"
-                />
+                <div style={{position:"relative"}}>
+                  <span className="" style={{position:"absolute", top:"5px", left:"0px", fontSize:"16px"}}>$</span>
+                  <Field
+                    type="number"
+                    className={`form-control`}
+                    name="ticket_symbol"
+                    id="ticket_symbol"
+                    autoComplete="off"
+                    placeholder=" "
+                  />
+                  <ErrorMessage
+                    name="ticket_symbol"
+                    className="error"
+                    component="div"
+                  />
+                </div>
               </div>
 
               <div
@@ -119,6 +123,8 @@ function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
                 <label htmlFor="company_name" className="form-label">
                   Max (in millions of dollars)
                 </label>
+                <div style={{position:"relative"}}>
+                  <span className="" style={{position:"absolute", top:"5px", left:"0px", fontSize:"16px"}}>$</span>
                 <Field
                   type="number"
                   className="form-control"
@@ -126,12 +132,14 @@ function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
                   id="company_name"
                   autoComplete="off"
                   placeholder=" "
+                  style={{padding:"0px 0px 0px 15px"}}
                 />
                 <ErrorMessage
                   name="company_name"
                   className="error"
                   component="div"
                 />
+              </div>
               </div>
             </div>
           </div>
