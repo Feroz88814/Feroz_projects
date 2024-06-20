@@ -19,14 +19,6 @@ const SecurityInfo = ({ data }: any) => {
     oldPass: Yup.string().required('Enter current password'),
     newPass: Yup.string()
       .required('Enter new password')
-      .test(
-        'passwords-match',
-        'New password must not match old password',
-        function (value) {
-          const oldPassword = this.parent.oldPass
-          return oldPassword && value !== oldPassword
-        },
-      )
       .matches(
         /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
         'Password must contain at least 8 characters, one letter, one number, and one special character',

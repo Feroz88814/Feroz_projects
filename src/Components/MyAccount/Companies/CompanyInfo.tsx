@@ -132,7 +132,7 @@ const CompanyInfo = ({
     setSliderValue1(value)
   }
 
- 
+
   const [text, setText] = useState<any>(companydata?.company_overview || '')
   const [charCount, setCharCount] = useState<number>(0)
   const handleChangeText = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -397,7 +397,7 @@ const CompanyInfo = ({
                     <label htmlFor="floatingInput" className="form-label">
                       Your company annual revenue is:
                     </label>
-                    <div>
+                    <div className='d-flex gap-2'>
                       {revenue.map((option: any) => (
                         <label
                           key={option.label}
@@ -478,7 +478,7 @@ const CompanyInfo = ({
                     <label htmlFor="floatingInput" className="form-label">
                       Number of employees in your company:
                     </label>
-                    <div>
+                    <div className='d-flex gap-2'>
                       {noofEmpy.map((option: any) => (
                         <label
                           key={option.label}

@@ -3,6 +3,7 @@
 .act-news-container {
   background: rgb(#dee3fb, 0.2);
   padding: 20px;
+
   @include respond(mobile) {
     padding: 0px;
   }
@@ -38,15 +39,19 @@
   border-radius: var(--bs-brrd-8);
   padding: 1.2rem;
   gap: 20px;
+
   @include respond(large) {
     gap: 30px;
   }
+
   @include respond(xl) {
     gap: 150px;
   }
+
   &__des {
     color: var(--gray-400);
   }
+
   @include respond(tablet) {
     display: block;
   }
@@ -57,6 +62,7 @@
   grid-template-columns: minmax(0, 56px) 1fr;
   width: 100%;
   gap: 15px;
+
   @include respond(mobile) {
     margin-bottom: 10px;
   }
@@ -71,6 +77,7 @@
 
 .act-panel-hr {
   background: var(--border-gray100) !important;
+
   &:last-child {
     display: none;
   }
@@ -84,14 +91,16 @@
 }
 
 .news {
-  color: #04102b;
+  color: #214B9C;
   font-size: 20px;
   font-weight: 600;
   line-height: 28px;
 }
+
 .newsOnclick {
   cursor: pointer;
 }
+
 .readColor {
   background: none;
 }

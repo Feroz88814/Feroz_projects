@@ -65,7 +65,7 @@ const PortfolioBanners = () => {
               className={`act-btn ${item.button === 'Coming Soon'
                   ? 'act-btn-grey'
                   : 'act-btn-primary'
-                }`}
+                } w-100`}
               disabled={item.disabled}
               onClick={() =>
                 handleButtonClick(item.button, item.action, item.disabled)

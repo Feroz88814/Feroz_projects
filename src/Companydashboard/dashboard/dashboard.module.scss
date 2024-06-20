@@ -113,7 +113,7 @@
   @include respond(mobile) {
 
     padding: 10px 0px !important;
-    border-bottom: 1px solid rgba(128, 128, 128, 0.2392156863) !important;
+  
   }
 }
 
@@ -586,7 +586,7 @@
   border-radius: 5px;
   box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.1);
   top: 155px;
-  left: 54%;
+  left: 50%;
   transform: translateX(25%);
 
   @include respond(mobile) {
