@@ -1,5 +1,5 @@
 import React from 'react'
-import { Form, ErrorMessage, FieldArray, Formik } from 'formik'
+import { Form, ErrorMessage, FieldArray, Formik, Field } from 'formik'
 import * as Yup from 'yup'
 import { Accordion, FloatingLabel, Form as BForm } from 'react-bootstrap'
 import { CustomDropdown } from '../../customDropdown'
@@ -16,16 +16,51 @@ const DynamicForm = ({
   setCurStatusChanged,
 }: any) => {
   const initialValues: any = {
-    prevCompanies: [],
+    prevCompanies: [
+      {
+        company_name: '',
+        role: '',
+        start_date: '',
+        end_date: '',
+        location: '',
+        industry: '',
+      },
+    ],
   }
 
+  // const validationSchema = Yup.object({
+  //   prevCompanies: Yup.array().of(
+  //     Yup.object({
+  //       company_name: Yup.string().required('Enter your company name'),
+  //       role: Yup.string().required('Enter your role'),
+  //       start_date: Yup.date().required('Enter the start date'),
+  //       end_date: Yup.date().required('Enter the end date'),
+  //       location: Yup.string().required('Enter your location'),
+  //       industry: Yup.string().required('Enter your industry'),
+  //     }),
+  //   ),
+  // })
   const validationSchema = Yup.object({
     prevCompanies: Yup.array().of(
       Yup.object({
         company_name: Yup.string().required('Enter your company name'),
         role: Yup.string().required('Enter your role'),
-        start_date: Yup.date().required('Enter the start date'),
-        end_date: Yup.date().required('Enter the end date'),
+        start_date: Yup.string()
+          .required('Enter the start date')
+          .test('is-valid-date', 'Invalid Start Date', (value) => {
+            if (!value) return false
+            const datePattern =
+              /^(0[1-9]|1[0-2])\/(0[1-9]|[12][0-9]|3[01])\/\d{4}$/
+            return datePattern.test(value)
+          }),
+        end_date: Yup.string()
+          .required('Enter the end date')
+          .test('is-valid-date', 'Invalid End Date', (value) => {
+            if (!value) return false
+            const datePattern =
+              /^(0[1-9]|1[0-2])\/(0[1-9]|[12][0-9]|3[01])\/\d{4}$/
+            return datePattern.test(value)
+          }),
         location: Yup.string().required('Enter your location'),
         industry: Yup.string().required('Enter your industry'),
       }),
@@ -127,7 +162,7 @@ const DynamicForm = ({
                               />
                             </div>
 
-                            <div
+                            {/* <div
                               className={`form-floating form-group customStyle col-md-6`}
                             >
                               <DatePicker
@@ -164,9 +199,51 @@ const DynamicForm = ({
                                 component="div"
                                 className="error"
                               />
+                            </div> */}
+                            <div
+                              className={`form-group customStyle col-md-6`}
+                            >
+                              <label>Start Date</label>
+                              <BForm.Control
+                                type="text"
+                                placeholder="MM/DD/YYYY"
+                                value={values.prevCompanies[index].start_date}
+                                onChange={(e) =>
+                                  setFieldValue(
+                                    `prevCompanies[${index}].start_date`,
+                                    e.target.value,
+                                  )
+                                }
+                              />
+                              <ErrorMessage
+                                name={`prevCompanies[${index}].start_date`}
+                                component="div"
+                                className="error"
+                              />
                             </div>
 
                             <div
+                              className={`form-group customStyle col-md-6`}
+                            >
+                              <label>End Date</label>
+                              <BForm.Control
+                                type="text"
+                                placeholder="MM/DD/YYYY"
+                                value={values.prevCompanies[index].end_date}
+                                onChange={(e) =>
+                                  setFieldValue(
+                                    `prevCompanies[${index}].end_date`,
+                                    e.target.value,
+                                  )
+                                }
+                              />
+                              <ErrorMessage
+                                name={`prevCompanies[${index}].end_date`}
+                                component="div"
+                                className="error"
+                              />
+                            </div>
+                            {/* <div
                               className={`form-floating form-group customStyle col-md-6`}
                             >
                               <DatePicker
@@ -192,7 +269,7 @@ const DynamicForm = ({
                                 component="div"
                                 className="error"
                               />
-                            </div>
+                            </div> */}
 
                             <div className="form-floating form-group customStyle col-md-6">
                               <CustomDropdown
@@ -286,8 +363,8 @@ const DynamicForm = ({
                       push({
                         company_name: '',
                         role: '',
-                        start_date: null,
-                        end_date: null,
+                        start_date: '',
+                        end_date: '',
                         location: '',
                         industry: '',
                       })
