@@ -84,7 +84,8 @@ const RolesList = () => {
               <Dropdown className="d-flex">
                 <Dropdown.Toggle
                   variant=""
-                  className={` border-black px-5 m-1`}
+                  className={` border-black m-1`}
+                  style={{ paddingRight: "80px", paddingLeft: "16px" }}
                 >
                   All Time
                 </Dropdown.Toggle>
@@ -178,14 +179,13 @@ const RolesList = () => {
                   </div>
                   <div className={`${styles['col_1']} align-self-center`}>
                     <p
-                      className={`${
-                        item.status === 'Accepted' ||
+                      className={`${item.status === 'Accepted' ||
                         item.status === 'Offer Accepted'
-                          ? styles['accepted']
-                          : item.status === 'Declined'
-                            ? styles['declined']
-                            : ''
-                      } fs-16 fw-semibold text-center `}
+                        ? styles['accepted']
+                        : item.status === 'Declined'
+                          ? styles['declined']
+                          : ''
+                        } fs-16 fw-semibold text-center `}
                     >
                       {item?.status === 'Inprogress'
                         ? 'In Progress'
@@ -224,14 +224,13 @@ const RolesList = () => {
                   <div className={styles.view}>
                     <div className={`align-self-center`}>
                       <p
-                        className={`${
-                          item.status === 'Accepted' ||
+                        className={`${item.status === 'Accepted' ||
                           item.status === 'Offer Accepted'
-                            ? styles['accepted']
-                            : item.status === 'Declined'
-                              ? styles['declined']
-                              : ''
-                        } fs-16 fw-semibold `}
+                          ? styles['accepted']
+                          : item.status === 'Declined'
+                            ? styles['declined']
+                            : ''
+                          } fs-16 fw-semibold `}
                       >
                         {item.status || '--'}
                       </p>

@@ -1,11 +1,10 @@
 import React from 'react'
-import { Form, ErrorMessage, FieldArray, Formik, Field } from 'formik'
+import { Form, ErrorMessage, FieldArray, Formik } from 'formik'
 import * as Yup from 'yup'
-import { Accordion, FloatingLabel, Form as BForm } from 'react-bootstrap'
+import { Accordion, Form as BForm } from 'react-bootstrap'
 import { CustomDropdown } from '../../customDropdown'
-import DatePicker from 'react-datepicker'
 import { prevCompanyDetails } from '../../../pages/api/dashboard'
-import { showToast, sortDate } from '../../Common/Methods'
+import { showToast } from '../../Common/Methods'
 
 const DynamicForm = ({
   styles,
@@ -78,11 +77,11 @@ const DynamicForm = ({
       .catch((err) => showToast(err.message))
       .finally(() => setLoading(false))
   }
-  const CustomDatePickerInput = (props: any) => (
-    <FloatingLabel label={props.label} className={styles.float_label}>
-      <BForm.Control {...props} placeholder="Enter your input" />
-    </FloatingLabel>
-  )
+  // const CustomDatePickerInput = (props: any) => (
+  //   <FloatingLabel label={props.label} className={styles.float_label}>
+  //     <BForm.Control {...props} placeholder="Enter your input" />
+  //   </FloatingLabel>
+  // )
 
   return (
     <Formik

@@ -12,6 +12,7 @@
   background-color: var(--white);
   text-decoration: none;
   text-align: center;
+
   @include respond(medium) {
     font-size: rem(18px);
     padding: rem(16px) rem(20px);
@@ -21,6 +22,7 @@
     width: auto !important;
     max-width: max-content;
     padding: rem(16px) rem(20px) !important;
+
     @include respond(mobile) {
       padding-block: rem(14px) !important;
     }
@@ -35,6 +37,7 @@
     width: rem(144px);
     max-width: 100%;
   }
+
   // text
   &--txt-wh {
     color: var(--white) !important;
@@ -46,17 +49,21 @@
     background: var(--white);
     color: var(--primary-blue-600);
   }
+
   &-grey {
     background: var(--grey-200);
   }
+
   &-primary {
     background: var(--bg-primary-600);
     color: var(--white);
   }
+
   &-blue {
     background: var(--primary-blue-400);
     color: var(--white);
   }
+
   &:disabled {
     background: transparent !important;
     color: var(--primary-blue-700) !important;
@@ -85,9 +92,11 @@
   @extend .fs-18;
   font-weight: var(--fw-600);
   text-transform: capitalize;
+
   &--pri {
     color: var(--bg-primary-600);
   }
+
   &--info {
     color: var(--primary-blue-400);
   }
@@ -97,4 +106,8 @@
   @include respond(small) {
     width: fit-content;
   }
+}
+
+.btn-close {
+  color: black !important;
 }

@@ -51,27 +51,25 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
         </Nav>
       ) : (
         <div
-          className={`${
-            layout === 'buttonTabs'
-              ? styles['act-buttonTabs-container']
-              : layout === 'horizontal'
-                ? styles['act-cardtab-list-horizontal']
-                : styles['act-cardtab-list']
-          }`}
+          className={`${layout === 'buttonTabs'
+            ? styles['act-buttonTabs-container']
+            : layout === 'horizontal'
+              ? styles['act-cardtab-list-horizontal']
+              : styles['act-cardtab-list']
+            }`}
         >
           {tabsData.map((tab, index) => (
             <div
               key={`customCard_${index}`}
-              className={`act-cardtab-container ${
-                activeTab === index ? 'active' : ''
-              }`}
+              className={`act-cardtab-container ${activeTab === index ? 'active' : ''
+                }`}
               onClick={() => handleTabSelect(index)}
             >
               {layout === 'buttonTabs' ? (
                 <button
                   className={`act-btn act-border-gray py-2 ${styles['act-btntab-item']}`}
                   onClick={() => onTabSelect(index)}
-                  // disabled={tab.title === 'History' ? true : false}
+                // disabled={tab.title === 'History' ? true : false}
                 >
                   {isDesktop && <span>{tab.title}</span>}
 
@@ -107,25 +105,25 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
                   />
                 )
               ) : /* 'normal' layout option */
-              isDesktop ? (
-                <CustomCard
-                  title={tab.title}
-                  description={tab.description || ''}
-                  number={tab.number || ''}
-                  cardType="dashboard"
-                />
-              ) : (
-                <CustomCard
-                  title={tab.title}
-                  description={tab.description || ''}
-                  number={tab.number || ''}
-                  cardType="dashboard"
-                  collapsible
-                  isOpen={activeTab === index}
-                  onClick={() => setActiveTab(activeTab === index ? -1 : index)}
-                  content={tab.content}
-                />
-              )}
+                isDesktop ? (
+                  <CustomCard
+                    title={tab.title}
+                    description={tab.description || ''}
+                    number={tab.number || ''}
+                    cardType="dashboard"
+                  />
+                ) : (
+                  <CustomCard
+                    title={tab.title}
+                    description={tab.description || ''}
+                    number={tab.number || ''}
+                    cardType="dashboard"
+                    collapsible
+                    isOpen={activeTab === index}
+                    onClick={() => setActiveTab(activeTab === index ? -1 : index)}
+                    content={tab.content}
+                  />
+                )}
             </div>
           ))}
         </div>
