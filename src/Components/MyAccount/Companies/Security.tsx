@@ -1,4 +1,9 @@
-import React, { BaseSyntheticEvent, useRef, useState, KeyboardEvent } from 'react'
+import React, {
+  BaseSyntheticEvent,
+  useRef,
+  useState,
+  KeyboardEvent,
+} from 'react'
 import { Card } from 'react-bootstrap'
 import * as Yup from 'yup'
 import { ErrorMessage, Field, Form, Formik, FieldArray } from 'formik'
@@ -29,7 +34,8 @@ const SecurityInfo = ({ data, predata }: any) => {
   const [showError, setshowError] = useState(false)
   const togglePasswordVisibility = () => setShowPassword(!showPassword)
   const toggleNewPasswordVisibility = () => setShowNewPassword(!showNewPassword)
-  const toggleConfirmPasswordVisibility = () => setShowConfirmPassword(!showConfirmPassword)
+  const toggleConfirmPasswordVisibility = () =>
+    setShowConfirmPassword(!showConfirmPassword)
 
   const router = useRouter()
   const initialPasswordValues = {
@@ -55,13 +61,13 @@ const SecurityInfo = ({ data, predata }: any) => {
     oldPass: Yup.string().required('Enter current password'),
     newPass: Yup.string()
       .required('Enter new password')
-      .test('passwords-match', 'New password must not match old password', function (value) {
-        const oldPassword = this.parent.oldPass
-        return oldPassword && value !== oldPassword
-      })
+      // .test('passwords-match', 'New password must not match old password', function (value) {
+      //   const oldPassword = this.parent.oldPass
+      //   return oldPassword && value !== oldPassword
+      // })
       .matches(
         /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
-        'Password must contain at least 8 characters, one letter, one number, and one special character'
+        'Password must contain at least 8 characters, one letter, one number, and one special character',
       ),
     retypePass: Yup.string()
       .required('Re-enter your password')
@@ -162,10 +168,10 @@ const SecurityInfo = ({ data, predata }: any) => {
     showToast('Email updated successfully', 'success')
     // Optionally, you can also send the updated email to the server here.
   }
-  const handleCancelEmail =()=>{
+  const handleCancelEmail = () => {
     setIsEditingEmail(false)
   }
-console.log(showError)
+  console.log(showError)
   return (
     <div>
       <Card className="mt-4 p-4 pb-3">
@@ -182,18 +188,26 @@ console.log(showError)
                     onChange={(e) => setEmail(e.target.value)}
                     className="form-control fs-18"
                   />
-                  <div className='d-flex gap-2'>
-                    <button className="act-btn act-btn-primary mt-2" onClick={handleSaveEmail}>
+                  <div className="d-flex gap-2">
+                    <button
+                      className="act-btn act-btn-primary mt-2"
+                      onClick={handleSaveEmail}
+                    >
                       Save
                     </button>
-                    <button className="act-btn mt-2" onClick={handleCancelEmail}>
+                    <button
+                      className="act-btn mt-2"
+                      onClick={handleCancelEmail}
+                    >
                       Cancel
                     </button>
                   </div>
-
                 </div>
               ) : (
-                <p className="fs-18 fw-semibold" onClick={() => setIsEditingEmail(true)}>
+                <p
+                  className="fs-18 fw-semibold"
+                  onClick={() => setIsEditingEmail(true)}
+                >
                   {data?.email}
                 </p>
               )}
@@ -217,18 +231,11 @@ console.log(showError)
                       accessKey={String(index)}
                     />
                   ))}
-
                 </div>
-
-
-
               )}
-              {showOtpInput &&
-                <button
-                  className="act-btn act-btn-primary"
-                >
-                  Verify OTP
-                </button>}
+              {showOtpInput && (
+                <button className="act-btn act-btn-primary">Verify OTP</button>
+              )}
             </div>
             <div className="form-floating form-group col-md-5">
               <div className="static-text">Phone Number</div>
@@ -265,7 +272,12 @@ console.log(showError)
                   </label>
                   <span
                     className="position-absolute"
-                    style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }}
+                    style={{
+                      right: '10px',
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      cursor: 'pointer',
+                    }}
                     onClick={togglePasswordVisibility}
                   >
                     <Image
@@ -274,7 +286,11 @@ console.log(showError)
                       style={{ cursor: 'pointer' }}
                     />
                   </span>
-                  <ErrorMessage className="error" name="oldPass" component="div" />
+                  <ErrorMessage
+                    className="error"
+                    name="oldPass"
+                    component="div"
+                  />
                 </div>
                 <div className="form-floating col-md-4">
                   <Field
@@ -290,7 +306,12 @@ console.log(showError)
                   </label>
                   <span
                     className="position-absolute"
-                    style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }}
+                    style={{
+                      right: '10px',
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      cursor: 'pointer',
+                    }}
                     onClick={toggleNewPasswordVisibility}
                   >
                     <Image
@@ -299,7 +320,11 @@ console.log(showError)
                       style={{ cursor: 'pointer' }}
                     />
                   </span>
-                  <ErrorMessage className="error" name="newPass" component="div" />
+                  <ErrorMessage
+                    className="error"
+                    name="newPass"
+                    component="div"
+                  />
                 </div>
                 <div className="form-floating col-md-4">
                   <Field
@@ -315,7 +340,12 @@ console.log(showError)
                   </label>
                   <span
                     className="position-absolute"
-                    style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }}
+                    style={{
+                      right: '10px',
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      cursor: 'pointer',
+                    }}
                     onClick={toggleConfirmPasswordVisibility}
                   >
                     <Image
@@ -324,7 +354,11 @@ console.log(showError)
                       style={{ cursor: 'pointer' }}
                     />
                   </span>
-                  <ErrorMessage className="error" name="retypePass" component="div" />
+                  <ErrorMessage
+                    className="error"
+                    name="retypePass"
+                    component="div"
+                  />
                 </div>
               </div>
               <div className="d-md-flex mt-4 gy-3">
@@ -335,7 +369,9 @@ console.log(showError)
                 </div>
                 <div className="ms-md-3 mt-md-0 mt-3">
                   <button
-                    onClick={() => router.push('/companies/login/forgot-password')}
+                    onClick={() =>
+                      router.push('/companies/login/forgot-password')
+                    }
                     type="button"
                     className="act-btn act-border act-border-gray"
                   >
@@ -397,7 +433,9 @@ console.log(showError)
                                     {...field}
                                     placeholder="Select designation"
                                     values={roles}
-                                    onChange={(selected: any) => setRoles(selected)}
+                                    onChange={(selected: any) =>
+                                      setRoles(selected)
+                                    }
                                     options={options}
                                   />
                                 )}
@@ -467,7 +505,8 @@ console.log(showError)
       <Card className="mt-4 p-4 pb-3 security_tab">
         <h4 className={styles.head}>Remove this account from Actualized</h4>
         <h6 className="fs-18 subtitle txt-gray-40 fw-reg">
-          If removed, {data?.first_name} will lose access to connected experience.
+          If removed, {data?.first_name} will lose access to connected
+          experience.
         </h6>
         <div className="my-3">
           <button
