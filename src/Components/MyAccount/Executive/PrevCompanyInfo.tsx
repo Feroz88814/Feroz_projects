@@ -81,6 +81,11 @@ const DynamicForm = ({
       .catch((err) => showToast(err.message))
       .finally(() => setLoading(false))
   }
+  // const CustomDatePickerInput = (props: any) => (
+  //   <FloatingLabel label={props.label} className={styles.float_label}>
+  //     <BForm.Control {...props} placeholder="Enter your input" />
+  //   </FloatingLabel>
+  // )
 
   return (
     <Formik
