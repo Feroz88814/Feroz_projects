@@ -16,7 +16,12 @@ const SecurityInfo = ({ data }: any) => {
   const router = useRouter()
 
   const passwordSchema = Yup.object().shape({
-    oldPass: Yup.string().required('Enter current password'),
+    oldPass: Yup.string()
+      .required('Enter current password')
+      .matches(
+        /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
+        'Password must contain at least 8 characters, one letter, one number, and one special character',
+      ),
     newPass: Yup.string()
       .required('Enter new password')
       .matches(

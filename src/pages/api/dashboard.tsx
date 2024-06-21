@@ -130,10 +130,9 @@ export const getAnualStockGrant2TotSalRatio = async (params: any) => {
 }
 export const changeCurPassword = async (params: any) => {
   try {
-    const response = await axios.post(
+    const response = await api.post(
       base_url_app + '/token/change-password',
       params,
-      getAuthToken(),
     )
     return response
   } catch (err: any) {
