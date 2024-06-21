@@ -16,7 +16,6 @@ const Selected = (props: any) => {
   // const { setLoading } = props
   const isWithdrawn = props?.userData[0]?.shortlisted_status === 'Withdrawn'
 
-
   const companyInfo =
     props.userData?.[0]?.user_experience?.[0]?.totalExperienceByRole?.[0]
       ?.userData?.[0]
@@ -69,6 +68,7 @@ const Selected = (props: any) => {
             >
               <Profile2
                 user={props.userData?.reverse()}
+                searchParams={searchParams}
                 setLoading={setLoading}
               />
               <div
@@ -84,7 +84,7 @@ const Selected = (props: any) => {
                 />
               </div>
               {companyInfo && <CompanySize data={companySize} />}
-              <div className={styles['act-profile-work']} >
+              <div className={styles['act-profile-work']}>
                 <div className={styles['act-profile-div']}>
                   <WorkExperience
                     companiesData={

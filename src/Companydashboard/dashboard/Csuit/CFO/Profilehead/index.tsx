@@ -38,9 +38,10 @@ const ProfileHead = ({
   profileData1,
   setLoading,
   onTabChange,
+  searchParams,
 }: any) => {
   const router = useRouter()
-
+  console.log(searchParams, 'searchParams')
   const handleMoveToInterview = async () => {
     const data = {
       shortlisted_id: profileData1[0].shortlisted_id,
