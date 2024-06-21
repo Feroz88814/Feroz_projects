@@ -29,7 +29,7 @@ function Index() {
             <Image src={AllSetIcon} alt="all-set-icon" />
           </figure>
           <h2>All Set!</h2>
-          <p>You can find all the updates in the News tab in the Dashboard.</p>
+          <p>Your preferences have been saved successfully.</p>
           <div>
             <button
               type="button"
