@@ -67,7 +67,7 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
             >
               {layout === 'buttonTabs' ? (
                 <button
-                  className={`act-btn act-border-gray py-2 ${styles['act-btntab-item']}`}
+                  className={`${activeTab === index ?  "act-btn" :  'act-btn-in'} act-border-gray py-2 ${styles['act-btntab-item']}`}
                   onClick={() => onTabSelect(index)}
                 // disabled={tab.title === 'History' ? true : false}
                 >
@@ -80,7 +80,7 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
                   )}
                   {tab.title === 'History' && (
                     <TimeCircleIcon
-                      color={activeTab === index ? '#ffffff' : '#111113'}
+                      color={activeTab == index ? '#ffff' : '#111113'}
                     />
                   )}
                 </button>

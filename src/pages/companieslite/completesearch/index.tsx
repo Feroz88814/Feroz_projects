@@ -32,6 +32,8 @@ const CompleteSearch = () => {
   )
   const getAmt = getPriceAmt?.[0]?.onboardingOption?.[0]?.text_content
 
+  console.log('current role', currentRole)
+
   useEffect(() => {
     setCurrentRole(router.query?.subTitle)
   }, [])
@@ -69,10 +71,16 @@ const CompleteSearch = () => {
     }
   }
   const handlePrevStep = () => {
-    if (currentStep > 1) {
+    if (currentStep > 2) {
+      router.push(
+        `/companieslite/officers/c-suite-executive/${profileData1[0]?.search_id}`,
+      )
+    } else if (currentStep > 1) {
       setCurrentStep(currentStep - 1)
     } else {
-      router.push('/companieslite/officers/CFO')
+      router.push(
+        `/companieslite/officers/c-suite-executive/${profileData1[0]?.search_id}`,
+      )
     }
   }
 
@@ -87,6 +95,8 @@ const CompleteSearch = () => {
       router.push('/companieslite/officers/CFO')
     }
   }, [router.query])
+
+  console.log("profile data", profileData1)
 
   return (
     <Gatekeeper>
