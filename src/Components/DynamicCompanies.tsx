@@ -52,7 +52,7 @@ const DynamicCompanies = ({ values, setValues, onChange }: any) => {
   return (
     <div className="d-flex align-items-center gap-2">
       <CustomDropdown
-        placeholder="Enter your Company"
+        placeholder="Enter your Company*"
         values={values}
         labelShow
         className="w-100"

@@ -24,6 +24,8 @@
 .inner_layout {
   margin: 10px 30px 30px 30px;
   padding: 20px 0;
+  position: relative;
+  z-index: 1;
 
   @include respond(mobile) {
     margin: 20px 10px;

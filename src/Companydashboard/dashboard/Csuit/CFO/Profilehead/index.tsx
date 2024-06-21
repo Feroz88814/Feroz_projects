@@ -41,7 +41,7 @@ const ProfileHead = ({
   searchParams,
 }: any) => {
   const router = useRouter()
-  console.log(searchParams, 'searchParams')
+  console.log(searchParams?.candidate_type, 'searchParams')
   const handleMoveToInterview = async () => {
     const data = {
       shortlisted_id: profileData1[0].shortlisted_id,
@@ -135,6 +135,7 @@ const ProfileHead = ({
         query: {
           profileData: JSON.stringify(profileData1),
           subTitle: subTitle,
+          searchParams:searchParams?.candidate_type,
         },
       },
       `/companieslite/completesearch`,

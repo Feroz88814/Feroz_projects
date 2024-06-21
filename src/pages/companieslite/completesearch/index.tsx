@@ -19,6 +19,7 @@ const CompleteSearch = () => {
   const stepLabels = ['Enter Salary Details', 'Make Payment', 'Close Search']
   const router = useRouter()
   const [currentRole, setCurrentRole] = useState<any>()
+  const [currentType, setCurrentType] = useState<any>()
   const totalSteps = 3
   const [currentStep, setCurrentStep] = useState(1)
   const [profileData1, setProfileData1] = useState<any>(null)
@@ -32,7 +33,9 @@ const CompleteSearch = () => {
   )
   const getAmt = getPriceAmt?.[0]?.onboardingOption?.[0]?.text_content
 
-  console.log('current role', currentRole)
+  useEffect(() => {
+    setCurrentType(router.query?.searchParams)
+  }, [])
 
   useEffect(() => {
     setCurrentRole(router.query?.subTitle)
@@ -73,13 +76,13 @@ const CompleteSearch = () => {
   const handlePrevStep = () => {
     if (currentStep > 2) {
       router.push(
-        `/companieslite/officers/c-suite-executive/${profileData1[0]?.search_id}`,
+        `/companieslite/officers/${currentType}/${profileData1[0]?.search_id}`,
       )
     } else if (currentStep > 1) {
       setCurrentStep(currentStep - 1)
     } else {
       router.push(
-        `/companieslite/officers/c-suite-executive/${profileData1[0]?.search_id}`,
+        `/companieslite/officers/${currentType}/${profileData1[0]?.search_id}`,
       )
     }
   }
