@@ -24,7 +24,7 @@ const TabsDasboard: React.FC = () => {
       {width > 768 && (
         <Link
           href="/jobPreference"
-          style={{ marginBottom: '-60px' }}
+          style={{ marginBottom: '-42px' }}
           className="act-btn act-border act-border-gray d-flex ms-auto me-4 mb-n2 w-fit"
         >
           <Image src={settingsIcon} alt="download icon" />

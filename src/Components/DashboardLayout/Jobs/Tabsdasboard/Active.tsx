@@ -26,7 +26,7 @@ const Active = ({
   const [activeTab, setActiveTab] = useState<string | null>(null)
   const [localHasJob, setLocalHasJob] = useState(true)
   const router = useRouter()
-  console.log(localHasJob)
+console.log(localHasJob)
   useEffect(() => {
     const fetchData = async () => {
       const params = {
@@ -60,7 +60,7 @@ const Active = ({
 
   return (
     <Container fluid>
-      <Row style={{ paddingLeft: "0 !important", paddingRight: "0 !important" }}>
+      <Row style={{ padding: "0 !important", }}>
         {user.some(u => u.shortlisted_status !== 'Decline') ?
           <>
             <Col md={user?.length > 0 ? 5 : 12} className="jobs-list" style={{ paddingLeft: "0 !important", paddingRight: "0 !important" }}>

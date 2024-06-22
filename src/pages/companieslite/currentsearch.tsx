@@ -6,7 +6,7 @@ import historyIcon from '../../../public/images/dashboard/history_icon.png'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
 import DashboardLayout from '../../Companydashboard'
-import { showToast } from '../../Components/Common/Methods'
+import { showToast, useWindowSize } from '../../Components/Common/Methods'
 import dashboardIcon from '../../../public/images/dashboard/search.gif'
 import { getSearchDashboarddata } from '../api/companiesLite'
 import ModalOverlay from '../../Onboarding/Common/screenOverlay'
@@ -62,13 +62,17 @@ const RolesList = () => {
       })
     }
   }
+  const { width } = useWindowSize()
+  const desktopWidthThreshold = 768
+  const isDesktop = width >= desktopWidthThreshold
+
   return (
     <Gatekeeper>
       <DashboardLayout>
         {dashData.Users && dashData.Users.length > 0 ? (
           <>
             <div className={`${styles['act-list-head']} px-md-5 py-3`}>
-              <div className={styles['act-dashboard-content']}>
+              <div className={isDesktop ? styles['act-dashboard-content'] : styles['act-dashboard-content1']} >
                 <HeadingComponent title="Current Searches" />
               </div>
               <div

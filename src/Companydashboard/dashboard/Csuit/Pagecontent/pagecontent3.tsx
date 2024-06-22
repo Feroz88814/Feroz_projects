@@ -154,7 +154,7 @@ const PageContent2 = (props: any) => {
                   max={parseInt(selectedRange.max)}
                   value={formData['inp2']}
                   onChange={(e: any) => handleInput('inp2', e)}
-                  unit={selectedRange.unit_for_min}
+                  unit={formData['inp2'] > 1 ? 'years' : 'year'}
                   step={1}
                 />
                 <div className="d-flex justify-content-between mt-1">

@@ -127,6 +127,27 @@
   margin-top: 10px;
   /* Add spacing between heading and paragraph */
 }
+.act-dashboard-content1 {
+  flex-grow: 1;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.2392156863)    !important;
+  padding: 10px 10px !important;
+
+  @include respond(mobile) {
+
+    padding: 10px 12px !important;
+
+  }
+}
+
+.act-dashboard-content1 h1 {
+  margin: 0;
+  /* Remove default margin */
+}
+
+.act-dashboard-content1 p {
+  margin-top: 10px;
+  /* Add spacing between heading and paragraph */
+}
 
 .act_dollarIcon {
   position: absolute;
