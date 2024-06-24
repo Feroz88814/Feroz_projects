@@ -190,7 +190,7 @@ const SecurityInfo = ({ data }: any) => {
         <h4 className={styles.head}>Security</h4>
         <Card.Body className="ps-0">
           <div className={`${styles.security_tab} row `}>
-            <div className="form-floating form-group col ">
+            <div className="form-floating form-group col-md-6 ">
               <div className="static-text">Email Id</div>
               {isEditingEmail ? (
                 <>
@@ -268,10 +268,10 @@ const SecurityInfo = ({ data }: any) => {
                 </button>
               )}
             </div>
-            <div className="form-floating form-group col">
+            <div className="form-floating form-group col-md-6">
               <div className="static-text">Phone Number</div>
               <p className="fs-18 fw-semibold">
-                {data?.personalInfo?.phone || '9899898989'}
+                {data?.personalInfo?.phone || '--'}
               </p>
             </div>
           </div>

@@ -19,8 +19,8 @@ import {
 import DynamicForm from './PrevCompanyInfo'
 import { useRouter } from 'next/router'
 import { CommonContext } from '../../Common/GlobalContext'
-// import EditIcon from '../../../../public/images/svg/EditIcon.svg'
-// import Image from 'next/image'
+import EditIcon from '../../../../public/images/svg/EditIcon.svg'
+import Image from 'next/image'
 interface StaticValueProps {
   desc: string
   value: any
@@ -30,6 +30,7 @@ const PersonalInfo = ({
   savedData,
   curCompany,
   setCurStatusChanged,
+  setActiveTab,
 }: any) => {
   const router = useRouter()
   const initialValues = {
@@ -154,7 +155,17 @@ const PersonalInfo = ({
     return (
       <div className="form-floating form-group col-md-6">
         <div className="static-text">{desc}</div>
-        <p className="fs-20">{formattedValue}</p>
+        <p className="fs-20">
+          {formattedValue}
+          <span className="m-2">
+            <Image
+              src={EditIcon}
+              alt=""
+              className={styles.edit}
+              onClick={() => setActiveTab(1)}
+            />
+          </span>
+        </p>
       </div>
     )
   }
@@ -215,7 +226,6 @@ const PersonalInfo = ({
                     />
                   </div>
                   <StaticValue desc="Email" value={savedData?.user_email} />
-                  {/* <Image src={EditIcon} alt="" className="mt-1" /> */}
                   <div
                     className="form-floating form-group col-md-6"
                     id="current-company-info"

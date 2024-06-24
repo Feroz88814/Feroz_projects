@@ -94,6 +94,7 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
       postdata={postdata}
       setLoading={setLoading}
       setReload={setReload}
+      setActiveTab={setActiveTab}
     />
   )
   const Tab2Content = () => (
@@ -138,6 +139,7 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
               tabsData={tabsData}
               onTabSelect={handleTabSelect}
               layout="navLink"
+              selectedTab={activeTab}
             />
           </Card>
           {users && TabContentComponent && <TabContentComponent />}

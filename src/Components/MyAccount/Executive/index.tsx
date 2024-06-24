@@ -84,6 +84,7 @@ const MyAccountExecutive: React.FC<DashboardLayoutProps> = () => {
       savedData={savedData}
       curCompany={curCompany}
       setCurStatusChanged={setCurStatusChanged}
+      setActiveTab={setActiveTab}
     />
   )
   const Tab2Content = () => <SecurityInfo data={myaccount} />
@@ -122,6 +123,7 @@ const MyAccountExecutive: React.FC<DashboardLayoutProps> = () => {
                 tabsData={tabsData}
                 onTabSelect={handleTabSelect}
                 layout="navLink"
+                selectedTab={activeTab}
               />
             </Card>
             {users && TabContentComponent && <TabContentComponent />}

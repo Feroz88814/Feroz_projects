@@ -8,10 +8,16 @@ import ImageDropZone from '../../Common/imageDropZone'
 import { showToast } from '../../Common/Methods'
 import { updateMyprofile } from '../../../pages/api/companiesLite'
 import { getUserdetails } from '../../../pages/api/companiesOnboarding'
-// import EditIcon from '../../../../public/images/svg/EditIcon.svg'
-// import Image from 'next/image'
+import EditIcon from '../../../../public/images/svg/EditIcon.svg'
+import Image from 'next/image'
 
-const PersonalInfo = ({ data, predata, setLoading, setReload }: any) => {
+const PersonalInfo = ({
+  data,
+  predata,
+  setLoading,
+  setReload,
+  setActiveTab,
+}: any) => {
   const [roles, setRoles] = useState<any>([])
   const [image, setImage] = useState<any>()
 
@@ -188,6 +194,14 @@ const PersonalInfo = ({ data, predata, setLoading, setReload }: any) => {
                       <div className="static-text">Email</div>
                       <p className="fs-20 fw-medium txt-primary">
                         {data?.email}
+                        <span className="m-2">
+                          <Image
+                            src={EditIcon}
+                            alt=""
+                            className={styles.edit}
+                            onClick={() => setActiveTab(2)}
+                          />
+                        </span>
                       </p>
                     </div>
                     {/* <Image src={EditIcon} alt="" className={styles.edit} /> */}
