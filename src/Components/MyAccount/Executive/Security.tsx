@@ -1,11 +1,22 @@
-import React from 'react'
+import React, {
+  BaseSyntheticEvent,
+  useRef,
+  useState,
+  KeyboardEvent,
+} from 'react'
 import { Card } from 'react-bootstrap'
 import * as Yup from 'yup'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
 import styles from '../Myaccount.module.scss'
-import { changeCurPassword } from '../../../pages/api/dashboard'
+import {
+  changeCurPassword,
+  changeCurrentDetails,
+} from '../../../pages/api/dashboard'
 import { showToast } from '../../Common/Methods'
 import { useRouter } from 'next/router'
+import Image from 'next/image'
+import EditIcon from '../../../../public/images/svg/EditIcon.svg'
+import { verifyOTP } from '../../../pages/api/onboarding'
 
 const SecurityInfo = ({ data }: any) => {
   const changePassword = {
@@ -49,6 +60,129 @@ const SecurityInfo = ({ data }: any) => {
       })
       .catch((err) => showToast(err.message))
   }
+  const [isEditingEmail, setIsEditingEmail] = useState(false)
+  const [email, setEmail] = useState(data?.personalInfo?.email || '')
+  const [showOtpInput, setShowOtpInput] = useState(false) // State for OTP input visibility
+  const [arrayValue, setArrayValue] = useState<(string | number)[]>([
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+  ])
+  const [showError, setshowError] = useState(false)
+
+  const inputRefs = useRef<(HTMLInputElement | null)[]>([])
+  const onChange = (e: BaseSyntheticEvent, index: number) => {
+    const input = e.target.value
+
+    if (!isNaN(input)) {
+      setArrayValue((preValue: (string | number)[]) => {
+        const newArray = [...preValue]
+        newArray[index] = input
+        return newArray
+      })
+      if (input !== '' && index < arrayValue.length - 1) {
+        inputRefs.current[index + 1]?.focus()
+      }
+    }
+  }
+  const onPaste = (e: React.ClipboardEvent, index: number) => {
+    e.preventDefault()
+    const paste = e.clipboardData.getData('text/plain').split('')
+    if (paste.every((item) => !isNaN(Number(item)))) {
+      let newInputValue = [...arrayValue]
+      for (let i = 0; i < paste.length; i++) {
+        if (index + i < arrayValue.length) {
+          newInputValue[index + i] = paste[i]
+        }
+      }
+      setArrayValue(newInputValue)
+    }
+  }
+
+  const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    const keyCode = parseInt(e.key)
+    if (
+      e.key !== 'Backspace' &&
+      e.key !== 'Delete' &&
+      e.key !== 'Tab' &&
+      !(e.metaKey && e.key === 'v') &&
+      !(keyCode >= 0 && keyCode <= 9)
+    ) {
+      e.preventDefault()
+      arrayValue.join('').length === 6
+        ? setshowError(false)
+        : setshowError(true)
+    }
+  }
+
+  const onKeyUp = (e: KeyboardEvent<HTMLInputElement>, index: number) => {
+    if (e.key === 'Backspace' || e.key === 'Delete') {
+      setArrayValue((prevValue: (string | number)[]) => {
+        const newArray = [...prevValue]
+        newArray[index] = ''
+        return newArray
+      })
+      if (index > 0) {
+        inputRefs.current[index - 1]?.focus()
+      }
+    }
+  }
+  const [validEmail, setvalidEmail] = useState<any>()
+  const [token, setToken] = useState<any>()
+  const handleSaveEmail = () => {
+    const reqBody = {
+      user_email: email,
+    }
+    changeCurrentDetails(reqBody).then((res: any) => {
+      if (res?.data.success) {
+        setShowOtpInput(true) // Show OTP input on save button click
+        setIsEditingEmail(false)
+        setToken(res.data?.token)
+        showToast(res?.data?.message, 'success')
+      } else {
+        showToast(res?.data?.message, 'error')
+      }
+    })
+  }
+  const handleCancelEmail = () => {
+    setEmail(data?.personalInfo?.email)
+    setvalidEmail('')
+    setIsEditingEmail(false)
+  }
+  console.log(showError)
+  const [touch, setTouch] = useState(false)
+  const handleChangeemail = (value: any) => {
+    setEmail(value)
+    setTouch(true)
+    const checkValid =
+      value && value?.match(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}$/)
+    if (checkValid !== null && value.length > 0) {
+      setvalidEmail('')
+    } else {
+      setvalidEmail('InvalidEmail')
+    }
+  }
+  const handleVerifyOtp = () => {
+    const otpValues = arrayValue
+    verifyOTP({ token: token, otp: otpValues.join('') }).then((res: any) => {
+      if (res?.data?.success) {
+        showToast('Your email has been successfully changed', 'success')
+        setshowError(false)
+        setvalidEmail('')
+        setIsEditingEmail(false)
+        setShowOtpInput(false)
+        setTimeout(() => {
+          window.location.reload()
+        }, 1000)
+      } else {
+        showToast(res?.data?.message, 'error')
+        setshowError(true)
+      }
+    })
+  }
 
   return (
     <div>
@@ -58,9 +192,81 @@ const SecurityInfo = ({ data }: any) => {
           <div className={`${styles.security_tab} row `}>
             <div className="form-floating form-group col ">
               <div className="static-text">Email Id</div>
-              <p className="fs-18 fw-semibold">
-                {data?.personalInfo?.email || 'christie.rose@gmail.com'}
-              </p>
+              {isEditingEmail ? (
+                <>
+                  <div>
+                    <input
+                      type="email"
+                      value={email}
+                      onChange={(e) => handleChangeemail(e.target.value)}
+                      className="form-control fs-18"
+                    />
+                    {validEmail && <p className="error my-2">{validEmail}</p>}
+                    <div className="d-flex gap-2 mt-3">
+                      <button
+                        className="act-btn act-btn-primary mt-2 sm"
+                        onClick={handleSaveEmail}
+                        disabled={!touch || validEmail}
+                      >
+                        Save
+                      </button>
+                      <button
+                        className="act-btn mt-2 act-border act-border-gray"
+                        onClick={handleCancelEmail}
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <p className="fs-18 fw-semibold">
+                  {email}
+                  <span className="m-2">
+                    {' '}
+                    <Image
+                      src={EditIcon}
+                      alt=""
+                      onClick={() => {
+                        setIsEditingEmail(true)
+                        setShowOtpInput(false)
+                      }}
+                      className={styles.edit}
+                    />
+                  </span>
+                </p>
+              )}
+              {showOtpInput && ( // OTP input visibility logic
+                <div className="act-otp-inputgroup my-2">
+                  {arrayValue.map((value: string | number, index: number) => (
+                    <input
+                      key={`index-${index}`}
+                      ref={(el) => el && (inputRefs.current[index] = el)}
+                      inputMode="numeric"
+                      maxLength={1}
+                      name="otp"
+                      type="text"
+                      value={String(value)}
+                      onChange={(e) => onChange(e, index)}
+                      onKeyUp={(e) => onKeyUp(e, index)}
+                      onKeyDown={(e) => onKeyDown(e)}
+                      onPaste={(e) => onPaste(e, index)}
+                      className="form-control border-bottom-0 act-otpinput"
+                      autoComplete="off"
+                      accessKey={String(index)}
+                    />
+                  ))}
+                </div>
+              )}
+              {showOtpInput && (
+                <button
+                  className="act-btn act-btn-primary"
+                  disabled={arrayValue.join('').length !== 6}
+                  onClick={handleVerifyOtp}
+                >
+                  Verify OTP
+                </button>
+              )}
             </div>
             <div className="form-floating form-group col">
               <div className="static-text">Phone Number</div>

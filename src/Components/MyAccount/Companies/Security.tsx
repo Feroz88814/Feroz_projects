@@ -15,6 +15,9 @@ import { showToast } from '../../Common/Methods'
 import EyeClose from '../../../../public/images/eyeclose.svg'
 import EyeOpen from '../../../../public/images/eyeopen.svg'
 import Image from 'next/image'
+import EditIcon from '../../../../public/images/svg/EditIcon.svg'
+import { updateMyprofile } from '../../../pages/api/companiesLite'
+import { otpVerify } from '../../../pages/api/companiesOnboarding'
 
 const SecurityInfo = ({ data, predata }: any) => {
   const [showPassword, setShowPassword] = useState(false)
@@ -165,18 +168,59 @@ const SecurityInfo = ({ data, predata }: any) => {
       }
     }
   }
-
+  const [validEmail, setvalidEmail] = useState<any>()
+  const [token, setToken] = useState<any>()
   const handleSaveEmail = () => {
-    console.log('Save button clicked') // Console log for save button click
-    setShowOtpInput(true) // Show OTP input on save button click
-    setIsEditingEmail(false)
-    showToast('Email updated successfully', 'success')
-    // Optionally, you can also send the updated email to the server here.
+    const reqBody = {
+      owner_email: email,
+    }
+    updateMyprofile(reqBody).then((res: any) => {
+      if (res?.data.success) {
+        setShowOtpInput(true) // Show OTP input on save button click
+        setIsEditingEmail(false)
+        setToken(res.data?.token)
+        showToast(res?.data?.message, 'success')
+      } else {
+        showToast(res?.data?.message, 'error')
+      }
+    })
   }
   const handleCancelEmail = () => {
+    setEmail(data?.email)
+    setvalidEmail('')
     setIsEditingEmail(false)
   }
   console.log(showError)
+  const [touch, setTouch] = useState(false)
+  const handleChangeemail = (value: any) => {
+    setEmail(value)
+    setTouch(true)
+    const checkValid =
+      value && value?.match(/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}$/)
+    if (checkValid !== null && value.length > 0) {
+      setvalidEmail('')
+    } else {
+      setvalidEmail('InvalidEmail')
+    }
+  }
+  const handleVerifyOtp = () => {
+    const otpValues = arrayValue
+    otpVerify({ token: token, otp: otpValues.join('') }).then((res: any) => {
+      if (res?.data?.success) {
+        showToast('Your email has been successfully changed', 'success')
+        setshowError(false)
+        setvalidEmail('')
+        setIsEditingEmail(false)
+        setShowOtpInput(false)
+        setTimeout(() => {
+          window.location.reload()
+        }, 1000)
+      } else {
+        showToast(res?.data?.message, 'error')
+        setshowError(true)
+      }
+    })
+  }
   return (
     <div>
       <Card className="mt-4 p-4 pb-3">
@@ -186,34 +230,47 @@ const SecurityInfo = ({ data, predata }: any) => {
             <div className="form-floating form-group col-md-5">
               <div className="static-text">Email Id</div>
               {isEditingEmail ? (
-                <div>
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="form-control fs-18"
-                  />
-                  <div className="d-flex gap-2">
-                    <button
-                      className="act-btn act-btn-primary mt-2"
-                      onClick={handleSaveEmail}
-                    >
-                      Save
-                    </button>
-                    <button
-                      className="act-btn mt-2"
-                      onClick={handleCancelEmail}
-                    >
-                      Cancel
-                    </button>
+                <>
+                  <div>
+                    <input
+                      type="email"
+                      value={email}
+                      onChange={(e) => handleChangeemail(e.target.value)}
+                      className="form-control fs-18"
+                    />
+                    {validEmail && <p className="error my-2">{validEmail}</p>}
+                    <div className="d-flex gap-2 mt-3">
+                      <button
+                        className="act-btn act-btn-primary mt-2 sm"
+                        onClick={handleSaveEmail}
+                        disabled={!touch || validEmail}
+                      >
+                        Save
+                      </button>
+                      <button
+                        className="act-btn mt-2 act-border act-border-gray"
+                        onClick={handleCancelEmail}
+                      >
+                        Cancel
+                      </button>
+                    </div>
                   </div>
-                </div>
+                </>
               ) : (
-                <p
-                  className="fs-18 fw-semibold"
-                  onClick={() => setIsEditingEmail(true)}
-                >
-                  {data?.email}
+                <p className="fs-18 fw-semibold">
+                  {email}
+                  <span className="m-2">
+                    {' '}
+                    <Image
+                      src={EditIcon}
+                      alt=""
+                      onClick={() => {
+                        setIsEditingEmail(true)
+                        setShowOtpInput(false)
+                      }}
+                      className={styles.edit}
+                    />
+                  </span>
                 </p>
               )}
               {showOtpInput && ( // OTP input visibility logic
@@ -239,7 +296,13 @@ const SecurityInfo = ({ data, predata }: any) => {
                 </div>
               )}
               {showOtpInput && (
-                <button className="act-btn act-btn-primary">Verify OTP</button>
+                <button
+                  className="act-btn act-btn-primary"
+                  disabled={arrayValue.join('').length !== 6}
+                  onClick={handleVerifyOtp}
+                >
+                  Verify OTP
+                </button>
               )}
             </div>
             <div className="form-floating form-group col-md-5">

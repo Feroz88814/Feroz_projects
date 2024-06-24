@@ -8,8 +8,8 @@ import ImageDropZone from '../../Common/imageDropZone'
 import { showToast } from '../../Common/Methods'
 import { updateMyprofile } from '../../../pages/api/companiesLite'
 import { getUserdetails } from '../../../pages/api/companiesOnboarding'
-import EditIcon from '../../../../public/images/svg/EditIcon.svg'
-import Image from 'next/image'
+// import EditIcon from '../../../../public/images/svg/EditIcon.svg'
+// import Image from 'next/image'
 
 const PersonalInfo = ({ data, predata, setLoading, setReload }: any) => {
   const [roles, setRoles] = useState<any>([])
@@ -103,7 +103,7 @@ const PersonalInfo = ({ data, predata, setLoading, setReload }: any) => {
         validationSchema={validationSchema}
         onSubmit={onSubmit}
       >
-        {({dirty, setFieldValue }) => (
+        {({ dirty, setFieldValue }) => (
           <Form>
             <Card className="mt-4 p-4">
               <h3 className={styles.head}>Personal Information</h3>
@@ -190,7 +190,7 @@ const PersonalInfo = ({ data, predata, setLoading, setReload }: any) => {
                         {data?.email}
                       </p>
                     </div>
-                    <Image src={EditIcon} alt="" className={styles.edit} />
+                    {/* <Image src={EditIcon} alt="" className={styles.edit} /> */}
                   </div>
                 </div>
               </Card.Body>
