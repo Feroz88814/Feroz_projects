@@ -2,6 +2,7 @@ import React, { ReactNode, useState } from 'react'
 import { Card, Tab } from 'react-bootstrap'
 import {
   CapitalizeFirstLetter,
+  showToast,
   useRemoveBodyBorder,
 } from '../../Common/Methods'
 import myacccountStyle from '../Myaccount.module.scss'
@@ -12,6 +13,8 @@ import MemberShip from './MemberShip'
 import CommunicationsPref from './CommunicationPref'
 import Datafetch from '../../../Onboarding/DataFetching'
 import { getUserdetails } from '../../../pages/api/onboarding'
+import { getProfileDetails } from '../../../pages/api/dashboard'
+import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
 
 interface DashboardLayoutProps {
   children?: ReactNode
@@ -60,15 +63,6 @@ const MyAccountExecutive: React.FC<DashboardLayoutProps> = () => {
       key: 'preferences',
     },
   ]
-  // Tab components
-  const Tab1Content = () => <PersonalInfo data={myaccount} />
-  const Tab2Content = () => <SecurityInfo data={myaccount} />
-  const Tab3Content = () => <MemberShip data={myaccount} />
-  const Tab4Content = () => <CommunicationsPref />
-
-  const tabComponents = [Tab1Content, Tab2Content, Tab3Content, Tab4Content]
-  const [activeTab, setActiveTab] = useState(0)
-  const TabContentComponent = tabComponents[activeTab]
 
   const handleTabSelect = (index: number) => {
     setActiveTab(index)
@@ -79,6 +73,38 @@ const MyAccountExecutive: React.FC<DashboardLayoutProps> = () => {
       SetUsers(res?.data?.data?.[0])
     })
   }, [])
+  const [savedData, setSavedData] = useState<any>({})
+  const [curCompany, setCurCompany] = useState<any>({})
+  const [loading, setLoading] = useState(false)
+  const [curStatusChanged, setCurStatusChanged] = useState(false)
+  // Tab components
+  const Tab1Content = () => (
+    <PersonalInfo
+      data={myaccount}
+      savedData={savedData}
+      curCompany={curCompany}
+      setCurStatusChanged={setCurStatusChanged}
+    />
+  )
+  const Tab2Content = () => <SecurityInfo data={myaccount} />
+  const Tab3Content = () => <MemberShip data={myaccount} />
+  const Tab4Content = () => <CommunicationsPref />
+
+  const tabComponents = [Tab1Content, Tab2Content, Tab3Content, Tab4Content]
+  const [activeTab, setActiveTab] = useState(0)
+  const TabContentComponent = tabComponents[activeTab]
+
+  React.useEffect(() => {
+    setLoading(true)
+    getProfileDetails()
+      .then((res) => {
+        setSavedData(res.data.data[0])
+        setCurCompany(res.data.data[0]?.userAnswers[0])
+        setLoading(false)
+      })
+      .catch((err) => showToast(err.message))
+    //.finally(() => setLoading(false))
+  }, [curStatusChanged])
 
   return (
     <div className={`${myacccountStyle.main_layout}`}>
@@ -98,10 +124,11 @@ const MyAccountExecutive: React.FC<DashboardLayoutProps> = () => {
                 layout="navLink"
               />
             </Card>
-            {TabContentComponent && <TabContentComponent />}
+            {users && TabContentComponent && <TabContentComponent />}
           </Tab.Container>
         )}
       </div>
+      {loading && <ModalOverlay />}
     </div>
   )
 }

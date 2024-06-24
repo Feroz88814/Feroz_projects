@@ -8,7 +8,6 @@ import ImageDropZone from '../../Common/imageDropZone'
 import {
   changeCurrentDetails,
   deletePrevCompany,
-  getProfileDetails,
 } from '../../../pages/api/dashboard'
 import { showToast } from '../../Common/Methods'
 import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
@@ -20,15 +19,18 @@ import {
 import DynamicForm from './PrevCompanyInfo'
 import { useRouter } from 'next/router'
 import { CommonContext } from '../../Common/GlobalContext'
-import EditIcon from '../../../../public/images/svg/EditIcon.svg';
+import EditIcon from '../../../../public/images/svg/EditIcon.svg'
 import Image from 'next/image'
 interface StaticValueProps {
   desc: string
   value: any
 }
-const PersonalInfo = ({ data }: any) => {
-  const [savedData, setSavedData] = useState<any>({})
-  const [curCompany, setCurCompany] = useState<any>({})
+const PersonalInfo = ({
+  data,
+  savedData,
+  curCompany,
+  setCurStatusChanged,
+}: any) => {
   const router = useRouter()
   const initialValues = {
     firstname: savedData?.first_name,
@@ -93,7 +95,7 @@ const PersonalInfo = ({ data }: any) => {
     }
     formData.append('team_size', values.teamsize)
     formData.append('direct_team_size', values.dirteamsize)
-    setLoading(true)
+    //setLoading(true)
     changeCurrentDetails(formData)
       .then((res) => {
         showToast(res.data.message, 'success')
@@ -101,20 +103,19 @@ const PersonalInfo = ({ data }: any) => {
         if (window.location.hash === '#current-company-info') {
           router.push('/executive-dashboard/portfolio')
         } else {
-          setTimeout(() => {
-            window.location.reload()
-          }, 800)
+          // setTimeout(() => {
+          //   window.location.reload()
+          // }, 800)
+          router.reload()
         }
       })
       .catch((err) => showToast(err.message))
-      .finally(() => setLoading(false))
+    // .finally(() => setLoading(false))
   }
 
   const [image, setImage] = useState<any>(null)
 
   const [loading, setLoading] = useState(false)
-
-  const [curStatusChanged, setCurStatusChanged] = useState(false)
 
   const [optionsData, setOptionsData] = useState<any[]>()
   useEffect(() => {
@@ -141,21 +142,11 @@ const PersonalInfo = ({ data }: any) => {
     deletePrevCompany(id)
       .then((res) => {
         showToast(res.data.message)
-        setCurStatusChanged(!curStatusChanged)
+        setCurStatusChanged(true)
       })
       .catch((err) => showToast(err.message))
       .finally(() => setLoading(false))
   }
-  React.useEffect(() => {
-    setLoading(true)
-    getProfileDetails()
-      .then((res) => {
-        setSavedData(res.data.data[0])
-        setCurCompany(res.data.data[0]?.userAnswers[0])
-      })
-      .catch((err) => showToast(err.message))
-      .finally(() => setLoading(false))
-  }, [curStatusChanged])
 
   const StaticValue: React.FC<StaticValueProps> = ({ desc, value }) => {
     const formattedValue = String(value).replace(/_/g, ' ')
@@ -342,8 +333,9 @@ const PersonalInfo = ({ data }: any) => {
                     .map((item: any, index: any) => (
                       <Accordion
                         key={index}
-                        className={`${styles.previous} ${index > 0 ? 'mt-3' : ''
-                          }`}
+                        className={`${styles.previous} ${
+                          index > 0 ? 'mt-3' : ''
+                        }`}
                       >
                         <Accordion.Item eventKey={index + 'key'}>
                           <Accordion.Header>
