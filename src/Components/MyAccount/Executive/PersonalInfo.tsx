@@ -104,10 +104,10 @@ const PersonalInfo = ({
         if (window.location.hash === '#current-company-info') {
           router.push('/executive-dashboard/portfolio')
         } else {
-          // setTimeout(() => {
-          //   window.location.reload()
-          // }, 800)
-          router.reload()
+          setTimeout(() => {
+            window.location.reload()
+          }, 800)
+          //router.reload()
         }
       })
       .catch((err) => showToast(err.message))
@@ -157,14 +157,16 @@ const PersonalInfo = ({
         <div className="static-text">{desc}</div>
         <p className="fs-20">
           {formattedValue}
-          <span className="m-2">
-            <Image
-              src={EditIcon}
-              alt=""
-              className={styles.edit}
-              onClick={() => setActiveTab(1)}
-            />
-          </span>
+          {desc === 'Email' && (
+            <span className="m-2">
+              <Image
+                src={EditIcon}
+                alt=""
+                className={styles.edit}
+                onClick={() => setActiveTab(1)}
+              />
+            </span>
+          )}
         </p>
       </div>
     )
