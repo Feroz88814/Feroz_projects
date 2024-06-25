@@ -149,6 +149,16 @@ const PersonalInfo = ({
       .finally(() => setLoading(false))
   }
 
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (hash) {
+      const element = document.getElementById(hash.substring(1));
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  }, []);
+
   const StaticValue: React.FC<StaticValueProps> = ({ desc, value }) => {
     const formattedValue = String(value).replace(/_/g, ' ')
 
@@ -253,7 +263,7 @@ const PersonalInfo = ({
                 </div>
               </Card.Body>
             </Card>
-            <Card className="mt-4 p-4">
+            <Card id="current-company-info" className="mt-4 p-4">
               <h3 className="fs-24">Current Industry Information</h3>
               <Card.Body className="ps-0">
                 <div className="myaccount_form row">
