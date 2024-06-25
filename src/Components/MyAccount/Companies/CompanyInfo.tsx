@@ -573,7 +573,7 @@ const CompanyInfo = ({
                   </div>
                   <div className={`${styles.company_info} col-md-6`}>
                     <label htmlFor="floatingInput" className="form-label">
-                      The CEO leading your company is:
+                      The CEO leading your company is:*
                     </label>
 
                     <div className="form-floating form-group act-bgtransparent my-3 me-xl-5 pe-xl-5 col-md-10">
