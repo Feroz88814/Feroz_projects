@@ -17,8 +17,13 @@ import { useRouter } from 'next/router'
 import Image from 'next/image'
 import EditIcon from '../../../../public/images/svg/EditIcon.svg'
 import { verifyOTP } from '../../../pages/api/onboarding'
+import EyeClose from '../../../../public/images/eyeclose.svg'
+import EyeOpen from '../../../../public/images/eyeopen.svg'
 
 const SecurityInfo = ({ data }: any) => {
+  const [showPassword, setShowPassword] = useState(false)
+  const [showNewPassword, setShowNewPassword] = useState(false)
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false)
   const changePassword = {
     oldPass: '',
     newPass: '',
@@ -72,7 +77,10 @@ const SecurityInfo = ({ data }: any) => {
     '',
   ])
   const [showError, setshowError] = useState(false)
-
+  const togglePasswordVisibility = () => setShowPassword(!showPassword)
+  const toggleNewPasswordVisibility = () => setShowNewPassword(!showNewPassword)
+  const toggleConfirmPasswordVisibility = () =>
+    setShowConfirmPassword(!showConfirmPassword)
   const inputRefs = useRef<(HTMLInputElement | null)[]>([])
   const onChange = (e: BaseSyntheticEvent, index: number) => {
     const input = e.target.value
@@ -302,6 +310,22 @@ const SecurityInfo = ({ data }: any) => {
                   <label htmlFor="floatingInput" className="form-label fs-20">
                     Type your current password
                   </label>
+                  <span
+                    className="position-absolute"
+                    style={{
+                      right: '10px',
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      cursor: 'pointer',
+                    }}
+                    onClick={togglePasswordVisibility}
+                  >
+                    <Image
+                      src={showPassword ? EyeOpen : EyeClose}
+                      alt="Toggle visibility"
+                      style={{ cursor: 'pointer' }}
+                    />
+                  </span>
                   <ErrorMessage
                     className="error"
                     name="oldPass"
@@ -320,6 +344,22 @@ const SecurityInfo = ({ data }: any) => {
                   <label htmlFor="floatingInput" className="form-label fs-20">
                     Type your new password
                   </label>
+                  <span
+                    className="position-absolute"
+                    style={{
+                      right: '10px',
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      cursor: 'pointer',
+                    }}
+                    onClick={toggleNewPasswordVisibility}
+                  >
+                    <Image
+                      src={showNewPassword ? EyeOpen : EyeClose}
+                      alt="Toggle visibility"
+                      style={{ cursor: 'pointer' }}
+                    />
+                  </span>
                   <ErrorMessage
                     className="error"
                     name="newPass"
@@ -338,6 +378,22 @@ const SecurityInfo = ({ data }: any) => {
                   <label htmlFor="floatingInput" className="form-label fs-20">
                     Retype your password
                   </label>
+                  <span
+                    className="position-absolute"
+                    style={{
+                      right: '10px',
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      cursor: 'pointer',
+                    }}
+                    onClick={toggleConfirmPasswordVisibility}
+                  >
+                    <Image
+                      src={showConfirmPassword ? EyeOpen : EyeClose}
+                      alt="Toggle visibility"
+                      style={{ cursor: 'pointer' }}
+                    />
+                  </span>
                   <ErrorMessage
                     className="error"
                     name="retypePass"
