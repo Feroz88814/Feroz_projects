@@ -13,7 +13,7 @@ const PanelCard = ({ title, number, value, containerId, highlight }: any) => {
     title === 'Profit/Salary' ||
     title === 'Base/Total Compensation' ||
     title === 'Bonus/Total Compensation' ||
-    title === 'Stock/Total Compensations'
+    title === 'Stock/Total Compensation'
       ? {
           median: value?.median,
           Yours: value?.Yours,

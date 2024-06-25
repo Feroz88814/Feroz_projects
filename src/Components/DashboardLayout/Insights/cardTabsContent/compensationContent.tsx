@@ -150,7 +150,7 @@ const CompensationContent = ({ dashData }: any) => {
       highlight: 'yes',
     },
     {
-      title: 'Stock/Total Compensations',
+      title: 'Stock/Total Compensation',
       number: 8.2,
       value: stockBonus,
       containerId: 'chartCompen3',
@@ -178,9 +178,11 @@ const CompensationContent = ({ dashData }: any) => {
           />
         ))}
       </div>
-      {!isDesktop && <div className='d-flex mt-4 justify-content-center'>
-        <NavBarGroup />
-      </div>}
+      {!isDesktop && (
+        <div className="d-flex mt-4 justify-content-center">
+          <NavBarGroup />
+        </div>
+      )}
     </div>
   )
 }
