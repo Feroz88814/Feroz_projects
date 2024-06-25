@@ -12,3 +12,15 @@ export const changeCompanyPassword = async (params: any) => {
     return err.response
   }
 }
+
+export const addTeamMember = async (params: any) => {
+  try {
+    const response = await api.post(
+      base_url_app + '/company/account-control',
+      params,
+    )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}

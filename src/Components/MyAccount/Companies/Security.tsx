@@ -9,7 +9,10 @@ import * as Yup from 'yup'
 import { ErrorMessage, Field, Form, Formik, FieldArray } from 'formik'
 import styles from '../Myaccount.module.scss'
 import { CustomDropdown } from '../../customDropdown'
-import { changeCompanyPassword } from '../../../pages/api/companyMyAccount'
+import {
+  addTeamMember,
+  changeCompanyPassword,
+} from '../../../pages/api/companyMyAccount'
 import { useRouter } from 'next/router'
 import { showToast } from '../../Common/Methods'
 import EyeClose from '../../../../public/images/eyeclose.svg'
@@ -49,16 +52,15 @@ const SecurityInfo = ({ data, predata }: any) => {
   const initialValues = {
     teamMember: [
       {
-        name: '',
-        designation: '',
-        email: '',
+        name: data?.team_data?.[0]?.first_name || '',
+        designation: data?.team_data?.[0]?.designation || '',
+        email: data?.team_data?.[0]?.email || '',
       },
     ],
   }
   const options = [
-    { value: 'Chief Executive Officer', label: 'Chief Executive Officer' },
-    { value: 'C-Suite Executive', label: 'C-Suite Executive' },
-    { value: 'C-Level Successor', label: 'C-Level Successor' },
+    { value: 'CEO Office', label: 'CEO Office' },
+    { value: 'CRHO Office', label: 'CRHO Office' },
   ]
   const passwordSchema = Yup.object().shape({
     oldPass: Yup.string()
@@ -80,6 +82,28 @@ const SecurityInfo = ({ data, predata }: any) => {
     retypePass: Yup.string()
       .required('Re-enter your password')
       .oneOf([Yup.ref('newPass'), ''], 'Passwords must match'),
+  })
+
+  const addTeamSchema = Yup.object({
+    teamMember: Yup.array().of(
+      Yup.object({
+        name: Yup.string()
+          .required('Enter your name')
+          .matches(
+            /^[A-Za-z]+$/,
+            'Name must contain only alphabetic characters',
+          )
+          .min(3, 'Name must be at least 3 characters')
+          .max(50, 'Name must be less than 50 characters'),
+        designation: Yup.string().required('Designation is required'),
+        email: Yup.string()
+          .matches(
+            /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}$/,
+            'Invalid email address',
+          )
+          .required('Enter your email address'),
+      }),
+    ),
   })
 
   const [roles, setRoles] = useState()
@@ -218,6 +242,16 @@ const SecurityInfo = ({ data, predata }: any) => {
       } else {
         showToast(res?.data?.message, 'error')
         setshowError(true)
+      }
+    })
+  }
+  const handleAddMember = (values: any) => {
+    const reqbody = values?.teamMember?.[0]
+    addTeamMember(reqbody).then((res: any) => {
+      if (res?.data.success) {
+        showToast(res?.data?.message, 'success')
+      } else {
+        showToast(res?.data?.message, 'error')
       }
     })
   }
@@ -457,21 +491,21 @@ const SecurityInfo = ({ data, predata }: any) => {
         <Card.Body className="ps-0">
           <Formik
             initialValues={initialValues}
-            onSubmit={async (values) => {
+            validationSchema={addTeamSchema}
+            onSubmit={async (values: any) => {
+              handleAddMember(values)
               alert(JSON.stringify(values, null, 2))
             }}
           >
-            {({ values }) => (
+            {({ values, isValid, dirty, setFieldValue }) => (
               <Form>
                 <FieldArray name="teamMember">
-                  {({ remove, push }) => (
+                  {({ remove }) => (
                     <div className="myaccount_form">
                       {values.teamMember.length > 0 &&
-                        values.teamMember.map((member, index) => (
+                        values.teamMember.map((member: any, index: any) => (
                           <div className="row" key={index}>
-                            <h5 className="fw-semibold">
-                              Team Member {index + 1}
-                            </h5>
+                            <h5 className="fw-semibold">Team Member</h5>
                             <div className="form-floating col-md-4">
                               <Field
                                 type="text"
@@ -501,9 +535,13 @@ const SecurityInfo = ({ data, predata }: any) => {
                                     {...field}
                                     placeholder="Select designation"
                                     values={roles}
-                                    onChange={(selected: any) =>
+                                    onChange={(selected: any) => {
                                       setRoles(selected)
-                                    }
+                                      setFieldValue(
+                                        `teamMember[${index}].designation`,
+                                        selected[0]?.value,
+                                      )
+                                    }}
                                     options={options}
                                   />
                                 )}
@@ -548,7 +586,7 @@ const SecurityInfo = ({ data, predata }: any) => {
                             )}
                           </div>
                         ))}
-                      <button
+                      {/* <button
                         type="button"
                         className="act-btn act-btn-primary"
                         onClick={() =>
@@ -558,6 +596,13 @@ const SecurityInfo = ({ data, predata }: any) => {
                             email: '',
                           })
                         }
+                      >
+                        Add Team Member
+                      </button> */}
+                      <button
+                        type="submit"
+                        disabled={!dirty || !isValid}
+                        className="act-btn act-btn-primary"
                       >
                         Add Team Member
                       </button>
