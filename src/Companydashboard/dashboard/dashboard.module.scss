@@ -73,7 +73,7 @@
 
 .act-table-head {
   display: flex;
-  padding: 16px 0 16px 20px !important;
+  padding: 16px 16px 16px 20px !important;
   border-bottom: 1px solid #8080803d;
 
   @include respond(mobile) {
