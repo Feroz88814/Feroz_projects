@@ -45,14 +45,17 @@ function Leaders({ teamcards, heading }: any) {
           dangerouslySetInnerHTML={{ __html: heading }}
         />
         <div className={`${styles.leader_grid} gsp-team-wrap`}>
-          {teamcards.map((teams: any, index: any) => (
+          {teamcards?.map((teams: any, index: any) => (
             <div key={index} className={`${styles.leader_card} gsp-team`}>
               <div className={styles.bg_shape}>
                 <Image
                   className="w-100 h-auto"
                   width={150}
                   height={150}
-                  src={teams.image}
+                  src={
+                    teams?.image ||
+                    'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
+                  }
                   alt=""
                   objectFit="cover"
                 />
@@ -61,11 +64,13 @@ function Leaders({ teamcards, heading }: any) {
                 <div>
                   <div className={styles['leader-cardes-left']}>
                     <p className="fs-20 fw-medium">{teams.title}</p>
-                    <Image
-                      className={`${styles['act-linkdinIcon']}`}
-                      src={linkedin}
-                      alt="Linkdin icon"
-                    />
+                    {teams?.linkedIn && (
+                      <Image
+                        className={`${styles['act-linkdinIcon']}`}
+                        src={linkedin}
+                        alt="Linkdin icon"
+                      />
+                    )}
                   </div>
                   <p className={`${styles.leader_card_des} fs-16 fw-reg mt-1`}>
                     {teams.designation}

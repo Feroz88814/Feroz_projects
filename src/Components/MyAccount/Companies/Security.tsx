@@ -83,7 +83,10 @@ const SecurityInfo = ({ data, predata }: any) => {
       .required('Re-enter your password')
       .oneOf([Yup.ref('newPass'), ''], 'Passwords must match'),
   })
-
+  console.log(
+    data?.team_data?.[0]?.designation,
+    'data?.team_data?.[0]?.designation',
+  )
   const addTeamSchema = Yup.object({
     teamMember: Yup.array().of(
       Yup.object({
@@ -106,7 +109,10 @@ const SecurityInfo = ({ data, predata }: any) => {
     ),
   })
 
-  const [roles, setRoles] = useState()
+  const [roles, setRoles] = useState(
+    options.filter((va) => va.value === data?.team_data?.[0]?.designation) ||
+      '',
+  )
   const handleChangePassword = (data: any) => {
     const pwdData = {
       current_password: data.oldPass,
@@ -123,7 +129,7 @@ const SecurityInfo = ({ data, predata }: any) => {
       })
       .catch((err) => showToast(err.message))
   }
-
+  console.log(roles, 'rolesroles')
   const handleDeleteAccount = () => {
     console.log(predata)
     // deleteMyaccount(data?.company_id).then((res) => {
