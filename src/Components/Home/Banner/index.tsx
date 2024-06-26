@@ -9,6 +9,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useRouter } from 'next/router'
 import Poster from '../../../../public/images/Banners/homebanner.webp'
+import { CommonContext } from '../../Common/GlobalContext'
 
 interface BannerProps {
   videoUrl?: string
@@ -36,6 +37,7 @@ const Banner: React.FC<BannerProps> = ({
   buttonURL2,
 }) => {
   const textRef = useRef<HTMLDivElement>(null)
+  const { userLoggedIn, userDetails } = React.useContext(CommonContext)
 
   useEffect(() => {
     if (textRef.current) {
@@ -103,6 +105,11 @@ const Banner: React.FC<BannerProps> = ({
   const router = useRouter()
   const isExecutivesPage = router.pathname === '/executives'
   const isCompaniesPage = router.pathname === '/companies'
+  const link = userLoggedIn
+    ? `/${
+        userDetails?.company_id ? 'companieslite' : 'executive-dashboard'
+      }/dashboard`
+    : 'companies/buildcompany'
 
   return (
     <section className={`${styles.act_bannerwrapper} px-0`}>
@@ -175,7 +182,7 @@ const Banner: React.FC<BannerProps> = ({
                   <div className={styles.act_btngroup}>
                     {buttonText && (
                       <Link
-                        href={'companies/buildcompany'}
+                        href={link}
                         className="act-btn act-btn-auto act-btn-default gsp-link"
                       >
                         {buttonText}

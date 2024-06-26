@@ -11,7 +11,6 @@ import React from 'react'
 import { CommonContext } from '../Components/Common/GlobalContext'
 
 export default function Home({ data, error }: any) {
-
   const { userLoggedIn, userDetails } = React.useContext(CommonContext)
 
   if (error) {

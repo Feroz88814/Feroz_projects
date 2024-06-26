@@ -28,7 +28,9 @@ const Companies = ({ data, error }: any) => {
         videoUrl="video/executive12.mp4"
         bannerText={data?.banner?.heading}
         bannerDescription={data.banner.subText}
-        buttonText={!userLoggedIn && data?.banner?.cta.company.text}
+        buttonText={
+          userLoggedIn ? 'My Dashboard' : data?.banner?.cta.company.text
+        }
         buttonText2={!userLoggedIn && data?.banner?.cta.acquire.text}
         buttonURL={data?.banner?.cta.company.url}
         buttonURL2={data?.banner?.cta.acquire.url}
