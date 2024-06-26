@@ -91,7 +91,7 @@ const PersonalInfo = ({
     formData.append('mobile', values.phone)
     formData.append('location', values.location)
     // formData.append('company', values.company)
-    if (image !== undefined) {
+    if (image) {
       formData.append('user_profile', image)
     }
     formData.append('team_size', values.teamsize)
@@ -115,6 +115,8 @@ const PersonalInfo = ({
   }
 
   const [image, setImage] = useState<any>(null)
+
+  console.log("imageeee", image)
 
   const [loading, setLoading] = useState(false)
 
