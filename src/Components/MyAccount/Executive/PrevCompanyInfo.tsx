@@ -102,7 +102,7 @@ const DynamicForm = ({
                 <>
                   {values.prevCompanies.map((_: any, index: any) => (
                     <Accordion
-                      defaultActiveKey={index + 'key'}
+                      // defaultActiveKey={index + 'key'}
                       key={index}
                       className={`${styles.previous} mt-3`}
                     >

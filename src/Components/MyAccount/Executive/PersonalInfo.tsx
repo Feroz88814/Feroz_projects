@@ -162,7 +162,9 @@ const PersonalInfo = ({
   }, []);
 
   const StaticValue: React.FC<StaticValueProps> = ({ desc, value }) => {
-    const formattedValue = String(value).replace(/_/g, ' ')
+    const formatDate = (dateString: string) => dateString.split('T')[0];
+    const formattedValue = desc === 'Start Date' || desc === 'End Date' ? formatDate(value) : value;
+    // const formattedValue = String(value).replace(/_/g, ' ')
 
     return (
       <div className="form-floating form-group col-md-6">
@@ -357,9 +359,8 @@ const PersonalInfo = ({
                     .map((item: any, index: any) => (
                       <Accordion
                         key={index}
-                        className={`${styles.previous} ${
-                          index > 0 ? 'mt-3' : ''
-                        }`}
+                        className={`${styles.previous} ${index > 0 ? 'mt-3' : ''
+                          }`}
                       >
                         <Accordion.Item eventKey={index + 'key'}>
                           <Accordion.Header>
