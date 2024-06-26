@@ -77,6 +77,7 @@ const DynamicForm = ({
         showToast(res.data.message, 'success')
         setCurStatusChanged((prev: any) => !prev)
         resetForm()
+        
       })
       .catch((err) => showToast(err.message))
       .finally(() => setLoading(false))

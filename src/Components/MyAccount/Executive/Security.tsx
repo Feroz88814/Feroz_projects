@@ -55,6 +55,7 @@ const SecurityInfo = ({ data }: any) => {
       new_password: data.newPass,
       confirm_password: data.retypePass,
     }
+
     changeCurPassword(pwdData)
       .then((res) => {
         if (res.data.success) {

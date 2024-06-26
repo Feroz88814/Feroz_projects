@@ -22,6 +22,7 @@ const CompanyInfo = ({
   postdata,
   setLoading,
   setReload,
+  setActiveTab
 }: any) => {
   const [image, setImage] = useState<any>()
   const [typebusiness, setTypeBusiness] = useState([
@@ -199,8 +200,9 @@ const CompanyInfo = ({
           getUserdetails()
           showToast('Profile updated successfully', 'success')
           setReload(true)
+
           setTimeout(() => {
-            window.location.reload()
+            setActiveTab(1)
           }, 100)
         } else {
           showToast('Something went wrong, please try again later')

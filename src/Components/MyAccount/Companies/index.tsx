@@ -104,6 +104,7 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
       postdata={postdata}
       setLoading={setLoading}
       setReload={setReload}
+      setActiveTab={setActiveTab}
     />
   )
   const Tab3Content = () => <SecurityInfo data={users} predata={data} />
