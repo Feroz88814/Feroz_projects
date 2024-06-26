@@ -130,12 +130,12 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
       <div className={`${myacccountStyle.inner_layout}`}>
         <Tab.Container id="myaccount" defaultActiveKey="0">
           <Card className={`p-4 pb-0 ${myacccountStyle.sticky_card}`}>
-            <h1 className="h2 fw-semibold fs-32">
+           {!loading && <h1 className="h2 fw-semibold fs-32">
               {CapitalizeFirstLetter(myaccount?.personalInfo.firstname) +
                 ' ' +
                 CapitalizeFirstLetter(myaccount?.personalInfo.lastname) +
                 "'s Account"}{' '}
-            </h1>
+            </h1>}
             <CustomTabs
               tabsData={tabsData}
               onTabSelect={handleTabSelect}

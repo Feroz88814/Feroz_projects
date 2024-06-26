@@ -299,7 +299,10 @@ const SecurityInfo = ({ data }: any) => {
           >
             <Form className="myaccount_form row">
               <div className={`${styles.security_tab} row `}>
-                <div className="form-floating col-md-4">
+                <div className="col-md-4">
+                  <div className='form-floating position-relative'>
+
+             
                   <Field
                     type="password"
                     className="form-control act-border-gray fs-20"
@@ -327,13 +330,17 @@ const SecurityInfo = ({ data }: any) => {
                       style={{ cursor: 'pointer' }}
                     />
                   </span>
+                  </div>
                   <ErrorMessage
                     className="error"
                     name="oldPass"
                     component="div"
                   />
                 </div>
-                <div className="form-floating col-md-4">
+                <div className=" col-md-4">
+                  <div className='form-floating position-relative'>
+
+               
                   <Field
                     type="password"
                     className="form-control act-border-gray fs-20"
@@ -361,13 +368,17 @@ const SecurityInfo = ({ data }: any) => {
                       style={{ cursor: 'pointer' }}
                     />
                   </span>
+                  </div>
                   <ErrorMessage
                     className="error"
                     name="newPass"
                     component="div"
                   />
                 </div>
-                <div className="form-floating col-md-4">
+                <div className="col-md-4">
+                  <div className='form-floating position-relative'>
+
+                 
                   <Field
                     type="password"
                     className="form-control act-border-gray fs-20"
@@ -395,6 +406,7 @@ const SecurityInfo = ({ data }: any) => {
                       style={{ cursor: 'pointer' }}
                     />
                   </span>
+                  </div>
                   <ErrorMessage
                     className="error"
                     name="retypePass"

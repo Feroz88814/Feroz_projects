@@ -27,10 +27,9 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
     userData?.min_experience_in_role || 0,
   )
 
-  // useRef to track whether useEffect has already been executed
+
   const isMounted = useRef(false)
 
-  // Set selected options based on userData, but only on initial render
   React.useEffect(() => {
     if (
       !isMounted.current &&
@@ -42,7 +41,7 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
         (area: string) => options.some((option: any) => option.label === area),
       )
       setSelectedOptions(defaultSelections)
-      isMounted.current = true // Set to true after initial render
+      isMounted.current = true
     }
   }, [options])
 
@@ -109,6 +108,7 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
     companyUpdateSearch(reqPayload)
       .then((res) => {
         if (res.data.success) {
+          showToast("Preferences are updated", 'success')
           const link = `/companieslite/officers/${res?.data?.data?.[0]?.candidate_type}/${res?.data?.data?.[0]?._id}`
           window.location.href = link
         } else showToast('Something went wrong')

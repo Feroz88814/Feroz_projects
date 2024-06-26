@@ -366,75 +366,83 @@ const SecurityInfo = ({ data, predata }: any) => {
           >
             <Form className="myaccount_form">
               <div className={`${styles.security_tab} row`}>
-                <div className="form-floating col-md-4">
-                  <Field
-                    type={showPassword ? 'text' : 'password'}
-                    className="form-control act-border-gray fs-20"
-                    name="oldPass"
-                    id="oldPass"
-                    autoComplete="off"
-                    placeholder=" "
-                  />
-                  <label htmlFor="oldPass" className="form-label fs-20">
-                    Type your current password
-                  </label>
-                  <span
-                    className="position-absolute"
-                    style={{
-                      right: '10px',
-                      top: '50%',
-                      transform: 'translateY(-50%)',
-                      cursor: 'pointer',
-                    }}
-                    onClick={togglePasswordVisibility}
-                  >
-                    <Image
-                      src={showPassword ? EyeOpen : EyeClose}
-                      alt="Toggle visibility"
-                      style={{ cursor: 'pointer' }}
+                <div className="col-md-4">
+                  <div className='form-floating position-relative'>
+                    <Field
+                      type={showPassword ? 'text' : 'password'}
+                      className="form-control act-border-gray fs-20"
+                      name="oldPass"
+                      id="oldPass"
+                      autoComplete="off"
+                      placeholder=" "
                     />
-                  </span>
+                    <label htmlFor="oldPass" className="form-label fs-20">
+                      Type your current password
+                    </label>
+                    <span
+                      className="position-absolute"
+                      style={{
+                        right: '10px',
+                        top: '50%',
+                        transform: 'translateY(-50%)',
+                        cursor: 'pointer',
+                      }}
+                      onClick={togglePasswordVisibility}
+                    >
+                      <Image
+                        src={showPassword ? EyeOpen : EyeClose}
+                        alt="Toggle visibility"
+                        style={{ cursor: 'pointer' }}
+                      />
+                    </span>
+                  </div>
+
                   <ErrorMessage
                     className="error"
                     name="oldPass"
                     component="div"
                   />
                 </div>
-                <div className="form-floating col-md-4">
-                  <Field
-                    type={showNewPassword ? 'text' : 'password'}
-                    className="form-control act-border-gray fs-20"
-                    name="newPass"
-                    id="newPass"
-                    autoComplete="off"
-                    placeholder=" "
-                  />
-                  <label htmlFor="newPass" className="form-label fs-20">
-                    Type your new password
-                  </label>
-                  <span
-                    className="position-absolute"
-                    style={{
-                      right: '10px',
-                      top: '50%',
-                      transform: 'translateY(-50%)',
-                      cursor: 'pointer',
-                    }}
-                    onClick={toggleNewPasswordVisibility}
-                  >
-                    <Image
-                      src={showNewPassword ? EyeOpen : EyeClose}
-                      alt="Toggle visibility"
-                      style={{ cursor: 'pointer' }}
+                <div className=" col-md-4">
+                  <div className='form-floating position-relative'>
+                    <Field
+                      type={showNewPassword ? 'text' : 'password'}
+                      className="form-control act-border-gray fs-20"
+                      name="newPass"
+                      id="newPass"
+                      autoComplete="off"
+                      placeholder=" "
                     />
-                  </span>
+                    <label htmlFor="newPass" className="form-label fs-20">
+                      Type your new password
+                    </label>
+                    <span
+                      className="position-absolute"
+                      style={{
+                        right: '10px',
+                        top: '50%',
+                        transform: 'translateY(-50%)',
+                        cursor: 'pointer',
+                      }}
+                      onClick={toggleNewPasswordVisibility}
+                    >
+                      <Image
+                        src={showNewPassword ? EyeOpen : EyeClose}
+                        alt="Toggle visibility"
+                        style={{ cursor: 'pointer' }}
+                      />
+                    </span>
+                  </div>
                   <ErrorMessage
                     className="error"
                     name="newPass"
                     component="div"
                   />
                 </div>
-                <div className="form-floating col-md-4">
+                <div className="col-md-4">
+                  <div className='form-floating position-relative'>
+
+           
                   <Field
                     type={showConfirmPassword ? 'text' : 'password'}
                     className="form-control act-border-gray fs-20"
@@ -462,6 +470,7 @@ const SecurityInfo = ({ data, predata }: any) => {
                       style={{ cursor: 'pointer' }}
                     />
                   </span>
+                  </div>
                   <ErrorMessage
                     className="error"
                     name="retypePass"
