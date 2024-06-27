@@ -12,6 +12,7 @@ import { CustomDropdown } from '../../customDropdown'
 import {
   addTeamMember,
   changeCompanyPassword,
+  deleteTeamMember,
 } from '../../../pages/api/companyMyAccount'
 import { useRouter } from 'next/router'
 import { showToast } from '../../Common/Methods'
@@ -256,6 +257,22 @@ const SecurityInfo = ({ data, predata }: any) => {
     addTeamMember(reqbody).then((res: any) => {
       if (res?.data.success) {
         showToast(res?.data?.message, 'success')
+        setTimeout(() => {
+          window.location.reload()
+        }, 1000)
+      } else {
+        showToast(res?.data?.message, 'error')
+      }
+    })
+  }
+  const handleDeleteTeammember = () => {
+    const id = data?.team_data?.[0]?._id
+    deleteTeamMember(id).then((res: any) => {
+      if (res?.data.success) {
+        setTimeout(() => {
+          window.location.reload()
+        }, 1000)
+        showToast(res?.data?.message, 'success')
       } else {
         showToast(res?.data?.message, 'error')
       }
@@ -367,7 +384,7 @@ const SecurityInfo = ({ data, predata }: any) => {
             <Form className="myaccount_form">
               <div className={`${styles.security_tab} row`}>
                 <div className="col-md-4">
-                  <div className='form-floating position-relative'>
+                  <div className="form-floating position-relative">
                     <Field
                       type={showPassword ? 'text' : 'password'}
                       className="form-control act-border-gray fs-20"
@@ -404,7 +421,7 @@ const SecurityInfo = ({ data, predata }: any) => {
                   />
                 </div>
                 <div className=" col-md-4">
-                  <div className='form-floating position-relative'>
+                  <div className="form-floating position-relative">
                     <Field
                       type={showNewPassword ? 'text' : 'password'}
                       className="form-control act-border-gray fs-20"
@@ -440,36 +457,34 @@ const SecurityInfo = ({ data, predata }: any) => {
                   />
                 </div>
                 <div className="col-md-4">
-                  <div className='form-floating position-relative'>
-
-           
-                  <Field
-                    type={showConfirmPassword ? 'text' : 'password'}
-                    className="form-control act-border-gray fs-20"
-                    name="retypePass"
-                    id="retypePass"
-                    autoComplete="off"
-                    placeholder=" "
-                  />
-                  <label htmlFor="retypePass" className="form-label fs-20">
-                    Re-type your password
-                  </label>
-                  <span
-                    className="position-absolute"
-                    style={{
-                      right: '10px',
-                      top: '50%',
-                      transform: 'translateY(-50%)',
-                      cursor: 'pointer',
-                    }}
-                    onClick={toggleConfirmPasswordVisibility}
-                  >
-                    <Image
-                      src={showConfirmPassword ? EyeOpen : EyeClose}
-                      alt="Toggle visibility"
-                      style={{ cursor: 'pointer' }}
+                  <div className="form-floating position-relative">
+                    <Field
+                      type={showConfirmPassword ? 'text' : 'password'}
+                      className="form-control act-border-gray fs-20"
+                      name="retypePass"
+                      id="retypePass"
+                      autoComplete="off"
+                      placeholder=" "
                     />
-                  </span>
+                    <label htmlFor="retypePass" className="form-label fs-20">
+                      Re-type your password
+                    </label>
+                    <span
+                      className="position-absolute"
+                      style={{
+                        right: '10px',
+                        top: '50%',
+                        transform: 'translateY(-50%)',
+                        cursor: 'pointer',
+                      }}
+                      onClick={toggleConfirmPasswordVisibility}
+                    >
+                      <Image
+                        src={showConfirmPassword ? EyeOpen : EyeClose}
+                        alt="Toggle visibility"
+                        style={{ cursor: 'pointer' }}
+                      />
+                    </span>
                   </div>
                   <ErrorMessage
                     className="error"
@@ -508,8 +523,10 @@ const SecurityInfo = ({ data, predata }: any) => {
             initialValues={initialValues}
             validationSchema={addTeamSchema}
             onSubmit={async (values: any) => {
+              console.log(
+                'data?.team_data?.[0]?data?.team_data?.[0]?data?.team_data?.[0]?',
+              )
               handleAddMember(values)
-              alert(JSON.stringify(values, null, 2))
             }}
           >
             {({ values, isValid, dirty, setFieldValue }) => (
@@ -529,6 +546,9 @@ const SecurityInfo = ({ data, predata }: any) => {
                                 id={`teamMember.${index}.name`}
                                 autoComplete="off"
                                 placeholder=" "
+                                disabled={
+                                  data?.access_role === 'Admin' ? false : true
+                                }
                               />
                               <label
                                 htmlFor={`teamMember.${index}.name`}
@@ -557,6 +577,11 @@ const SecurityInfo = ({ data, predata }: any) => {
                                         selected[0]?.value,
                                       )
                                     }}
+                                    disabled={
+                                      data?.access_role === 'Admin'
+                                        ? false
+                                        : true
+                                    }
                                     options={options}
                                   />
                                 )}
@@ -575,6 +600,9 @@ const SecurityInfo = ({ data, predata }: any) => {
                                 id={`teamMember.${index}.email`}
                                 autoComplete="off"
                                 placeholder=" "
+                                disabled={
+                                  data?.access_role === 'Admin' ? false : true
+                                }
                               />
                               <label
                                 htmlFor={`teamMember.${index}.email`}
@@ -614,19 +642,32 @@ const SecurityInfo = ({ data, predata }: any) => {
                       >
                         Add Team Member
                       </button> */}
-                      <button
-                        type="submit"
-                        disabled={!dirty || !isValid}
-                        className="act-btn act-btn-primary"
-                      >
-                        Add Team Member
-                      </button>
+                      {data?.team_data?.length !== 1 &&
+                        data?.access_role === 'Admin' && (
+                          <button
+                            type="submit"
+                            disabled={!dirty || !isValid}
+                            className="act-btn act-btn-primary"
+                          >
+                            Add Team Member
+                          </button>
+                        )}
                     </div>
                   )}
                 </FieldArray>
               </Form>
             )}
           </Formik>
+          {data?.team_data?.length === 1 && data?.access_role === 'Admin' && (
+            <div>
+              <button
+                className="act-btn act-btn-primary"
+                onClick={handleDeleteTeammember}
+              >
+                Delete
+              </button>
+            </div>
+          )}
         </Card.Body>
       </Card>
 
