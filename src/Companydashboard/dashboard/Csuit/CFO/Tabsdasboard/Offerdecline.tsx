@@ -1,8 +1,7 @@
 import React, { useState } from 'react'
-import CustomTabs from '../../../../Common/customTabs'
 import styles from './tabsdashboard.module.scss'
 import ProfileContent from '../Tabscontent/Profile/Profile1'
-import { useWindowSize } from '../../../../../Components/Common/Methods'
+
 
 const OfferDeclined = (props: any) => {
   const { setLoading, searchParams } = props
@@ -25,11 +24,12 @@ const OfferDeclined = (props: any) => {
     setActiveTab(shortlistedId)
   }
 
+  console.log(handleTabSelect)
   React.useEffect(() => {
     setActiveTab(props?.userData?.[0]?.shortlisted_id)
   }, [props?.userData])
 
-  const { width } = useWindowSize()
+
 
   const filteredUserData = props.userData?.filter(
     (userData: any) => userData.shortlisted_id === activeTab,
@@ -43,11 +43,11 @@ const OfferDeclined = (props: any) => {
         </p>
       ) : (
         <div className="row">
-          <CustomTabs
+          {/* <CustomTabs
             tabsData={props.userData}
             onTabSelect={handleTabSelect}
             layout={width < 768 ? 'buttonTabs' : undefined}
-          />
+          /> */}
           {/* tabs cntent */}
           <div
             className={`${styles['act-cardtab-content']} col-md-8 mt-3 mt-md-0`}

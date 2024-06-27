@@ -1,18 +1,23 @@
 import React, { useState } from 'react'
-import CustomTabs from '../../../../Common/customTabs'
 import styles from './tabsdashboard.module.scss'
 import ProfileContent from '../Tabscontent/Profile/Profile1'
 import { useWindowSize } from '../../../../../Components/Common/Methods'
+import ContentModal from '../Preferences/ModalContent/ContentModal'
+import CardTabs from '../../../../Common/cardTabs'
 
 const ShortListed = (props: any) => {
   const { setLoading, searchParams } = props
   const [activeTab, setActiveTab] = useState<string>(
     (props?.userData && props?.userData[0]?.shortlisted_id) || '',
+    
   )
+  const [showModal, setShowModal] = useState<boolean>(false);
 
   const handleTabSelect = (shortlistedId: string) => {
     setActiveTab(shortlistedId)
-  }
+    setShowModal(true);
+  } 
+  const handleClose = () => setShowModal(false);
 
   React.useEffect(() => {
     setActiveTab(props?.userData?.[0]?.shortlisted_id)
@@ -32,7 +37,7 @@ const ShortListed = (props: any) => {
         </p>
       ) : (
         <div className="row">
-          <CustomTabs
+          <CardTabs
             tabsData={props.userData}
             onTabSelect={handleTabSelect}
             layout={width < 768 ? 'buttonTabs' : undefined}
@@ -40,12 +45,23 @@ const ShortListed = (props: any) => {
           <div
             className={`${styles['act-cardtab-content']} col-md-8 mt-3 mt-lg-0`}
           >
-            <ProfileContent
+            {width < 768 ? <ContentModal
+              show={showModal}
+              handleClose={handleClose}
               filteredUserData={filteredUserData}
               setLoading={setLoading}
               searchParams={searchParams}
               onTabChange={props.onTabChange}
-            />
+              title="Shortlisted"
+
+            /> :
+              <ProfileContent
+                filteredUserData={filteredUserData}
+                setLoading={setLoading}
+                searchParams={searchParams}
+                onTabChange={props.onTabChange}
+                
+              />}
           </div>
         </div>
       )}

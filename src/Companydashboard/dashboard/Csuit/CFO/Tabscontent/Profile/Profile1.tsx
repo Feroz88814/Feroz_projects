@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React from 'react'
 import ProfileHead from '../../Profilehead'
 import styles from '../../Tabsdasboard/tabsdashboard.module.scss'
 import TotalExprience from '../../../../../../Components/DashboardLayout/Portfolio/totalExprience'
@@ -7,11 +7,11 @@ import WorkExperience from '../../../../../../Components/DashboardLayout/Portfol
 import axios from 'axios'
 import { base_url } from '../../../../../../pages/api/base'
 import Achievements from '../../../../../../Components/DashboardLayout/Portfolio/Achievements'
-import { useWindowSize } from '../../../../../../Components/Common/Methods'
+
 // import TotalExprience from '../../Tabsdasboard/Totalexp'
 
 const Profile1 = ({ filteredUserData, setLoading, searchParams, onTabChange }: any) => {
-  const [show, setShow] = useState(false)
+
   const isWithdrawn = filteredUserData[0]?.shortlisted_status === 'Withdrawn'
   const companyInfo =
     filteredUserData?.[0]?.user_experience?.[0]?.totalExperienceByRole?.[0]
@@ -45,14 +45,8 @@ const Profile1 = ({ filteredUserData, setLoading, searchParams, onTabChange }: a
       })
       .catch((err: any) => alert(err.message))
   }, [])
-  const { width } = useWindowSize()
-  const desktopWidthThreshold = 768
-  const isDesktop = width >= desktopWidthThreshold
-  const handleClick = () => {
-    if (!isDesktop) {
-      setShow(!show);
-    }
-  }
+
+ 
 
   return (
     <div>
@@ -60,8 +54,8 @@ const Profile1 = ({ filteredUserData, setLoading, searchParams, onTabChange }: a
         <>
           <div
             className={`${isWithdrawn ? styles['act-profile-withdrawn'] : ''}`}
-            onClick={handleClick}
-            style={{ cursor: !isDesktop ? 'pointer' : 'default' }}
+            
+            style={{ cursor:'default' }}
           >
             {filteredUserData && filteredUserData.length > 0 && (
               <ProfileHead
@@ -78,7 +72,7 @@ const Profile1 = ({ filteredUserData, setLoading, searchParams, onTabChange }: a
               />
             )}
           </div>
-          {(show || isDesktop) && <div
+       <div
             className={`d-flex flex-column gap-3 m-lg-4 mt-2 ${isWithdrawn ? styles['act-profile-withdrawn'] : ''
               }`}
           >
@@ -107,7 +101,7 @@ const Profile1 = ({ filteredUserData, setLoading, searchParams, onTabChange }: a
                 userRole={userRole}
               />
             )}
-          </div>}
+          </div>
         </>
       )}
     </div>
