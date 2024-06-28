@@ -36,7 +36,9 @@ const PersonalInfo = ({
   const initialValues = {
     firstname: savedData?.first_name,
     lastname: savedData?.last_name,
-    phone: savedData?.mobile,
+    phone: savedData?.mobile?.startsWith('+')
+      ? savedData?.mobile
+      : `+1${savedData?.mobile}`,
     location: curCompany?.location,
     teamsize: curCompany?.team_size,
     dirteamsize: curCompany?.direct_team_size,
@@ -116,7 +118,7 @@ const PersonalInfo = ({
 
   const [image, setImage] = useState<any>(null)
 
-  console.log("imageeee", image)
+  console.log('imageeee', image)
 
   const [loading, setLoading] = useState(false)
 
@@ -150,14 +152,14 @@ const PersonalInfo = ({
   }
 
   useEffect(() => {
-    const hash = window.location.hash;
+    const hash = window.location.hash
     if (hash) {
-      const element = document.getElementById(hash.substring(1));
+      const element = document.getElementById(hash.substring(1))
       if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
+        element.scrollIntoView({ behavior: 'smooth' })
       }
     }
-  }, []);
+  }, [])
 
   const StaticValue: React.FC<StaticValueProps> = ({ desc, value }) => {
     const formatDate = (dateString: string) => dateString.split('T')[0];
@@ -254,7 +256,7 @@ const PersonalInfo = ({
                       onChange={(e: any) => handlePhoneChange(e, setFieldValue)}
                     />
                     <label htmlFor="floatingInput" className="form-label fs-20">
-                      Phone Number
+                      Phone Number*
                     </label>
                     <ErrorMessage
                       className="error"
