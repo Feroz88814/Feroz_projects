@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import styles from '../../Companydashboard/dashboard/dashboard.module.scss'
 import { Dropdown } from 'react-bootstrap'
 import BackIcon from '../../Components/Common/BackIcon'
@@ -26,12 +26,12 @@ const TableHeading = ({
     })
   })
   const uniqueIndustries = [...new Set(allIndustries)]
-
+  const [selectedItem, setSelectedItem] = useState('All Sectors');
   const handleFilterChange = (selectedIndustry: string) => {
     if (selectedIndustry === 'all') {
-      onFilterChange(industryData)
+      onFilterChange(industryData);
+      setSelectedItem('All Sectors');
     } else {
-      // Filter the data based on selected industry
       const filteredData = industryData.map((item: any) => {
         const filteredUsers = item.users.filter(
           (user: any) =>
@@ -42,13 +42,14 @@ const TableHeading = ({
                 answer.answer &&
                 answer.answer.includes(selectedIndustry),
             ),
-        )
-        return { ...item, users: filteredUsers }
-      })
-
-      onFilterChange(filteredData)
+        );
+        return { ...item, users: filteredUsers };
+      });
+      onFilterChange(filteredData);
+      setSelectedItem(selectedIndustry.replace(/_/g, ' '));
     }
-  }
+  };
+
   const router = useRouter()
   const handlePrevStep = () => {
     router.push('/companieslite/currentsearch')
@@ -74,7 +75,7 @@ const TableHeading = ({
             variant=""
             className={`${styles['act-dropdown-content']} border-black fw-semibold`}
           >
-            All Sectors
+            {selectedItem}
           </Dropdown.Toggle>
           <Dropdown.Menu className="fs-16 w-100 dropdown-style">
             <Dropdown.Item

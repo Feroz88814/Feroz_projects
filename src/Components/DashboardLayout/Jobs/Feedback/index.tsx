@@ -131,6 +131,9 @@ const AcceptFeedback = () => {
     }
   };
 
+const handleSkip =()=>{
+  router.push('/executive-dashboard/jobs')
+}
   return (
     <div className={`${styles['act-feedback-wraper']} act-bgradial`}>
       <div>
@@ -245,6 +248,12 @@ const AcceptFeedback = () => {
             disabled={!isSubmitEnabled} // Disable button if not enabled
           >
             Submit
+          </button>
+          <button
+            className="act-btn"
+            onClick={handleSkip}
+          >
+            Skip
           </button>
         </div>
       </div>
