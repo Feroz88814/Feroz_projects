@@ -62,9 +62,9 @@ const PersonalInfo = ({
       )
       .min(3, 'Last name must be at least 3 characters')
       .max(50, 'Last name must be less than 50 characters'),
-    phone: Yup.string()
-      .matches(/^[0-9]+$/, 'Please enter only numeric characters')
-      .required('Enter your phone'),
+      phone: Yup.string()
+      .required('Enter your phone number')
+      .matches(/^(?:\+1)?\d{10}$/, 'Phone number must be 10 digits long or start with +1 followed by 10 digits'),
     location: Yup.string().required('Enter your Location'),
     teamsize: Yup.number()
       .required('Enter Team size')
@@ -133,13 +133,11 @@ const PersonalInfo = ({
       }
     })
   }, [])
-  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    let inputValue = e.target.value
-
-    inputValue = inputValue.replace(/\D/g, '')
-
-    e.target.value = inputValue
-  }
+  const handlePhoneChange = (e: any, setFieldValue: any) => {
+    let inputValue = e.target.value;
+    inputValue = inputValue.replace(/[^0-9+]/g, '');
+    setFieldValue('phone', inputValue);
+  };
   const deleteCompany = (id: string) => {
     setLoading(true)
     deletePrevCompany(id)
@@ -163,7 +161,7 @@ const PersonalInfo = ({
 
   const StaticValue: React.FC<StaticValueProps> = ({ desc, value }) => {
     const formatDate = (dateString: string) => dateString.split('T')[0];
-    const formattedValue = desc === 'Start Date' || desc === 'End Date' ? formatDate(value) : value;
+  const formattedValue = desc === 'Start Date' || desc === 'End Date' ? formatDate(value) : value;
     // const formattedValue = String(value).replace(/_/g, ' ')
 
     return (
@@ -248,12 +246,12 @@ const PersonalInfo = ({
                   >
                     <Field
                       type="text"
-                      className="form-control act-border-gray fs-18"
+                      className="form-control act-border-gray fs-20"
                       name="phone"
                       id="phone"
-                      autocomplete="off"
+                      autoComplete="off"
                       placeholder=" "
-                      onKeyDown={handlePhoneChange}
+                      onChange={(e: any) => handlePhoneChange(e, setFieldValue)}
                     />
                     <label htmlFor="floatingInput" className="form-label fs-20">
                       Phone Number
@@ -359,8 +357,9 @@ const PersonalInfo = ({
                     .map((item: any, index: any) => (
                       <Accordion
                         key={index}
-                        className={`${styles.previous} ${index > 0 ? 'mt-3' : ''
-                          }`}
+                        className={`${styles.previous} ${
+                          index > 0 ? 'mt-3' : ''
+                        }`}
                       >
                         <Accordion.Item eventKey={index + 'key'}>
                           <Accordion.Header>

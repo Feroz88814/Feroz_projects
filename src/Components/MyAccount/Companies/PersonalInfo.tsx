@@ -62,7 +62,7 @@ const PersonalInfo = ({
     designation: Yup.string().required('Select your role'),
     phone: Yup.string()
       .required('Enter your phone number')
-      .matches(/^[0-9]{10}$/, 'Invalid Number'),
+      .matches(/^(?:\+1)?\d{10}$/, 'Phone number must be 10 digits long or start with +1 followed by 10 digits'),
   })
 
   const onSubmit = (formValues: any) => {
@@ -73,8 +73,8 @@ const PersonalInfo = ({
       designation: roles?.[0]?.value,
       ...(image !== undefined
         ? {
-            user_profile: image,
-          }
+          user_profile: image,
+        }
         : {}),
     }
     setLoading(true)
@@ -94,13 +94,11 @@ const PersonalInfo = ({
       .catch((err) => showToast(err.message))
       .finally(() => setLoading(false))
   }
-  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    let inputValue = e.target.value
-
-    inputValue = inputValue.replace(/\D/g, '')
-
-    e.target.value = inputValue
-  }
+  const handlePhoneChange = (e: any, setFieldValue: any) => {
+    let inputValue = e.target.value;
+    inputValue = inputValue.replace(/[^0-9+]/g, '');
+    setFieldValue('phone', inputValue);
+  };
 
   return (
     <div>
@@ -172,13 +170,13 @@ const PersonalInfo = ({
                   </div>
                   <div className="form-floating form-group col-md-6">
                     <Field
-                      type="number"
+                      type="text"
                       className="form-control act-border-gray fs-20"
                       name="phone"
                       id="phone"
                       autoComplete="off"
                       placeholder=" "
-                      onKeyDown={handlePhoneChange}
+                      onChange={(e: any) => handlePhoneChange(e, setFieldValue)}
                     />
                     <label htmlFor="floatingInput" className="form-label fs-20">
                       Phone Number
