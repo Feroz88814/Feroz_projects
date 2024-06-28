@@ -42,8 +42,8 @@ function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
     companyUpdateSearch(reqPayload)
       .then((res: any) => {
         if (res.data.success) {
-          const link = `/companieslite/officers/${res?.data?.data?.[0]?.candidate_type}/${res?.data?.data?.[0]?._id}`
-          showToast("Preferences are updated", 'success')
+          const link = `/companieslite/matched/${res?.data?.data?.[0]?.candidate_type}/${res?.data?.data?.[0]?._id}`
+          showToast('Preferences are updated', 'success')
           window.location.href = link
         } else showToast('Something went wrong')
       })

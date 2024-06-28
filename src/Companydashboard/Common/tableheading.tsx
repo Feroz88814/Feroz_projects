@@ -5,14 +5,10 @@ import BackIcon from '../../Components/Common/BackIcon'
 import { useRouter } from 'next/router'
 const TableHeading = ({
   title,
-  handlesearch,
   industryData = [],
   // filterData = [],
   onFilterChange,
 }: any) => {
-  const handleClick = () => {
-    handlesearch()
-  }
   const allIndustries: string[] = []
   industryData.forEach((item: any) => {
     item.users.forEach((user: any) => {
@@ -26,11 +22,11 @@ const TableHeading = ({
     })
   })
   const uniqueIndustries = [...new Set(allIndustries)]
-  const [selectedItem, setSelectedItem] = useState('All Sectors');
+  const [selectedItem, setSelectedItem] = useState('All Sectors')
   const handleFilterChange = (selectedIndustry: string) => {
     if (selectedIndustry === 'all') {
-      onFilterChange(industryData);
-      setSelectedItem('All Sectors');
+      onFilterChange(industryData)
+      setSelectedItem('All Sectors')
     } else {
       const filteredData = industryData.map((item: any) => {
         const filteredUsers = item.users.filter(
@@ -42,13 +38,13 @@ const TableHeading = ({
                 answer.answer &&
                 answer.answer.includes(selectedIndustry),
             ),
-        );
-        return { ...item, users: filteredUsers };
-      });
-      onFilterChange(filteredData);
-      setSelectedItem(selectedIndustry.replace(/_/g, ' '));
+        )
+        return { ...item, users: filteredUsers }
+      })
+      onFilterChange(filteredData)
+      setSelectedItem(selectedIndustry.replace(/_/g, ' '))
     }
-  };
+  }
 
   const router = useRouter()
   const handlePrevStep = () => {
@@ -96,15 +92,6 @@ const TableHeading = ({
             ))}
           </Dropdown.Menu>
         </Dropdown>
-
-        <button
-          type="submit"
-          className="act-btn act-btn-primary fs-18 mx-1"
-          value="search"
-          onClick={handleClick}
-        >
-          View Shortlisted
-        </button>
       </div>
     </>
   )

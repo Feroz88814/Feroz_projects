@@ -67,6 +67,16 @@ const MatchSuit = ({ userData, setReload, setLoading }: any) => {
               <Image src={settingsIcon} alt="download icon" />
               <span>Preferences</span>
             </div>
+            <div className="btn-drop-down d-flex mt-lg-0 mt-4">
+              <button
+                type="submit"
+                className="act-btn act-btn-primary fs-18 mx-1"
+                value="search"
+                onClick={handleViewSearch}
+              >
+                View Shortlisted
+              </button>
+            </div>
           </div>
         )}
         <TableContent1
