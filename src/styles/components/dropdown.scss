@@ -19,7 +19,7 @@
     background: transparent !important;
     border-radius: 0 !important;
     padding: 0 !important;
-   min-height: 50px;
+    min-height: 50px;
     // padding-bottom: 10px !important;
     outline: 0 !important;
     box-shadow: none !important;
@@ -100,8 +100,7 @@
 }
 
 .cust-icon {
-
-  .react-dropdown-select-input{
+  .react-dropdown-select-input {
     padding-left: 0px;
     flex-wrap: nowrap;
 
@@ -110,13 +109,12 @@
     }
   }
   .react-dropdown-select-content {
-    padding-left: 27px;
+    padding-left: 10px;
     flex-wrap: nowrap;
   }
 }
 
 .multi-select {
-
   // &__menu{
   //   padding: 10px;
   // }
@@ -156,7 +154,7 @@
     border-style: solid;
     border-image: linear-gradient(to right, #5f94fb, #ff4847) 1;
     background-color: rgba(255, 217, 217, 0.2) !important;
-    padding: .2rem .65rem;
+    padding: 0.2rem 0.65rem;
 
     &__label {
       @extend .act-textgradient-thrice;
@@ -219,4 +217,6 @@
   }
 }
 
-.multi-select__control--menu-is-open .multi-select__indicator svg{transform: rotate(180deg);}
+.multi-select__control--menu-is-open .multi-select__indicator svg {
+  transform: rotate(180deg);
+}
