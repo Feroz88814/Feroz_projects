@@ -58,7 +58,7 @@ const TableHeading = ({
   return (
     <>
       <div className={styles['act-dashboard-content']}>
-        <div className="act-backtick d-flex align-items-center gap-2 ">
+        <div className="act-backtick d-flex align-items-center gap-2 mt-3">
           <div>
             <BackIcon
               strokeColor="#000000"

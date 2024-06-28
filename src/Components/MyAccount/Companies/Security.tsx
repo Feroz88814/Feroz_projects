@@ -658,7 +658,7 @@ const SecurityInfo = ({ data, predata }: any) => {
               </Form>
             )}
           </Formik>
-          {data?.team_data?.length === 1 && data?.access_role === 'Admin' && (
+          {data?.team_data?.length >= 1 && data?.access_role === 'Admin' && (
             <div>
               <button
                 className="act-btn act-btn-primary"

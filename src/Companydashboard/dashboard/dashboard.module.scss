@@ -15,7 +15,7 @@
   h4 {
     font-weight: 400;
     font-size: 16px;
-    color: #4E4E54;
+    color: #4e4e54;
   }
 
   h5 {
@@ -53,7 +53,7 @@
 
   h6 {
     float: right;
-    color: #112C61 !important;
+    color: #112c61 !important;
     text-wrap: balance;
   }
 }
@@ -100,21 +100,17 @@
 
 .act_backBtn1 {
   margin-right: 10px;
-  margin-top: 16px;
+  margin-top: 8px;
   cursor: pointer;
 }
-
-
 
 .act-dashboard-content {
   flex-grow: 1;
   border: none !important;
-  padding: 10px 10px !important;
+  padding: 0px 10px !important;
 
   @include respond(mobile) {
-
     padding: 10px 12px !important;
-
   }
 }
 
@@ -129,13 +125,11 @@
 }
 .act-dashboard-content1 {
   flex-grow: 1;
-  border-bottom: 1px solid rgba(128, 128, 128, 0.2392156863)    !important;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.2392156863) !important;
   padding: 10px 10px !important;
 
   @include respond(mobile) {
-
     padding: 10px 12px !important;
-
   }
 }
 
@@ -278,7 +272,6 @@
 
   @include respond(mobile) {
     display: block !important;
-
   }
 }
 
@@ -287,7 +280,6 @@
 
   @include respond(mobile) {
     margin-top: 16px !important;
-
   }
 }
 
@@ -297,13 +289,13 @@
 
   @include respond(mobile) {
     margin-top: 16px !important;
-
   }
-
 }
 
 .field-label-expire {
-  width: calc(14% - 30px) !important; // Set the width to 50% minus half of the gap
+  width: calc(
+    14% - 30px
+  ) !important; // Set the width to 50% minus half of the gap
   margin-left: 10px !important;
   margin-top: 0px !important;
 
@@ -338,7 +330,6 @@
   @include respond(mobile) {
     margin: 4px;
   }
-
 }
 
 .slide-range-1 {
@@ -407,16 +398,13 @@
 
   @include respond(mobile) {
     display: block !important;
-
   }
-
 }
 
 .view-data {
   @include respond(mobile) {
     margin-top: 10px;
   }
-
 }
 
 .view-list {
@@ -549,9 +537,11 @@
   border-top-left-radius: 8px;
   border-top-right-radius: 8px;
   padding: 65px;
-  background: linear-gradient(90deg,
-      rgba(41, 104, 228, 0.4) 0.17%,
-      rgba(215, 74, 254, 0.4) 100.17%);
+  background: linear-gradient(
+    90deg,
+    rgba(41, 104, 228, 0.4) 0.17%,
+    rgba(215, 74, 254, 0.4) 100.17%
+  );
 
   @include respond(mobile) {
     padding: 30px 10px;

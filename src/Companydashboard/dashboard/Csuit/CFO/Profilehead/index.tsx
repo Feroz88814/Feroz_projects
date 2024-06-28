@@ -135,7 +135,7 @@ const ProfileHead = ({
         query: {
           profileData: JSON.stringify(profileData1),
           subTitle: subTitle,
-          searchParams:searchParams?.candidate_type,
+          searchParams: searchParams?.candidate_type,
         },
       },
       `/companieslite/completesearch`,
@@ -200,18 +200,21 @@ const ProfileHead = ({
                   Drop
                 </button>
               )}
-            {profileData1 && tabkey === 'Shortlisted' && !dropStatus && (
-              <button
-                type="submit"
-                className="act-btn act-btn-primary py-2 my-2 fs-16 d-flex gap-2 align-items-center"
-                onClick={handleMoveToInterview}
-                disabled={
-                  profileData1[0].interview_status === true ? true : false
-                }
-              >
-                Move to Interview
-              </button>
-            )}
+            {profileData1 &&
+              tabkey === 'Shortlisted' &&
+              !dropStatus &&
+              !isWidthdrwan && (
+                <button
+                  type="submit"
+                  className="act-btn act-btn-primary py-2 my-2 fs-16 d-flex gap-2 align-items-center"
+                  onClick={handleMoveToInterview}
+                  disabled={
+                    profileData1[0].interview_status === true ? true : false
+                  }
+                >
+                  Move to Interview
+                </button>
+              )}
             {tabkey === 'Interview' &&
               !isWidthdrwan &&
               !dropStatus &&

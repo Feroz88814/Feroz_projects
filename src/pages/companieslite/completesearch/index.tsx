@@ -99,8 +99,6 @@ const CompleteSearch = () => {
     }
   }, [router.query])
 
-  console.log("profile data", profileData1)
-
   return (
     <Gatekeeper>
       <DashboardLayout>
