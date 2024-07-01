@@ -69,11 +69,11 @@ const TableHeading = ({
         <Dropdown className="txt-blue-50 fw-semibold">
           <Dropdown.Toggle
             variant=""
-            className={`${styles['act-dropdown-content']} border-black fw-semibold`}
+            className={`${styles['act-dropdown-content']} ${styles.buttonIssue_fix} border-black fw-semibold`}
           >
             {selectedItem}
           </Dropdown.Toggle>
-          <Dropdown.Menu className="fs-16 w-100 dropdown-style">
+          <Dropdown.Menu className="fs-16 dropdown-style">
             <Dropdown.Item
               key="all"
               className="txt-blue-50 fw-semibold"
