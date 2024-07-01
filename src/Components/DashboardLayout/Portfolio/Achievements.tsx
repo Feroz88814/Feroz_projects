@@ -21,7 +21,9 @@ const Achievements = (props: any) => {
   const selectedAchievements = data[0]?.onboardingOption
     .find((option: any) => option.acf_fc_layout === 'multilevel_dropdown')
     ?.multilevel_dropdown?.find(
-      (obj: any) => obj.main_option === (successorRole || checkRole),
+      (obj: any) =>
+        obj.main_option ===
+        (successorRole !== 'CEO' ? successorRole : checkRole),
     )
 
   const [options, setOptions] = useState<any>([])
