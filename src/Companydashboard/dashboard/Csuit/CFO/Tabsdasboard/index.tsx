@@ -87,10 +87,14 @@ const TabsDasboard = ({
 
     shortlistedCompany(params).then((res: any) => {
       const interData = res?.data?.data?.filter(
-        (user: any) => user.offer_status === 'Offer Sent',
+        (user: any) =>
+          user.offer_status === 'Offer Sent' &&
+          user.shortlisted_status !== 'Withdrawn',
       )
       const interAcceptData = res?.data?.data?.filter(
-        (user: any) => user.offer_status === 'Offer Accepted',
+        (user: any) =>
+          user.offer_status === 'Offer Accepted' &&
+          user.shortlisted_status !== 'Withdrawn',
       )
       setSelectedData([...interData, ...interAcceptData])
     })

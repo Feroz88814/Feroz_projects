@@ -54,8 +54,8 @@ const ProfileHead = ({
           setLoading(true)
           onTabChange('Interview')
         } else {
-          setLoading(false)
-          showToast(res?.data?.error)
+          setLoading(true)
+          showToast(res?.data?.message)
         }
       })
       .catch((err) => showToast(err.message))
@@ -88,8 +88,8 @@ const ProfileHead = ({
           setLoading(true)
           onTabChange('Shortlisted')
         } else {
-          setLoading(false)
-          showToast(res?.data?.error)
+          setLoading(true)
+          showToast(res?.data?.message)
         }
       })
       .catch((err) => showToast(err.message))
@@ -107,8 +107,8 @@ const ProfileHead = ({
           setLoading(true)
           onTabChange('Selected')
         } else {
-          setLoading(false)
-          showToast(res?.data?.error)
+          setLoading(true)
+          showToast(res?.data?.message)
         }
       })
       .catch((err) => showToast(err.message))
@@ -137,6 +137,7 @@ const ProfileHead = ({
           profileData: JSON.stringify(profileData1),
           subTitle: subTitle,
           searchParams: searchParams?.candidate_type,
+          searchvalues: JSON.stringify(searchParams),
         },
       },
       `/companieslite/completesearch`,
