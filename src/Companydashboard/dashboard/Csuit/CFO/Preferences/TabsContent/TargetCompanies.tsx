@@ -11,7 +11,10 @@ import * as Yup from 'yup'
 
 function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
   const options = data[1]?.onboardingOption[0]?.onboading_dropdown?.map(
-    (el: any) => ({ value: el.items, label: el.items }),
+    (el: any) => ({
+      value: el.items.replaceAll(',', '').replaceAll(' ', '_'),
+      label: el.items,
+    }),
   )
 
   const [jobRoles, setJobRoles] = useState<any[]>([])
@@ -24,7 +27,7 @@ function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
     const initial =
       userData?.target_industry?.map((el: any) => ({
         label: removeUnderscore(el),
-        value: removeUnderscore(el),
+        value: el,
       })) || []
     setJobRoles(initial)
   }, [userData])
