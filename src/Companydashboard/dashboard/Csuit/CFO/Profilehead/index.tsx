@@ -41,7 +41,7 @@ const ProfileHead = ({
   searchParams,
 }: any) => {
   const router = useRouter()
-  console.log(searchParams?.candidate_type, 'searchParams')
+
   const handleMoveToInterview = async () => {
     const data = {
       shortlisted_id: profileData1[0].shortlisted_id,
@@ -49,18 +49,16 @@ const ProfileHead = ({
       value: true,
     }
     interviewCompany(data)
-      .then(() => {
-        setLoading(true)
-        onTabChange('Interview')
+      .then((res: any) => {
+        if (res?.data?.status) {
+          setLoading(true)
+          onTabChange('Interview')
+        } else {
+          setLoading(false)
+          showToast(res?.data?.error)
+        }
       })
       .catch((err) => showToast(err.message))
-    // try {
-    //   await interviewCompany(data)
-    //   setLoading(true)
-    //   onTabChange('Interview')
-    // } catch (error) {
-    //   console.error(error)
-    // }
   }
 
   const handleDropToInterview = async () => {
@@ -85,9 +83,14 @@ const ProfileHead = ({
       value: 'shortlisted',
     }
     interviewCompany(data)
-      .then(() => {
-        setLoading(true)
-        onTabChange('Shortlisted')
+      .then((res: any) => {
+        if (res?.data?.status) {
+          setLoading(true)
+          onTabChange('Shortlisted')
+        } else {
+          setLoading(false)
+          showToast(res?.data?.error)
+        }
       })
       .catch((err) => showToast(err.message))
   }
@@ -98,17 +101,15 @@ const ProfileHead = ({
       key: 'offer_status',
       value: 'Offer Sent',
     }
-    // try {
-    //   await interviewCompany(data)
-    //   setLoading(true)
-    //   onTabChange('Selected')
-    // } catch (error) {
-    //   console.error(error)
-    // }
     interviewCompany(data)
-      .then(() => {
-        setLoading(true)
-        onTabChange('Selected')
+      .then((res: any) => {
+        if (res?.data?.status) {
+          setLoading(true)
+          onTabChange('Selected')
+        } else {
+          setLoading(false)
+          showToast(res?.data?.error)
+        }
       })
       .catch((err) => showToast(err.message))
   }
@@ -233,7 +234,7 @@ const ProfileHead = ({
                   Offer Job
                 </button>
               )}
-            {showButtons && tabkey === 'Selected' && (
+            {showButtons && tabkey === 'Selected' && !isWidthdrwan && (
               // <Link
               //   href={{
               //     pathname: '/companieslite/completesearch',

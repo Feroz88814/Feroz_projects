@@ -54,12 +54,15 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
               onClick={() => fetchActiveTab(id)}
             >
               <div
-                className={`${(status === 'Request Declined' || status === 'Declined' || status === 'Decline')
-                  ? styles['act-card-info-blank']
-                  : activeTab === id
-                    ? styles['act-card-info-active']
-                    : styles['act-card-info-blank']
-                  }`}
+                className={`${
+                  status === 'Request Declined' ||
+                  status === 'Declined' ||
+                  status === 'Decline'
+                    ? styles['act-card-info-blank']
+                    : activeTab === id
+                      ? styles['act-card-info-active']
+                      : styles['act-card-info-blank']
+                }`}
               >
                 <div className={styles['act-card-gradient__head']}>
                   <div className={styles['act-cardmedia']}>
@@ -79,19 +82,22 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
                     <div className={styles['act-cardmedia__body']}>
                       <div className={`${styles['act-inline-list']} fs-14`}>
                         <span>{companyname}</span>
-                        {location && <span>
-                          <Image
-                            className="me-1"
-                            height={14}
-                            width={14}
-                            src={markerIcon}
-                            alt="Location icon"
-                          />
-                          {location}
-                        </span>}
+                        {location && (
+                          <span>
+                            <Image
+                              className="me-1"
+                              height={14}
+                              width={14}
+                              src={markerIcon}
+                              alt="Location icon"
+                            />
+                            {location}
+                          </span>
+                        )}
                         <span
-                          className={`${styles['act-status']
-                            } ${getStatusColorClass()} fw-semibold`}
+                          className={`${
+                            styles['act-status']
+                          } ${getStatusColorClass()} fw-semibold`}
                         >
                           {status === 'Request Sent'
                             ? 'Request Pending'
@@ -151,16 +157,18 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
                 </h4>
                 <div className={`${styles['act-inline-list']} fs-16`}>
                   <span className="fw-semibold txt-blue-40">About Company</span>
-                  {location && <span>
-                    <Image
-                      className="me-1"
-                      height={14}
-                      width={14}
-                      src={markerIcon}
-                      alt="Location icon"
-                    />
-                    {location}
-                  </span>}
+                  {location && (
+                    <span>
+                      <Image
+                        className="me-1"
+                        height={14}
+                        width={14}
+                        src={markerIcon}
+                        alt="Location icon"
+                      />
+                      {location}
+                    </span>
+                  )}
                 </div>
               </div>
             </div>

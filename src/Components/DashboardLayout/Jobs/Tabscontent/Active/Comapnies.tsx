@@ -284,7 +284,7 @@ const Comapnies = ({ data, setActiveKey, setLoading, setStateChange }: any) => {
               )}
             </div>
             <div className={styles['act-cardlg__header-right']}>
-              {isOfferAccepted && !isOfferAccept && (
+              {isOfferAccepted && !isOfferAccept && !isWithdrawn && (
                 <button
                   className={`${styles['act-connection-decline']}`}
                   onClick={() => handleAcceptOffer('Declined')}
@@ -292,7 +292,7 @@ const Comapnies = ({ data, setActiveKey, setLoading, setStateChange }: any) => {
                   Decline
                 </button>
               )}
-              {isOfferAccepted && !isOfferAccept && (
+              {isOfferAccepted && !isOfferAccept && !isWithdrawn && (
                 <button
                   className={`act-btn act-btn-primary ${
                     styles['act-modaloveride-btn']

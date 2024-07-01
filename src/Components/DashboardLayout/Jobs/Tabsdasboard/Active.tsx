@@ -26,7 +26,7 @@ const Active = ({
   const [activeTab, setActiveTab] = useState<string | null>(null)
   const [localHasJob, setLocalHasJob] = useState(true)
   const router = useRouter()
-console.log(localHasJob)
+  console.log(localHasJob)
   useEffect(() => {
     const fetchData = async () => {
       const params = {
@@ -60,15 +60,22 @@ console.log(localHasJob)
 
   return (
     <Container fluid>
-      <Row style={{ padding: "0 !important", }}>
-        {user.some(u => u.shortlisted_status !== 'Decline') ?
+      <Row style={{ padding: '0 !important' }}>
+        {user.some((u) => u.shortlisted_status !== 'Decline') ? (
           <>
-            <Col md={user?.length > 0 ? 5 : 12} className="jobs-list" style={{ paddingLeft: "0 !important", paddingRight: "0 !important" }}>
+            <Col
+              md={user?.length > 0 ? 5 : 12}
+              className="jobs-list"
+              style={{
+                paddingLeft: '0 !important',
+                paddingRight: '0 !important',
+              }}
+            >
               {user && user?.length > 0 ? (
                 user.map((job: any, index) =>
                   job.shortlisted_status !== 'Request Declined' &&
-                    job.shortlisted_status !== 'Decline' &&
-                    job.offer_status !== 'Declined' ? (
+                  job.shortlisted_status !== 'Decline' &&
+                  job.offer_status !== 'Declined' ? (
                     <div className="" key={job.shortlisted_id}>
                       <CompanyCard
                         key={index}
@@ -76,9 +83,11 @@ console.log(localHasJob)
                         companycard="vertical"
                         status={
                           job.offer_status === 'Offer Accepted' ||
-                            job.offer_status === 'Declined'
+                          job.offer_status === 'Declined' ||
+                          job.shortlisted_status !== 'Withdrawn'
                             ? job.offer_status
-                            : job.offer_status === 'Offer Sent'
+                            : job.offer_status === 'Offer Sent' &&
+                                job.shortlisted_status !== 'Withdrawn'
                               ? 'Offer Made'
                               : job.shortlisted_status
                         }
@@ -115,7 +124,8 @@ console.log(localHasJob)
               )}
             </Col>
 
-            {user?.length > 0 && user.some(u => u.shortlisted_status !== 'Decline') ? (
+            {user?.length > 0 &&
+            user.some((u) => u.shortlisted_status !== 'Decline') ? (
               <Col md={7}>
                 <Companies
                   data={companyFilterData}
@@ -126,7 +136,8 @@ console.log(localHasJob)
               </Col>
             ) : null}
           </>
-          : <div
+        ) : (
+          <div
             className="act-border-rec act-resp-card act-border-rec--space text-center"
             key=""
           >
@@ -142,7 +153,8 @@ console.log(localHasJob)
             >
               Update job preferences
             </button>
-          </div>}
+          </div>
+        )}
       </Row>
     </Container>
   )
