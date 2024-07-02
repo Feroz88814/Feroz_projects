@@ -22,6 +22,7 @@ const TableHeading = ({
     })
   })
   const uniqueIndustries = [...new Set(allIndustries)]
+
   const [selectedItem, setSelectedItem] = useState('All Sectors')
   const handleFilterChange = (selectedIndustry: string) => {
     if (selectedIndustry === 'all') {
@@ -65,7 +66,7 @@ const TableHeading = ({
           <h1 className="act-dashboard-heading fs-26 fw-semibold">{title}</h1>
         </div>
       </div>
-      <div className="btn-drop-down d-flex gap-3 mx-lg-3  mt-lg-0 mt-4">
+     {uniqueIndustries.length > 0 && <div className="btn-drop-down d-flex gap-3 mx-lg-3  mt-lg-0 mt-4">
         <Dropdown className="txt-blue-50 fw-semibold">
           <Dropdown.Toggle
             variant=""
@@ -92,7 +93,7 @@ const TableHeading = ({
             ))}
           </Dropdown.Menu>
         </Dropdown>
-      </div>
+      </div>}
     </>
   )
 }
