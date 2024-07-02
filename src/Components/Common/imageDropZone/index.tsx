@@ -87,10 +87,11 @@ const ImageDropZone = ({
           <CloseIcon
             className="position-absolute top-0"
             onClick={() => {
-              confirm('Do you really want to remove profile image?') &&
+              if (confirm('Do you really want to remove profile image?')) {
                 setRemoveImage(true)
-              setImage('null')
-              setFieldValue && setFieldValue('pic', 'image')
+                setImage('null')
+                setFieldValue && setFieldValue('pic', 'image')
+              }
             }}
           />
         </div>
