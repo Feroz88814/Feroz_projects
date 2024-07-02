@@ -4,6 +4,7 @@
   max-width: 627px;
   width: 100% !important;
   border-radius: 16px 0px 0px 16px;
+  z-index: 11111;
 
   @include respond(mobile) {
     border-radius: 0px;

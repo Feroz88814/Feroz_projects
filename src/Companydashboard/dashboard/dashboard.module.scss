@@ -123,6 +123,7 @@
   margin-top: 10px;
   /* Add spacing between heading and paragraph */
 }
+
 .act-dashboard-content1 {
   flex-grow: 1;
   border-bottom: 1px solid rgba(128, 128, 128, 0.2392156863) !important;
@@ -293,9 +294,7 @@
 }
 
 .field-label-expire {
-  width: calc(
-    14% - 30px
-  ) !important; // Set the width to 50% minus half of the gap
+  width: calc(14% - 30px) !important; // Set the width to 50% minus half of the gap
   margin-left: 10px !important;
   margin-top: 0px !important;
 
@@ -483,6 +482,7 @@
         color: #007d00;
         width: 100%;
         text-align: center;
+        text-wrap: nowrap;
       }
 
       &.declined {
@@ -537,11 +537,9 @@
   border-top-left-radius: 8px;
   border-top-right-radius: 8px;
   padding: 65px;
-  background: linear-gradient(
-    90deg,
-    rgba(41, 104, 228, 0.4) 0.17%,
-    rgba(215, 74, 254, 0.4) 100.17%
-  );
+  background: linear-gradient(90deg,
+      rgba(41, 104, 228, 0.4) 0.17%,
+      rgba(215, 74, 254, 0.4) 100.17%);
 
   @include respond(mobile) {
     padding: 30px 10px;
@@ -612,6 +610,7 @@
   padding-top: 10px;
   padding-bottom: 10px;
 }
-.buttonIssue_fix{
+
+.buttonIssue_fix {
   width: auto;
 }

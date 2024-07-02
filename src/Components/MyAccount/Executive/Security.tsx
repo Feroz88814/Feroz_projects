@@ -304,7 +304,7 @@ const SecurityInfo = ({ data }: any) => {
 
              
                   <Field
-                    type="password"
+                    type={showPassword ? 'text' : 'password'}
                     className="form-control act-border-gray fs-20"
                     name="oldPass"
                     id="oldPass"
@@ -342,7 +342,7 @@ const SecurityInfo = ({ data }: any) => {
 
                
                   <Field
-                    type="password"
+                    type={showNewPassword ? 'text' : 'password'}
                     className="form-control act-border-gray fs-20"
                     name="newPass"
                     id="newPass"
@@ -380,7 +380,7 @@ const SecurityInfo = ({ data }: any) => {
 
                  
                   <Field
-                    type="password"
+                  type={showConfirmPassword ? 'text' : 'password'}
                     className="form-control act-border-gray fs-20"
                     name="retypePass"
                     id="retypePass"
