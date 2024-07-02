@@ -38,7 +38,7 @@
     font-size: 20px;
     font-weight: var(--fw-500);
     color: var(--gray-600);
-    width: 366px;
+    width: auto;
 
     // margin-left: 15px;
     @include respond(mobile) {
@@ -112,7 +112,7 @@
   }
 
   .react-dropdown-select-content {
-    padding-left: 10px;
+    padding-left: 30px;
     flex-wrap: nowrap;
   }
 }
