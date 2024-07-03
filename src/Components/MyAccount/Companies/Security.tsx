@@ -84,10 +84,7 @@ const SecurityInfo = ({ data, predata }: any) => {
       .required('Re-enter your password')
       .oneOf([Yup.ref('newPass'), ''], 'Passwords must match'),
   })
-  console.log(
-    data?.team_data?.[0]?.designation,
-    'data?.team_data?.[0]?.designation',
-  )
+  console.log(predata)
   const addTeamSchema = Yup.object({
     teamMember: Yup.array().of(
       Yup.object({
@@ -130,17 +127,17 @@ const SecurityInfo = ({ data, predata }: any) => {
       })
       .catch((err) => showToast(err.message))
   }
-  console.log(roles, 'rolesroles')
-  const handleDeleteAccount = () => {
-    console.log(predata)
-    // deleteMyaccount(data?.company_id).then((res) => {
-    //   if (res?.data.success) {
-    //     showToast('Account deleted successfully', 'success')
-    //   } else {
-    //     showToast('Something went wrong, please try again later', 'error')
-    //   }
-    // })
-  }
+
+  //Delete functionality Commanded by karan 0n 03/07/2024
+  // const handleDeleteAccount = () => {
+  //   deleteMyaccount(data?.company_id).then((res) => {
+  //     if (res?.data.success) {
+  //       showToast('Account deleted successfully', 'success')
+  //     } else {
+  //       showToast('Something went wrong, please try again later', 'error')
+  //     }
+  //   })
+  // }
 
   const inputRefs = useRef<(HTMLInputElement | null)[]>([])
   const onChange = (e: BaseSyntheticEvent, index: number) => {
@@ -523,9 +520,6 @@ const SecurityInfo = ({ data, predata }: any) => {
             initialValues={initialValues}
             validationSchema={addTeamSchema}
             onSubmit={async (values: any) => {
-              console.log(
-                'data?.team_data?.[0]?data?.team_data?.[0]?data?.team_data?.[0]?',
-              )
               handleAddMember(values)
             }}
           >
@@ -671,6 +665,7 @@ const SecurityInfo = ({ data, predata }: any) => {
         </Card.Body>
       </Card>
 
+      {/* Delete functionality Commanded by karan 0n 03/07/2024
       <Card className="mt-4 p-4 pb-3 security_tab">
         <h4 className={styles.head}>Remove this account from Actualized</h4>
         <h6 className="fs-18 subtitle txt-gray-40 fw-reg">
@@ -686,7 +681,7 @@ const SecurityInfo = ({ data, predata }: any) => {
             Delete Account
           </button>
         </div>
-      </Card>
+      </Card> */}
     </div>
   )
 }
