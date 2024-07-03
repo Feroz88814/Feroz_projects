@@ -132,7 +132,9 @@ const CompanyInfo = ({
   }
 
   const [text, setText] = useState<any>(companydata?.company_overview || '')
-  const [charCount, setCharCount] = useState<number>(0)
+  const [charCount, setCharCount] = useState<number>(
+    100 - companydata?.company_overview?.length,
+  )
   const handleChangeText = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
     const inputText = event.target.value
     if (inputText.length <= 100) {
@@ -613,10 +615,15 @@ const CompanyInfo = ({
                         maxLength={100}
                         onChange={handleChangeText}
                       ></textarea>
-                      <div>
-                        {charCount >= 0
-                          ? `${charCount} characters remaining`
-                          : 'Maximum characters reached'}
+                      <div className="d-flex justify-content-between">
+                        <div className={`d-flex align-items-start`}>
+                          Max 100 characters
+                        </div>
+                        <div className="d-flex align-items-end">
+                          {charCount >= 0
+                            ? `${charCount} characters remaining`
+                            : 'Maximum characters reached'}
+                        </div>
                       </div>
                     </div>
                   </div>

@@ -45,6 +45,7 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
       })
     }
   }, [reLoad])
+  console.log(users, 'usersusersusers')
   const myaccount = {
     personalInfo: {
       firstname: users?.first_name || '',
