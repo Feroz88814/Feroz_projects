@@ -42,16 +42,19 @@ function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
       max_revenue: values.company_name * 1000000,
     }
     setLoading(true)
+    handleClose()
     companyUpdateSearch(reqPayload)
       .then((res: any) => {
         if (res.data.success) {
           const link = `/companieslite/matched/${res?.data?.data?.[0]?.candidate_type}/${res?.data?.data?.[0]?._id}`
           showToast('Preferences are updated', 'success')
-          window.location.href = link
+          setInterval(() => {
+            window.location.href = link
+          }, 1000)
         } else showToast('Something went wrong')
       })
       .catch((err) => showToast(err.message))
-      .finally(() => setLoading(false))
+    //.finally(() => setLoading(false))
   }
 
   const schema = Yup.object().shape({
