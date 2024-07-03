@@ -55,11 +55,15 @@ const RolesList = () => {
   }, [currentPath, dashData])
   const scrollToDiv = (id: any) => {
     const element = document.getElementById(id)
+    element?.classList.add(styles['higlightList'])
     if (element) {
       window.scrollTo({
         top: element.offsetTop - 300,
         behavior: 'smooth',
       })
+      // setTimeout(() => {
+      //   element?.classList.remove(styles['higlightList'])
+      // }, 10000)
     }
   }
   const { width } = useWindowSize()
@@ -72,7 +76,13 @@ const RolesList = () => {
         {dashData.Users && dashData.Users.length > 0 ? (
           <>
             <div className={`${styles['act-list-head']} px-md-5 py-3`}>
-              <div className={isDesktop ? styles['act-dashboard-content'] : styles['act-dashboard-content1']} >
+              <div
+                className={
+                  isDesktop
+                    ? styles['act-dashboard-content']
+                    : styles['act-dashboard-content1']
+                }
+              >
                 <HeadingComponent title="Current Searches" />
               </div>
               <div
