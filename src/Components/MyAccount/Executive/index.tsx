@@ -58,10 +58,10 @@ const MyAccountExecutive: React.FC<DashboardLayoutProps> = () => {
       title: 'Membership Details',
       key: 'membership',
     },
-    {
-      title: 'Communications Preferences',
-      key: 'preferences',
-    },
+    // {
+    //   title: 'Communications Preferences',
+    //   key: 'preferences',
+    // },
   ]
 
   const handleTabSelect = (index: number) => {
@@ -88,7 +88,9 @@ const MyAccountExecutive: React.FC<DashboardLayoutProps> = () => {
     />
   )
   const Tab2Content = () => <SecurityInfo data={myaccount} />
-  const Tab3Content = () => <MemberShip data={myaccount} setActiveTab={setActiveTab}/>
+  const Tab3Content = () => (
+    <MemberShip data={myaccount} setActiveTab={setActiveTab} />
+  )
   const Tab4Content = () => <CommunicationsPref />
 
   const tabComponents = [Tab1Content, Tab2Content, Tab3Content, Tab4Content]

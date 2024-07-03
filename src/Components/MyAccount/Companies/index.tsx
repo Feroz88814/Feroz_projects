@@ -81,10 +81,10 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
       title: 'Membership Details',
       key: 'membership',
     },
-    {
-      title: 'Communications Preferences',
-      key: 'preferences',
-    },
+    // {
+    //   title: 'Communications Preferences',
+    //   key: 'preferences',
+    // },
   ]
 
   // Tab components
