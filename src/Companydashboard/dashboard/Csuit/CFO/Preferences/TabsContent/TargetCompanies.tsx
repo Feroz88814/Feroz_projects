@@ -50,7 +50,7 @@ function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
           showToast('Preferences are updated', 'success')
           setInterval(() => {
             window.location.href = link
-          }, 1000)
+          }, 500)
         } else showToast('Something went wrong')
       })
       .catch((err) => showToast(err.message))
