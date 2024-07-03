@@ -22,7 +22,7 @@ const CompanyInfo = ({
   postdata,
   setLoading,
   setReload,
-  setActiveTab
+  setActiveTab,
 }: any) => {
   const [image, setImage] = useState<any>()
   const [typebusiness, setTypeBusiness] = useState([
@@ -32,7 +32,6 @@ const CompanyInfo = ({
     },
   ])
 
-  console.log(companydata, "data")
   const [location, setLocation] = useState<any>([
     {
       value: companydata?.location,
@@ -52,7 +51,7 @@ const CompanyInfo = ({
     industry_group: companydata?.industry_group,
     website_url: companydata?.website_url,
     about_redback_networks: companydata?.about_redback_networks,
-    ceo_name: companydata?.ceo_name
+    ceo_name: companydata?.ceo_name,
   }
   const options = [
     { value: 'Pubilc', label: 'Public' },
@@ -64,7 +63,6 @@ const CompanyInfo = ({
       label: el.items,
     }),
   )
-
 
   const validationSchema = Yup.object({
     company_name: Yup.string().required('Enter your company name'),
@@ -108,10 +106,10 @@ const CompanyInfo = ({
   const [sliderValue, setSliderValue] = useState<any>(defaultRevenue)
 
   const [selectedOption, setSelectedOption] = useState(
-    defaultOption?.label || revenue[0].label,
+    defaultOption?.label || revenue?.[0].label,
   )
   const [selectedRange, setSelectedRange] = useState(
-    defaultOption || revenue[0],
+    defaultOption || revenue?.[0],
   )
 
   const handleSliderChange = (value: any) => {
@@ -133,7 +131,6 @@ const CompanyInfo = ({
     setSliderValue1(value)
   }
 
-
   const [text, setText] = useState<any>(companydata?.company_overview || '')
   const [charCount, setCharCount] = useState<number>(0)
   const handleChangeText = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
@@ -145,10 +142,10 @@ const CompanyInfo = ({
   }
 
   const noofEmpy = postdata[3]?.onboardingOption
-  const [selectedOption1, setSelectedOption1] = useState(noofEmpy[0].label)
-  const [selectedRange1, setSelectedRange1] = useState(noofEmpy[0])
+  const [selectedOption1, setSelectedOption1] = useState(noofEmpy?.[0].label)
+  const [selectedRange1, setSelectedRange1] = useState(noofEmpy?.[0])
   const [sliderValue2, setSliderValue2] = useState<any>(
-    companydata?.employee_count || noofEmpy[0].min,
+    companydata?.employee_count || noofEmpy?.[0].min,
   )
   const handleOptionClick1 = (option: any) => {
     setSelectedOption1(option.label)
@@ -399,15 +396,17 @@ const CompanyInfo = ({
                     <label htmlFor="floatingInput" className="form-label">
                       Your company annual revenue is:
                     </label>
-                    <div className='d-flex gap-2'>
-                      {revenue.map((option: any) => (
+                    <div className="d-flex gap-2">
+                      {revenue?.map((option: any) => (
                         <label
                           key={option.label}
-                          className={`${styles.act_selectionlabel
-                            } act-radiolabel ${selectedOption === option.label
+                          className={`${
+                            styles.act_selectionlabel
+                          } act-radiolabel ${
+                            selectedOption === option.label
                               ? 'act-selectionlabel-checked'
                               : ''
-                            }`}
+                          }`}
                         >
                           <input
                             type="radio"
@@ -424,27 +423,27 @@ const CompanyInfo = ({
                     </div>
                     <div className="form-floating form-group act-bgtransparent mt-5 mb-3 px-2 me-xl-5 pe-xl-5 col-md-10">
                       <RangeSlider
-                        min={parseInt(selectedRange.min)}
+                        min={parseInt(selectedRange?.min)}
                         max={
-                          selectedRange.max === '1'
+                          selectedRange?.max === '1'
                             ? 1000
-                            : parseInt(selectedRange.max)
+                            : parseInt(selectedRange?.max)
                         }
                         value={sliderValue}
                         onChange={handleSliderChange}
                         unit={'MN'}
                         format={'dollars'}
                         dollarIcon={'$'}
-                        step={convertDollars(selectedRange.steps, 'Mn')}
+                        step={convertDollars(selectedRange?.steps, 'Mn')}
                       />
                       <div className="d-flex justify-content-between mt-1">
                         <span>
-                          {parseInt(numberTodollars(selectedRange.min))}{' '}
-                          {selectedRange.unit_for_min}{' '}
+                          {parseInt(numberTodollars(selectedRange?.min))}{' '}
+                          {selectedRange?.unit_for_min}{' '}
                         </span>
                         <span>
-                          {parseInt(numberTodollars(selectedRange.max))}{' '}
-                          {selectedRange.unit_for_max}
+                          {parseInt(numberTodollars(selectedRange?.max))}{' '}
+                          {selectedRange?.unit_for_max}
                         </span>
                       </div>
                     </div>
@@ -456,11 +455,11 @@ const CompanyInfo = ({
 
                     <div className="orm-floating form-group act-bgtransparent my-3 me-xl-5 pe-xl-5 col-md-10">
                       <RangeSlider
-                        min={parseInt(companyOperates.min)}
+                        min={parseInt(companyOperates?.min)}
                         max={
-                          companyOperates.max === '1'
+                          companyOperates?.max === '1'
                             ? 1000
-                            : parseInt(companyOperates.max)
+                            : parseInt(companyOperates?.max)
                         }
                         value={sliderValue1}
                         onChange={handleSliderChange1}
@@ -468,10 +467,10 @@ const CompanyInfo = ({
                       />
                       <div className="d-flex justify-content-between mt-1">
                         <span>
-                          {companyOperates.min} {companyOperates.unit_for_min}{' '}
+                          {companyOperates?.min} {companyOperates?.unit_for_min}{' '}
                         </span>
                         <span>
-                          {companyOperates.max} {companyOperates.unit_for_max}
+                          {companyOperates?.max} {companyOperates?.unit_for_max}
                         </span>
                       </div>
                     </div>
@@ -480,15 +479,17 @@ const CompanyInfo = ({
                     <label htmlFor="floatingInput" className="form-label">
                       Number of employees in your company:
                     </label>
-                    <div className='d-flex gap-2'>
-                      {noofEmpy.map((option: any) => (
+                    <div className="d-flex gap-2">
+                      {noofEmpy?.map((option: any) => (
                         <label
                           key={option.label}
-                          className={`${styles.act_selectionlabel
-                            } act-radiolabel ml-2 ${selectedOption1 === option.label
+                          className={`${
+                            styles.act_selectionlabel
+                          } act-radiolabel ml-2 ${
+                            selectedOption1 === option.label
                               ? 'act-selectionlabel-checked'
                               : ''
-                            }`}
+                          }`}
                         >
                           <input
                             type="radio"
@@ -585,9 +586,7 @@ const CompanyInfo = ({
                           className="form-control act-border-gray fs-20"
                           name="ceo_name"
                           id="ceo_name"
-
                           placeholder="CEO’s Name"
-
                         />
                         <label
                           htmlFor="floatingInput"
@@ -632,9 +631,11 @@ const CompanyInfo = ({
             />
 
             <div className="my-3 d-flex ">
-              <button style={{ fontSize: '18px', width: 'fit-content' }}
+              <button
+                style={{ fontSize: '18px', width: 'fit-content' }}
                 type="submit"
-                className={styles.save_btn}>
+                className={styles.save_btn}
+              >
                 Save Changes
               </button>
             </div>

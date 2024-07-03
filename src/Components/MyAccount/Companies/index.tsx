@@ -118,7 +118,9 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
     Tab4Content,
     Tab5Content,
   ]
-  const [activeTab, setActiveTab] = useState(0)
+  const params = window.location.hash.substring(1)
+  const active = tabsData.findIndex((va) => va.key === params)
+  const [activeTab, setActiveTab] = useState(active !== -1 ? active : 0)
   const TabContentComponent = tabComponents[activeTab]
 
   const handleTabSelect = (index: number) => {
@@ -129,21 +131,28 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
     <div className={`${myacccountStyle.main_layout}`}>
       <div className={`${myacccountStyle.inner_layout}`}>
         <Tab.Container id="myaccount" defaultActiveKey="0">
-          <Card className={`p-4 pb-0 ${myacccountStyle.sticky_card}`}>
-           {!loading && <h1 className="h2 fw-semibold fs-32">
-              {CapitalizeFirstLetter(myaccount?.personalInfo.firstname) +
-                ' ' +
-                CapitalizeFirstLetter(myaccount?.personalInfo.lastname) +
-                "'s Account"}{' '}
-            </h1>}
-            <CustomTabs
-              tabsData={tabsData}
-              onTabSelect={handleTabSelect}
-              layout="navLink"
-              selectedTab={activeTab}
-            />
-          </Card>
-          {users && TabContentComponent && <TabContentComponent />}
+          {!loading && postdata && (
+            <>
+              <Card className={`p-4 pb-0 ${myacccountStyle.sticky_card}`}>
+                <h1 className="h2 fw-semibold fs-32">
+                  {CapitalizeFirstLetter(myaccount?.personalInfo.firstname) +
+                    ' ' +
+                    CapitalizeFirstLetter(myaccount?.personalInfo.lastname) +
+                    "'s Account"}{' '}
+                </h1>
+
+                <CustomTabs
+                  tabsData={tabsData}
+                  onTabSelect={handleTabSelect}
+                  layout="navLink"
+                  selectedTab={activeTab}
+                />
+              </Card>
+              {users && TabContentComponent && postdata && (
+                <TabContentComponent />
+              )}
+            </>
+          )}
         </Tab.Container>
       </div>
       {loading && <ModalOverlay />}

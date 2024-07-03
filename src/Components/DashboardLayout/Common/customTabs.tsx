@@ -50,6 +50,7 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
             <Nav.Item key={index}>
               <Nav.Link
                 className={index === activeTab ? 'active' : ''}
+                href={`#${tab.key}`}
                 onClick={() => handleTabSelect(index)}
               >
                 {tab.title}
