@@ -6,7 +6,7 @@ import styles from './modalpops.module.scss'
 interface DeclineProps {
   onCloseModal: () => void
   onSureClick: () => void
-  type: 'Accept' | 'Decline' | 'Withdrawn'
+  type: 'Accept' | 'Decline' | 'Withdrawn' | 'Delete'
   data: any
 }
 
@@ -54,6 +54,14 @@ const Decline: React.FC<DeclineProps> = ({
         <>
           <h4 className="fs-18 fw-semibold mt-4 pt-2">
             Are you sure you want to decline the connection!
+          </h4>
+        </>
+      )
+    } else if (type === 'Delete') {
+      return (
+        <>
+          <h4 className="fs-18 fw-semibold mt-4 pt-2">
+            Are you sure you want to delete team member!
           </h4>
         </>
       )

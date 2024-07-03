@@ -22,6 +22,8 @@ import Image from 'next/image'
 import EditIcon from '../../../../public/images/svg/EditIcon.svg'
 import { updateMyprofile } from '../../../pages/api/companiesLite'
 import { otpVerify } from '../../../pages/api/companiesOnboarding'
+import CustomModal from '../../Common/modal'
+import Decline from '../../DashboardLayout/Jobs/modalPopups/Decline'
 
 const SecurityInfo = ({ data, predata }: any) => {
   const [showPassword, setShowPassword] = useState(false)
@@ -264,6 +266,7 @@ const SecurityInfo = ({ data, predata }: any) => {
   }
   const handleDeleteTeammember = () => {
     const id = data?.team_data?.[0]?._id
+    setShowmodal(false)
     deleteTeamMember(id).then((res: any) => {
       if (res?.data.success) {
         setTimeout(() => {
@@ -275,6 +278,7 @@ const SecurityInfo = ({ data, predata }: any) => {
       }
     })
   }
+  const [showModal, setShowmodal] = useState<boolean>(false)
   return (
     <div>
       <Card className="mt-4 p-4 pb-3">
@@ -656,7 +660,7 @@ const SecurityInfo = ({ data, predata }: any) => {
             <div>
               <button
                 className="act-btn act-btn-primary"
-                onClick={handleDeleteTeammember}
+                onClick={() => setShowmodal(true)}
               >
                 Delete
               </button>
@@ -682,6 +686,19 @@ const SecurityInfo = ({ data, predata }: any) => {
           </button>
         </div>
       </Card> */}
+      <CustomModal
+        dynamicClass="act-modal-sm"
+        isOpen={showModal}
+        closeModal={() => setShowmodal(false)}
+        content={
+          <Decline
+            onSureClick={handleDeleteTeammember}
+            onCloseModal={() => setShowmodal(false)}
+            type="Delete"
+            data={''}
+          />
+        }
+      />
     </div>
   )
 }
