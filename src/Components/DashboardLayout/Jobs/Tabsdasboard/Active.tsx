@@ -14,6 +14,7 @@ interface Job {
   ceo_name: string
   company_headquaters: string
   company_logo: string
+  offer_status: string
 }
 
 const Active = ({
@@ -65,7 +66,7 @@ const Active = ({
   return (
     <Container fluid>
       <Row style={{ padding: '0 !important' }}>
-        {user.some((u) => u.shortlisted_status !== 'Decline') ? (
+        {user.some((u) => u.shortlisted_status !== 'Decline' && u.offer_status !== 'Declined') ? (
           <>
             <Col
               md={user?.length > 0 ? 5 : 12}
@@ -88,11 +89,10 @@ const Active = ({
                         companycard="vertical"
                         status={
                           job.offer_status === 'Offer Accepted' ||
-                          job.offer_status === 'Declined' ||
-                          job.shortlisted_status === 'Withdrawn'
+                         job.shortlisted_status === 'Withdrawn'
                             ? job.offer_status
                             : job.offer_status === 'Offer Sent' &&
-                                job.shortlisted_status === 'Withdrawn'
+                              job.shortlisted_status === 'Withdrawn'
                               ? 'Offer Made'
                               : job.shortlisted_status
                         }

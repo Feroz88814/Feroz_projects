@@ -32,6 +32,7 @@ const MatchSuit = ({ userData, setReload, setLoading }: any) => {
     .trim()
   // const [loading, setLoading] = useState(false)
 
+  console.log(filterData, "sobaroiddallo-8450@yopmail.com",userData?.some((u:any) => u.offer_status !== 'Declined' && u.shortlisted_status !== 'Decline'),userData)
   return (
     <div>
       <DashboardLayout>
@@ -40,19 +41,17 @@ const MatchSuit = ({ userData, setReload, setLoading }: any) => {
             <TableHeading
               title={
                 userData && userData[0]?.searchdata
-                  ? `Matched ${
-                      filterData.length > 0
-                        ? filterData && filter_candidate_role !== undefined
-                          ? filter_candidate_role
-                          : filterData[0]?.searchdata?.candidate_role
-                        : userData && candidate_role !== undefined
-                          ? candidate_role
-                          : userData[0]?.searchdata?.candidate_role
-                    } (${
-                      filterData.length > 0
-                        ? filterData[0]?.users.length
-                        : userData[0]?.users.length
-                    })`
+                  ? `Matched ${filterData.length > 0
+                    ? filterData && filter_candidate_role !== undefined
+                      ? filter_candidate_role
+                      : filterData[0]?.searchdata?.candidate_role
+                    : userData && candidate_role !== undefined
+                      ? candidate_role
+                      : userData[0]?.searchdata?.candidate_role
+                  } (${filterData.length > 0
+                    ? filterData[0]?.users.length
+                    : userData[0]?.users.length
+                  })`
                   : `No data available`
               }
               handlesearch={handleViewSearch}
