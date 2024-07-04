@@ -7,21 +7,21 @@ import axios from 'axios'
 import { base_url_app } from '../pages/api/base'
 import { useRouter } from 'next/router'
 import { showToast } from './Common/Methods'
-import EyeClose from '../../public/images/eyeclose.svg';
-import EyeOpen from '../../public/images/eyeopen.svg';
+import EyeClose from '../../public/images/eyeclose.svg'
+import EyeOpen from '../../public/images/eyeopen.svg'
 import Image from 'next/image'
 
 const ConfirmPassword = ({ token, type }: any) => {
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [showPassword, setShowPassword] = useState(false)
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false)
 
   const togglePasswordVisibility = () => {
-    setShowPassword(!showPassword);
-  };
+    setShowPassword(!showPassword)
+  }
 
   const toggleConfirmPasswordVisibility = () => {
-    setShowConfirmPassword(!showConfirmPassword);
-  };
+    setShowConfirmPassword(!showConfirmPassword)
+  }
   const validationSchema = Yup.object({
     // password: Yup.string().required('Password is required'),
     password: Yup.string()
@@ -50,8 +50,12 @@ const ConfirmPassword = ({ token, type }: any) => {
         })
         .then((res) => {
           setLoading(false)
-          if (res.data.success) setPaswordChanged(true)
-          else showToast(res.data.message)
+          if (res.data.success) {
+            localStorage.clear()
+            setPaswordChanged(true)
+          } else {
+            showToast(res.data.message)
+          }
         })
         .catch((err) => {
           setLoading(false)
@@ -111,11 +115,38 @@ const ConfirmPassword = ({ token, type }: any) => {
                 </label>
                 <span
                   className="position-absolute"
-                  style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }}
+                  style={{
+                    right: '10px',
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    cursor: 'pointer',
+                  }}
                   onClick={togglePasswordVisibility}
                 >
                   {/* <FontAwesomeIcon icon={showPassword ? faEyeSlash : faEye} /> */}
-                  {showPassword ? <Image src={EyeOpen} alt="" style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }} /> : <Image src={EyeClose} alt="" style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }} />}
+                  {showPassword ? (
+                    <Image
+                      src={EyeOpen}
+                      alt=""
+                      style={{
+                        right: '10px',
+                        top: '50%',
+                        transform: 'translateY(-50%)',
+                        cursor: 'pointer',
+                      }}
+                    />
+                  ) : (
+                    <Image
+                      src={EyeClose}
+                      alt=""
+                      style={{
+                        right: '10px',
+                        top: '50%',
+                        transform: 'translateY(-50%)',
+                        cursor: 'pointer',
+                      }}
+                    />
+                  )}
                 </span>
                 <ErrorMessage
                   className="error"
@@ -138,11 +169,38 @@ const ConfirmPassword = ({ token, type }: any) => {
                 </label>
                 <span
                   className="position-absolute"
-                  style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }}
+                  style={{
+                    right: '10px',
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    cursor: 'pointer',
+                  }}
                   onClick={toggleConfirmPasswordVisibility}
                 >
                   {/* <FontAwesomeIcon icon={showPassword ? faEyeSlash : faEye} /> */}
-                  {showConfirmPassword ? <Image src={EyeOpen} alt="" style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }} /> : <Image src={EyeClose} alt="" style={{ right: '10px', top: '50%', transform: 'translateY(-50%)', cursor: 'pointer' }} />}
+                  {showConfirmPassword ? (
+                    <Image
+                      src={EyeOpen}
+                      alt=""
+                      style={{
+                        right: '10px',
+                        top: '50%',
+                        transform: 'translateY(-50%)',
+                        cursor: 'pointer',
+                      }}
+                    />
+                  ) : (
+                    <Image
+                      src={EyeClose}
+                      alt=""
+                      style={{
+                        right: '10px',
+                        top: '50%',
+                        transform: 'translateY(-50%)',
+                        cursor: 'pointer',
+                      }}
+                    />
+                  )}
                 </span>
                 <ErrorMessage
                   className="error"

@@ -125,7 +125,7 @@ const SecurityInfo = ({ data, predata }: any) => {
           showToast(res.data.message, 'success')
           localStorage.clear()
           router.push('/companies/login')
-        } else showToast(res.data.message)
+        } else showToast(res.data.message, 'error')
       })
       .catch((err) => showToast(err.message))
   }
