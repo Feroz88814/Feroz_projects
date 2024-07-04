@@ -66,7 +66,10 @@ const Active = ({
   return (
     <Container fluid>
       <Row style={{ padding: '0 !important' }}>
-        {user.some((u) => u.shortlisted_status !== 'Decline' && u.offer_status !== 'Declined') ? (
+        {user.some(
+          (u) =>
+            u.shortlisted_status !== 'Decline' && u.offer_status !== 'Declined',
+        ) ? (
           <>
             <Col
               md={user?.length > 0 ? 5 : 12}
@@ -89,10 +92,9 @@ const Active = ({
                         companycard="vertical"
                         status={
                           job.offer_status === 'Offer Accepted' ||
-                         job.shortlisted_status === 'Withdrawn'
+                          job.shortlisted_status === 'Withdrawn'
                             ? job.offer_status
-                            : job.offer_status === 'Offer Sent' &&
-                              job.shortlisted_status === 'Withdrawn'
+                            : job.offer_status === 'Offer Sent'
                               ? 'Offer Made'
                               : job.shortlisted_status
                         }

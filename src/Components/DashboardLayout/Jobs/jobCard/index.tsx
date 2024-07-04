@@ -34,9 +34,11 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
   const getStatusColorClass = () => {
     if (
       status === 'Request Declined' ||
-      status === 'Declined Offer' ||
+      status === 'Offer Declined' ||
       status === 'Decline' ||
-      status === 'Withdrawn'
+      status === 'Withdrawn' ||
+      status === 'Declined' ||
+      status === 'Connection Declined'
     ) {
       return styles.declinedStatus
     } else if (status === 'Approved') {
@@ -58,7 +60,9 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
                 className={`${
                   status === 'Request Declined' ||
                   status === 'Declined' ||
-                  status === 'Decline' || status === 'Withdrawn' || status === 'Declined Offer'
+                  status === 'Decline' ||
+                  status === 'Withdrawn' ||
+                  status === 'Declined Offer'
                     ? styles['act-card-info-blank']
                     : activeTab === id
                       ? styles['act-card-info-active']

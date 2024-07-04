@@ -70,6 +70,7 @@ const Comapnies = ({ data, setActiveKey, setLoading, setStateChange }: any) => {
       }).then(() => {
         showToast('Successfully withdrawn the connection', 'success')
         setStateChange((prev: any) => !prev)
+        setActiveKey('Closed')
       })
     }
 

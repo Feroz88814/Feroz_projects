@@ -16,7 +16,14 @@ const Closed = ({ stateChange }: any) => {
     }
     opportunityRequest(params)
       .then((res: any) => {
-        setUser(res?.data?.data)
+        const activeJobs = res?.data?.data?.filter(
+          (va: any) =>
+            va.shortlisted_status === 'Decline' ||
+            va.shortlisted_status === 'Request Declined' ||
+            va.offer_status === 'Declined' ||
+            va.shortlisted_status === 'Withdrawn',
+        )
+        setUser(activeJobs)
       })
       .catch((err) => showToast(err.message))
   }, [stateChange])
@@ -31,36 +38,27 @@ const Closed = ({ stateChange }: any) => {
   return (
     <div className={user?.length > 0 ? styles['act-card-group'] : ''}>
       {user && user?.length > 0 ? (
-        user
-          .filter(
-            (job: any) =>
-              job.shortlisted_status === 'Request Declined' ||
-              job.shortlisted_status === 'Decline' ||
-              job.offer_status === 'Declined' ||
-              job.shortlisted_status === 'Withdrawn',
-          )
-          .map((job: any) => (
-            <CompanyCard
-              key={job.shortlisted_id}
-              companycard="vertical"
-              status={
-                job.offer_status === 'Offer Accepted' ||
-                job.offer_status === 'Declined'
-                  ? job.offer_status
-                  : job.shortlisted_status === 'Declined Offer'
-                    ? job.shortlisted_status
-                    : job.shortlisted_status
-              }
-              companyname={job.company_name}
-              location={job.location}
-              jobposition={job.candidate_role}
-              ceo={job.ceo_name}
-              headquarters={job.company_headquaters}
-              logoUrl={job.company_logo}
-              activeTab={''}
-              fetchActiveTab={setActiveTab}
-            />
-          ))
+        user.map((job: any) => (
+          <CompanyCard
+            key={job.shortlisted_id}
+            companycard="vertical"
+            status={
+              job.offer_status === 'Declined'
+                ? 'Offer Declined'
+                : job.shortlisted_status === 'Decline'
+                  ? 'Connection Declined'
+                  : job.shortlisted_status
+            }
+            companyname={job.company_name}
+            location={job.location}
+            jobposition={job.candidate_role}
+            ceo={job.ceo_name}
+            headquarters={job.company_headquaters}
+            logoUrl={job.company_logo}
+            activeTab={''}
+            fetchActiveTab={setActiveTab}
+          />
+        ))
       ) : (
         <div
           className="act-border-rec act-border-rec--space text-center"
