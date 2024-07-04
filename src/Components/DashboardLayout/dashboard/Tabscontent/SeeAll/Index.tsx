@@ -70,7 +70,7 @@ const SeeAllIndex = ({ dataset }: any) => {
 
   const role =
     timeOfRole.length > 0
-      ? currencyConverter(timeOfRole[0]?.answer) + 'Yrs'
+      ? currencyConverter(timeOfRole[0]?.answer) + ' yrs'
       : '-'
   //const roleChart = parseInt(timeOfRole?.[0]?.sec_data || 0)
 

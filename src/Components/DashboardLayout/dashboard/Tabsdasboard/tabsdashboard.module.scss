@@ -66,9 +66,7 @@
   flex-direction: column;
   align-items: center;
   // gap: 30px;
-  @include respond(small) {
-    gap: 60px;
-  }
+
 }
 
 .act-barchart-wrap {

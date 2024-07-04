@@ -10,6 +10,7 @@
   &-list {
     display: grid;
     gap: 0px;
+
     @include respond(mobile) {
       gap: 10px !important;
     }
