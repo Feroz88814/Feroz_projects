@@ -74,7 +74,7 @@ const Active = ({
               {user && user?.length > 0 ? (
                 user.map((job: any, index) =>
                   job.shortlisted_status !== 'Request Declined' &&
-                  job.shortlisted_status !== 'Decline' &&
+                  job.shortlisted_status !== 'Decline' && job.shortlisted_status !== 'Withdrawn' &&
                   job.offer_status !== 'Declined' ? (
                     <div className="" key={job.shortlisted_id}>
                       <CompanyCard
@@ -84,10 +84,10 @@ const Active = ({
                         status={
                           job.offer_status === 'Offer Accepted' ||
                           job.offer_status === 'Declined' ||
-                          job.shortlisted_status !== 'Withdrawn'
+                          job.shortlisted_status === 'Withdrawn'
                             ? job.offer_status
                             : job.offer_status === 'Offer Sent' &&
-                                job.shortlisted_status !== 'Withdrawn'
+                                job.shortlisted_status === 'Withdrawn'
                               ? 'Offer Made'
                               : job.shortlisted_status
                         }
@@ -125,7 +125,7 @@ const Active = ({
             </Col>
 
             {user?.length > 0 &&
-            user.some((u) => u.shortlisted_status !== 'Decline') ? (
+            user.some((u) => u.shortlisted_status !== 'Decline' ) ? (
               <Col md={7}>
                 <Companies
                   data={companyFilterData}

@@ -35,7 +35,7 @@ const Closed = ({ stateChange }: any) => {
             (job: any) =>
               job.shortlisted_status === 'Request Declined' ||
               job.shortlisted_status === 'Decline' ||
-              job.offer_status === 'Declined',
+              job.offer_status === 'Declined' || job.shortlisted_status === 'Withdrawn',
           )
           .map((job: any) => (
             <CompanyCard
