@@ -9,6 +9,7 @@ const nextConfig = {
       'actualized-uat-cms.irepo.in',
       'actualized-dev.irepo.in',
       'actualized-dev-api.irepo.in',
+      'localhost',
     ],
     unoptimized: false,
   },
