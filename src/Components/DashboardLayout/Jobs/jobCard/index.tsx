@@ -34,8 +34,9 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
   const getStatusColorClass = () => {
     if (
       status === 'Request Declined' ||
-      status === 'Declined' ||
-      status === 'Decline'
+      status === 'DeclineD' ||
+      status === 'Decline' ||
+      status === 'Withdrawn'
     ) {
       return styles.declinedStatus
     } else if (status === 'Approved') {

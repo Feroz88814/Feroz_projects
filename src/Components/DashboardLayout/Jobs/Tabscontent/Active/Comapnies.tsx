@@ -232,7 +232,7 @@ const Comapnies = ({ data, setActiveKey, setLoading, setStateChange }: any) => {
 
   return (
     <div>
-      {!isRequestDeclined && !isOfferDecline && (
+      {!isRequestDeclined && !isOfferDecline && !isWithdrawn && (
         <div className={`${styles['act-cardlg']} act-border-rec p-0`}>
           <div
             className={`${styles['act-cardlg__header']} act-card-gradient act-card-gradient--transparent h-100`}

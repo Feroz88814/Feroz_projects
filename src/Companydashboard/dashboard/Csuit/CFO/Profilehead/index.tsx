@@ -205,7 +205,8 @@ const ProfileHead = ({
             {profileData1 &&
               tabkey === 'Shortlisted' &&
               !dropStatus &&
-              !isWidthdrwan && (
+              !isWidthdrwan &&
+              !isDeclined && (
                 <button
                   type="submit"
                   className="act-btn act-btn-primary py-2 my-2 fs-16 d-flex gap-2 align-items-center"

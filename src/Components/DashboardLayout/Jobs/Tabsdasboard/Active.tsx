@@ -36,10 +36,15 @@ const Active = ({
       setLoading(true)
       opportunityRequest(params)
         .then((response) => {
-          setUser(response?.data?.data)
-          setActiveTab(
-            response?.data && response?.data?.data?.[0]?.shortlisted_id,
+          const activeJobs = response?.data?.data?.filter(
+            (va: any) =>
+              va.shortlisted_status !== 'Decline' &&
+              va.shortlisted_status !== 'Request Declined' &&
+              va.offer_status !== 'Declined' &&
+              va.shortlisted_status !== 'Withdrawn',
           )
+          setUser(activeJobs)
+          setActiveTab(activeJobs?.[0]?.shortlisted_id)
         })
         .catch((err) => showToast(err.message))
         .finally(() => setLoading(false))
@@ -52,7 +57,6 @@ const Active = ({
     setLocalHasJob(true)
     router.push('/jobPreference') // Navigate to the /jobPreference route
   }
-
   const companyFilterData =
     user &&
     activeTab &&
@@ -74,7 +78,8 @@ const Active = ({
               {user && user?.length > 0 ? (
                 user.map((job: any, index) =>
                   job.shortlisted_status !== 'Request Declined' &&
-                  job.shortlisted_status !== 'Decline' && job.shortlisted_status !== 'Withdrawn' &&
+                  job.shortlisted_status !== 'Decline' &&
+                  job.shortlisted_status !== 'Withdrawn' &&
                   job.offer_status !== 'Declined' ? (
                     <div className="" key={job.shortlisted_id}>
                       <CompanyCard
@@ -125,7 +130,7 @@ const Active = ({
             </Col>
 
             {user?.length > 0 &&
-            user.some((u) => u.shortlisted_status !== 'Decline' ) ? (
+            user.some((u) => u.shortlisted_status !== 'Decline') ? (
               <Col md={7}>
                 <Companies
                   data={companyFilterData}

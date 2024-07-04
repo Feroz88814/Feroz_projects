@@ -6,6 +6,7 @@ import { useRouter } from 'next/router'
 import { showToast } from '../../../Common/Methods'
 const Closed = ({ stateChange }: any) => {
   const [user, setUser] = React.useState<any>([])
+  const [activeTab, setActiveTab] = React.useState<string | null>(null)
   const router = useRouter()
 
   React.useEffect(() => {
@@ -26,7 +27,7 @@ const Closed = ({ stateChange }: any) => {
     setLocalHasJob(true)
     router.push('/jobPreference') // Navigate to the /jobPreference route
   }
-  console.log(localHasJob)
+  console.log(localHasJob, activeTab)
   return (
     <div className={user?.length > 0 ? styles['act-card-group'] : ''}>
       {user && user?.length > 0 ? (
@@ -35,7 +36,8 @@ const Closed = ({ stateChange }: any) => {
             (job: any) =>
               job.shortlisted_status === 'Request Declined' ||
               job.shortlisted_status === 'Decline' ||
-              job.offer_status === 'Declined' || job.shortlisted_status === 'Withdrawn',
+              job.offer_status === 'Declined' ||
+              job.shortlisted_status === 'Withdrawn',
           )
           .map((job: any) => (
             <CompanyCard
@@ -44,8 +46,10 @@ const Closed = ({ stateChange }: any) => {
               status={
                 job.offer_status === 'Offer Accepted' ||
                 job.offer_status === 'Declined'
-                  ? job.offer_status+'D'
-                  : job.shortlisted_status+'D'
+                  ? job.offer_status
+                  : job.shortlisted_status === 'Decline'
+                    ? job.shortlisted_status + 'D'
+                    : job.shortlisted_status
               }
               companyname={job.company_name}
               location={job.location}
@@ -53,6 +57,8 @@ const Closed = ({ stateChange }: any) => {
               ceo={job.ceo_name}
               headquarters={job.company_headquaters}
               logoUrl={job.company_logo}
+              activeTab={''}
+              fetchActiveTab={setActiveTab}
             />
           ))
       ) : (
