@@ -115,7 +115,7 @@ const Registration = (props: any) => {
           setUserToken(res.data?.token)
           setSubmittedEmail(values.email)
           setCurrentStep(2)
-        }else showToast(res.data.message)
+        } else showToast(res.data.message)
         // else {
         //   alert(`Error: ${res?.data?.message}`)
         // }
@@ -142,13 +142,13 @@ const Registration = (props: any) => {
     setshowError(false)
     setArrayValue(['', '', '', '', '', ''])
     resendOTP({ token: userToken })
-    // .then((res: any) => {
-    //   if (res.data.success) {
-    //     alert(`Success: ${res?.data?.message}`)
-    //   } else {
-    //     alert(`Error: ${res?.data?.message}`)
-    //   }
-    // })
+      .then((res: any) => {
+        if (res.data.success) {
+          showToast(`Success: ${res?.data?.message}`, 'success')
+        } else {
+          showToast(`Error: ${res?.data?.message}`, 'error')
+        }
+      })
   }
 
   return (
@@ -158,13 +158,13 @@ const Registration = (props: any) => {
         validationSchema={
           currentStep === 3 || companyType
             ? Yup.object({
-                email: Yup.string()
-                  .matches(
-                    /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}$/,
-                    'Invalid email address',
-                  )
-                  .required('Enter your email address'),
-              })
+              email: Yup.string()
+                .matches(
+                  /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}$/,
+                  'Invalid email address',
+                )
+                .required('Enter your email address'),
+            })
             : null
         }
         onSubmit={(values) => {
@@ -218,7 +218,7 @@ const Registration = (props: any) => {
                         htmlFor="floatingInput"
                         className="form-label fs-20"
                       >
-                        Email Address<sup style={{color:"#2E2E32", fontWeight:"500", fontSize:"20px",top:"0px"}}>*</sup>
+                        Email Address<sup style={{ color: "#2E2E32", fontWeight: "500", fontSize: "20px", top: "0px" }}>*</sup>
                       </label>
                       <ErrorMessage
                         className="error"
@@ -264,7 +264,8 @@ const Registration = (props: any) => {
                     </div>
                   )}
                   <button
-                    className="act-link act-link--pri pt-3 d-inline-block btn btn-link"
+                    type='button'
+                    className="act-link act-link--pri p-0 pt-3 d-inline-block btn btn-link"
                     onClick={handleResentOTP}
                   >
                     Resend Code

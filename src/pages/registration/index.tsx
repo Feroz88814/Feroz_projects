@@ -14,6 +14,7 @@ import Link from 'next/link'
 import StepComponent from '../../Onboarding/Common/StepComponent'
 import { registerAccount, verifyOTP, resendOTP } from '../api/onboarding'
 import BackIcon from '../../Components/Common/BackIcon'
+import { showToast } from '../../Components/Common/Methods'
 
 interface RegistrationFormValues {
   otp: any
@@ -159,9 +160,9 @@ const Registration = () => {
     setArrayValue(['', '', '', '', '', ''])
     resendOTP({ token: userToken }).then((res: any) => {
       if (res.data.success) {
-        alert(`Success: ${res?.data?.message}`)
+        showToast(`Success: ${res?.data?.message}`, 'success')
       } else {
-        alert(`Error: ${res?.data?.message}`)
+        showToast(`Error: ${res?.data?.message}`,'error')
       }
     })
   }
@@ -199,13 +200,13 @@ const Registration = () => {
           validationSchema={
             currentStep === 1
               ? Yup.object({
-                  email: Yup.string()
-                    .matches(
-                      /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}$/,
-                      'Invalid email address',
-                    )
-                    .required('Enter your email address'),
-                })
+                email: Yup.string()
+                  .matches(
+                    /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}$/,
+                    'Invalid email address',
+                  )
+                  .required('Enter your email address'),
+              })
               : null
           }
           onSubmit={(values) => {
@@ -311,13 +312,13 @@ const Registration = () => {
                         <div>Invalid OTP</div>
                       </div>
                     )}
-                    <Link
-                      className="act-link act-link--pri pt-3 d-inline-block"
-                      href={''}
+                    <button
+                      type='button'
+                      className="act-link act-link--pri p-0 pt-3 d-inline-block btn btn-link"
                       onClick={handleResentOTP}
                     >
                       Resend Code
-                    </Link>
+                    </button>
                   </div>
                 )}
               </div>

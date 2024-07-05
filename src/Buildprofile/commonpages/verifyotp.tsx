@@ -3,10 +3,10 @@ import * as Yup from 'yup'
 import { useRouter } from 'next/router'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
 // import styles from '../../Onboarding/Common/Onboarding.module.scss'
-import { useRemoveBodyBorder } from '../../Components/Common/Methods'
-import Link from 'next/link'
+import { showToast, useRemoveBodyBorder } from '../../Components/Common/Methods'
 import StepComponent from '../../Onboarding/Common/StepComponent'
 import { registerAccount, verifyOTP } from '../../pages/api/onboarding'
+import { resendOTP } from '../../pages/api/companiesOnboarding'
 interface RegistrationFormValues {
   otp: any
   email: string
@@ -76,6 +76,16 @@ const Registration = () => {
       }
     }
   }
+  const handleResentOTP = () => {
+    Array(['', '', '', '', '', ''])
+    resendOTP({ token: userToken }).then((res: any) => {
+      if (res.data.success) {
+        showToast(`Success: ${res?.data?.message}`, 'success')
+      } else {
+        showToast(`Error: ${res?.data?.message}`, 'error')
+      }
+    })
+  }
 
   return (
     <div>
@@ -84,19 +94,19 @@ const Registration = () => {
         validationSchema={
           currentStep === 1
             ? Yup.object({
-                email: Yup.string()
-                  .matches(
-                    /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}$/,
-                    'Invalid email address',
-                  )
-                  .required('Enter your email address'),
-              })
+              email: Yup.string()
+                .matches(
+                  /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}$/,
+                  'Invalid email address',
+                )
+                .required('Enter your email address'),
+            })
             : currentStep === 2
               ? Yup.object({
-                  otp: Yup.array()
-                    .of(Yup.string().required('Invalid OTP'))
-                    .required('OTP is required'),
-                })
+                otp: Yup.array()
+                  .of(Yup.string().required('Invalid OTP'))
+                  .required('OTP is required'),
+              })
               : null
         }
         // onSubmit={handleContinue}
@@ -147,12 +157,13 @@ const Registration = () => {
                     </div>
                   ))}
                 </div>
-                <Link
-                  className="act-link act-link--pri pt-3 d-inline-block"
-                  href={''}
+                <button
+                  type='button'
+                  className="act-link act-link--pri p-0 pt-3 d-inline-block btn btn-link"
+                  onClick={handleResentOTP}
                 >
                   Resend Code
-                </Link>
+                </button>
               </div>
             </div>
           </Form>
