@@ -43,13 +43,22 @@ const Content1 = ({ chartData }: any) => {
               chartTitle={true}
             />
             <div className={styles['act-barchart-wrap']}>
-              <CustomBarChart
-                value={chartData}
-                containerId="playguage3"
-                units="Yrs"
-                min={0}
-                max={20}
-              />
+              {chartData?.Yours !== undefined && !isNaN(chartData?.Yours) ? (
+                <CustomBarChart
+                  value={chartData}
+                  containerId="playguage3"
+                  units="Yrs"
+                  min={0}
+                  max={20}
+                />
+              ) : (
+                <h3
+                  style={{ textAlign: 'center', padding: '3rem 0' }}
+                  className="act-textgradient--slide"
+                >
+                  Loading...
+                </h3>
+              )}
             </div>
           </>
         )}
@@ -59,13 +68,22 @@ const Content1 = ({ chartData }: any) => {
           >
             <HeadingComponent title="Tenure in role" chartTitle={true} />
             <div className={styles['act-barchart-wrap']}>
-              <CustomBarChart
-                value={chartData}
-                containerId="playbar3"
-                units="Yrs"
-                min={0}
-                max={20}
-              />
+              {chartData?.Yours !== undefined && !isNaN(chartData?.Yours) ? (
+                <CustomBarChart
+                  value={chartData}
+                  containerId="playbar3"
+                  units="Yrs"
+                  min={0}
+                  max={20}
+                />
+              ) : (
+                <h3
+                  style={{ textAlign: 'center', padding: '3rem 0' }}
+                  className="act-textgradient--slide"
+                >
+                  Loading...
+                </h3>
+              )}
             </div>
           </div>
         )}

@@ -56,7 +56,7 @@ const TotalExperience = ({ companiesData12 }: any) => {
           subTitle={true}
         />
         <span className={`${styles['act-experience']} txt-blue-40`}>
-          <b>{totalExperience ? totalExperience : 0} Yrs</b>
+          <b>{totalExperience ? totalExperience : 0} yrs</b>
         </span>
       </div>
 
@@ -83,7 +83,9 @@ const TotalExperience = ({ companiesData12 }: any) => {
                 >
                   {company.company_name} - {company.total_experience} years
                 </span>
-                <span className="fs-12">{removeUnderscore(company.industry)}</span>
+                <span className="fs-12">
+                  {removeUnderscore(company.industry)}
+                </span>
                 <span className="fs-12">{company.location}</span>
               </li>
             ))}

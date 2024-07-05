@@ -16,19 +16,16 @@ const Content1 = ({ chartData }: any) => {
   const [activeTab, setActiveTab] = useState(0)
 
   const handleTabSelect = (index: number) => {
-    console.log(`Button ${index + 1} selected: ${tabsData[index].title}`)
     setActiveTab(index)
   }
   const tabsData = [
     {
       title: 'Current',
-      content: <AnimatedGaugeChart dataSet={30} containerId="sizeRevenue1" />,
+      content: '',
     },
     {
       title: 'History',
-      content: (
-        <BarChart value={30} min={0.5} max={1.6} containerId="playbar" />
-      ),
+      content: '',
     },
   ]
 
@@ -50,12 +47,27 @@ const Content1 = ({ chartData }: any) => {
         {activeTab === 0 && (
           <>
             <HeadingComponent title="Market Attractiveness" chartTitle={true} />
-            <AnimatedGaugeChart
+            {/* <AnimatedGaugeChart
               dataSet={chartData === 0 ? 0.5 : chartData}
               min={0.5}
               max={1.5}
               containerId="sizeRevenue1"
-            />
+            /> */}
+            {chartData !== undefined && !isNaN(chartData) ? (
+              <AnimatedGaugeChart
+                dataSet={chartData === 0 ? 0.5 : chartData}
+                min={0.5}
+                max={1.5}
+                containerId="sizeRevenue1"
+              />
+            ) : (
+              <h3
+                style={{ padding: '3rem 0' }}
+                className="act-textgradient--slide"
+              >
+                Loading...
+              </h3>
+            )}
           </>
         )}
         {activeTab === 1 && (

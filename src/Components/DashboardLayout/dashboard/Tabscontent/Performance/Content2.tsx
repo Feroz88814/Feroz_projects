@@ -38,13 +38,22 @@ const Content2 = ({ chartData }: any) => {
           <>
             <HeadingComponent title="Profit" chartTitle={true} />
             <div className={styles['act-barchart-wrap']}>
-              <BarChart
-                min={0}
-                max={100}
-                value={chartData}
-                containerId="playguage2"
-                 units='%'
-              />
+              {chartData?.Yours !== undefined && !isNaN(chartData?.Yours) ? (
+                <BarChart
+                  value={chartData}
+                  containerId="playguage2"
+                  units="%"
+                  min={0}
+                  max={100}
+                />
+              ) : (
+                <h3
+                  style={{ textAlign: 'center', padding: '3rem 0' }}
+                  className="act-textgradient--slide"
+                >
+                  Loading...
+                </h3>
+              )}
             </div>
           </>
         )}
@@ -54,13 +63,22 @@ const Content2 = ({ chartData }: any) => {
           >
             <HeadingComponent title="Profit" chartTitle={true} />
             <div className={styles['act-barchart-wrap']}>
-              <BarChart
-                value={barChart}
-                min={0}
-                max={100}
-                containerId="playbar2"
-                 units='%'
-              />
+              {barChart?.Yours !== undefined && !isNaN(barChart?.Yours) ? (
+                <BarChart
+                  value={barChart}
+                  containerId="playbar2"
+                  units="%"
+                  min={0}
+                  max={100}
+                />
+              ) : (
+                <h3
+                  style={{ textAlign: 'center', padding: '3rem 0' }}
+                  className="act-textgradient--slide"
+                >
+                  Loading...
+                </h3>
+              )}
             </div>
           </div>
         )}

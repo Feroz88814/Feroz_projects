@@ -30,7 +30,7 @@ const WorkExperience = ({ companiesData }: any) => {
       <div className={styles['act-panelhead-row']}>
         <HeadingComponent title="Total Work Experience" subTitle={true} />
         <span className={`${styles['act-experience']} txt-blue-40`}>
-          <b>{totalExperience ? totalExperience : 0} Yrs</b>
+          <b>{totalExperience ? totalExperience : 0} yrs</b>
         </span>
       </div>
       <div className="my-md-1">

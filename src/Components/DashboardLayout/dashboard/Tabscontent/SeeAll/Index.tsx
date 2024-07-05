@@ -400,7 +400,8 @@ const SeeAllIndex = ({ dataset }: any) => {
                             max={100}
                             min={metric.containerId == 'profitGrowth' ? 0 : -20}
                           />
-                        ) : (
+                        ) : metric.dataSet !== undefined &&
+                          !isNaN(metric.dataSet) ? (
                           <AnimatedGaugeChart
                             errorLabel={true}
                             dataSet={
@@ -424,6 +425,13 @@ const SeeAllIndex = ({ dataset }: any) => {
                                 : 100
                             }
                           />
+                        ) : (
+                          <h3
+                            style={{ padding: '3rem 0' }}
+                            className="act-textgradient--slide"
+                          >
+                            Loading...
+                          </h3>
                         )}
                       </div>
                     </div>

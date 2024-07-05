@@ -37,12 +37,22 @@ const Content1 = ({ chartData }: any) => {
         {activeTab === 0 && (
           <>
             <HeadingComponent title="Market Percentile-Pay" chartTitle={true} />
-            <AnimatedGaugeChart
-              dataSet={chartData}
-              min={0}
-              max={100}
-              containerId="pmplayguage3"
-            />
+
+            {chartData !== undefined && !isNaN(chartData) ? (
+              <AnimatedGaugeChart
+                dataSet={chartData}
+                min={0}
+                max={100}
+                containerId="pmplayguage3"
+              />
+            ) : (
+              <h3
+                style={{ padding: '3rem 0' }}
+                className="act-textgradient--slide"
+              >
+                Loading...
+              </h3>
+            )}
           </>
         )}
         {activeTab === 1 && (

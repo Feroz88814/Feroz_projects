@@ -59,22 +59,22 @@ export const useWindowSize = (): WindowSize => {
 
 export const currencyConverter = (number: any) => {
   if (number >= 1000000000) {
-    return (number / 1000000000).toFixed(2) + 'Bn'
+    return (number / 1000000000).toFixed(2) + ' Bn'
   } else if (number >= 1000000) {
-    return (number / 1000000).toFixed(2) + 'Mn'
+    return (number / 1000000).toFixed(2) + ' Mn'
   } else if (number >= 1000) {
-    return (number / 1000).toFixed(2) + 'k'
+    return (number / 1000).toFixed(2) + ' k'
   } else {
     return number?.toString()
   }
 }
 export const currConvPointValues = (number: any) => {
   if (number >= 1000000000) {
-    return (number / 1000000000).toFixed(2) + 'Bn'
+    return (number / 1000000000).toFixed(2) + ' Bn'
   } else if (number >= 1000000) {
-    return (number / 1000000).toFixed(2) + 'Mn'
+    return (number / 1000000).toFixed(2) + ' Mn'
   } else if (number >= 1000) {
-    return (number / 1000).toFixed(2) + 'k'
+    return (number / 1000).toFixed(2) + ' k'
   } else {
     return number?.toString()
   }
@@ -160,11 +160,11 @@ export const formatDate = (date: string) => {
 }
 export const numberTodollars = (number: any) => {
   if (number >= 1000000000) {
-    return number / 1000000000 + 'Bn'
+    return number / 1000000000 + ' Bn'
   } else if (number >= 1000000) {
-    return number / 1000000 + 'Mn'
+    return number / 1000000 + ' Mn'
   } else if (number >= 1000) {
-    return number / 1000 + 'k'
+    return number / 1000 + ' k'
   } else {
     return number?.toString()
   }

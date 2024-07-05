@@ -53,7 +53,7 @@ const PlayContent = ({ dataset }: any) => {
 
   const role =
     timeOfRole.length > 0
-      ? currencyConverter(timeOfRole[0]?.answer) + 'Yrs'
+      ? currencyConverter(timeOfRole[0]?.answer) + ' yrs'
       : '-'
   const getIndustry: any = Object.values(dataset).filter(
     (value: any) =>

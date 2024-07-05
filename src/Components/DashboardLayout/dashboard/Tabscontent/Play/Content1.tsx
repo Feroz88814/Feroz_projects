@@ -19,6 +19,7 @@ const Content1 = ({ chartData }: any) => {
     setActiveTab(index)
   }
   const chartValue = parseInt(chartData)
+
   return (
     <div>
       <div className={`${styles['act-flex-inline']} mb-4`}>
@@ -40,7 +41,19 @@ const Content1 = ({ chartData }: any) => {
               title="Size of your company by Revenue"
               chartTitle={true}
             />
-            <AnimatedGaugeChart dataSet={chartValue} containerId="playguage" />
+            {chartValue !== undefined && !isNaN(chartValue) ? (
+              <AnimatedGaugeChart
+                dataSet={chartValue}
+                containerId="playguage"
+              />
+            ) : (
+              <h3
+                style={{ padding: '3rem 0' }}
+                className="act-textgradient--slide"
+              >
+                Loading...
+              </h3>
+            )}
           </>
         )}
         {activeTab === 1 && (

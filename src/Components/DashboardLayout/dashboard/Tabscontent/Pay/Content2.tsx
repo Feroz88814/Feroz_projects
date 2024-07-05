@@ -37,12 +37,21 @@ const Content2 = ({ chartData }: any) => {
         {activeTab === 0 && (
           <>
             <HeadingComponent title="PV Index" chartTitle={true} />
-            <AnimatedGaugeChart
-              dataSet={chartData === 0 ? 0.5 : chartData}
-              min={0.5}
-              max={1.5}
-              containerId="pvplayguage2"
-            />
+            {chartData !== undefined && !isNaN(chartData) ? (
+              <AnimatedGaugeChart
+                dataSet={chartData === 0 ? 0.5 : chartData}
+                min={0.5}
+                max={1.5}
+                containerId="pvplayguage2"
+              />
+            ) : (
+              <h3
+                style={{ padding: '3rem 0' }}
+                className="act-textgradient--slide"
+              >
+                Loading...
+              </h3>
+            )}
           </>
         )}
         {activeTab === 1 && (

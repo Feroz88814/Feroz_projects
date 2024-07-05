@@ -59,7 +59,7 @@ const TotalExperience = ({ companiesData12 }: any) => {
           Total Experience as a <br /> {companiesData12?.[0]?.user_role}
         </h2>
         <div>
-          <b className="fs-32 text-primary fw-bold">{totalExperience} Yrs</b>
+          <b className="fs-32 text-primary fw-bold">{totalExperience} yrs</b>
         </div>
       </div>
 
@@ -87,11 +87,17 @@ const TotalExperience = ({ companiesData12 }: any) => {
                       className={`${styles['act-companyexp']} fw-semibold fs-20 txt-blue-70`}
                     >
                       {' '}
-                      {exp.company_name ? exp.company_name : "No Company Found" +
-                        '-' +
-                        (exp.experience_years > 1
-                          ? exp.experience_years ? exp.experience_years : 0 + ' years'
-                          : exp.experience_years ? exp.experience_years : 0 + ' year')}
+                      {exp.company_name
+                        ? exp.company_name
+                        : 'No Company Found' +
+                          '-' +
+                          (exp.experience_years > 1
+                            ? exp.experience_years
+                              ? exp.experience_years
+                              : 0 + ' years'
+                            : exp.experience_years
+                              ? exp.experience_years
+                              : 0 + ' year')}
                     </div>
                     {/* <div>{exp?.start_date && exp?.start_date?.slice(0, 4) + " - " + exp?.end_date?.slice(0, 4)}</div> */}
                     <div>

@@ -39,10 +39,19 @@ const Content1 = ({ chartData }: any) => {
         {activeTab === 0 && (
           <>
             <HeadingComponent title="Revenue Growth" chartTitle={true} />
-            <AnimatedGaugeChart
-              dataSet={gaugeChart}
-              containerId="revenueGrowthperformace"
-            />
+            {gaugeChart !== undefined && !isNaN(gaugeChart) ? (
+              <AnimatedGaugeChart
+                dataSet={gaugeChart}
+                containerId="revenueGrowthperformace"
+              />
+            ) : (
+              <h3
+                style={{ padding: '3rem 0' }}
+                className="act-textgradient--slide"
+              >
+                Loading...
+              </h3>
+            )}
           </>
         )}
         {activeTab === 1 && (
@@ -51,12 +60,21 @@ const Content1 = ({ chartData }: any) => {
           >
             <HeadingComponent title="Company by Revenue" chartTitle={true} />
             <div className={styles['act-barchart-wrap']}>
-              <BarChart
-                value={barChart}
-                min={0}
-                max={100}
-                containerId="playbar"
-              />
+              {barChart?.Yours !== undefined && !isNaN(barChart?.Yours) ? (
+                <BarChart
+                  value={barChart}
+                  containerId="playbar"
+                  min={0}
+                  max={100}
+                />
+              ) : (
+                <h3
+                  style={{ textAlign: 'center', padding: '3rem 0' }}
+                  className="act-textgradient--slide"
+                >
+                  Loading...
+                </h3>
+              )}
             </div>
           </div>
         )}

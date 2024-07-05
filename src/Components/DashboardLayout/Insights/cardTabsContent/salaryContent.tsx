@@ -14,8 +14,6 @@ import { useWindowSize } from '../../../Common/Methods'
 
 const SalaryContent = ({ dashData }: any) => {
   const [salaryReve, setSalaryReve] = useState([])
-  //const [empsalaryReve, setEmpsalaryReve] = useState([])
-  console.log(dashData, 'dashData')
   const [profitRatio, setProfitRatio] = useState([])
 
   useEffect(() => {
@@ -177,9 +175,11 @@ const SalaryContent = ({ dashData }: any) => {
             )
           })}
         </div>
-        {!isDesktop && <div className='d-flex mt-4 justify-content-center'>
-          <NavBarGroup />
-        </div>}
+        {!isDesktop && (
+          <div className="d-flex mt-4 justify-content-center">
+            <NavBarGroup />
+          </div>
+        )}
       </div>
     </div>
   )

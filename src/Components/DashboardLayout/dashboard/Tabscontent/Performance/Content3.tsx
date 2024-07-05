@@ -37,13 +37,22 @@ const Content1 = ({ chartData }: any) => {
           <>
             <HeadingComponent title="Value Growth" chartTitle={true} />
             <div className={styles['act-barchart-wrap']}>
-              <BarChart
-                value={barChart}
-                min={-20}
-                max={100}
-                containerId="perfoguage"
-                units="%"
-              />
+              {barChart?.Yours !== undefined && !isNaN(barChart?.Yours) ? (
+                <BarChart
+                  value={barChart}
+                  containerId="perfoguage"
+                  units="%"
+                  min={0}
+                  max={100}
+                />
+              ) : (
+                <h3
+                  style={{ textAlign: 'center', padding: '3rem 0' }}
+                  className="act-textgradient--slide"
+                >
+                  Loading...
+                </h3>
+              )}
             </div>
           </>
         )}
@@ -53,13 +62,22 @@ const Content1 = ({ chartData }: any) => {
           >
             <HeadingComponent title="EPS Growth Rate" chartTitle={true} />
             <div className={styles['act-barchart-wrap']}>
-              <BarChart
-                value={barChart}
-                min={-20}
-                max={100}
-                units="%"
-                containerId="playbar3"
-              />
+              {barChart?.Yours !== undefined && !isNaN(barChart?.Yours) ? (
+                <BarChart
+                  value={barChart}
+                  containerId="playbar3"
+                  units="%"
+                  min={-20}
+                  max={100}
+                />
+              ) : (
+                <h3
+                  style={{ textAlign: 'center', padding: '3rem 0' }}
+                  className="act-textgradient--slide"
+                >
+                  Loading...
+                </h3>
+              )}
             </div>
           </div>
         )}

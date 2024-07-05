@@ -37,7 +37,19 @@ const Content2 = ({ chartData }: any) => {
               title="Size of your company by Employees"
               chartTitle={true}
             />
-            <AnimatedGaugeChart dataSet={chartValue} containerId="playguage2" />
+            {chartValue !== undefined && !isNaN(chartValue) ? (
+              <AnimatedGaugeChart
+                dataSet={chartValue}
+                containerId="playguage2"
+              />
+            ) : (
+              <h3
+                style={{ padding: '3rem 0' }}
+                className="act-textgradient--slide"
+              >
+                Loading...
+              </h3>
+            )}
           </>
         )}
         {activeTab === 1 && (
@@ -49,7 +61,19 @@ const Content2 = ({ chartData }: any) => {
               chartTitle={true}
             />
             <div className={styles['act-barchart-wrap']}>
-              <AnimatedGaugeChart dataSet={chartValue}  containerId="playbar2" />
+              {chartValue !== undefined && !isNaN(chartValue) ? (
+                <AnimatedGaugeChart
+                  dataSet={chartValue}
+                  containerId="playbar2"
+                />
+              ) : (
+                <h3
+                  style={{ padding: '3rem 0' }}
+                  className="act-textgradient--slide"
+                >
+                  Loading...
+                </h3>
+              )}
             </div>
           </div>
         )}

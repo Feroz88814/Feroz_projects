@@ -90,7 +90,7 @@ const RolesList = () => {
                   All Time
                 </Dropdown.Toggle>
                 <Dropdown.Menu
-                  style={{ minWidth: '170px' }}
+                  style={{ minWidth: '170px', marginTop: '10px' }}
                   className={styles.dropdowwn}
                 >
                   <Form className="fs-18">
