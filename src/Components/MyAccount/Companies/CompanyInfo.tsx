@@ -373,11 +373,11 @@ const CompanyInfo = ({
                   <div className="form-floating form-group col-md-12">
                     <Field
                       component="textarea"
-                      className={`${styles.textarea} fs-20 p-2`}
+                      className={`${styles.textarea} fs-18 p-2`}
                       name="about_redback_networks"
                       id="about_redback_networks"
-                      multiline
-                      row={5}
+                      row={4}
+                      maxLength={100}
                       placeholder="Enter your message here"
                     />
                     <label

@@ -1,9 +1,9 @@
 @import '../styles/0-base/functions';
 .job_banner {
-  background-image: url(../../public/images/JobPreference/job_bg.svg);
+  background-image: url(../../public/images/JobPreference/job.png);
   background-repeat: no-repeat;
   background-position: center right;
-  height: calc(100vh - 45px);
+  height: 100vh;
 
   a {
     display: flex;

@@ -17,9 +17,11 @@
   padding: 1.2rem 1rem;
   background: var(--white);
   margin-top: 20px;
+
   @include respond(small) {
     margin-top: 0px;
   }
+
   // padding-bottom: 80px;
 
   &--space {
@@ -103,11 +105,21 @@
 .act-cardtab-container {
   &.active {
     .act-card-gradient {
-      background: var(--bg-linegradient-trans) !important;
+      background: linear-gradient(90deg, rgba(41, 104, 228, 0.2) 0.17%, rgba(215, 74, 254, 0.2) 100.17%);
+      border-radius: var(--bs-brrd-12);
+      border: 1px solid;
+      border-image-source: linear-gradient(90deg, rgba(41, 104, 228, 1) 0.17%, rgba(215, 74, 254, 1) 100.17%);
     }
 
     .act-cardrec {
       background: transparent;
+
+      border: 1px solid;
+      border-image-source: linear-gradient(90deg, rgba(41, 104, 228, 1) 0.17%, rgba(215, 74, 254, 1) 100.17%);
+      
+      
+      
+      
     }
 
     .act-btn {
@@ -120,6 +132,7 @@
       transform: rotate(0deg);
     }
   }
+
   .act-btn-in {
     border-radius: var(--bs-brrd-12) !important;
   }

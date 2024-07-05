@@ -47,7 +47,7 @@ const UserProfile = ({ role }: any) => {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [router, userRole, myRole])
-
+console.log(role,user?.UserRole)
   return (
     <div className={styles.mContainer}>
       {userLoggedIn && (
