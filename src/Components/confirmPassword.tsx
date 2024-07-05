@@ -68,8 +68,12 @@ const ConfirmPassword = ({ token, type }: any) => {
         })
         .then((res) => {
           setLoading(false)
-          if (res.data.success) setPaswordChanged(true)
-          else showToast(res.data.message)
+          if (res.data.success) {
+            localStorage.clear()
+            setPaswordChanged(true)
+          } else {
+            showToast(res.data.message)
+          }
         })
         .catch((err) => {
           setLoading(false)
