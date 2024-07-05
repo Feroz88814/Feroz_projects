@@ -41,7 +41,7 @@ const Content2 = ({ chartData }: any) => {
               {chartData?.Yours !== undefined && !isNaN(chartData?.Yours) ? (
                 <BarChart
                   value={chartData}
-                  containerId="playguage2"
+                  containerId="pplayguage2"
                   units="%"
                   min={0}
                   max={100}
