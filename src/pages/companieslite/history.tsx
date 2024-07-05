@@ -85,7 +85,7 @@ const RolesList = () => {
                 <Dropdown.Toggle
                   variant=""
                   className={` border-black m-1`}
-                  style={{ paddingRight: '80px', paddingLeft: '16px' }}
+                  style={{ padding: '0 20px' }}
                 >
                   All Time
                 </Dropdown.Toggle>
@@ -135,8 +135,8 @@ const RolesList = () => {
               <div className={`${styles['col_2']} align-self-center`}>
                 <p className="fs-16 fw-semibold">Processing days</p>
               </div>
-              <div className={`${styles['col_1']} align-self-center`}>
-                <p className="fs-16 fw-semibold">Status</p>
+              <div className={`${styles['col_3']} align-self-center`}>
+                <p className="fs-16 fw-semibold text-center">Status</p>
               </div>
             </div>
 
@@ -177,7 +177,7 @@ const RolesList = () => {
                         1}
                     </p>
                   </div>
-                  <div className={`${styles['col_1']} align-self-center`}>
+                  <div className={`${styles['col_3']} align-self-center`}>
                     <p
                       className={`${
                         item.status === 'Offer Accepted'
