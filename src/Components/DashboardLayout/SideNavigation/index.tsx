@@ -70,6 +70,11 @@ const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
     }
   }
 
+  const handlePageClick = (slug: string) => {
+    router.push(`/${module}/${slug}`)
+    setExpanded(false)
+  }
+
   return (
     <div
       className={`${styles['act-leftside-menu']} ${
@@ -98,7 +103,7 @@ const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
             >
               <div
                 className={`${styles.sidemenulink} fs-18`}
-                onClick={() => router.push(`/${module}/${page.slug}`)}
+                onClick={() => handlePageClick(page.slug)}
               >
                 {width < 768 ||
                 isExpanded ||
