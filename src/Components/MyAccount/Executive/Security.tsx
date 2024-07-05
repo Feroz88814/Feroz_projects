@@ -413,13 +413,13 @@ const SecurityInfo = ({ data }: any) => {
                     component="div"
                   />
                 </div>
-                <div className="row mt-4 gy-3">
-                  <div className="col-md-3">
+                <div className="d-md-flex mt-4 gap-3">
+                  <div>
                     <button type="submit" className="act-btn act-btn-primary">
                       Save password
                     </button>
                   </div>
-                  <div className="col-md-3">
+                  <div>
                     <button
                       onClick={() => router.push('/login/forgot-password')}
                       type="button"

@@ -12,7 +12,14 @@ import { getUserType } from '../../api/onboarding'
 import { CommonContext } from '../../../Components/Common/GlobalContext'
 // import UserProfile from '../../../Components/Common/UserProfile'
 const CreateAccountSchema = Yup.object().shape({
-  fullName: Yup.string().required('Full Name is required'),
+  fullName: Yup.string()
+    .required('Enter your first name')
+    .matches(
+      /^[A-Za-z]+$/,
+      'First name must contain only alphabetic characters',
+    )
+    .min(3, 'First name must be at least 3 characters')
+    .max(50, 'First name must be less than 50 characters'),
   company: Yup.string().required('Company Name is required'),
 })
 interface profileOption {
@@ -104,9 +111,8 @@ const CreateAccount = () => {
                 <UserProfile />
               </div> */}
                 <StepComponent
-                  heading={`${
-                    userLoggedIn ? 'Please confirm' : "Let's create"
-                  } your account`}
+                  heading={`${userLoggedIn ? 'Please confirm' : "Let's create"
+                    } your account`}
                 />
                 {/* Full Name field */}
                 <div className="form-floating form-group act-bgtransparent my-3 act-inpumax500">
@@ -154,11 +160,10 @@ const CreateAccount = () => {
               >
                 {profileOptions.map((option) => (
                   <label
-                    className={`${styles.act_selectionlabel} act-radiolabel ${
-                      selectedOption === option.value
-                        ? 'act-selectionlabel-checked'
-                        : ''
-                    }`}
+                    className={`${styles.act_selectionlabel} act-radiolabel ${selectedOption === option.value
+                      ? 'act-selectionlabel-checked'
+                      : ''
+                      }`}
                     key={option.value}
                   >
                     <input
