@@ -294,9 +294,7 @@
 }
 
 .field-label-expire {
-  width: calc(
-    14% - 30px
-  ) !important; // Set the width to 50% minus half of the gap
+  width: calc(14% - 30px) !important; // Set the width to 50% minus half of the gap
   margin-left: 10px !important;
   margin-top: 0px !important;
 
@@ -500,7 +498,7 @@
   .col_3 {
     padding: 0 10px;
     flex: 0 0 auto;
-    width: 15%;
+    width: 17%;
   }
 
   .col_4 {
@@ -512,7 +510,7 @@
   .col_5 {
     padding: 0 10px;
     flex: 0 0 auto;
-    width: 30%;
+    width: 26%;
   }
 
   .col_2 {
@@ -538,11 +536,9 @@
   border-top-left-radius: 8px;
   border-top-right-radius: 8px;
   padding: 65px;
-  background: linear-gradient(
-    90deg,
-    rgba(41, 104, 228, 0.4) 0.17%,
-    rgba(215, 74, 254, 0.4) 100.17%
-  );
+  background: linear-gradient(90deg,
+      rgba(41, 104, 228, 0.4) 0.17%,
+      rgba(215, 74, 254, 0.4) 100.17%);
 
   @include respond(mobile) {
     padding: 30px 10px;
@@ -617,6 +613,7 @@
 .buttonIssue_fix {
   width: auto;
 }
+
 // .higlightList {
 //   border: 1px solid rgb(10 25 82) !important;
 // }
