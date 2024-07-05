@@ -178,6 +178,33 @@ const ForgotPassword = (props: any) => {
         .finally(() => setLoading(false))
     }
   }
+  const resendOTPforgotpassword = () => {
+    if (type === 'company') {
+      axios
+        .post(base_url_app + '/company/forgotPasswordResendOTP', '', {
+          headers: { Authorization: `Bearer ${token}` },
+        })
+        .then((res) => {
+          if (res.data.success) {
+            showToast(res.data.message, 'success')
+            setArrayValue(['', '', '', '', '', ''])
+          } else showToast(res.data.message)
+        })
+        .catch((err) => showToast(err.message))
+    } else {
+      axios
+        .post(base_url_app + '/token/forgotPasswordResendOTP', '', {
+          headers: { Authorization: `Bearer ${token}` },
+        })
+        .then((res) => {
+          if (res.data.success) {
+            showToast(res.data.message, 'success')
+            setArrayValue(['', '', '', '', '', ''])
+          } else showToast(res.data.message)
+        })
+        .catch((err) => showToast(err.message))
+    }
+  }
 
   return (
     <Formik
@@ -195,7 +222,7 @@ const ForgotPassword = (props: any) => {
           {step === 1 ? (
             <p>Please enter the email address to reset the password</p>
           ) : (
-            <p>Please Enter otp recceived on your registered mail</p>
+            <p>Please enter OTP recceived on your registered mail</p>
           )}
           <div className={styles.act_fieldsgroup}>
             {step === 1 ? (
@@ -239,6 +266,16 @@ const ForgotPassword = (props: any) => {
             <div style={{ color: 'red' }}>
               <div>Invalid OTP</div>
             </div>
+          )}
+          {step === 2 && (
+            <button
+              type="button"
+              style={{ fontSize: '1rem' }}
+              className="act-link act-link--pri p-0 pt-3 d-inline-block btn btn-link"
+              onClick={resendOTPforgotpassword}
+            >
+              Resend Code
+            </button>
           )}
         </div>
         <div className={styles.frgt_btngrp}>

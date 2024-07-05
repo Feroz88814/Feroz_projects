@@ -52,6 +52,11 @@ const ConfirmPassword = ({ token, type }: any) => {
           setLoading(false)
           if (res.data.success) {
             localStorage.clear()
+            showToast(
+              'Password changed successfully. Please log in with the new password.',
+              'success',
+            )
+            router.push('/companies/login')
             setPaswordChanged(true)
           } else {
             showToast(res.data.message)
@@ -70,6 +75,11 @@ const ConfirmPassword = ({ token, type }: any) => {
           setLoading(false)
           if (res.data.success) {
             localStorage.clear()
+            showToast(
+              'Password changed successfully. Please log in with the new password.',
+              'success',
+            )
+            router.push('/login')
             setPaswordChanged(true)
           } else {
             showToast(res.data.message)
