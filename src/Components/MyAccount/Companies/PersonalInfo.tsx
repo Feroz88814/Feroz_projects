@@ -179,7 +179,7 @@ const PersonalInfo = ({
                       onChange={(e: any) => handlePhoneChange(e, setFieldValue)}
                     />
                     <label htmlFor="floatingInput" className="form-label fs-20">
-                      Phone Number
+                      Phone Number*
                     </label>
                     <ErrorMessage
                       className="error"
