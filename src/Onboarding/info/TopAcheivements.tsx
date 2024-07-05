@@ -129,7 +129,7 @@ const TopAcheivements = ({
         <StepComponent heading={data?.title} />
 
         <div
-          className={`${styles.act_radiogroup} align-items-md-start flex-wrap flex-row`}
+          className={`${styles.act_radiogroup} ${styles.option_label} `}
         >
           {options &&
             options.map((option: any) => (

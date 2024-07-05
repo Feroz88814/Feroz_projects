@@ -357,7 +357,7 @@ const SeeAllIndex = ({ dataset }: any) => {
                       <div
                         className={`${styles.graph_head} d-flex justify-content-between`}
                       >
-                        <h6 className="fs-20 fw-semibold">
+                        <h6 className="fs-20 fw-semibold d-flex align-items-center gap-2">
                           {metric.name}
                           <span>
                             <ToolTip title={metric.description}>
