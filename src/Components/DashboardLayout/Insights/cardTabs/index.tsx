@@ -48,7 +48,7 @@ const CardTabs = ({ dashData }: any) => {
       />
       <div>
         {isDesktop ? (
-          <div>
+          <div style={{ marginBottom: '4rem' }}>
             {tabsData.map((tab, index) => (
               <div
                 key={index}
