@@ -147,7 +147,7 @@ const handleSkip =()=>{
             <h3 className="fs-40">
               You did not proceed with a job proposal from {data?.[0]?.company_name}!
             </h3>
-            <p className="fs-16">Help us get better by giving us 2 mins of your time!</p>
+            <p className="fs-16 pt-3 pt-md-0">Help us get better by giving us 2 mins of your time!</p>
           </div>
         )}
         <div className={styles.wrapperColor}>
@@ -189,7 +189,7 @@ const handleSkip =()=>{
             {helping.map((item) => (
               <div className={styles.points} key={item.id}>
                 <h6>{item.title}</h6>
-                <div className="d-flex">
+                <div className={`d-flex ${styles.feedback_mb_issues}`}>
                   {item.comment.map((ele) => (
                     <div
                       key={ele.cid}
@@ -226,15 +226,15 @@ const handleSkip =()=>{
           </div>
         </div>
         <div className={styles.comments}>
-          <h5 className="fs-20">Any other comment on Actualized?</h5>
+          <h5 className={`fs-20 ${styles.font_size_css}`}>Any other comment on Actualized?</h5>
           <textarea
             value={actualizedComment}
             onChange={handleActualizedCommentChange}
             placeholder="I am very happy to connect with Actualized"
           />
         </div>
-        <div className={styles.comments}>
-          <h5 className="fs-20">Any comment on the company you engaged with?</h5>
+        <div className={`${styles.comments}`}>
+          <h5 className={`fs-20 ${styles.font_size_css}`}>Any comment on the company you engaged with?</h5>
           <textarea
             value={companyComment}
             onChange={handleCompanyCommentChange}

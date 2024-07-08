@@ -51,8 +51,11 @@
     }
 
     span {
-      padding-top: 14px;
+      padding-top: 16px;
       // padding-left: 10px;
+      @include respond(mobile){
+        padding-top: 52px;
+      }
     }
   }
 

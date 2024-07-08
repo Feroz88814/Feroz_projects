@@ -15,11 +15,11 @@ const MemberShip = ({ data }: any) => {
         <h4 className={styles.head}>Membership Details</h4>
         <Card.Body className="ps-0">
           <div className={`row `}>
-            <div className="form-floating form-group col ">
+            <div className="form-floating form-group col-12 col-md-6 col-lg-6 ">
               <div className="static-text">Membership Status</div>
               <p className="fs-18 fw-semibold">{data?.status || 'Free'}</p>
             </div>
-            <div className="form-floating form-group col">
+            <div className="form-floating pt-3 pt-md-0 form-group col-12 col-md-6 col-lg-6">
               <div className="static-text">Membership Since</div>
               <p className="fs-18 fw-semibold">
                 {data?.date || '18 October 2023'}

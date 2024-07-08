@@ -317,7 +317,7 @@ const SecurityInfo = ({ data }: any) => {
                   <span
                     className="position-absolute"
                     style={{
-                      right: '10px',
+                      right: '-5px',
                       top: '50%',
                       transform: 'translateY(-50%)',
                       cursor: 'pointer',
@@ -355,7 +355,7 @@ const SecurityInfo = ({ data }: any) => {
                   <span
                     className="position-absolute"
                     style={{
-                      right: '10px',
+                      right: '-5px',
                       top: '50%',
                       transform: 'translateY(-50%)',
                       cursor: 'pointer',
@@ -393,7 +393,7 @@ const SecurityInfo = ({ data }: any) => {
                   <span
                     className="position-absolute"
                     style={{
-                      right: '10px',
+                      right: '-5px',
                       top: '50%',
                       transform: 'translateY(-50%)',
                       cursor: 'pointer',
@@ -414,12 +414,12 @@ const SecurityInfo = ({ data }: any) => {
                   />
                 </div>
                 <div className="d-md-flex mt-4 gap-3">
-                  <div>
+                  <div className={`${styles.button_css_mb}`}>
                     <button type="submit" className="act-btn act-btn-primary">
                       Save password
                     </button>
                   </div>
-                  <div>
+                  <div className={`${styles.button_css_mb} mt-3 mt-md-0`}>
                     <button
                       onClick={() => router.push('/login/forgot-password')}
                       type="button"

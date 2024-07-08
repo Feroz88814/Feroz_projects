@@ -1,30 +1,30 @@
-import React, { useEffect, useState, useContext } from 'react';
-import { Accordion, Card } from 'react-bootstrap';
-import * as Yup from 'yup';
-import { ErrorMessage, Field, Form, Formik } from 'formik';
-import { CustomDropdown } from '../../customDropdown';
-import styles from '../Myaccount.module.scss';
-import ImageDropZone from '../../Common/imageDropZone';
+import React, { useEffect, useState, useContext } from 'react'
+import { Accordion, Card } from 'react-bootstrap'
+import * as Yup from 'yup'
+import { ErrorMessage, Field, Form, Formik } from 'formik'
+import { CustomDropdown } from '../../customDropdown'
+import styles from '../Myaccount.module.scss'
+import ImageDropZone from '../../Common/imageDropZone'
 import {
   changeCurrentDetails,
   deletePrevCompany,
-} from '../../../pages/api/dashboard';
-import { showToast } from '../../Common/Methods';
-import ModalOverlay from '../../../Onboarding/Common/screenOverlay';
-import { updateUserdetails } from '../../../pages/api/onboarding';
+} from '../../../pages/api/dashboard'
+import { showToast } from '../../Common/Methods'
+import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
+import { updateUserdetails } from '../../../pages/api/onboarding'
 import {
   searchCompanyData,
   searchLocationData,
-} from '../../../pages/api/companiesLite';
-import DynamicForm from './PrevCompanyInfo';
-import { useRouter } from 'next/router';
-import { CommonContext } from '../../Common/GlobalContext';
-import EditIcon from '../../../../public/images/svg/EditIcon.svg';
-import Image from 'next/image';
+} from '../../../pages/api/companiesLite'
+import DynamicForm from './PrevCompanyInfo'
+import { useRouter } from 'next/router'
+import { CommonContext } from '../../Common/GlobalContext'
+import EditIcon from '../../../../public/images/svg/EditIcon.svg'
+import Image from 'next/image'
 
 interface StaticValueProps {
-  desc: string;
-  value: any;
+  desc: string
+  value: any
 }
 
 const PersonalInfo = ({
@@ -34,7 +34,7 @@ const PersonalInfo = ({
   setCurStatusChanged,
   setActiveTab,
 }: any) => {
-  const router = useRouter();
+  const router = useRouter()
   const initialValues = {
     firstname: savedData?.first_name,
     lastname: savedData?.last_name,
@@ -44,9 +44,9 @@ const PersonalInfo = ({
     location: curCompany?.location,
     teamsize: curCompany?.team_size,
     dirteamsize: curCompany?.direct_team_size,
-  };
+  }
 
-  const { userDetails } = useContext(CommonContext);
+  const { userDetails } = useContext(CommonContext)
 
   const validationSchema = Yup.object({
     firstname: Yup.string()
@@ -73,16 +73,19 @@ const PersonalInfo = ({
         /^(?:\+1)?\d{10}$/,
         'Phone number must be 10 digits long or start with +1 followed by 10 digits',
       )
-      .test('not-all-identical', 'Phone number cannot have all identical digits', value => {
-        if (value.startsWith('+1')) {
-          const digits = value.slice(2).replace(/\D/g, ''); // Remove non-digit characters after +1
-          return !/^(\d)\1{9}$/.test(digits); // Check if all 10 digits after +1 are identical
-        } else {
-          const digits = value.replace(/\D/g, ''); // Remove non-digit characters
-          return !/^(\d)\1{9}$/.test(digits); // Check if all 10 digits are identical
-        }
-      }),
-
+      .test(
+        'not-all-identical',
+        'Phone number cannot have all identical digits',
+        (value) => {
+          if (value.startsWith('+1')) {
+            const digits = value.slice(2).replace(/\D/g, '') // Remove non-digit characters after +1
+            return !/^(\d)\1{9}$/.test(digits) // Check if all 10 digits after +1 are identical
+          } else {
+            const digits = value.replace(/\D/g, '') // Remove non-digit characters
+            return !/^(\d)\1{9}$/.test(digits) // Check if all 10 digits are identical
+          }
+        },
+      ),
 
     location: Yup.string().required('Enter your Location'),
     teamsize: Yup.number()
@@ -91,105 +94,106 @@ const PersonalInfo = ({
     dirteamsize: Yup.number()
       .required('Enter Direct Team size')
       .min(1, 'Add valid number'),
-  });
+  })
 
-  const [locationData, setLocationData] = useState<any>();
+  const [locationData, setLocationData] = useState<any>()
   useEffect(() => {
     searchLocationData().then((res: any) => {
       if (res?.data.success) {
-        setLocationData(res.data.data);
+        setLocationData(res.data.data)
       } else {
-        console.log('Failed to fetch company data');
+        console.log('Failed to fetch company data')
       }
-    });
-  }, []);
+    })
+  }, [])
 
   const onSubmit = (values: any) => {
-    const formData = new FormData();
-    formData.append('first_name', values.firstname);
-    formData.append('last_name', values.lastname);
-    formData.append('mobile', values.phone);
-    formData.append('location', values.location);
+    const formData = new FormData()
+    formData.append('first_name', values.firstname)
+    formData.append('last_name', values.lastname)
+    formData.append('mobile', values.phone)
+    formData.append('location', values.location)
     // formData.append('company', values.company);
     if (image) {
-      formData.append('user_profile', image);
+      formData.append('user_profile', image)
     }
-    formData.append('team_size', values.teamsize);
-    formData.append('direct_team_size', values.dirteamsize);
+    formData.append('team_size', values.teamsize)
+    formData.append('direct_team_size', values.dirteamsize)
     //setLoading(true);
     changeCurrentDetails(formData)
       .then((res) => {
-        showToast(res.data.message, 'success');
-        updateUserdetails();
+        showToast(res.data.message, 'success')
+        updateUserdetails()
         if (window.location.hash === '#current-company-info') {
-          router.push('/executive-dashboard/portfolio');
+          router.push('/executive-dashboard/portfolio')
         } else {
           setTimeout(() => {
-            window.location.reload();
-          }, 800);
+            window.location.reload()
+          }, 800)
           //router.reload();
         }
       })
-      .catch((err) => showToast(err.message));
+      .catch((err) => showToast(err.message))
     // .finally(() => setLoading(false));
-  };
+  }
 
-  const [image, setImage] = useState<any>(null);
+  const [image, setImage] = useState<any>(null)
 
-  console.log('imageeee', image);
+  console.log('imageeee', image)
 
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(false)
 
-  const [optionsData, setOptionsData] = useState<any[]>();
+  const [optionsData, setOptionsData] = useState<any[]>()
   useEffect(() => {
     const reqBody = {
       searchtext: '',
-    };
+    }
     searchCompanyData(reqBody).then((res: any) => {
       if (res?.data.success) {
-        setOptionsData(res.data.data.results);
+        setOptionsData(res.data.data.results)
       } else {
-        console.log('Failed to fetch company data');
+        console.log('Failed to fetch company data')
       }
-    });
-  }, []);
+    })
+  }, [])
 
   const handlePhoneChange = (e: any, setFieldValue: any) => {
-    let inputValue = e.target.value;
-    inputValue = inputValue.replace(/[^0-9+]/g, '');
-    setFieldValue('phone', inputValue);
-  };
+    let inputValue = e.target.value
+    inputValue = inputValue.replace(/[^0-9+]/g, '')
+    setFieldValue('phone', inputValue)
+  }
 
   const deleteCompany = (id: string) => {
-    setLoading(true);
+    setLoading(true)
     deletePrevCompany(id)
       .then((res) => {
-        showToast(res.data.message);
-        setCurStatusChanged(true);
+        showToast(res.data.message)
+        setCurStatusChanged(true)
       })
       .catch((err) => showToast(err.message))
-      .finally(() => setLoading(false));
-  };
+      .finally(() => setLoading(false))
+  }
 
   useEffect(() => {
-    const hash = window.location.hash;
+    const hash = window.location.hash
     if (hash) {
-      const element = document.getElementById(hash.substring(1));
+      const element = document.getElementById(hash.substring(1))
       if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
+        element.scrollIntoView({ behavior: 'smooth' })
       }
     }
-  }, []);
+  }, [])
 
   const StaticValue: React.FC<StaticValueProps> = ({ desc, value }) => {
-    const formatDate = (dateString: string) => dateString.split('T')[0];
-    const formattedValue = desc === 'Start Date' || desc === 'End Date' ? formatDate(value) : value;
+    const formatDate = (dateString: string) => dateString.split('T')[0]
+    const formattedValue =
+      desc === 'Start Date' || desc === 'End Date' ? formatDate(value) : value
     // const formattedValue = String(value).replace(/_/g, ' ');
 
     return (
       <div className="form-floating form-group col-md-6">
         <div className="static-text">{desc}</div>
-        <p className="fs-20">
+        <p className="fs-20" style={{ borderBottom: '1px solid #bcbcbe' }}>
           {formattedValue}
           {desc === 'Email' && (
             <span className="m-2">
@@ -203,14 +207,14 @@ const PersonalInfo = ({
           )}
         </p>
       </div>
-    );
-  };
+    )
+  }
 
   const options = optionsData?.map((el: any, index: number) => ({
     value: el.name,
     label: el.name,
     key: index, // Assign a unique key using index
-  }));
+  }))
 
   return (
     <div>
@@ -307,7 +311,7 @@ const PersonalInfo = ({
                       className={`${styles.dropdownstyle}`}
                       labelShow
                       onChange={(selected: any) => {
-                        setFieldValue('location', selected[0]?.value);
+                        setFieldValue('location', selected[0]?.value)
                       }}
                       values={[
                         { label: values.location, value: values.location },
@@ -378,8 +382,9 @@ const PersonalInfo = ({
                     .map((item: any, index: any) => (
                       <Accordion
                         key={index}
-                        className={`${styles.previous} ${index > 0 ? 'mt-3' : ''
-                          }`}
+                        className={`${styles.previous} ${
+                          index > 0 ? 'mt-3' : ''
+                        }`}
                       >
                         <Accordion.Item eventKey={index + 'key'}>
                           <Accordion.Header>
@@ -437,7 +442,9 @@ const PersonalInfo = ({
               setImage={setImage}
               prevImg={userDetails?.user_profile}
             />
-            <div className="col-12 m-4 ms-0 d-flex justify-content-center">
+            <div
+              className={`col-12 m-4 ms-0 d-flex justify-content-center ${styles.button_css_mb}`}
+            >
               <button type="submit" className="act-btn act-btn-primary ">
                 Save Changes
               </button>
@@ -447,6 +454,6 @@ const PersonalInfo = ({
       </Formik>
       {loading && <ModalOverlay />}
     </div>
-  );
-};
-export default PersonalInfo;
+  )
+}
+export default PersonalInfo
