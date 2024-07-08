@@ -21,7 +21,7 @@ const Step5 = ({ data, handleSelectedvalues, alldata }: any) => {
   useRemoveBodyBorder()
 
   return (
-    <div>
+    <div className='mt-3'>
       <>
         <div>
           <h1

@@ -25,7 +25,7 @@ const Step2 = ({ data, handleSelectedvalues, alldata }: any) => {
   useRemoveBorder() // Assuming this hook sets up the body border
 
   return (
-    <div>
+    <div className='mt-3'>
       <div>
         <h1 className={`${styles.act_stepsContent_heading} fw-semibold fs-32`}>
           Your company operates in:

@@ -33,7 +33,7 @@ const Step4 = ({ data, handleSelectedvalues, alldata }: any) => {
   }, [sliderValue])
 
   return (
-    <div>
+    <div className='mt-3'>
       <>
         <div>
           <h1
@@ -81,7 +81,7 @@ const Step4 = ({ data, handleSelectedvalues, alldata }: any) => {
               </>
             ))}
           </div>
-          <div className="form-group act-bgtransparent py-5 pe-xl-5 col-md-9">
+          <div className="form-group act-bgtransparent py-5 pe-xl-5 col-md-9 px-2">
             <RangeSlider
               min={parseInt(selectedRange.min)}
               max={

@@ -34,7 +34,7 @@ const Step3 = ({ handleSelectedvalues, alldata }: any) => {
   }, [name, text])
 
   return (
-    <div>
+    <div className='mt-3'>
       <div className="col-md-10">
         <h1 className={`${styles.act_stepsContent_heading} fw-semibold fs-32`}>
           The CEO leading your company is:

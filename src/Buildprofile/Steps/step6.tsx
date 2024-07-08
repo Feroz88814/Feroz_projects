@@ -18,7 +18,7 @@ const Step6 = ({ data, handleSelectedvalues, alldata }: any) => {
   }, [sliderValue])
 
   return (
-    <div>
+    <div className="mt-3">
       <>
         <div>
           <h1
@@ -30,7 +30,7 @@ const Step6 = ({ data, handleSelectedvalues, alldata }: any) => {
           <br />
           <br />
 
-          <div className="orm-floating form-group act-bgtransparent my-3 me-xl-5 pe-xl-5 col-md-10">
+          <div className="orm-floating form-group act-bgtransparent my-3 me-xl-5 pe-xl-5 px-3 col-md-10">
             <RangeSlider
               min={parseInt(selectedRange.min)}
               max={parseInt(selectedRange.max)}
