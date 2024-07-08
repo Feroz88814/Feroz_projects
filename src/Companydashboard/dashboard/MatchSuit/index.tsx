@@ -73,6 +73,7 @@ const MatchSuit = ({ userData, setReload, setLoading }: any) => {
             <div
               className="act-btn act-border1 act-border-gray"
               onClick={handleShow}
+              style={{ padding: '1.2rem 1.25rem 1rem 1.25rem' }}
             >
               <Image src={settingsIcon} alt="download icon" />
               <span>Preferences</span>
