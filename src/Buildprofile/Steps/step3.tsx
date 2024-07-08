@@ -7,7 +7,7 @@ import { useRemoveBodyBorder } from '../../Components/Common/Methods'
 const Step3 = ({ handleSelectedvalues, alldata }: any) => {
   useRemoveBodyBorder()
   const [text, setText] = useState<any>()
-  const [charCount, setCharCount] = useState<number>(0)
+  const [charCount, setCharCount] = useState<number>(100)
   const [name, setName] = useState()
   const handleChangename = (event: any) => {
     setName(event.target.value)
@@ -20,11 +20,14 @@ const Step3 = ({ handleSelectedvalues, alldata }: any) => {
 
   const handleChangeText = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
     const inputText = event.target.value
+    console.log(inputText.length, "inputText.length ")
     if (inputText.length <= 100) {
       setText(inputText)
       setCharCount(100 - inputText.length)
+   
     }
   }
+
   useEffect(() => {
     handleSelectedvalues({ ceo_name: name, company_overview: text })
     // eslint-disable-next-line react-hooks/exhaustive-deps

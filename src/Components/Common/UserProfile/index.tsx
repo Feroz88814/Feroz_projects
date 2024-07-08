@@ -47,7 +47,7 @@ const UserProfile = ({ role }: any) => {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [router, userRole, myRole])
-console.log(role,user?.UserRole)
+console.log(user?.UserRole,role)
   return (
     <div className={styles.mContainer}>
       {userLoggedIn && (
@@ -66,7 +66,7 @@ console.log(role,user?.UserRole)
                     : '')
                 }
                 image={user?.user_profile}
-                role={role || user?.UserRole}
+                role={user?.UserRole}
               />
             </div>
             {isOpen && (
