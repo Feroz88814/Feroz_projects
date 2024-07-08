@@ -1,68 +1,69 @@
-@import "../../../../../styles/0-base/functions";
+@import '../../../../../styles/0-base/functions';
 @import '../../../../../styles/utilities/utilities';
 
-.custom_grid{
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-    column-gap: 24px;
-    padding-top: 24px;
-    @media only screen and (min-width: 1530px) {
-        grid-template-columns: repeat(auto-fill, minmax(395px, 1fr));
-    }
-    .cols{
-        margin-bottom: 40px;
-    }
-}
-
-.seeAllCard{
-  
-    .seeAllCardHead{
-        border-radius: 12px 12px 0px 0px;
-        background: var(--bg-linegradient);
-        border-radius: 12px 12px 0 0;
-        padding: 1px;
-        .seeAllCardHeadContent{
-            background: var(--white);
-            padding: 15px 23px;
-            border-radius: 12px 12px 0 0;
-        }
-        h4{
-            font-size: 22px;
-            font-weight: 600;
-            line-height: 140%; 
-            margin-bottom: 0;
-            text-align: center;
-        }
-    }
-    .seeAllCardBody{
-        border: 1px solid #E3E3E4;
-        padding: 24px 24px 0px 24px;
-        border-bottom-left-radius: 12px;
-        border-bottom-right-radius: 12px;
-    }
-}
-
-.graph_card{
-    border-bottom: 1px solid var(--border-gray100);
+.custom_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  column-gap: 24px;
+  padding-top: 24px;
+  @media only screen and (min-width: 1530px) {
+    grid-template-columns: repeat(auto-fill, minmax(395px, 1fr));
+  }
+  .cols {
     margin-bottom: 40px;
-    padding-bottom: 0px;
-    &:last-child{
-        margin-bottom: 0;
-        padding-bottom: 0;
-        border-bottom: 0;
+  }
+}
+
+.seeAllCard {
+  .seeAllCardHead {
+    border-radius: 12px 12px 0px 0px;
+    background: var(--bg-linegradient);
+    border-radius: 12px 12px 0 0;
+    padding: 1px;
+    .seeAllCardHeadContent {
+      background: var(--white);
+      padding: 15px 23px;
+      border-radius: 12px 12px 0 0;
     }
-    .graph_head{
-       
-        h6{
-            margin-bottom: 0;
-            align-self: center;
-        }
+    h4 {
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 140%;
+      margin-bottom: 0;
+      text-align: center;
     }
-    .info_circle{
-        cursor: pointer;
+  }
+  .seeAllCardBody {
+    border: 1px solid #e3e3e4;
+    padding: 24px 24px 0px 24px;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+  }
+  div#maIndex {
+    margin-bottom: 8px;
+  }
+}
+
+.graph_card {
+  border-bottom: 1px solid var(--border-gray100);
+  margin-bottom: 40px;
+  padding-bottom: 0px;
+  &:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  .graph_head {
+    h6 {
+      margin-bottom: 0;
+      align-self: center;
     }
-    .act-barchart-wrap{
-        display: flex;
-        justify-content: center;
-    }
+  }
+  .info_circle {
+    cursor: pointer;
+  }
+  .act-barchart-wrap {
+    display: flex;
+    justify-content: center;
+  }
 }

@@ -129,9 +129,9 @@ const CreatePassword = ({ customNextStep, ownerEmail, companyType }: any) => {
                         onClick={togglePasswordVisibility}
                       >
                         {showPassword ? (
-                          <Image src={eyeClose} alt="password" />
-                        ) : (
                           <Image src={eyeOpen} alt="password" />
+                        ) : (
+                          <Image src={eyeClose} alt="password" />
                         )}
                       </span>
                     </div>

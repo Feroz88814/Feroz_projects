@@ -13,7 +13,11 @@ import Datafetch from '../DataFetching'
 import { saveData } from '../../pages/api/onboarding'
 import { getDashboarddata } from '../../pages/api/dashboard'
 import BackIcon from '../../Components/Common/BackIcon'
-import { isuserLoggedIn, scrollTop, showToast } from '../../Components/Common/Methods'
+import {
+  isuserLoggedIn,
+  scrollTop,
+  showToast,
+} from '../../Components/Common/Methods'
 import UserProfile from '../../Components/Common/UserProfile'
 const CEOPage = (props: VideoTypeProps) => {
   const { setIsVideoSmall } = props
@@ -42,9 +46,9 @@ const CEOPage = (props: VideoTypeProps) => {
   useEffect(() => {
     if (isuserLoggedIn()) {
       if (typeof window !== 'undefined') {
-        const userDetails = JSON.parse(
-          localStorage.getItem('userDetails') || '',
-        )
+        const userDetails = localStorage.getItem('userDetails')
+          ? JSON.parse(localStorage.getItem('userDetails') || '')
+          : ''
         const batchNo = userDetails?.batch_number - 1 || ''
         getDashboarddata(batchNo)
           .then((res: any) => {
@@ -159,7 +163,8 @@ const CEOPage = (props: VideoTypeProps) => {
   return (
     <>
       {data.length > 0 ? (
-        <div id='div'
+        <div
+          id="div"
           className={`${styles.act_onboardContent} ${styles.act_onboardContent__steps} position-relative`}
         >
           {/* Steps container */}

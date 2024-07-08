@@ -137,11 +137,14 @@ const CompanyInfo = ({
   )
   const handleChangeText = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
     const inputText = event.target.value
+    console.log(inputText.length, "inputText.length ")
     if (inputText.length <= 100) {
       setText(inputText)
       setCharCount(100 - inputText.length)
     }
   }
+
+
 
   const noofEmpy = postdata[3]?.onboardingOption
   const [selectedOption1, setSelectedOption1] = useState(noofEmpy?.[0].label)
@@ -402,13 +405,11 @@ const CompanyInfo = ({
                       {revenue?.map((option: any) => (
                         <label
                           key={option.label}
-                          className={`${
-                            styles.act_selectionlabel
-                          } act-radiolabel ${
-                            selectedOption === option.label
+                          className={`${styles.act_selectionlabel
+                            } act-radiolabel ${selectedOption === option.label
                               ? 'act-selectionlabel-checked'
                               : ''
-                          }`}
+                            }`}
                         >
                           <input
                             type="radio"
@@ -485,13 +486,11 @@ const CompanyInfo = ({
                       {noofEmpy?.map((option: any) => (
                         <label
                           key={option.label}
-                          className={`${
-                            styles.act_selectionlabel
-                          } act-radiolabel ml-2 ${
-                            selectedOption1 === option.label
+                          className={`${styles.act_selectionlabel
+                            } act-radiolabel ml-2 ${selectedOption1 === option.label
                               ? 'act-selectionlabel-checked'
                               : ''
-                          }`}
+                            }`}
                         >
                           <input
                             type="radio"
