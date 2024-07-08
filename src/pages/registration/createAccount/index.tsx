@@ -20,7 +20,7 @@ const CreateAccountSchema = Yup.object().shape({
     )
     .min(3, 'First name must be at least 3 characters')
     .max(50, 'First name must be less than 50 characters'),
-  company: Yup.string().required('Company Name is required'),
+  company: Yup.string().required('Company Name is required').matches(/^[A-Za-z]+$/, 'Company Name must contain only alphabetic characters',).min(3, 'Company Name must be at least 3 characters').max(50, 'Company Name must be less than 50 characters'),
 })
 interface profileOption {
   id: any
