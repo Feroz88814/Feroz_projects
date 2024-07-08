@@ -1,6 +1,7 @@
 /* Progress.module.scss */
 
-
+@import '../../../../styles/0-base/functions';
+@import '../../../../styles/utilities/text';
 $progressbar-gardient: linear-gradient(
   90deg,
   #3a7dff 0%,
@@ -51,6 +52,10 @@ $progressbar-gardient: linear-gradient(
         line-height: 14px;
         font-weight: var(--gray-500);
         color: #BCBCBE;
+
+        @include respond(mobile){
+          width: 30% !important;
+        }
     }
     .active {
         color: #4E4E54;

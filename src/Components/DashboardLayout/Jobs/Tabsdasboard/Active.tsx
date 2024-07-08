@@ -5,6 +5,7 @@ import CompanyCard from '../jobCard'
 import { opportunityRequest } from '../../../../pages/api/companiesOnboarding'
 import { showToast } from '../../../Common/Methods'
 import { useRouter } from 'next/router'
+import styles from "../../dashboardLayout.module.scss"
 interface Job {
   shortlisted_id: string
   shortlisted_status: string
@@ -73,7 +74,7 @@ const Active = ({
           <>
             <Col
               md={user?.length > 0 ? 5 : 12}
-              className="jobs-list"
+              className={`jobs-list ${styles.padding_tab_mb}`}
               style={{
                 paddingLeft: '0 !important',
                 paddingRight: '0 !important',
@@ -133,7 +134,7 @@ const Active = ({
 
             {user?.length > 0 &&
             user.some((u) => u.shortlisted_status !== 'Decline') ? (
-              <Col md={7}>
+              <Col md={7}  className={`${styles.padding_tab_mb}`}>
                 <Companies
                   data={companyFilterData}
                   setActiveKey={setActiveKey}

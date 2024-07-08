@@ -185,8 +185,8 @@ const TableContent1 = ({ userData, setReload }: any) => {
                         key={keyAttribute}
                         className={`${styles.column} ${styles.rightBorder} p-3 px-3 d-flex gap-2 d-lg-block`}
                       >
-                        <div className={`${styles.textHeading} fs-14`}>
-                          {AnswerTypeMapping[keyAttribute] || keyAttribute}
+                        <div className={`${styles.textHeading} fs-14`} style={{lineHeight:"22px"}}>
+                          {AnswerTypeMapping[keyAttribute] || keyAttribute} <span style={{fontSize:"12px", fontWeight:"700" , color:"black"}}>:</span>
                         </div>
                         {column ? (
                           renderAnswer(column)

@@ -25,7 +25,7 @@ const RecentNews = ({ cardData, setLoader, type }: any) => {
     <div
       className={`act-panel act-panel--shadow ${styles['act-panelcard-group']}`}
     >
-      <h4 className={`${styles.news} mb-3 pb-md-1`}>Recent News</h4>
+      <h4 className={`${styles.news} mb-3 pb-md-1`} style={{color:"#04102B"}}>Recent News</h4>
       {cardData.map((card: any) => (
         <React.Fragment key={card._id}>
           <div

@@ -621,3 +621,17 @@
 .higlightList {
   box-shadow: #989ca6 2px 2px 2px 2px;
 }
+
+.title_css_mb{
+  @include respond(mobile){
+    font-size: 18px;
+    line-height: 28px;
+  }
+}
+.button_label_mb{
+  label{
+    @include respond(mobile){
+      width: 175px !important;
+    }
+  }
+}

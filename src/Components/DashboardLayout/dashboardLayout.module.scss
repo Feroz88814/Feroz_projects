@@ -24,3 +24,8 @@
         grid-template-columns: repeat(3, 1fr);
     }
 }
+.padding_tab_mb{
+    @include respond(mobile){
+      padding: 0px !important;
+    }
+  }

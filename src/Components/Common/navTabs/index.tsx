@@ -121,7 +121,7 @@ const MyTabsComponent: React.FC<MyTabsComponentProps> = ({
 
   return (
     <Tabs
-      className="act-nav-tablines ms-3 overflow-auto flex-nowrap"
+      className="act-nav-tablines overflow-auto flex-nowrap"
       activeKey={propactiveKey || activeKey}
       onSelect={handleTabSelect}
     >

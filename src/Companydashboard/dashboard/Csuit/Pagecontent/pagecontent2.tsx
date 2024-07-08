@@ -74,7 +74,7 @@ const PageContent2 = (props: any) => {
             Target Companies: Annual Revenue Range
           </h4>
           <div className="row justify-content-around mx-1">
-            <Col xl={6}>
+            <Col xs={6} sm={6} xl={6}>
               <div
                 className={`${styles['field-label-suit']} form-floating mb-2`}
               >
@@ -91,7 +91,7 @@ const PageContent2 = (props: any) => {
                   }}
                 />
                 <label htmlFor="ticket_symbol" className="form-label">
-                  Min (in millions of dollars)
+                  Min (in millions of $)
                 </label>
                 <ErrorMessage
                   className="error"
@@ -100,7 +100,7 @@ const PageContent2 = (props: any) => {
                 />
               </div>
             </Col>
-            <Col xl={6}>
+            <Col xs={6} sm={6} xl={6}>
               <div className={`${styles['field-label-suit']} form-floating`}>
                 <Field
                   type="text"
@@ -115,7 +115,7 @@ const PageContent2 = (props: any) => {
                   }}
                 />
                 <label htmlFor="company_name" className="form-label">
-                  Max (in millions of dollars)
+                  Max (in millions of $)
                 </label>
               </div>
             </Col>

@@ -10,7 +10,7 @@ const HeadingComponent = ({ title, subTitle, crole }: any) => {
     <>
       {subTitle ? (
         <>
-          <h1 className="act-dashboard-heading fw-semibold">{title}</h1>
+          <h1 className={`act-dashboard-heading fw-semibold ${styles.title_css_mb}`}>{title}</h1>
           <p>{subTitle}</p>
         </>
       ) : (
