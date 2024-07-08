@@ -35,6 +35,10 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 22px;
+  @include respond(mobile){
+    display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  }
 }
 
 .act-market-title {
