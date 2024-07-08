@@ -10,7 +10,7 @@ import { useRemoveBodyBorder } from '../../../Components/Common/Methods'
 const RolePage = () => {
   const router = useRouter()
   const { type } = router.query
-
+  //console.log(router.query, 'router.query')
   //removing border
   useRemoveBodyBorder()
 

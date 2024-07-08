@@ -30,11 +30,27 @@ const profileOptions: profileOption[] = [
 ]
 
 const PrifileIndexPage: React.FC = () => {
-  const [selectedOption, setSelectedOption] = useState<string | null>('Public')
   const router = useRouter()
+  const daat: any = router?.query?.data
+  const type: any = router?.query?.type
+  const selected = daat?.length > 0 ? JSON.parse(daat) : ''
+  const [selectedOption, setSelectedOption] = useState<any | null>(
+    type || 'Public',
+  )
+  const [companyName, setCompanyName] = useState<any>([])
   useRemoveBodyBorder()
   useEffect(() => {
     getCompaniesTempToken().catch((error) => alert('Error:' + error))
+    setCompanyName(
+      selected?.company_name
+        ? [
+            {
+              label: selected?.company_name,
+              value: selected?.company_name,
+            },
+          ]
+        : [],
+    )
   }, [])
 
   const handleOptionClick = (option: string) => {
@@ -42,7 +58,7 @@ const PrifileIndexPage: React.FC = () => {
   }
 
   const handleChange = (values: any) => {
-    const reqBody =
+    const reqBody: any =
       selectedOption === 'Public'
         ? {
             company_type: selectedOption,
@@ -56,15 +72,20 @@ const PrifileIndexPage: React.FC = () => {
     createCompany(reqBody)
       .then((res: any) => {
         if (res.data.success) {
-          router.push(`/buildprofile/${selectedOption}`)
+          //router.push(`/buildprofile/${selectedOption}`)
+          router.push(
+            {
+              pathname: `/buildprofile/${selectedOption}`,
+              query: { data: JSON.stringify(reqBody) },
+            },
+            `/buildprofile/${selectedOption}`,
+          )
         } else {
           showToast(res.data.message)
         }
       })
       .catch((err) => showToast(err.message))
   }
-
-  const [companyName, setCompanyName] = useState([])
 
   return (
     <div className={styles.act_gridsplit}>
@@ -86,9 +107,9 @@ const PrifileIndexPage: React.FC = () => {
 
         <Formik
           initialValues={{
-            ticket_symbol: '',
-            company_name: '',
-            website_url: '',
+            ticket_symbol: selected?.ticket_symbol || '',
+            company_name: selected?.company_name || '',
+            website_url: selected?.website_url || '',
           }}
           validationSchema={() => {
             if (selectedOption === 'Public') {

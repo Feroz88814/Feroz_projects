@@ -44,38 +44,45 @@ const PrivatePage = () => {
     }
     if (
       dataset &&
-      Object.values(dataset).every((value) => value !== undefined)
+      Object.values(dataset).every((value: any) => value !== undefined)
     ) {
-      if (currentStep < 6) {
-        const reqbody = {
-          ...dataset,
-          flow: 'company',
-        }
-        createCompany(reqbody)
-          .then((res: any) => {
-            if (res.data.success) {
-              if (currentStep < totalSteps) {
-                setCurrentStep(currentStep + 1)
-                setDataset('')
+      if (
+        dataset &&
+        Object.values(dataset).every((value: any) => value.trim() !== '')
+      ) {
+        if (currentStep < 6) {
+          const reqbody = {
+            ...dataset,
+            flow: 'company',
+          }
+          createCompany(reqbody)
+            .then((res: any) => {
+              if (res.data.success) {
+                if (currentStep < totalSteps) {
+                  setCurrentStep(currentStep + 1)
+                  setDataset('')
+                }
+              } else showToast(res.data.message)
+            })
+            .catch(() => showToast('Error while saving data'))
+        } else {
+          const reqbody = {
+            ...dataset,
+            flow: 'company',
+          }
+          updateCompany(reqbody)
+            .then((res: any) => {
+              if (res.data.success) {
+                if (currentStep < totalSteps) {
+                  setCurrentStep(currentStep + 1)
+                  setDataset('')
+                }
               }
-            } else showToast(res.data.message)
-          })
-          .catch(() => showToast('Error while saving data'))
+            })
+            .catch(() => alert('Error while saving data'))
+        }
       } else {
-        const reqbody = {
-          ...dataset,
-          flow: 'company',
-        }
-        updateCompany(reqbody)
-          .then((res: any) => {
-            if (res.data.success) {
-              if (currentStep < totalSteps) {
-                setCurrentStep(currentStep + 1)
-                setDataset('')
-              }
-            }
-          })
-          .catch(() => alert('Error while saving data'))
+        setshowError('Invalid value entered')
       }
     } else {
       setshowError('This field is required')
@@ -92,7 +99,15 @@ const PrivatePage = () => {
     if (currentStep > 1) {
       setCurrentStep(currentStep - 1)
     } else {
-      router.push('/buildprofile')
+      //router.push('/buildprofile')
+      const daat: any = router?.query?.data
+      router.push(
+        {
+          pathname: `/buildprofile`,
+          query: { data: daat, type: 'Private' },
+        },
+        `/buildprofile`,
+      )
     }
   }
   const customNextStep = (steps: number, val: string) => {

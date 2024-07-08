@@ -19,7 +19,7 @@ const DynamicCompanies = ({ values, setValues, onChange }: any) => {
     if (timer.current) {
       clearTimeout(timer.current)
     }
-    if (searchtext.trim()) {
+    if (searchtext?.trim()) {
       timer.current = setTimeout(() => {
         setLoading(true)
         const reqBody = {

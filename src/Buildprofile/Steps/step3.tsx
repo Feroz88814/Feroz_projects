@@ -20,11 +20,9 @@ const Step3 = ({ handleSelectedvalues, alldata }: any) => {
 
   const handleChangeText = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
     const inputText = event.target.value
-    console.log(inputText.length, "inputText.length ")
     if (inputText.length <= 100) {
       setText(inputText)
       setCharCount(100 - inputText.length)
-   
     }
   }
 

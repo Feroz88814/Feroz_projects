@@ -98,7 +98,16 @@ const PublicPage = () => {
     if (currentStep > 1) {
       setCurrentStep(currentStep - 1)
     } else {
-      router.push('/buildprofile')
+      //router.push('/buildprofile')
+      const daat: any = router?.query?.data
+      const selected = daat.length > 0 ? JSON.parse(daat) : ''
+      router.push(
+        {
+          pathname: `/buildprofile`,
+          query: { data: daat, type: 'Public' },
+        },
+        `/buildprofile`,
+      )
     }
   }
   const customNextStep = (steps: number, val: string) => {
@@ -261,7 +270,7 @@ const PublicPage = () => {
             <button
               className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
               onClick={goToPortfolio}
-            // disabled={currentStep === totalSteps}
+              // disabled={currentStep === totalSteps}
             >
               Go to Portfolio
             </button>
@@ -270,7 +279,7 @@ const PublicPage = () => {
               <button
                 className={`${styles.act_stepNext} act-btn act-btn-primary fs-16`}
                 onClick={handleNextStep}
-              // disabled={currentStep === totalSteps}
+                // disabled={currentStep === totalSteps}
               >
                 Continue
               </button>
