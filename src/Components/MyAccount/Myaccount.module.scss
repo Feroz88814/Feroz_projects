@@ -49,7 +49,6 @@
   width: 100%;
   resize: none;
   outline: none;
-
 }
 
 .dropdownstyle {
@@ -172,7 +171,6 @@
 }
 
 .previous {
-
   // border: 1px solid #bcbcbe;
   // border-radius: 6px;
   h2 {
@@ -245,7 +243,6 @@
 
   tbody {
     tr {
-
       // &:last-child{
       //   background-color: red;
       //   td{
@@ -280,4 +277,15 @@
   padding-right: 40px;
   @extend .act-btn;
   @extend .act-btn-primary;
+}
+.button_css_mb {
+  button {
+    @include respond(mobile) {
+      width: auto !important;
+      justify-content: baseline !important;
+    }
+  }
+  @include respond(mobile){
+    justify-content: start !important;
+  }
 }
