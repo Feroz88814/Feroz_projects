@@ -168,7 +168,7 @@ function CustomBarChart({
     }
   }, [value, min, max, unitsvalue])
 
-  return <div id={containerId} style={{ width: '100%', height: '260px' }}></div>
+  return <div id={containerId} style={{ width: '100%', height: '300px' }}></div>
 }
 
 export default CustomBarChart
