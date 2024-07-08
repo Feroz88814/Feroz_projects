@@ -13,14 +13,13 @@ import { CommonContext } from '../../../Components/Common/GlobalContext'
 // import UserProfile from '../../../Components/Common/UserProfile'
 const CreateAccountSchema = Yup.object().shape({
   fullName: Yup.string()
-    .required('Enter your first name')
-    .matches(
-      /^[A-Za-z]+$/,
-      'First name must contain only alphabetic characters',
-    )
-    .min(3, 'First name must be at least 3 characters')
-    .max(50, 'First name must be less than 50 characters'),
-  company: Yup.string().required('Company Name is required'),
+    .required('Enter your Full Name')
+    .matches(/^[A-Za-z]+$/, 'Full name must contain only alphabetic characters')
+    .min(3, 'Full Name must be at least 3 characters')
+    .max(50, 'Full Name must be less than 50 characters'),
+  company: Yup.string()
+    .required('Company Name is required')
+    .min(4, 'Company Name must be at least 4 characters'),
 })
 interface profileOption {
   id: any
@@ -111,8 +110,9 @@ const CreateAccount = () => {
                 <UserProfile />
               </div> */}
                 <StepComponent
-                  heading={`${userLoggedIn ? 'Please confirm' : "Let's create"
-                    } your account`}
+                  heading={`${
+                    userLoggedIn ? 'Please confirm' : "Let's create"
+                  } your account`}
                 />
                 {/* Full Name field */}
                 <div className="form-floating form-group act-bgtransparent my-3 act-inpumax500">
@@ -160,10 +160,11 @@ const CreateAccount = () => {
               >
                 {profileOptions.map((option) => (
                   <label
-                    className={`${styles.act_selectionlabel} act-radiolabel ${selectedOption === option.value
-                      ? 'act-selectionlabel-checked'
-                      : ''
-                      }`}
+                    className={`${styles.act_selectionlabel} act-radiolabel ${
+                      selectedOption === option.value
+                        ? 'act-selectionlabel-checked'
+                        : ''
+                    }`}
                     key={option.value}
                   >
                     <input

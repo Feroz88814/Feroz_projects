@@ -21,6 +21,7 @@ const Content1 = ({ chartData }: any) => {
   }
   // const gaugeChart = parseInt(chartData?.Yours < 1 ? 0 : chartData?.Yours || 0)
   const barChart = chartData
+
   return (
     <div>
       <div className={`${styles['act-flex-inline']} mb-md-4`}>
@@ -42,7 +43,7 @@ const Content1 = ({ chartData }: any) => {
                   value={barChart}
                   containerId="perfoguage"
                   units="%"
-                  min={0}
+                  min={-20}
                   max={100}
                 />
               ) : (
