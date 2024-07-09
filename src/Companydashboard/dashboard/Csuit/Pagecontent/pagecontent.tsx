@@ -27,6 +27,7 @@ const PageContent = (props: any) => {
           }}
           options={options}
           custIcon={true}
+          className={`${styles.custom_drop_down_css_mb}`}
         />
       </div>
     </>

@@ -1,5 +1,5 @@
 import React from 'react'
-// import styles from '../../../../../Companydashboard/dashboard/dashboard.module.scss'
+import styles from '../../../../../Companydashboard/dashboard/dashboard.module.scss'
 import Link from 'next/link'
 import { currencyFormat } from '../../../../../Components/Common/Methods'
 const CloseSearch = ({ title, resPayment, pricingAmt }: any) => {
@@ -20,7 +20,7 @@ const CloseSearch = ({ title, resPayment, pricingAmt }: any) => {
           {title} Search Complete
         </h4>
       </div>
-      <div className="d-flex justify-content-center gap-4 m-4">
+      <div className={`d-flex justify-content-center gap-4 m-4 ${styles.dashboard_mb_css}`}>
         <Link
           className="act-btn act-border-pri-info"
           href="/companieslite/currentsearch"

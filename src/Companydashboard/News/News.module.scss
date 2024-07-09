@@ -35,13 +35,16 @@
   display: grid;
   grid-template-columns: 1fr minmax(0, 234px);
   align-items: center;
-  background: #f8faff;
+  // background: #f8faff;
   border-radius: var(--bs-brrd-8);
   padding: 1.2rem;
   gap: 20px;
 
   @include respond(large) {
     gap: 30px;
+  }
+  @include respond(mobile) {
+    padding: 0.5rem;
   }
 
   @include respond(xl) {

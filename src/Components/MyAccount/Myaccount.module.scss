@@ -289,3 +289,21 @@
     justify-content: start !important;
   }
 }
+.form_mb_css{
+  @include respond(mobile){
+    margin-top: 25px;
+  }
+}
+.button_btn_css{
+  @include respond(mobile){
+    width: 100%;
+    margin-top: 10px;
+  }
+}
+.react_drop_down_css{
+  @include respond(mobile){
+    input{
+      width: 255px !important;
+    }
+  }
+}
