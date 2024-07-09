@@ -294,7 +294,9 @@
 }
 
 .field-label-expire {
-  width: calc(14% - 30px) !important; // Set the width to 50% minus half of the gap
+  width: calc(
+    14% - 30px
+  ) !important; // Set the width to 50% minus half of the gap
   margin-left: 10px !important;
   margin-top: 0px !important;
 
@@ -353,6 +355,9 @@
 // / terms conditions modal caa
 .custom-modal {
   max-width: 692px;
+  @include respond(mobile) {
+    min-height: 800px;
+  }
   /* Adjust the width as per your requirement */
 }
 
@@ -536,9 +541,11 @@
   border-top-left-radius: 8px;
   border-top-right-radius: 8px;
   padding: 65px;
-  background: linear-gradient(90deg,
-      rgba(41, 104, 228, 0.4) 0.17%,
-      rgba(215, 74, 254, 0.4) 100.17%);
+  background: linear-gradient(
+    90deg,
+    rgba(41, 104, 228, 0.4) 0.17%,
+    rgba(215, 74, 254, 0.4) 100.17%
+  );
 
   @include respond(mobile) {
     padding: 30px 10px;
@@ -622,15 +629,15 @@
   box-shadow: #989ca6 2px 2px 2px 2px;
 }
 
-.title_css_mb{
-  @include respond(mobile){
+.title_css_mb {
+  @include respond(mobile) {
     font-size: 18px;
     line-height: 28px;
   }
 }
-.button_label_mb{
-  label{
-    @include respond(mobile){
+.button_label_mb {
+  label {
+    @include respond(mobile) {
       width: 175px !important;
     }
   }
