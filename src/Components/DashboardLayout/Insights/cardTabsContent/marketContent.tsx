@@ -117,7 +117,7 @@ const MarketContent = ({ dashData }: any) => {
     }
   }, [dashData])
   return (
-    <div className={`${Insights['act-thumbnail-group']} row`}>
+    <div className={`${Insights['act-thumbnail-group']} row ${Insights.tabs_css_alignment}`}>
       <div className="act-border-rec">
         <div className={`${Insights['act-market-title']}`}>
           <HeadingComponent title="Your Annual Base Salary" subTitle={true} />

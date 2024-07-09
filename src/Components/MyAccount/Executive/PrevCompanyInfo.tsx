@@ -5,6 +5,7 @@ import { Accordion, Form as BForm } from 'react-bootstrap'
 import { CustomDropdown } from '../../customDropdown'
 import { prevCompanyDetails } from '../../../pages/api/dashboard'
 import { showToast } from '../../Common/Methods'
+import Styles from "../Myaccount.module.scss"
 
 const DynamicForm = ({
   styles,
@@ -118,7 +119,7 @@ const DynamicForm = ({
                             >
                               <CustomDropdown
                                 placeholder="Role"
-                                className={styles.dropdownstyle}
+                                className={`${styles.dropdownstyle} ${Styles.react_drop_down_css}`}
                                 labelShow
                                 values={data?.options?.roles?.filter(
                                   (role: any) =>
@@ -145,7 +146,7 @@ const DynamicForm = ({
                             >
                               <CustomDropdown
                                 placeholder="Company"
-                                className={styles.dropdownstyle}
+                                className={`${styles.dropdownstyle} ${Styles.react_drop_down_css}`}
                                 values={options?.filter(
                                   (role: any) =>
                                     role.value ===
@@ -255,7 +256,7 @@ const DynamicForm = ({
                               />
                             </div>
 
-                            <div className={`form-group customStyle col-md-6`}>
+                            <div className={`form-group customStyle col-md-6 ${Styles.form_mb_css}`}>
                               <label>End Date</label>
                               <BForm.Control
                                 type="text"
@@ -333,10 +334,10 @@ const DynamicForm = ({
                               />
                             </div> */}
 
-                            <div className="form-floating form-group customStyle col-md-6">
+                            <div className={`form-floating form-group customStyle col-md-6 ${Styles.form_mb_css}`}>
                               <CustomDropdown
                                 placeholder="Location"
-                                className={`${styles.dropdownstyle}`}
+                                className={`${styles.dropdownstyle} ${Styles.react_drop_down_css}`}
                                 labelShow
                                 values={locationData
                                   ?.map((location: any) => ({
@@ -374,7 +375,7 @@ const DynamicForm = ({
                             >
                               <CustomDropdown
                                 placeholder="Industry"
-                                className={`${styles.dropdownstyle}`}
+                                className={`${styles.dropdownstyle} ${Styles.react_drop_down_css}`}
                                 labelShow
                                 values={data?.options?.industry?.filter(
                                   (ind: any) =>
@@ -408,7 +409,7 @@ const DynamicForm = ({
                               <button
                                 onClick={() => remove(index)}
                                 type="reset"
-                                className="act-btn px-5 fs-16 act-border-pri-info"
+                                className={`act-btn px-5 fs-16 act-border-pri-info ${Styles.button_btn_css}`}
                               >
                                 Delete
                               </button>

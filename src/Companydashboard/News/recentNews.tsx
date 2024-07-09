@@ -71,7 +71,7 @@ const RecentNews = ({ cardData, setLoader, type }: any) => {
               )
             )}
           </div>
-          <hr className={`m-0 ${styles['act-panel-hr']}`} />
+          {/* <hr className={`m-0 ${styles['act-panel-hr']}`} /> */}
         </React.Fragment>
       ))}
       {cardData.length === 0 && <h1 className="text-center">No news</h1>}

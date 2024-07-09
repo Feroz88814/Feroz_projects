@@ -100,9 +100,9 @@ function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
               Target Companies: Annual Revenue Range
             </h4>
             <div className="row mx-2">
-              <div className={`${styles.fixed_label} form-floating col-md-6`}>
+              <div className={`${styles.fixed_label} form-floating col-6 col-sm-6 col-md-6`}>
                 <label htmlFor="ticket_symbol" className="form-label">
-                  Min (in millions of dollars)
+                  Min (in millions of $)
                 </label>
                 <div style={{ position: 'relative' }}>
                   <span
@@ -133,10 +133,10 @@ function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
               </div>
 
               <div
-                className={`${styles.fixed_label} form-floating col-md-6 mt-3 mt-md-0`}
+                className={`${styles.fixed_label} form-floating col-6 col-sm-6 col-md-6 mt-md-0`}
               >
                 <label htmlFor="company_name" className="form-label">
-                  Max (in millions of dollars)
+                  Max (in millions of $)
                 </label>
                 <div style={{ position: 'relative' }}>
                   <span
