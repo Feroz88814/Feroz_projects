@@ -1,6 +1,10 @@
 import React, { useEffect, useState } from 'react'
 //import Button from 'react-bootstrap/Button'
-import { CapitalizeFirstLetter, useWindowSize } from '../../Common/Methods'
+import {
+  CapitalizeFirstLetter,
+  useRemoveBodyBorder,
+  useWindowSize,
+} from '../../Common/Methods'
 import { Dropdown } from 'react-bootstrap'
 import { getDashboarddata, getLoggedInUser } from '../../../pages/api/dashboard'
 import Image from 'next/image'
@@ -16,6 +20,7 @@ import { updateBatchNo } from '../../../pages/api/onboarding'
 import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
 
 const Dashboard = () => {
+  useRemoveBodyBorder()
   const router = useRouter()
   const [dashData, setDashdata] = useState()
   const [name, setName] = useState<any>()

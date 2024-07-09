@@ -3,13 +3,17 @@ import { Row, Col, Container } from 'react-bootstrap'
 import styles from './News.module.scss'
 import ActualizedBlogs from './actualizedBlogs'
 import { news } from '../../../pages/api/cms-api'
-import { useWindowSize } from '../../../Components/Common/Methods'
+import {
+  useRemoveBodyBorder,
+  useWindowSize,
+} from '../../../Components/Common/Methods'
 //import { getExecNews } from '../../../pages/api/dashboard'
 import RecentNews from '../../../Companydashboard/News/recentNews'
 import IntroPanel from '../../../Companydashboard/News/introPanel'
 import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
 
 const News = ({ cardData, setLoader }: any) => {
+  useRemoveBodyBorder()
   const [blogsData, setBlogsData] = useState<any>()
   const [loading, setLoading] = useState(false)
 

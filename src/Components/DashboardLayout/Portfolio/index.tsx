@@ -9,10 +9,11 @@ import { getPortfolioexperience } from '../../../pages/api/dashboard'
 import { getUserType } from '../../../pages/api/onboarding'
 import axios from 'axios'
 import { base_url } from '../../../pages/api/base'
-import { showToast } from '../../Common/Methods'
+import { showToast, useRemoveBodyBorder } from '../../Common/Methods'
 import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
 
 const Portfolio = () => {
+  useRemoveBodyBorder()
   const userDetails = getUserType('userDetails')
   const [options, setOptions] = React.useState<any>([])
   const [workExp, setWorkExp] = useState<any>([])
@@ -87,7 +88,6 @@ const Portfolio = () => {
         </div>
       </div>
       {loading && <ModalOverlay />}
-
     </div>
   )
 }

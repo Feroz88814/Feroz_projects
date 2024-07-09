@@ -22,7 +22,7 @@
 }
 
 .inner_layout {
-  margin: 10px 30px 30px 30px;
+  margin: 0px 30px 30px 30px;
   padding: 20px 0;
   position: relative;
   z-index: 1;
@@ -285,7 +285,7 @@
       justify-content: baseline !important;
     }
   }
-  @include respond(mobile){
+  @include respond(mobile) {
     justify-content: start !important;
   }
 }

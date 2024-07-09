@@ -4,9 +4,10 @@ import AboutNetwork from './aboutNetwork'
 import CompanyDetails from '../../Companydashboard/Portfolio/companyDetails'
 import styles from './portfolio.module.scss'
 import { getPortfolio } from '../../pages/api/companiesLite'
-import { showToast } from '../../Components/Common/Methods'
+import { showToast, useRemoveBodyBorder } from '../../Components/Common/Methods'
 
 const Portfolio = () => {
+  useRemoveBodyBorder()
   const [proData, setProddata] = React.useState()
   React.useEffect(() => {
     getPortfolio()
@@ -15,7 +16,7 @@ const Portfolio = () => {
       })
       .catch((err) => showToast(err.message))
   }, [])
-  
+
   return (
     <div className="act-bgasgray">
       <div className={`${styles['act-portfolio-container']}`}>

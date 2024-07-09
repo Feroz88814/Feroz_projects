@@ -2,8 +2,10 @@ import React from 'react'
 import styles from './jobs.module.scss'
 import HeadingComponent from '../Common/Title'
 import TabsDasboard from './Tabsdasboard'
+import { useRemoveBodyBorder } from '../../Common/Methods'
 
 const Jobs = () => {
+  useRemoveBodyBorder()
   return (
     <div>
       {/* main head */}

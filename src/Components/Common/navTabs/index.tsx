@@ -32,7 +32,7 @@ const MyTabsComponent: React.FC<MyTabsComponentProps> = ({
 }) => {
   const [activeKey, setActiveKey] = React.useState(tabs[0]?.eventKey)
 
-  const [stateChange,setStateChange]=React.useState(false)
+  const [stateChange, setStateChange] = React.useState(false)
 
   const downloadPdfComp = () => {
     const input: any = document.getElementById(`See Allid`)
@@ -121,7 +121,7 @@ const MyTabsComponent: React.FC<MyTabsComponentProps> = ({
 
   return (
     <Tabs
-      className="act-nav-tablines ms-3 overflow-auto flex-nowrap"
+      className="act-nav-tablines overflow-auto flex-nowrap"
       activeKey={propactiveKey || activeKey}
       onSelect={handleTabSelect}
     >
