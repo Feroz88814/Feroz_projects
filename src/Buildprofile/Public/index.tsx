@@ -100,7 +100,7 @@ const PublicPage = () => {
     } else {
       //router.push('/buildprofile')
       const daat: any = router?.query?.data
-      const selected = daat.length > 0 ? JSON.parse(daat) : ''
+      //const selected = daat?.length > 0 ? JSON.parse(daat) : ''
       router.push(
         {
           pathname: `/buildprofile`,

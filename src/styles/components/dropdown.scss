@@ -32,7 +32,9 @@
       border-bottom: 1px solid var(--grey-200) !important;
     }
   }
-
+  .react-dropdown-select-input {
+    max-width: 450px;
+  }
   .react-dropdown-select-input,
   .react-dropdown-select-content {
     font-size: 20px;
@@ -53,7 +55,7 @@
     span {
       padding-top: 16px;
       // padding-left: 10px;
-      @include respond(mobile){
+      @include respond(mobile) {
         padding-top: 52px;
       }
     }
@@ -121,7 +123,6 @@
 }
 
 .multi-select {
-
   // &__menu{
   //   padding: 10px;
   // }
