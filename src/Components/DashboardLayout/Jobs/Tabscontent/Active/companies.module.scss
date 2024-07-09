@@ -1,98 +1,95 @@
 @import '../../../../../styles/0-base/functions';
 @import '../../../../../styles/utilities/text';
 
-
 .act-cardlg {
-    &__header {
-        padding-inline: 1.5rem;
-        padding-block: 1.5rem;
-        display: block !important;
-        align-items: flex-end;
-        justify-content: space-between;
-
-        @include respond(small) {
-            display: flex !important;
-        }
+  &__header {
+    padding-inline: 1.5rem;
+    padding-block: 1.5rem;
+    display: block !important;
+    align-items: flex-end;
+    justify-content: space-between;
+    border-radius: 0;
+    @include respond(small) {
+      display: flex !important;
     }
+  }
 
-    &__header-right {
-        display: flex;
-        gap: 25px;
-        align-items: center;
-    }
+  &__header-right {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+  }
 
-    &__body {
-        padding-inline: 1rem;
-        padding-block: 1rem;
-    }
+  &__body {
+    padding-inline: 1rem;
+    padding-block: 1rem;
+  }
 }
 
-// Body content list 
+// Body content list
 
 .act-unorderlist {
-    display: grid;
-    gap: 15px;
-    padding-left: 1rem !important;
+  display: grid;
+  gap: 15px;
+  padding-left: 1rem !important;
 
-    &__item {
-        list-style-type: disc;
-        color: var(--gray-500);
-    }
+  &__item {
+    list-style-type: disc;
+    color: var(--gray-500);
+  }
 }
 
 .act-modaloveride-btn {
-    padding-block: .7rem !important;
+  padding-block: 0.7rem !important;
 }
 
-
 .act-accepted-sucess {
-    background: rgba($color: #00CF00, $alpha: .3);
-    color: #013901;
-    border: 1px solid var(--sucesss);
-    cursor: default !important;
-    font-size: 18px;
-    line-height: 24px;
-    font-weight: 600;
-    color: #013901;
-    border-radius: 12px;
-    padding: 10px;
+  background: rgba($color: #00cf00, $alpha: 0.3);
+  color: #013901;
+  border: 1px solid var(--sucesss);
+  cursor: default !important;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  color: #013901;
+  border-radius: 12px;
+  padding: 10px;
 }
 
 .act-accepted-connection {
-    background: #112C61;
-    color: #FFFFFF;
-    border: 1px solid var(--btn-border);
-    cursor: pointer !important;
-
+  background: #112c61;
+  color: #ffffff;
+  border: 1px solid var(--btn-border);
+  cursor: pointer !important;
 }
 
 .act-decline {
-    background-color: rgba($color: #ff5b5a, $alpha: .3);
-    color: #9E0100;
-    border: 1px solid var(--btn-border);
-    cursor: default !important;
-    font-size: 18px;
-    line-height: 24px;
-    font-weight: 600;
-    border-radius: 12px;
-    padding: 10px;
+  background-color: rgba($color: #ff5b5a, $alpha: 0.3);
+  color: #9e0100;
+  border: 1px solid var(--btn-border);
+  cursor: default !important;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 10px;
 }
 
 .act-connection-decline {
-    border: none;
-    color: #ff5b5a !important;
-    cursor: pointer !important;
-    font-weight: 600;
+  border: none;
+  color: #ff5b5a !important;
+  cursor: pointer !important;
+  font-weight: 600;
 }
 
 .act_withdraw_connection {
-    background-color: transparent;
-    color: var(--bg-primary-600);
-    border: 1px solid var(--bg-primary-600);
+  background-color: transparent;
+  color: var(--bg-primary-600);
+  border: 1px solid var(--bg-primary-600);
 }
 
 .act-withdrawn {
-    background-color: transparent;
-    color: var(--red-300) !important;
-    cursor: default !important;
+  background-color: transparent;
+  color: var(--red-300) !important;
+  cursor: default !important;
 }

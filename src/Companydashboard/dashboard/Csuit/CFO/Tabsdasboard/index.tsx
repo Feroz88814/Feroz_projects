@@ -215,6 +215,7 @@ const TabsDasboard = ({
           userData={filterData}
           setLoading={setLoading}
           searchParams={userData}
+          onTabChange={onTabChange}
         />
       ),
     },

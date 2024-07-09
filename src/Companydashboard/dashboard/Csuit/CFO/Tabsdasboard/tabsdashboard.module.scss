@@ -19,6 +19,7 @@
   &-content {
     border: 1px solid var(--tab-border-color);
     border-radius: var(--bs-brrd-12);
+    padding: 0;
     // padding: 1.4rem 1.2rem;
   }
 }
@@ -29,7 +30,7 @@
   display: flex;
   gap: 15px;
 
-  >div {
+  > div {
     min-width: fit-content;
   }
 }
@@ -74,8 +75,6 @@
   border-right: none !important;
   border-bottom: none !important;
   background: rgba(239, 255, 235, 1);
-
-
 }
 
 .btn-close {
@@ -90,10 +89,7 @@
 
   padding-block: 1.5rem;
   padding-inline: var(--space-inline) !important;
-
-
 }
-
 
 .act-profile-work {
   display: flex !important;
@@ -120,5 +116,4 @@
 .exp_grid {
   display: grid;
   grid-template-columns: 2fr 1fr;
-
 }
