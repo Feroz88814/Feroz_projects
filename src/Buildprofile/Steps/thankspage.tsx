@@ -5,7 +5,7 @@ const ThanksPage = () => {
   return (
     <div>
       <>
-        <div>
+        <div className=''>
           <h2>Thank you for answering!</h2>
           <p>Your profile is evolving</p>
         </div>
