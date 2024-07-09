@@ -204,8 +204,13 @@ const PrifileIndexPage: React.FC = () => {
                           values={companyName}
                           setValues={setCompanyName}
                           onChange={(selected: any) => {
-                            setCompanyName(selected)
-                            setFieldValue('company_name', selected[0]?.value)
+                            if (selected[0]?.value) {
+                              setCompanyName(selected)
+                              setFieldValue('company_name', selected[0]?.value)
+                            } else {
+                              setCompanyName('')
+                              setFieldValue('company_name', '')
+                            }
                           }}
                         />
                         {/* <Field

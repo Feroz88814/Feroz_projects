@@ -355,6 +355,9 @@
 // / terms conditions modal caa
 .custom-modal {
   max-width: 692px;
+  @include respond(mobile) {
+    min-height: 800px;
+  }
   /* Adjust the width as per your requirement */
 }
 
