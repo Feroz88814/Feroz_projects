@@ -61,14 +61,14 @@ const DynamicCompanies = ({ values, setValues, onChange }: any) => {
         noDataLabel={
           loading
             ? 'Please wait...'
-            : searchtext.length < 5
+            : searchtext.length <= 5
               ? 'Type to search Companies'
               : 'No Company Found? you can add it'
         }
         onChange={onChange}
         searchFn={(e: any) => setSearchtext(e.state.search)}
       />
-      {!loading && searchtext?.length > 5 && companies?.length === 0 && (
+      {!loading && searchtext?.length >= 5 && companies?.length === 0 && (
         <button
           onClick={addCompany}
           className="act-btn act-btn-primary fs-16 mt-0"
