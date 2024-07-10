@@ -151,7 +151,7 @@ const ProfileHead = ({
   const dropStatus =
     (profileData1 && profileData1?.[0]?.offer_status === 'drop') ||
     profileData1?.[0]?.record_status === 'inactive'
-  console.log(imageMain, 'imageMain')
+
   return (
     <div className={`${styles.act_profile_head} act-cardrec gap-4 `}>
       <span className={`${styles.act_recCard__number} fw-medium`}>

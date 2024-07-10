@@ -40,6 +40,7 @@ const PublicPage = () => {
   const [dataset, setDataset] = useState<any>()
   const [showError, setshowError] = useState<any>()
   const [ownerEmail, setOwneremail] = useState('')
+  const [errorComp, setErrorComp] = useState<any>()
   const handleNextStep = () => {
     if (currentStep === 7) {
       setCurrentStep(currentStep + 1)
@@ -47,7 +48,10 @@ const PublicPage = () => {
     if (
       dataset &&
       Object.values(dataset).every(
-        (value) => value !== undefined && value !== '',
+        (value: any) =>
+          value !== undefined &&
+          value !== '' &&
+          (typeof value === 'string' ? value.trim() !== '' : value !== ''),
       )
     ) {
       if (currentStep < 6) {
@@ -78,13 +82,34 @@ const PublicPage = () => {
                   setCurrentStep(currentStep + 1)
                 }
                 setDataset('')
+                setErrorComp('')
               }
             } else showToast(res.data.message)
           })
           .catch(() => alert('Error while saving data'))
       }
     } else {
-      setshowError('This field is required')
+      if (currentStep === 10) {
+        setshowError('')
+        const error = {
+          ceo_name:
+            dataset?.ceo_name === '' || dataset?.ceo_name === undefined
+              ? `CEO's Name is required`
+              : dataset?.ceo_name?.trim() === ''
+                ? `Invalid CEO's Name`
+                : '',
+          company_overview:
+            dataset?.company_overview === '' ||
+            dataset?.company_overview === undefined
+              ? `Company overview is required`
+              : dataset?.company_overview?.trim() === ''
+                ? `Invalid Company overview`
+                : '',
+        }
+        setErrorComp(error)
+      } else {
+        setshowError('This field is required')
+      }
     }
   }
   const handleSelectedvalues = (values: any) => {
@@ -223,6 +248,8 @@ const PublicPage = () => {
           <Step3
             handleSelectedvalues={handleSelectedvalues}
             alldata={alldata}
+            errors={errorComp}
+            setErrorComp={setErrorComp}
           />
         )}
         {currentStep === 11 && (

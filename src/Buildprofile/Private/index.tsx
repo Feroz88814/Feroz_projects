@@ -37,55 +37,74 @@ const PrivatePage = () => {
   const [dataset, setDataset] = useState<any>()
   const [showError, setshowError] = useState<any>()
   const [ownerEmail, setOwneremail] = useState('')
-
+  const [errorComp, setErrorComp] = useState<any>()
   const handleNextStep = () => {
     if (currentStep === 6) {
       setCurrentStep(currentStep + 1)
     }
     if (
       dataset &&
-      Object.values(dataset).every((value: any) => value !== undefined)
+      Object.values(dataset).every(
+        (value: any) =>
+          value !== undefined &&
+          value !== '' &&
+          (typeof value === 'string' ? value.trim() !== '' : value !== ''),
+      )
     ) {
-      if (
-        dataset &&
-        Object.values(dataset).every((value: any) => value.trim() !== '')
-      ) {
-        if (currentStep < 6) {
-          const reqbody = {
-            ...dataset,
-            flow: 'company',
-          }
-          createCompany(reqbody)
-            .then((res: any) => {
-              if (res.data.success) {
-                if (currentStep < totalSteps) {
-                  setCurrentStep(currentStep + 1)
-                  setDataset('')
-                }
-              } else showToast(res.data.message)
-            })
-            .catch(() => showToast('Error while saving data'))
-        } else {
-          const reqbody = {
-            ...dataset,
-            flow: 'company',
-          }
-          updateCompany(reqbody)
-            .then((res: any) => {
-              if (res.data.success) {
-                if (currentStep < totalSteps) {
-                  setCurrentStep(currentStep + 1)
-                  setDataset('')
-                }
-              }
-            })
-            .catch(() => alert('Error while saving data'))
+      if (currentStep < 6) {
+        const reqbody = {
+          ...dataset,
+          flow: 'company',
         }
+        createCompany(reqbody)
+          .then((res: any) => {
+            if (res.data.success) {
+              if (currentStep < totalSteps) {
+                setCurrentStep(currentStep + 1)
+                setDataset('')
+              }
+            } else showToast(res.data.message)
+          })
+          .catch(() => showToast('Error while saving data'))
       } else {
-        setshowError('Invalid value entered')
+        const reqbody = {
+          ...dataset,
+          flow: 'company',
+        }
+        updateCompany(reqbody)
+          .then((res: any) => {
+            if (res.data.success) {
+              if (currentStep < totalSteps) {
+                setCurrentStep(currentStep + 1)
+                setDataset('')
+                setErrorComp('')
+              }
+            }
+          })
+          .catch(() => alert('Error while saving data'))
       }
     } else {
-      setshowError('This field is required')
+      if (currentStep === 9) {
+        setshowError('')
+        const error = {
+          ceo_name:
+            dataset?.ceo_name === '' || dataset?.ceo_name === undefined
+              ? `CEO's Name is required`
+              : dataset?.ceo_name?.trim() === ''
+                ? `Invalid CEO's Name`
+                : '',
+          company_overview:
+            dataset?.company_overview === '' ||
+            dataset?.company_overview === undefined
+              ? `Company overview is required`
+              : dataset?.company_overview?.trim() === ''
+                ? `Invalid Company overview`
+                : '',
+        }
+        setErrorComp(error)
+      } else {
+        setshowError('This field is required')
+      }
     }
   }
   const handleSelectedvalues = (values: any) => {
@@ -207,6 +226,8 @@ const PrivatePage = () => {
           <Step3
             handleSelectedvalues={handleSelectedvalues}
             alldata={alldata}
+            errors={errorComp}
+            setErrorComp={setErrorComp}
           />
         )}
         {currentStep === 10 && (
@@ -263,14 +284,14 @@ const PrivatePage = () => {
               >
                 Continue
               </button>
-              {currentStep === 9 && (
+              {/* {currentStep === 9 && (
                 <button
                   className={`${styles.act_stepNext} act-btn act-border-pri-info gap-2`}
                   onClick={() => setCurrentStep(currentStep + 1)}
                 >
                   Skip
                 </button>
-              )}
+              )} */}
             </div>
           )}
 
