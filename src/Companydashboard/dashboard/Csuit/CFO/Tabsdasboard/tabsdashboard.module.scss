@@ -20,6 +20,9 @@
     border: 1px solid var(--tab-border-color);
     border-radius: var(--bs-brrd-12);
     padding: 0;
+    @include respond(mobile) {
+      border: 0;
+    }
     // padding: 1.4rem 1.2rem;
   }
 }

@@ -4,13 +4,27 @@ import styles from '../../Onboarding/Common/StepComponent/StepsComponent.module.
 import { Form } from 'react-bootstrap'
 import { useRemoveBodyBorder } from '../../Components/Common/Methods'
 
-const Step3 = ({ handleSelectedvalues, alldata }: any) => {
+const Step3 = ({
+  handleSelectedvalues,
+  alldata,
+  errors,
+  setErrorComp,
+}: any) => {
   useRemoveBodyBorder()
   const [text, setText] = useState<any>()
   const [charCount, setCharCount] = useState<number>(100)
   const [name, setName] = useState()
   const handleChangename = (event: any) => {
     setName(event.target.value)
+    setErrorComp({
+      ceo_name:
+        event.target.value === ''
+          ? `CEO's Name is required`
+          : event.target.value?.trim() === ''
+            ? `Invalid CEO's Name`
+            : '',
+      company_overview: errors?.company_overview,
+    })
   }
   useEffect(() => {
     setName(alldata?.ceo_name)
@@ -24,15 +38,23 @@ const Step3 = ({ handleSelectedvalues, alldata }: any) => {
       setText(inputText)
       setCharCount(100 - inputText.length)
     }
+    setErrorComp({
+      ceo_name: errors?.ceo_name,
+      company_overview:
+        inputText === ''
+          ? `Company overview is required`
+          : inputText?.trim() === '' || inputText === undefined
+            ? `Invalid Company overview`
+            : '',
+    })
   }
 
   useEffect(() => {
     handleSelectedvalues({ ceo_name: name, company_overview: text })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [name, text])
-
   return (
-    <div className='mt-3'>
+    <div className="mt-3">
       <div className="col-md-10">
         <h1 className={`${styles.act_stepsContent_heading} fw-semibold fs-32`}>
           The CEO leading your company is:
@@ -52,6 +74,11 @@ const Step3 = ({ handleSelectedvalues, alldata }: any) => {
               onChange={handleChangename}
             />
           </Form.Group>
+          {errors?.ceo_name && (
+            <div style={{ color: 'red', marginTop: '1rem' }}>
+              <div>{errors?.ceo_name}</div>
+            </div>
+          )}
         </div>
         <br />
 
@@ -73,6 +100,11 @@ const Step3 = ({ handleSelectedvalues, alldata }: any) => {
               ? `${charCount} characters remaining`
               : 'Maximum characters reached'}
           </div>
+          {errors?.company_overview && (
+            <div style={{ color: 'red', marginTop: '1rem' }}>
+              <div>{errors?.company_overview}</div>
+            </div>
+          )}
         </div>
       </div>
     </div>

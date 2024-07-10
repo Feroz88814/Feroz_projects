@@ -138,7 +138,7 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
               options.map((item: any, index: number) => (
                 <div
                   key={index}
-                  className="d-flex gap-3 py-3 border-bottom fw-medium fs-18"
+                  className={`${styles.bdrBtn} d-flex gap-3 py-3 border-bottom fw-medium fs-18`}
                 >
                   <input
                     type="checkbox"
@@ -233,7 +233,7 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
         </Accordion.Item>
       </Accordion>
       {error && <p className="error">{error}</p>}
-      <div className="d-flex justify-content-end p-md-4 gap-4">
+      <div className="d-flex justify-content-end p-md-4 gap-4 mt-4">
         <button
           onClick={handleClose}
           className="act-btn act-border-pri-info px-5"

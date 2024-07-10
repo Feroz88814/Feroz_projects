@@ -22,8 +22,9 @@ const DismissibleAlert = ({ title, title2, icon }: any) => {
           
         >
           <div className="d-flex  ">
-            <div className={`ms-md-5`}>
-              <Image src={icon} alt="warning icon" className="mx-2" />
+            <div><Image src={icon} alt="warning icon" className="mx-2" /></div>
+            <div className={`ms-md-2 align-self-center` }>
+              
               {title} &nbsp;<strong>{title2}</strong>
             </div>
           </div>
