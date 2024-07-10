@@ -152,7 +152,7 @@ const ProfileHead = ({
     profileData1?.[0]?.record_status === 'inactive'
 
   return (
-    <div className={`${styles.act_profile_head} act-cardrec gap-4 `}>
+    <div className={`${styles.act_profile_head} act-cardrec gap-md-4 `}>
       <span className={`${styles.act_recCard__number} fw-medium`}>
         {imageMain && (
           <Image src={imageMain} alt="download icon" width={109} height={109} />

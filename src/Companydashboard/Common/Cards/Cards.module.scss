@@ -44,7 +44,8 @@
   );
   @include respond(mobile) {
     flex-direction: column;
-    gap: 20px;
+    gap: 0px;
+    border: 1px solid var(--tab-border-color);
   }
 }
 .act_heading_btns {

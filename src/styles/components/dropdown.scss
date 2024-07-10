@@ -111,7 +111,7 @@
   .react-dropdown-select-input {
     padding-left: 0px;
     flex-wrap: nowrap;
-
+    width: 100%;
     @include respond(mobile) {
       font-size: 18px;
     }
