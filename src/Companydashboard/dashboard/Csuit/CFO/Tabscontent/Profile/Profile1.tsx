@@ -10,8 +10,12 @@ import Achievements from '../../../../../../Components/DashboardLayout/Portfolio
 
 // import TotalExprience from '../../Tabsdasboard/Totalexp'
 
-const Profile1 = ({ filteredUserData, setLoading, searchParams, onTabChange }: any) => {
-
+const Profile1 = ({
+  filteredUserData,
+  setLoading,
+  searchParams,
+  onTabChange,
+}: any) => {
   const isWithdrawn = filteredUserData[0]?.shortlisted_status === 'Withdrawn'
   const companyInfo =
     filteredUserData?.[0]?.user_experience?.[0]?.totalExperienceByRole?.[0]
@@ -36,7 +40,8 @@ const Profile1 = ({ filteredUserData, setLoading, searchParams, onTabChange }: a
         const findOptions: any = res?.data?.data?.filter(
           (itm: any) => itm.keyAttr === 'my-top-three-achievements',
         )
-        const role = searchParams?.candidate_role
+        const role =
+          filteredUserData[0]?.user_role || searchParams?.candidate_role
         const checkRole =
           role === 'CEO' ? 'Chief Executive Officer (CEO)' : role
 
@@ -44,9 +49,7 @@ const Profile1 = ({ filteredUserData, setLoading, searchParams, onTabChange }: a
         setOptions(findOptions)
       })
       .catch((err: any) => alert(err.message))
-  }, [])
-
- 
+  }, [filteredUserData, searchParams])
 
   return (
     <div>
@@ -54,8 +57,7 @@ const Profile1 = ({ filteredUserData, setLoading, searchParams, onTabChange }: a
         <>
           <div
             className={`${isWithdrawn ? styles['act-profile-withdrawn'] : ''}`}
-            
-            style={{ cursor:'default' }}
+            style={{ cursor: 'default' }}
           >
             {filteredUserData && filteredUserData.length > 0 && (
               <ProfileHead
@@ -68,13 +70,13 @@ const Profile1 = ({ filteredUserData, setLoading, searchParams, onTabChange }: a
                 profileData1={filteredUserData}
                 setLoading={setLoading}
                 onTabChange={onTabChange}
-
               />
             )}
           </div>
-       <div
-            className={`d-flex flex-column gap-3 m-lg-4 mt-2 ${isWithdrawn ? styles['act-profile-withdrawn'] : ''
-              }`}
+          <div
+            className={`d-flex flex-column gap-3 m-lg-4 mt-2 ${
+              isWithdrawn ? styles['act-profile-withdrawn'] : ''
+            }`}
           >
             {filteredUserData && filteredUserData.length > 0 && (
               <TotalExprience

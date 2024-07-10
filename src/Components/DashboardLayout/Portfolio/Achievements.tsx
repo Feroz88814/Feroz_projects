@@ -23,7 +23,7 @@ const Achievements = (props: any) => {
     ?.multilevel_dropdown?.find(
       (obj: any) =>
         obj.main_option ===
-        (successorRole !== 'CEO' ? successorRole : checkRole),
+        (successorRole && successorRole !== 'CEO' ? successorRole : checkRole),
     )
 
   const [options, setOptions] = useState<any>([])
@@ -73,7 +73,7 @@ const Achievements = (props: any) => {
       window.removeEventListener('resize', calculateTextPositions)
     }
   }, [options])
-  console.log('raj', role)
+
   return (
     <div className="act-border-rec act-border-rec--space">
       <HeadingComponent title="Achievements" subTitle={true} />

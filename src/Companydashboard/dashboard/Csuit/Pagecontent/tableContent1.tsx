@@ -12,11 +12,11 @@ const AnswerTypeMapping: Record<string, string> = {
   'my-experience Chief Operating Officer (COO)': 'Years as COO',
   'my-experience Chief Data Officer (CDO)': 'Years as CDO',
   'my-experience Chief Financial Officer (CFO)': 'Years as CFO',
-  'my-experience Financial Controller': "Years as FC",
+  'my-experience Financial Controller': 'Years as FC',
   'my-total-years-of-work-experience-are': 'Total Work Experience',
   'my-companies-annual-revenue': 'Company’s Annual Revenue',
   'my-companys-annual-revenue-is': 'Company’s Annual Revenue',
-  'my-companies-annual-revenue-2':'Company’s Annual Revenue',
+  'my-companies-annual-revenue-2': 'Company’s Annual Revenue',
   'number-of-employees-in-my-comapany': 'Employee Size',
   'number-of-employees-in-my-company': 'Employee Size',
   'number-of-employees-in-my-comapany-2': 'Employee Size',
@@ -80,21 +80,33 @@ const TableContent1 = ({ userData, setReload }: any) => {
       case 'i-have-been-in-my-role-for':
       case 'i-have-been-in-my-role-3':
         return (
-          <p className="fw-semibold my-md-2" style={{color:"#112C61"}}>
+          <p className="fw-semibold my-md-2" style={{ color: '#112C61' }}>
             {column.answer || 0} {column.answer <= 1 ? 'year' : 'years'}
           </p>
         )
       case 'number-of-employees-in-my-comapany':
       case 'number-of-employees-in-my-company':
       case 'number-of-employees-in-my-comapany-2':
-        return <p className="fw-semibold my-md-2" style={{color:"#112C61"}}>{column.answer || '--'} </p>
+        return (
+          <p className="fw-semibold my-md-2" style={{ color: '#112C61' }}>
+            {column.answer || '--'}{' '}
+          </p>
+        )
       case 'my-companies-annual-revenue':
       case 'my-companys-annual-revenue-is':
       case 'my-companies-annual-revenue-2':
-        return <p className="fw-semibold my-md-2" style={{color:"#112C61"}}>${column.answer || '--'}</p>
+        return (
+          <p className="fw-semibold my-md-2" style={{ color: '#112C61' }}>
+            ${column.answer || '--'}
+          </p>
+        )
       case 'industry-group-of-my-company':
       case 'my-direct-manager-is':
-        return <p className="fw-semibold my-md-2" style={{color:"#112C61"}}>{column.answer || '--'}</p>
+        return (
+          <p className="fw-semibold my-md-2" style={{ color: '#112C61' }}>
+            {column.answer || '--'}
+          </p>
+        )
       case 'my-top-three-achievements':
         return (
           <ul className="my-md-2">
@@ -185,8 +197,20 @@ const TableContent1 = ({ userData, setReload }: any) => {
                         key={keyAttribute}
                         className={`${styles.column} ${styles.rightBorder} p-3 px-3 d-flex gap-2 d-lg-block`}
                       >
-                        <div className={`${styles.textHeading} fs-14`} style={{lineHeight:"22px"}}>
-                          {AnswerTypeMapping[keyAttribute] || keyAttribute} <span style={{fontSize:"12px", fontWeight:"700" , color:"black"}}>:</span>
+                        <div
+                          className={`${styles.textHeading} fs-14`}
+                          style={{ lineHeight: '22px' }}
+                        >
+                          {AnswerTypeMapping[keyAttribute] || keyAttribute}{' '}
+                          <span
+                            style={{
+                              fontSize: '12px',
+                              fontWeight: '700',
+                              color: 'black',
+                            }}
+                          >
+                            :
+                          </span>
                         </div>
                         {column ? (
                           renderAnswer(column)
@@ -196,7 +220,7 @@ const TableContent1 = ({ userData, setReload }: any) => {
                       </div>
                     )
                   })}
-                <div className="d-none d-md-block">
+                <div className="d-none d-md-block text-center">
                   {ele.shortlisted_status === 'Request Sent' ? (
                     <button
                       type="button"
