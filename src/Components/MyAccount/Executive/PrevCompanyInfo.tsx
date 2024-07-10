@@ -5,7 +5,7 @@ import { Accordion, Form as BForm } from 'react-bootstrap'
 import { CustomDropdown } from '../../customDropdown'
 import { prevCompanyDetails } from '../../../pages/api/dashboard'
 import { showToast } from '../../Common/Methods'
-import Styles from "../Myaccount.module.scss"
+import Styles from '../Myaccount.module.scss'
 
 const DynamicForm = ({
   styles,
@@ -22,7 +22,7 @@ const DynamicForm = ({
         end_date: '',
       },
     ],
-  });
+  })
   const initialValues: any = {
     prevCompanies: [
       {
@@ -54,17 +54,17 @@ const DynamicForm = ({
         company_name: Yup.string().required('Enter your company name'),
         role: Yup.string().required('Enter your role'),
         start_date: Yup.string()
-        .required('Enter the start date')
-        .matches(
-          /^(0[1-9]|1[0-2])\/(0[1-9]|[12][0-9]|3[01])\/\d{4}$/,
-          'Invalid Start Date'
-        ),
-      end_date: Yup.string()
-        .required('Enter the end date')
-        .matches(
-          /^(0[1-9]|1[0-2])\/(0[1-9]|[12][0-9]|3[01])\/\d{4}$/,
-          'Invalid End Date'
-        ),
+          .required('Enter the start date')
+          .matches(
+            /^(0[1-9]|1[0-2])\/(0[1-9]|[12][0-9]|3[01])\/\d{4}$/,
+            'Invalid Start Date',
+          ),
+        end_date: Yup.string()
+          .required('Enter the end date')
+          .matches(
+            /^(0[1-9]|1[0-2])\/(0[1-9]|[12][0-9]|3[01])\/\d{4}$/,
+            'Invalid End Date',
+          ),
         location: Yup.string().required('Enter your location'),
         industry: Yup.string().required('Enter your industry'),
       }),
@@ -78,7 +78,6 @@ const DynamicForm = ({
         showToast(res.data.message, 'success')
         setCurStatusChanged((prev: any) => !prev)
         resetForm()
-        
       })
       .catch((err) => showToast(err.message))
       .finally(() => setLoading(false))
@@ -212,40 +211,56 @@ const DynamicForm = ({
                                 placeholder="MM/DD/YYYY"
                                 value={values.prevCompanies[index].start_date}
                                 onChange={(e) => {
-                                  let input = e.target.value;
-                                  const prevInput = prevValues.prevCompanies[index]?.start_date || '';
+                                  let input = e.target.value
+                                  const prevInput =
+                                    prevValues.prevCompanies[index]
+                                      ?.start_date || ''
 
                                   if (input.length < prevInput.length) {
                                     if (prevInput.slice(1) === '/') {
-                                      input = input.slice(0, 1);
+                                      input = input.slice(0, 1)
                                     }
                                   } else {
-                                    input = input.replace(/\D/g, '').slice(0, 8);
+                                    input = input.replace(/\D/g, '').slice(0, 8)
                                     if (input.length >= 2) {
-                                      input = `${input.slice(0, 2)}/${input.slice(2)}`;
+                                      input = `${input.slice(
+                                        0,
+                                        2,
+                                      )}/${input.slice(2)}`
                                     }
                                     if (input.length >= 5) {
-                                      input = `${input.slice(0, 5)}/${input.slice(5)}`;
+                                      input = `${input.slice(
+                                        0,
+                                        5,
+                                      )}/${input.slice(5)}`
                                     }
                                   }
 
-                                  setFieldValue(`prevCompanies[${index}].start_date`, input);
+                                  setFieldValue(
+                                    `prevCompanies[${index}].start_date`,
+                                    input,
+                                  )
                                   setPrevValues((prev) => {
-                                    const updatedValues = [...prev.prevCompanies];
+                                    const updatedValues = [
+                                      ...prev.prevCompanies,
+                                    ]
                                     updatedValues[index] = {
                                       ...updatedValues[index],
                                       start_date: input,
-                                    };
-                                    return { prevCompanies: updatedValues };
-                                  });
+                                    }
+                                    return { prevCompanies: updatedValues }
+                                  })
                                 }}
                                 onBlur={(e) => {
-                                  const value = e.target.value;
+                                  const value = e.target.value
                                   if (value.length === 7) {
                                     setFieldValue(
                                       `prevCompanies[${index}].start_date`,
-                                      value.replace(/(\d{2})\/(\d{2})\/(\d{2})$/, '$1/$2/20$3')
-                                    );
+                                      value.replace(
+                                        /(\d{2})\/(\d{2})\/(\d{2})$/,
+                                        '$1/$2/20$3',
+                                      ),
+                                    )
                                   }
                                 }}
                               />
@@ -256,47 +271,65 @@ const DynamicForm = ({
                               />
                             </div>
 
-                            <div className={`form-group customStyle col-md-6 ${Styles.form_mb_css}`}>
+                            <div
+                              className={`form-group customStyle col-md-6 ${Styles.form_mb_css}`}
+                            >
                               <label>End Date</label>
                               <BForm.Control
                                 type="text"
                                 placeholder="MM/DD/YYYY"
                                 value={values.prevCompanies[index].end_date}
                                 onChange={(e) => {
-                                  let input = e.target.value;
-                                  const prevInput = prevValues.prevCompanies[index]?.end_date || '';
+                                  let input = e.target.value
+                                  const prevInput =
+                                    prevValues.prevCompanies[index]?.end_date ||
+                                    ''
 
                                   if (input.length < prevInput.length) {
                                     if (prevInput.slice(1) === '/') {
-                                      input = input.slice(0, 1);
+                                      input = input.slice(0, 1)
                                     }
                                   } else {
-                                    input = input.replace(/\D/g, '').slice(0, 8);
+                                    input = input.replace(/\D/g, '').slice(0, 8)
                                     if (input.length >= 2) {
-                                      input = `${input.slice(0, 2)}/${input.slice(2)}`;
+                                      input = `${input.slice(
+                                        0,
+                                        2,
+                                      )}/${input.slice(2)}`
                                     }
                                     if (input.length >= 5) {
-                                      input = `${input.slice(0, 5)}/${input.slice(5)}`;
+                                      input = `${input.slice(
+                                        0,
+                                        5,
+                                      )}/${input.slice(5)}`
                                     }
                                   }
 
-                                  setFieldValue(`prevCompanies[${index}].end_date`, input);
+                                  setFieldValue(
+                                    `prevCompanies[${index}].end_date`,
+                                    input,
+                                  )
                                   setPrevValues((prev) => {
-                                    const updatedValues = [...prev.prevCompanies];
+                                    const updatedValues = [
+                                      ...prev.prevCompanies,
+                                    ]
                                     updatedValues[index] = {
                                       ...updatedValues[index],
                                       end_date: input,
-                                    };
-                                    return { prevCompanies: updatedValues };
-                                  });
+                                    }
+                                    return { prevCompanies: updatedValues }
+                                  })
                                 }}
                                 onBlur={(e) => {
-                                  const value = e.target.value;
+                                  const value = e.target.value
                                   if (value.length === 7) {
                                     setFieldValue(
                                       `prevCompanies[${index}].end_date`,
-                                      value.replace(/(\d{2})\/(\d{2})\/(\d{2})$/, '$1/$2/20$3')
-                                    );
+                                      value.replace(
+                                        /(\d{2})\/(\d{2})\/(\d{2})$/,
+                                        '$1/$2/20$3',
+                                      ),
+                                    )
                                   }
                                 }}
                               />
@@ -334,7 +367,9 @@ const DynamicForm = ({
                               />
                             </div> */}
 
-                            <div className={`form-floating form-group customStyle col-md-6 ${Styles.form_mb_css}`}>
+                            <div
+                              className={`form-floating form-group customStyle col-md-6 ${Styles.form_mb_css}`}
+                            >
                               <CustomDropdown
                                 placeholder="Location"
                                 className={`${styles.dropdownstyle} ${Styles.react_drop_down_css}`}
