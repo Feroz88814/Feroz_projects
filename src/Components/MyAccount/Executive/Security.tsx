@@ -297,7 +297,7 @@ const SecurityInfo = ({ data }: any) => {
             validationSchema={passwordSchema}
             onSubmit={handleChangePassword}
           >
-            <Form className="myaccount_form row">
+            <Form className="myaccount_form row account_mb_padding">
               <div className={`${styles.security_tab} row `}>
                 <div className="col-md-4">
                   <div className='form-floating position-relative'>

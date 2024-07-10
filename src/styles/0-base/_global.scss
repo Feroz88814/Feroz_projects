@@ -8,7 +8,7 @@ body {
   position: relative;
   scroll-behavior: smooth;
 
-  @include respond(small) {
+  @include respond(mobile) {
     border: calc(var(--body-border-width, 18px) * 1 / 1) solid transparent;
     background: var(--white);
 

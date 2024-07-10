@@ -8,7 +8,7 @@ const CloseSearch = ({ title, resPayment, pricingAmt }: any) => {
       className="container d-flex justify-content-end flex-column"
       style={{ height: '40vh' }}
     >
-      <div className={`text-center `}>
+      <div className={`text-center mt-5`}>
         <h2 className="fs-20 mt-2">Transactions ID</h2>
         <div className="fw-semibold">{resPayment?.[0]?.transactions_id}</div>
         <div className="p-2 fs-18">

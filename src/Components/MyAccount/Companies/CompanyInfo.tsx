@@ -508,8 +508,8 @@ const CompanyInfo = ({
                     </div>
                     <div className="orm-floating form-group act-bgtransparent mt-5 me-xl-5 pe-xl-5">
                       <RangeSlider
-                        min={parseInt(selectedRange1.min)}
-                        max={parseInt(selectedRange1.max)}
+                        min={parseInt(selectedRange1?.min)}
+                        max={parseInt(selectedRange1?.max)}
                         value={sliderValue2}
                         onChange={handleSliderChange2}
                         unit=""

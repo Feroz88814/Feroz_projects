@@ -386,6 +386,7 @@
   color: rgba(17, 44, 97, 1);
   border-radius: 12px;
   padding: 24px 10px;
+  border: 1px solid #112C61;
 
   @include respond(small) {
     width: 200px;

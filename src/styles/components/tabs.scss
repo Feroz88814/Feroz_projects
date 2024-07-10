@@ -209,3 +209,8 @@
     }
   }
 }
+.account_mb_padding{
+  @include respond(mobile){
+    width: 21rem !important;
+  }
+}

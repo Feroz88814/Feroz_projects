@@ -80,21 +80,21 @@ const TableContent1 = ({ userData, setReload }: any) => {
       case 'i-have-been-in-my-role-for':
       case 'i-have-been-in-my-role-3':
         return (
-          <p className="fw-semibold my-md-2">
+          <p className="fw-semibold my-md-2" style={{color:"#112C61"}}>
             {column.answer || 0} {column.answer <= 1 ? 'year' : 'years'}
           </p>
         )
       case 'number-of-employees-in-my-comapany':
       case 'number-of-employees-in-my-company':
       case 'number-of-employees-in-my-comapany-2':
-        return <p className="fw-semibold my-md-2">{column.answer || '--'} </p>
+        return <p className="fw-semibold my-md-2" style={{color:"#112C61"}}>{column.answer || '--'} </p>
       case 'my-companies-annual-revenue':
       case 'my-companys-annual-revenue-is':
       case 'my-companies-annual-revenue-2':
-        return <p className="fw-semibold my-md-2">${column.answer || '--'}</p>
+        return <p className="fw-semibold my-md-2" style={{color:"#112C61"}}>${column.answer || '--'}</p>
       case 'industry-group-of-my-company':
       case 'my-direct-manager-is':
-        return <p className="fw-semibold my-md-2">{column.answer || '--'}</p>
+        return <p className="fw-semibold my-md-2" style={{color:"#112C61"}}>{column.answer || '--'}</p>
       case 'my-top-three-achievements':
         return (
           <ul className="my-md-2">
