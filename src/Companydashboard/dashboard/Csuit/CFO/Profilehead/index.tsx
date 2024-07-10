@@ -13,12 +13,13 @@ import { getTabkey } from '../../../../../Companydashboard/Common/navTabs'
 import { interviewCompany } from '../../../../../pages/api/companiesOnboarding'
 import { useRouter } from 'next/router'
 import { showToast } from '../../../../../Components/Common/Methods'
+import Avatar from '../../../../../../public/images/avatar.png'
 
 const ProfileDataItem = ({ imageUrl, title, isLast }: any) => (
   <div className={`act_profile_data mt-1 ${isLast ? '' : 'mb-1'}`}>
     <p>
       <Image
-        src={imageUrl}
+        src={imageUrl ? imageUrl : Avatar}
         alt="download icon"
         width={15}
         height={15}
@@ -150,13 +151,16 @@ const ProfileHead = ({
   const dropStatus =
     (profileData1 && profileData1?.[0]?.offer_status === 'drop') ||
     profileData1?.[0]?.record_status === 'inactive'
-
+  console.log(imageMain, 'imageMain')
   return (
     <div className={`${styles.act_profile_head} act-cardrec gap-4 `}>
       <span className={`${styles.act_recCard__number} fw-medium`}>
-        {imageMain && (
-          <Image src={imageMain} alt="download icon" width={109} height={109} />
-        )}
+        <Image
+          src={imageMain ? imageMain : Avatar}
+          alt={title}
+          width={109}
+          height={109}
+        />
       </span>
       <div className={`${styles.act_recCard__left} w-100`}>
         <div className="d-flex flex-wrap align-items-center justify-content-between">
