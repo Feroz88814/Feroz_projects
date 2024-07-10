@@ -167,8 +167,9 @@ const PersonalInfo = ({
     setLoading(true)
     deletePrevCompany(id)
       .then((res) => {
-        showToast(res.data.message)
-        setCurStatusChanged(true)
+        showToast(res.data.message, 'success')
+        //setCurStatusChanged(true)
+        setCurStatusChanged((prev: any) => !prev)
       })
       .catch((err) => showToast(err.message))
       .finally(() => setLoading(false))
@@ -185,7 +186,10 @@ const PersonalInfo = ({
   }, [])
 
   const StaticValue: React.FC<StaticValueProps> = ({ desc, value }) => {
-    const formatDate = (dateString: string) => dateString.split('T')[0]
+    const formatDate = (dateString: string) => {
+      const [year, month, day] = dateString.split('T')[0].split('-')
+      return `${month}/${day}/${year}`
+    }
     const formattedValue =
       desc === 'Start Date' || desc === 'End Date' ? formatDate(value) : value
     // const formattedValue = String(value).replace(/_/g, ' ');
@@ -227,7 +231,12 @@ const PersonalInfo = ({
         {({ setFieldValue, values, errors }) => (
           <Form>
             <Card className="mt-4 p-4">
-              <h3 className={styles.head} style={{color:"#112C61", fontWeight:"600"}}>Personal Information</h3>
+              <h3
+                className={styles.head}
+                style={{ color: '#112C61', fontWeight: '600' }}
+              >
+                Personal Information
+              </h3>
               <Card.Body className="ps-0">
                 <div className="myaccount_form row">
                   <div className="form-floating form-group col-md-6">
@@ -293,7 +302,12 @@ const PersonalInfo = ({
               </Card.Body>
             </Card>
             <Card id="current-company-info" className="mt-4 p-4">
-              <h3 className="fs-24" style={{color:"#112C61", fontWeight:"600"}}>Current Industry Information</h3>
+              <h3
+                className="fs-24"
+                style={{ color: '#112C61', fontWeight: '600' }}
+              >
+                Current Industry Information
+              </h3>
               <Card.Body className="ps-0">
                 <div className="myaccount_form row">
                   <StaticValue desc="Role" value={curCompany?.role} />
@@ -374,8 +388,13 @@ const PersonalInfo = ({
               </Card.Body>
             </Card>
             <Card className="mt-4 p-4">
-              <h3 className="fs-24" style={{color:"#112C61", fontWeight:"600"}}>Previous Company Information</h3>
-              <Card.Body className="ps-0" style={{padding:"0px"}}>
+              <h3
+                className="fs-24"
+                style={{ color: '#112C61', fontWeight: '600' }}
+              >
+                Previous Company Information
+              </h3>
+              <Card.Body className="ps-0" style={{ padding: '0px' }}>
                 {savedData?.userAnswers?.length > 0 &&
                   savedData?.userAnswers
                     ?.slice(1)
