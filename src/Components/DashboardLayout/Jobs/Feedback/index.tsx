@@ -187,7 +187,7 @@ const handleSkip =()=>{
           </h5>
           <div>
             {helping.map((item) => (
-              <div className={styles.points} key={item.id}>
+              <div className={`${styles.points} ${styles.padding_points}`} key={item.id}>
                 <h6>{item.title}</h6>
                 <div className={`d-flex ${styles.feedback_mb_issues}`}>
                   {item.comment.map((ele) => (
@@ -250,7 +250,7 @@ const handleSkip =()=>{
             Submit
           </button>
           <button
-            className="act-btn"
+            className={`act-btn ${styles.skip_btn_hide}`}
             onClick={handleSkip}
           >
             Skip

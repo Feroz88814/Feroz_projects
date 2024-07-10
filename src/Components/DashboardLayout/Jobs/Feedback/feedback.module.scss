@@ -7,7 +7,9 @@
   padding-inline: var(--space-inline);
   // margin-top: 50px;
   // grid-template-columns: minmax(0, 420px) 1fr;
-
+  @media(max-width: 767px) {
+    padding-inline: 16px;
+  }
   @media(min-width: 992px) {
     display: grid;
     margin-top: 0;
@@ -152,4 +154,13 @@
    font-size: 18px;
    font-weight: 600;
    }
+}
+
+@media(max-width: 767px) {
+    .padding_points{
+    padding: 12px 0px;
+  }
+  .skip_btn_hide{
+    display: none;
+  }
 }
