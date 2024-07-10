@@ -148,6 +148,11 @@
       box-shadow: none;
     }
   }
+  .bdrBtn{
+    &:last-child{
+      border-bottom: 0 !important;
+    }
+  }
 }
 
 .fixed_label {

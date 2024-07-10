@@ -64,7 +64,7 @@ const Selected = (props: any) => {
           />
           <div className={`${styles['act-interview-grid']} col-md-12`}>
             <div
-              className={`${styles['act-cardtab-content']} p-lg-4 pt-2 d-flex flex-column gap-4 mx-2`}
+              className={`${styles['act-cardtab-content']} p-lg-4 pt-md-2 d-flex flex-column gap-4 mx-md-2`}
             >
               <Profile2
                 user={props.userData?.reverse()}
