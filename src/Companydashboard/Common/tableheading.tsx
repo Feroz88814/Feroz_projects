@@ -67,17 +67,17 @@ const TableHeading = ({
         </div>
       </div>
      {uniqueIndustries.length > 0 && <div className="btn-drop-down d-flex gap-3 mx-lg-3  mt-lg-0 mt-4">
-        <Dropdown className="txt-blue-50 fw-semibold">
+        <Dropdown className={`txt-blue-50 fw-semibold ${styles.drop_down_mb_css}`}>
           <Dropdown.Toggle
             variant=""
             className={`${styles['act-dropdown-content']} ${styles.buttonIssue_fix} border-black fw-semibold`}
           >
             {selectedItem}
           </Dropdown.Toggle>
-          <Dropdown.Menu className="fs-16 dropdown-style">
+          <Dropdown.Menu className={`fs-16 dropdown-style ${styles.drop_down_menu_mb}`}>
             <Dropdown.Item
               key="all"
-              className="txt-blue-50 fw-semibold"
+              className={`txt-blue-50 fw-semibold`}
               onClick={() => handleFilterChange('all')}
             >
               All

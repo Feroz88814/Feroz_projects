@@ -669,3 +669,18 @@
     }
   }
 }
+.drop_down_mb_css{
+  @include respond(mobile){
+    width: 100%;
+  }
+  .buttonIssue_fix{
+    @include respond(mobile){
+      width: 98%;
+    }
+  }
+  .drop_down_menu_mb{
+    @include respond(mobile){
+      width: 98%  !important;
+    }
+  } 
+}
