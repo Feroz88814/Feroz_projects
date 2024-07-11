@@ -14,7 +14,10 @@ import { CommonContext } from '../../../Components/Common/GlobalContext'
 const CreateAccountSchema = Yup.object().shape({
   fullName: Yup.string()
     .required('Enter your Full Name')
-    .matches(/^[A-Za-z]+$/, 'Full name must contain only alphabetic characters')
+    .matches(
+      /^[A-Za-z\s]+$/,
+      'Full name must contain only alphabetic characters',
+    )
     .min(3, 'Full Name must be at least 3 characters')
     .max(50, 'Full Name must be less than 50 characters'),
   company: Yup.string()

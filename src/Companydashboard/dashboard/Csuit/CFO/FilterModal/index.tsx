@@ -13,7 +13,7 @@ const FilterModal = ({
 }: any) => {
   const [location, setLocation] = useState<any[]>([]) // Changed to initialize as empty array
   const [selectedIndustry, setSelectedIndustry] = useState<any>([]) // Changed to string type
-  const [enteredYears, setEnteredYears] = useState<number | string>('')
+  const [enteredYears, setEnteredYears] = useState<any | string>('')
   const modalRef = useRef<HTMLDivElement>(null)
   const [countries, setCountries] = useState([])
 
@@ -78,17 +78,17 @@ const FilterModal = ({
         (el: any) => el.location === location[0].value,
       )
     }
-    if (enteredYears !== '') {
+    if (enteredYears !== '' && !isNaN(enteredYears)) {
       filteredData = filteredData.filter(
         (el: any) => el.years_of_experience === enteredYears,
       )
     }
-    setFilterData(filteredData) 
+    setFilterData(filteredData)
   }
 
   useEffect(() => {
     applyFilters()
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedIndustry, location, enteredYears])
 
   return (
@@ -114,7 +114,9 @@ const FilterModal = ({
           onChange={(selected: any) => setLocation(selected)}
           options={locationState}
         />
-        <label className="fw-semibold fs-20">Total experience in the role</label>
+        <label className="fw-semibold fs-20">
+          Total experience in the role
+        </label>
         <div className={`form-floating`}>
           <input
             value={enteredYears as number}
@@ -124,7 +126,11 @@ const FilterModal = ({
             placeholder=" "
             onChange={(e: any) => setEnteredYears(parseInt(e.target.value))}
           />
-          <label htmlFor="no_of_years" className="form-label">
+          <label
+            htmlFor="no_of_years"
+            className="form-label p-0"
+            style={{ top: '12px' }}
+          >
             Enter number of years
           </label>
         </div>
