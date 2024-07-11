@@ -20,9 +20,9 @@ const CompanyInfo = ({
   companydata,
   data,
   postdata,
-  setLoading,
-  setReload,
-  setActiveTab,
+  // setLoading,
+  // setReload,
+  // setActiveTab,
 }: any) => {
   const [image, setImage] = useState<any>()
   const [typebusiness, setTypeBusiness] = useState([
@@ -63,7 +63,7 @@ const CompanyInfo = ({
       label: el.items,
     }),
   )
-
+  console.log(postdata, 'postdatapostdata')
   const validationSchema = Yup.object({
     company_name: Yup.string().required('Enter your company name'),
     website_url: Yup.string()
@@ -192,23 +192,25 @@ const CompanyInfo = ({
       employee_reporting_ceo: sliderValue3,
       revenue_growth: sliderValue4,
     }
-    setLoading(true)
+    // setLoading(true)
     updateMycompany(reqBody)
       .then((res: any) => {
         if (res?.data.success) {
           getUserdetails()
           showToast('Profile updated successfully', 'success')
-          setReload(true)
-
+          //setReload(true)
           setTimeout(() => {
-            setActiveTab(1)
-          }, 100)
+            window.location.reload()
+          }, 800)
+          // setTimeout(() => {
+          //   setActiveTab(1)
+          // }, 100)
         } else {
           showToast('Something went wrong, please try again later')
         }
       })
       .catch((err) => showToast(err.message))
-      .finally(() => setLoading(false))
+    //.finally(() => setLoading(false))
   }
   const [locationData, setLocationData] = useState<any>()
   useEffect(() => {
