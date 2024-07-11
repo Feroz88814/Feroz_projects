@@ -144,7 +144,7 @@ const PayContent = ({ dataset }: any) => {
       }).then((res: any) => setPmindex(res?.data?.Yours || 0))
     }
   }, [])
-  console.log(pvIndex, 'pvIndexpvIndex')
+
   const tabsData = [
     {
       title: 'MA Index',

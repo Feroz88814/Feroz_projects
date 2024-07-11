@@ -15,7 +15,8 @@ function AnimatedGaugeChart({
   containerId,
   min,
   max,
-  errorLabel,title
+  errorLabel,
+  title,
 }: any) {
   const [hand, setHand] = useState<any>(null)
   //  const [isDesktop, setIsDesktop] = useState(true)
@@ -202,7 +203,10 @@ function AnimatedGaugeChart({
       noDataMessagecontainer.layout = 'vertical'
 
       const messageLabel = noDataMessagecontainer.createChild(am4core.Label)
-      messageLabel.text =title==='Annual cash bonus'?'It maybe that many of your peers did not get any bonus this year': 'Not enough results to compare'
+      messageLabel.text =
+        title === 'Annual cash bonus'
+          ? 'It maybe that many of your peers did not get any bonus this year'
+          : 'Not enough results to compare'
       messageLabel.textAlign = 'middle'
       messageLabel.maxWidth = 300
       messageLabel.wrap = true
@@ -216,7 +220,7 @@ function AnimatedGaugeChart({
   useEffect(() => {
     if (hand) {
       if (dataSet > 0 || dataSet !== undefined) {
-        hand.showValue(dataSet, 1000)
+        hand.showValue(dataSet, 0)
       } else {
         hand.showValue(0, 0)
       }
