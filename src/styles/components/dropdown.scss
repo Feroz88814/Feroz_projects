@@ -4,7 +4,7 @@
   max-height: 220px;
 
   @include respond(mobile) {
-    top: 50px;
+    top: 60px;
 
     .react-dropdown-select-item {
       font-size: 18px !important;

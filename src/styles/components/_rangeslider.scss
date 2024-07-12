@@ -5,7 +5,7 @@
     border-radius     : 56px;
     padding-block     : 8px;
     padding-inline    : 20px;
-    padding-inline-end: 15px;
+    padding-inline-end: 20px;
 }
 
 .rc-slider {
@@ -60,6 +60,9 @@ border: none !important;
         filter: drop-shadow(0px 4px 10px rgba(0, 0, 0, 0.10));
         padding-bottom: 5px !important;
         font-family: '__Epilogue_ab0c8f', '__Epilogue_Fallback_ab0c8f';
+        @include respond(mobile){
+           word-break: break-word;
+        }
     }
     .rc-tooltip-arrow {
         margin-left: -9px !important;
@@ -71,6 +74,7 @@ border: none !important;
 
     @include respond(mobile){
         width: 5rem;
+        max-width: fit-content;
     }
 }
 .act-rcslider-box {
