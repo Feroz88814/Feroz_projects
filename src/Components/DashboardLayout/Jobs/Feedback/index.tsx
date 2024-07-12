@@ -201,12 +201,12 @@ const handleSkip =()=>{
                       <Image
                         src={ele.icon}
                         alt=""
-                        style={{
-                          filter:
-                            selectedHelping[item.id] === ele.answer
-                              ? 'invert(1)'
-                              : 'none',
-                        }}
+                        // style={{
+                        //   filter:
+                        //     selectedHelping[item.id] === ele.answer
+                        //       ? 'invert(1)'
+                        //       : 'none',
+                        // }}
                       />
                       <p
                         style={{
@@ -214,6 +214,7 @@ const handleSkip =()=>{
                             selectedHelping[item.id] === ele.answer
                               ? 'blue'
                               : 'black',
+                              fontWeight:600
                         }}
                       >
                         {ele.answer}

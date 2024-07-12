@@ -42,7 +42,7 @@ const ProgressBarComponent: React.FC<ProgressBarProps> = ({
         const centerX = width / 2
         const centerY = height / 1.1
 
-        const radius = isDesktop ? 175 * scaleFactor : 133 * scaleFactor // Adjust this value as needed for the size of the semi-circle
+        const radius = isDesktop ? 175 * scaleFactor : 122 * scaleFactor // Adjust this value as needed for the size of the semi-circle
 
         let startPoint = -Math.PI / 1 // Start at 12 o'clock position
         const totalValue = paths.reduce((acc, path) => acc + path.value, 0)

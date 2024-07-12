@@ -1,69 +1,72 @@
 .act-border {
-    border: 1px solid var(--white);
-    background: transparent;
-    color: var(--grey-700);
+  border: 1px solid var(--white);
+  background: transparent;
+  color: var(--grey-700);
 
-    &-pri-info {
-        border: 1px solid var(--primary-blue-600) !important;
-        color: var(--primary-blue-600);
-    }
+  &-pri-info {
+    border: 1px solid var(--primary-blue-600) !important;
+    color: var(--primary-blue-600);
+  }
 
-    &-pri {
-        border: 1px solid var(--primary-blue-400);
-        color: var(--primary-blue-400);
-    }
+  &-pri {
+    border: 1px solid var(--primary-blue-400);
+    color: var(--primary-blue-400);
+  }
 
-    &-gray {
-        border: 1px solid var(--grey-200);
-    }
+  &-gray {
+    border: 1px solid var(--grey-200);
+  }
 
-    &-white {
-        border-color: var(--white);
-        color: var(--white);
-    }
+  &-white {
+    border-color: var(--white);
+    color: var(--white);
+  }
 
-    &-gray {
-        border: 1px solid var(--primary-blue-700) !important;
-    }
+  &-gray {
+    border: 1px solid var(--primary-blue-700) !important;
+  }
 
-    // @include respond(mobile) {
-    //     width: 100%;
-    //   }
-
+  // @include respond(mobile) {
+  //     width: 100%;
+  //   }
 }
 
 .act-border1 {
-    border: 1px solid var(--white);
-    background: transparent;
-    color: var(--grey-700);
-    display: flex;
+  border: 1px solid var(--white);
+  background: transparent;
+  color: var(--grey-700);
+  display: flex;
 
-    &-pri-info {
-        border: 1px solid var(--primary-blue-600) !important;
-        color: var(--primary-blue-600);
-    }
+  &-pri-info {
+    border: 1px solid var(--primary-blue-600) !important;
+    color: var(--primary-blue-600);
+  }
 
-    &-pri {
-        border: 1px solid var(--primary-blue-400);
-        color: var(--primary-blue-400);
-    }
+  &-pri {
+    border: 1px solid var(--primary-blue-400);
+    color: var(--primary-blue-400);
+  }
 
-    &-gray {
-        border: 1px solid var(--grey-200);
-    }
+  &-gray {
+    border: 1px solid var(--grey-200);
+  }
 
-    &-white {
-        border-color: var(--white);
-        color: var(--white);
-    }
+  &-white {
+    border-color: var(--white);
+    color: var(--white);
+  }
 
-    &-gray {
-        border: 1px solid var(--primary-blue-700) !important;
-    }
+  &-gray {
+    border: 1px solid var(--primary-blue-700) !important;
+  }
 
-    @include respond(mobile) {
-        width: 94%;
-        margin: 14px;
-    }
-
+  @include respond(mobile) {
+    width: 94%;
+    margin: 14px;
+  }
+}
+.act-border1-mb {
+  @include respond(mobile) {
+    justify-content: center;
+  }
 }

@@ -71,7 +71,7 @@ const MatchSuit = ({ userData, setReload, setLoading }: any) => {
               onFilterChange={handleFilterChange}
             />
             <div
-              className="act-btn act-border1 act-border-gray"
+              className="act-btn act-border1 act-border-gray act-border1-mb"
               onClick={handleShow}
               style={{ padding: '1.2rem 1.25rem 1rem 1.25rem' }}
             >

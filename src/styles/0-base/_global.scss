@@ -286,3 +286,10 @@ section {
   color: black !important;
   opacity: 1;
 }
+.width-mb-css{
+  .react-dropdown-select-content span{
+    width: 100% !important;
+    overflow: initial;
+    white-space: noWrap;
+  }
+}

@@ -32,6 +32,12 @@
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     margin: 0;
+
+    @media(max-width: 767px) {
+      font-size: 36px;
+      line-height: 44px;
+    }
+  
   }
 
   h3 {
