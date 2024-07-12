@@ -38,14 +38,15 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
             if (res?.data?.success) {
               SetUsers(res?.data?.data[0])
               setReload(false)
+              setLoading(false)
             } else showToast(res.data.message)
           })
           .catch((err) => showToast(err.message))
-          .finally(() => setLoading(false))
+        //.finally(() => setLoading(false))
       })
     }
   }, [reLoad])
-  console.log(users, 'usersusersusers')
+
   const myaccount = {
     personalInfo: {
       firstname: users?.first_name || '',
@@ -93,21 +94,23 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
       data={myaccount?.personalInfo}
       predata={data}
       postdata={postdata}
-      setLoading={setLoading}
-      setReload={setReload}
-      setActiveTab={setActiveTab}
+      // setLoading={setLoading}
+      // setReload={setReload}
+      // setActiveTab={setActiveTab}
     />
   )
-  const Tab2Content = () => (
-    <CompanyInfo
-      companydata={users}
-      data={data}
-      postdata={postdata}
-      setLoading={setLoading}
-      setReload={setReload}
-      setActiveTab={setActiveTab}
-    />
-  )
+  const Tab2Content = () =>
+    postdata && (
+      <CompanyInfo
+        companydata={users}
+        data={data}
+        postdata={postdata}
+        // setLoading={setLoading}
+        // setReload={setReload}
+        // setActiveTab={setActiveTab}
+      />
+    )
+
   const Tab3Content = () => <SecurityInfo data={users} predata={data} />
   const Tab4Content = () => <MemberShip companydata={myaccount?.companyInfo} />
   const Tab5Content = () => <CommunicationsPref />
@@ -132,7 +135,7 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
     <div className={`${myacccountStyle.main_layout}`}>
       <div className={`${myacccountStyle.inner_layout}`}>
         <Tab.Container id="myaccount" defaultActiveKey="0">
-          {!loading && postdata && (
+          {!loading && postdata.length > 0 && (
             <>
               <Card className={`p-4 pb-0 ${myacccountStyle.sticky_card}`}>
                 <h1 className="h2 fw-semibold fs-32">
@@ -149,7 +152,7 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
                   selectedTab={activeTab}
                 />
               </Card>
-              {users && TabContentComponent && postdata && (
+              {users && TabContentComponent && postdata.length > 0 && (
                 <TabContentComponent />
               )}
             </>

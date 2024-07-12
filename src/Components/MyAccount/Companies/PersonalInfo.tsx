@@ -14,8 +14,8 @@ import Image from 'next/image'
 const PersonalInfo = ({
   data,
   predata,
-  setLoading,
-  setReload,
+  // setLoading,
+  // setReload,
   setActiveTab,
 }: any) => {
   const [roles, setRoles] = useState<any>([])
@@ -45,7 +45,7 @@ const PersonalInfo = ({
     first_name: Yup.string()
       .required('Enter your first name')
       .matches(
-        /^[A-Za-z]+$/,
+        /^[A-Za-z\s]+$/,
         'First name must contain only alphabetic characters',
       )
       .min(3, 'First name must be at least 3 characters')
@@ -54,7 +54,7 @@ const PersonalInfo = ({
     last_name: Yup.string()
       .required('Enter your last name')
       .matches(
-        /^[A-Za-z]+$/,
+        /^[A-Za-z\s]+$/,
         'Last name must contain only alphabetic characters',
       )
       .min(3, 'Last name must be at least 3 characters')
@@ -62,7 +62,10 @@ const PersonalInfo = ({
     designation: Yup.string().required('Select your role'),
     phone: Yup.string()
       .required('Enter your phone number')
-      .matches(/^(?:\+1)?\d{10}$/, 'Phone number must be 10 digits long or start with +1 followed by 10 digits'),
+      .matches(
+        /^(?:\+1)?\d{10}$/,
+        'Phone number must be 10 digits long or start with +1 followed by 10 digits',
+      ),
   })
 
   const onSubmit = (formValues: any) => {
@@ -73,32 +76,32 @@ const PersonalInfo = ({
       designation: roles?.[0]?.value,
       ...(image !== undefined
         ? {
-          user_profile: image,
-        }
+            user_profile: image,
+          }
         : {}),
     }
-    setLoading(true)
+    //setLoading(true)
     updateMyprofile(reqBody)
       .then((res: any) => {
         if (res?.data.success) {
-          getUserdetails()
           showToast('Profile updated successfully', 'success')
+          getUserdetails()
+          //setReload(true)
           setTimeout(() => {
             window.location.reload()
-          }, 1000)
-          setReload(true)
+          }, 800)
         } else {
           showToast('Something went wrong, please try again later', 'error')
         }
       })
       .catch((err) => showToast(err.message))
-      .finally(() => setLoading(false))
+    //.finally(() => setLoading(false))
   }
   const handlePhoneChange = (e: any, setFieldValue: any) => {
-    let inputValue = e.target.value;
-    inputValue = inputValue.replace(/[^0-9+]/g, '');
-    setFieldValue('phone', inputValue);
-  };
+    let inputValue = e.target.value
+    inputValue = inputValue.replace(/[^0-9+]/g, '')
+    setFieldValue('phone', inputValue)
+  }
 
   return (
     <div>

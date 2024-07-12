@@ -67,8 +67,27 @@ const CompanyCard: React.FC<CompanyCardProps> = ({
                     : activeTab === id
                       ? styles['act-card-info-active']
                       : styles['act-card-info-blank']
-                }`}
+                } ${activeTab === id ? 'active' : ''}`}
               >
+                {/* <div
+                  className={`${styles['act-mob-arrow']} act-mobile-accordian`}
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="14"
+                    height="8"
+                    viewBox="0 0 14 8"
+                    fill="none"
+                  >
+                    <path
+                      d="M1 7L7 1L13 7"
+                      stroke="black"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </div> */}
                 <div className={styles['act-card-gradient__head']}>
                   <div className={styles['act-cardmedia']}>
                     <div

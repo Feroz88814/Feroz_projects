@@ -52,7 +52,7 @@ const PersonalInfo = ({
     firstname: Yup.string()
       .required('Enter your first name')
       .matches(
-        /^[A-Za-z]+$/,
+        /^[A-Za-z\s]+$/,
         'First name must contain only alphabetic characters',
       )
       .min(3, 'First name must be at least 3 characters')
@@ -61,7 +61,7 @@ const PersonalInfo = ({
     lastname: Yup.string()
       .required('Enter your last name')
       .matches(
-        /^[A-Za-z]+$/,
+        /^[A-Za-z\s]+$/,
         'Last name must contain only alphabetic characters',
       )
       .min(3, 'Last name must be at least 3 characters')
@@ -347,7 +347,10 @@ const PersonalInfo = ({
                       <p className="error">{errors.location as string}</p>
                     )}
                   </div>
-                  <StaticValue desc="Industry" value={curCompany?.industry} />
+                  <StaticValue
+                    desc="Industry"
+                    value={curCompany?.industry?.replaceAll('_', ' ')}
+                  />
                   <div className="form-floating form-group col-md-6">
                     <Field
                       type="number"

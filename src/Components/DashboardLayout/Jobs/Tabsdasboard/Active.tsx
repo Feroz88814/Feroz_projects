@@ -3,9 +3,10 @@ import Companies from '../Tabscontent/Active/Comapnies' // Corrected the import 
 import { Col, Container, Row } from 'react-bootstrap'
 import CompanyCard from '../jobCard'
 import { opportunityRequest } from '../../../../pages/api/companiesOnboarding'
-import { showToast } from '../../../Common/Methods'
+import { showToast, useWindowSize } from '../../../Common/Methods'
 import { useRouter } from 'next/router'
-import styles from "../../dashboardLayout.module.scss"
+import styles from '../../dashboardLayout.module.scss'
+import CustomCard from '../../../Common/Cards'
 interface Job {
   shortlisted_id: string
   shortlisted_status: string
@@ -29,6 +30,9 @@ const Active = ({
   const [localHasJob, setLocalHasJob] = useState(true)
   const router = useRouter()
   console.log(localHasJob)
+  const { width } = useWindowSize()
+  const desktopWidthThreshold = 768
+  const isDesktop = width >= desktopWidthThreshold
   useEffect(() => {
     const fetchData = async () => {
       const params = {
@@ -81,34 +85,66 @@ const Active = ({
               }}
             >
               {user && user?.length > 0 ? (
-                user.map((job: any, index) =>
+                user.map((job: any) =>
                   job.shortlisted_status !== 'Request Declined' &&
                   job.shortlisted_status !== 'Decline' &&
                   job.shortlisted_status !== 'Withdrawn' &&
                   job.offer_status !== 'Declined' ? (
-                    <div className="" key={job.shortlisted_id}>
-                      <CompanyCard
-                        key={index}
-                        id={job.shortlisted_id}
-                        companycard="vertical"
-                        status={
-                          job.offer_status === 'Offer Accepted' ||
-                          job.shortlisted_status === 'Withdrawn'
-                            ? job.offer_status
-                            : job.offer_status === 'Offer Sent'
-                              ? 'Offer Made'
-                              : job.shortlisted_status
-                        }
-                        companyname={job.company_name}
-                        location={job.location}
-                        jobposition={job.candidate_role}
-                        ceo={job.ceo_name}
-                        headquarters={job.company_headquaters}
-                        logoUrl={job.company_logo}
-                        activeTab={activeTab}
-                        fetchActiveTab={setActiveTab}
-                      />
-                    </div>
+                    <>
+                      {isDesktop ? (
+                        <div className="" key={job.shortlisted_id}>
+                          <CompanyCard
+                            key={job.shortlisted_id}
+                            id={job.shortlisted_id}
+                            companycard="vertical"
+                            status={
+                              job.offer_status === 'Offer Accepted' ||
+                              job.shortlisted_status === 'Withdrawn'
+                                ? job.offer_status
+                                : job.offer_status === 'Offer Sent'
+                                  ? 'Offer Made'
+                                  : job.shortlisted_status
+                            }
+                            companyname={job.company_name}
+                            location={job.location}
+                            jobposition={job.candidate_role}
+                            ceo={job.ceo_name}
+                            headquarters={job.company_headquaters}
+                            logoUrl={job.company_logo}
+                            activeTab={activeTab}
+                            fetchActiveTab={setActiveTab}
+                          />
+                        </div>
+                      ) : (
+                        <div>
+                          <CustomCard
+                            title={job.title || ''}
+                            description={job.description || ''}
+                            cardType="jobs"
+                            collapsible
+                            isOpen={activeTab === job.shortlisted_id}
+                            onClick={() =>
+                              setActiveTab(
+                                activeTab === job.shortlisted_id
+                                  ? -1
+                                  : job.shortlisted_id,
+                              )
+                            }
+                            jobs={job}
+                            content={
+                              <Companies
+                                data={companyFilterData}
+                                setActiveKey={setActiveKey}
+                                setLoading={setLoading}
+                                setStateChange={setStateChange}
+                              />
+                            }
+                            activeTab={activeTab}
+                            setActiveTab={setActiveTab}
+                          />
+                        </div>
+                      )}
+                    </>
                   ) : null,
                 )
               ) : (
@@ -133,8 +169,9 @@ const Active = ({
             </Col>
 
             {user?.length > 0 &&
+            isDesktop &&
             user.some((u) => u.shortlisted_status !== 'Decline') ? (
-              <Col md={7}  className={`${styles.padding_tab_mb}`}>
+              <Col md={7} className={`${styles.padding_tab_mb}`}>
                 <Companies
                   data={companyFilterData}
                   setActiveKey={setActiveKey}
