@@ -69,6 +69,14 @@ const RolesList = () => {
   const { width } = useWindowSize()
   const desktopWidthThreshold = 768
   const isDesktop = width >= desktopWidthThreshold
+  const checkShortlistedStatus = (item: any) => {
+    return item?.shortlistedUserData.some(
+      (user: any) =>
+        user.shortlisted_status !== null &&
+        user.shortlisted_status !== 'Request Sent' &&
+        user.shortlisted_status !== 'Decline',
+    )
+  }
 
   return (
     <Gatekeeper>
@@ -133,7 +141,11 @@ const RolesList = () => {
                               Matched List
                             </div>
                             <div
-                              className={`${styles['view-list']} fs-18`}
+                              className={`${styles['view-list']} fs-18 ${
+                                !checkShortlistedStatus(item)
+                                  ? styles['disabled-shortlist']
+                                  : ''
+                              }`}
                               onClick={() =>
                                 onshortListClick(item.candidate_type, item)
                               }

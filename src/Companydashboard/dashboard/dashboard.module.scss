@@ -386,7 +386,7 @@
   color: rgba(17, 44, 97, 1);
   border-radius: 12px;
   padding: 24px 10px;
-  border: 1px solid #112C61;
+  border: 1px solid #112c61;
 
   @include respond(small) {
     width: 200px;
@@ -422,6 +422,10 @@
   @include respond(mobile) {
     margin-top: 10px;
   }
+}
+.disabled-shortlist {
+  pointer-events: none;
+  opacity: 0.6;
 }
 
 .act-btn-history {
@@ -648,8 +652,8 @@
   @include respond(mobile) {
     display: block !important;
   }
-  a{
-    @include respond(mobile){
+  a {
+    @include respond(mobile) {
       width: 100%;
       margin-bottom: 10px;
     }
@@ -659,28 +663,28 @@
   span {
     @include respond(mobile) {
       padding-top: 10px !important ;
-      overflow: initial ;
+      overflow: initial;
       white-space: noWrap;
     }
   }
-  input{
+  input {
     @include respond(mobile) {
-     width: 0px !important;
+      width: 0px !important;
     }
   }
 }
-.drop_down_mb_css{
-  @include respond(mobile){
+.drop_down_mb_css {
+  @include respond(mobile) {
     width: 100%;
   }
-  .buttonIssue_fix{
-    @include respond(mobile){
+  .buttonIssue_fix {
+    @include respond(mobile) {
       width: 98%;
     }
   }
-  .drop_down_menu_mb{
-    @include respond(mobile){
-      width: 98%  !important;
+  .drop_down_menu_mb {
+    @include respond(mobile) {
+      width: 98% !important;
     }
-  } 
+  }
 }
