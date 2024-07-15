@@ -36,8 +36,16 @@ const Dashboard = ({ userData }: any) => {
   }
   const [loading, setLoading] = React.useState(false)
 
-  const isCloseSearchVisible =
-    activeKey === 'Shortlisted' || activeKey === 'Interview'
+  const checkShortlistedStatus = (userData: any) => {
+    return userData?.some((user: any) => user.offer_status === 'Offer Accepted')
+  }
+
+  // const isCloseSearchVisible =
+  //   activeKey === 'All CFO’s' ||
+  //   activeKey === 'Shortlisted' ||
+  //   activeKey === 'Selected' ||
+  //   activeKey === 'Interview' ||
+  //   activeKey === 'Offer Declined'
 
   const openCloseSearchModal = () => {
     const dynamicRadioOptions = [
@@ -103,6 +111,7 @@ const Dashboard = ({ userData }: any) => {
   const { width } = useWindowSize()
   const desktopWidthThreshold = 768
   const isDesktop = width >= desktopWidthThreshold
+  const isCloseSearchVisible = apiData && !checkShortlistedStatus(apiData)
   return (
     <div>
       <DashboardLayout>
@@ -153,10 +162,12 @@ const Dashboard = ({ userData }: any) => {
             <div
               className={
                 isCloseSearchVisible
-                  ? 'flex-column d-flex gap-2'
+                  ? 'act-btnContainer flex-column d-flex gap-2'
                   : 'act-btnContainer'
               }
-              style={isCloseSearchVisible ? { height: '7vh' } : {}}
+              style={
+                isCloseSearchVisible ? { height: '7vh', textAlign: 'end' } : {}
+              }
             >
               {isCloseSearchVisible && (
                 <a
@@ -167,32 +178,29 @@ const Dashboard = ({ userData }: any) => {
                   Close Search
                 </a>
               )}
-              {apiData.length > 1 && (
-                <div
-                  className={
-                    isCloseSearchVisible
-                      ? 'act-btn act-border act-border-gray p-2'
-                      : 'act-btn act-border act-border-gray'
-                  }
-                  onClick={() => setIsFilterModalOpen(true)}
-                >
-                  <Image src={filterIcon} alt="download icon" />
-                  <span>Filter</span>
-                </div>
-              )}
-              {isDesktop && (
-                <FilterModal
-                  isOpen={isFilterModalOpen}
-                  onClose={handleCloseFilterModal}
-                  activeKey={activeKey}
-                  setFilterData={setFilterData}
-                  filterData={filterData}
-                  apiData={apiData}
-                  setApiData={setApiData}
-                />
-              )}
+              <div>
+                {apiData.length > 1 && (
+                  <div
+                    className={'act-btn act-border act-border-gray mx-3'}
+                    onClick={() => setIsFilterModalOpen(true)}
+                  >
+                    <Image src={filterIcon} alt="download icon" />
+                    <span>Filter</span>
+                  </div>
+                )}
+                {isDesktop && (
+                  <FilterModal
+                    isOpen={isFilterModalOpen}
+                    onClose={handleCloseFilterModal}
+                    activeKey={activeKey}
+                    setFilterData={setFilterData}
+                    filterData={filterData}
+                    apiData={apiData}
+                    setApiData={setApiData}
+                  />
+                )}
 
-              {!isCloseSearchVisible && (
+                {/* {!isCloseSearchVisible && ( */}
                 <div
                   className="act-btn act-border act-border-gray"
                   onClick={handleShow}
@@ -200,7 +208,8 @@ const Dashboard = ({ userData }: any) => {
                   <Image src={settingsIcon} alt="download icon" />
                   <span>Preferences</span>
                 </div>
-              )}
+                {/* )} */}
+              </div>
             </div>
           )}
         </div>

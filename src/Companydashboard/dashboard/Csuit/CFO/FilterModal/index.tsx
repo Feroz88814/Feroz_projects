@@ -99,7 +99,7 @@ const FilterModal = ({
         display: isOpen ? 'block' : 'none',
       }}
     >
-      <div className="m-4">
+      <div className="m-4 text-start">
         <label className="fw-semibold fs-20">Industry Sector</label>
         <CustomDropdown
           placeholder="Select Industry"
