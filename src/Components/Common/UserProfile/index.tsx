@@ -29,7 +29,7 @@ const UserProfile = ({ role }: any) => {
   const [user, setUser] = useState<any>(null)
 
   const myRole = user?.user_type === 'CLevelSuccessor' ? user.user_role : ''
-  // console.log('raj', user?.user_type)
+  console.log('raj', role)
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const token = localStorage.getItem('actu_token')
@@ -47,7 +47,14 @@ const UserProfile = ({ role }: any) => {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [router, userRole, myRole])
-console.log(user?.UserRole,role)
+
+  const role1 = user?.user_role
+    ? typeof user?.user_role === 'object'
+      ? user?.user_role[0].match(/\((.*?)\)/)
+      : user?.user_role?.match(/\((.*?)\)/)
+    : ''
+  const authorDesignation =
+    user?.user_type === 'CEO' ? 'CEO' : role1 ? role1?.[1] : user?.user_role
   return (
     <div className={styles.mContainer}>
       {userLoggedIn && (
@@ -66,7 +73,7 @@ console.log(user?.UserRole,role)
                     : '')
                 }
                 image={user?.user_profile}
-                role={user?.UserRole}
+                role={user?.UserRole || authorDesignation}
               />
             </div>
             {isOpen && (

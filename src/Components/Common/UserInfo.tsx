@@ -14,7 +14,7 @@ const UserInfo = ({ name, role, image }: any) => (
       priority
     />
 
-    <div>
+    <div className="text-start">
       <h6 className="fs-16 mb-0">{name}</h6>
       <span className={`fs-12 txt-blue-50 ${styles.authorDesignation}`}>
         {role}

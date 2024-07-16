@@ -10,7 +10,7 @@ const GlobalContext = ({ children }: { children: React.ReactNode }) => {
     if (typeof window !== 'undefined') {
       const token = localStorage.getItem('actu_token')
       const user: any = localStorage.getItem('userDetails')
-      setUserDetails(JSON.parse(user))
+      user && setUserDetails(JSON.parse(user))
       setUserLoggedIn(!!token && !!user)
     }
   }, [router.pathname])
