@@ -7,6 +7,7 @@ import MyAccountCompanies from '../../../Components/MyAccount/Companies'
 import Companydashboard from '../../../Companydashboard'
 import { Gatekeeper } from '../../../Components/Common/GateKeeper'
 import { getLoggedInUser, getNews } from '../../api/companiesLite'
+import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
 
 const DashboardPage = () => {
   const router = useRouter()
@@ -36,7 +37,10 @@ const DashboardPage = () => {
       case 'portfolio':
         return <Portfolio />
       case 'news':
-        return cardData && <News cardData={cardData} setLoader={setLoader} />
+        return (
+          cardData &&
+          !loader && <News cardData={cardData} setLoader={setLoader} />
+        )
       case 'account':
         return <MyAccountCompanies />
 
@@ -50,6 +54,7 @@ const DashboardPage = () => {
       <Companydashboard otherProps={newMsg}>
         {getPageContent()}
       </Companydashboard>
+      {loader && <ModalOverlay />}
     </Gatekeeper>
   )
 }
