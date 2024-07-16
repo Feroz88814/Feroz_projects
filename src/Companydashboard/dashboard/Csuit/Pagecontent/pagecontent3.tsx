@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react'
 import styles from '../../../../Companydashboard/dashboard/dashboard.module.scss'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
 import RangeSlider from '../../../../Components/Common/rangeInput'
-import MultiSelect from '../../../../Components/customDropdown/MultiSelect'
 import { Col } from 'react-bootstrap'
+import CompanyMultiSelect from '../../../../Components/customDropdown/CompanyMultiselect'
 
 const intialValues = {
   select: [],
@@ -102,8 +102,10 @@ const PageContent2 = (props: any) => {
               focus most on
               <br /> the following areas
             </h5>
-
-            <MultiSelect
+            <span style={{ color: ' #717176' }}>
+              Prioritize up to 3 choices
+            </span>
+            <CompanyMultiSelect
               options={options}
               setSelectedvalues={(v: never[]) =>
                 handleInput('select', v?.length > 0 ? v : '')
