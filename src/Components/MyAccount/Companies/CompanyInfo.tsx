@@ -9,7 +9,12 @@ import {
   searchCompanyLocationData,
   updateMycompany,
 } from '../../../pages/api/companiesLite'
-import { findRange, numberTodollars, showToast } from '../../Common/Methods'
+import {
+  ensureHttpUrl,
+  findRange,
+  numberTodollars,
+  showToast,
+} from '../../Common/Methods'
 import { getUserdetails } from '../../../pages/api/companiesOnboarding'
 import RangeSlider from '../../Common/rangeInput'
 import DynamicCompanies from '../../DynamicCompanies'
@@ -44,12 +49,15 @@ const CompanyInfo = ({
       label: companydata?.industry_group,
     },
   ])
+
   const initialValues = {
     company_name: companydata?.company_name,
     location: companydata?.location,
     company_type: companydata?.company_type,
     industry_group: companydata?.industry_group,
-    website_url: companydata?.website_url,
+    website_url: companydata?.website_url
+      ? ensureHttpUrl(companydata?.website_url)
+      : '',
     about_redback_networks: companydata?.about_redback_networks,
     ceo_name: companydata?.ceo_name,
   }
@@ -229,6 +237,7 @@ const CompanyInfo = ({
       label: companydata?.company_name,
     },
   ])
+
   return (
     <div>
       <Formik

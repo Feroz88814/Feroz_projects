@@ -96,7 +96,7 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
       postdata={postdata}
       // setLoading={setLoading}
       // setReload={setReload}
-      // setActiveTab={setActiveTab}
+      setActiveTab={setActiveTab}
     />
   )
   const Tab2Content = () =>

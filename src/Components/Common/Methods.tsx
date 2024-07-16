@@ -213,3 +213,14 @@ export const numberOfDaysCalc = (date1: any, date2: any) => {
   let diff_In_Days = Math.round(diff_In_Time / (1000 * 3600 * 24))
   return diff_In_Days
 }
+
+export const ensureHttpUrl = (url: any) => {
+  if (url.startsWith('http://')) {
+    url = url.replace('http://', 'https://')
+  }
+  // Add https:// if the URL doesn't start with http:// or https://
+  else if (!url.startsWith('https://')) {
+    url = 'https://' + url
+  }
+  return url
+}
