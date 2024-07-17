@@ -43,10 +43,7 @@ export default function Home({ data, error }: any) {
           content="Actualized.ai - Actualized - An exclusive platform for C-Suite leaders"
         />
         <meta property="og:type" content="website" />
-        <meta
-          property="og:title"
-          content="An exclusive platform for C-Suite leaders"
-        />
+
         <meta
           property="og:description"
           content="An exclusive platform for CEOs, C-Suite Executives and C-Suite Successors."
