@@ -240,25 +240,28 @@ const ProfileHead = ({
                   Offer Job
                 </button>
               )}
-            {showButtons && tabkey === 'Selected' && !isWidthdrwan && (
-              // <Link
-              //   href={{
-              //     pathname: '/companieslite/completesearch',
-              //     query: { profileData: JSON.stringify(profileData1) },
-              //   }}
-              // >
-              <button
-                type="submit"
-                className="act-btn act-btn-primary py-2 my-2"
-                onClick={handleCompleteSearch}
-                disabled={
-                  profileData1[0].offer_status === 'Offer Sent' ? true : false
-                }
-              >
-                Complete Search
-              </button>
-              // </Link>
-            )}
+            {showButtons &&
+              tabkey === 'Selected' &&
+              !isWidthdrwan &&
+              !dropStatus && (
+                // <Link
+                //   href={{
+                //     pathname: '/companieslite/completesearch',
+                //     query: { profileData: JSON.stringify(profileData1) },
+                //   }}
+                // >
+                <button
+                  type="submit"
+                  className="act-btn act-btn-primary py-2 my-2"
+                  onClick={handleCompleteSearch}
+                  disabled={
+                    profileData1[0].offer_status === 'Offer Sent' ? true : false
+                  }
+                >
+                  Complete Search
+                </button>
+                // </Link>
+              )}
             {tabkey !== 'Shortlisted' &&
               tabkey !== 'Offer Declined' &&
               tabkey !== 'Interview' &&

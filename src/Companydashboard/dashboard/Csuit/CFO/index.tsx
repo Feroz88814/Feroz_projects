@@ -37,7 +37,13 @@ const Dashboard = ({ userData }: any) => {
   const [loading, setLoading] = React.useState(false)
 
   const checkShortlistedStatus = (userData: any) => {
-    return userData?.some((user: any) => user.offer_status === 'Offer Accepted')
+    return userData?.length > 0
+      ? userData?.some(
+          (user: any) =>
+            user.offer_status === 'Offer Accepted' &&
+            user.record_status !== 'inactive',
+        )
+      : true
   }
 
   // const isCloseSearchVisible =
@@ -112,6 +118,7 @@ const Dashboard = ({ userData }: any) => {
   const desktopWidthThreshold = 768
   const isDesktop = width >= desktopWidthThreshold
   const isCloseSearchVisible = apiData && !checkShortlistedStatus(apiData)
+
   return (
     <div>
       <DashboardLayout>
