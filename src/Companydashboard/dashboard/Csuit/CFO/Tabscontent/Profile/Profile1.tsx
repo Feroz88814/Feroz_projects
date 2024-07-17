@@ -44,13 +44,16 @@ const Profile1 = ({
           filteredUserData[0]?.user_role || searchParams?.candidate_role
         const checkRole =
           role === 'CEO' ? 'Chief Executive Officer (CEO)' : role
-
-        setUserRole(checkRole)
+        const findRoles =
+          filteredUserData[0]?.user_type === 'CLevelSuccessor'
+            ? filteredUserData[0]?.user_experience[0]?.totalExperienceByRole[0]
+                ?.userData[0]?.role
+            : checkRole
+        setUserRole(findRoles)
         setOptions(findOptions)
       })
       .catch((err: any) => alert(err.message))
   }, [filteredUserData, searchParams])
-
   return (
     <div>
       {filteredUserData && filteredUserData.length > 0 && (
