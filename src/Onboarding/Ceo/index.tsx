@@ -133,7 +133,10 @@ const CEOPage = (props: VideoTypeProps) => {
           }
           scrollTop()
         })
-        .catch((error) => showToast(error.message))
+        .catch(() => {
+          showToast('Unauthorized, Please try again')
+          router.push('/')
+        })
         .finally(() => setLoading(false))
     } else {
       setshowError('This field is required')

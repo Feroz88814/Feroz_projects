@@ -12,10 +12,6 @@ export const Gatekeeper = ({ children }: any) => {
       const checkLoginToken = localStorage.getItem('actu_token')
       const checkUserDetails = localStorage.getItem('userDetails')
       const isAuthenticated = checkLoginToken && checkUserDetails ? true : false
-      console.log(
-        isAuthenticated,
-        'isAuthenticatedisAuthenticatedisAuthenticated',
-      )
       setIsLoggedIn(isAuthenticated)
       setLoading(false)
     }

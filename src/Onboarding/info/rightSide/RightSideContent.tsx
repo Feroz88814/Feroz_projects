@@ -236,29 +236,35 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
       }
       setLoading(true)
       saveData(reqBody)
-        .then(() => {
-          setLoading(false)
-          if (currentStep < totalSteps) {
-            // Added new condition to skip the steps - on 25/04/2024
-            if (currentStep === 7) {
-              setCurrentStep(currentStep + 1)
-              router.push(`/onboarding/${userType}/${pageSlugs[16]}`)
-            } else if (
-              currentStep === 3 &&
-              user?.company_type?.toLowerCase() === 'private'
-            ) {
-              setCurrentStep(currentStep + 1)
-              router.push(`/onboarding/${userType}/${pageSlugs[4]}`)
-            } else if (currentStep === 22) {
-              setCurrentStep(currentStep + 1)
-              router.push(`/onboarding/${userType}/${pageSlugs[24]}`)
+        .then((res: any) => {
+          if (res?.data?.success) {
+            setLoading(false)
+            if (currentStep < totalSteps) {
+              // Added new condition to skip the steps - on 25/04/2024
+              if (currentStep === 7) {
+                setCurrentStep(currentStep + 1)
+                router.push(`/onboarding/${userType}/${pageSlugs[16]}`)
+              } else if (
+                currentStep === 3 &&
+                user?.company_type?.toLowerCase() === 'private'
+              ) {
+                setCurrentStep(currentStep + 1)
+                router.push(`/onboarding/${userType}/${pageSlugs[4]}`)
+              } else if (currentStep === 22) {
+                setCurrentStep(currentStep + 1)
+                router.push(`/onboarding/${userType}/${pageSlugs[24]}`)
+              } else {
+                setCurrentStep(currentStep + 1)
+                router.push(`/onboarding/${userType}/${pageSlugs[currentStep]}`)
+              }
+              localStorage.setItem('80%data', JSON.stringify(alldata))
             } else {
-              setCurrentStep(currentStep + 1)
-              router.push(`/onboarding/${userType}/${pageSlugs[currentStep]}`)
+              router.push('/registration')
             }
-            localStorage.setItem('80%data', JSON.stringify(alldata))
           } else {
-            router.push('/registration')
+            setLoading(false)
+            showToast('Unauthorized, Please try again')
+            //router.push('/')
           }
         })
         .catch((error) => {

@@ -15,7 +15,11 @@ import { getDashboarddata } from '../../pages/api/dashboard'
 import Datafetch from '../DataFetching'
 import { saveData, updateUserdetails } from '../../pages/api/onboarding'
 import BackIcon from '../../Components/Common/BackIcon'
-import { isuserLoggedIn, scrollTop, showToast } from '../../Components/Common/Methods'
+import {
+  isuserLoggedIn,
+  scrollTop,
+  showToast,
+} from '../../Components/Common/Methods'
 import UserProfile from '../../Components/Common/UserProfile'
 const CsuiteExecutive = (props: VideoTypeProps) => {
   const { setIsVideoSmall } = props
@@ -138,7 +142,10 @@ const CsuiteExecutive = (props: VideoTypeProps) => {
           }
           scrollTop()
         })
-        .catch((error) => showToast(error.message))
+        .catch(() => {
+          showToast('Unauthorized, Please try again')
+          router.push('/')
+        })
         .finally(() => setLoading(false))
     } else {
       setshowError('This field is required')
@@ -167,7 +174,8 @@ const CsuiteExecutive = (props: VideoTypeProps) => {
   return (
     <>
       {data.length > 0 ? (
-        <div id='div'
+        <div
+          id="div"
           className={`${styles.act_onboardContent} ${styles.act_onboardContent__steps} position-relative`}
         >
           <ProgressBar totalSteps={totalSteps} currentStep={currentStep} />

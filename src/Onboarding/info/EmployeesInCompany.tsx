@@ -34,7 +34,7 @@ const EmployeesInCompany = ({
   const handleAfterChange = (value: any) => {
     setSliderData(value)
   }
-  console.log('raj', options[0].min)
+
   React.useEffect(() => {
     const selectedOptions =
       defaultValue <= 100
