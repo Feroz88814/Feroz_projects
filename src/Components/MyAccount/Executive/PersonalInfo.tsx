@@ -249,7 +249,7 @@ const PersonalInfo = ({
                       placeholder=" "
                     />
                     <label htmlFor="floatingInput" className="form-label fs-20">
-                      First Name*
+                      First Name <span className="text-danger">* </span>
                     </label>
                     <ErrorMessage
                       className="error"
@@ -267,7 +267,7 @@ const PersonalInfo = ({
                       placeholder=" "
                     />
                     <label htmlFor="floatingInput" className="form-label fs-20">
-                      Last Name*
+                      Last Name <span className="text-danger">* </span>
                     </label>
                     <ErrorMessage
                       className="error"
@@ -290,7 +290,7 @@ const PersonalInfo = ({
                       onChange={(e: any) => handlePhoneChange(e, setFieldValue)}
                     />
                     <label htmlFor="floatingInput" className="form-label fs-20">
-                      Phone Number*
+                      Phone Number <span className="text-danger">* </span>
                     </label>
                     <ErrorMessage
                       className="error"
@@ -321,7 +321,7 @@ const PersonalInfo = ({
                   />
                   <div className="form-floating form-group col-md-6">
                     <CustomDropdown
-                      placeholder="Location"
+                      placeholder={`Location *`}
                       className={`${styles.dropdownstyle}`}
                       labelShow
                       onChange={(selected: any) => {
@@ -338,6 +338,7 @@ const PersonalInfo = ({
                         }))
                       }
                     />
+
                     {/* <ErrorMessage
                       className="error"
                       name="location"
@@ -361,7 +362,7 @@ const PersonalInfo = ({
                       placeholder=" "
                     />
                     <label htmlFor="floatingInput" className="form-label fs-20">
-                      Team size
+                      Team size <span className="text-danger">* </span>
                     </label>
                     <ErrorMessage
                       className="error"
@@ -379,7 +380,7 @@ const PersonalInfo = ({
                       placeholder=" "
                     />
                     <label htmlFor="floatingInput" className="form-label fs-20">
-                      Direct Team Size
+                      Direct Team Size <span className="text-danger">* </span>
                     </label>
                     <ErrorMessage
                       className="error"

@@ -110,7 +110,7 @@ const PersonalInfo = ({
         validationSchema={validationSchema}
         onSubmit={onSubmit}
       >
-        {({ dirty, setFieldValue }) => (
+        {({ setFieldValue }) => (
           <Form>
             <Card className="mt-4 p-4">
               <h3 className={styles.head}>Personal Information</h3>
@@ -126,7 +126,7 @@ const PersonalInfo = ({
                       placeholder=" "
                     />
                     <label htmlFor="floatingInput" className="form-label fs-20">
-                      First Name*
+                      First Name <span className="text-danger">* </span>
                     </label>
                     <ErrorMessage
                       className="error"
@@ -144,7 +144,7 @@ const PersonalInfo = ({
                       placeholder=" "
                     />
                     <label htmlFor="floatingInput" className="form-label fs-20">
-                      Last Name*
+                      Last Name <span className="text-danger">* </span>
                     </label>
                     <ErrorMessage
                       className="error"
@@ -182,7 +182,7 @@ const PersonalInfo = ({
                       onChange={(e: any) => handlePhoneChange(e, setFieldValue)}
                     />
                     <label htmlFor="floatingInput" className="form-label fs-20">
-                      Phone Number*
+                      Phone Number <span className="text-danger">* </span>
                     </label>
                     <ErrorMessage
                       className="error"
@@ -218,7 +218,7 @@ const PersonalInfo = ({
             />
             <div className="my-3 d-lg-flex justify-content-center">
               <button
-                disabled={!dirty}
+                //disabled={!dirty}
                 style={{ fontSize: '18px', width: 'fit-content' }}
                 type="submit"
                 className={styles.save_btn}
