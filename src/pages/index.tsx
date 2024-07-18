@@ -51,14 +51,14 @@ export default function Home({ data, error }: any) {
         <meta property="og:url" content="https://actualized.ai/" />
         <meta
           property="og:image"
-          content="https://actualized-uat-cms.irepo.in/wp-content/uploads/2024/07/image.png"
+          content="https://actualized-uat-cms.irepo.in/wp-content/uploads/2024/07/actualized-logo.png"
         />
         <meta
           property="og:image:secure_url"
-          content="https://actualized-uat-cms.irepo.in/wp-content/uploads/2024/07/image.png"
+          content="https://actualized-uat-cms.irepo.in/wp-content/uploads/2024/07/actualized-logo.png"
         />
-        <meta property="og:image:width" content="220" />
-        <meta property="og:image:height" content="65" />
+        <meta property="og:image:width" content="136" />
+        <meta property="og:image:height" content="136" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta

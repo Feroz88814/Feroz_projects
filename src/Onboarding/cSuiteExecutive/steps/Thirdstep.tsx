@@ -76,7 +76,10 @@ const ThirdStep = (props: any) => {
     (k: any) =>
       k[1].answer_type === 'cIndustry' || k[1].answer_type === 'industry',
   )?.[0][1]
-
+  const fromIndustry: any = localStorage.getItem('industry')
+  const industry =
+    fromIndustry && fromIndustry !== 'undefined' ? JSON.parse(fromIndustry) : ''
+  const currentindustry = industry?.data?.answer || industry?.data[0]?.answer
   const [silderData, setSliderData] = useState<any>(0)
   React.useEffect(() => {
     const convertValue = sliderValue
@@ -99,7 +102,7 @@ const ThirdStep = (props: any) => {
     setErrorLabel(true)
     const convertValue = value
     const reqBody = {
-      industry: getSelectCompany?.answer,
+      industry: currentindustry || getSelectCompany?.answer,
       revenue: Number(convertValue),
     }
     setSliderData(undefined)

@@ -56,13 +56,17 @@ const CStep4 = ({ data, handleChangeQut, alldata }: any) => {
     handleChangeQut(qutParam)
   }, [sliderValue])
 
+  const fromIndustry: any = localStorage.getItem('industry')
+  const industry =
+    fromIndustry && fromIndustry !== 'undefined' ? JSON.parse(fromIndustry) : ''
+  const currentindustry = industry?.data?.answer || industry?.data[0]?.answer
   const [errorLabel, setErrorLabel] = useState(false)
   const [silderData, setSliderData] = useState<any>()
   const handleAfterChange = (value: any) => {
     //setSliderData(sliderValue)
     const convertValue = value
     const reqBody = {
-      industry_grp: getSelectCompany?.answer,
+      industry_grp: currentindustry || getSelectCompany?.answer,
       no_of_emp: Number(convertValue),
     }
     setSliderData('')

@@ -130,19 +130,19 @@ const AnnualSalary = ({
     const reqBodyForExecSalaryComp = {
       industry: industryName,
       revenue: revenue,
-      designation: user != 'CEO' ? getTitle?.[1] || userType : user,
+      designation: user != 'CEO' ? userType || getTitle?.[1] : user,
       salary: value,
     }
     const reqBodyForExecBonusComp = {
       industry: industryName,
       revenue: revenue,
-      designation: user != 'CEO' ? getTitle?.[1] || userType : user,
+      designation: user != 'CEO' ? userType || getTitle?.[1] : user,
       CashBonusVal: parseInt(annualCash) || 0, // need to relook
     }
     const reqBodyForAnnualStockComp = {
       industry: industryName,
       revenue: revenue,
-      designation: user != 'CEO' ? getTitle?.[1] || userType : user,
+      designation: user != 'CEO' ? userType || getTitle?.[1] : user,
       AnnualStockGrandVal: value,
     }
 

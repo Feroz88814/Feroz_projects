@@ -21,6 +21,11 @@ const Step3 = ({ data, handleChangeQut, alldata }: any) => {
       k[1].answer_type === 'userType' || k[1].answer_type === 'industry',
   )?.[0][1]
 
+  const fromIndustry: any = localStorage.getItem('industry')
+  const industry =
+    fromIndustry && fromIndustry !== 'undefined' ? JSON.parse(fromIndustry) : ''
+  const currentindustry = industry?.data?.answer || industry?.data[0]?.answer
+
   const defaultValue = alldata[data.postID]?.answer as number
   const defaultOptions = findRange(defaultValue, rcsliderOptions)
 
@@ -64,7 +69,7 @@ const Step3 = ({ data, handleChangeQut, alldata }: any) => {
     setErrorLabel(true)
     const convertValue = value
     const reqBody = {
-      industry_grp: getSelectCompany?.answer,
+      industry_grp: currentindustry || getSelectCompany?.answer,
       no_of_emp: Number(convertValue),
     }
     setSliderData(undefined)
