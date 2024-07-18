@@ -42,7 +42,7 @@ const Portfolio = () => {
         )
         setOptions(findOptions)
       })
-      .catch((err: any) => alert(err.message))
+      .catch((err: any) => showToast(err.message))
 
     setLoading(true)
     getPortfolioexperience()

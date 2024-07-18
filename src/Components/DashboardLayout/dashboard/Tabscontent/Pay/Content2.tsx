@@ -7,9 +7,9 @@ const AnimatedGaugeChart = dynamic(
   () => import('../../../../Common/SpeedMeter/AnimatedGaugeChart'),
   { ssr: false },
 )
-const BarChart = dynamic(() => import('../../../../Common/BarGraph/BarChart'), {
-  ssr: false,
-})
+// const BarChart = dynamic(() => import('../../../../Common/BarGraph/BarChart'), {
+//   ssr: false,
+// })
 
 const tabsData = [{ title: 'Current' }, { title: 'History' }]
 
@@ -60,7 +60,22 @@ const Content2 = ({ chartData }: any) => {
           >
             <HeadingComponent title="PV Index" chartTitle={true} />
             <div className={styles['act-barchart-wrap']}>
-              <BarChart value={30} min={0} max={100} containerId="playbar2" />
+              {/* <BarChart value={30} min={0} max={100} containerId="playbar2" /> */}
+              {chartData !== undefined && !isNaN(chartData) ? (
+                <AnimatedGaugeChart
+                  dataSet={chartData === 0 ? 0.5 : chartData}
+                  min={0.5}
+                  max={1.5}
+                  containerId="playbar2"
+                />
+              ) : (
+                <h3
+                  style={{ padding: '3rem 0' }}
+                  className="act-textgradient--slide"
+                >
+                  Loading...
+                </h3>
+              )}
             </div>
           </div>
         )}

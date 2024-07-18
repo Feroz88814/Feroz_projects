@@ -81,7 +81,7 @@ const PrivatePage = () => {
               }
             }
           })
-          .catch(() => alert('Error while saving data'))
+          .catch(() => showToast('Error while saving data'))
       }
     } else {
       if (currentStep === 9) {

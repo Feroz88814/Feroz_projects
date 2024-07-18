@@ -40,7 +40,7 @@ const PrifileIndexPage: React.FC = () => {
   const [companyName, setCompanyName] = useState<any>([])
   useRemoveBodyBorder()
   useEffect(() => {
-    getCompaniesTempToken().catch((error) => alert('Error:' + error))
+    getCompaniesTempToken().catch((error) => showToast('Error:' + error))
     setCompanyName(
       selected?.company_name
         ? [

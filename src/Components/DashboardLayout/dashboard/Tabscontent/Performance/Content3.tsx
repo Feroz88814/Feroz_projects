@@ -61,7 +61,7 @@ const Content1 = ({ chartData }: any) => {
           <div
             className={`${styles['act-tchart-maincontent']} mx-auto py-md-4`}
           >
-            <HeadingComponent title="EPS Growth Rate" chartTitle={true} />
+            {/* <HeadingComponent title="EPS Growth Rate" chartTitle={true} />
             <div className={styles['act-barchart-wrap']}>
               {barChart?.Yours !== undefined && !isNaN(barChart?.Yours) ? (
                 <BarChart
@@ -79,7 +79,28 @@ const Content1 = ({ chartData }: any) => {
                   Loading...
                 </h3>
               )}
-            </div>
+            </div> */}
+            <>
+              <HeadingComponent title="Value Growth" chartTitle={true} />
+              <div className={styles['act-barchart-wrap']}>
+                {barChart?.Yours !== undefined && !isNaN(barChart?.Yours) ? (
+                  <BarChart
+                    value={barChart}
+                    containerId="perfoguageGh"
+                    units="%"
+                    min={-20}
+                    max={100}
+                  />
+                ) : (
+                  <h3
+                    style={{ textAlign: 'center', padding: '3rem 0' }}
+                    className="act-textgradient--slide"
+                  >
+                    Loading...
+                  </h3>
+                )}
+              </div>
+            </>
           </div>
         )}
         <span className="act-chart-tagline">

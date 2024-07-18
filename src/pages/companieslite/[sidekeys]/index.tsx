@@ -21,7 +21,7 @@ const DashboardPage = () => {
       router.push('/login')
     } else {
       getNews().then((res) => {
-        setCardData(res.data.data)
+        setCardData(res?.data?.data)
         const notify = cardData?.filter((va: any) => va.read_status === false)
         setLoader(false)
         setnewMsg(notify?.length)

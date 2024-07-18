@@ -11,7 +11,10 @@ import eyeClose from '../../../../public/images/svg/password/closeEye.svg'
 import checkIocn from '../../../../public/images/svg/password/check.svg'
 import uncheckIocn from '../../../../public/images/svg/password/invaild.svg'
 import { createPassword } from '../../api/onboarding'
-import { useRemoveBodyBorder } from '../../../Components/Common/Methods'
+import {
+  showToast,
+  useRemoveBodyBorder,
+} from '../../../Components/Common/Methods'
 import Brandlogo from '../../../../public/images/svg/mobile-logo.svg'
 // import BackIcon from '../../../Components/Common/BackIcon'
 // import UserProfile from '../../../Components/Common/UserProfile'
@@ -86,7 +89,7 @@ const CreatePassword = () => {
             `/registration/createAccount`,
           )
         } else {
-          alert(`Error: ${res?.data?.message}`)
+          showToast(`Error: ${res?.data?.message}`)
         }
       })
       .catch((error) => console.log('error', error))

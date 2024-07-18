@@ -1,6 +1,7 @@
 import axios from 'axios'
 import React from 'react'
 import { base_url } from '../pages/api/base'
+import { showToast } from '../Components/Common/Methods'
 
 const Datafetch = (parameter: string) => {
   const [data, setData] = React.useState<any>([])
@@ -20,7 +21,7 @@ const Datafetch = (parameter: string) => {
       } catch (err: any) {
         setError(err.message)
 
-        alert('something went wrong')
+        showToast('something went wrong')
       }
     }
     const fetchPostLoginData = async () => {
@@ -33,7 +34,7 @@ const Datafetch = (parameter: string) => {
         )
         setPostdata(response.data.data)
       } catch (err: any) {
-        alert('something went wrong')
+        showToast('something went wrong')
       }
     }
 

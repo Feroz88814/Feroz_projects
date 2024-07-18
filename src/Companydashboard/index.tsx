@@ -51,7 +51,7 @@ const Companydashboard: React.FC<DashboardLayoutProps> = ({
   useEffect(() => {
     getNews()
       .then((res) => {
-        const notify = res.data.data?.filter(
+        const notify = res?.data?.data?.filter(
           (va: any) => va.read_status === false,
         )
         setnewMsg(notify?.length)
@@ -107,8 +107,6 @@ const Companydashboard: React.FC<DashboardLayoutProps> = ({
     }
     return page
   })
-
-  console.log(newMsg, 'currentPath')
 
   return (
     <div className={styles.act_dashboardwraper}>

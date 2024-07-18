@@ -7,6 +7,7 @@ import WorkExperience from '../../../../../../Components/DashboardLayout/Portfol
 import axios from 'axios'
 import { base_url } from '../../../../../../pages/api/base'
 import Achievements from '../../../../../../Components/DashboardLayout/Portfolio/Achievements'
+import { showToast } from '../../../../../../Components/Common/Methods'
 
 // import TotalExprience from '../../Tabsdasboard/Totalexp'
 
@@ -52,7 +53,7 @@ const Profile1 = ({
         setUserRole(findRoles)
         setOptions(findOptions)
       })
-      .catch((err: any) => alert(err.message))
+      .catch((err: any) => showToast(err.message))
   }, [filteredUserData, searchParams])
   return (
     <div>

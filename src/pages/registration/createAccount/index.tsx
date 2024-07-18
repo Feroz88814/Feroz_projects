@@ -7,7 +7,10 @@ import Leftvideo from '../../../Onboarding/Common/leftVideo'
 import StepComponent from '../../../Onboarding/Common/StepComponent'
 import Link from 'next/link'
 import { createAccount } from '../../api/onboarding'
-import { useRemoveBodyBorder } from '../../../Components/Common/Methods'
+import {
+  showToast,
+  useRemoveBodyBorder,
+} from '../../../Components/Common/Methods'
 import { getUserType } from '../../api/onboarding'
 import { CommonContext } from '../../../Components/Common/GlobalContext'
 // import UserProfile from '../../../Components/Common/UserProfile'
@@ -84,7 +87,7 @@ const CreateAccount = () => {
           )
         }
       } else {
-        alert(`Error: ${res?.data?.message}`)
+        showToast(`Error: ${res?.data?.message}`)
       }
     })
   }

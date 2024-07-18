@@ -7,9 +7,9 @@ const AnimatedGaugeChart = dynamic(
   () => import('../../../../Common/SpeedMeter/AnimatedGaugeChart'),
   { ssr: false },
 )
-const BarChart = dynamic(() => import('../../../../Common/BarGraph/BarChart'), {
-  ssr: false,
-})
+// const BarChart = dynamic(() => import('../../../../Common/BarGraph/BarChart'), {
+//   ssr: false,
+// })
 
 const tabsData = [{ title: 'Current' }, { title: 'History' }]
 
@@ -61,7 +61,22 @@ const Content1 = ({ chartData }: any) => {
           >
             <HeadingComponent title="Market Percentile-Pay" chartTitle={true} />
             <div className={styles['act-barchart-wrap']}>
-              <BarChart value={20} min={0} max={50} containerId="playbar3" />
+              {/* <BarChart value={20} min={0} max={50} containerId="playbar3" /> */}
+              {chartData !== undefined && !isNaN(chartData) ? (
+                <AnimatedGaugeChart
+                  dataSet={chartData}
+                  min={0}
+                  max={100}
+                  containerId="playbar3"
+                />
+              ) : (
+                <h3
+                  style={{ padding: '3rem 0' }}
+                  className="act-textgradient--slide"
+                >
+                  Loading...
+                </h3>
+              )}
             </div>
           </div>
         )}

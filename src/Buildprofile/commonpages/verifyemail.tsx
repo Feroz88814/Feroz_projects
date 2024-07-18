@@ -9,7 +9,7 @@ import eyeOpen from '../../../public/images/svg/password/eye.svg'
 import eyeClose from '../../../public/images/svg/password/closeEye.svg'
 import checkIocn from '../../../public/images/svg/password/check.svg'
 import uncheckIocn from '../../../public/images/svg/password/invaild.svg'
-import { useRemoveBodyBorder } from '../../Components/Common/Methods'
+import { showToast, useRemoveBodyBorder } from '../../Components/Common/Methods'
 import {
   getUserdetails,
   registerCompany,
@@ -77,11 +77,11 @@ const CreatePassword = ({ customNextStep, ownerEmail, companyType }: any) => {
                 customNextStep(7, '')
               }
             } else {
-              alert(`Error: ${res?.data?.message}`)
+              showToast(`Error: ${res?.data?.message}`)
             }
           })
         } else {
-          alert(`Error: ${res?.data?.message}`)
+          showToast(`Error: ${res?.data?.message}`)
         }
       })
       .catch((error) => console.log('error', error))

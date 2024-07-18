@@ -122,9 +122,9 @@ const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
                   </>
                 ) : (
                   <>
-                    <ToolTip title={page.name}>
-                      <Image src={page.icon} alt="icon dfdf" />
-                    </ToolTip>
+                    {/* <ToolTip title={page.name}> */}
+                    <Image src={page.icon} alt="icon dfdf" />
+                    {/* </ToolTip> */}
                     {page.name === 'News' && page.details > 0 && (
                       <div className={`${styles['act-notification']}`}>
                         <span

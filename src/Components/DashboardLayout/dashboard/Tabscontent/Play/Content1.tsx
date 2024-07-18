@@ -7,9 +7,9 @@ const AnimatedGaugeChart = dynamic(
   () => import('../../../../Common/SpeedMeter/AnimatedGaugeChart'),
   { ssr: false },
 )
-const BarChart = dynamic(() => import('../../../../Common/BarGraph/BarChart'), {
-  ssr: false,
-})
+// const BarChart = dynamic(() => import('../../../../Common/BarGraph/BarChart'), {
+//   ssr: false,
+// })
 
 const tabsData = [{ title: 'Current' }, { title: 'History' }]
 
@@ -60,10 +60,27 @@ const Content1 = ({ chartData }: any) => {
           <div
             className={`${styles['act-tchart-maincontent']} mx-auto py-md-4`}
           >
-            <HeadingComponent title="Company by Revenue" chartTitle={true} />
+            {/* <HeadingComponent title="Company by Revenue" chartTitle={true} />
             <div className={styles['act-barchart-wrap']}>
               <BarChart value={30} min={0} max={100} containerId="playbar" />
             </div>
+          </div> */}
+            <>
+              <HeadingComponent title="Company by Revenue" chartTitle={true} />
+              {chartValue !== undefined && !isNaN(chartValue) ? (
+                <AnimatedGaugeChart
+                  dataSet={chartValue}
+                  containerId="playguageSec"
+                />
+              ) : (
+                <h3
+                  style={{ padding: '3rem 0' }}
+                  className="act-textgradient--slide"
+                >
+                  Loading...
+                </h3>
+              )}
+            </>
           </div>
         )}
         <span className="act-chart-tagline">
