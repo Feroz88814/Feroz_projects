@@ -104,6 +104,7 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
       max_compensation: +max * 1000000,
     }
     setLoading(true)
+    handleClose()
     companyUpdateSearch(reqPayload)
       .then((res) => {
         if (res.data.success) {
