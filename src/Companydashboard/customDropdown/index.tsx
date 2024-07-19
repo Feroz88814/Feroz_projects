@@ -27,7 +27,7 @@ export const CustomDropdown = (props: any) => {
       }`}
     >
       {custIcon && (
-        <div style={{top:'-10px'}} className="position-absolute">
+        <div style={{ top: '-10px' }} className="position-absolute">
           <Image
             src={searchImg}
             alt="Search Icon"
@@ -44,6 +44,8 @@ export const CustomDropdown = (props: any) => {
         className="mx-0 width-mb-css"
         onDropdownOpen={() => handleFocus()}
         onDropdownClose={() => handleBlur()}
+        isSearchable={true}
+        isLoading={true}
       />
       <label
         htmlFor="floatingInput"

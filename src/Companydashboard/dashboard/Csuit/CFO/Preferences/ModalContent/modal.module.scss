@@ -4,7 +4,7 @@
   max-width: 627px;
   width: 100% !important;
   border-radius: 16px 0px 0px 16px;
-  z-index: 11111;
+  z-index: 1050;
 
   @include respond(mobile) {
     border-radius: 0px;
@@ -148,8 +148,8 @@
       box-shadow: none;
     }
   }
-  .bdrBtn{
-    &:last-child{
+  .bdrBtn {
+    &:last-child {
       border-bottom: 0 !important;
     }
   }

@@ -27,9 +27,11 @@ function CurrentPreferences({ userData, setActiveKey }: any) {
           }M`,
         },
         {
-          name: `Your ${userData?.candidate_role.match(
-            /\((.*?)\)/,
-          )?.[1]} is expected to focus on these areas`,
+          name: `Your ${
+            userData?.candidate_type !== 'c-suite-successor'
+              ? userData?.candidate_role.match(/\((.*?)\)/)?.[1]
+              : userData?.candidate_role
+          } is expected to focus on these areas`,
           value: userData.expected_focus_area
             ? userData.expected_focus_area.join(',')
             : [

@@ -6,9 +6,42 @@ import { companyUpdateSearch } from '../../../../../../pages/api/companiesLite'
 import { FloatingLabel, Form } from 'react-bootstrap'
 import { showToast } from '../../../../../../Components/Common/Methods'
 import RangeSlider from '../../../../../../Components/Common/rangeInput'
+import axios from 'axios'
+import { base_url } from '../../../../../../pages/api/base'
 
 function RoleInformation({ userData, data, handleClose, setLoading }: any) {
-  const selectedRole = userData?.candidate_role
+  const [dataSuccessor, setDataSuccessor] = useState<any>()
+  React.useEffect(() => {
+    if (userData?.candidate_type === 'c-suite-successor') {
+      axios
+        .post(base_url + '/csute-onboarding', {
+          csutes: ['c-level-successor'],
+        })
+        .then((response: any) => {
+          const findOptions: any = response?.data?.data?.filter(
+            (itm: any) => itm.keyAttr === 'my-direct-manager-is',
+          )?.[0]?.onboardingOption?.[1]?.multilevel_dropdown
+          setDataSuccessor(findOptions)
+        })
+    }
+  }, [])
+
+  const getMainOptionsForSubOption = (subOptionName: any) => {
+    return (dataSuccessor &&
+      dataSuccessor
+        .filter((mainOption: any) =>
+          mainOption.sub_options.some(
+            (sub: { sub_options: any }) =>
+              sub.sub_options === subOptionName?.trim(),
+          ),
+        )
+        .map((mainOption: { main_option: any }) => mainOption.main_option))?.[0]
+  }
+
+  const selectedRole =
+    userData?.candidate_type !== 'c-suite-successor'
+      ? userData?.candidate_role
+      : getMainOptionsForSubOption(userData?.candidate_role)
   const selectedAchievements = data[5]?.onboardingOption
     .find((option: any) => option.acf_fc_layout === 'multilevel_dropdown')
     ?.multilevel_dropdown?.find((obj: any) => obj.main_option === selectedRole)
@@ -129,8 +162,11 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
             onClick={() => setIsSliderOpen(isSliderOpen && !isSliderOpen)}
           >
             <p className="fs-18 fw-semibold">
-              Your {userData?.candidate_role.match(/\((.*?)\)/)?.[1]} is
-              expected to focus most on the following areas
+              Your{' '}
+              {userData?.candidate_type !== 'c-suite-successor'
+                ? userData?.candidate_role.match(/\((.*?)\)/)?.[1]
+                : userData?.candidate_role}{' '}
+              is expected to focus most on the following areas
             </p>
           </Accordion.Header>
           <Accordion.Body className="px-2">

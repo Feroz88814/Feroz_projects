@@ -87,19 +87,20 @@ const Achievements = (props: any) => {
             width={350}
             height={350}
           />
-          {textPositions?.map((position, index) => (
-            <React.Fragment key={index}>
-              {initialSelectedOption.includes(options[index]?.label) && (
-                <Image
-                  style={{ rotate: `${position.textAngle}deg` }}
-                  width={110}
-                  src={Horizon}
-                  alt=""
-                  className={styles.web_chart_pointer}
-                />
-              )}
-            </React.Fragment>
-          ))}
+          {options &&
+            textPositions?.map((position, index) => (
+              <React.Fragment key={index}>
+                {initialSelectedOption?.includes(options?.[index]?.label) && (
+                  <Image
+                    style={{ rotate: `${position.textAngle}deg` }}
+                    width={110}
+                    src={Horizon}
+                    alt=""
+                    className={styles.web_chart_pointer}
+                  />
+                )}
+              </React.Fragment>
+            ))}
           <Image
             src={center}
             alt=""
@@ -108,29 +109,30 @@ const Achievements = (props: any) => {
             height={20}
           />
 
-          {textPositions?.map((position, index) => {
-            let translate
-            if (position.textAngle < 90 || position.textAngle > 270)
-              translate = '-100% -50%'
-            if (position.textAngle === 90) translate = '-50% -100%'
-            if (position.textAngle === 270) translate = '-50% '
-            if (position.textAngle > 90 && position.textAngle < 270)
-              translate = '0 -50%'
+          {options &&
+            textPositions?.map((position, index) => {
+              let translate
+              if (position.textAngle < 90 || position.textAngle > 270)
+                translate = '-100% -50%'
+              if (position.textAngle === 90) translate = '-50% -100%'
+              if (position.textAngle === 270) translate = '-50% '
+              if (position.textAngle > 90 && position.textAngle < 270)
+                translate = '0 -50%'
 
-            return (
-              <p
-                key={index}
-                style={{
-                  left: `${position.left}px`,
-                  top: `${position.top}px`,
-                  translate,
-                }}
-                className={styles.web_chart_option}
-              >
-                {options[index]?.label}
-              </p>
-            )
-          })}
+              return (
+                <p
+                  key={index}
+                  style={{
+                    left: `${position.left}px`,
+                    top: `${position.top}px`,
+                    translate,
+                  }}
+                  className={styles.web_chart_option}
+                >
+                  {options[index]?.label}
+                </p>
+              )
+            })}
         </div>
       </div>
     </div>

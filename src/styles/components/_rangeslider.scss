@@ -1,89 +1,94 @@
 @import '../../styles/0-base/functions';
 .act-rcslider-box {
-    background        : linear-gradient(180deg, #FFF 29.41%, #9FABC0 152%);
-    box-shadow        : 0px -4px 6px 0px rgba(255, 255, 255, 0.55) inset, 0px 4px 7px 0px rgba(159, 171, 192, 0.25) inset;
-    border-radius     : 56px;
-    padding-block     : 8px;
-    padding-inline    : 20px;
-    padding-inline-end: 20px;
+  background: linear-gradient(180deg, #fff 29.41%, #9fabc0 152%);
+  box-shadow:
+    0px -4px 6px 0px rgba(255, 255, 255, 0.55) inset,
+    0px 4px 7px 0px rgba(159, 171, 192, 0.25) inset;
+  border-radius: 56px;
+  padding-block: 8px;
+  padding-inline: 20px;
+  padding-inline-end: 20px;
 }
 
 .rc-slider {
-    height: 22px !important;
+  height: 22px !important;
 }
 
 .rc-slider-dot {
-    display: none;
+  display: none;
 }
 
 .rc-slider-mark {
-    font-size : 16px !important;
-    margin-top: 10px;
-    top       : 24px !important;
+  font-size: 16px !important;
+  margin-top: 10px;
+  top: 24px !important;
 
-    &-text {
-        color: #323232 !important;
-    }
+  &-text {
+    color: #323232 !important;
+  }
 }
 
 .rc-slider-track {
-    box-shadow: 0px 2px 5px 0px rgba(0, 0, 0, 0.36) inset, 0px -2px 5px 0px rgba(0, 0, 0, 0.46) inset;
+  box-shadow:
+    0px 2px 5px 0px rgba(0, 0, 0, 0.36) inset,
+    0px -2px 5px 0px rgba(0, 0, 0, 0.46) inset;
 }
 
 .rc-slider-handle {
-    background: url('../../../public/images/svg/slider-knob.svg') center center no-repeat;
-    box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.10) inset, 0px -1px 2px 0px rgba(0, 0, 0, 0.10) inset;
-background-color: transparent !important;
-border: none !important;
-    &-dragging {
-        box-shadow: none !important;
-    }
+  background: url('../../../public/images/svg/slider-knob.svg') center center
+    no-repeat;
+  box-shadow:
+    0px 1px 2px 0px rgba(0, 0, 0, 0.1) inset,
+    0px -1px 2px 0px rgba(0, 0, 0, 0.1) inset;
+  background-color: transparent !important;
+  border: none !important;
+  &-dragging {
+    box-shadow: none !important;
+  }
 }
 
 // ToolTip changing for rangeslider
 
 .act-tooltip {
-    // display: block !important;
-    opacity: 1 !important;
-    font-size: 14px !important;
-    line-height: 120% !important;
-    font-weight: var(--fw-500) !important;
-    font-family: '__Epilogue_fbc2aa', '__Epilogue_Fallback_fbc2aa';
-    padding-top: 3px !important;
-    z-index: 1046 !important;
-   
+  // display: block !important;
+  opacity: 1 !important;
+  font-size: 14px !important;
+  line-height: 120% !important;
+  font-weight: var(--fw-500) !important;
+  font-family: '__Epilogue_fbc2aa', '__Epilogue_Fallback_fbc2aa';
+  padding-top: 3px !important;
+  z-index: 1055 !important;
 
-    .rc-tooltip-inner {
-        background  : #336CDC !important;
-        stroke-width: 1px;
-        stroke      : #6C9EFF;
-        filter: drop-shadow(0px 4px 10px rgba(0, 0, 0, 0.10));
-        padding-bottom: 5px !important;
-        font-family: '__Epilogue_ab0c8f', '__Epilogue_Fallback_ab0c8f';
-        @include respond(mobile){
-           word-break: break-word;
-        }
+  .rc-tooltip-inner {
+    background: #336cdc !important;
+    stroke-width: 1px;
+    stroke: #6c9eff;
+    filter: drop-shadow(0px 4px 10px rgba(0, 0, 0, 0.1));
+    padding-bottom: 5px !important;
+    font-family: '__Epilogue_ab0c8f', '__Epilogue_Fallback_ab0c8f';
+    @include respond(mobile) {
+      word-break: break-word;
     }
-    .rc-tooltip-arrow {
-        margin-left: -9px !important;
-        border-width: 5px 9px 0 !important;
-        border-top-color: #336CDC !important;
-        bottom: 4.5px !important;
-    
-    }
+  }
+  .rc-tooltip-arrow {
+    margin-left: -9px !important;
+    border-width: 5px 9px 0 !important;
+    border-top-color: #336cdc !important;
+    bottom: 4.5px !important;
+  }
 
-    @include respond(mobile){
-        width: 5rem;
-        max-width: fit-content;
-    }
+  @include respond(mobile) {
+    width: 5rem;
+    max-width: fit-content;
+  }
 }
 .act-rcslider-box {
-.rc-slider-mark-text.rc-slider-mark-text-active{
+  .rc-slider-mark-text.rc-slider-mark-text-active {
     left: 10px !important;
-}
+  }
 }
 .act-rcslider-box {
-     .rc-slider-mark-text {
+  .rc-slider-mark-text {
     left: 94% !important;
-}
+  }
 }
