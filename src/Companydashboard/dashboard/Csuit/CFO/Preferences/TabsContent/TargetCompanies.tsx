@@ -48,9 +48,9 @@ function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
         if (res.data.success) {
           const link = `/companieslite/matched/${res?.data?.data?.[0]?.candidate_type}/${res?.data?.data?.[0]?._id}`
           showToast('Preferences are updated', 'success')
-          setInterval(() => {
-            window.location.href = link
-          }, 500)
+          // setTimeout(() => {
+          window.location.href = link
+          // }, 500)
         } else showToast('Something went wrong')
       })
       .catch((err) => showToast(err.message))
@@ -100,7 +100,9 @@ function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
               Target Companies: Annual Revenue Range
             </h4>
             <div className="row mx-2">
-              <div className={`${styles.fixed_label} form-floating col-6 col-sm-6 col-md-6`}>
+              <div
+                className={`${styles.fixed_label} form-floating col-6 col-sm-6 col-md-6`}
+              >
                 <label htmlFor="ticket_symbol" className="form-label">
                   Min (in millions of $)
                 </label>
