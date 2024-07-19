@@ -60,9 +60,10 @@ const PaymentDetails = ({ handleNextStep, loading, pricingAmt }: any) => {
             }),
           expire_date: Yup.string()
             .label('Expiry Date')
-            .test('expiry-date', 'Invalid Expiry Date', function () {
-              const date1 = date.replace(/\D/g, '')
-              return date1.length === 4
+            .test('expiry-date', 'Invalid Expiry Date', function (value: any) {
+              // console.log(value, 'value')
+              // const date1 = date.replace(/\D/g, '')
+              return value?.toString().length === 3
             }),
         })
       }}
@@ -81,7 +82,7 @@ const PaymentDetails = ({ handleNextStep, loading, pricingAmt }: any) => {
         }
       }}
     >
-      {({ isValid, dirty, setFieldTouched }) => (
+      {({ isValid, dirty, setFieldValue }) => (
         <Form>
           <div className="container">
             <div className={`${styles['custom-dropdown']}`}>
@@ -152,7 +153,8 @@ const PaymentDetails = ({ handleNextStep, loading, pricingAmt }: any) => {
                   value={date}
                   //onChange={handleDateChange}
                   onChange={(e: any) => {
-                    setFieldTouched('expire_date')
+                    const date1 = date.replace(/\D/g, '')
+                    setFieldValue('expire_date', date1)
                     handleDateChange(e)
                   }}
                 />
