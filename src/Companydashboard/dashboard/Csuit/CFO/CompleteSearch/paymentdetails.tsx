@@ -81,7 +81,7 @@ const PaymentDetails = ({ handleNextStep, loading, pricingAmt }: any) => {
         }
       }}
     >
-      {({ isValid, dirty }) => (
+      {({ isValid, dirty, setFieldTouched }) => (
         <Form>
           <div className="container">
             <div className={`${styles['custom-dropdown']}`}>
@@ -150,7 +150,11 @@ const PaymentDetails = ({ handleNextStep, loading, pricingAmt }: any) => {
                   placeholder="MM/YY"
                   maxLength="5"
                   value={date}
-                  onChange={handleDateChange}
+                  //onChange={handleDateChange}
+                  onChange={(e: any) => {
+                    setFieldTouched('expire_date')
+                    handleDateChange(e)
+                  }}
                 />
                 <ErrorMessage
                   className="error"

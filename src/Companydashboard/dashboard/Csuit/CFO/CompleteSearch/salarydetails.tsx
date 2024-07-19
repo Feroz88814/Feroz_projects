@@ -3,6 +3,7 @@ import { ErrorMessage, Field, Form, Formik } from 'formik'
 import { usersalaryDetails } from '../../../../../pages/api/companiesLite'
 import styles from '../../../dashboard.module.scss'
 import { showToast } from '../../../../../Components/Common/Methods'
+import * as Yup from 'yup'
 interface SalaryPageProps {
   handleNextStep: () => void
   shortlistedId: string | null // Ensure shortlistedId is defined in the prop types
@@ -48,6 +49,22 @@ const SalaryPage: React.FC<SalaryPageProps> = ({
         annual_stock_grant_value: salaryDetails?.annual_stock_grant_value || '',
         stock_option_units: salaryDetails?.stock_option_units || '',
       }}
+      validationSchema={() => {
+        return Yup.object().shape({
+          annual_base_salary: Yup.string().required(
+            'Annual Base Salary is required',
+          ),
+          annual_cash_bonus: Yup.string().required(
+            'Annual Cash Bonus is required',
+          ),
+          annual_stock_grant_value: Yup.string().required(
+            'Annual Stock Grant Value is required',
+          ),
+          stock_option_units: Yup.string().required(
+            'Stock Option Units is required',
+          ),
+        })
+      }}
       onSubmit={handleSubmit}
     >
       {({ isValid, dirty }) => (
@@ -68,7 +85,7 @@ const SalaryPage: React.FC<SalaryPageProps> = ({
                   placeholder=" "
                 />
                 <ErrorMessage
-                  className="error"
+                  className="error mx-3"
                   name="annual_base_salary"
                   component="div"
                 />
@@ -89,7 +106,7 @@ const SalaryPage: React.FC<SalaryPageProps> = ({
                   placeholder=" "
                 />
                 <ErrorMessage
-                  className="error"
+                  className="error mx-3"
                   name="annual_cash_bonus"
                   component="div"
                 />
@@ -110,7 +127,7 @@ const SalaryPage: React.FC<SalaryPageProps> = ({
                   placeholder=" "
                 />
                 <ErrorMessage
-                  className="error"
+                  className="error mx-3"
                   name="annual_stock_grant_value"
                   component="div"
                 />
@@ -130,7 +147,7 @@ const SalaryPage: React.FC<SalaryPageProps> = ({
                   placeholder=" "
                 />
                 <ErrorMessage
-                  className="error"
+                  className="error mx-3"
                   name="stock_option_units"
                   component="div"
                 />

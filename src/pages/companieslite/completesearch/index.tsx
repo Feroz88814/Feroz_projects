@@ -76,13 +76,13 @@ const CompleteSearch = () => {
   const handlePrevStep = () => {
     if (currentStep > 2) {
       router.push(
-        `/companieslite/officers/${currentType}/${profileData1[0]?.search_id}`,
+        `/companieslite/officers/${currentType}/${profileData1?.[0]?.search_id}`,
       )
     } else if (currentStep > 1) {
       setCurrentStep(currentStep - 1)
     } else {
       router.push(
-        `/companieslite/officers/${currentType}/${profileData1[0]?.search_id}`,
+        `/companieslite/officers/${currentType}/${profileData1?.[0]?.search_id}`,
       )
     }
   }
@@ -95,7 +95,7 @@ const CompleteSearch = () => {
         : JSON.parse(profileData)
       setProfileData1(parsedProfileData)
     } else {
-      router.push('/companieslite/officers/CFO')
+      router.push('/companieslite/currentsearch')
     }
   }, [router.query])
 

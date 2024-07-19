@@ -45,7 +45,7 @@ const ProfileHead = ({
 
   const handleMoveToInterview = async () => {
     const data = {
-      shortlisted_id: profileData1[0].shortlisted_id,
+      shortlisted_id: profileData1?.[0].shortlisted_id,
       key: 'interview_status',
       value: true,
     }
@@ -64,7 +64,7 @@ const ProfileHead = ({
 
   const handleDropToInterview = async () => {
     const data = {
-      shortlisted_id: profileData1[0].shortlisted_id,
+      shortlisted_id: profileData1?.[0].shortlisted_id,
       key: null,
       value: 'drop',
     }
@@ -79,7 +79,7 @@ const ProfileHead = ({
 
   const handleKeepToShortlist = async () => {
     const data = {
-      shortlisted_id: profileData1[0].shortlisted_id,
+      shortlisted_id: profileData1?.[0].shortlisted_id,
       key: 'move_to_shortlist',
       value: 'shortlisted',
     }
@@ -98,7 +98,7 @@ const ProfileHead = ({
 
   const handleOffer = async () => {
     const data = {
-      shortlisted_id: profileData1[0].shortlisted_id,
+      shortlisted_id: profileData1?.[0].shortlisted_id,
       key: 'offer_status',
       value: 'Offer Sent',
     }
@@ -117,15 +117,15 @@ const ProfileHead = ({
 
   const profileData = [
     {
-      title: `${profileData1 && profileData1[0]?.name_of_the_company}`,
+      title: `${profileData1 && profileData1?.[0]?.name_of_the_company}`,
       imageUrl: Icon,
     },
     {
-      title: `${profileData1 && profileData1[0]?.target_industry[0]}`,
+      title: `${profileData1 && profileData1?.[0]?.target_industry[0]}`,
       imageUrl: Icon2,
     },
     {
-      title: `${(profileData1 && profileData1[0]?.location) || '--'}`,
+      title: `${(profileData1 && profileData1?.[0]?.location) || '--'}`,
       imageUrl: Icon3,
     },
   ]
@@ -179,7 +179,7 @@ const ProfileHead = ({
 
                     <span className={`${styles.__offer_text} fs-12 mx-1`}>
                       {profileData1 &&
-                      profileData1[0].offer_status === 'Offer Sent'
+                      profileData1?.[0].offer_status === 'Offer Sent'
                         ? 'Offer Sent'
                         : 'Offer Accepted'}
                     </span>
@@ -216,7 +216,7 @@ const ProfileHead = ({
                   className="act-btn act-btn-primary py-2 my-2 fs-16 d-flex gap-2 align-items-center"
                   onClick={handleMoveToInterview}
                   disabled={
-                    profileData1[0].interview_status === true ? true : false
+                    profileData1?.[0].interview_status === true ? true : false
                   }
                 >
                   Move to Interview
@@ -231,8 +231,8 @@ const ProfileHead = ({
                   className="act-btn act-btn-primary py-2 my-2 d-flex gap-2 align-items-center"
                   onClick={handleOffer}
                   disabled={
-                    profileData1[0].offer_status === 'Offer Sent' ||
-                    profileData1[0].offer_status === 'Offer Accepted'
+                    profileData1?.[0].offer_status === 'Offer Sent' ||
+                    profileData1?.[0].offer_status === 'Offer Accepted'
                       ? true
                       : false
                   }
@@ -255,7 +255,9 @@ const ProfileHead = ({
                   className="act-btn act-btn-primary py-2 my-2"
                   onClick={handleCompleteSearch}
                   disabled={
-                    profileData1[0].offer_status === 'Offer Sent' ? true : false
+                    profileData1?.[0].offer_status === 'Offer Sent'
+                      ? true
+                      : false
                   }
                 >
                   Complete Search
@@ -273,7 +275,7 @@ const ProfileHead = ({
                   onClick={handleKeepToShortlist}
                   className={`act-btn act-border-pri-info py-2 d-flex gap-2 ${styles['act-btntab-item']}`}
                   disabled={
-                    profileData1[0].move_to_shortlist === 'shortlisted'
+                    profileData1?.[0].move_to_shortlist === 'shortlisted'
                       ? true
                       : false
                   }

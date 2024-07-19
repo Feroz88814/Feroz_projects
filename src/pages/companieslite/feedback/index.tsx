@@ -27,7 +27,7 @@ const CompleteSearch = () => {
     if (currentStep > 1) {
       setCurrentStep(currentStep - 1)
     } else {
-      router.push('/companieslite/officers/CFO')
+      router.push('/companieslite/currentsearch')
     }
   }
   return (
