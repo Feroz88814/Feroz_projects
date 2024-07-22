@@ -18,6 +18,7 @@ import {
 import { getUserdetails } from '../../../pages/api/companiesOnboarding'
 import RangeSlider from '../../Common/rangeInput'
 import DynamicCompanies from '../../DynamicCompanies'
+import ScrollToFieldError from '../../Common/ScrollToFieldError'
 
 //import axios from 'axios'
 
@@ -247,6 +248,7 @@ const CompanyInfo = ({
       >
         {({ setFieldValue }) => (
           <Form>
+            <ScrollToFieldError />
             <Card className="mt-4 p-4">
               <h3 className={styles.head}>Company Information</h3>
               <Card.Body className="px-0">

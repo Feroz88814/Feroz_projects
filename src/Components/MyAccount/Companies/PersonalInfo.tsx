@@ -10,6 +10,7 @@ import { updateMyprofile } from '../../../pages/api/companiesLite'
 import { getUserdetails } from '../../../pages/api/companiesOnboarding'
 import EditIcon from '../../../../public/images/svg/EditIcon.svg'
 import Image from 'next/image'
+import ScrollToFieldError from '../../Common/ScrollToFieldError'
 
 const PersonalInfo = ({
   data,
@@ -112,6 +113,7 @@ const PersonalInfo = ({
       >
         {({ setFieldValue }) => (
           <Form>
+            <ScrollToFieldError />
             <Card className="mt-4 p-4">
               <h3 className={styles.head}>Personal Information</h3>
               <Card.Body className="px-0">

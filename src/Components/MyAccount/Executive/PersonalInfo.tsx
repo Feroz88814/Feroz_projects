@@ -21,6 +21,7 @@ import { useRouter } from 'next/router'
 import { CommonContext } from '../../Common/GlobalContext'
 import EditIcon from '../../../../public/images/svg/EditIcon.svg'
 import Image from 'next/image'
+import ScrollToFieldError from '../../Common/ScrollToFieldError'
 
 interface StaticValueProps {
   desc: string
@@ -139,7 +140,7 @@ const PersonalInfo = ({
 
   const [image, setImage] = useState<any>(null)
 
-  console.log('imageeee', image)
+  //console.log('imageeee', image)
 
   const [loading, setLoading] = useState(false)
 
@@ -230,6 +231,7 @@ const PersonalInfo = ({
       >
         {({ setFieldValue, values, errors }) => (
           <Form>
+            <ScrollToFieldError />
             <Card className="mt-4 p-4">
               <h3
                 className={styles.head}
