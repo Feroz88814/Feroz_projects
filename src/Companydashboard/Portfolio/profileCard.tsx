@@ -5,10 +5,10 @@ import Network from '../../../public/images/svg/network.svg'
 import mapPicker from '../../../public/images/svg/dashboard/jobs/marker.svg'
 import Image from 'next/image'
 import Company from '../../../public/images/company_logo.jpg'
+import { ensureHttpUrl } from '../../Components/Common/Methods'
 
 const AuthorPanel = (props: any) => {
   const { data } = props
-  console.log(data, 'data')
   return (
     <Card className="act-profile-container border-0">
       <div className="act-profile-gradient"></div>
@@ -22,13 +22,7 @@ const AuthorPanel = (props: any) => {
               height={100}
             />
           ) : (
-
-            <Image
-              src={Company}
-              alt="Company Logo"
-              width={100}
-              height={100}
-            />
+            <Image src={Company} alt="Company Logo" width={100} height={100} />
           )}
         </div>
         <div
@@ -67,7 +61,7 @@ const AuthorPanel = (props: any) => {
                   className="mb-1"
                 />
                 <span className="fs-20 txt-gray-40 act-lettrspace1 m-2">
-                  {data?.website_url}
+                  {data?.website_url ? ensureHttpUrl(data?.website_url) : ''}
                 </span>
               </div>
             )}

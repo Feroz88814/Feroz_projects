@@ -40,6 +40,8 @@ const PaymentDetails = ({ handleNextStep, loading, pricingAmt }: any) => {
 
     setDate(inputDate)
   }
+  const currentYear = new Date().getFullYear()
+  const currentMonth = new Date().getMonth() + 1
   return (
     <Formik
       initialValues={{
@@ -60,10 +62,27 @@ const PaymentDetails = ({ handleNextStep, loading, pricingAmt }: any) => {
             }),
           expire_date: Yup.string()
             .label('Expiry Date')
-            .test('expiry-date', 'Invalid Expiry Date', function (value: any) {
-              // console.log(value, 'value')
-              // const date1 = date.replace(/\D/g, '')
-              return value?.toString().length === 3
+            .matches(
+              /^(0[1-9]|1[0-2])\/\d{2}$/,
+              'Invalid Expiry Date format. Use MM/YY',
+            )
+            .test('expiry-date', 'Invalid Expiry Date', function (value) {
+              if (!value) return false
+
+              const [month, year] = value.split('/').map(Number)
+
+              if (month < 1 || month > 12) return false
+
+              const expiryYear = 2000 + year // Convert YY to YYYY
+              if (
+                expiryYear < currentYear ||
+                (expiryYear === currentYear && month < currentMonth)
+              ) {
+                console.log(value, 'valuevalue')
+                return false
+              }
+
+              return true
             }),
         })
       }}
@@ -153,8 +172,7 @@ const PaymentDetails = ({ handleNextStep, loading, pricingAmt }: any) => {
                   value={date}
                   //onChange={handleDateChange}
                   onChange={(e: any) => {
-                    const date1 = date.replace(/\D/g, '')
-                    setFieldValue('expire_date', date1)
+                    setFieldValue('expire_date', e.target.value)
                     handleDateChange(e)
                   }}
                 />
