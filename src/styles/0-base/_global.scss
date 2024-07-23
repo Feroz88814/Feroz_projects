@@ -180,6 +180,9 @@ section {
   &.success,
   &.error {
     color: white !important;
+    @include respond(mobile) {
+      width: 85% !important;
+    }
   }
 
   &.success {
@@ -286,8 +289,8 @@ section {
   color: black !important;
   opacity: 1;
 }
-.width-mb-css{
-  .react-dropdown-select-content span{
+.width-mb-css {
+  .react-dropdown-select-content span {
     width: 100% !important;
     overflow: initial;
     white-space: noWrap;

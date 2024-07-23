@@ -5,9 +5,14 @@ import HeadingComponent from '../Common/Title'
 import insights from './insigts.module.scss'
 import downloadIcon from '../../../../public/images/svg/dashboard/download.svg'
 import { getDashboarddata, getLoggedInUser } from '../../../pages/api/dashboard'
-import { CapitalizeFirstLetter, showToast } from '../../Common/Methods'
+import {
+  CapitalizeFirstLetter,
+  showToast,
+  useRemoveBodyBorder,
+} from '../../Common/Methods'
 
 const Insights = () => {
+  useRemoveBodyBorder()
   const [dashData, setDashdata] = useState()
   const [loading, setLoading] = useState(false)
   const [download, setDownload] = useState(false)

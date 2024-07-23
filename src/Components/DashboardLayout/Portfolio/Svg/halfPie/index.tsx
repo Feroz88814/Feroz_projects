@@ -36,8 +36,9 @@ const ProgressBarComponent: React.FC<ProgressBarProps> = ({
 
         const width = canvas.clientWidth * scaleFactor
         const height = canvas.clientHeight * scaleFactor
+
         canvas.width = width
-        canvas.height = height
+        canvas.height = !isDesktop ? height + 50 : height
 
         const centerX = width / 2
         const centerY = height / 1.1
@@ -81,7 +82,7 @@ const ProgressBarComponent: React.FC<ProgressBarProps> = ({
         ref={canvasRef}
         style={{
           width: '480px',
-          height: '220px',
+          height: '320px !',
           display: 'block',
           margin: 'auto',
           transform: 'scaleX(-1)',

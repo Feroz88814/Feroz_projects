@@ -75,7 +75,7 @@ const Step3: React.FC<Step3Props> = ({
           </div>
         </div>
       </Col>
-      <Col md={5}>
+      <Col md={5} className="my-3">
         <JobRolesCard
           options={[]} // Pass an empty array as options since it's not being used
           selectedOptions={[]} // Pass an empty array as selectedOptions since it's not being used

@@ -41,7 +41,7 @@ const PersonalInfo = ({
     lastname: savedData?.last_name,
     phone: savedData?.mobile?.startsWith('+')
       ? savedData?.mobile
-      : `+1${savedData?.mobile}`,
+      : `+1${savedData?.mobile ? savedData?.mobile : ''}`,
     location: curCompany?.location,
     teamsize: curCompany?.team_size,
     dirteamsize: curCompany?.direct_team_size,

@@ -136,6 +136,10 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  @include respond(mobile) {
+    height: 530px;
+    overflow: scroll;
+  }
 }
 
 .custom_accoirdion {

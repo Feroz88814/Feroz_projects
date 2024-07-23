@@ -16,6 +16,9 @@
     padding: 1.5rem 0 !important;
     top: 18px;
   }
+  @include respond(mobile) {
+    padding: 1rem !important;
+  }
 
   &.scrolled {
     padding: 0.4rem 0 !important;
@@ -206,9 +209,11 @@
 
 .mContainer {
   @include respond(mobile) {
-    background: linear-gradient(0deg,
+    background: linear-gradient(
+        0deg,
         rgba(222, 227, 251, 0.3) 0%,
-        rgba(222, 227, 251, 0.3) 100%),
+        rgba(222, 227, 251, 0.3) 100%
+      ),
       #fff;
     padding: rem(20px);
     width: 100%;

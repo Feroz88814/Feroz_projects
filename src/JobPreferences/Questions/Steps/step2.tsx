@@ -67,7 +67,7 @@ const Step2: React.FC<Step2Props> = ({
           </div>
         </>
       </Col>
-      <Col md={5}>
+      <Col md={5} className="my-3">
         <JobRolesCard
           options={options}
           selectedOptions={jobRoles}
