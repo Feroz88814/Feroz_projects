@@ -67,7 +67,7 @@ const Content1 = ({ chartData }: any) => {
                   dataSet={chartData}
                   min={0}
                   max={100}
-                  containerId="playbar3"
+                  containerId="playbar33"
                 />
               ) : (
                 <h3

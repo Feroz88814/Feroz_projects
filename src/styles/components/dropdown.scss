@@ -47,7 +47,7 @@
     // margin-left: 15px;
     @include respond(mobile) {
       font-size: 18px;
-      width: 276px;
+      //width: 276px;
     }
 
     &::placeholder {
