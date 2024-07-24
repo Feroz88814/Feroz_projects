@@ -188,6 +188,7 @@ const ForgotPassword = (props: any) => {
           if (res.data.success) {
             showToast(res.data.message, 'success')
             setArrayValue(['', '', '', '', '', ''])
+            setshowError(false)
           } else showToast(res.data.message)
         })
         .catch((err) => showToast(err.message))
@@ -200,6 +201,7 @@ const ForgotPassword = (props: any) => {
           if (res.data.success) {
             showToast(res.data.message, 'success')
             setArrayValue(['', '', '', '', '', ''])
+            setshowError(false)
           } else showToast(res.data.message)
         })
         .catch((err) => showToast(err.message))
