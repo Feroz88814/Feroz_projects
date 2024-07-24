@@ -170,7 +170,7 @@ function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
               </div>
             </div>
           </div>
-          <div className="d-flex justify-content-end p-4 gap-4">
+          <div className={`d-flex justify-content-end p-4 gap-4 ${styles.mobile_modal_scss}`}>
             <button
               onClick={handleClose}
               className="act-btn act-border-pri-info px-5"
