@@ -5,6 +5,8 @@
 
   @include respond(mobile) {
     top: 60px;
+    overflow: scroll;
+    max-height: 320px;
 
     .react-dropdown-select-item {
       font-size: 18px !important;
@@ -119,7 +121,8 @@
 
   .react-dropdown-select-content {
     padding-left: 30px;
-    flex-wrap: nowrap;
+    flex-wrap: inherit;
+    overflow: hidden;
   }
 }
 

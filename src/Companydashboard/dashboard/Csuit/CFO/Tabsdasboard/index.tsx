@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useRouter } from 'next/router'
 import MyTabsComponent from '../../../../../Companydashboard/Common/navTabs'
 import { shortlistedCompany } from '../../../../../pages/api/companiesOnboarding'
@@ -36,8 +36,12 @@ const TabsDasboard = ({
   const { croles } = router.query
 
   const searchId = params?.croles?.[1] || croles?.[1] || userData?._id
-
+  const [acceptLoader, setAcceptLoader] = useState(false)
+  const [shortlistLoader, setShortlistLoader] = useState(false)
+  const [interviewLoad, setInterviewLoad] = useState(false)
+  const [offerLoad, setOfferLoad] = useState(false)
   React.useEffect(() => {
+    setAcceptLoader(true)
     const params = {
       key: 'shortlisted_status',
       value: ['Accepted', 'Withdrawn'],
@@ -45,11 +49,13 @@ const TabsDasboard = ({
     }
     shortlistedCompany(params).then((res: any) => {
       setUser(res?.data?.data)
+      setAcceptLoader(false)
       setLoading(false)
     })
   }, [searchId, loading, setLoading])
 
   React.useEffect(() => {
+    setShortlistLoader(true)
     const params = {
       key: 'move_to_shortlist',
       value: 'shortlisted',
@@ -59,11 +65,13 @@ const TabsDasboard = ({
       // const shortlistedData = res?.data?.data?.filter(
       //   (user: any) => user.interview_status === null,
       // )
+      setShortlistLoader(false)
       setShortlistedUsers(res?.data?.data)
     })
   }, [searchId, loading])
 
   React.useEffect(() => {
+    setInterviewLoad(true)
     const params = {
       key: 'interview_status',
       value: true,
@@ -74,11 +82,13 @@ const TabsDasboard = ({
       //   (user: any) =>
       //     user.offer_status === null || user.offer_status === 'Not Selected',
       // )
+      setInterviewLoad(false)
       setInterviewData(res?.data?.data)
     })
   }, [searchId, loading])
 
   React.useEffect(() => {
+    setOfferLoad(true)
     const params = {
       key: 'offer_status',
       values: 'Offer Accepted',
@@ -97,6 +107,7 @@ const TabsDasboard = ({
           user.shortlisted_status !== 'Withdrawn',
       )
       setSelectedData([...interData, ...interAcceptData])
+      setOfferLoad(false)
     })
   }, [searchId, loading])
 
@@ -157,7 +168,7 @@ const TabsDasboard = ({
     {
       eventKey: 'All CFO’s',
       title: `Accepted (${user?.length})`,
-      component: (
+      component: !acceptLoader && (
         <AllCfo
           data="All CFO’s"
           userData={filterData}
@@ -170,7 +181,7 @@ const TabsDasboard = ({
     {
       eventKey: 'Shortlisted',
       title: `Shortlisted (${shortlistedUsers?.length})`,
-      component: (
+      component: !shortlistLoader && (
         <ShortListed
           data="Shortlisted"
           userData={filterData}
@@ -183,7 +194,7 @@ const TabsDasboard = ({
     {
       eventKey: 'Interview',
       title: `Interview (${interviewData?.length})`,
-      component: (
+      component: !interviewLoad && (
         <Interview
           data="Interview"
           userData={filterData}
@@ -196,7 +207,7 @@ const TabsDasboard = ({
     {
       eventKey: 'Selected',
       title: `Selected (${selectedData?.length})`,
-      component: (
+      component: !offerLoad && (
         <Selected
           data="Selected"
           userData={filterData}

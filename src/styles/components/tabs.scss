@@ -92,7 +92,7 @@
 .act-nav-tablines {
   border-color: var(--tab-border-color);
   scrollbar-width: thin;
-  scrollbar-color: #2968e4 rgb(225, 221, 221);
+  scrollbar-color: gray rgb(225, 221, 221);
   // padding-bottom: 12px !important;
   padding-inline: 1rem !important;
   overflow-x: auto;
@@ -199,7 +199,7 @@
 
 .act-tabswrap {
   padding-block-start: 0.5rem !important;
-  padding:0px 14px !important ;
+  padding: 0px 14px !important ;
 
   .tab-content {
     padding-block: 1.5rem;
@@ -209,8 +209,8 @@
     }
   }
 }
-.account_mb_padding{
-  @include respond(mobile){
+.account_mb_padding {
+  @include respond(mobile) {
     width: 21rem !important;
   }
 }

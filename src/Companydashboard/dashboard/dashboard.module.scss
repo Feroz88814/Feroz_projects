@@ -12,6 +12,10 @@
   box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, 0.1);
   margin-top: 12px;
 
+  @include respond(mobile) {
+    display: inherit !important;
+  }
+
   h4 {
     font-weight: 400;
     font-size: 16px;
@@ -46,12 +50,19 @@
       text-align: center;
     }
   }
+  .viewmore {
+    padding: 5px 0;
+  }
 }
 
 .viewDetails {
   float: right;
+  @include respond(mobile) {
+    margin-top: 7px;
+  }
 
-  h6 {
+  h6,
+  h6 a {
     float: right;
     color: #112c61 !important;
     text-wrap: balance;
@@ -62,6 +73,9 @@
   display: flex;
   justify-content: space-between;
   flex-direction: column;
+  @include respond(mobile) {
+    display: inline-block;
+  }
 }
 
 .act-dashboard-head {
@@ -86,21 +100,19 @@
 .act-list-head {
   display: flex;
   align-items: center;
-  gap: 20px;
   flex-wrap: wrap;
   padding: 20px 0px;
   border-bottom: 1px solid #8080803d;
 }
 
 .act_backBtn {
-  margin-right: 10px;
+  //margin-right: 10px;
   // margin-top: 16px;
   cursor: pointer;
 }
 
 .act_backBtn1 {
-  margin-right: 10px;
-  margin-top: 8px;
+  margin: auto;
   cursor: pointer;
 }
 
@@ -664,12 +676,6 @@
     @include respond(mobile) {
       padding-top: 10px !important ;
       overflow: initial;
-      white-space: noWrap;
-    }
-  }
-  input {
-    @include respond(mobile) {
-      width: 0px !important;
     }
   }
 }

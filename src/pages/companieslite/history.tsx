@@ -225,29 +225,35 @@ const RolesList = () => {
                       </h5>
                     </div>
                   </div>
-                  <div className={styles.view}>
-                    <div className={`align-self-center`}>
-                      <p
-                        className={`${
-                          item.status === 'Accepted' ||
-                          item.status === 'Offer Accepted'
-                            ? styles['accepted']
-                            : item.status === 'Declined'
-                              ? styles['declined']
-                              : ''
-                        } fs-16 fw-semibold `}
-                      >
-                        {item.status || '--'}
-                      </p>
+                  <div className={styles.viewmore}>
+                    <div className={styles.view}>
+                      <div>
+                        <p
+                          className={`${
+                            item.status === 'Accepted' ||
+                            item.status === 'Offer Accepted'
+                              ? styles['accepted']
+                              : item.status === 'Declined'
+                                ? styles['declined']
+                                : ''
+                          } fs-16 fw-semibold `}
+                        >
+                          {item.status || '--'}
+                        </p>
+                      </div>
                     </div>
                     <div className={styles.viewDetails}>
                       <h6
                         className={`flex align-item-center fs-16 fw-semibold`}
                       >
-                        View details{' '}
-                        <span>
-                          <Image src={Left} alt="" />
-                        </span>
+                        <Link
+                          href={`/companieslite/currentsearch#${item?.search_id}`}
+                        >
+                          View details{' '}
+                          <span>
+                            <Image src={Left} alt="" />
+                          </span>
+                        </Link>
                       </h6>
                     </div>
                   </div>

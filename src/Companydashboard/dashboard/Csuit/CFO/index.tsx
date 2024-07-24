@@ -126,12 +126,8 @@ const Dashboard = ({ userData }: any) => {
           className={`${styles['act-dashboard-list']} flex-wrap gap-3 pb-md-2 pt-md-4`}
         >
           <div className="d-flex">
-            <div>
-              <BackIcon
-                strokeColor="#000000"
-                className={styles.act_backBtn1}
-                onClick={handlePrevStep}
-              />
+            <div className={styles.act_backBtn1}>
+              <BackIcon strokeColor="#000000" onClick={handlePrevStep} />
             </div>
             <HeadingComponent
               title="Shortlisted"

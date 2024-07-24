@@ -294,5 +294,9 @@ section {
     width: 100% !important;
     overflow: initial;
     white-space: noWrap;
+    @include respond(mobile) {
+      overflow: hidden;
+      display: block;
+    }
   }
 }
