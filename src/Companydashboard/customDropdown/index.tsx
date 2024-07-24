@@ -41,7 +41,7 @@ export const CustomDropdown = (props: any) => {
       <Select
         {...props}
         placeholder=""
-        className="mx-0 width-mb-css"
+        className="mx-0 width-mb-css fs-20"
         onDropdownOpen={() => handleFocus()}
         onDropdownClose={() => handleBlur()}
         isSearchable={true}

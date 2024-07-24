@@ -200,7 +200,7 @@ const RolesList = () => {
               ))}
             {!isDesktop &&
               filterData?.map((item: any, index: number) => (
-                <div className={styles.bodymain} key={index}>
+                <div className={`${styles.bodymain}`} key={index}>
                   <div className="flex flex-column">
                     <div className={`align-self-center`}>
                       <p className="fs-16 fw-semibold">{item.name || '--'}</p>
@@ -216,35 +216,40 @@ const RolesList = () => {
                         })()}
                       </h4>
                     </div>
-                    <div className={` align-self-center`}>
-                      <h5 className="fs-16 fw-semibold">
-                        Search Start Date:{' '}
-                        {item.search_start_date
-                          ? formatDate(item.search_start_date)
-                          : '--'}
+                    <div className={` align-self-center pt-3`}>
+                      <h5
+                        className="fs-16 fw-semibold"
+                        style={{ margin: '0px' }}
+                      >
+                        Search Start Date:
+                        <span style={{ display: 'block' }}>
+                          {item.search_start_date
+                            ? formatDate(item.search_start_date)
+                            : '--'}
+                        </span>
                       </h5>
                     </div>
                   </div>
-                  <div className={styles.viewmore}>
-                    <div className={styles.view}>
-                      <div>
-                        <p
-                          className={`${
-                            item.status === 'Accepted' ||
-                            item.status === 'Offer Accepted'
-                              ? styles['accepted']
-                              : item.status === 'Declined'
-                                ? styles['declined']
-                                : ''
-                          } fs-16 fw-semibold `}
-                        >
-                          {item.status || '--'}
-                        </p>
-                      </div>
+                  <div className={styles.view}>
+                    <div className={`align-self-center`}>
+                      <p
+                        className={`${
+                          item.status === 'Accepted' ||
+                          item.status === 'Offer Accepted'
+                            ? styles['accepted']
+                            : item.status === 'Declined'
+                              ? styles['declined']
+                              : ''
+                        } fs-16 fw-semibold `}
+                        style={{ whiteSpace: 'nowrap' }}
+                      >
+                        {item.status || '--'}
+                      </p>
                     </div>
                     <div className={styles.viewDetails}>
                       <h6
                         className={`flex align-item-center fs-16 fw-semibold`}
+                        style={{ whiteSpace: 'nowrap', margin: '0px' }}
                       >
                         <Link
                           href={`/companieslite/currentsearch#${item?.search_id}`}

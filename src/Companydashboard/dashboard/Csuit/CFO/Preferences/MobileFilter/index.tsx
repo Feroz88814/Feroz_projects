@@ -102,15 +102,17 @@ function ModalContent({ show, handleClose, activeKey, apiData, setFilterData, }:
                                     values={selectedIndustry}
                                     onChange={(selected: any) => setSelectedIndustry(selected)}
                                     options={options}
+                                    className="mt-2"
                                 />
-                                <label className="fw-semibold fs-20">Location</label>
+                                <label className="fw-semibold fs-20 pt-2">Location</label>
                                 <CustomDropdown
                                     placeholder="Select Location"
                                     values={location}
                                     onChange={(selected: any) => setLocation(selected)}
                                     options={locationState}
+                                    className="mt-2"
                                 />
-                                <label className="fw-semibold fs-20">Total experience in the role</label>
+                                <label className="fw-semibold fs-20 pt-2">Total experience in the role</label>
                                 <div className={`form-floating`}>
                                     <input
                                         value={enteredYears as number}

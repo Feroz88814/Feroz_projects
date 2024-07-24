@@ -198,7 +198,7 @@ const PersonalInfo = ({
     return (
       <div className="form-floating form-group col-md-6">
         <div className="static-text">{desc}</div>
-        <p className="fs-20" style={{ borderBottom: '1px solid #bcbcbe' }}>
+        <p className="fs-20" style={{ borderBottom: '1px solid #bcbcbe', whiteSpace:"nowrap" }}>
           {formattedValue}
           {desc === 'Email' && (
             <span className="m-2">
