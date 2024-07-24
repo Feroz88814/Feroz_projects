@@ -6,7 +6,7 @@ const CloseSearch = ({ title, resPayment, pricingAmt }: any) => {
   return (
     <div
       className="container d-flex justify-content-end flex-column"
-      style={{ height: '40vh' }}
+      style={{ height: '55vh' }}
     >
       <div className={`text-center mt-5`}>
         <h2 className="fs-20 mt-2">Transactions ID</h2>
@@ -24,6 +24,7 @@ const CloseSearch = ({ title, resPayment, pricingAmt }: any) => {
         <Link
           className="act-btn act-border-pri-info"
           href="/companieslite/currentsearch"
+          style={{whiteSpace:"nowrap"}}
         >
           <span>View Current Searches</span>
         </Link>
