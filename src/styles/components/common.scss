@@ -77,6 +77,16 @@ circle {
     }
 }
 
+.mobile-center-spedometer{
+    @include respond(mobile) {
+        height: 220px !important;
+        width: 280px !important;
+        position: relative;
+        left: 5%;
+    }
+}
+
+
 // Common Background Pattern
 
 .act-secondary {

@@ -70,7 +70,7 @@ function CurrentPreferences({ userData, setActiveKey }: any) {
                 className={`${styles.btn_edit} fs-16 fw-medium txt-blue-50 border-0 d-flex gap-2`}
               >
                 {section.buttonText}{' '}
-                <Image src={EditIcon} alt="" className="mt-1" />
+                <Image src={EditIcon} alt="" className="" />
               </button>
             </div>
             <div className="d-flex flex-wrap">

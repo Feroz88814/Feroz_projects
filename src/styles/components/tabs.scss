@@ -208,6 +208,9 @@
       padding-inline: var(--space-inline) !important;
     }
   }
+  @include respond(mobile) {
+    padding: 0px !important ;;
+  }
 }
 .account_mb_padding {
   @include respond(mobile) {

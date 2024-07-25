@@ -230,7 +230,7 @@ function AnimatedGaugeChart({
   return (
     <div>
       <div
-        className="act-anim-speedmeter"
+        className="act-anim-speedmeter mobile-center-spedometer"
         id={containerId}
         style={{ width: '360px', height: '300px' }}
       ></div>

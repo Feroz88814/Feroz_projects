@@ -51,7 +51,7 @@ const Executive = () => {
     router.push('/companieslite/dashboard')
   }
 
-  const stepLabels = ['Role', 'Target Companies', 'Role Information']
+  const stepLabels = ['Select Role', 'Target Companies', 'Role Information']
 
   useEffect(() => {
     const isModalQueryParamPresent = router.query.modal === 'true'

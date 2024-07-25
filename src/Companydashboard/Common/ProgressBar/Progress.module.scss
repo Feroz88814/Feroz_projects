@@ -117,4 +117,7 @@ $progressbar-gradient: linear-gradient(
 .centerLabel {
   margin-left: 92px;
   /* Add any additional styling properties you need for centering */
+  @include respond(mobile){
+    margin-left: 30px;
+  }
 }

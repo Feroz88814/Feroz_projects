@@ -9,6 +9,10 @@
   @media only screen and (min-width: 1530px) {
     grid-template-columns: repeat(auto-fill, minmax(395px, 1fr));
   }
+  @media only screen and (min-width: 340px) {
+    grid-template-columns: auto;
+    padding-top: 0px;
+  }
   .cols {
     margin-bottom: 40px;
   }
