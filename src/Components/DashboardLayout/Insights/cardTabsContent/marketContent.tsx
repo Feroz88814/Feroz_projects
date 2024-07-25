@@ -117,7 +117,9 @@ const MarketContent = ({ dashData }: any) => {
     }
   }, [dashData])
   return (
-    <div className={`${Insights['act-thumbnail-group']} row ${Insights.tabs_css_alignment}`}>
+    <div
+      className={`${Insights['act-thumbnail-group']} ${Insights.tabs_css_alignment}`}
+    >
       <div className="act-border-rec">
         <div className={`${Insights['act-market-title']}`}>
           <HeadingComponent title="Your Annual Base Salary" subTitle={true} />
@@ -127,7 +129,7 @@ const MarketContent = ({ dashData }: any) => {
         >
           <p className="fs-18 fw-semibold">Annual Base Salary</p>
 
-          <div className="act-flexVr">
+          <div className="act-flexVr" style={{ padding: '0 ! important' }}>
             {baseSalary !== undefined && !isNaN(baseSalary) ? (
               <AnimatedGaugeChart
                 dataSet={baseSalary}
@@ -160,7 +162,7 @@ const MarketContent = ({ dashData }: any) => {
         >
           <p className="fs-18 fw-semibold">Annual cash bonus </p>
           <div>
-            <div className="act-flexVr px-2">
+            <div className="act-flexVr" style={{ padding: '0 ! important' }}>
               {targetBonus !== undefined && !isNaN(targetBonus) ? (
                 <AnimatedGaugeChart
                   dataSet={targetBonus}
@@ -192,7 +194,7 @@ const MarketContent = ({ dashData }: any) => {
           className={`${Insights['act-graph-container']} text-center act-panelcard-highlight`}
         >
           <p className="fs-18 fw-semibold">Annual Value of Stock Grant</p>
-          <div className="act-flexVr">
+          <div className="act-flexVr" style={{ padding: '0 ! important' }}>
             {annualStock !== undefined && !isNaN(annualStock) ? (
               <AnimatedGaugeChart
                 dataSet={annualStock}

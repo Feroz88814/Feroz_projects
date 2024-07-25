@@ -2,6 +2,7 @@ import React, { Suspense, useEffect } from 'react'
 import { Tabs, Tab } from 'react-bootstrap'
 import html2canvas from 'html2canvas'
 import jsPDF from 'jspdf'
+import { useWindowSize } from '../Methods'
 
 interface TabData {
   eventKey: string
@@ -34,50 +35,42 @@ const MyTabsComponent: React.FC<MyTabsComponentProps> = ({
 
   const [stateChange, setStateChange] = React.useState(false)
 
-  const downloadPdfComp = () => {
-    const input: any = document.getElementById(`See Allid`)
+  const { width } = useWindowSize()
 
-    return new Promise((resolve, reject) => {
-      html2canvas(input, {
-        width: input.offsetWidth,
-        height: input.offsetHeight,
-      })
-        .then((canvas: any) => {
-          const imgWidth = 180
-          const pageHeight = 295
-          const imgHeight = (canvas.height * imgWidth) / canvas.width
-          let heightLeft = imgHeight
-          let position = 12
-          heightLeft -= pageHeight
-          const margin = 12
-          const doc = new jsPDF('p', 'mm')
+  const desktopWidthThreshold = 768
+  const isDesktop = width >= desktopWidthThreshold
 
-          // Adding text to the header
-          doc.text(`${name}'s Dashboard`, 10, 10)
+  const downloadPdfComp = async () => {
+    if (isDesktop) {
+      const input: any = document.getElementById(`See Allid`)
+      return new Promise((resolve, reject) => {
+        html2canvas(input, {
+          width: input.offsetWidth,
+          height: input.offsetHeight,
+        })
+          .then((canvas: any) => {
+            const imgWidth = 150
+            const pageHeight = 295
+            const imgHeight = (canvas.height * imgWidth) / canvas.width
+            let heightLeft = imgHeight
+            let position = 10
+            heightLeft -= pageHeight
+            const margin = 10
+            const doc = new jsPDF('p', 'mm')
 
-          doc.addImage(
-            canvas,
-            'PNG',
-            margin,
-            margin,
-            imgWidth,
-            imgHeight,
-            '',
-            'FAST',
-          )
-          doc.addImage(
-            canvas,
-            'PNG',
-            margin,
-            position,
-            imgWidth,
-            imgHeight,
-            '',
-            'FAST',
-          )
-          while (heightLeft >= 0) {
-            position = heightLeft - imgHeight
-            doc.addPage()
+            // Adding text to the header
+            doc.text(`${name}'s Dashboard`, 10, 10)
+
+            doc.addImage(
+              canvas,
+              'PNG',
+              margin,
+              margin,
+              imgWidth,
+              imgHeight,
+              '',
+              'FAST',
+            )
             doc.addImage(
               canvas,
               'PNG',
@@ -88,15 +81,48 @@ const MyTabsComponent: React.FC<MyTabsComponentProps> = ({
               '',
               'FAST',
             )
-            heightLeft -= pageHeight
-          }
-          doc.save('seeall.pdf')
-          resolve(true)
-        })
-        .catch((error: any) => {
-          reject(error) // Reject the promise if there's an error
-        })
-    })
+            while (heightLeft >= 0) {
+              position = heightLeft - imgHeight
+              doc.addPage()
+              doc.addImage(
+                canvas,
+                'PNG',
+                margin,
+                position,
+                imgWidth,
+                imgHeight,
+                '',
+                'FAST',
+              )
+              heightLeft -= pageHeight
+            }
+            doc.save('seeall.pdf')
+            resolve(true)
+          })
+          .catch((error: any) => {
+            reject(error) // Reject the promise if there's an error
+          })
+      })
+    } else {
+      const sections = ['Playdownload', 'Performancedownload', 'Paydownload'] // IDs of the sections you want to capture
+      const pdf = new jsPDF('p', 'mm', 'a4')
+      pdf.text(`${name}'s Dashboard`, 12, 12)
+
+      for (let i = 0; i < sections.length; i++) {
+        const element: any = document.getElementById(sections[i])
+        try {
+          const canvas = await html2canvas(element)
+          const imgData = canvas.toDataURL('image/png')
+          // Add image to the PDF
+          if (i > 0) pdf.addPage() // Add a new page before adding the next section
+          pdf.addImage(imgData, 'PNG', 12, 12, 150, 280)
+        } catch (error) {
+          console.error('Error capturing screenshot:', error)
+        }
+      }
+
+      pdf.save('seeall.pdf')
+    }
   }
 
   const handleTabSelect = (key: string | null) => {

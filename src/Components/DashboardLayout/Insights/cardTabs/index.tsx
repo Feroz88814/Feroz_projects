@@ -24,7 +24,7 @@ const CardTabs = ({
   const desktopWidthThreshold = 768
   const isDesktop = width >= desktopWidthThreshold
 
-  const downloadPdfComp = () => {
+  const downloadPdfComp = async () => {
     const input: any = document.getElementById('moreInsight')
 
     //it working in desktop
@@ -87,66 +87,28 @@ const CardTabs = ({
           })
       })
     } else {
-      return new Promise((resolve, reject) => {
-        html2canvas(input, {
-          width: input.offsetWidth,
-          height: input.offsetHeight,
-        })
-          .then((canvas: any) => {
-            const imgWidth = 180
-            const pageHeight = 297
-            const imgHeight = (canvas.height * imgWidth) / canvas.width
-            let heightLeft = imgHeight
-            let position = 12
-            heightLeft -= pageHeight
-            const margin = 12
-            const doc = new jsPDF('p', 'mm')
+      const sections = ['1download', '2download', '3download'] // IDs of the sections you want to capture
+      const pdf = new jsPDF('p', 'mm', 'a4')
+      pdf.text(`${name}'s Dashboard`, 12, 12)
 
-            // Adding text to the header
-            doc.text(`${name}'s Dashboard`, 10, 10)
+      for (let i = 0; i < sections.length; i++) {
+        const element: any = document.getElementById(sections[i])
+        try {
+          const canvas = await html2canvas(element)
+          const imgData = canvas.toDataURL('image/png')
+          // Add image to the PDF
+          if (i > 0) pdf.addPage() // Add a new page before adding the next section
+          if (i === 2) {
+            pdf.addImage(imgData, 'PNG', 12, 12, 110, 280)
+          } else {
+            pdf.addImage(imgData, 'PNG', 12, 12, 150, 280)
+          }
+        } catch (error) {
+          console.error('Error capturing screenshot:', error)
+        }
+      }
 
-            doc.addImage(
-              canvas,
-              'PNG',
-              margin,
-              margin,
-              imgWidth,
-              imgHeight,
-              '',
-              'FAST',
-            )
-            doc.addImage(
-              canvas,
-              'PNG',
-              margin,
-              position,
-              imgWidth,
-              imgHeight,
-              '',
-              'FAST',
-            )
-            while (heightLeft >= 0) {
-              position = heightLeft - imgHeight
-              doc.addPage()
-              doc.addImage(
-                canvas,
-                'PNG',
-                margin,
-                position,
-                imgWidth,
-                imgHeight,
-                '',
-                'FAST',
-              )
-              heightLeft -= pageHeight
-            }
-            doc.save('MoreInsights.pdf')
-            resolve(true)
-          })
-          .catch((error: any) => {
-            reject(error) // Reject the promise if there's an error
-          })
-      })
+      pdf.save('seeall.pdf')
     }
   }
 
@@ -201,7 +163,9 @@ const CardTabs = ({
                 style={{
                   display: activeTab === index || download ? 'block' : 'none',
                   marginBottom: download ? '2rem' : '',
+                  overflow: 'scroll',
                 }}
+                id={index + 'download'}
               >
                 {tab.content && React.cloneElement(tab.content, { dashData })}
               </div>

@@ -341,7 +341,11 @@ const SeeAllIndex = ({ dataset }: any) => {
     <div>
       <div className={`${styles.custom_grid}`}>
         {data.map((categoryData, index) => (
-          <div className={`${styles.cols}`} key={index}>
+          <div
+            className={`${styles.cols}`}
+            key={index}
+            id={categoryData.category + 'download'}
+          >
             <div className={`${styles.seeAllCard}`}>
               <div className={`${styles.seeAllCardHead}`}>
                 <div className={`${styles.seeAllCardHeadContent}`}>
