@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef } from 'react'
 import styles from './fullPie.module.scss'
 import { useWindowSize } from '../../../Common/Methods'
 
@@ -30,7 +30,7 @@ const DmbChart: React.FC<DmbChartProps> = ({
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const { width } = useWindowSize()
-  const [canvasSize, setCanvasSize] = useState({ width: radius * 6, height: radius * 6 });
+  //const [canvasSize, setCanvasSize] = useState({ width: radius * 6, height: radius * 6 });
 
   const desktopWidthThreshold = 768
   const isDesktop = width >= desktopWidthThreshold
@@ -99,8 +99,6 @@ const DmbChart: React.FC<DmbChartProps> = ({
       accum += cleanCompaniesData[i]
     }
   }, [companiesData, gradientColors, cx, cy, radius, arcWidth, isDesktop]) // Include width as a dependency
-
-  
 
   // useEffect(() => {
   //   const handleResize = () => {
