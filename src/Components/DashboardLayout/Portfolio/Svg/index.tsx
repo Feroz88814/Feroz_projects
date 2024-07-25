@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import styles from './fullPie.module.scss'
 import { useWindowSize } from '../../../Common/Methods'
 
@@ -30,6 +30,7 @@ const DmbChart: React.FC<DmbChartProps> = ({
 }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const { width } = useWindowSize()
+  const [canvasSize, setCanvasSize] = useState({ width: radius * 6, height: radius * 6 });
 
   const desktopWidthThreshold = 768
   const isDesktop = width >= desktopWidthThreshold
@@ -99,6 +100,29 @@ const DmbChart: React.FC<DmbChartProps> = ({
     }
   }, [companiesData, gradientColors, cx, cy, radius, arcWidth, isDesktop]) // Include width as a dependency
 
+  
+
+  // useEffect(() => {
+  //   const handleResize = () => {
+  //     const screenWidth = window.innerWidth;
+
+  //     if (screenWidth <= 392) {
+  //       setCanvasSize({ width: 240, height: 240 });
+  //     } else if (screenWidth <= 767) {
+  //       setCanvasSize({ width: 300, height: 300 });
+  //     } else {
+  //       setCanvasSize({ width: radius * 6, height: radius * 6 });
+  //     }
+  //   };
+
+  //   window.addEventListener('resize', handleResize);
+  //   handleResize(); // Set initial size
+
+  //   return () => {
+  //     window.removeEventListener('resize', handleResize);
+  //   };
+  // }, [radius]);
+
   return (
     <div className="text-center position-relative">
       <canvas
@@ -110,6 +134,10 @@ const DmbChart: React.FC<DmbChartProps> = ({
           width: isDesktop ? radius * 6 : radius * 6,
           height: isDesktop ? radius * 6 : radius * 6,
         }}
+        // style={{
+        //   width: canvasSize.width,
+        //   height: canvasSize.height,
+        // }}
       />
       <div className={styles['act-circles-group']}>
         <div

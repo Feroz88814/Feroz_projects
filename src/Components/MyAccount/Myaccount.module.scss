@@ -308,3 +308,14 @@
     }
   }
 }
+@media screen and (max-width: 392px) {
+  .mobile_css_sec {
+    margin-bottom: 12px !important;
+  }
+}
+
+@media screen and (min-width: 393px) and (max-width: 767px) {
+  .mobile_css_sec {
+    margin-bottom: 12px !important;
+  }
+}

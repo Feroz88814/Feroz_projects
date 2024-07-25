@@ -645,7 +645,7 @@ const SecurityInfo = ({ data, predata }: any) => {
                           <button
                             type="submit"
                             disabled={!dirty || !isValid}
-                            className="act-btn act-btn-primary"
+                            className="act-btn act-btn-primary mt-2"
                           >
                             Add Team Member
                           </button>

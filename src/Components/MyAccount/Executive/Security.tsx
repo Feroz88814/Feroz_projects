@@ -299,7 +299,7 @@ const SecurityInfo = ({ data }: any) => {
           >
             <Form className="myaccount_form row account_mb_padding">
               <div className={`${styles.security_tab} row `}>
-                <div className="col-md-4">
+                <div className={`col-md-4 ${styles.mobile_css_sec}`}>
                   <div className='form-floating position-relative'>
 
              
@@ -337,7 +337,7 @@ const SecurityInfo = ({ data }: any) => {
                     component="div"
                   />
                 </div>
-                <div className=" col-md-4">
+                <div className={`col-md-4 ${styles.mobile_css_sec}`}>
                   <div className='form-floating position-relative'>
 
                
@@ -375,7 +375,7 @@ const SecurityInfo = ({ data }: any) => {
                     component="div"
                   />
                 </div>
-                <div className="col-md-4">
+                <div className="col-md-4 mobile-css-sec">
                   <div className='form-floating position-relative'>
 
                  

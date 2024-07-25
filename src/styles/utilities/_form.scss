@@ -119,8 +119,20 @@ textarea.form-control:not(:placeholder-shown) {
   }
 }
 
-.act-otpinput {
-  @include respond(mobile) {
+// .act-otpinput {
+//   @include respond(mobile) {
+//     width: 48px !important;
+//   }
+// }
+
+@media screen and (max-width: 392px) {
+  .act-otpinput {
+    width: 35px !important;
+  }
+}
+
+@media screen and (min-width: 393px) and (max-width: 767px) {
+  .act-otpinput {
     width: 48px !important;
   }
 }
@@ -128,7 +140,6 @@ textarea.form-control:not(:placeholder-shown) {
 .act-bgtransparent {
   input {
     background: transparent !important;
-    margin-bottom: 10px;
   }
 
   .form-control:not(:placeholder-shown)~label::after,

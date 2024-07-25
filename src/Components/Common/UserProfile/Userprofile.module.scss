@@ -4,7 +4,7 @@
 .mContainer {
   @include respond(mobile) {
     position: absolute;
-    right: 0;
+    right: 0px;
     // background: linear-gradient(
     //     0deg,
     //     rgba(222, 227, 251, 0.3) 0%,
