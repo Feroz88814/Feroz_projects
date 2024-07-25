@@ -33,7 +33,7 @@ const AuthorPanel = (props: any) => {
           >
             {data?.company_name}
           </h4>
-          <p className="fs-20 txt-gray-40 fw-medium act-lettrspace1">
+          <p className="fs-20 txt-gray-40 fw-medium act-lettrspace1 text-break">
             {data?.company_overview}
           </p>
           <div className="act-profile-com mt-3">

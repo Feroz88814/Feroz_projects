@@ -12,7 +12,7 @@ const AuthorPanel = (props: any) => {
         >
           About {data?.company_name}
         </h4>
-        <p className="fs-18 txt-gray-40 fw-medium act-lettrspace1 mt-4">
+        <p className="fs-18 txt-gray-40 fw-medium act-lettrspace1 mt-4 text-break">
           {data?.about_redback_networks ? data?.about_redback_networks : '---'}
         </p>
       </div>
