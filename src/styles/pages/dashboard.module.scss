@@ -53,6 +53,7 @@
   color: var(--primary-blue-700);
   display: flex;
   gap: rem(10px);
+  margin: 0;
 
   // text-transform: capitalize;
   @include respond(small) {
