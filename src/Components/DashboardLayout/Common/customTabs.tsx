@@ -36,10 +36,15 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
   }
 
   const { width } = useWindowSize()
-
   const isDesktop = width >= 768
 
   useEffect(() => {
+    if (selectedTab === 2 || selectedTab === 1) {
+      const element = document.getElementById('myaccount-tab-#personal')
+      if (element) {
+        element.classList.remove('active')
+      }
+    }
     selectedTab && setActiveTab(selectedTab)
   }, [selectedTab])
   return (
@@ -49,7 +54,7 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
           {tabsData.map((tab, index) => (
             <Nav.Item key={index}>
               <Nav.Link
-                className={index === activeTab ? 'active' : ''}
+                className={index === selectedTab ? 'active' : ''}
                 href={`#${tab.key}`}
                 onClick={() => handleTabSelect(index)}
               >

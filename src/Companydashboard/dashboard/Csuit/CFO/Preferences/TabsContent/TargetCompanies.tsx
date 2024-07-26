@@ -6,6 +6,7 @@ import { companyUpdateSearch } from '../../../../../../pages/api/companiesLite'
 import {
   removeUnderscore,
   showToast,
+  useWindowSize,
 } from '../../../../../../Components/Common/Methods'
 import * as Yup from 'yup'
 
@@ -76,9 +77,12 @@ function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
         },
       ),
   })
+  const { width } = useWindowSize()
+  const desktopWidthThreshold = 768
+  const isDesktop = width >= desktopWidthThreshold
 
   return (
-    <div>
+    <div style={!isDesktop ? { height: '700px' } : {}}>
       <Formik
         initialValues={initialValues}
         onSubmit={handleSubmit}
@@ -170,7 +174,9 @@ function TargetCompanies({ userData, data, handleClose, setLoading }: any) {
               </div>
             </div>
           </div>
-          <div className={`d-flex justify-content-end p-4 gap-4 ${styles.mobile_modal_scss}`}>
+          <div
+            className={`d-flex justify-content-end p-4 gap-2 ${styles.mobile_modal_scss}`}
+          >
             <button
               onClick={handleClose}
               className="act-btn act-border-pri-info px-5"

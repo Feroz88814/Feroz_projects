@@ -74,13 +74,16 @@
   @include respond(small) {
     gap: 10px;
   }
+  @include respond(mobile) {
+    padding-top: 4px;
+  }
 }
 
 .act-author-profile {
   border-radius: 50%;
   @include respond(mobile) {
-    height: rem(35px);
-    width: rem(35px);
+    height: rem(25px);
+    width: rem(25px);
   }
 }
 

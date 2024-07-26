@@ -35,4 +35,7 @@
 
   padding: 48px 0 0px 48px;
   border-radius: 8px;
+  @include respond(mobile) {
+    padding: 0;
+  }
 }

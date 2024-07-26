@@ -100,39 +100,45 @@ const FilterModal = ({
       }}
     >
       <div className="m-4 text-start">
-        <label className="fw-semibold fs-20">Industry Sector</label>
-        <CustomDropdown
-          placeholder="Select Industry"
-          values={selectedIndustry}
-          onChange={(selected: any) => setSelectedIndustry(selected)}
-          options={options}
-        />
-        <label className="fw-semibold fs-20">Location</label>
-        <CustomDropdown
-          placeholder="Select Location"
-          values={location}
-          onChange={(selected: any) => setLocation(selected)}
-          options={locationState}
-        />
-        <label className="fw-semibold fs-20">
-          Total experience in the role
-        </label>
-        <div className={`form-floating`}>
-          <input
-            value={enteredYears as number}
-            type="number"
-            className="form-control"
-            autoComplete="off"
-            placeholder=" "
-            onChange={(e: any) => setEnteredYears(parseInt(e.target.value))}
+        <div className="my-2">
+          <label className="fw-semibold fs-20">Industry Sector</label>
+          <CustomDropdown
+            placeholder="Select Industry"
+            values={selectedIndustry}
+            onChange={(selected: any) => setSelectedIndustry(selected)}
+            options={options}
           />
-          <label
-            htmlFor="no_of_years"
-            className="form-label p-0"
-            style={{ top: '12px' }}
-          >
-            Enter number of years
+        </div>
+        <div className="my-2">
+          <label className="fw-semibold fs-20">Location</label>
+          <CustomDropdown
+            placeholder="Select Location"
+            values={location}
+            onChange={(selected: any) => setLocation(selected)}
+            options={locationState}
+          />
+        </div>
+        <div className="my-2">
+          <label className="fw-semibold fs-20">
+            Total experience in the role
           </label>
+          <div className={`form-floating`}>
+            <input
+              value={enteredYears as number}
+              type="number"
+              className="form-control"
+              autoComplete="off"
+              placeholder=" "
+              onChange={(e: any) => setEnteredYears(parseInt(e.target.value))}
+            />
+            <label
+              htmlFor="no_of_years"
+              className="form-label p-0"
+              style={{ top: '12px' }}
+            >
+              Enter number of years
+            </label>
+          </div>
         </div>
       </div>
     </div>

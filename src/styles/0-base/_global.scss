@@ -9,7 +9,7 @@ body {
   scroll-behavior: smooth;
 
   @include respond(mobile) {
-    border: calc(var(--body-border-width, 18px) * 1 / 1) solid transparent;
+    //border: calc(var(--body-border-width, 18px) * 1 / 1) solid transparent;
     background: var(--white);
 
     &::before,
@@ -298,5 +298,11 @@ section {
       overflow: hidden;
       display: block;
     }
+  }
+}
+
+.filter-contect .cust-drop label {
+  @include respond(mobile) {
+    transform: scale(0.85) translateY(-1.5rem) translateX(-0.5rem) !important;
   }
 }

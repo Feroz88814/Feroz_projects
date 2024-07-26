@@ -384,7 +384,10 @@ const SecurityInfo = ({ data, predata }: any) => {
           >
             <Form className="myaccount_form">
               <div className={`${styles.security_tab} row`}>
-                <div className="col-md-4" style={{padding:"0px 20px 0px 0px"}}>
+                <div
+                  className="col-md-4"
+                  style={{ padding: '0px 20px 0px 0px' }}
+                >
                   <div className="form-floating position-relative">
                     <Field
                       type={showPassword ? 'text' : 'password'}
@@ -421,7 +424,10 @@ const SecurityInfo = ({ data, predata }: any) => {
                     component="div"
                   />
                 </div>
-                <div className=" col-md-4" style={{padding:"0px 20px 0px 0px"}}>
+                <div
+                  className=" col-md-4"
+                  style={{ padding: '0px 20px 0px 0px' }}
+                >
                   <div className="form-floating position-relative">
                     <Field
                       type={showNewPassword ? 'text' : 'password'}
@@ -457,7 +463,10 @@ const SecurityInfo = ({ data, predata }: any) => {
                     component="div"
                   />
                 </div>
-                <div className="col-md-4" style={{padding:"0px 20px 0px 0px"}}>
+                <div
+                  className="col-md-4"
+                  style={{ padding: '0px 20px 0px 0px' }}
+                >
                   <div className="form-floating position-relative">
                     <Field
                       type={showConfirmPassword ? 'text' : 'password'}
@@ -657,7 +666,7 @@ const SecurityInfo = ({ data, predata }: any) => {
             )}
           </Formik>
           {data?.team_data?.length >= 1 && data?.access_role === 'Admin' && (
-            <div>
+            <div className="mt-4">
               <button
                 className="act-btn act-btn-primary"
                 onClick={() => setShowmodal(true)}

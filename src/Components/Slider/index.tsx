@@ -58,79 +58,96 @@ const Slider = ({ cards, sliderHeading }: any) => {
         sliderHeading ? 'act-section100' : ''
       } gsap-sec-solo`}
     >
-      {sliderHeading ? (
-        <h2 className="h2 mb-4 mb-md-5 ms-3 ms-md-0 txt">{sliderHeading}</h2>
-      ) : (
-        <h2 className="h2 mb-4 mb-md-5 ms-3 ms-md-0 txt">Leadership Hub</h2>
-      )}
-      <Swiper
-        breakpoints={{
-          640: {
-            slidesPerView: 2,
-            spaceBetween: 20,
-            centeredSlides: false,
-          },
-          768: {
-            slidesPerView: 3,
-            spaceBetween: 40,
-            centeredSlides: false,
-          },
-        }}
-        centeredSlides={true}
-        slidesPerView={1.1}
-        spaceBetween={10}
-        pagination={{
-          clickable: true,
-        }}
-        // modules={[Pagination]}
-        className={`${styles.mySwiper} gsp-slider`}
-        modules={[Navigation]}
-        onBeforeInit={(swiper) => {
-          swiperRef.current = swiper
-        }}
-      >
-        {cards?.map((item: any) => (
-          <SwiperSlide
-            key={item.id}
-            className={`${styles.swiper_slide} item`}
-            onClick={() => blogNavigate(item.url)}
+      <div className="container">
+        {sliderHeading ? (
+          <h2 className="h2 mb-4 mb-md-5 ms-3 ms-md-0 txt">{sliderHeading}</h2>
+        ) : (
+          <h2 className="h2 mb-4 mb-md-5 ms-3 ms-md-0 txt">Leadership Hub</h2>
+        )}
+        <Swiper
+          breakpoints={{
+            320: {
+              slidesPerView: 1,
+              spaceBetween: 15,
+              centeredSlides: false,
+            },
+            420: {
+              slidesPerView: 1,
+              spaceBetween: 20,
+              centeredSlides: false,
+            },
+            640: {
+              slidesPerView: 2,
+              spaceBetween: 20,
+              centeredSlides: false,
+            },
+            768: {
+              slidesPerView: 3,
+              spaceBetween: 40,
+              centeredSlides: false,
+            },
+          }}
+          centeredSlides={true}
+          slidesPerView={1.1}
+          spaceBetween={10}
+          pagination={{
+            clickable: true,
+          }}
+          // modules={[Pagination]}
+          className={`${styles.mySwiper} gsp-slider`}
+          modules={[Navigation]}
+          onBeforeInit={(swiper) => {
+            swiperRef.current = swiper
+          }}
+        >
+          {cards?.map((item: any) => (
+            <SwiperSlide
+              key={item.id}
+              className={`${styles.swiper_slide} item`}
+              onClick={() => blogNavigate(item.url)}
+            >
+              <Image
+                unoptimized
+                src={item.image}
+                width={425}
+                height={340}
+                className={styles.act_sliderfig}
+                alt="Picture of the author"
+              />
+              <div className={`${styles.date} fs-16 fw-medium`}>
+                {item.date}
+              </div>
+              <div className={`${styles.title} fs-24 fw-medium`}>
+                {item.title}
+              </div>
+              <div className={`${styles.content} fs-16`}>{item.content}</div>
+            </SwiperSlide>
+          ))}
+        </Swiper>
+        <div className={styles.btn_container}>
+          <div>
+            <button
+              className={styles.icon_btn}
+              onClick={() => swiperRef.current?.slidePrev()}
+            >
+              <Image src={PrevIcon} alt="My SVG Image" width={18} height={18} />
+            </button>
+            <button
+              className={styles.icon_btn}
+              onClick={() => swiperRef.current?.slideNext()}
+            >
+              <Image src={NextIcon} alt="My SVG Image" width={18} height={18} />
+            </button>
+          </div>
+          <Link
+            href="https://actualized.medium.com"
+            className={styles.view_all}
           >
-            <Image
-              unoptimized
-              src={item.image}
-              width={425}
-              height={340}
-              className={styles.act_sliderfig}
-              alt="Picture of the author"
-            />
-            <div className={`${styles.date} fs-16 fw-medium`}>{item.date}</div>
-            <div className={`${styles.title} fs-24 fw-medium`}>
-              {item.title}
-            </div>
-            <div className={`${styles.content} fs-16`}>{item.content}</div>
-          </SwiperSlide>
-        ))}
-      </Swiper>
-      <div className={styles.btn_container}>
-        <div>
-          <button
-            className={styles.icon_btn}
-            onClick={() => swiperRef.current?.slidePrev()}
-          >
-            <Image src={PrevIcon} alt="My SVG Image" width={18} height={18} />
-          </button>
-          <button
-            className={styles.icon_btn}
-            onClick={() => swiperRef.current?.slideNext()}
-          >
-            <Image src={NextIcon} alt="My SVG Image" width={18} height={18} />
-          </button>
+            View All
+          </Link>
         </div>
-        <Link href="https://actualized.medium.com" className={styles.view_all}>
-          View All
-        </Link>
+        <Image alt="line" className={styles.bg_img} src={Line4} />
       </div>
-      <Image alt="line" className={styles.bg_img} src={Line4} />
     </section>
   )
 }

@@ -2,7 +2,10 @@ import React from 'react'
 import styles from '../ModalContent/modal.module.scss'
 import EditIcon from '../../../../../../../public/images/svg/EditIcon.svg'
 import Image from 'next/image'
-import { removeUnderscore } from '../../../../../../Components/Common/Methods'
+import {
+  removeUnderscore,
+  useWindowSize,
+} from '../../../../../../Components/Common/Methods'
 
 function CurrentPreferences({ userData, setActiveKey }: any) {
   const preferencesData = [
@@ -57,9 +60,11 @@ function CurrentPreferences({ userData, setActiveKey }: any) {
       ],
     },
   ]
-
+  const { width } = useWindowSize()
+  const desktopWidthThreshold = 768
+  const isDesktop = width >= desktopWidthThreshold
   return (
-    <div>
+    <div style={!isDesktop ? { height: '1100px' } : {}}>
       {preferencesData &&
         preferencesData.map((section, index) => (
           <div key={index} className={`${styles.preferenceType} px-4 pt-4`}>

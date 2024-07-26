@@ -161,8 +161,10 @@ const Registration = () => {
     resendOTP({ token: userToken }).then((res: any) => {
       if (res.data.success) {
         showToast(`Success: ${res?.data?.message}`, 'success')
+        setshowError(false)
       } else {
-        showToast(`Error: ${res?.data?.message}`,'error')
+        showToast(`Error: ${res?.data?.message}`, 'error')
+        setshowError(false)
       }
     })
   }
@@ -200,13 +202,13 @@ const Registration = () => {
           validationSchema={
             currentStep === 1
               ? Yup.object({
-                email: Yup.string()
-                  .matches(
-                    /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}$/,
-                    'Invalid email address',
-                  )
-                  .required('Enter your email address'),
-              })
+                  email: Yup.string()
+                    .matches(
+                      /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}$/,
+                      'Invalid email address',
+                    )
+                    .required('Enter your email address'),
+                })
               : null
           }
           onSubmit={(values) => {
@@ -313,7 +315,7 @@ const Registration = () => {
                       </div>
                     )}
                     <button
-                      type='button'
+                      type="button"
                       className="act-link act-link--pri p-0 pt-3 d-inline-block btn btn-link"
                       onClick={handleResentOTP}
                     >

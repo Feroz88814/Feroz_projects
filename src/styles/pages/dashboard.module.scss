@@ -59,6 +59,9 @@
     font-size: rem(28px);
     line-height: 140%;
   }
+  @include respond(mobile) {
+    margin: 0;
+  }
 }
 
 .act-btnContainer {
@@ -105,21 +108,29 @@
 .act-cardtab-container {
   &.active {
     .act-card-gradient {
-      background: linear-gradient(90deg, rgba(41, 104, 228, 0.2) 0.17%, rgba(215, 74, 254, 0.2) 100.17%);
+      background: linear-gradient(
+        90deg,
+        rgba(41, 104, 228, 0.2) 0.17%,
+        rgba(215, 74, 254, 0.2) 100.17%
+      );
       border-radius: var(--bs-brrd-12);
       border: 1px solid;
-      border-image-source: linear-gradient(90deg, rgba(41, 104, 228, 1) 0.17%, rgba(215, 74, 254, 1) 100.17%);
+      border-image-source: linear-gradient(
+        90deg,
+        rgba(41, 104, 228, 1) 0.17%,
+        rgba(215, 74, 254, 1) 100.17%
+      );
     }
 
     .act-cardrec {
       background: transparent;
 
       border: 1px solid;
-      border-image-source: linear-gradient(90deg, rgba(41, 104, 228, 1) 0.17%, rgba(215, 74, 254, 1) 100.17%);
-      
-      
-      
-      
+      border-image-source: linear-gradient(
+        90deg,
+        rgba(41, 104, 228, 1) 0.17%,
+        rgba(215, 74, 254, 1) 100.17%
+      );
     }
 
     .act-btn {

@@ -105,6 +105,9 @@
       padding: 26px 0px !important;
     }
   }
+  .tab-content {
+    height: 1200px;
+  }
 }
 
 .targetCompanies {
@@ -192,8 +195,8 @@
 .priority {
   color: #717176;
 }
-.mobile_modal_scss{
-  @include respond(mobile){
+.mobile_modal_scss {
+  @include respond(mobile) {
     margin-bottom: 50px;
   }
 }

@@ -40,10 +40,10 @@ textarea {
   }
 }
 
-.form-floating>.form-control-plaintext~label,
-.form-floating>.form-control:focus~label,
-.form-floating>.form-control:not(:placeholder-shown)~label,
-.form-floating>.form-select~label {
+.form-floating > .form-control-plaintext ~ label,
+.form-floating > .form-control:focus ~ label,
+.form-floating > .form-control:not(:placeholder-shown) ~ label,
+.form-floating > .form-select ~ label {
   font-size: 14px;
   font-weight: var(--fw-400);
   color: var(--grey-600);
@@ -51,7 +51,7 @@ textarea {
   transform: scale(0.85) translateY(-0.8rem) translateX(0.15rem);
 
   @include respond(mobile) {
-    transform: scale(0.85) translateY(-1.4rem) translateX(0.15rem);
+    transform: scale(0.85) translateY(-0.8rem) translateX(0.15rem);
   }
 }
 
@@ -62,7 +62,7 @@ textarea {
   border-bottom: 1px solid transparent;
   width: 100%;
   border-radius: 12px;
-  @include respond(mobile){
+  @include respond(mobile) {
     border-radius: 0px !important;
   }
 }
@@ -73,7 +73,6 @@ textarea.form-control:not(:placeholder-shown) {
 }
 
 .act-btn-primary {
-
   // margin-top: 40px;
   @include respond(mobile) {
     width: 100% !important;
@@ -142,8 +141,8 @@ textarea.form-control:not(:placeholder-shown) {
     background: transparent !important;
   }
 
-  .form-control:not(:placeholder-shown)~label::after,
-  &.form-floating>.form-control:focus~label::after {
+  .form-control:not(:placeholder-shown) ~ label::after,
+  &.form-floating > .form-control:focus ~ label::after {
     background: transparent !important;
   }
 

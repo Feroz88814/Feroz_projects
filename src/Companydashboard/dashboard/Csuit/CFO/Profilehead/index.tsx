@@ -121,7 +121,10 @@ const ProfileHead = ({
       imageUrl: Icon,
     },
     {
-      title: `${profileData1 && profileData1?.[0]?.target_industry[0]}`,
+      title: `${
+        profileData1 &&
+        profileData1?.[0]?.target_industry[0]?.replaceAll('_', ' ')
+      }`,
       imageUrl: Icon2,
     },
     {

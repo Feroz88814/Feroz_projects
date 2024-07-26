@@ -186,6 +186,7 @@
 
   @include respond(mobile) {
     width: 100%;
+    margin-top: 20px;
   }
 }
 
@@ -370,6 +371,7 @@
   max-width: 692px;
   @include respond(mobile) {
     min-height: 800px;
+    margin-bottom: 50px;
   }
   /* Adjust the width as per your requirement */
 }
