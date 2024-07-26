@@ -161,7 +161,7 @@ function RoleInformation({ userData, data, handleClose, setLoading }: any) {
   const isDesktop = width >= desktopWidthThreshold
 
   return (
-    <div style={!isDesktop ? { height: '700px' } : {}}>
+    <div style={!isDesktop ? { height: '900px' } : {}}>
       <div className={`${styles.btn_btm_align} px-3`}>
         <Accordion flush className={styles.custom_accoirdion}>
           <Accordion.Item eventKey="0">

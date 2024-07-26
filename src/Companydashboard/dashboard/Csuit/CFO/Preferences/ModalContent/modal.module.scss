@@ -140,7 +140,7 @@
   flex-direction: column;
   justify-content: space-between;
   @include respond(mobile) {
-    height: 600px !important;
+    height: auto !important;
     overflow: scroll;
   }
 }
