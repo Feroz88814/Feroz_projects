@@ -1,6 +1,6 @@
 /* eslint-disable no-unused-vars */
 // components/CustomTabs.tsx
-import React, { ReactNode, useEffect, useState } from 'react'
+import React, { ReactNode, useEffect, useRef, useState } from 'react'
 import CustomCard from '../../Common/Cards'
 import styles from '../dashboard/Tabsdasboard/tabsdashboard.module.scss'
 import ChartIcon from '../dashboard/Svg/chartIcon'
@@ -30,6 +30,7 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
   selectedTab,
 }) => {
   const [activeTab, setActiveTab] = useState(0)
+  const tabRefs = useRef<(HTMLAnchorElement | null)[]>([])
   const handleTabSelect = (index: number) => {
     setActiveTab(index)
     onTabSelect(index)
@@ -46,6 +47,14 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
       }
     }
     selectedTab && setActiveTab(selectedTab)
+
+    if (tabRefs.current[selectedTab]) {
+      tabRefs.current[selectedTab]?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest',
+        inline: 'center',
+      })
+    }
   }, [selectedTab])
   return (
     <>
@@ -54,6 +63,7 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
           {tabsData.map((tab, index) => (
             <Nav.Item key={index}>
               <Nav.Link
+                ref={(el: any) => (tabRefs.current[index] = el)}
                 className={index === selectedTab ? 'active' : ''}
                 href={`#${tab.key}`}
                 onClick={() => handleTabSelect(index)}

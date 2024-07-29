@@ -16,6 +16,7 @@ $progressbar-gardient: linear-gradient(
   @include respond(mobile) {
     margin: 0 auto;
     right: 0;
+    width: auto;
   }
   @include respond(small) {
     width: calc(100%);
@@ -34,7 +35,7 @@ $progressbar-gardient: linear-gradient(
   // height: 30px;
   height: rem(12px);
   // background: var(--primary-blue-100, #dee3fb);
-  background-color:#E4E4E5;
+  background-color: #e4e4e5;
   border-radius: 0px;
 }
 

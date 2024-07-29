@@ -36,6 +36,9 @@
   }
   .react-dropdown-select-input {
     max-width: 450px;
+    @include respond(mobile) {
+      max-width: 300px;
+    }
   }
   .react-dropdown-select-input,
   .react-dropdown-select-content {
@@ -59,7 +62,8 @@
       // padding-left: 10px;
       @include respond(mobile) {
         padding-top: 18px;
-        margin-bottom: -34px;
+        // margin-bottom: -34px;
+        //width: 300px;
       }
     }
   }

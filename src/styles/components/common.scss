@@ -1,98 +1,96 @@
-@import "../0-base/functions";
-@import "../0-base/variables";
+@import '../0-base/functions';
+@import '../0-base/variables';
 
 .act-pos-rel {
-    position: relative;
+  position: relative;
 }
 
 .gsap-blockhead span {
-    display: block;
+  display: block;
 }
 
 .gsap-higlight {
-    b {
-      color: #ff5b5a;
-      font-weight: var(--fw-500);
-    }
- }
+  b {
+    color: #ff5b5a;
+    font-weight: var(--fw-500);
+  }
+}
 
 // Text Typing animation
 
 .act-txt-type > .txt {
-    display: inline-block;
-    // border-right: 0.2rem solid var(--global);
+  display: inline-block;
+  // border-right: 0.2rem solid var(--global);
 
-    &::after {
-        content: "";
-        position: absolute;
-        top: 45%;
-        right: -10px;
-        height: rem(59px);
-        width: rem(4px);
-        background: var(--global);
-        transform: translateY(-50%);
-    }
+  &::after {
+    content: '';
+    position: absolute;
+    top: 45%;
+    right: -10px;
+    height: rem(59px);
+    width: rem(4px);
+    background: var(--global);
+    transform: translateY(-50%);
+  }
 }
 
 .act-navlink {
-    padding-inline: 1.2rem !important;
+  padding-inline: 1.2rem !important;
 
-    @include respond(mobile) {
-        padding-block: 1rem;
-        color: var(--bg-primary-600) !important;
-        width: 100%;
-        border-bottom: 1px dashed var(--primary-blue-100, #DEE3FB);
-    }
-    @include respond(small) {
-        padding-inline: 0 !important;
-    }
+  @include respond(mobile) {
+    padding-block: 1rem;
+    color: var(--bg-primary-600) !important;
+    width: 100%;
+    border-bottom: 1px dashed var(--primary-blue-100, #dee3fb);
+  }
+  @include respond(small) {
+    padding-inline: 0 !important;
+  }
 }
 
-// Video 
+// Video
 
 .act-thumbnail-videowrap {
-    background: #F9F9F9;
-    border-radius: rem(10px);
-    display: block;
-    padding: 1rem 1.2rem;
-    @include respond(small) {
-        padding: 1.4rem;
-    }
+  background: #f9f9f9;
+  border-radius: rem(10px);
+  display: block;
+  padding: 1rem 1.2rem;
+  @include respond(small) {
+    padding: 1.4rem;
+  }
 }
 
 video.act-thumbnailvideo {
-    border-radius: rem(10px);
+  border-radius: rem(10px);
 }
 
 circle {
-    transition: all 0.7s ease-in-out;
+  transition: all 0.7s ease-in-out;
 }
 
-// Speedo meter 
+// Speedo meter
 
 .act-anim-speedmeter {
-    @include respond(mobile) {
-        height: 220px !important;
-        width: 280px !important;
-    }
+  @include respond(mobile) {
+    height: 220px !important;
+    width: 280px !important;
+  }
 }
 
-.mobile-center-spedometer{
-    @include respond(mobile) {
-        height: 220px !important;
-        width: 280px !important;
-        position: relative;
-        left: 5%;
-    }
+.mobile-center-spedometer {
+  @include respond(mobile) {
+    // height: 220px !important;
+    // width: 280px !important;
+    position: relative;
+  }
 }
-
 
 // Common Background Pattern
 
 .act-secondary {
-    background: var( --global);
+  background: var(--global);
 
-    .txt-blue-70 {
-        color: var(--white) !important;
-    }
+  .txt-blue-70 {
+    color: var(--white) !important;
+  }
 }

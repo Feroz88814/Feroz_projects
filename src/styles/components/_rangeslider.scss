@@ -8,6 +8,9 @@
   padding-block: 8px;
   padding-inline: 20px;
   padding-inline-end: 20px;
+  @include respond(mobile) {
+    margin: auto 15px;
+  }
 }
 
 .rc-slider {

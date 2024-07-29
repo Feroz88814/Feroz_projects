@@ -92,7 +92,9 @@ const PrifileIndexPage: React.FC = () => {
       <Leftvideo />
       <div className={`${styles.act_onboardContent}  position-relative`}>
         <div className={styles.act_mobileLogo}>
-          <Image src={Brandlogo} alt="brand logo" />
+          <Link href="/">
+            <Image src={Brandlogo} alt="brand logo" />
+          </Link>
         </div>
         <h1
           className={`${styles.act_onboardheading} fs-26 fw-semibold act-textgradient--slide d-inline-block`}

@@ -15,6 +15,7 @@ import UserProfile from '../../Components/Common/UserProfile'
 import { getLoggedInUser } from '../api/dashboard'
 import { CommonContext } from '../../Components/Common/GlobalContext'
 import ModalOverlay from '../../Onboarding/Common/screenOverlay'
+import Link from 'next/link'
 
 const Leftvideo = dynamic(() => import('../../Onboarding/Common/leftVideo'), {
   ssr: false,
@@ -115,7 +116,9 @@ const OnboardingIndexPage: React.FC = () => {
       <Leftvideo />
       <div className={styles.act_onboardContent}>
         <div className={styles.act_mobileLogo}>
-          <Image src={Brandlogo} alt="brand logo" />
+          <Link href="/">
+            <Image src={Brandlogo} alt="brand logo" />
+          </Link>
         </div>
         <div className="d-flex justify-content-between">
           <h1

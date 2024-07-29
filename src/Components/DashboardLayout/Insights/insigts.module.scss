@@ -43,9 +43,14 @@
 
 .act-market-title {
   min-height: 80px;
+  h3 {
+    @include respond(mobile) {
+      text-align: center;
+    }
+  }
 }
 .tabs_css_alignment {
   @include respond(mobile) {
-    padding: 0rem 1rem !important;
+    padding: 0rem !important;
   }
 }

@@ -21,6 +21,9 @@
   @include respond(small) {
     margin-top: 0px;
   }
+  @include respond(mobile) {
+    padding: 0.5rem;
+  }
 
   // padding-bottom: 80px;
 

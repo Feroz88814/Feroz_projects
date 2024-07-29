@@ -54,7 +54,7 @@ const Step4 = ({ data, handleChangeQut, alldata, answerType }: any) => {
     <div className={`${styles.act_stepsgrid} `}>
       <div>
         <StepComponent heading={data?.title} description={data?.subContent} />
-        <div className="mt-5 pt-4 pt-md-2" style={{marginRight:"20px"}}>
+        <div className="mt-5 pt-4 pt-md-2">
           <RangeSlider
             min={parseInt(rcOption.min)}
             max={parseInt(rcOption.max)}

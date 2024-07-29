@@ -147,7 +147,7 @@ const Step3 = ({ data, handleChangeQut, alldata }: any) => {
           ))}
         </div>
         {selectedRange.label !== '100000 and above' && (
-          <div className="mt-5 pt-4 pt-md-2" style={{ marginRight: '20px' }}>
+          <div className="mt-5 pt-4 pt-md-2">
             <RangeSlider
               min={parseInt(selectedRange.min)}
               max={parseInt(selectedRange.max)}

@@ -141,7 +141,7 @@ function JobPreference({ data }: any) {
           <div className={style.back_img} onClick={handleBack}>
             <BackIcon />
           </div>
-          <div className="container">
+          <div className="container p-0">
             {currentStep === 1 && (
               <Step1
                 data={data[1]}

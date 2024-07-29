@@ -234,7 +234,7 @@ const AnnualSalary = ({
           ))}
         </div>
 
-        <div className="mt-5 pt-4 pt-md-2" style={{ marginRight: '20px' }}>
+        <div className="mt-5 pt-4 pt-md-2">
           <RangeSlider
             min={parseInt(selectedRange.min)}
             max={parseInt(selectedRange.max)}

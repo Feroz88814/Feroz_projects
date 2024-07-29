@@ -98,17 +98,19 @@ const CardTabs = ({
           const imgData = canvas.toDataURL('image/png')
           // Add image to the PDF
           if (i > 0) pdf.addPage() // Add a new page before adding the next section
-          if (i === 2) {
-            pdf.addImage(imgData, 'PNG', 12, 12, 110, 280)
+          if (i === 0) {
+            pdf.addImage(imgData, 'PNG', 45, 15, 110, 280)
+          } else if (i === 1) {
+            pdf.addImage(imgData, 'PNG', 45, 5, 110, 280)
           } else {
-            pdf.addImage(imgData, 'PNG', 12, 12, 150, 280)
+            pdf.addImage(imgData, 'PNG', 45, 5, 110, 290)
           }
         } catch (error) {
           console.error('Error capturing screenshot:', error)
         }
       }
 
-      pdf.save('seeall.pdf')
+      pdf.save('MoreInsight.pdf')
     }
   }
 

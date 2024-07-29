@@ -175,8 +175,7 @@
   // border-radius: 6px;
   h2 {
     margin: 0 20px;
-    border-bottom: 0.1px solid #dee2e6
-    ;
+    border-bottom: 0.1px solid #dee2e6;
 
     button {
       box-shadow: none !important;
@@ -290,21 +289,21 @@
     justify-content: start !important;
   }
 }
-.form_mb_css{
-  @include respond(mobile){
+.form_mb_css {
+  @include respond(mobile) {
     margin-top: 25px;
   }
 }
-.button_btn_css{
-  @include respond(mobile){
+.button_btn_css {
+  @include respond(mobile) {
     width: 100%;
     margin-top: 10px;
   }
 }
-.react_drop_down_css{
-  @include respond(mobile){
-    input{
-      width: 255px !important;
+.react_drop_down_css {
+  @include respond(mobile) {
+    input {
+      width: auto !important;
     }
   }
 }

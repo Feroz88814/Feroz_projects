@@ -115,7 +115,7 @@ const MyTabsComponent: React.FC<MyTabsComponentProps> = ({
           const imgData = canvas.toDataURL('image/png')
           // Add image to the PDF
           if (i > 0) pdf.addPage() // Add a new page before adding the next section
-          pdf.addImage(imgData, 'PNG', 12, 12, 150, 280)
+          pdf.addImage(imgData, 'PNG', 40, 20, 130, 270)
         } catch (error) {
           console.error('Error capturing screenshot:', error)
         }
