@@ -69,12 +69,14 @@ const DynamicCompanies = ({ values, setValues, onChange }: any) => {
         searchFn={(e: any) => setSearchtext(e.state.search)}
       />
       {!loading && searchtext?.length >= 5 && companies?.length === 0 && (
-        <button
-          onClick={addCompany}
-          className="act-btn act-btn-primary fs-16 mt-0"
-        >
-          Add
-        </button>
+        <div style={{ width: '67px' }}>
+          <button
+            onClick={addCompany}
+            className="act-btn act-btn-primary fs-16 mt-0"
+          >
+            Add
+          </button>
+        </div>
       )}
     </div>
   )

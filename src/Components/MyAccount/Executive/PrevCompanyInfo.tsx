@@ -146,6 +146,7 @@ const DynamicForm = ({
                               <CustomDropdown
                                 placeholder="Company"
                                 className={`${styles.dropdownstyle} ${Styles.react_drop_down_css}`}
+                                labelShow
                                 values={options?.filter(
                                   (role: any) =>
                                     role.value ===

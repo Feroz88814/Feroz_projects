@@ -140,7 +140,7 @@ const Dashboard = ({ userData }: any) => {
                 <Dropdown.Toggle variant="link" bsPrefix="p-0">
                   <ThreeDots />
                 </Dropdown.Toggle>
-                <Dropdown.Menu>
+                <Dropdown.Menu align={'end'}>
                   <Dropdown.Item onClick={handleShoww}>
                     <Image
                       src={filterIcon}

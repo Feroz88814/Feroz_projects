@@ -24,8 +24,6 @@
 .inner_layout {
   margin: 0px 30px 30px 30px;
   padding: 20px 0;
-  position: relative;
-  z-index: 1;
 
   @include respond(mobile) {
     margin: 20px 10px;
@@ -34,7 +32,7 @@
   .sticky_card {
     position: sticky;
     top: -10px;
-    z-index: 1047;
+    z-index: 1056;
     // @include respond(mobile) {
     //   top: 60px;
     // }

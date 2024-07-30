@@ -376,7 +376,7 @@ const SecurityInfo = ({ data, predata }: any) => {
         <h6 className="fs-18 subtitle txt-gray-40 fw-reg">
           The new password should be 8 characters long
         </h6>
-        <Card.Body className="ps-0">
+        <Card.Body className="">
           <Formik
             initialValues={initialPasswordValues}
             validationSchema={passwordSchema}
@@ -397,7 +397,11 @@ const SecurityInfo = ({ data, predata }: any) => {
                       autoComplete="off"
                       placeholder=" "
                     />
-                    <label htmlFor="oldPass" className="form-label fs-20">
+                    <label
+                      htmlFor="oldPass"
+                      style={{ paddingLeft: '0px' }}
+                      className="form-label fs-20 "
+                    >
                       Type your current password
                     </label>
                     <span
@@ -437,7 +441,11 @@ const SecurityInfo = ({ data, predata }: any) => {
                       autoComplete="off"
                       placeholder=" "
                     />
-                    <label htmlFor="newPass" className="form-label fs-20">
+                    <label
+                      htmlFor="newPass"
+                      className="form-label fs-20"
+                      style={{ paddingLeft: '0px' }}
+                    >
                       Type your new password
                     </label>
                     <span
@@ -476,7 +484,11 @@ const SecurityInfo = ({ data, predata }: any) => {
                       autoComplete="off"
                       placeholder=" "
                     />
-                    <label htmlFor="retypePass" className="form-label fs-20">
+                    <label
+                      htmlFor="retypePass"
+                      className="form-label fs-20"
+                      style={{ paddingLeft: '0px' }}
+                    >
                       Re-type your password
                     </label>
                     <span

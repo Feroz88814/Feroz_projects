@@ -12,6 +12,7 @@ import {
   getEPSGrowthData,
   getGrossMarginValue,
   getMAIndex,
+  getNoofEmployee,
   getPMIndex,
   getPVIndex,
   getRevenueComparisonData,
@@ -190,6 +191,7 @@ const SeeAllIndex = ({ dataset }: any) => {
   const [maIndex, setMaindex] = useState(0)
   const [pvIndex, setPvindex] = useState(0)
   const [pmIndex, setPmindex] = useState(0)
+  const [empIndex, setEmpindex] = useState(0)
   useEffect(() => {
     const loggedInuser: any = getLoggedInUser()
     if (loggedInuser) {
@@ -244,6 +246,22 @@ const SeeAllIndex = ({ dataset }: any) => {
         setPmindex(parseFloat(res?.data?.Yours?.toFixed(2)) || 0),
       )
     }
+    getNoofEmployee({
+      industry_grp: industry,
+      no_of_emp: sizeOfEmp[0]?.answer,
+    }).then((res) => {
+      const value = res?.data || 0
+      const secRes = value.toString()?.replace(/[^0-9\.]+/g, '')
+      const setChartVa =
+        secRes < 25
+          ? 25
+          : secRes > 25 && secRes < 75
+            ? 75
+            : secRes > 75 && secRes <= 100
+              ? 100
+              : 0
+      setEmpindex(setChartVa || 0)
+    })
   }, [])
   const data = [
     {
@@ -260,7 +278,7 @@ const SeeAllIndex = ({ dataset }: any) => {
         {
           name: 'Employee Size',
           value: emp,
-          dataSet: 0,
+          dataSet: empIndex,
           containerId: 'employeeSize',
           description:
             'Your company employees, compared to companies in your sector.',

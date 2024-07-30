@@ -6,7 +6,7 @@ import Link from 'next/link'
 const NewSearch = () => {
   return (
     <div>
-      <div className="search-content">
+      <div className="search-content p-3">
         <div className={`d-flex justify-content-center m-5`}>
           <Image
             src={dashboardIcon}

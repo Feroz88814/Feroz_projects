@@ -171,7 +171,7 @@ const RolesList = () => {
           </>
         ) : (
           <div
-            className="search-content"
+            className="search-content p-5"
             style={{ height: 'calc(100vh - 76px)', alignContent: 'center' }}
           >
             <div

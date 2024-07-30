@@ -197,7 +197,7 @@ const SecurityInfo = ({ data }: any) => {
     <div>
       <Card className="mt-4 p-4 pb-3">
         <h4 className={styles.head}>Security</h4>
-        <Card.Body className="ps-0">
+        <Card.Body className="">
           <div className={`${styles.security_tab} row `}>
             <div className="form-floating form-group col-md-6 ">
               <div className="static-text">Email Id</div>
@@ -300,36 +300,38 @@ const SecurityInfo = ({ data }: any) => {
             <Form className="myaccount_form row account_mb_padding">
               <div className={`${styles.security_tab} row `}>
                 <div className={`col-md-4 ${styles.mobile_css_sec}`}>
-                  <div className='form-floating position-relative'>
-
-             
-                  <Field
-                    type={showPassword ? 'text' : 'password'}
-                    className="form-control act-border-gray fs-20"
-                    name="oldPass"
-                    id="oldPass"
-                    autocomplete="off"
-                    placeholder=" "
-                  />
-                  <label htmlFor="floatingInput" className="form-label fs-20">
-                    Type your current password
-                  </label>
-                  <span
-                    className="position-absolute"
-                    style={{
-                      right: '-5px',
-                      top: '50%',
-                      transform: 'translateY(-50%)',
-                      cursor: 'pointer',
-                    }}
-                    onClick={togglePasswordVisibility}
-                  >
-                    <Image
-                      src={showPassword ? EyeOpen : EyeClose}
-                      alt="Toggle visibility"
-                      style={{ cursor: 'pointer' }}
+                  <div className="form-floating position-relative">
+                    <Field
+                      type={showPassword ? 'text' : 'password'}
+                      className="form-control act-border-gray fs-20"
+                      name="oldPass"
+                      id="oldPass"
+                      autocomplete="off"
+                      placeholder=" "
                     />
-                  </span>
+                    <label
+                      htmlFor="floatingInput"
+                      className="form-label fs-20"
+                      style={{ paddingLeft: '0px' }}
+                    >
+                      Type your current password
+                    </label>
+                    <span
+                      className="position-absolute"
+                      style={{
+                        right: '-5px',
+                        top: '50%',
+                        transform: 'translateY(-50%)',
+                        cursor: 'pointer',
+                      }}
+                      onClick={togglePasswordVisibility}
+                    >
+                      <Image
+                        src={showPassword ? EyeOpen : EyeClose}
+                        alt="Toggle visibility"
+                        style={{ cursor: 'pointer' }}
+                      />
+                    </span>
                   </div>
                   <ErrorMessage
                     className="error"
@@ -338,36 +340,38 @@ const SecurityInfo = ({ data }: any) => {
                   />
                 </div>
                 <div className={`col-md-4 ${styles.mobile_css_sec}`}>
-                  <div className='form-floating position-relative'>
-
-               
-                  <Field
-                    type={showNewPassword ? 'text' : 'password'}
-                    className="form-control act-border-gray fs-20"
-                    name="newPass"
-                    id="newPass"
-                    autocomplete="off"
-                    placeholder=" "
-                  />
-                  <label htmlFor="floatingInput" className="form-label fs-20">
-                    Type your new password
-                  </label>
-                  <span
-                    className="position-absolute"
-                    style={{
-                      right: '-5px',
-                      top: '50%',
-                      transform: 'translateY(-50%)',
-                      cursor: 'pointer',
-                    }}
-                    onClick={toggleNewPasswordVisibility}
-                  >
-                    <Image
-                      src={showNewPassword ? EyeOpen : EyeClose}
-                      alt="Toggle visibility"
-                      style={{ cursor: 'pointer' }}
+                  <div className="form-floating position-relative">
+                    <Field
+                      type={showNewPassword ? 'text' : 'password'}
+                      className="form-control act-border-gray fs-20"
+                      name="newPass"
+                      id="newPass"
+                      autocomplete="off"
+                      placeholder=" "
                     />
-                  </span>
+                    <label
+                      htmlFor="floatingInput"
+                      className="form-label fs-20"
+                      style={{ paddingLeft: '0px' }}
+                    >
+                      Type your new password
+                    </label>
+                    <span
+                      className="position-absolute"
+                      style={{
+                        right: '-5px',
+                        top: '50%',
+                        transform: 'translateY(-50%)',
+                        cursor: 'pointer',
+                      }}
+                      onClick={toggleNewPasswordVisibility}
+                    >
+                      <Image
+                        src={showNewPassword ? EyeOpen : EyeClose}
+                        alt="Toggle visibility"
+                        style={{ cursor: 'pointer' }}
+                      />
+                    </span>
                   </div>
                   <ErrorMessage
                     className="error"
@@ -376,36 +380,38 @@ const SecurityInfo = ({ data }: any) => {
                   />
                 </div>
                 <div className="col-md-4 mobile-css-sec">
-                  <div className='form-floating position-relative'>
-
-                 
-                  <Field
-                  type={showConfirmPassword ? 'text' : 'password'}
-                    className="form-control act-border-gray fs-20"
-                    name="retypePass"
-                    id="retypePass"
-                    autocomplete="off"
-                    placeholder=" "
-                  />
-                  <label htmlFor="floatingInput" className="form-label fs-20">
-                    Retype your password
-                  </label>
-                  <span
-                    className="position-absolute"
-                    style={{
-                      right: '-5px',
-                      top: '50%',
-                      transform: 'translateY(-50%)',
-                      cursor: 'pointer',
-                    }}
-                    onClick={toggleConfirmPasswordVisibility}
-                  >
-                    <Image
-                      src={showConfirmPassword ? EyeOpen : EyeClose}
-                      alt="Toggle visibility"
-                      style={{ cursor: 'pointer' }}
+                  <div className="form-floating position-relative">
+                    <Field
+                      type={showConfirmPassword ? 'text' : 'password'}
+                      className="form-control act-border-gray fs-20"
+                      name="retypePass"
+                      id="retypePass"
+                      autocomplete="off"
+                      placeholder=" "
                     />
-                  </span>
+                    <label
+                      htmlFor="floatingInput"
+                      className="form-label fs-20"
+                      style={{ paddingLeft: '0px' }}
+                    >
+                      Retype your password
+                    </label>
+                    <span
+                      className="position-absolute"
+                      style={{
+                        right: '-5px',
+                        top: '50%',
+                        transform: 'translateY(-50%)',
+                        cursor: 'pointer',
+                      }}
+                      onClick={toggleConfirmPasswordVisibility}
+                    >
+                      <Image
+                        src={showConfirmPassword ? EyeOpen : EyeClose}
+                        alt="Toggle visibility"
+                        style={{ cursor: 'pointer' }}
+                      />
+                    </span>
                   </div>
                   <ErrorMessage
                     className="error"
