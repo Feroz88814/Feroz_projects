@@ -5,7 +5,7 @@ import {
   useRemoveBodyBorder,
   useWindowSize,
 } from '../../Common/Methods'
-import { Dropdown } from 'react-bootstrap'
+import { Dropdown, OverlayTrigger, Tooltip } from 'react-bootstrap'
 import { getDashboarddata, getLoggedInUser } from '../../../pages/api/dashboard'
 import Image from 'next/image'
 import HeadingComponent from '../Common/Title'
@@ -73,17 +73,29 @@ const Dashboard = () => {
         {name && <HeadingComponent title={`${name}'s Dashboard`} />}
         {isDesktop ? (
           <div className="act-btnContainer">
-            <div
-              className="act-btn act-border act-border-gray act-flexVr d-flex gap-2"
-              onClick={download}
-            >
-              <span>Download</span>
-              {loading ? (
-                <span className="spinner-border spinner-border-sm" />
-              ) : (
-                <Image src={downloadIcon} alt="download icon" />
+            <OverlayTrigger
+              overlay={(props) => (
+                <Tooltip {...props} className="onboardingTooltip">
+                  Your download will take a few minutes
+                </Tooltip>
               )}
-            </div>
+              delay={{ show: 250, hide: 250 }}
+              show={loading ? true : false}
+              defaultShow={false}
+              placement={isDesktop ? 'left' : 'bottom'}
+            >
+              <div
+                className="act-btn act-border act-border-gray act-flexVr d-flex gap-2"
+                onClick={download}
+              >
+                <span>Download</span>
+                {loading ? (
+                  <span className="spinner-border spinner-border-sm" />
+                ) : (
+                  <Image src={downloadIcon} alt="download icon" />
+                )}
+              </div>
+            </OverlayTrigger>
             <div
               className="act-btn act-border act-border-gray act-flexVr d-flex gap-2"
               onClick={updateMyprofile}
@@ -94,12 +106,24 @@ const Dashboard = () => {
           </div>
         ) : (
           <Dropdown className="act-mob-dropdown" align={{ lg: 'start' }}>
-            <Dropdown.Toggle
-              className="act-dropdow-overide"
-              id="dropdown-basic"
+            <OverlayTrigger
+              overlay={(props) => (
+                <Tooltip {...props} className="onboardingTooltip">
+                  Your download will take a few minutes
+                </Tooltip>
+              )}
+              delay={{ show: 250, hide: 250 }}
+              show={loading ? true : false}
+              defaultShow={false}
+              placement={isDesktop ? 'left' : 'bottom'}
             >
-              <Image src={dotIcon} alt="dot menu" />
-            </Dropdown.Toggle>
+              <Dropdown.Toggle
+                className="act-dropdow-overide"
+                id="dropdown-basic"
+              >
+                <Image src={dotIcon} alt="dot menu" />
+              </Dropdown.Toggle>
+            </OverlayTrigger>
 
             <Dropdown.Menu>
               <Dropdown.Item onClick={download}>Download</Dropdown.Item>

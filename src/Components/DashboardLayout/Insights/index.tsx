@@ -9,7 +9,9 @@ import {
   CapitalizeFirstLetter,
   showToast,
   useRemoveBodyBorder,
+  useWindowSize,
 } from '../../Common/Methods'
+import { OverlayTrigger, Tooltip } from 'react-bootstrap'
 
 const Insights = () => {
   useRemoveBodyBorder()
@@ -38,22 +40,38 @@ const Insights = () => {
     setDownload(true)
     setLoading(true)
   }
+  const { width } = useWindowSize()
+
+  const desktopWidthThreshold = 768
+  const isDesktop = width >= desktopWidthThreshold
 
   return (
     <div className={`${insights['act-maincontent-wrap']} pt-md-3`}>
       <div className="act-flexVr justify-content-between mb-3 mb-md-0">
         <HeadingComponent title="More Insights" backButton={true} />
-        <button
-          className="act-btn act-border act-border-gray act-btndownload"
-          onClick={downloadInsight}
-        >
-          <span>Download</span>
-          {loading ? (
-            <span className="spinner-border spinner-border-sm" />
-          ) : (
-            <Image src={downloadIcon} alt="download icon" />
+        <OverlayTrigger
+          overlay={(props) => (
+            <Tooltip {...props} className="onboardingTooltip">
+              Your download will take a few minutes
+            </Tooltip>
           )}
-        </button>
+          delay={{ show: 250, hide: 250 }}
+          show={download ? true : false}
+          defaultShow={false}
+          placement={isDesktop ? 'left' : 'bottom'}
+        >
+          <button
+            className="act-btn act-border act-border-gray act-btndownload"
+            onClick={downloadInsight}
+          >
+            <span>Download</span>
+            {loading ? (
+              <span className="spinner-border spinner-border-sm" />
+            ) : (
+              <Image src={downloadIcon} alt="download icon" />
+            )}
+          </button>
+        </OverlayTrigger>
       </div>
       {dashData && (
         <CardTabs
