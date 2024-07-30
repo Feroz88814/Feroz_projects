@@ -121,7 +121,7 @@ const Banner: React.FC<BannerProps> = ({
           autoPlay
           preload="auto"
           crossOrigin="anonymous"
-          // playsInline
+          playsInline
           tabIndex={0}
           poster={Poster.src}
         >
