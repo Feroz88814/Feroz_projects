@@ -15,6 +15,7 @@ interface CustomCardProps {
   content?: any // Define content prop
   activeTab?: any
   setActiveTab?: any
+  download?: any
 }
 
 const CustomCard: React.FC<CustomCardProps> = ({
@@ -29,7 +30,9 @@ const CustomCard: React.FC<CustomCardProps> = ({
   content, // Destructure content prop
   activeTab,
   setActiveTab,
+  download,
 }) => {
+  const custStyle = download ? { display: 'none' } : {}
   return (
     <div className="h-mob-100">
       {cardType && (
@@ -138,7 +141,7 @@ const CustomCard: React.FC<CustomCardProps> = ({
                   </div>
                 </div>
               ) : (
-                <div className="act-card-gradient h-100">
+                <div className="act-card-gradient h-100" style={custStyle}>
                   <div className={`${styles.act_recCard} act-cardrec`}>
                     <h3
                       className={`fw-semibold ${styles['act_recCard-title']}`}

@@ -10,13 +10,14 @@ const BarChart = dynamic(() => import('../../../Common/BarGraph/BarChart'), {
 })
 
 const PotentialContent = ({ dashData }: any) => {
-  console.log(dashData, 'Potential Comp')
   const { width } = useWindowSize()
 
   const isDesktop = width >= 768
   return (
     <div className="act-border-rec">
-      <div className={`${Insights['act-mob-flexVr']} act-flexVr justify-content-lg-between mb-4 mb-md-0`}>
+      <div
+        className={`${Insights['act-mob-flexVr']} act-flexVr justify-content-lg-between mb-4 mb-md-0`}
+      >
         <HeadingComponent title="Potential Career Earnings" subTitle={true} />
         {isDesktop && <NavBarGroup />}
       </div>
@@ -27,19 +28,23 @@ const PotentialContent = ({ dashData }: any) => {
               <p className="fs-18 fw-semibold">
                 Your estimated cumulative salary at the end of 10 years
               </p>
-              <BarChart
-                containerId="chart3"
-                value={10}
-                min={0}
-                max={100}
-                units={'%'}
-              />
+              {dashData && (
+                <BarChart
+                  containerId="chart3"
+                  value={10}
+                  min={0}
+                  max={100}
+                  units={'%'}
+                />
+              )}
               <span className="act-chart-tagline">
                 Based on data of public companies
               </span>
-              {!isDesktop && <div className='d-flex mt-4 justify-content-center'>
-                <NavBarGroup />
-              </div>}
+              {!isDesktop && (
+                <div className="d-flex mt-4 justify-content-center">
+                  <NavBarGroup />
+                </div>
+              )}
             </div>
           </Col>
         </Row>

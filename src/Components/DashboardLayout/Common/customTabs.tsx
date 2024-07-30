@@ -21,6 +21,8 @@ interface CustomTabsProps {
   onTabSelect: (index: number) => void
   layout?: 'buttonTabs' | 'horizontal' | 'normal' | 'navLink'
   selectedTab?: any
+  containerid?: any
+  download?: any
 }
 
 const CustomTabs: React.FC<CustomTabsProps> = ({
@@ -28,6 +30,8 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
   onTabSelect,
   layout = 'vertical',
   selectedTab,
+  containerid,
+  download,
 }) => {
   const [activeTab, setActiveTab] = useState(0)
   const tabRefs = useRef<(HTMLAnchorElement | null)[]>([])
@@ -82,6 +86,7 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
                 ? styles['act-cardtab-list-horizontal']
                 : styles['act-cardtab-list']
           }`}
+          id={containerid}
         >
           {tabsData.map((tab, index) => (
             <div
@@ -90,6 +95,7 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
                 activeTab === index ? 'active' : ''
               }`}
               onClick={() => handleTabSelect(index)}
+              id={index + 'download'}
             >
               {layout === 'buttonTabs' ? (
                 <button
@@ -124,12 +130,13 @@ const CustomTabs: React.FC<CustomTabsProps> = ({
                     title={tab.title}
                     description={tab.description || ''}
                     cardType="insights"
-                    collapsible
-                    isOpen={activeTab === index}
+                    collapsible={download ? false : true}
+                    isOpen={download ? true : activeTab === index}
                     onClick={() =>
                       setActiveTab(activeTab === index ? -1 : index)
                     }
                     content={tab.content}
+                    download={download}
                   />
                 )
               ) : /* 'normal' layout option */

@@ -87,7 +87,7 @@ const CardTabs = ({
           })
       })
     } else {
-      const sections = ['1download', '2download', '3download'] // IDs of the sections you want to capture
+      const sections = ['0download', '1download', '2download', '3download'] // IDs of the sections you want to capture
       const pdf = new jsPDF('p', 'mm', 'a4')
       pdf.text(`${name}'s Dashboard`, 12, 12)
 
@@ -99,7 +99,7 @@ const CardTabs = ({
           // Add image to the PDF
           if (i > 0) pdf.addPage() // Add a new page before adding the next section
           if (i === 0) {
-            pdf.addImage(imgData, 'PNG', 45, 15, 110, 280)
+            pdf.addImage(imgData, 'PNG', 45, 30, 110, 100)
           } else if (i === 1) {
             pdf.addImage(imgData, 'PNG', 45, 5, 110, 280)
           } else {
@@ -155,9 +155,11 @@ const CardTabs = ({
         tabsData={tabsData}
         onTabSelect={handleTabSelect}
         layout="horizontal"
+        containerid="moreinside"
+        download={download}
       />
       <div>
-        {isDesktop || download ? (
+        {isDesktop ? (
           <div id="moreInsight" style={{ marginBottom: '4rem' }}>
             {tabsData.map((tab, index) => (
               <div
