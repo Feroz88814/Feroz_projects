@@ -147,20 +147,20 @@ const PayContent = ({ dataset }: any) => {
 
   const tabsData = [
     {
-      title: 'MA Index',
+      title: 'Market Attractiveness (MA) Index',
       description: `Your Market Attractiveness based on pay, 
         performance and size of your current role..`,
       number: `${maIndex}`,
       content: <Content1 chartData={maIndex} />,
     },
     {
-      title: 'PV Index',
+      title: 'Price Value (PV) Index',
       description: 'Your pay matched with performance in your sector.',
       number: `${pvIndex}`,
       content: <Content2 chartData={pvIndex} />,
     },
     {
-      title: 'PM Index',
+      title: 'Market Pay (MP) Index',
       description: `Your pay matched with companies similar in size to your company.`,
       number: ``,
       content: <Content3 chartData={pmIndex} />,

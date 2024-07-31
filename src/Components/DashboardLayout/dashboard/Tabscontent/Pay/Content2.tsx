@@ -36,7 +36,7 @@ const Content2 = ({ chartData }: any) => {
       >
         {activeTab === 0 && (
           <>
-            <HeadingComponent title="PV Index" chartTitle={true} />
+            <HeadingComponent title="Price Value" chartTitle={true} />
             {chartData !== undefined && !isNaN(chartData) ? (
               <AnimatedGaugeChart
                 dataSet={chartData === 0 ? 0.5 : chartData}
@@ -58,7 +58,7 @@ const Content2 = ({ chartData }: any) => {
           <div
             className={`${styles['act-tchart-maincontent']} mx-auto py-md-4`}
           >
-            <HeadingComponent title="PV Index" chartTitle={true} />
+            <HeadingComponent title="Price Value" chartTitle={true} />
             <div className={styles['act-barchart-wrap']}>
               {/* <BarChart value={30} min={0} max={100} containerId="playbar2" /> */}
               {chartData !== undefined && !isNaN(chartData) ? (
