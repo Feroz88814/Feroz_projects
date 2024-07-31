@@ -5,6 +5,7 @@ import { Container } from 'react-bootstrap'
 import Image from 'next/image'
 import linkedin from '../../../../public/images/About/linkedin.svg'
 import styles from './leaders.module.scss'
+import Link from 'next/link'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -65,11 +66,13 @@ function Leaders({ teamcards, heading }: any) {
                   <div className={styles['leader-cardes-left']}>
                     <p className="fs-20 fw-medium">{teams.title}</p>
                     {teams?.linkedIn && (
-                      <Image
-                        className={`${styles['act-linkdinIcon']}`}
-                        src={linkedin}
-                        alt="Linkdin icon"
-                      />
+                      <Link href={teams?.linkedIn} target="_blank">
+                        <Image
+                          className={`${styles['act-linkdinIcon']}`}
+                          src={linkedin}
+                          alt="Linkdin icon"
+                        />
+                      </Link>
                     )}
                   </div>
                   <p className={`${styles.leader_card_des} fs-16 fw-reg mt-1`}>
