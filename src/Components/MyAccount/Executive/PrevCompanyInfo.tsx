@@ -348,6 +348,7 @@ const DynamicForm = ({
                               <label>End Date</label>
                               <BForm.Control
                                 type="text"
+                                pattern="[0-9]*"
                                 placeholder="MM/DD/YYYY"
                                 value={values.prevCompanies[index].end_date}
                                 onChange={(e) => {
