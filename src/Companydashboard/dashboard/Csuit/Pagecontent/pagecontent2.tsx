@@ -79,7 +79,7 @@ const PageContent2 = (props: any) => {
                 className={`${styles['field-label-suit']} form-floating mb-2`}
               >
                 <Field
-                  type="text"
+                  type="number"
                   className="form-control"
                   name="ticket_symbol"
                   id="ticket_symbol"
@@ -103,7 +103,7 @@ const PageContent2 = (props: any) => {
             <Col xs={6} sm={6} xl={6}>
               <div className={`${styles['field-label-suit']} form-floating`}>
                 <Field
-                  type="text"
+                  type="number"
                   className="form-control"
                   name="company_name"
                   id="company_name"

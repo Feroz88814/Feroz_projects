@@ -16,6 +16,9 @@
   @include respond(extralarge) {
     grid-template-columns: minmax(0, 30%) 1fr;
   }
+  @include respond(mobile) {
+    height: 100%;
+  }
 }
 
 .split-small {

@@ -60,7 +60,7 @@ const Step1 = ({ data, handleSelectedvalues, alldata }: any) => {
 
   useRemoveBodyBorder()
   return (
-    <div className='mt-3'>
+    <div className="mt-3">
       <h1 className={`${styles.act_stepsContent_heading} fw-semibold fs-32`}>
         Your company annual revenue is:
       </h1>
@@ -107,7 +107,7 @@ const Step1 = ({ data, handleSelectedvalues, alldata }: any) => {
           </>
         ))}
       </div>
-      <div className="form-floating form-group act-bgtransparent mt-5 mb-3 px-3 me-xl-5 pe-xl-5 col-md-10">
+      <div className="form-floating form-group act-bgtransparent mt-5 mb-3 me-xl-5 pe-xl-5 col-md-10">
         <RangeSlider
           min={parseInt(selectedRange.min)}
           max={selectedRange.max === '1' ? 1000 : parseInt(selectedRange.max)}

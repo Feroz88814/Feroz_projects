@@ -213,9 +213,7 @@ const PageContent2 = (props: any) => {
               </div>
             </div> */}
             <div className="work-exp-slider-4">
-              <p
-                className={`${styles['slide-range-1']} m-2  mt-4 fs-16 fw-medium`}
-              >
+              <p className={`${styles['slide-range-1']}  mt-4 fs-16 fw-medium`}>
                 Total Compensation Range
               </p>
               <div className="row">
@@ -224,7 +222,7 @@ const PageContent2 = (props: any) => {
                     className={`${styles['field-label-suit']} form-floating mb-2`}
                   >
                     <Field
-                      type="text"
+                      type="number"
                       className="form-control"
                       name="ticket_symbol"
                       id="ticket_symbol"
@@ -250,7 +248,7 @@ const PageContent2 = (props: any) => {
                     className={`${styles['field-label-suit']} form-floating`}
                   >
                     <Field
-                      type="text"
+                      type="number"
                       className="form-control"
                       name="company_name"
                       id="company_name"

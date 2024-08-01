@@ -26,7 +26,10 @@ const PersonalInfo = ({
     first_name: data?.firstname,
     last_name: data?.lastname,
     designation: data?.designation,
-    phone: data?.phone,
+    //phone: data?.phone,
+    phone: data?.phone?.startsWith('+')
+      ? data?.phone
+      : `+1${data?.phone ? data?.phone : ''}`,
     email: data?.email,
     pic: '',
   }
@@ -61,11 +64,30 @@ const PersonalInfo = ({
       .min(3, 'Last name must be at least 3 characters')
       .max(50, 'Last name must be less than 50 characters'),
     designation: Yup.string().required('Select your role'),
+    // phone: Yup.string()
+    //   .required('Enter your phone number')
+    //   .matches(
+    //     /^(?:\+1)?\d{10}$/,
+    //     'Phone number must be 10 digits long or start with +1 followed by 10 digits',
+    //   ),
     phone: Yup.string()
       .required('Enter your phone number')
       .matches(
         /^(?:\+1)?\d{10}$/,
         'Phone number must be 10 digits long or start with +1 followed by 10 digits',
+      )
+      .test(
+        'not-all-identical',
+        'Phone number cannot have all identical digits',
+        (value) => {
+          if (value.startsWith('+1')) {
+            const digits = value.slice(2).replace(/\D/g, '') // Remove non-digit characters after +1
+            return !/^(\d)\1{9}$/.test(digits) // Check if all 10 digits after +1 are identical
+          } else {
+            const digits = value.replace(/\D/g, '') // Remove non-digit characters
+            return !/^(\d)\1{9}$/.test(digits) // Check if all 10 digits are identical
+          }
+        },
       ),
   })
 

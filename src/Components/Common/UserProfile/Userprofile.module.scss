@@ -4,7 +4,7 @@
 .mContainer {
   @include respond(mobile) {
     position: absolute;
-    right: 0px;
+    right: 15px;
     // background: linear-gradient(
     //     0deg,
     //     rgba(222, 227, 251, 0.3) 0%,
@@ -13,7 +13,7 @@
     //   #fff;
     // padding: rem(10px) rem(5px);
     text-align: center;
-    top: 3.2rem;
+    top: 1.2rem;
   }
 }
 .profile_info {
