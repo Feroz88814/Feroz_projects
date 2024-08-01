@@ -307,7 +307,6 @@
   gap: rem(25px);
 
   @include respond(mobile) {
-    height: 50vh;
     justify-content: flex-end;
     width: 100%;
     padding-top: rem(62px);
