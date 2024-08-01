@@ -289,7 +289,7 @@
 }
 .form_mb_css {
   @include respond(mobile) {
-    margin-top: 25px;
+    margin-top: 25px !important;
   }
 }
 .button_btn_css {

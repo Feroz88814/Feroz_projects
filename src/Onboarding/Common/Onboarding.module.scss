@@ -65,7 +65,6 @@
   padding-inline: rem(15px);
 
   @include respond(mobile) {
-    padding-bottom: 0;
     height: 100%;
   }
 
@@ -201,12 +200,10 @@
 }
 
 .option_label {
-
   display: grid;
   grid-template-columns: auto auto;
   align-items: center;
   justify-content: flex-start;
-
 }
 
 .act_btn_group {

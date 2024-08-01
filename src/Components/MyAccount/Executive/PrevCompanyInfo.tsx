@@ -58,12 +58,81 @@ const DynamicForm = ({
           .matches(
             /^(0[1-9]|1[0-2])\/(0[1-9]|[12][0-9]|3[01])\/\d{4}$/,
             'Invalid Start Date',
+          )
+          .test(
+            'not-too-old',
+            'Start date must be within the last 50 years',
+            function (value) {
+              if (!value) return true // skip validation if date is not set
+
+              const today = new Date()
+              const fiftyYearsAgo = new Date(
+                today.getFullYear() - 50,
+                today.getMonth(),
+                today.getDate(),
+              )
+              const startDate = new Date(value.split('/').reverse().join('/'))
+
+              return startDate >= fiftyYearsAgo
+            },
+          )
+          .test(
+            'not-too-recent',
+            //'Start date must not be more than 5 years in the future',
+            'Start date must not be a future date',
+
+            function (value) {
+              if (!value) return true // skip validation if date is not set
+
+              const today = new Date()
+              const tenYearsFromNow = new Date(
+                today.getFullYear() + 1,
+                today.getMonth(),
+                today.getDate(),
+              )
+              const startDate = new Date(value.split('/').reverse().join('/'))
+
+              return startDate <= tenYearsFromNow
+            },
           ),
         end_date: Yup.string()
           .required('Enter the end date')
           .matches(
             /^(0[1-9]|1[0-2])\/(0[1-9]|[12][0-9]|3[01])\/\d{4}$/,
             'Invalid End Date',
+          )
+          .test(
+            'is-after-start_date',
+            'End date must be after start date',
+            function (value) {
+              const { start_date } = this.parent
+              if (!start_date || !value) return true // skip validation if either date is not set
+
+              const startDate = new Date(
+                start_date.split('/').reverse().join('/'),
+              )
+              const endDate = new Date(value.split('/').reverse().join('/'))
+              return endDate > startDate
+            },
+          )
+          .test(
+            'not-too-recent',
+            //'Start date must not be more than 5 years in the future',
+            'End date should not be more than 50 years from start date',
+
+            function (value) {
+              if (!value) return true // skip validation if date is not set
+
+              const today = new Date()
+              const tenYearsFromNow = new Date(
+                today.getFullYear() + 50,
+                today.getMonth(),
+                today.getDate(),
+              )
+              const startDate = new Date(value.split('/').reverse().join('/'))
+
+              return startDate <= tenYearsFromNow
+            },
           ),
         location: Yup.string().required('Enter your location'),
         industry: Yup.string().required('Enter your industry'),
@@ -209,6 +278,7 @@ const DynamicForm = ({
                               <label>Start Date</label>
                               <BForm.Control
                                 type="text"
+                                pattern="[0-9]*"
                                 placeholder="MM/DD/YYYY"
                                 value={values.prevCompanies[index].start_date}
                                 onChange={(e) => {
