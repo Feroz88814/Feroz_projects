@@ -7,7 +7,7 @@ import { CapitalizeFirstLetter, showToast } from '../Methods'
 import { authLogout } from '../../../pages/api/auth'
 import { getUserType } from '../../../pages/api/onboarding'
 
-const UserProfile = ({ role }: any) => {
+const UserProfile = () => {
   const { userLoggedIn, setUserLoggedIn } = React.useContext(CommonContext)
   const [isOpen, setIsOpen] = useState(false)
   const router = useRouter()
@@ -29,7 +29,7 @@ const UserProfile = ({ role }: any) => {
   const [user, setUser] = useState<any>(null)
 
   const myRole = user?.user_type === 'CLevelSuccessor' ? user.user_role : ''
-  console.log('raj', role)
+  //console.log('raj', role)
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const token = localStorage.getItem('actu_token')
