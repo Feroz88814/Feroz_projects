@@ -12,6 +12,7 @@ import {
   useWindowSize,
 } from '../../Common/Methods'
 import { OverlayTrigger, Tooltip } from 'react-bootstrap'
+import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
 
 const Insights = () => {
   useRemoveBodyBorder()
@@ -19,11 +20,13 @@ const Insights = () => {
   const [loading, setLoading] = useState(false)
   const [download, setDownload] = useState(false)
   const [name, setName] = useState<any>()
-
+  const [initialLoading, setInitialLoading] = useState(false)
   useEffect(() => {
+    setInitialLoading(true)
     getDashboarddata()
       .then((res: any) => setDashdata(res.data?.answersdata))
       .catch((err) => showToast(err.message))
+      .finally(() => setInitialLoading(false))
 
     const loggedInuser: any = getLoggedInUser()
     if (loggedInuser) {
@@ -82,6 +85,7 @@ const Insights = () => {
           name={name}
         />
       )}
+      {initialLoading && <ModalOverlay />}
     </div>
   )
 }
