@@ -30,8 +30,10 @@ const PotentialContent = ({ dashData }: any) => {
               </p>
               {dashData && (
                 <BarChart
+                  errorLabel={true}
+                  errorText={'Coming soon'}
                   containerId="chart3"
-                  value={10}
+                  value={''}
                   min={0}
                   max={100}
                   units={'%'}

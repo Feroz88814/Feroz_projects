@@ -63,7 +63,9 @@ const PeformanceContent = ({ dataset }: any) => {
           : revenue_growth[0]?.answer,
     })
       .then((res: any) => setRevGrow(res.data))
-      .catch((err) => showToast(err.message))
+      .catch((err) => {
+        !err.response ? showToast('Networ Error') : showToast(err.message)
+      })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dataset])
 
@@ -76,13 +78,17 @@ const PeformanceContent = ({ dataset }: any) => {
           : gross_growth[0]?.answer,
     })
       .then((res: any) => setMarGrow(res.data))
-      .catch((err) => showToast(err.message))
+      .catch((err) => {
+        !err.response ? showToast('Networ Error') : showToast(err.message)
+      })
     getEPSGrowthData({
       industry,
       epsGrowthprct: getvalueGrowth[0]?.answer,
     })
       .then((res) => setValGrow(res.data))
-      .catch((err) => showToast(err.message))
+      .catch((err) => {
+        !err.response ? showToast('Networ Error') : showToast(err.message)
+      })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 

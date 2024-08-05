@@ -7,6 +7,7 @@ import Content3 from '../Tabscontent/Play/Content3'
 import {
   currencyConverter,
   getRolesAverageValues,
+  showToast,
   useWindowSize,
 } from '../../../Common/Methods'
 import {
@@ -76,7 +77,9 @@ const PlayContent = ({ dataset }: any) => {
     }
     getRevenueComparisonData(reqBody)
       .then((res: any) => setRevChart(res.data))
-      .catch((err: any) => console.log(err))
+      .catch((err) => {
+        !err.response ? showToast('Networ Error') : showToast(err.message)
+      })
     getNoofEmployee({
       industry_grp: industry,
       no_of_emp: sizeOfEmp[0]?.answer,

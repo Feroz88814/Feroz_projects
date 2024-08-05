@@ -101,11 +101,13 @@ const MyAccountExecutive: React.FC<DashboardLayoutProps> = () => {
     setLoading(true)
     getProfileDetails()
       .then((res) => {
-        setSavedData(res.data.data[0])
-        setCurCompany(res.data.data[0]?.userAnswers[0])
+        setSavedData(res?.data?.data[0])
+        setCurCompany(res?.data?.data[0]?.userAnswers[0])
         setLoading(false)
       })
-      .catch((err) => showToast(err.message))
+      .catch((err) => {
+        !err.response ? showToast('Networ Error') : showToast(err.message)
+      })
     //.finally(() => setLoading(false))
   }, [curStatusChanged])
 

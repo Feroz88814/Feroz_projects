@@ -55,10 +55,11 @@ const Content1 = ({ chartData }: any) => {
             /> */}
             {chartData !== undefined && !isNaN(chartData) ? (
               <AnimatedGaugeChart
-                dataSet={chartData === 0 ? 0.5 : chartData}
-                min={0.5}
+                dataSet={chartData}
+                min={chartData === 0 ? 0 : 0.5}
                 max={1.5}
                 containerId="sizeRevenue1"
+                errorLabel={true}
               />
             ) : (
               <h3

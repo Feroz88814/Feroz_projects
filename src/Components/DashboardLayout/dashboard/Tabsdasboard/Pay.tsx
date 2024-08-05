@@ -150,13 +150,13 @@ const PayContent = ({ dataset }: any) => {
       title: 'Market Attractiveness (MA) Index',
       description: `Your Market Attractiveness based on pay, 
         performance and size of your current role..`,
-      number: `${maIndex}`,
+      number: ``,
       content: <Content1 chartData={maIndex} />,
     },
     {
       title: 'Price Value (PV) Index',
       description: 'Your pay matched with performance in your sector.',
-      number: `${pvIndex}`,
+      number: ``,
       content: <Content2 chartData={pvIndex} />,
     },
     {

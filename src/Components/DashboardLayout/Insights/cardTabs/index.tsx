@@ -99,7 +99,9 @@ const CardTabs = ({
           // Add image to the PDF
           if (i > 0) pdf.addPage() // Add a new page before adding the next section
           if (i === 0) {
-            pdf.addImage(imgData, 'PNG', 45, 30, 110, 100)
+            pdf.addImage(imgData, 'PNG', 45, 15, 110, 280)
+          } else if (i === 3) {
+            pdf.addImage(imgData, 'PNG', 45, 5, 110, 100)
           } else if (i === 1) {
             pdf.addImage(imgData, 'PNG', 45, 5, 110, 280)
           } else {
@@ -116,10 +118,11 @@ const CardTabs = ({
 
   const tabsData = [
     {
-      title: 'Potential Earnings',
-      description: 'Potential career earnings refer to ---',
-      content: <PotentialContent dashData={dashData} />,
+      title: 'Market Comparison',
+      description: 'Industry group comparison',
+      content: <MarketContent dashData={dashData} />,
     },
+
     {
       title: 'Productivity Ratios',
       description: 'Difference between you and the highest paid median',
@@ -131,9 +134,9 @@ const CardTabs = ({
       content: <CompensationContent dashData={dashData} />,
     },
     {
-      title: 'Market Comparison',
-      description: 'Industry group comparison',
-      content: <MarketContent dashData={dashData} />,
+      title: 'Potential Earnings',
+      description: 'Potential career earnings refer to ---',
+      content: <PotentialContent dashData={dashData} />,
     },
   ]
 

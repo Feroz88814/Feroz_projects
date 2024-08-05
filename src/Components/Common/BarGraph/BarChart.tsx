@@ -5,7 +5,15 @@ import am4themes_animated from '@amcharts/amcharts4/themes/animated'
 
 am4core.useTheme(am4themes_animated)
 
-function BarChart({ containerId, value, min, max, units, errorLabel }: any) {
+function BarChart({
+  containerId,
+  value,
+  min,
+  max,
+  units,
+  errorLabel,
+  errorText,
+}: any) {
   const unitsvalue = units === undefined ? '' : units
   const chartRef = useRef<any>(null)
   useEffect(() => {
@@ -124,13 +132,15 @@ function BarChart({ containerId, value, min, max, units, errorLabel }: any) {
 
       noDataMessagecontainer.align = 'center'
       noDataMessagecontainer.isMeasured = false
-      noDataMessagecontainer.x = am4core.percent(62)
+      noDataMessagecontainer.x = am4core.percent(50)
       noDataMessagecontainer.horizontalCenter = 'middle'
       noDataMessagecontainer.y = am4core.percent(50)
       noDataMessagecontainer.verticalCenter = 'middle'
-      // noDataMessagecontainer.layout = 'vertical'
+      //noDataMessagecontainer.layout = 'vertical'
       const messageLabel = noDataMessagecontainer.createChild(am4core.Label)
-      messageLabel.text = 'Not enough results to compare'
+      messageLabel.text = errorText
+        ? errorText
+        : 'Not enough results to compare'
       messageLabel.padding(50, 80, 50, 80)
       //messageLabel.textAlign = 'middle'
       messageLabel.wrap = true
@@ -139,12 +149,12 @@ function BarChart({ containerId, value, min, max, units, errorLabel }: any) {
       messageLabel.fill = am4core.color('#326DE0')
     }
 
-  //   return () => {
-  //     chart.dispose()
-  //   }
-  // }, [containerId, value, min, max, errorLabel])
+    //   return () => {
+    //     chart.dispose()
+    //   }
+    // }, [containerId, value, min, max, errorLabel])
 
-  // useEffect(() => {
+    // useEffect(() => {
     if (chartRef.current) {
       let chart = chartRef.current
 

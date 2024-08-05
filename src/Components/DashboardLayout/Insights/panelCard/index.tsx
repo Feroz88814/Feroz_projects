@@ -52,6 +52,7 @@ const PanelCard = ({ title, number, value, containerId, highlight }: any) => {
         }`}
       >
         <BarChart
+          errorLabel={true}
           containerId={containerId}
           value={chartValue}
           min={min}

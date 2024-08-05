@@ -107,13 +107,17 @@ const SeeAllIndex = ({ dataset }: any) => {
           : gross_growth[0]?.answer,
     })
       .then((res: any) => setMarGrow(res.data))
-      .catch((err) => showToast(err.message))
+      .catch((err) => {
+        !err.response ? showToast('Networ Error') : showToast(err.message)
+      })
     getEPSGrowthData({
       industry,
       epsGrowthprct: getvalueGrowth[0]?.answer,
     })
       .then((res) => setValGrow(res.data))
-      .catch((err) => showToast(err.message))
+      .catch((err) => {
+        !err.response ? showToast('Networ Error') : showToast(err.message)
+      })
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
@@ -204,7 +208,9 @@ const SeeAllIndex = ({ dataset }: any) => {
         revenue: Number(sizeOfRevenue[0]?.answer),
       })
         .then((res: any) => setRevChart(res.data))
-        .catch((err: any) => console.log(err))
+        .catch((err) => {
+          !err.response ? showToast('Networ Error') : showToast(err.message)
+        })
 
       getRevenueGrowthData({
         industry: industry,
@@ -214,7 +220,9 @@ const SeeAllIndex = ({ dataset }: any) => {
             : revenue_growth[0]?.answer,
       })
         .then((res: any) => setRevGrow(res.data?.Yours))
-        .catch((err: any) => console.log(err))
+        .catch((err) => {
+          !err.response ? showToast('Networ Error') : showToast(err.message)
+        })
 
       getMAIndex({
         industry: industry,
@@ -337,7 +345,7 @@ const SeeAllIndex = ({ dataset }: any) => {
           description: 'Your pay matched with performance in your sector.',
         },
         {
-          name: 'PM Index',
+          name: 'MP Index',
           value: `${pmIndex}`,
           dataSet: pmIndex,
           containerId: 'pmIndex',
@@ -426,18 +434,14 @@ const SeeAllIndex = ({ dataset }: any) => {
                           !isNaN(metric.dataSet) ? (
                           <AnimatedGaugeChart
                             errorLabel={true}
-                            dataSet={
-                              (metric.name === 'MA Index' ||
-                                metric.name === 'PV Index') &&
-                              metric.dataSet === 0
-                                ? 0.5
-                                : metric.dataSet
-                            }
+                            dataSet={metric.dataSet}
                             containerId={metric.containerId}
                             min={
                               metric.name === 'MA Index' ||
                               metric.name === 'PV Index'
-                                ? 0.5
+                                ? metric.dataSet === 0
+                                  ? 0
+                                  : 0.5
                                 : 0
                             }
                             max={

@@ -71,7 +71,7 @@ const Active = ({
   return (
     <Container fluid>
       <Row style={{ padding: '0 !important' }}>
-        {user.some(
+        {user?.some(
           (u) =>
             u.shortlisted_status !== 'Decline' && u.offer_status !== 'Declined',
         ) ? (

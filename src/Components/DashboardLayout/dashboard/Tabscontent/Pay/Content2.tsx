@@ -39,10 +39,11 @@ const Content2 = ({ chartData }: any) => {
             <HeadingComponent title="Price Value" chartTitle={true} />
             {chartData !== undefined && !isNaN(chartData) ? (
               <AnimatedGaugeChart
-                dataSet={chartData === 0 ? 0.5 : chartData}
-                min={0.5}
+                dataSet={chartData}
+                min={chartData === 0 ? 0 : 0.5}
                 max={1.5}
                 containerId="pvplayguage2"
+                errorLabel={true}
               />
             ) : (
               <h3

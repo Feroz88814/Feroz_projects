@@ -48,7 +48,8 @@ function Leaders({ teamcards, heading }: any) {
         <div className={`${styles.leader_grid} gsp-team-wrap`}>
           {teamcards?.map((teams: any, index: any) => (
             <div key={index} className={`${styles.leader_card} gsp-team`}>
-              <div className={styles.bg_shape}>
+              {/* <div className={styles.bg_shape}> */}
+              <div>
                 <Image
                   className="w-100 h-auto"
                   width={150}

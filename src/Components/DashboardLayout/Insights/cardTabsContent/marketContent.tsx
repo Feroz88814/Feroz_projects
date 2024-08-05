@@ -134,6 +134,7 @@ const MarketContent = ({ dashData }: any) => {
               <AnimatedGaugeChart
                 dataSet={baseSalary}
                 containerId="annualchartdiv1"
+                errorLabel={true}
               />
             ) : (
               <h3
@@ -167,6 +168,7 @@ const MarketContent = ({ dashData }: any) => {
                 <AnimatedGaugeChart
                   dataSet={targetBonus}
                   containerId={'annualcash'}
+                  errorLabel={true}
                 />
               ) : (
                 <h3
@@ -199,6 +201,7 @@ const MarketContent = ({ dashData }: any) => {
               <AnimatedGaugeChart
                 dataSet={annualStock}
                 containerId={'stockchartdiv3'}
+                errorLabel={true}
               />
             ) : (
               <h3

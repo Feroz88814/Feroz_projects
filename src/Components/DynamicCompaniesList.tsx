@@ -36,7 +36,9 @@ const DynamicCompaniesList = ({
               setCompanies([Obj])
             }
           })
-          .catch((err) => showToast(err.message))
+          .catch((err) => {
+            !err.response ? showToast('Networ Error') : showToast(err.message)
+          })
           .finally(() => setLoading(false))
       }, 1000)
     }

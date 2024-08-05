@@ -23,7 +23,7 @@ const Content1 = ({ chartData }: any) => {
   return (
     <div>
       <div className={`${styles['act-flex-inline']} mb-md-4`}>
-        <HeadingComponent title="PM Index" subTitle={true} />
+        <HeadingComponent title="MP Index" subTitle={true} />
         <CustomTabs
           tabsData={tabsData}
           onTabSelect={handleTabSelect}
@@ -44,6 +44,7 @@ const Content1 = ({ chartData }: any) => {
                 min={0}
                 max={100}
                 containerId="pmplayguage3"
+                errorLabel={true}
               />
             ) : (
               <h3
