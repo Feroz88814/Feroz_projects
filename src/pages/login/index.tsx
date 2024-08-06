@@ -5,6 +5,7 @@ import Leftvideo from '../../Onboarding/Common/leftVideo'
 import LoginForm from '../../Components/loginForm'
 import {
   isuserLoggedIn,
+  showToast,
   useRemoveBodyBorder,
 } from '../../Components/Common/Methods'
 import { useRouter } from 'next/router'
@@ -17,6 +18,11 @@ const Login = () => {
   React.useEffect(() => {
     if (isuserLoggedIn()) {
       router.push('/executive-dashboard/dashboard')
+    }
+    const message = localStorage.getItem('toastMessage')
+    if (message) {
+      showToast(message)
+      localStorage.removeItem('toastMessage')
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])

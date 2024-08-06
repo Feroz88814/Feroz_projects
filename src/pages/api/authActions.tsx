@@ -50,6 +50,10 @@ api.interceptors.response.use(
         // localStorage.removeItem('industry')
         // Handle refresh token error or redirect to login
         localStorage.clear()
+        localStorage.setItem(
+          'toastMessage',
+          'Session expired. Please login again',
+        )
         window.location.href = '/login'
       }
     }

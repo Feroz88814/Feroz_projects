@@ -46,6 +46,10 @@ api.interceptors.response.use(
         Cookies.remove('authToken', { path: '' })
         localStorage.clear()
         // Handle refresh token error or redirect to login
+        localStorage.setItem(
+          'toastMessage',
+          'Session expired. Please login again',
+        )
         window.location.href = '/companies/login'
       }
     }
