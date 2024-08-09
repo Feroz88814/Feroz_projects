@@ -306,6 +306,10 @@
   flex-direction: column;
   gap: rem(25px);
 
+  .act_usbased {
+    color: var(--bg-primary-600);
+    font-weight: 500;
+  }
   @include respond(mobile) {
     justify-content: flex-end;
     width: 100%;

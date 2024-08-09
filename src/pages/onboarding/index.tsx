@@ -160,7 +160,7 @@ const OnboardingIndexPage: React.FC = () => {
         </div>
         <div style={{ minHeight: '200px' }}></div>
         <div className={styles.act_stepsFooter}>
-          <p className="fs-18">
+          <p className={`${styles.act_usbased} fs-18`}>
             Actualized is currently available exclusively to executives based in
             the US
           </p>

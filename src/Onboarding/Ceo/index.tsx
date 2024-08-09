@@ -232,7 +232,7 @@ const CEOPage = (props: VideoTypeProps) => {
             >
               {loading ? 'Loading...' : 'Continue'}
             </button>
-            <p className="fs-18">
+            <p className={`${styles.act_usbased} fs-18`}>
               Actualized is currently available exclusively to executives based
               in the US
             </p>
