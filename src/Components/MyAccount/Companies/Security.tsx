@@ -602,6 +602,7 @@ const SecurityInfo = ({ data, predata }: any) => {
                                         : true
                                     }
                                     options={options}
+                                    labelShow
                                   />
                                 )}
                               />

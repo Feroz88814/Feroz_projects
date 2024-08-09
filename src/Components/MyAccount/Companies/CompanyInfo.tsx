@@ -72,7 +72,6 @@ const CompanyInfo = ({
       label: el.items,
     }),
   )
-  console.log(postdata, 'postdatapostdata')
   const validationSchema = Yup.object({
     company_name: Yup.string().required('Enter your company name'),
     website_url: Yup.string()

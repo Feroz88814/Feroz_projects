@@ -1,4 +1,4 @@
-import React, { ReactNode, useEffect, useState } from 'react'
+import React, { lazy, ReactNode, Suspense, useEffect, useState } from 'react'
 import { Card, Tab } from 'react-bootstrap'
 import {
   CapitalizeFirstLetter,
@@ -7,20 +7,25 @@ import {
 } from '../../Common/Methods'
 import myacccountStyle from '../Myaccount.module.scss'
 import CustomTabs from '../../DashboardLayout/Common/customTabs'
-import PersonalInfo from './PersonalInfo'
-import CompanyInfo from './CompanyInfo'
-import SecurityInfo from './Security'
-import MemberShip from './MemberShip'
-import CommunicationsPref from './CommunicationPref'
+
 import {
   getLoggedInUser,
   getProfileData,
 } from '../../../pages/api/companiesLite'
 import Datafetch from '../../../Buildprofile/DataFetching'
 import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
+
 interface DashboardLayoutProps {
   children?: ReactNode
 }
+
+// Lazy load components
+const LazyPersonalInfo = lazy(() => import('./PersonalInfo'))
+const LazyCompanyInfo = lazy(() => import('./CompanyInfo'))
+const LazySecurityInfo = lazy(() => import('./Security'))
+const LazyMemberShip = lazy(() => import('./MemberShip'))
+const LazyCommunicationsPref = lazy(() => import('./CommunicationPref'))
+
 const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
   const { data, postdata } = Datafetch('public')
   useRemoveBodyBorder()
@@ -28,6 +33,7 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
 
   const [loading, setLoading] = useState(false)
   const [reLoad, setReload] = useState<any>()
+  const [loadedTabs, setLoadedTabs] = useState<number[]>([])
 
   useEffect(() => {
     if (reLoad || reLoad === undefined) {
@@ -88,47 +94,48 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
     // },
   ]
 
-  // Tab components
-  const Tab1Content = () => (
-    <PersonalInfo
-      data={myaccount?.personalInfo}
-      predata={data}
-      postdata={postdata}
-      // setLoading={setLoading}
-      // setReload={setReload}
-      setActiveTab={setActiveTab}
-    />
-  )
-  const Tab2Content = () =>
-    postdata && (
-      <CompanyInfo
-        companydata={users}
-        data={data}
-        postdata={postdata}
-        // setLoading={setLoading}
-        // setReload={setReload}
-        // setActiveTab={setActiveTab}
-      />
-    )
-
-  const Tab3Content = () => <SecurityInfo data={users} predata={data} />
-  const Tab4Content = () => <MemberShip companydata={myaccount?.companyInfo} />
-  const Tab5Content = () => <CommunicationsPref />
-
-  const tabComponents = [
-    Tab1Content,
-    Tab2Content,
-    Tab3Content,
-    Tab4Content,
-    Tab5Content,
-  ]
   const params = window.location.hash.substring(1)
   const active = tabsData.findIndex((va) => va.key === params)
   const [activeTab, setActiveTab] = useState(active !== -1 ? active : 0)
-  const TabContentComponent = tabComponents[activeTab]
+  //const TabContentComponent = tabComponents[0]
+  // Mark the active tab as loaded
+  useEffect(() => {
+    if (!loadedTabs.includes(activeTab)) {
+      setLoadedTabs((prevTabs) => [...prevTabs, activeTab])
+    }
+  }, [activeTab, loadedTabs])
 
   const handleTabSelect = (index: number) => {
     setActiveTab(index)
+  }
+  const renderTabContent = () => {
+    switch (activeTab) {
+      case 0:
+        return (
+          <LazyPersonalInfo
+            data={myaccount?.personalInfo}
+            predata={data}
+            postdata={postdata}
+            setActiveTab={setActiveTab}
+          />
+        )
+      case 1:
+        return (
+          <LazyCompanyInfo
+            companydata={users}
+            data={data}
+            postdata={postdata}
+          />
+        )
+      case 2:
+        return <LazySecurityInfo data={users} predata={data} />
+      case 3:
+        return <LazyMemberShip companydata={myaccount?.companyInfo} />
+      case 4:
+        return <LazyCommunicationsPref />
+      default:
+        return null
+    }
   }
 
   return (
@@ -152,9 +159,19 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
                   selectedTab={activeTab}
                 />
               </Card>
-              {users && TabContentComponent && postdata.length > 0 && (
-                <TabContentComponent />
-              )}
+              {users &&
+                postdata.length > 0 &&
+                loadedTabs.includes(activeTab) && (
+                  <Suspense
+                    fallback={
+                      <div>
+                        <ModalOverlay />
+                      </div>
+                    }
+                  >
+                    {renderTabContent()}
+                  </Suspense>
+                )}
             </>
           )}
         </Tab.Container>
