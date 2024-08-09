@@ -233,6 +233,10 @@ const CEOPage = (props: VideoTypeProps) => {
               {loading ? 'Loading...' : 'Continue'}
             </button>
             <p className="fs-18">
+              Actualized is currently available exclusively to executives based
+              in the US
+            </p>
+            <p className="fs-18">
               Not sure how Actualized works?{' '}
               <Link
                 className="act-link act-link--pri text-capitalize"

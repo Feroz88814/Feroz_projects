@@ -131,7 +131,7 @@ const OnboardingIndexPage: React.FC = () => {
         <span
           className={`${styles.act_onboardtitle} fw-semibold d-block fs-32`}
         >
-          I am a:
+          I am a US-based:
         </span>
         <div
           className={`${styles.act_radiogroup1} act-custom-radio text-center flex-column`}
@@ -157,6 +157,13 @@ const OnboardingIndexPage: React.FC = () => {
               {option.label}
             </label>
           ))}
+        </div>
+        <div style={{ minHeight: '200px' }}></div>
+        <div className={styles.act_stepsFooter}>
+          <p className="fs-18">
+            Actualized is currently available exclusively to executives based in
+            the US
+          </p>
         </div>
         {loading && <ModalOverlay />}
       </div>
