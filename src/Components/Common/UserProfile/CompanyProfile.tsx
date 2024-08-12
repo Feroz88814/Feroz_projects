@@ -50,9 +50,7 @@ const CompanyProfile = () => {
             </div>
             {isOpen && (
               <ul className={styles.user_profile}>
-                <li
-                  onClick={() => router.push('/executive-dashboard/dashboard')}
-                >
+                <li onClick={() => router.push('/companieslite/portfolio')}>
                   Portfolio
                 </li>
                 <li onClick={handleLogout}>Logout</li>
