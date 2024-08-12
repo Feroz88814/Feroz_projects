@@ -75,7 +75,7 @@ const DashboardLayout: React.FC<DashboardLayoutProps> = ({
         (user?.last_name
           ? ' ' + CapitalizeFirstLetter(user?.last_name)
           : '')) ||
-    'John Doe'
+    '--'
   const role = user?.user_role
     ? typeof user?.user_role === 'object'
       ? user?.user_role[0].match(/\((.*?)\)/)

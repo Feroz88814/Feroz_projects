@@ -129,7 +129,7 @@ const OnboardingIndexPage: React.FC = () => {
           <UserProfile />
         </div>
         <span
-          className={`${styles.act_onboardtitle} fw-semibold d-block fs-32`}
+          className={`${styles.act_onboardtitle} fw-semibold d-block fs-20`}
         >
           I am a US-based:
         </span>
