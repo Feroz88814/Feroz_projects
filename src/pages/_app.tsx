@@ -30,7 +30,7 @@ const MyApp: React.FC<AppProps> = ({ Component, pageProps }) => {
   const pathname = usePathname()
   React.useEffect(() => {
     // Initialize Google Analytics with your Tracking ID
-    ReactGA.initialize('G-SDT0RD04VJ')
+    ReactGA.initialize('G-C10810Z7SY')
     ReactGA.pageview(pathname)
     const utmMatch = router.asPath.match(/utm_value=([^&]*)/)
     const utmValue = utmMatch ? utmMatch[1] : null
