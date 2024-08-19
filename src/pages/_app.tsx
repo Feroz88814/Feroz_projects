@@ -30,7 +30,10 @@ const MyApp: React.FC<AppProps> = ({ Component, pageProps }) => {
   const pathname = usePathname()
 
   // Initialize Google Analytics with your Tracking ID
-  ReactGA.initialize('G-C10810Z7SY')
+  //DEV
+  //ReactGA.initialize('G-C10810Z7SY')
+  //PROD
+  ReactGA.initialize('G-SDT0RD04VJ')
 
   React.useEffect(() => {
     ReactGA.send({ hitType: 'pageview', page: pathname })
