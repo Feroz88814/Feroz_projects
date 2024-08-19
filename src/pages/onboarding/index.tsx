@@ -16,6 +16,7 @@ import { getLoggedInUser } from '../api/dashboard'
 import { CommonContext } from '../../Components/Common/GlobalContext'
 import ModalOverlay from '../../Onboarding/Common/screenOverlay'
 import Link from 'next/link'
+import Head from 'next/head'
 
 const Leftvideo = dynamic(() => import('../../Onboarding/Common/leftVideo'), {
   ssr: false,
@@ -113,6 +114,9 @@ const OnboardingIndexPage: React.FC = () => {
 
   return (
     <div className={styles.act_gridsplit}>
+      <Head>
+        <title>Actualized | Let’s get started</title>
+      </Head>
       <Leftvideo />
       <div className={styles.act_onboardContent}>
         <div className={styles.act_mobileLogo}>

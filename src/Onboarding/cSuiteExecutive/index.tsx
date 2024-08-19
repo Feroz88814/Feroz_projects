@@ -21,6 +21,7 @@ import {
   showToast,
 } from '../../Components/Common/Methods'
 import UserProfile from '../../Components/Common/UserProfile'
+import Head from 'next/head'
 const CsuiteExecutive = (props: VideoTypeProps) => {
   const { setIsVideoSmall } = props
 
@@ -179,6 +180,9 @@ const CsuiteExecutive = (props: VideoTypeProps) => {
           className={`${styles.act_onboardContent} ${styles.act_onboardContent__steps} position-relative`}
         >
           <ProgressBar totalSteps={totalSteps} currentStep={currentStep} />
+          <Head>
+            <title>Actualized | Onboarding</title>
+          </Head>
 
           <div className={`${styles.act_stepscontainer}`}>
             {currentStep > 0 && (

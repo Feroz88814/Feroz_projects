@@ -30,6 +30,7 @@ import {
 } from '../../../pages/api/onboarding'
 import { scrollTop, showToast } from '../../../Components/Common/Methods'
 import AnnualSalary from './AnnualSalary'
+import Head from 'next/head'
 
 const RightSideContent = ({ setIsVideoSmall }: any) => {
   const router = useRouter()
@@ -442,6 +443,10 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
 
   return (
     <>
+      <Head>
+        <title>Actualized | Onboarding</title>
+      </Head>
+
       {data.length > 0 ? (
         <div
           id="div"

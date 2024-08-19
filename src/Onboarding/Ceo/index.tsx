@@ -19,6 +19,7 @@ import {
   showToast,
 } from '../../Components/Common/Methods'
 import UserProfile from '../../Components/Common/UserProfile'
+import Head from 'next/head'
 const CEOPage = (props: VideoTypeProps) => {
   const { setIsVideoSmall } = props
 
@@ -172,6 +173,9 @@ const CEOPage = (props: VideoTypeProps) => {
         >
           {/* Steps container */}
           <ProgressBar totalSteps={totalSteps} currentStep={currentStep} />
+          <Head>
+            <title>Actualized | Onboarding</title>
+          </Head>
 
           {/* steps */}
           <div className={`${styles.act_stepscontainer}`}>

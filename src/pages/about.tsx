@@ -6,28 +6,32 @@ import Banner from '../Components/Home/Banner'
 import bannerfig from '../../public/images/About/banner.jpg'
 import { base_url } from './api/base'
 import axios from 'axios'
+import Head from 'next/head'
 
 function about({ data, error }: any) {
   console.log('raj', data, error)
   return (
     <>
+      <Head>
+        <title>Actualized | About us</title>
+      </Head>
       <Banner
-        Bannervideo= {false}
-        imgUrl= {bannerfig}
+        Bannervideo={false}
+        imgUrl={bannerfig}
         bannerText={data?.banner?.heading}
       />
-       <LeadershipHub
-          heading={data?.intro.heading}
-          subText={data?.intro.content}
-        />
-        <Leaders heading={data?.teams.heading} teamcards={data.teams.cards} />
-        <Journey 
-        heading={data?.hero.heading}  
-        buttonText={data?.hero?.cta_text} 
+      <LeadershipHub
+        heading={data?.intro.heading}
+        subText={data?.intro.content}
+      />
+      <Leaders heading={data?.teams.heading} teamcards={data.teams.cards} />
+      <Journey
+        heading={data?.hero.heading}
+        buttonText={data?.hero?.cta_text}
         url={data?.hero?.cta_link}
         buttonTexttwo={data?.hero?.cta_text_two}
         urlTwo={data?.hero?.cta_link_two}
-        />
+      />
     </>
   )
 }

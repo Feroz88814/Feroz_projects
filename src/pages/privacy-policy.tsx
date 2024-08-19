@@ -3,9 +3,13 @@ import axios from 'axios'
 import { base_url } from './api/base'
 import { Container, Row, Col } from 'react-bootstrap'
 import styles from '../styles/pages/TermsConditions.module.scss'
+import Head from 'next/head'
 function PrivacyPolicy({ data }: any) {
   return (
     <section className={`${styles.privacy_policy}`}>
+      <Head>
+        <title>Actualized | Privacy Policy</title>
+      </Head>
       <Container>
         <div className="col-md-11 mx-auto">
           <Row>

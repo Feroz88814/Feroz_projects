@@ -6,6 +6,7 @@ import styles from '../../../JobPreferences/jobpreference.module.scss'
 import AllSetIcon from '../../../../public/images/JobPreference/all-set-icon.svg'
 import { useRouter } from 'next/router'
 import { isuserLoggedIn } from '../../../Components/Common/Methods'
+import Head from 'next/head'
 
 function Index() {
   const router = useRouter()
@@ -20,6 +21,9 @@ function Index() {
 
   return (
     <div>
+      <Head>
+        <title>Actualized | Job Preferences</title>
+      </Head>
       <Container>
         <a href="#">
           <Image src={Logo} alt="logo" />

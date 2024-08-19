@@ -8,6 +8,7 @@ import Slider from '../../Components/Slider'
 import FAQ from '../../Components/Executive/FAQ'
 import ExecCheckMembership from '../../Components/Executive/checkMemb'
 import { CommonContext } from '../../Components/Common/GlobalContext'
+import Head from 'next/head'
 
 const Executives = ({ data, error }: any) => {
   const { userLoggedIn } = React.useContext(CommonContext)
@@ -22,6 +23,9 @@ const Executives = ({ data, error }: any) => {
 
   return (
     <div>
+      <Head>
+        <title>Actualized | Exectives</title>
+      </Head>
       <Banner
         Bannervideo={true}
         videoUrl="video/executive.mp4"

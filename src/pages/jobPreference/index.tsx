@@ -10,6 +10,7 @@ import axios from 'axios'
 import { base_url } from '../api/base'
 import Link from 'next/link'
 import { isuserLoggedIn } from '../../Components/Common/Methods'
+import Head from 'next/head'
 
 function JobQuestions({ data, error }: any) {
   gsap.registerPlugin(ScrollTrigger)
@@ -94,6 +95,9 @@ function JobQuestions({ data, error }: any) {
     <div>
       <section className={styles.job_banner}>
         {/* className='position-relative h-100' */}
+        <Head>
+          <title>Actualized | Job Preferences</title>
+        </Head>
         <Container>
           <Link href="/executive-dashboard/dashboard">
             <Image src={Logo} alt="logo" />

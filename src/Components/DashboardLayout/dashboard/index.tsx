@@ -18,6 +18,7 @@ import dotIcon from '../../../../public/images/svg/dashboard/dots-icon.svg'
 import { useRouter } from 'next/router'
 import { updateBatchNo } from '../../../pages/api/onboarding'
 import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
+import Head from 'next/head'
 
 const Dashboard = () => {
   useRemoveBodyBorder()
@@ -67,6 +68,9 @@ const Dashboard = () => {
   }
   return (
     <div>
+      <Head>
+        <title>Actualized | Executive Dashboard</title>
+      </Head>
       <div
         className={`${styles['act-dashboard-head']} py-2 py-md-2 mt-3 mt-md-3`}
       >

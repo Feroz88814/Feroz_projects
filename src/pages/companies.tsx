@@ -8,6 +8,7 @@ import FAQ from '../Components/Executive/FAQ'
 import Slider from '../Components/Slider'
 import BuildbestTeam from '../Components/Companies/BuildbestTeam'
 import { CommonContext } from '../Components/Common/GlobalContext'
+import Head from 'next/head'
 // import GalleryComponent from '../Components/Common/ScrollSticky'
 
 const Companies = ({ data, error }: any) => {
@@ -23,6 +24,9 @@ const Companies = ({ data, error }: any) => {
 
   return (
     <>
+      <Head>
+        <title>Actualized | Companies</title>
+      </Head>
       <Banner
         Bannervideo={true}
         videoUrl="video/executive12.mp4"

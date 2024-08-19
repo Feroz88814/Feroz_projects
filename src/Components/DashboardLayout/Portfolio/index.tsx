@@ -11,6 +11,7 @@ import axios from 'axios'
 import { base_url } from '../../../pages/api/base'
 import { showToast, useRemoveBodyBorder } from '../../Common/Methods'
 import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
+import Head from 'next/head'
 
 const Portfolio = () => {
   useRemoveBodyBorder()
@@ -53,6 +54,9 @@ const Portfolio = () => {
 
   return (
     <div className="act-bgasgray">
+      <Head>
+        <title>Actualized | Portfolio</title>
+      </Head>
       <div className={`${styles['act-portfolio-container']}`}>
         <AuthorPanel
           data={userDetails}

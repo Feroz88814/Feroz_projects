@@ -17,6 +17,7 @@ import { jobpreferenceQuetions } from '../../../pages/api/dashboard' // Import t
 import { createSearchCompanyData } from '../../api/companiesLite'
 import { updateUserdetails } from '../../api/onboarding'
 import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
+import Head from 'next/head'
 
 function JobPreference({ data }: any) {
   useRemoveBodyBorder()
@@ -136,6 +137,9 @@ function JobPreference({ data }: any) {
   return (
     <div className={`${styles.act_gridsplit} ${styles['split-small']}`}>
       <Leftvideo />
+      <Head>
+        <title>Actualized | Job Preferences</title>
+      </Head>
       <div className={style.glbl_stepfrm}>
         <div className={` ${style.job_questions}`}>
           <div className={style.back_img} onClick={handleBack}>

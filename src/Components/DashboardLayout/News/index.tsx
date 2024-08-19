@@ -11,6 +11,7 @@ import {
 import RecentNews from '../../../Companydashboard/News/recentNews'
 import IntroPanel from '../../../Companydashboard/News/introPanel'
 import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
+import Head from 'next/head'
 
 const News = ({ cardData, setLoader }: any) => {
   useRemoveBodyBorder()
@@ -37,6 +38,9 @@ const News = ({ cardData, setLoader }: any) => {
 
   return (
     <div className={styles['act-news-container']}>
+      <Head>
+        <title>Actualized | News</title>
+      </Head>
       <Container className="px-0" fluid>
         <Row className={isDesktop ? 'pt-4' : 'pt-4 gap-3'}>
           <Col md={7} xl={8}>

@@ -15,6 +15,7 @@ import Datafetch from '../../../Onboarding/DataFetching'
 import { getUserdetails } from '../../../pages/api/onboarding'
 import { getProfileDetails } from '../../../pages/api/dashboard'
 import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
+import Head from 'next/head'
 
 interface DashboardLayoutProps {
   children?: ReactNode
@@ -113,6 +114,9 @@ const MyAccountExecutive: React.FC<DashboardLayoutProps> = () => {
 
   return (
     <div className={`${myacccountStyle.main_layout}`}>
+      <Head>
+        <title>Actualized | Account Settings</title>
+      </Head>
       <div className={`${myacccountStyle.inner_layout}`}>
         {users && (
           <Tab.Container id="myaccount" defaultActiveKey="0">

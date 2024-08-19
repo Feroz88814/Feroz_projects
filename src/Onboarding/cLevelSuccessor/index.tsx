@@ -23,6 +23,7 @@ import {
   scrollTop,
   showToast,
 } from '../../Components/Common/Methods'
+import Head from 'next/head'
 const CLevelSuccessor = (props: VideoTypeProps) => {
   const { setIsVideoSmall } = props
 
@@ -179,6 +180,9 @@ const CLevelSuccessor = (props: VideoTypeProps) => {
           className={`${styles.act_onboardContent} ${styles.act_onboardContent__steps} position-relative`}
         >
           <ProgressBar totalSteps={totalSteps} currentStep={currentStep} />
+          <Head>
+            <title>Actualized | Onboarding</title>
+          </Head>
 
           <div className={`${styles.act_stepscontainer}`}>
             {currentStep > 0 && (

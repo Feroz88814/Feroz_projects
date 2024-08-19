@@ -7,7 +7,7 @@ import 'bootstrap/dist/css/bootstrap.min.css'
 import '../styles/main.scss'
 import Head from 'next/head'
 import GlobalContext from '../Components/Common/GlobalContext'
-import ReactGA from 'react-ga'
+import ReactGA from 'react-ga4'
 
 import { createAccessLogs } from './api/onboarding'
 import { usePathname } from 'next/navigation'
@@ -28,10 +28,15 @@ const MyApp: React.FC<AppProps> = ({ Component, pageProps }) => {
   }, [])
   const router = useRouter()
   const pathname = usePathname()
+
+  // Initialize Google Analytics with your Tracking ID
+  ReactGA.initialize('G-C10810Z7SY')
+
   React.useEffect(() => {
-    // Initialize Google Analytics with your Tracking ID
-    ReactGA.initialize('G-C10810Z7SY')
-    ReactGA.pageview(pathname)
+    ReactGA.send({ hitType: 'pageview', page: pathname })
+  }, [pathname])
+
+  React.useEffect(() => {
     const utmMatch = router.asPath.match(/utm_value=([^&]*)/)
     const utmValue = utmMatch ? utmMatch[1] : null
     const reqBody = {
