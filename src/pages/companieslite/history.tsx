@@ -15,6 +15,7 @@ import {
 import { Gatekeeper } from '../../Components/Common/GateKeeper'
 import Left from '../../../public/images/svg/left.svg'
 import Image from 'next/image'
+import Head from 'next/head'
 const RolesList = () => {
   const router = useRouter()
 
@@ -72,6 +73,9 @@ const RolesList = () => {
   return (
     <div>
       <Gatekeeper>
+        <Head>
+          <title>Actualized | History</title>
+        </Head>
         <DashboardLayout>
           <div className={`${styles['act-list-head']} px-3`}>
             <div className={styles.act_backBtn} onClick={handlePrevStep}>

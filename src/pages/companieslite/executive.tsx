@@ -12,6 +12,7 @@ import { Col } from 'react-bootstrap'
 import Datafetch from '../../Onboarding/DataFetching'
 import { Gatekeeper } from '../../Components/Common/GateKeeper'
 import { currencyFormat } from '../../Components/Common/Methods'
+import Head from 'next/head'
 
 const DashboardLayout = dynamic(
   () => {
@@ -102,6 +103,9 @@ const Executive = () => {
   return (
     <div>
       <Gatekeeper>
+        <Head>
+          <title>Actualized | Acquire Talent</title>
+        </Head>
         <DashboardLayout>
           <div className={styles['act-dashboard-head']}>
             <div className={styles.act_backBtn1} onClick={handlePrevStep}>

@@ -4,6 +4,7 @@ import styles from './News.module.scss'
 import IntroPanel from './introPanel'
 import RecentNews from './recentNews'
 import { useRemoveBodyBorder } from '../../Components/Common/Methods'
+import Head from 'next/head'
 //import { getNews } from '../../pages/api/companiesLite'
 
 const News = ({ cardData, setLoader }: any) => {
@@ -17,6 +18,9 @@ const News = ({ cardData, setLoader }: any) => {
 
   return (
     <div className={styles['act-news-container']}>
+      <Head>
+        <title>Actualized | News </title>
+      </Head>
       <Container fluid>
         <Row>
           <Col md={12} xl={12}>

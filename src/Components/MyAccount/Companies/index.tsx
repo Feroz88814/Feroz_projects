@@ -14,6 +14,7 @@ import {
 } from '../../../pages/api/companiesLite'
 import Datafetch from '../../../Buildprofile/DataFetching'
 import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
+import Head from 'next/head'
 
 interface DashboardLayoutProps {
   children?: ReactNode
@@ -141,6 +142,9 @@ const MyAccountCompanies: React.FC<DashboardLayoutProps> = () => {
   return (
     <div className={`${myacccountStyle.main_layout}`}>
       <div className={`${myacccountStyle.inner_layout}`}>
+        <Head>
+          <title>Actualized | Account Settings </title>
+        </Head>
         <Tab.Container id="myaccount" defaultActiveKey="0">
           {!loading && postdata.length > 0 && (
             <>

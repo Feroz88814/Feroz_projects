@@ -9,6 +9,7 @@ import {
   useRemoveBodyBorder,
 } from '../../Components/Common/Methods'
 import { useRouter } from 'next/router'
+import Head from 'next/head'
 
 const Login = () => {
   useRemoveBodyBorder()
@@ -29,6 +30,9 @@ const Login = () => {
   const title = 'Login to access your personalized Dashboard'
   return (
     <div className={styles.act_gridsplit}>
+      <Head>
+        <title>Actualized | Login</title>
+      </Head>
       <Leftvideo />
       <div className={`${styles.act_onboardContent} onboardContentbetween`}>
         <LoginForm title={title} type={'executive'} />

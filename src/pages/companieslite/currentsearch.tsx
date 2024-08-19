@@ -11,6 +11,7 @@ import dashboardIcon from '../../../public/images/dashboard/search.gif'
 import { getSearchDashboarddata } from '../api/companiesLite'
 import ModalOverlay from '../../Onboarding/Common/screenOverlay'
 import { Gatekeeper } from '../../Components/Common/GateKeeper'
+import Head from 'next/head'
 
 const RolesList = () => {
   const [dashData, setDashdata] = useState<any>([])
@@ -80,6 +81,9 @@ const RolesList = () => {
 
   return (
     <Gatekeeper>
+      <Head>
+        <title>Actualized | Current Searches</title>
+      </Head>
       <DashboardLayout>
         {dashData.Users && dashData.Users.length > 0 ? (
           <>

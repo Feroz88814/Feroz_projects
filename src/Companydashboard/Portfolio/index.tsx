@@ -5,6 +5,7 @@ import CompanyDetails from '../../Companydashboard/Portfolio/companyDetails'
 import styles from './portfolio.module.scss'
 import { getPortfolio } from '../../pages/api/companiesLite'
 import { showToast, useRemoveBodyBorder } from '../../Components/Common/Methods'
+import Head from 'next/head'
 
 const Portfolio = () => {
   useRemoveBodyBorder()
@@ -19,6 +20,9 @@ const Portfolio = () => {
 
   return (
     <div className="act-bgasgray">
+      <Head>
+        <title>Actualized | Portfolio </title>
+      </Head>
       <div className={`${styles['act-portfolio-container']}`}>
         <ProfileCard data={proData} />
         <AboutNetwork data={proData} />

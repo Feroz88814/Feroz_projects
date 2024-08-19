@@ -5,6 +5,7 @@ import Leftvideo from '../../../Onboarding/Common/leftVideo'
 import Confirm from '../../../Components/confirmPassword'
 import { useRemoveBodyBorder } from '../../../Components/Common/Methods'
 import { useRouter } from 'next/router'
+import Head from 'next/head'
 
 const ConfirmPassword = () => {
   useRemoveBodyBorder()
@@ -21,6 +22,9 @@ const ConfirmPassword = () => {
   }, [])
   return (
     <div className={styles.act_gridsplit}>
+      <Head>
+        <title>Actualized | Change Password</title>
+      </Head>
       <Leftvideo />
       <div className={`${styles.act_onboardContent} onboardContentbetween`}>
         <Confirm token={tokenVal} type={'company'} />

@@ -6,6 +6,7 @@ import MatchSuit from '../../../../Companydashboard/dashboard/MatchSuit'
 import { getSearchData } from '../../../api/companiesLite'
 import ModalOverlay from '../../../../Onboarding/Common/screenOverlay'
 import { Gatekeeper } from '../../../../Components/Common/GateKeeper'
+import Head from 'next/head'
 
 const MatchedPage = () => {
   const router = useRouter()
@@ -42,6 +43,9 @@ const MatchedPage = () => {
   return (
     <div>
       <Gatekeeper>
+        <Head>
+          <title>Actualized | Matched </title>
+        </Head>
         <MatchSuit
           userData={data?.data}
           setReload={setReload}

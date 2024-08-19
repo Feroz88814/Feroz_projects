@@ -27,6 +27,7 @@ import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
 import { Gatekeeper } from '../../../Components/Common/GateKeeper'
 import axios from 'axios'
 import { base_url } from '../../../pages/api/base'
+import Head from 'next/head'
 
 const initialValues = {
   1: '',
@@ -271,6 +272,9 @@ const Executive = ({ heading }: any) => {
   return (
     <div>
       <Gatekeeper>
+        <Head>
+          <title>Actualized | Acquire Talent</title>
+        </Head>
         <DashboardLayout>
           <div
             className={

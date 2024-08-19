@@ -9,6 +9,7 @@ import { Gatekeeper } from '../../../../Components/Common/GateKeeper'
 import { useParams } from 'next/navigation'
 import { getsShortListedByID } from '../../../api/companiesLite'
 import ModalOverlay from '../../../../Onboarding/Common/screenOverlay'
+import Head from 'next/head'
 
 const RolesPage = () => {
   const router = useRouter()
@@ -41,6 +42,9 @@ const RolesPage = () => {
   }
   return (
     <div>
+      <Head>
+        <title>Actualized | Shortlisted</title>
+      </Head>
       <Gatekeeper>{userDataObj && <CFO userData={userDataObj} />}</Gatekeeper>
       {loading && <ModalOverlay />}
     </div>

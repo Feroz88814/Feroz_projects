@@ -15,6 +15,7 @@ import { makePayment } from '../../api/companiesLite'
 import { showToast } from '../../../Components/Common/Methods'
 import Datafetch from '../../../Onboarding/DataFetching'
 import { Gatekeeper } from '../../../Components/Common/GateKeeper'
+import Head from 'next/head'
 const CompleteSearch = () => {
   const stepLabels = ['Enter Salary Details', 'Make Payment', 'Close Search']
   const router = useRouter()
@@ -101,6 +102,9 @@ const CompleteSearch = () => {
 
   return (
     <Gatekeeper>
+      <Head>
+        <title>Actualized | Complete Search </title>
+      </Head>
       <DashboardLayout>
         <div className={styles['act-dashboard-head']}>
           <div className={styles.act_backBtn} onClick={handlePrevStep}>
