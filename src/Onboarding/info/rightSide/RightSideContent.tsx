@@ -251,13 +251,15 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
               ) {
                 setCurrentStep(currentStep + 1)
                 router.push(`/onboarding/${userType}/${pageSlugs[4]}`)
-              } else if (
-                currentStep === 20 &&
-                user?.company_type?.toLowerCase() === 'public'
-              ) {
-                setCurrentStep(currentStep + 2)
-                router.push(`/onboarding/${userType}/${pageSlugs[21]}`)
-              } else if (currentStep === 22) {
+              }
+              // else if (
+              //   currentStep === 20 &&
+              //   user?.company_type?.toLowerCase() === 'public'
+              // ) {
+              //   setCurrentStep(currentStep + 2)
+              //   router.push(`/onboarding/${userType}/${pageSlugs[21]}`)
+              // }
+              else if (currentStep === 22) {
                 setCurrentStep(currentStep + 1)
                 router.push(`/onboarding/${userType}/${pageSlugs[24]}`)
               } else {
@@ -293,13 +295,15 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     ) {
       setCurrentStep(2)
       router.push(`/onboarding/${userType}/${pageSlugs[2]}`)
-    } else if (
-      currentStep === 22 &&
-      user?.company_type?.toLowerCase() === 'public'
-    ) {
-      setCurrentStep(currentStep - 1)
-      router.push(`/onboarding/${userType}/${pageSlugs[19]}`)
-    } else if (currentStep === 25) {
+    }
+    //  else if (
+    //   currentStep === 22 &&
+    //   user?.company_type?.toLowerCase() === 'public'
+    // ) {
+    //   setCurrentStep(currentStep - 1)
+    //   router.push(`/onboarding/${userType}/${pageSlugs[19]}`)
+    // }
+    else if (currentStep === 25) {
       setCurrentStep(currentStep + 1)
       router.push(`/onboarding/${userType}/${pageSlugs[21]}`)
     } else if (currentStep > 1) {
@@ -403,13 +407,15 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
             if (currentStep === 22) {
               setCurrentStep(currentStep + 1)
               router.push(`/onboarding/${userType}/${pageSlugs[24]}`)
-            } else if (
-              currentStep === 20 &&
-              user?.company_type?.toLowerCase() === 'public'
-            ) {
-              setCurrentStep(currentStep + 1)
-              router.push(`/onboarding/${userType}/${pageSlugs[21]}`)
-            } else {
+            }
+            // else if (
+            //   currentStep === 20 &&
+            //   user?.company_type?.toLowerCase() === 'public'
+            // ) {
+            //   setCurrentStep(currentStep + 1)
+            //   router.push(`/onboarding/${userType}/${pageSlugs[21]}`)
+            // }
+            else {
               setCurrentStep(currentStep + 1)
               router.push(`/onboarding/${userType}/${pageSlugs[currentStep]}`)
             }
@@ -816,22 +822,27 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 percentShare={percentShare}
               />
             </Step>
-            {user?.company_type?.toLowerCase() === 'private' && (
-              <Step stepNumber={22 - 1} currentStep={currentStep}>
-                <AnnualSalary
-                  data={data[21 - 1]}
-                  chartHeading="Annual Value of Stock Grant"
-                  handleChangeQut={handleChangeQut}
-                  answerType="annualvalueofstock"
-                  alldata={alldata}
-                  dollarIcon="$"
-                  industryName={
-                    industry?.data?.answer || industry?.data[0]?.answer
-                  }
-                  revenue={revenue}
-                />
-              </Step>
-            )}
+            {/* {user?.company_type?.toLowerCase() === 'private' && ( */}
+            <Step stepNumber={22 - 1} currentStep={currentStep}>
+              <AnnualSalary
+                data={data[21 - 1]}
+                chartHeading="Annual Value of Stock Grant"
+                handleChangeQut={handleChangeQut}
+                answerType="annualvalueofstock"
+                alldata={alldata}
+                dollarIcon="$"
+                industryName={
+                  industry?.data?.answer || industry?.data[0]?.answer
+                }
+                revenue={revenue}
+                subheading={
+                  user?.company_type?.toLowerCase() === 'private'
+                    ? '(For Private companies: Current annual value of your equity)'
+                    : '(not Stock Options)'
+                }
+              />
+            </Step>
+            {/* )} */}
             <Step stepNumber={23 - 1} currentStep={currentStep}>
               <ComingSoonWithInput
                 data={data[22 - 1]}

@@ -24,6 +24,7 @@ const AnnualSalary = ({
   answerType,
   industryName,
   revenue,
+  subheading,
 }: any) => {
   const convertDollars = (dollars: any, unit: any) => {
     if (unit === 'K') {
@@ -192,7 +193,10 @@ const AnnualSalary = ({
   return (
     <div className={`${styles.act_stepsgrid} `}>
       <div>
-        <StepComponent heading={data?.title} description={data?.subContent} />
+        <StepComponent
+          heading={data?.title}
+          description={subheading ? subheading : data?.subContent}
+        />
         <div className={`${styles.act_radiogroup} align-items-md-start`}>
           <p className={`${styles.act_pick_a_band}`}>
             <span>*</span> Pick a band, then move the slider
