@@ -38,22 +38,29 @@ const TopAcheivements = ({
   //   [selectedAchievements],
   // )
   const [options, setOptions] = useState<any>()
+  const [selectedOptions, setSelectedOptions] = React.useState<string[]>([])
   React.useEffect(() => {
     const options = selectedAchievements?.sub_options.map((option: any) => ({
       value: option.sub_options,
       label: option.sub_options,
     }))
     setOptions(options)
+    const initialSelectedOption =
+      mystring === role ? alldata[data?.postID]?.answer : []
+    const checkRolechange = options?.filter((el: any) =>
+      initialSelectedOption.includes(el.label),
+    )
+    const initalValu = checkRolechange?.length > 0 ? initialSelectedOption : []
+    setSelectedOptions(initalValu)
   }, [selectedAchievements])
   React.useEffect(() => {
     setIsVideoSmall(true)
   }, [setIsVideoSmall])
-  const initialSelectedOption =
-    mystring === role ? alldata[data?.postID]?.answer : []
 
-  const [selectedOptions, setSelectedOptions] = React.useState<string[]>(
-    initialSelectedOption || [],
-  )
+  // const [selectedOptions, setSelectedOptions] = React.useState<string[]>(
+  //   initalValu || [],
+  // )
+  //console.log(selectedOptions, 'selectedOptions')
   const handleOptionClick = (option: any) => {
     if (selectedOptions.includes(option.label)) {
       setSelectedOptions(selectedOptions.filter((el) => el !== option.label))
@@ -128,9 +135,7 @@ const TopAcheivements = ({
       <div>
         <StepComponent heading={data?.title} />
 
-        <div
-          className={`${styles.act_radiogroup} ${styles.option_label} `}
-        >
+        <div className={`${styles.act_radiogroup} ${styles.option_label} `}>
           {options &&
             options.map((option: any) => (
               <label
