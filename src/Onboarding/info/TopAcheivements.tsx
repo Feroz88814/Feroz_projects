@@ -47,8 +47,8 @@ const TopAcheivements = ({
     setOptions(options)
     const initialSelectedOption =
       mystring === role ? alldata[data?.postID]?.answer : []
-    const checkRolechange = options?.filter((el: any) =>
-      initialSelectedOption.includes(el.label),
+    const checkRolechange = options?.filter(
+      (el: any) => initialSelectedOption?.includes(el?.label),
     )
     const initalValu = checkRolechange?.length > 0 ? initialSelectedOption : []
     setSelectedOptions(initalValu)
