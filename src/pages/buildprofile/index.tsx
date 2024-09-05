@@ -272,6 +272,10 @@ const PrifileIndexPage: React.FC = () => {
                 >
                   Continue
                 </button>
+                <p className={`${styles.act_usbased} fs-18`}>
+                  Actualized is currently available exclusively to companies
+                  based in the US
+                </p>
                 <p className="fs-18">
                   Not sure how Actualized works?{' '}
                   <Link

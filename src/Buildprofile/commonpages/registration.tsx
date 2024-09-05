@@ -293,7 +293,12 @@ const Registration = (props: any) => {
               >
                 Continue
               </button>
-              <p className="fs-18">
+
+              <p className="fs-18 mt-3">
+                <p className={`${styles.act_usbased} fs-18 mb-3`}>
+                  Actualized is currently available exclusively to companies
+                  based in the US
+                </p>
                 Not sure how Actualized works?{' '}
                 <Link
                   className="act-link act-link--pri text-capitalize"
