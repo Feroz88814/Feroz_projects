@@ -24,7 +24,7 @@ const Executives = ({ data, error }: any) => {
   return (
     <div>
       <Head>
-        <title>Actualized | Exectives</title>
+        <title>Actualized | Executives</title>
       </Head>
       <Banner
         Bannervideo={true}
