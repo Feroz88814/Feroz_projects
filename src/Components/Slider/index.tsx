@@ -54,9 +54,8 @@ const Slider = ({ cards, sliderHeading }: any) => {
 
   return (
     <section
-      className={`${styles.act_Sliderwrap} ${
-        sliderHeading ? 'act-section100' : ''
-      } gsap-sec-solo`}
+      className={`${styles.act_Sliderwrap} ${sliderHeading ? 'act-section100' : ''
+        } gsap-sec-solo`}
     >
       <div className="container">
         {sliderHeading ? (
@@ -103,7 +102,7 @@ const Slider = ({ cards, sliderHeading }: any) => {
           {cards?.map((item: any) => (
             <SwiperSlide
               key={item.id}
-              className={`${styles.swiper_slide} item`}
+              className={`${styles.swiper_slide} item ${item.url ? styles.swiper_show_cursor : styles.swiper_hide_cursor}`}
               onClick={() => blogNavigate(item.url)}
             >
               <Image

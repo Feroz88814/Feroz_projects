@@ -55,6 +55,12 @@
                 text-overflow: ellipsis;
             }
         }
+        .swiper_show_cursor{
+            cursor: pointer;
+        }
+         .swiper_hide_cursor{
+            cursor: default;
+        }
     }
 
     .btn_container {
