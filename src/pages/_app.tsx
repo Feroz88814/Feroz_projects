@@ -53,7 +53,7 @@ const MyApp: React.FC<AppProps> = ({ Component, pageProps }) => {
     <main className={`${epilogue.className}`}>
       <Head>
         <title>Actualized</title>
-        <meta name="description" content="Actualised" />
+        <meta name="description" content="Actualized" />
         <link rel="icon" href="/blueLogo.svg" />
       </Head>
       <GlobalContext>
