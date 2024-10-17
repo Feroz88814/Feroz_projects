@@ -52,7 +52,11 @@ const Executives = ({ data, error }: any) => {
         heading={data.hero.heroText}
         button={!userLoggedIn && data.hero.cta}
       />
-      <Slider cards={data.leadership.posts} />
+      <Slider
+        sliderHeading={data.leadership.heading}
+        cards={data.leadership.posts}
+      />
+
       <FAQ
         joinText={data.ctaBlock}
         faqTitle={data.faq.heading}
