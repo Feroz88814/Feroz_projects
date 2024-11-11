@@ -30,7 +30,6 @@
   margin: 0 auto;
 }
 
-
 // Join now
 
 .join-early {
@@ -56,9 +55,9 @@
 .act_gridv {
   display: grid;
   gap: rem(40px);
-  
+
   &_item {
-    p{
+    p {
       padding-right: rem(80px) !important;
     }
   }
@@ -74,7 +73,7 @@
   z-index: -1;
 }
 
-// Accordian 
+// Accordian
 
 .custom_accordion {
   padding: 100px 0;
@@ -124,6 +123,13 @@
     p {
       max-width: 777px;
       width: 100%;
+    }
+    ul {
+      padding: revert !important;
+      margin: 4px 0 !important;
+      li {
+        list-style: initial;
+      }
     }
   }
 }
