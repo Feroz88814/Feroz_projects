@@ -147,6 +147,13 @@ function BarChart({
       //messageLabel.background.fill = am4core.color('white')
       //messageLabel.padding(10, 10, 5, 10)
       messageLabel.fill = am4core.color('#326DE0')
+      // Make "Not enough results to compare" clickable
+      if (errorText !== 'Annual cash bonus') {
+        messageLabel.events.on("hit", function () {
+          window.location.href = "/executives#your-questions";
+        });
+        messageLabel.cursorOverStyle = am4core.MouseCursorStyle.pointer;
+      }
     }
 
     //   return () => {

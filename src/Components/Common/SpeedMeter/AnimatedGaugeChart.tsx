@@ -211,6 +211,13 @@ function AnimatedGaugeChart({
       messageLabel.maxWidth = 300
       messageLabel.wrap = true
       messageLabel.fill = am4core.color('#326DE0')
+      // Make "Not enough results to compare" clickable
+      if (title !== 'Annual cash bonus') {
+        messageLabel.events.on("hit", function () {
+          window.location.href = "/executives#your-questions";
+        });
+        messageLabel.cursorOverStyle = am4core.MouseCursorStyle.pointer;
+      }
     }
     return () => {
       chart.dispose()

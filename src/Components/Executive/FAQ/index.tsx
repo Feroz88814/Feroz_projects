@@ -92,7 +92,7 @@ const FAQ = (props: any) => {
           </Container>
         </section>
       )}
-      <section className={`${styles.custom_accordion} gsp-accord`}>
+      <section id='your-questions' className={`${styles.custom_accordion} gsp-accord`}>
         <Container>
           <h3 className="h2 fw-medium titles">{faqTitle}</h3>
           <p className="fs-20 mb-3 mb-md-4 titles">{faqSubText}</p>
