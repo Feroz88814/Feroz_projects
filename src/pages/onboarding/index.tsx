@@ -5,6 +5,7 @@ import { useRouter } from 'next/router'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import Brandlogo from '../../../public/images/svg/mobile-logo.svg'
 import {
+  getBottomTitle,
   getUserTempToken,
   getUserdetails,
   updateRole,
@@ -37,6 +38,7 @@ const onboardingOptions: OnboardingOption[] = [
 const OnboardingIndexPage: React.FC = () => {
   const [selectedOption, setSelectedOption] = useState<string | null>(null)
   const [userTemp, setUserTemp] = useState(null)
+  const [bottomTitle, setBottomTitle] = useState<string | null>(null);
   const router = useRouter()
 
   const { userLoggedIn } = React.useContext(CommonContext)
@@ -111,6 +113,27 @@ const OnboardingIndexPage: React.FC = () => {
         })
     }
   }
+  useEffect(() => {
+    const fetchBottomTitle = async () => {
+      try {
+        setLoading(true);
+        const response = await getBottomTitle();
+        if (response?.data) {
+          console.log('response', response?.data);
+          setBottomTitle(response.data.onboarding.bottomText);
+        } else {
+          console.error('No data found in response:', response);
+        }
+      } catch (error) {
+        console.error('Error fetching bottom title:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchBottomTitle();
+  }, []);
+
 
   return (
     <div className={styles.act_gridsplit}>
@@ -142,11 +165,10 @@ const OnboardingIndexPage: React.FC = () => {
         >
           {onboardingOptions.map((option) => (
             <label
-              className={`${styles.act_selectionlabel1} act-radiolabel ${
-                user?.user_type === option.value
-                  ? 'act-selectionlabel-checked'
-                  : ''
-              }`}
+              className={`${styles.act_selectionlabel1} act-radiolabel ${user?.user_type === option.value
+                ? 'act-selectionlabel-checked'
+                : ''
+                }`}
               key={option.value}
             >
               <input
@@ -165,8 +187,9 @@ const OnboardingIndexPage: React.FC = () => {
         <div style={{ minHeight: '200px' }}></div>
         <div className={styles.act_stepsFooter}>
           <p className={`${styles.act_usbased} fs-18`}>
-            Actualized is currently available exclusively to executives based in
-            the US
+            {/* Actualized is currently available exclusively to executives based in
+            the US */}
+            {bottomTitle}
           </p>
         </div>
         {loading && <ModalOverlay />}

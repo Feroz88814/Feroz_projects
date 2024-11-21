@@ -13,7 +13,7 @@ import FifthStep from '../cSuiteExecutive/steps/FifthStep'
 import { VideoTypeProps } from '../../Components/Common/commonTypes'
 import { getDashboarddata } from '../../pages/api/dashboard'
 import Datafetch from '../DataFetching'
-import { saveData, updateUserdetails } from '../../pages/api/onboarding'
+import { getBottomTitle, saveData, updateUserdetails } from '../../pages/api/onboarding'
 import BackIcon from '../../Components/Common/BackIcon'
 import {
   isuserLoggedIn,
@@ -38,6 +38,7 @@ const CsuiteExecutive = (props: VideoTypeProps) => {
     key_attribute: '',
     sec_data: '',
   })
+    const [bottomTitle, setBottomTitle] = useState<string | null>(null);
 
   useEffect(() => {
     if (router?.query?.data) {
@@ -172,6 +173,27 @@ const CsuiteExecutive = (props: VideoTypeProps) => {
   }
   const { data } = Datafetch('c-suite-executive')
 
+  useEffect(() => {
+    const fetchBottomTitle = async () => {
+      try {
+        setLoading(true);
+        const response = await getBottomTitle();
+        if (response?.data) {
+          console.log('response', response?.data);
+          setBottomTitle(response.data.onboarding.bottomText);
+        } else {
+          console.error('No data found in response:', response);
+        }
+      } catch (error) {
+        console.error('Error fetching bottom title:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchBottomTitle();
+  }, []);
+
   return (
     <>
       {data.length > 0 ? (
@@ -252,8 +274,9 @@ const CsuiteExecutive = (props: VideoTypeProps) => {
               {loading ? 'Loading...' : 'Continue'}
             </button>
             <p className={`${styles.act_usbased} fs-18`}>
-              Actualized is currently available exclusively to executives based
-              in the US
+              {/* Actualized is currently available exclusively to executives based
+              in the US */}
+              {bottomTitle}
             </p>
             <p className="fs-18">
               Not sure how Actualized works?{' '}

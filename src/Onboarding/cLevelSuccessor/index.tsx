@@ -15,7 +15,7 @@ import CStep5 from '../cLevelSuccessor/Steps/CStep5'
 import { VideoTypeProps } from '../../Components/Common/commonTypes'
 import Datafetch from '../DataFetching'
 import { getDashboarddata } from '../../pages/api/dashboard'
-import { saveData } from '../../pages/api/onboarding'
+import { getBottomTitle, saveData } from '../../pages/api/onboarding'
 import BackIcon from '../../Components/Common/BackIcon'
 import UserProfile from '../../Components/Common/UserProfile'
 import {
@@ -40,6 +40,7 @@ const CLevelSuccessor = (props: VideoTypeProps) => {
     key_attribute: '',
     sec_data: '',
   })
+  const [bottomTitle, setBottomTitle] = useState<string | null>(null);
 
   useEffect(() => {
     if (isuserLoggedIn()) {
@@ -103,7 +104,7 @@ const CLevelSuccessor = (props: VideoTypeProps) => {
         .then((res: any) => {
           if (
             res?.data?.data[0]?.key_attribute ===
-              'industry-group-of-my-company-3' ||
+            'industry-group-of-my-company-3' ||
             res?.data?.data?.key_attribute === 'industry-group-of-my-company-3'
           ) {
             localStorage.setItem('industry', JSON.stringify(res.data))
@@ -171,6 +172,27 @@ const CLevelSuccessor = (props: VideoTypeProps) => {
   const [manager, setManager] = useState<any>()
 
   const [role, setRole] = useState<any>()
+
+  useEffect(() => {
+    const fetchBottomTitle = async () => {
+      try {
+        setLoading(true);
+        const response = await getBottomTitle();
+        if (response?.data) {
+          console.log('response', response?.data);
+          setBottomTitle(response.data.onboarding.bottomText);
+        } else {
+          console.error('No data found in response:', response);
+        }
+      } catch (error) {
+        console.error('Error fetching bottom title:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchBottomTitle();
+  }, []);
 
   return (
     <>
@@ -264,8 +286,9 @@ const CLevelSuccessor = (props: VideoTypeProps) => {
               {loading ? 'Loading...' : 'Continue'}
             </button>
             <p className={`${styles.act_usbased} fs-18`}>
-              Actualized is currently available exclusively to executives based
-              in the US
+              {/* Actualized is currently available exclusively to executives based
+              in the US */}
+              {bottomTitle}
             </p>
             <p className="fs-18">
               Not sure how Actualized works?{' '}

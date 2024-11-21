@@ -1,5 +1,5 @@
 import axios from 'axios'
-import { base_url_app } from './base'
+import { base_url_app, base_url } from './base'
 import Cookies from 'js-cookie'
 import api from './authActions'
 import bowser from 'bowser'
@@ -261,6 +261,15 @@ export const createAccessLogs = async (params: any) => {
       base_url_app + '/user-access-log/create-user-access-log',
       reqBody,
     )
+    return response
+  } catch (err: any) {
+    return err.response
+  }
+}
+
+export const getBottomTitle = async () => {
+  try {
+    const response = await axios.post(base_url + '/onboardingpage')
     return response
   } catch (err: any) {
     return err.response
