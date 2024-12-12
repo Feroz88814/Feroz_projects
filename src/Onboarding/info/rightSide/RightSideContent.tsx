@@ -31,6 +31,7 @@ import {
 import { scrollTop, showToast } from '../../../Components/Common/Methods'
 import AnnualSalary from './AnnualSalary'
 import Head from 'next/head'
+import ComingSoonScreenSliderTabs from '../comingSoonScreenWithRangeTabs'
 
 const RightSideContent = ({ setIsVideoSmall }: any) => {
   const router = useRouter()
@@ -57,7 +58,7 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
 
   const isIndustryGroup =
     router?.query?.info ===
-    'during-my-career-i-have-worked-in-these-industry-groups'
+      'during-my-career-i-have-worked-in-these-industry-groups'
       ? true
       : false
 
@@ -447,6 +448,8 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
     router.push('/executive-dashboard/dashboard')
   }
 
+  console.log('data[25 - 1]', data[25 - 1])
+
   return (
     <>
       <Head>
@@ -457,11 +460,10 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
         <div
           id="div"
           className={`${styles.act_onboardContent} position-relative
-       ${
-         isIndustryGroup
-           ? styles.act_onboardContent__changes
-           : styles.act_onboardContent__steps
-       } ${currentStep === 30 ? 'd-flex justify-content-around' : ''}`}
+       ${isIndustryGroup
+              ? styles.act_onboardContent__changes
+              : styles.act_onboardContent__steps
+            } ${currentStep === 30 ? 'd-flex justify-content-around' : ''}`}
         >
           {currentStep !== 31 && currentStep !== 30 && (
             <>
@@ -527,11 +529,9 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                     }
                   />
                   <div
-                    className={`${
-                      styles.progress_stage
-                    } d-flex justify-content-around ${
-                      currentStep > 4 ? `` : `${styles.progress_div_disabled}`
-                    }`}
+                    className={`${styles.progress_stage
+                      } d-flex justify-content-around ${currentStep > 4 ? `` : `${styles.progress_div_disabled}`
+                      }`}
                   >
                     Role
                   </div>
@@ -542,11 +542,9 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                     currentStep={currentStep > 18 ? currentStep - 18 : 0}
                   />
                   <div
-                    className={` ${
-                      styles.progress_stage
-                    } d-flex justify-content-around ${
-                      currentStep > 18 ? `` : `${styles.progress_div_disabled}`
-                    }`}
+                    className={` ${styles.progress_stage
+                      } d-flex justify-content-around ${currentStep > 18 ? `` : `${styles.progress_div_disabled}`
+                      }`}
                   >
                     Salary
                   </div>
@@ -875,8 +873,9 @@ const RightSideContent = ({ setIsVideoSmall }: any) => {
                 percentShare={percentShare}
               />
             </Step>
+            {/* here  */}
             <Step stepNumber={26 - 1} currentStep={currentStep}>
-              <ComingSoonScreenSlider
+              <ComingSoonScreenSliderTabs
                 data={data[25 - 1]}
                 handleChangeQut={handleChangeQut}
                 answerType="valueofstockoptions"
