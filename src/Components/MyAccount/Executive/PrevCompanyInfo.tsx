@@ -264,7 +264,7 @@ const DynamicForm = ({
                               </div>
 
                               {/* Company Dropdown */}
-                              <div className="d-flex  gap-2 col-md-6">
+                              <div className="d-flex form-floating  gap-2 col-md-6">
                                 <div className="flex-grow-1 w-full col-md-12">
                                   <CustomDropdown
                                    labelShow
