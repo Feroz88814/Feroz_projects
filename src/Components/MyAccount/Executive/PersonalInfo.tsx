@@ -33,6 +33,7 @@ const PersonalInfo = ({
   savedData,
   curCompany,
   setCurStatusChanged,
+
   setActiveTab,
 }: any) => {
   const router = useRouter()
@@ -143,20 +144,26 @@ const PersonalInfo = ({
   //console.log('imageeee', image)
 
   const [loading, setLoading] = useState(false)
-
+  const [searchtext, setSearchtext] = useState('')
   const [optionsData, setOptionsData] = useState<any[]>()
+  const [isCompanyLoading, setIsCompanyLoading] = useState(false)
   useEffect(() => {
+    const searchVal =searchtext?.trim()
     const reqBody = {
-      searchtext: '',
+      searchVal,
     }
+    setIsCompanyLoading(true)
     searchCompanyData(reqBody).then((res: any) => {
       if (res?.data.success) {
         setOptionsData(res.data.data.results)
+        setIsCompanyLoading(false)
       } else {
         console.log('Failed to fetch company data')
       }
     })
-  }, [])
+  }, [searchtext])
+
+
 
   const handlePhoneChange = (e: any, setFieldValue: any) => {
     let inputValue = e.target.value
@@ -218,7 +225,7 @@ const PersonalInfo = ({
   const options = optionsData?.map((el: any, index: number) => ({
     value: el.name,
     label: el.name,
-    key: index, // Assign a unique key using index
+    key: index, 
   }))
 
   return (
@@ -459,6 +466,8 @@ const PersonalInfo = ({
                   locationData={locationData}
                   setLoading={setLoading}
                   setCurStatusChanged={setCurStatusChanged}
+                  setSearchtext={setSearchtext}
+                  isCompanyLoading={isCompanyLoading}
                 />
               </Card.Body>
             </Card>
