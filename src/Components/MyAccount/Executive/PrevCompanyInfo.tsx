@@ -28,7 +28,9 @@ const DynamicForm = ({
   })
   const [companyOptions, setCompanyOptions] = useState(options || [])
   const [searchMap, setSearchMap] = useState<Record<number, string>>({})
-  const [addedCompanies, setAddedCompanies] = useState<Record<number, boolean>>({})
+  const [addedCompanies, setAddedCompanies] = useState<Record<number, boolean>>(
+    {},
+  )
 
   const initialValues: any = {
     prevCompanies: [
@@ -151,7 +153,22 @@ const DynamicForm = ({
   //     <BForm.Control {...props} placeholder="Enter your input" />
   //   </FloatingLabel>
   // )
-
+  const getSelectedCompanyValue = (companyName: string, options: any[]) => {
+    if (!companyName) return []
+  
+    const matchedOption = options.find((item) => item.value === companyName)
+  
+    return matchedOption
+      ? [matchedOption]
+      : [{ label: companyName, value: companyName }]
+  }
+  
+  const getNoDataLabel = (index: number, loading: boolean, searchMap: any) => {
+    if (loading) return 'Please wait...'
+    const searchLength = searchMap[index]?.length ?? 0
+    if (searchLength <= 2) return 'Type to search Companies'
+    return 'No Company Found? you can add it'
+  }
   
   return (
     <Formik
@@ -196,27 +213,27 @@ const DynamicForm = ({
         //     .catch((err) => showToast(err.message))
         // }
         const addCompany = (index: number) => {
-          const currentSearch = searchMap[index];
-          if (!currentSearch) return;
-        
-          const newCompany = { label: currentSearch, value: currentSearch };
-      
-          setFieldValue(`prevCompanies[${index}].company_name`, currentSearch);
-          setCompanyOptions((prev: any) => [...prev, newCompany]);
+          const currentSearch = searchMap[index]
+          if (!currentSearch) return
+
+          const newCompany = { label: currentSearch, value: currentSearch }
+
+          setFieldValue(`prevCompanies[${index}].company_name`, currentSearch)
+          setCompanyOptions((prev: any) => [...prev, newCompany])
           searchAddData({ name: currentSearch })
             .then((res) => {
-              showToast(res.data.message, 'success');
-              setAddedCompanies((prev) => ({ ...prev, [index]: true }));
+              showToast(res.data.message, 'success')
+              setAddedCompanies((prev) => ({ ...prev, [index]: true }))
             })
             .catch((err) => {
-              showToast(err.message);
+              showToast(err.message)
               setCompanyOptions((prev: any) =>
-                prev.filter((opt: any) => opt.value !== currentSearch)
-              );
-              setFieldValue(`prevCompanies[${index}].company_name`, '');
-            });
-        };
-        
+                prev.filter((opt: any) => opt.value !== currentSearch),
+              )
+              setFieldValue(`prevCompanies[${index}].company_name`, '')
+            })
+        }
+
         return (
           <div>
             <Form>
@@ -264,37 +281,30 @@ const DynamicForm = ({
                               </div>
 
                               {/* Company Dropdown */}
-                              <div className="d-flex form-floating  gap-2 col-md-6">
-                                <div className="flex-grow-1 w-full col-md-12">
+                              <div className="d-flex form-floating form-group gap-2 col-md-6">
+                                <div className="col-md-12">
                                   <CustomDropdown
-                                   labelShow
-                                   placeholder={
-                                    searchMap[index]?.length > 0 ? '' : 'Company'
-                                  }
-                                  
-                                    className={`${styles.dropdownstyle} ${Styles.react_drop_down_css}`}
-                              
-                                    values={companyOptions?.filter(
-                                      (item: any) =>
-                                        item.value ===
-                                        values.prevCompanies[index]
-                                          .company_name,
-                                    )}
-                                    loading={isCompanyLoading}
-                                    noDataLabel={
-                                      isCompanyLoading
-                                        ? 'Please wait...'
-                                        : (searchMap[index]?.length ?? 0) <= 2
-                                          ? 'Type to search Companies'
-                                          : 'No Company Found? you can add it'
+                                    labelShow
+                                    placeholder={
+                                      searchMap[index]?.length > 0
+                                        ? ''
+                                        : 'Company'
                                     }
+                                    values={
+                                      getSelectedCompanyValue(
+                                        values.prevCompanies[index]?.company_name,
+                                        companyOptions
+                                      )
+                                    }
+                                    loading={isCompanyLoading}
+                                    options={options}
+                                    noDataLabel={getNoDataLabel(index, isCompanyLoading, searchMap)}
                                     onChange={(selected: any) =>
                                       setFieldValue(
                                         `prevCompanies[${index}].company_name`,
                                         selected[0]?.value,
                                       )
                                     }
-                                    options={options}
                                     searchFn={(e: any) => {
                                       const searchVal = e.state.search
                                       setSearchMap((prev) => ({
@@ -309,17 +319,19 @@ const DynamicForm = ({
                                     }}
                                   />
                                 </div>
-                                {companyNotInOptions(index) && !isCompanyLoading && !addedCompanies[index] && (
-                                  <div style={{ width: '70px' }}>
-                                    <button
-                                      type="button"
-                                      onClick={() => addCompany(index)}
-                                      className="act-btn act-btn-primary fs-16 mt-0 w-full"
-                                    >
-                                      Add
-                                    </button>
-                                  </div>
-                                )}
+                                {companyNotInOptions(index) &&
+                                  !isCompanyLoading &&
+                                  !addedCompanies?.[index] && (
+                                    <div style={{ width: '70px' }}>
+                                      <button
+                                        type="button"
+                                        onClick={() => addCompany(index)}
+                                        className="act-btn act-btn-primary fs-16 mt-0 w-full"
+                                      >
+                                        Add
+                                      </button>
+                                    </div>
+                                  )}
 
                                 <ErrorMessage
                                   name={`prevCompanies[${index}].company_name`}
