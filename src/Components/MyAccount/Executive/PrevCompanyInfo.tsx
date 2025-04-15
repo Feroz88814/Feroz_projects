@@ -148,11 +148,7 @@ const DynamicForm = ({
       .catch((err) => showToast(err.message))
       .finally(() => setLoading(false))
   }
-  // const CustomDatePickerInput = (props: any) => (
-  //   <FloatingLabel label={props.label} className={styles.float_label}>
-  //     <BForm.Control {...props} placeholder="Enter your input" />
-  //   </FloatingLabel>
-  // )
+
   const getSelectedCompanyValue = (companyName: string, options: any[]) => {
     if (!companyName) return []
 
@@ -194,24 +190,6 @@ const DynamicForm = ({
 
           return !isMatched
         }
-
-        // const addCompany = (index: number) => {
-        //   const currentSearch = searchMap[index]
-        //   if (!currentSearch) return
-
-        //   const newCompany = { label: currentSearch, value: currentSearch }
-        //   searchAddData({ name: currentSearch })
-        //     .then((res) => {
-        //       showToast(res.data.message, 'success')
-        //       setCompanyOptions((prev: any) => [...prev, newCompany])
-        //       setFieldValue(
-        //         `prevCompanies[${index}].company_name`,
-        //         currentSearch,
-        //       )
-        //       setAddedCompanies((prev) => ({ ...prev, [index]: true }))
-        //     })
-        //     .catch((err) => showToast(err.message))
-        // }
         const addCompany = (index: number) => {
           const currentSearch = searchMap[index]
           if (!currentSearch) return
