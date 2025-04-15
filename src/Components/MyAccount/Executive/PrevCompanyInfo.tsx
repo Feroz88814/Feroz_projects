@@ -195,23 +195,7 @@ const DynamicForm = ({
           return !isMatched
         }
 
-        // const addCompany = (index: number) => {
-        //   const currentSearch = searchMap[index]
-        //   if (!currentSearch) return
-
-        //   const newCompany = { label: currentSearch, value: currentSearch }
-        //   searchAddData({ name: currentSearch })
-        //     .then((res) => {
-        //       showToast(res.data.message, 'success')
-        //       setCompanyOptions((prev: any) => [...prev, newCompany])
-        //       setFieldValue(
-        //         `prevCompanies[${index}].company_name`,
-        //         currentSearch,
-        //       )
-        //       setAddedCompanies((prev) => ({ ...prev, [index]: true }))
-        //     })
-        //     .catch((err) => showToast(err.message))
-        // }
+    
         const addCompany = (index: number) => {
           const currentSearch = searchMap[index]
           if (!currentSearch) return
@@ -286,10 +270,11 @@ const DynamicForm = ({
                                   <CustomDropdown
                                     labelShow
                                     placeholder={
-                                      searchMap[index]?.length > 0
+                                      !values.prevCompanies[index]?.company_name && searchMap[index]?.length > 0
                                         ? ''
                                         : 'Company'
                                     }
+                                    
                                     values={
                                       getSelectedCompanyValue(
                                         values.prevCompanies[index]?.company_name,
@@ -305,6 +290,16 @@ const DynamicForm = ({
                                         selected[0]?.value,
                                       )
                                     }
+                                    onDropdownClose={() => {
+                                      setSearchMap((prev) => ({
+                                        ...prev,
+                                        [index]: '',
+                                      }))
+                                      setAddedCompanies((prev) => ({
+                                        ...prev,
+                                        [index]: false,
+                                      }))
+                                    }}
                                     searchFn={(e: any) => {
                                       const searchVal = e.state.search
                                       setSearchMap((prev) => ({
