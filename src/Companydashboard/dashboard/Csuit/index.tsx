@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useMemo, useState } from 'react'
 // import DashboardLayout from '../..'
 import { useRouter } from 'next/router'
 import HeadingComponent from '../../Common/Title'
@@ -66,11 +66,105 @@ const Executive = ({ heading }: any) => {
     apiResCountriesNames.includes(country.state),
   )
 
-  const chart = mapCountries?.map((tr) => ({
-    id: 'US-' + tr.state_code,
-    value: apiResCountries.find((ew) => ew[0] === tr.state)?.[1] || null,
-  }))
+  const chart = useMemo(() => {
+    return mapCountries?.map((tr) => ({
+      id: 'US-' + tr.state_code,
+      value: apiResCountries.find((ew) => ew[0] === tr.state)?.[1] || null,
+    }))
+  }, [mapCountries, apiResCountries])
 
+  React.useEffect(() => {
+    if (!searchId) return
+
+    if (currentStep === 2) {
+      const industrySelected = formData[2]?.select?.length > 0
+      const min = +formData[2]?.inp3
+      const max = +formData[2]?.inp4
+      const minEntered = min > 0
+      const maxEntered = max > 0
+      const bothRevenueEntered = minEntered && maxEntered
+
+      const shouldCallApi = industrySelected || bothRevenueEntered
+
+      if (shouldCallApi) {
+        if (bothRevenueEntered && min > max) {
+          showToast('Minimum range cannot be greater than the maximum range')
+          setLoading(false)
+          return
+        }
+
+        const reqPayload = {
+          search_id: searchId,
+          target_industry: industrySelected
+            ? formData[2].select.map((x: any) => x.value)
+            : [],
+          min_revenue: minEntered ? min * 1000000 : undefined,
+          max_revenue: maxEntered ? max * 1000000 : undefined,
+          candidate_role: formData[1]?.[0]?.value,
+        }
+
+        companyUpdateSearch(reqPayload)
+          .then((res: any) => {
+            setSearchFilter(res?.data)
+          })
+          .catch((err) => showToast(err.message))
+      }
+    }
+
+    if (currentStep === 3) {
+      const focusAreaSelected = formData[3]?.select?.length > 0
+      const minExpRole = formData[3]?.inp2
+      const minComp = +formData[3]?.inp4
+      const maxComp = +formData[3]?.inp5
+
+      const minCompEntered = minComp > 0
+      const maxCompEntered = maxComp > 0
+      const bothCompEntered = minCompEntered && maxCompEntered
+
+      const shouldCallApi = focusAreaSelected || minExpRole || bothCompEntered
+
+      if (shouldCallApi) {
+        if (bothCompEntered && minComp > maxComp) {
+          showToast('Minimum range cannot be greater than the maximum range')
+          setLoading(false)
+          return
+        }
+
+        const reqPayload: any = {
+          search_id: searchId,
+          target_industry: formData[2]?.select.map((x: any) => x.value),
+          min_revenue: formData[2]?.inp3 * 1000000,
+          max_revenue: formData[2]?.inp4 * 1000000,
+          candidate_role: formData[1]?.[0]?.value,
+          expected_focus_area: focusAreaSelected
+            ? formData[3].select.map((x: any) => x.value)
+            : [],
+          work_experience: formData[3]?.inp1,
+          min_experience_in_role: minExpRole,
+          min_experience_in_role_public_company: formData[3]?.inp3,
+          min_compensation: minCompEntered ? minComp * 1000000 : undefined,
+          max_compensation: maxCompEntered ? maxComp * 1000000 : undefined,
+          search_status: true,
+          search_closure_comment: '',
+          search_closure_reason: '',
+          search_closure_time_stamp: '',
+        }
+
+        companyUpdateSearch(reqPayload)
+          .then((res: any) => {
+            setSearchFilter(res?.data)
+          })
+          .catch((err) => showToast(err.message))
+      }
+    }
+  }, [currentStep, formData, searchId])
+
+  const StableMapChart = React.memo(({ chart }: { chart: any }) => {
+    return <USAMapChart className={styles.map} chart={chart} />;
+  });
+  
+  StableMapChart.displayName = 'StableMapChart';
+  
   const handleNextStep = () => {
     setLoading(true)
     if (currentStep < totalSteps) {
@@ -478,7 +572,7 @@ const Executive = ({ heading }: any) => {
                     </>
                   )}
                   <div className={styles.act_company_map}>
-                    <USAMapChart className={styles.map} chart={chart} />
+                    <StableMapChart chart={chart} />
                   </div>
                 </div>
               </Col>
