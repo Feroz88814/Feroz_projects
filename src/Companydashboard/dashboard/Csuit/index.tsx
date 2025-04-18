@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useMemo, useState } from 'react'
 // import DashboardLayout from '../..'
 import { useRouter } from 'next/router'
 import HeadingComponent from '../../Common/Title'
@@ -49,6 +49,7 @@ const Executive = ({ heading }: any) => {
   const [searchId, setSearchId] = useState<any>()
   const [searchFilter, setSearchFilter] = useState<any>()
   const [loading, setLoading] = useState(false)
+  const [mapLoading, setMapLoading] = React.useState(false)
   const [countries, setCountries] = useState<
     { state: string; state_code: string; _id: string }[] | undefined
   >()
@@ -66,10 +67,145 @@ const Executive = ({ heading }: any) => {
     apiResCountriesNames.includes(country.state),
   )
 
-  const chart = mapCountries?.map((tr) => ({
-    id: 'US-' + tr.state_code,
-    value: apiResCountries.find((ew) => ew[0] === tr.state)?.[1] || null,
-  }))
+  const chart = useMemo(() => {
+    return mapCountries?.map((tr) => ({
+      id: 'US-' + tr.state_code,
+      value: apiResCountries.find((ew) => ew[0] === tr.state)?.[1] || null,
+    }))
+  }, [mapCountries, apiResCountries])
+
+  React.useEffect(() => {
+    if (!searchId) return
+
+    if (currentStep === 2) {
+      const industrySelected = formData[2]?.select?.length > 0
+      const min = +formData[2]?.inp3
+      const max = +formData[2]?.inp4
+
+      const minEntered = min > 0
+      const maxEntered = max > 0
+      const bothRevenueEntered = minEntered && maxEntered
+
+      const allFieldsEmpty =
+        !industrySelected &&
+        (!formData[2]?.inp3 || formData[2]?.inp3 === '') &&
+        (!formData[2]?.inp4 || formData[2]?.inp4 === '')
+
+      const shouldCallApi =
+        industrySelected || bothRevenueEntered || allFieldsEmpty
+
+      if (shouldCallApi) {
+        if (bothRevenueEntered && min > max) {
+          showToast('Minimum range cannot be greater than the maximum range')
+          return
+        }
+
+        const reqPayload = allFieldsEmpty
+          ? {
+              search_id: searchId,
+              candidate_role: formData[1]?.[0]?.value,
+            }
+          : {
+              search_id: searchId,
+              target_industry: industrySelected
+                ? formData[2].select.map((x: any) => x.value)
+                : [],
+              min_revenue: minEntered ? min * 1000000 : undefined,
+              max_revenue: maxEntered ? max * 1000000 : undefined,
+              candidate_role: formData[1]?.[0]?.value,
+            }
+
+        setMapLoading(true)
+        companyUpdateSearch(reqPayload)
+          .then((res: any) => {
+            setSearchFilter(res?.data)
+            setMapLoading(false)
+          })
+          .catch((err) => {
+            showToast(err.message)
+            setMapLoading(false)
+          })
+      }
+    }
+
+    if (currentStep === 3) {
+      const focusAreaSelected = formData[3]?.select?.length > 0
+      const workExp = formData[3]?.inp1
+      const minExpRole = formData[3]?.inp2
+      const minComp = +formData[3]?.inp4
+      const maxComp = +formData[3]?.inp5
+
+      const minCompEntered = minComp > 0
+      const maxCompEntered = maxComp > 0
+      const bothCompEntered = minCompEntered && maxCompEntered
+
+      const allStep3FieldsEmpty =
+        !focusAreaSelected &&
+        (!workExp || workExp === '') &&
+        (!minExpRole || minExpRole === '') &&
+        (!formData[3]?.inp4 || formData[3]?.inp4 === '') &&
+        (!formData[3]?.inp5 || formData[3]?.inp5 === '')
+
+      const shouldCallApi =
+        focusAreaSelected ||
+        workExp ||
+        minExpRole ||
+        bothCompEntered ||
+        allStep3FieldsEmpty
+
+      if (shouldCallApi) {
+        if (bothCompEntered && minComp > maxComp) {
+          showToast('Minimum range cannot be greater than the maximum range')
+          return
+        }
+
+        const reqPayload: any = allStep3FieldsEmpty
+          ? {
+              search_id: searchId,
+              target_industry: formData[2]?.select.map((x: any) => x.value),
+              min_revenue: formData[2]?.inp3 * 1000000,
+              max_revenue: formData[2]?.inp4 * 1000000,
+              candidate_role: formData[1]?.[0]?.value,
+            }
+          : {
+              search_id: searchId,
+              target_industry: formData[2]?.select.map((x: any) => x.value),
+              min_revenue: formData[2]?.inp3 * 1000000,
+              max_revenue: formData[2]?.inp4 * 1000000,
+              candidate_role: formData[1]?.[0]?.value,
+              expected_focus_area: focusAreaSelected
+                ? formData[3].select.map((x: any) => x.value)
+                : [],
+              work_experience: workExp,
+              min_experience_in_role: minExpRole,
+              min_experience_in_role_public_company: formData[3]?.inp3,
+              min_compensation: minCompEntered ? minComp * 1000000 : undefined,
+              max_compensation: maxCompEntered ? maxComp * 1000000 : undefined,
+              search_status: true,
+              search_closure_comment: '',
+              search_closure_reason: '',
+              search_closure_time_stamp: '',
+            }
+
+        setMapLoading(true)
+        companyUpdateSearch(reqPayload)
+          .then((res: any) => {
+            setSearchFilter(res?.data)
+            setMapLoading(false)
+          })
+          .catch((err) => {
+            showToast(err.message)
+            setMapLoading(false)
+          })
+      }
+    }
+  }, [currentStep, formData, searchId])
+
+  const StableMapChart = React.memo(({ chart }: { chart: any }) => {
+    return <USAMapChart className={styles.map} chart={chart} />
+  })
+
+  StableMapChart.displayName = 'StableMapChart'
 
   const handleNextStep = () => {
     setLoading(true)
@@ -477,8 +613,16 @@ const Executive = ({ heading }: any) => {
                       </h6>
                     </>
                   )}
-                  <div className={styles.act_company_map}>
-                    <USAMapChart className={styles.map} chart={chart} />
+                  <div
+                    className={styles['act_company_map']}
+                    style={{ position: 'relative' }}
+                  >
+                    {mapLoading && (
+                      <div className={styles.loaderOverlay}>
+                        <div className={styles.loader} />
+                      </div>
+                    )}
+                    <StableMapChart chart={chart} />
                   </div>
                 </div>
               </Col>

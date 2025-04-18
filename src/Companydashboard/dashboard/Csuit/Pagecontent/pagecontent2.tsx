@@ -89,6 +89,7 @@ const PageContent2 = (props: any) => {
                   onChange={(e: any) => {
                     handleInput('inp3', e.target.value)
                   }}
+                  onWheel={(e: any) => e.target.blur()}
                 />
                 <label htmlFor="ticket_symbol" className="form-label">
                   Min (in millions of $)
@@ -113,6 +114,7 @@ const PageContent2 = (props: any) => {
                   onChange={(e: any) => {
                     handleInput('inp4', e.target.value)
                   }}
+                  onWheel={(e: any) => e.target.blur()}
                 />
                 <label htmlFor="company_name" className="form-label">
                   Max (in millions of $)
