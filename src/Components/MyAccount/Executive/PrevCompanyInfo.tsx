@@ -283,12 +283,12 @@ const DynamicForm = ({
                                         isCompanyLoading,
                                         searchMap,
                                       )}
-                                      onChange={(selected: any) =>
+                                      onChange={(selected: any) => {
                                         setFieldValue(
                                           `prevCompanies[${index}].company_name`,
                                           selected[0]?.value,
                                         )
-                                      }
+                                      }}
                                       onDropdownClose={() => {
                                         setSearchMap((prev) => ({
                                           ...prev,
@@ -300,6 +300,11 @@ const DynamicForm = ({
                                         }))
                                       }}
                                       searchFn={(e: any) => {
+                                        if (
+                                          !!values.prevCompanies[index]
+                                            ?.company_name
+                                        )
+                                          return
                                         const searchVal = e.state.search
                                         setSearchMap((prev) => ({
                                           ...prev,
@@ -309,9 +314,13 @@ const DynamicForm = ({
                                           ...prev,
                                           [index]: false,
                                         }))
-
                                         setSearchtext(searchVal)
                                       }}
+                                      searchable={
+                                        !values.prevCompanies[index]
+                                          ?.company_name
+                                      }
+                                      
                                     />
                                   </div>
                                   {companyNotInOptions(index) &&
