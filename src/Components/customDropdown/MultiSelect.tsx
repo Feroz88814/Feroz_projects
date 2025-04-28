@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Select, { components } from 'react-select'
 import styles from '../../Companydashboard/dashboard/dashboard.module.scss'
+
 const InputOption = ({
   getStyles,
   isDisabled,
@@ -22,15 +23,13 @@ const InputOption = ({
   const style = {
     alignItems: 'baseline',
     backgroundColor: bg,
-    display: 'flex ',
+    display: 'flex',
     gap: 12,
     color: '#04102B',
     fontWeight: 500,
     fontSize: 18,
     borderTop: '1px solid #EAEAEA',
   }
-
-
 
   const props = {
     ...innerProps,
@@ -63,6 +62,24 @@ const InputOption = ({
   )
 }
 
+const ValueContainer = ({ children, ...props }: any) => {
+  const filteredChildren =
+    children[0] && Array.isArray(children[0])
+      ? [
+          children[0].filter(
+            (child: any) => child?.props?.data?.value !== 'Select All',
+          ),
+          children[1],
+        ]
+      : children
+
+  return (
+    <components.ValueContainer {...props}>
+      {filteredChildren}
+    </components.ValueContainer>
+  )
+}
+
 export default function MultiSelect({
   options,
   setSelectedvalues,
@@ -70,6 +87,34 @@ export default function MultiSelect({
   isClearable,
   placeholder,
 }: any) {
+  const safeSelectedValues = Array.isArray(selectedvalues) ? selectedvalues : []
+  const allOptions = options.filter((opt: any) => opt.value !== 'Select All')
+  const allSelected = safeSelectedValues.length === allOptions.length
+
+  const displayValue = allSelected
+    ? [...allOptions, { value: 'Select All', label: 'Select All' }]
+    : safeSelectedValues
+
+  const handleChange = (selected: any) => {
+    const allOptions = options.filter((opt: any) => opt.value !== 'Select All')
+    const isSelectAllInSelected = selected.some(
+      (opt: any) => opt.value === 'Select All',
+    )
+    const isSelectAllInCurrent = safeSelectedValues.length === allOptions.length
+
+    const withoutSelectAll = selected.filter(
+      (opt: any) => opt.value !== 'Select All',
+    )
+
+    if (isSelectAllInSelected && !isSelectAllInCurrent) {
+      setSelectedvalues(allOptions)
+    } else if (!isSelectAllInSelected && isSelectAllInCurrent) {
+      setSelectedvalues([])
+    } else {
+      setSelectedvalues(withoutSelectAll)
+    }
+  }
+
   return (
     <Select
       placeholder={
@@ -81,28 +126,23 @@ export default function MultiSelect({
       }
       classNamePrefix="multi-select"
       className={`${styles['multi-select-ui']}`}
-      value={selectedvalues}
+      value={displayValue}
       isMulti
       closeMenuOnSelect={false}
       isClearable={isClearable}
       hideSelectedOptions={false}
-      onChange={(options) => {
-        if (Array.isArray(options)) {
-          setSelectedvalues(options)
-        }
-      }}
-      // defaultValue={defaultSelected}
+      onChange={handleChange}
       options={options}
       components={{
         Option: InputOption,
+        ValueContainer, // Use custom ValueContainer
       }}
       styles={{
-        // Fixes the overlapping problem of the component
         menu: (provided) => ({ ...provided, zIndex: 9999 }),
         placeholder: (provided) => ({
           ...provided,
           color: '#04102B',
-          fontWeight:"500"
+          fontWeight: '500',
         }),
       }}
     />
