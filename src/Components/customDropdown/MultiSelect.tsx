@@ -62,8 +62,22 @@ const InputOption = ({
   )
 }
 
-const ValueContainer = (props: any) => {
-  return <components.ValueContainer {...props} />
+const ValueContainer = ({ children, ...props }: any) => {
+  const filteredChildren =
+    children[0] && Array.isArray(children[0])
+      ? [
+          children[0].filter(
+            (child: any) => child?.props?.data?.value !== 'Select All',
+          ),
+          children[1],
+        ]
+      : children
+
+  return (
+    <components.ValueContainer {...props}>
+      {filteredChildren}
+    </components.ValueContainer>
+  )
 }
 
 export default function MultiSelect({
