@@ -12,15 +12,14 @@ const intialValues = {
 
 const PageContent2 = (props: any) => {
   const { data2, handleChange, selected } = props
-
-  const options = data2?.onboardingOption[0]?.onboading_dropdown?.map(
-    (el: any) => ({
+  const options = [
+    { value: 'Select All', label: 'Select All' },
+    ...(data2?.onboardingOption[0]?.onboading_dropdown?.map((el: any) => ({
       value: el.items.replaceAll(',', '').replaceAll(' ', '_'),
       label: el.items,
-    }),
-  )
+    })) || []),
+  ];
 
-  // const [selectedvalues, setSelectedvalues] = React.useState([])
   const [formData, setFormData] = useState(
     selected != '' ||
       Object.values(selected).every((x: any) => x != '' || x.length != 0)
@@ -28,10 +27,6 @@ const PageContent2 = (props: any) => {
       : intialValues,
   )
 
-  // const handleInput = (type: string, val: never[]) => {
-  //   console.log(type, val)
-  //   setFormData({ ...formData, [type]: val })
-  // }
   const handleInput = (type: string, val: any | never[]) => {
     let filteredValue: any = val
     if (typeof val === 'string') {
@@ -48,7 +43,6 @@ const PageContent2 = (props: any) => {
       <Formik
         initialValues={{}}
         onSubmit={(values, {}) => {
-          // Add your form submission logic here
           console.log(values)
         }}
       >
