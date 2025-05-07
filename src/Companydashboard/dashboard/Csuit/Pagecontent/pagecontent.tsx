@@ -7,9 +7,13 @@ import styles from '../../../../Companydashboard/dashboard/dashboard.module.scss
 const PageContent = (props: any) => {
   const { data, handleChange, selected, heading } = props
 
-  const options = data?.onboardingOption[0]?.onboading_dropdown?.map(
-    (el: any) => ({ value: el.items, label: el.items }),
+  const rawOptions = data?.onboardingOption[0]?.onboading_dropdown?.map(
+    (el: any) => el.items?.trim(),
   )
+
+  const uniqueOptions = Array.from(new Set(rawOptions))
+
+  const options = uniqueOptions.map((item) => ({ value: item, label: item }))
 
   const [industry, setIndustry] = React.useState<any>(
     selected ? selected : undefined,
