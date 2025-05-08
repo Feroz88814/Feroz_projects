@@ -76,7 +76,7 @@ const Executive = ({ heading }: any) => {
 
   React.useEffect(() => {
     if (!searchId) return
-
+    const timer = setTimeout(() => {
     if (currentStep === 2) {
       const industrySelected = formData[2]?.select?.length > 0
       const min = +formData[2]?.inp3
@@ -199,6 +199,9 @@ const Executive = ({ heading }: any) => {
           })
       }
     }
+  }, 500); // Debounce delay in milliseconds
+  
+  return () => clearTimeout(timer);
   }, [currentStep, formData, searchId])
 
   const StableMapChart = React.memo(({ chart }: { chart: any }) => {
@@ -366,7 +369,7 @@ const Executive = ({ heading }: any) => {
   }
   const getTitle = formData[1]?.[0]?.value?.match(/\((.*?)\)/)
   const totlaCounts =
-    searchFilter?.totalCount > 0
+    searchFilter?.totalCount >= 0
       ? searchFilter?.totalCount +
         ' ' +
         (getTitle?.[1] === undefined
