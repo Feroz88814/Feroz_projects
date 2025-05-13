@@ -55,10 +55,10 @@ const MyAccountExecutive: React.FC<DashboardLayoutProps> = () => {
       title: 'Security',
       key: 'security',
     },
-    {
-      title: 'Membership Details',
-      key: 'membership',
-    },
+    // {
+    //   title: 'Membership Details',
+    //   key: 'membership',
+    // },
     // {
     //   title: 'Communications Preferences',
     //   key: 'preferences',
