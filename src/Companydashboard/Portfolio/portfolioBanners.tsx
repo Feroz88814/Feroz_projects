@@ -20,7 +20,7 @@ const PortData = [
   {
     icon: Portfolio_Img,
     title: 'Your company portfolio is ready',
-    button: 'View Company Portfolio',
+    button: 'View Company Profile',
     action: '/companieslite/portfolio',
   },
   {
