@@ -107,7 +107,7 @@ const Companydashboard: React.FC<DashboardLayoutProps> = ({
     }
     return page
   })
-
+//dashboard 
   return (
     <div className={styles.act_dashboardwraper}>
       <NavbarCustom {...navbarCustomProps} />
