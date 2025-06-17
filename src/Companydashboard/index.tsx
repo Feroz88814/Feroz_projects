@@ -68,8 +68,8 @@ const Companydashboard: React.FC<DashboardLayoutProps> = ({
     },
     {
       icon: portfolioIcon,
-      name: 'Portfolio',
-      slug: 'portfolio',
+      name: 'Profile',
+      slug: 'Profile',
       details: '',
     },
     {
