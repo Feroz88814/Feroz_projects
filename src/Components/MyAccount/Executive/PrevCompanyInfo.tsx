@@ -51,6 +51,18 @@ const parseDate = (value: string): Date => {
   return new Date(year, month - 1, day)
 }
 
+const isValidDate = (value: string): boolean => {
+  const [month, day, year] = value.split('/').map(Number)
+  if (!month || !day || !year) return false
+
+  const date = new Date(year, month - 1, day)
+  return (
+    date.getFullYear() === year &&
+    date.getMonth() === month - 1 &&
+    date.getDate() === day
+  )
+}
+
 const validationSchema = Yup.object({
   prevCompanies: Yup.array().of(
     Yup.object({
@@ -59,25 +71,21 @@ const validationSchema = Yup.object({
 
       start_date: Yup.string()
         .required('Enter the start date')
-        .matches(
-          /^(0[1-9]|1[0-2])\/(0[1-9]|[12][0-9]|3[01])\/\d{4}$/,
-          'Invalid Start Date',
+        .test('valid-date', 'Invalid Start Date', (value) =>
+          value ? isValidDate(value) : true
         )
         .test(
           'not-too-old',
           'Start date must be within the last 50 years',
           function (value) {
-            if (!value) return true
+            if (!value || !isValidDate(value)) return true
             const startDate = parseDate(value)
-            if (isNaN(startDate.getTime())) return false
-
             const today = new Date()
             const fiftyYearsAgo = new Date(
               today.getFullYear() - 50,
               today.getMonth(),
               today.getDate(),
             )
-
             return startDate >= fiftyYearsAgo
           },
         )
@@ -85,26 +93,22 @@ const validationSchema = Yup.object({
           'not-in-future',
           'Start date must not be a future date',
           function (value) {
-            if (!value) return true
+            if (!value || !isValidDate(value)) return true
             const startDate = parseDate(value)
-            if (isNaN(startDate.getTime())) return false
-
             const today = new Date()
             const oneYearFromNow = new Date(
               today.getFullYear() + 1,
               today.getMonth(),
               today.getDate(),
             )
-
             return startDate <= oneYearFromNow
           },
         ),
 
       end_date: Yup.string()
         .required('Enter the end date')
-        .matches(
-          /^(0[1-9]|1[0-2])\/(0[1-9]|[12][0-9]|3[01])\/\d{4}$/,
-          'Invalid End Date',
+        .test('valid-date', 'Invalid End Date', (value) =>
+          value ? isValidDate(value) : true
         )
         .test(
           'is-after-start_date',
@@ -112,15 +116,11 @@ const validationSchema = Yup.object({
           function (value) {
             const { start_date } = this.parent
             if (!start_date || !value) return true
+            if (!isValidDate(start_date) || !isValidDate(value)) return true
 
             const startDate = parseDate(start_date)
             const endDate = parseDate(value)
-
-            return (
-              !isNaN(startDate.getTime()) &&
-              !isNaN(endDate.getTime()) &&
-              endDate > startDate
-            )
+            return endDate > startDate
           },
         )
         .test(
@@ -129,19 +129,15 @@ const validationSchema = Yup.object({
           function (value) {
             const { start_date } = this.parent
             if (!start_date || !value) return true
+            if (!isValidDate(start_date) || !isValidDate(value)) return true
 
             const startDate = parseDate(start_date)
             const endDate = parseDate(value)
-
-            if (isNaN(startDate.getTime()) || isNaN(endDate.getTime()))
-              return false
-
             const fiftyYearsLater = new Date(
               startDate.getFullYear() + 50,
               startDate.getMonth(),
               startDate.getDate(),
             )
-
             return endDate <= fiftyYearsLater
           },
         ),
@@ -151,6 +147,7 @@ const validationSchema = Yup.object({
     }),
   ),
 })
+
   const onSubmit = (values: any, { resetForm }: any) => {
     setLoading(true)
     prevCompanyDetails(values.prevCompanies)
