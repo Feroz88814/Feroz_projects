@@ -237,7 +237,7 @@ useEffect(() => {
                         Request&nbsp;Sent
                       </button>
                       <p className="fs-12 mt-1 text-muted">
-                        You'll be able to view full profile details once the executive accepts.
+                        You will be able to view full profile details once the executive accepts.
                       </p>
                     </>
                   ) : ele.shortlisted_status === 'Decline' ? (
