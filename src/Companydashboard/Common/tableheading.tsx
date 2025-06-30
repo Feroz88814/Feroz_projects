@@ -8,6 +8,8 @@ const TableHeading = ({
   industryData = [],
   // filterData = [],
   onFilterChange,
+  // handleRefresh,
+  // isRefreshing,
 }: any) => {
   const allIndustries: string[] = []
   industryData.forEach((item: any) => {
@@ -55,18 +57,22 @@ const TableHeading = ({
   return (
     <>
       <div className={styles['act-dashboard-content']}>
-        <div className="act-backtick d-flex align-items-center gap-2 mt-3">
-          <div>
+        <div className="d-flex justify-content-between align-items-center w-100 mt-3">
+          <div className="d-flex align-items-center gap-2">
             <BackIcon
               strokeColor="#000000"
               className={styles.act_backBtn}
               onClick={handlePrevStep}
             />
+            <h1 className="act-dashboard-heading fs-26 fw-semibold mb-0">{title}</h1>
           </div>
-          <h1 className="act-dashboard-heading fs-26 fw-semibold">{title}</h1>
+          {/* <p onClick={handleRefresh} >
+            <span className={isRefreshing ? styles.spinIcon : ''}>🔄</span> Refresh
+          </p> */}
         </div>
+
       </div>
-     {uniqueIndustries.length > 0 && <div className="btn-drop-down d-flex gap-3 mx-lg-3  mt-lg-0 mt-4">
+      {uniqueIndustries.length > 0 && <div className="btn-drop-down d-flex gap-3 mx-lg-3  mt-lg-0 mt-4">
         <Dropdown className={`txt-blue-50 fw-semibold ${styles.drop_down_mb_css}`}>
           <Dropdown.Toggle
             variant=""

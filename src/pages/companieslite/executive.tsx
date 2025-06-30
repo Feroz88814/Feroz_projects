@@ -133,16 +133,13 @@ const Executive = () => {
                 <h3 className="d-md-none fs-32 fw-semibold mt-3 ">
                   Select Role
                 </h3>
-                <div
-                  className={`${styles.act_radiogroup} ${styles.button_label_mb} py-2`}
-                >
+                <div className={`${styles.act_radiogroup} ${styles.button_label_mb} py-2`}>
                   {onboardingOptions.map((option) => (
                     <label
-                      className={`${styles.act_selectionlabel} act-radiolabel ${
-                        selectedOption === option.value
+                      className={`${styles.act_selectionlabel} act-radiolabel ${selectedOption === option.value
                           ? 'act-selectionlabel-checked'
                           : ''
-                      }`}
+                        }`}
                       key={option.value}
                     >
                       <input
@@ -160,6 +157,13 @@ const Executive = () => {
                     </label>
                   ))}
                 </div>
+
+                <div className="text-center px-3 pt-5">
+                  <p className="fw-medium text-muted">
+                    To fill your C-suite role, search both current executives and high-potential successors—possibly from larger firms. Start two quick searches: one for C-Suite Executives, one for C-Suite Successors. You’ll access both pools in minutes. Don’t worry—even with two search paths, you pay only once, and only if you hire.
+                  </p>
+                </div>
+
               </div>
             </Col>
             <Col xs={12} md={7} className="mt-3 mt-md-0 d-none d-lg-block">
