@@ -27,6 +27,7 @@ interface OnboardingOption {
   label: string
 }
 
+
 const onboardingOptions: OnboardingOption[] = [
   { id: 1, value: 'CSuiteLeader', label: 'C-Suite Leaders' },
   { id: 2, value: 'CLevelSuccessor', label: 'C-Level Successor' },
