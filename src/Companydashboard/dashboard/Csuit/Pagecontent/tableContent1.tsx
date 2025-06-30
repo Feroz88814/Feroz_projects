@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import Image from 'next/image'
 import styles from './MyTable.module.scss'
 import { connectRequest } from '../../../../pages/api/companiesOnboarding'
@@ -22,7 +22,7 @@ const AnswerTypeMapping: Record<string, string> = {
   'number-of-employees-in-my-comapany-2': 'Employee Size',
 }
 
-const TableContent1 = ({ userData, setReload }: any) => {
+const TableContent1 = ({ userData, setReload, setOverlayMessage, setIsConnectTriggered }: any) => {
   const [user, setUser] = React.useState<any>(null)
   // const [requestSentMap, setRequestSentMap] = React.useState<
   //   Record<string, string>
@@ -43,8 +43,10 @@ const TableContent1 = ({ userData, setReload }: any) => {
   }, [])
 
   const handleClick = async (userId: string, searchId: string) => {
-    if (loadingMap[userId]) return // Prevent multiple clicks
-    setLoadingMap((prevState) => ({ ...prevState, [userId]: true }))
+    if (loadingMap[userId]) return
+    setLoadingMap((prev) => ({ ...prev, [userId]: true }))
+    setIsConnectTriggered(true)
+    setOverlayMessage('Sending request...')
 
     try {
       const params = {
@@ -53,20 +55,17 @@ const TableContent1 = ({ userData, setReload }: any) => {
         search_id: searchId,
       }
       await connectRequest(params)
-      setReload(true)
-
-      // const updatedStatus =
-      //   requestSentMap[userId] === 'Request Sent'
-      //     ? 'Request Declined'
-      //     : 'Request Sent'
-      // setRequestSentMap((prevState) => ({
-      //   ...prevState,
-      //   [userId]: updatedStatus,
-      // }))
+      setReload(true) // this will trigger the useEffect in parent
     } catch (error) {
       console.error('Error connecting:', error)
+      setLoadingMap((prev) => ({ ...prev, [userId]: false }))
+      setOverlayMessage('')
+      setIsConnectTriggered(false)
     }
   }
+
+
+
 
   const renderAnswer = (column: any) => {
     switch (column.key_attribute) {
@@ -124,15 +123,19 @@ const TableContent1 = ({ userData, setReload }: any) => {
 
   return (
     <div className="container-fluid px-3">
+
       {userData?.map((item: any) => (
         <div key={item.searchdata._id}>
+
           {item.users?.length === 0 ? (
             <p className="d-flex justify-content-center align-items-center fw-semibold fs-32 mt-4 ">
               NO DATA FOUND
             </p>
           ) : (
-            item.users.map((ele: any) => (
-              <div className={`${styles.customBox} my-4`} key={ele.id}>
+            item.users.map((ele: any) => {
+              console.log("--138--",ele.shortlisted_status)
+              return (<div className={`${styles.customBox} my-4`} key={ele.id}>
+
                 <div className="d-flex justify-content-between">
                   <Image
                     src={Profile}
@@ -222,25 +225,24 @@ const TableContent1 = ({ userData, setReload }: any) => {
                   })}
                 <div className="d-none d-md-block text-center">
                   {ele.shortlisted_status === 'Request Sent' ? (
-                    <button
-                      type="button"
-                      className={`${styles.request_button_color} act-btn act-btn-primary fs-12 mt-4  w-100`}
-                      disabled
-                    >
-                      Request&nbsp;Sent
-                    </button>
+                    <>
+                      <button
+                        type="button"
+                        className={`${styles.request_button_color} act-btn act-btn-primary fs-12 mt-4 w-100`}
+                        disabled
+                      >
+                        Request&nbsp;Sent
+                      </button>
+                      <p className="fs-12 mt-1 text-muted">
+                        You'll be able to view full profile details once the executive accepts.
+                      </p>
+                    </>
                   ) : ele.shortlisted_status === 'Decline' ? (
-                    <p className="fs-18 fw-semibold txt-red m-3 w-100">
-                      Request Declined
-                    </p>
+                    <p className="fs-18 fw-semibold txt-red m-3 w-100">Request Declined</p>
                   ) : ele.shortlisted_status === 'Accepted' ? (
-                    <p className="fs-18 fw-semibold text-success pt-3 m-3 w-100">
-                      Accepted
-                    </p>
+                    <p className="fs-18 fw-semibold text-success pt-3 m-3 w-100">Accepted</p>
                   ) : ele.shortlisted_status === 'Withdrawn' ? (
-                    <p className="fs-18 fw-semibold txt-red pt-3 m-3 w-100">
-                      Withdrawn
-                    </p>
+                    <p className="fs-18 fw-semibold txt-red pt-3 m-3 w-100">Withdrawn</p>
                   ) : loadingMap[ele.user_id] ? (
                     <button
                       type="button"
@@ -253,16 +255,17 @@ const TableContent1 = ({ userData, setReload }: any) => {
                     <button
                       type="button"
                       className="act-btn act-btn-primary fs-12 m-3 mt-4 w-100"
-                      onClick={() =>
-                        handleClick(ele.user_id, item.searchdata._id)
-                      }
+                      onClick={() => handleClick(ele.user_id, item.searchdata._id)}
                     >
                       Connect
                     </button>
                   )}
                 </div>
-              </div>
-            ))
+
+
+              </div>)
+
+            })
           )}
         </div>
       ))}

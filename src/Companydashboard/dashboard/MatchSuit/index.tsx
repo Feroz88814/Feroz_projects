@@ -8,7 +8,7 @@ import ModalContent from '../Csuit/CFO/Preferences/ModalContent'
 import settingsIcon from '../../../../public/images/svg/dashboard/settings.svg'
 import Image from 'next/image'
 
-const MatchSuit = ({ userData, setReload, setLoading }: any) => {
+const MatchSuit = ({ userData, setReload, setLoading,setOverlayMessage,setIsConnectTriggered }: any) => {
   const router = useRouter()
   const [filterData, setFilterData] = useState<any>([]) // State to hold the filtered data
 
@@ -42,6 +42,14 @@ const MatchSuit = ({ userData, setReload, setLoading }: any) => {
       ),
     )
   }
+  const [isRefreshing, setIsRefreshing] = useState(false)
+
+const handleRefresh = () => {
+  setIsRefreshing(true)
+  setReload(true) // ✅ 
+  setTimeout(() => setIsRefreshing(false), 1000) // spinner reset
+}
+
   return (
     <div>
       <DashboardLayout>
@@ -69,6 +77,8 @@ const MatchSuit = ({ userData, setReload, setLoading }: any) => {
               industryData={userData}
               filterData={filterData}
               onFilterChange={handleFilterChange}
+              handleRefresh={handleRefresh}
+              isRefreshing={isRefreshing}
             />
             <div
               className="act-btn act-border1 act-border-gray act-border1-mb"
@@ -94,6 +104,9 @@ const MatchSuit = ({ userData, setReload, setLoading }: any) => {
         <TableContent1
           userData={filterData.length > 0 ? filterData : userData}
           setReload={setReload}
+          setLoading={setLoading}
+          setOverlayMessage={setOverlayMessage}
+          setIsConnectTriggered={setIsConnectTriggered}
         />
       </DashboardLayout>
       <ModalContent
