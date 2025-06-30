@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect } from 'react'
 import Image from 'next/image'
 import styles from './MyTable.module.scss'
 import { connectRequest } from '../../../../pages/api/companiesOnboarding'
@@ -47,7 +47,7 @@ const TableContent1 = ({ userData, setReload, setOverlayMessage, setIsConnectTri
     setLoadingMap((prev) => ({ ...prev, [userId]: true }))
     setIsConnectTriggered(true)
     setOverlayMessage('Sending request...')
-
+    console.log('Before update:', userData)
     try {
       const params = {
         company_id: user?.company_id,
@@ -120,6 +120,9 @@ const TableContent1 = ({ userData, setReload, setOverlayMessage, setIsConnectTri
         return <p className="fw-semibold my-md-2">--</p>
     }
   }
+useEffect(() => {
+  console.log("Updated userData:", userData);
+}, [userData]);
 
   return (
     <div className="container-fluid px-3">
