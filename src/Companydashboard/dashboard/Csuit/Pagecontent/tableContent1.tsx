@@ -236,7 +236,7 @@ useEffect(() => {
                       >
                         Request&nbsp;Sent
                       </button>
-                      <p className="fs-12 mt-1 text-muted">
+                      <p className="fs-12 mt-1 fw-semibold" style={{color:"rgb(17, 44, 97)"}}>
                         You will be able to view full profile details once the executive accepts.
                       </p>
                     </>

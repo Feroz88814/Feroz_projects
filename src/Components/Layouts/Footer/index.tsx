@@ -79,7 +79,7 @@ const Footer: React.FC = () => {
           <Col xxl={11} lg={12} className="mx-auto">
             <div className={styles.act_footer__grid}>
               <div className={styles.act_footer__leftwrap}>
-                <div className={`${styles.act_logoinfo} mb-2`}>
+                <div className={`${styles.act_logoinfo} mb-4 -ml-2`}>
                   <Link href="/">
                     <Image
                       src={logoImg}
@@ -93,7 +93,7 @@ const Footer: React.FC = () => {
                 <p
                   className={`${styles.act_footer__leadtext} mt-3 fs-16 fw-medium`}
                 >
-                  <i>At the intersection of market economics and ambition</i>
+                  At the intersection of market economics and ambition
                 </p>
               </div>
 
@@ -134,7 +134,7 @@ const Footer: React.FC = () => {
               </div>
             </div>
             <p className="text-center">
-              © 2024 Actualized - All Rights Reserved
+              © {new Date().getFullYear()} Actualized - All Rights Reserved
             </p>
           </Col>
         </Row>
