@@ -792,15 +792,15 @@
 
 .loadingTextOverlay {
  position: fixed;
-  top: 50%;
+  top: 62%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background-color: rgba(255, 255, 255, 0.95);
-  color: #000;
+  // background-color: rgba(255, 255, 255, 0.95);
+  color: #fff;
   padding: 24px 40px;
   border-radius: 12px;
   text-align: center;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  // box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
   z-index: 9999;
   max-width: 90%;
   animation: fadeIn 0.4s ease-in-out;
@@ -809,7 +809,9 @@
   align-items: center;
   gap: 12px;
 }
-
+.overlayText{
+  margin-top: 20px !important;
+}
 .text-center {
   text-align: center;
 }

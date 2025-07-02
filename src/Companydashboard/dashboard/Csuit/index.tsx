@@ -28,6 +28,7 @@ import { Gatekeeper } from '../../../Components/Common/GateKeeper'
 import axios from 'axios'
 import { base_url } from '../../../pages/api/base'
 import Head from 'next/head'
+import FlickrLoader from '../../Common/fickrLoader'
 
 const initialValues = {
   1: '',
@@ -102,18 +103,18 @@ const Executive = ({ heading }: any) => {
 
           const reqPayload = allFieldsEmpty
             ? {
-              search_id: searchId,
-              candidate_role: formData[1]?.[0]?.value,
-            }
+                search_id: searchId,
+                candidate_role: formData[1]?.[0]?.value,
+              }
             : {
-              search_id: searchId,
-              target_industry: industrySelected
-                ? formData[2].select.map((x: any) => x.value)
-                : [],
-              min_revenue: minEntered ? min * 1000000 : undefined,
-              max_revenue: maxEntered ? max * 1000000 : undefined,
-              candidate_role: formData[1]?.[0]?.value,
-            }
+                search_id: searchId,
+                target_industry: industrySelected
+                  ? formData[2].select.map((x: any) => x.value)
+                  : [],
+                min_revenue: minEntered ? min * 1000000 : undefined,
+                max_revenue: maxEntered ? max * 1000000 : undefined,
+                candidate_role: formData[1]?.[0]?.value,
+              }
 
           setMapLoading(true)
           companyUpdateSearch(reqPayload)
@@ -161,31 +162,35 @@ const Executive = ({ heading }: any) => {
 
           const reqPayload: any = allStep3FieldsEmpty
             ? {
-              search_id: searchId,
-              target_industry: formData[2]?.select.map((x: any) => x.value),
-              min_revenue: formData[2]?.inp3 * 1000000,
-              max_revenue: formData[2]?.inp4 * 1000000,
-              candidate_role: formData[1]?.[0]?.value,
-            }
+                search_id: searchId,
+                target_industry: formData[2]?.select.map((x: any) => x.value),
+                min_revenue: formData[2]?.inp3 * 1000000,
+                max_revenue: formData[2]?.inp4 * 1000000,
+                candidate_role: formData[1]?.[0]?.value,
+              }
             : {
-              search_id: searchId,
-              target_industry: formData[2]?.select.map((x: any) => x.value),
-              min_revenue: formData[2]?.inp3 * 1000000,
-              max_revenue: formData[2]?.inp4 * 1000000,
-              candidate_role: formData[1]?.[0]?.value,
-              expected_focus_area: focusAreaSelected
-                ? formData[3].select.map((x: any) => x.value)
-                : [],
-              work_experience: workExp,
-              min_experience_in_role: minExpRole,
-              min_experience_in_role_public_company: formData[3]?.inp3,
-              min_compensation: minCompEntered ? minComp * 1000000 : undefined,
-              max_compensation: maxCompEntered ? maxComp * 1000000 : undefined,
-              search_status: true,
-              search_closure_comment: '',
-              search_closure_reason: '',
-              search_closure_time_stamp: '',
-            }
+                search_id: searchId,
+                target_industry: formData[2]?.select.map((x: any) => x.value),
+                min_revenue: formData[2]?.inp3 * 1000000,
+                max_revenue: formData[2]?.inp4 * 1000000,
+                candidate_role: formData[1]?.[0]?.value,
+                expected_focus_area: focusAreaSelected
+                  ? formData[3].select.map((x: any) => x.value)
+                  : [],
+                work_experience: workExp,
+                min_experience_in_role: minExpRole,
+                min_experience_in_role_public_company: formData[3]?.inp3,
+                min_compensation: minCompEntered
+                  ? minComp * 1000000
+                  : undefined,
+                max_compensation: maxCompEntered
+                  ? maxComp * 1000000
+                  : undefined,
+                search_status: true,
+                search_closure_comment: '',
+                search_closure_reason: '',
+                search_closure_time_stamp: '',
+              }
 
           setMapLoading(true)
           companyUpdateSearch(reqPayload)
@@ -199,9 +204,9 @@ const Executive = ({ heading }: any) => {
             })
         }
       }
-    }, 500); // Debounce delay in milliseconds
+    }, 500) // Debounce delay in milliseconds
 
-    return () => clearTimeout(timer);
+    return () => clearTimeout(timer)
   }, [currentStep, formData, searchId])
 
   const StableMapChart = React.memo(({ chart }: { chart: any }) => {
@@ -371,11 +376,11 @@ const Executive = ({ heading }: any) => {
   const totlaCounts =
     searchFilter?.totalCount >= 0
       ? searchFilter?.totalCount +
-      ' ' +
-      (getTitle?.[1] === undefined
-        ? formData[1]?.[0]?.value
-        : getTitle?.[1]) +
-      's'
+        ' ' +
+        (getTitle?.[1] === undefined
+          ? formData[1]?.[0]?.value
+          : getTitle?.[1]) +
+        's'
       : ''
   const undeclared = searchFilter?.locations?.filter(
     (va: any) => va.undeclared || va.undefined,
@@ -432,8 +437,9 @@ const Executive = ({ heading }: any) => {
             {currentStep !== 4 ? (
               <div className={styles['act-dashboard-content']}>
                 <HeadingComponent
-                  title={`Acquire New ${heading ? heading : 'C-Level Executive'
-                    }`}
+                  title={`Acquire New ${
+                    heading ? heading : 'C-Level Executive'
+                  }`}
                   subTitle="Let Actualized know your hiring preferences. We'll connect
                 you with candidates that meet your criteria."
                 />
@@ -442,13 +448,15 @@ const Executive = ({ heading }: any) => {
               <TableHeading
                 title={
                   userData?.data && userData?.data[0]?.searchdata
-                    ? `Matched ${filterData.length > 0
-                      ? filterData[0].searchdata.candidate_role
-                      : userData.data[0].searchdata.candidate_role
-                    } (${filterData.length > 0
-                      ? filterData[0].users.length
-                      : userData.data[0].users.length
-                    })`
+                    ? `Matched ${
+                        filterData.length > 0
+                          ? filterData[0].searchdata.candidate_role
+                          : userData.data[0].searchdata.candidate_role
+                      } (${
+                        filterData.length > 0
+                          ? filterData[0].users.length
+                          : userData.data[0].users.length
+                      })`
                     : `No data available`
                 }
                 handlesearch={handleViewSearch}
@@ -548,50 +556,51 @@ const Executive = ({ heading }: any) => {
                             : formData[currentStep] === ''
                           : currentStep === 2
                             ? formData[currentStep] === '' ||
-                            Object.values(formData[currentStep]).length !==
-                            3 ||
-                            !Object.values(formData[currentStep]).every(
-                              (x) => x !== '' || x.length !== 0,
-                            )
-                            : currentStep === 3
-                              ? formData[currentStep] === '' ||
                               Object.values(formData[currentStep]).length !==
-                              4 ||
+                                3 ||
                               !Object.values(formData[currentStep]).every(
                                 (x) => x !== '' || x.length !== 0,
                               )
+                            : currentStep === 3
+                              ? formData[currentStep] === '' ||
+                                Object.values(formData[currentStep]).length !==
+                                  4 ||
+                                !Object.values(formData[currentStep]).every(
+                                  (x) => x !== '' || x.length !== 0,
+                                )
                               : false
                       }
-                      className={`${styles.act_stepNext} ${currentStep === 1
-                        ? (
-                          Array.isArray(formData[currentStep])
-                            ? formData[currentStep].length === 0
-                            : formData[currentStep] === ''
-                        )
-                          ? `${styles['act-disabled-btn']}`
-                          : `${styles['act-primary-btn']} act-btn-primary`
-                        : currentStep === 2
-                          ? formData[currentStep] === '' ||
-                            Object.values(formData[currentStep]).length !==
-                            3 ||
-                            !Object.values(formData[currentStep]).every(
-                              (x) => x !== '' || x.length !== 0,
-                            ) ||
-                            validate !== ''
+                      className={`${styles.act_stepNext} ${
+                        currentStep === 1
+                          ? (
+                              Array.isArray(formData[currentStep])
+                                ? formData[currentStep].length === 0
+                                : formData[currentStep] === ''
+                            )
                             ? `${styles['act-disabled-btn']}`
                             : `${styles['act-primary-btn']} act-btn-primary`
-                          : currentStep === 3
+                          : currentStep === 2
                             ? formData[currentStep] === '' ||
                               Object.values(formData[currentStep]).length !==
-                              4 ||
+                                3 ||
                               !Object.values(formData[currentStep]).every(
                                 (x) => x !== '' || x.length !== 0,
                               ) ||
                               validate !== ''
                               ? `${styles['act-disabled-btn']}`
                               : `${styles['act-primary-btn']} act-btn-primary`
-                            : ''
-                        }  fs-16 mt-0 p-3 fw-medium w-100`}
+                            : currentStep === 3
+                              ? formData[currentStep] === '' ||
+                                Object.values(formData[currentStep]).length !==
+                                  4 ||
+                                !Object.values(formData[currentStep]).every(
+                                  (x) => x !== '' || x.length !== 0,
+                                ) ||
+                                validate !== ''
+                                ? `${styles['act-disabled-btn']}`
+                                : `${styles['act-primary-btn']} act-btn-primary`
+                              : ''
+                      }  fs-16 mt-0 p-3 fw-medium w-100`}
                       onClick={handleNextStep}
                     >
                       Save & Next
@@ -632,9 +641,10 @@ const Executive = ({ heading }: any) => {
       {loading && (
         <>
           <ModalOverlay />
+          <FlickrLoader />
           {currentStep === 3 && (
             <div className={styles.loadingTextOverlay}>
-              <p>Your executive shortlist is seconds away...</p>
+              <p className={styles.overlayText}>Your executive shortlist is seconds away...</p>
             </div>
           )}
         </>

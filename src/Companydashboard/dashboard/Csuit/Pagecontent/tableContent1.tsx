@@ -47,7 +47,6 @@ const TableContent1 = ({ userData, setReload, setOverlayMessage, setIsConnectTri
     setLoadingMap((prev) => ({ ...prev, [userId]: true }))
     setIsConnectTriggered(true)
     setOverlayMessage('Sending request...')
-    console.log('Before update:', userData)
     try {
       const params = {
         company_id: user?.company_id,
@@ -55,7 +54,7 @@ const TableContent1 = ({ userData, setReload, setOverlayMessage, setIsConnectTri
         search_id: searchId,
       }
       await connectRequest(params)
-      setReload(true) // this will trigger the useEffect in parent
+      setReload(true)
     } catch (error) {
       console.error('Error connecting:', error)
       setLoadingMap((prev) => ({ ...prev, [userId]: false }))
@@ -120,9 +119,6 @@ const TableContent1 = ({ userData, setReload, setOverlayMessage, setIsConnectTri
         return <p className="fw-semibold my-md-2">--</p>
     }
   }
-useEffect(() => {
-  console.log("Updated userData:", userData);
-}, [userData]);
 
   return (
     <div className="container-fluid px-3">
@@ -136,7 +132,6 @@ useEffect(() => {
             </p>
           ) : (
             item.users.map((ele: any) => {
-              console.log("--138--",ele.shortlisted_status)
               return (<div className={`${styles.customBox} my-4`} key={ele.id}>
 
                 <div className="d-flex justify-content-between">
