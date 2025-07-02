@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import Image from 'next/image'
 import styles from './MyTable.module.scss'
 import { connectRequest } from '../../../../pages/api/companiesOnboarding'
