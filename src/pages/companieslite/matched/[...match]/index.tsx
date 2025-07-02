@@ -8,6 +8,7 @@ import ModalOverlay from '../../../../Onboarding/Common/screenOverlay'
 import { Gatekeeper } from '../../../../Components/Common/GateKeeper'
 import Head from 'next/head'
 import styles from '../../../../Companydashboard/dashboard/dashboard.module.scss'
+import FlickrLoader from '../../../../Companydashboard/Common/fickrLoader'
 
 const MatchedPage = () => {
   const router = useRouter()
@@ -25,12 +26,15 @@ const MatchedPage = () => {
       if (!searchId || !reload) return
       setLoading(true)
       setOverlayMessage((prev) =>
-        isConnectTriggered ? prev : 'Your executive shortlist is seconds away...'
+        isConnectTriggered
+          ? prev
+          : 'Your executive shortlist is seconds away...',
       )
       try {
         const response = await getSearchData(searchId)
         if (response?.data && isMounted) {
           setData(response.data)
+
           setReload(false)
         }
       } catch (error) {
@@ -61,6 +65,7 @@ const MatchedPage = () => {
           userData={data?.data}
           setReload={setReload}
           setLoading={setLoading}
+          setData={setData}
           setOverlayMessage={setOverlayMessage}
           setIsConnectTriggered={setIsConnectTriggered}
         />
@@ -68,13 +73,12 @@ const MatchedPage = () => {
       {(loading || isConnectTriggered) && (
         <>
           <ModalOverlay />
+          <FlickrLoader />
           <div className={styles.loadingTextOverlay}>
             <p>{overlayMessage}</p>
           </div>
         </>
       )}
-
-
     </div>
   )
 }
