@@ -99,7 +99,13 @@ const Executive = () => {
       <li>For best results, search exclusively on Actualized.</li>
     </ol>
   )
-
+  const paragraphParts = [
+    `To fill your C-suite role, you can search current executives `,
+    `and`,
+    ` qualified successors—possibly from larger firms.`,
+    `Start two searches: one for C-Suite Leaders, another for C-Suite Successor. You’ll access both pools in minutes.`,
+    `Don’t worry—even with two search paths, you pay only once, and only if you hire.`,
+  ]
   return (
     <div>
       <Gatekeeper>
@@ -160,20 +166,19 @@ const Executive = () => {
                     </label>
                   ))}
                 </div>
-
                 <div className="text-center px-3 pt-5">
                   <p className="fw-medium text-muted">
-                    To fill your C-suite role, you can search current executives{' '}
-                    <strong>and</strong> qualified successors—possibly from
-                    larger firms.
+                    {paragraphParts[0]}
+                    <strong>{paragraphParts[1]}</strong>
+                    {paragraphParts[2]}
                     <br />
                     <br />
-                    Start two searches: one for C-Suite Leaders, another for
-                    C-Suite Successor. You’ll access both pools in minutes.
+                    {paragraphParts[3]}
                     <br />
                     <br />
-                    Don’t worry—even with two search paths, you pay only once,
-                    and only if you hire.
+                    <span className='txt-blue-50'>
+                      {paragraphParts[4]}
+                    </span>
                   </p>
                 </div>
               </div>
