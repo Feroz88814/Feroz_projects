@@ -13,6 +13,8 @@ import Datafetch from '../../Onboarding/DataFetching'
 import { Gatekeeper } from '../../Components/Common/GateKeeper'
 import { currencyFormat } from '../../Components/Common/Methods'
 import Head from 'next/head'
+import { companyCreateSearch } from '../api/companiesLite'
+import ModalOverlay from '../../Onboarding/Common/screenOverlay'
 
 const DashboardLayout = dynamic(
   () => {
@@ -36,7 +38,7 @@ const Executive = () => {
   const router = useRouter()
   const [selectedOption, setSelectedOption] = useState<string | null>('')
   const [showTermsModal, setShowTermsModal] = useState(false) // State for managing modal visibility
-
+  const [loading, setLoading] = useState<boolean>(false)
   const handleOptionClick = (option: string, label: string) => {
     setSelectedOption(option)
     router.push(
@@ -47,6 +49,21 @@ const Executive = () => {
       `/companieslite/executives/${option}`,
     )
   }
+
+const handleSubmitTerms = async () => {
+  setLoading(true)
+  try {
+    const response = await companyCreateSearch({ })
+    if (response?.success) {
+      setShowTermsModal(false)
+    }
+  } catch (error) {
+    console.error('Failed to create search:', error)
+  } finally {
+    setLoading(false)
+  }
+}
+
 
   const handlePrevStep = () => {
     router.push('/companieslite/dashboard')
@@ -197,12 +214,13 @@ const Executive = () => {
               headingContent={headingContent}
               content={specificContent}
               buttonText="Accept & Start Search"
-              onSubmit={() => setShowTermsModal(false)}
+              onSubmit={handleSubmitTerms}
               showCloseSearchButton={false}
               handleRadioChange={handleRadioChange}
               accpet={true}
             />
           )}
+          {loading && <ModalOverlay />}
         </DashboardLayout>
       </Gatekeeper>
     </div>
