@@ -15,6 +15,7 @@ import { currencyFormat } from '../../Components/Common/Methods'
 import Head from 'next/head'
 import { sendAcceptAndSearchEmail } from '../api/companiesLite'
 import ModalOverlay from '../../Onboarding/Common/screenOverlay'
+import FlickrLoader from '../../Companydashboard/Common/fickrLoader'
 
 const DashboardLayout = dynamic(
   () => {
@@ -38,7 +39,7 @@ const Executive = () => {
   const router = useRouter()
   const [selectedOption, setSelectedOption] = useState<string | null>('')
   const [showTermsModal, setShowTermsModal] = useState(false) // State for managing modal visibility
-  console.log('showTermsModal=========',showTermsModal)
+  console.log('showTermsModal=========', showTermsModal)
   const [loading, setLoading] = useState<boolean>(false)
   const handleOptionClick = (option: string, label: string) => {
     setSelectedOption(option)
@@ -51,35 +52,30 @@ const Executive = () => {
     )
   }
 
-// const handleSubmitTerms = async () => {
-//   setLoading(true)
-//   try {
-//     const response = await companyCreateSearch({ })
-//     if (response?.success) {
-//       setShowTermsModal(false)
-//     }
-//   } catch (error) {
-//     console.error('Failed to create search:', error)
-//   } finally {
-//     setLoading(false)
-//   }
-// }
-const handleSubmitTerms=async()=>{
-  setLoading(true)
-  try{
-    const res=await sendAcceptAndSearchEmail()
-    console.log('res=======',res)
-    if(res?.data?.success){
-      console.log('res.success==',res?.data?.success)
-      setShowTermsModal(false)
-    }
-  }catch(error){
-    console.error('Failed to send email')
-  }finally{
-    setLoading(false)
-  }
-}
 
+  const withTimeout = (promise: Promise<any>, ms: number) => {
+    const timeout = new Promise((_, reject) =>
+      setTimeout(() => reject(new Error('Request timed out')), ms),
+    )
+    return Promise.race([promise, timeout])
+  }
+
+  const handleSubmitTerms = async () => {
+    setLoading(true)
+    try {
+      const res = await withTimeout(sendAcceptAndSearchEmail(), 10000) // 10 seconds
+      if (res?.data?.success) {
+        setShowTermsModal(false)
+      } else {
+        console.error('API returned unsuccessful response')
+      }
+    } catch (error) {
+      console.error('Failed to send email:', error)
+      // Optional: show toast or error message
+    } finally {
+      setLoading(false)
+    }
+  }
 
   const handlePrevStep = () => {
     router.push('/companieslite/dashboard')
@@ -209,9 +205,7 @@ const handleSubmitTerms=async()=>{
                     {paragraphParts[3]}
                     <br />
                     <br />
-                    <span className='txt-blue-50'>
-                      {paragraphParts[4]}
-                    </span>
+                    <span className="txt-blue-50">{paragraphParts[4]}</span>
                   </p>
                 </div>
               </div>
@@ -224,7 +218,7 @@ const handleSubmitTerms=async()=>{
               </div>
             </Col>
           </div>
-          {showTermsModal  && (
+          {showTermsModal && (
             <TermsModal
               show={showTermsModal}
               headingContent={headingContent}
@@ -236,7 +230,12 @@ const handleSubmitTerms=async()=>{
               accpet={true}
             />
           )}
-          {loading && <ModalOverlay />}
+          {loading && (
+            <>
+              <ModalOverlay />
+              <FlickrLoader />
+            </>
+          )}
         </DashboardLayout>
       </Gatekeeper>
     </div>
