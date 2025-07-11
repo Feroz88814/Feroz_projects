@@ -292,3 +292,15 @@ export const getsShortListedByID = async (searchId: string) => {
     return err.response
   }
 }
+export const sendAcceptAndSearchEmail=async()=>{
+  try{
+    const res=await api.post(
+      base_url_app + '/my-search/accept-and-search',
+      {},
+      getAuthToken()
+    )
+    return res
+  }catch(err:any){
+    return err.response
+  }
+}

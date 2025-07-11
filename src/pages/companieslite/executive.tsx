@@ -13,7 +13,7 @@ import Datafetch from '../../Onboarding/DataFetching'
 import { Gatekeeper } from '../../Components/Common/GateKeeper'
 import { currencyFormat } from '../../Components/Common/Methods'
 import Head from 'next/head'
-import { companyCreateSearch } from '../api/companiesLite'
+import { sendAcceptAndSearchEmail } from '../api/companiesLite'
 import ModalOverlay from '../../Onboarding/Common/screenOverlay'
 
 const DashboardLayout = dynamic(
@@ -38,6 +38,7 @@ const Executive = () => {
   const router = useRouter()
   const [selectedOption, setSelectedOption] = useState<string | null>('')
   const [showTermsModal, setShowTermsModal] = useState(false) // State for managing modal visibility
+  console.log('showTermsModal=========',showTermsModal)
   const [loading, setLoading] = useState<boolean>(false)
   const handleOptionClick = (option: string, label: string) => {
     setSelectedOption(option)
@@ -50,16 +51,31 @@ const Executive = () => {
     )
   }
 
-const handleSubmitTerms = async () => {
+// const handleSubmitTerms = async () => {
+//   setLoading(true)
+//   try {
+//     const response = await companyCreateSearch({ })
+//     if (response?.success) {
+//       setShowTermsModal(false)
+//     }
+//   } catch (error) {
+//     console.error('Failed to create search:', error)
+//   } finally {
+//     setLoading(false)
+//   }
+// }
+const handleSubmitTerms=async(_selectedOption: string)=>{
   setLoading(true)
-  try {
-    const response = await companyCreateSearch({ })
-    if (response?.success) {
+  try{
+    const res=await sendAcceptAndSearchEmail()
+    console.log('res=======',res)
+    if(res?.data?.success){
+      console.log('res.success==',res?.data?.success)
       setShowTermsModal(false)
     }
-  } catch (error) {
-    console.error('Failed to create search:', error)
-  } finally {
+  }catch(error){
+    console.error('Failed to send email')
+  }finally{
     setLoading(false)
   }
 }
@@ -208,7 +224,7 @@ const handleSubmitTerms = async () => {
               </div>
             </Col>
           </div>
-          {showTermsModal && getAmt && (
+          {showTermsModal  && (
             <TermsModal
               show={showTermsModal}
               headingContent={headingContent}
