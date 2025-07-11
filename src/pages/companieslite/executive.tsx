@@ -64,7 +64,7 @@ const Executive = () => {
 //     setLoading(false)
 //   }
 // }
-const handleSubmitTerms=async(_selectedOption: string)=>{
+const handleSubmitTerms=async()=>{
   setLoading(true)
   try{
     const res=await sendAcceptAndSearchEmail()
