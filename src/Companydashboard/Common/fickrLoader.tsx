@@ -1,11 +1,13 @@
-// components/FlickrLoader.tsx
+
 import React from 'react'
 import styles from '../dashboard/flickrLoader.module.scss'
+import brandLogo from '../../../public/images/svg/blueLogo.svg'
+import Image from 'next/image'
 const FlickrLoader = () => {
   return (
     <div className={styles.loaderContainer}>
       <div className={styles.waveWrapper}>
-        <img src="/images/dashboard/Act_Loader.jpg" alt="Loading..." className={styles.waveImage} />
+        <Image className={styles.waveImage} src={brandLogo} alt="Image logo" />
       </div>
     </div>
   )
