@@ -34,6 +34,7 @@ const MyApp: React.FC<AppProps> = ({ Component, pageProps }) => {
   //ReactGA.initialize('G-C10810Z7SY')
   //PROD
   ReactGA.initialize('G-SDT0RD04VJ')
+  
 
   React.useEffect(() => {
     ReactGA.send({ hitType: 'pageview', page: pathname })
