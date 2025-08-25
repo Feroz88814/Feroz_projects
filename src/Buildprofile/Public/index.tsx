@@ -31,7 +31,8 @@ import {
 } from '../../pages/api/companiesOnboarding'
 import CompanyProfile from '../../Components/Common/UserProfile/CompanyProfile'
 import { showToast, useWindowSize } from '../../Components/Common/Methods'
-
+import { useDispatch } from 'react-redux'
+import { setTitle } from '../../stores/slices/buildprofileSlice'
 const PublicPage = () => {
   const router = useRouter()
   const totalSteps = 15 // Update this based on the total number of steps
@@ -41,8 +42,11 @@ const PublicPage = () => {
   const [showError, setshowError] = useState<any>()
   const [ownerEmail, setOwneremail] = useState('')
   const [errorComp, setErrorComp] = useState<any>()
+  const dispatch = useDispatch()
   const handleNextStep = () => {
+
     if (currentStep === 7) {
+      dispatch(setTitle('Allset'))
       setCurrentStep(currentStep + 1)
     }
     if (
@@ -77,12 +81,33 @@ const PublicPage = () => {
             if (res.data.success) {
               if (currentStep < totalSteps) {
                 if (currentStep === 13) {
+                  dispatch(setTitle('ThanksPage'))
                   setCurrentStep(15)
                 } else {
                   setCurrentStep(currentStep + 1)
                 }
                 setDataset('')
                 setErrorComp('')
+                  //Step-based titles
+                if (currentStep === 8) {
+                  dispatch(setTitle('Your company annual revenue is:'))
+                }
+                if (currentStep === 9) {
+                  dispatch(setTitle('Your company operates in:'))
+                }
+                if (currentStep === 10) {
+                  dispatch(setTitle('The CEO leading your company is:'))
+                }
+                if (currentStep === 11) {
+                  dispatch(setTitle('Number of employees in your company'))
+                }
+                 if (currentStep === 12) {
+                  dispatch(setTitle('Number of employees reporting to the CEO (C-Suit)'))
+                }
+                 if (currentStep === 13) {
+                  dispatch(setTitle('Revenue Growth (CAGR) of your company for the past 3 years?'))
+                }
+               
               }
             } else showToast(res.data.message)
           })
@@ -140,7 +165,6 @@ const PublicPage = () => {
     setOwneremail(val)
   }
   const goToPortfolio = () => {
-    // alert('Your done...')
     router.push('/companieslite/portfolio')
   }
   const { data, postdata } = Datafetch('public')

@@ -1,21 +1,25 @@
 import React, { useEffect, useState } from 'react'
 import styles from '../../Onboarding/Common/StepComponent/StepsComponent.module.scss'
 import { useRemoveBodyBorder } from '../../Components/Common/Methods'
+import { useDispatch } from 'react-redux'
+import { setTitle } from '../../stores/slices/buildprofileSlice'
 const Commonpage3 = (props: any) => {
   const { data, handleSelectedvalues, alldata } = props
   useRemoveBodyBorder()
   const [yourRole, SetYourrole] = useState()
-
+  const dispatch = useDispatch()
   useEffect(() => {
     SetYourrole(alldata?.role)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [dispatch])
 
   useEffect(() => {
     handleSelectedvalues({ role: yourRole })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [yourRole])
-
+  useEffect(() => {
+    if (alldata?.role) {
+      dispatch(setTitle(alldata?.role))
+    }
+  }, [alldata?.role, dispatch])
   return (
     <div>
       <div className={styles.act_stepsContent}>
