@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect } from 'react'
 import { AppProps } from 'next/app'
 import { Epilogue } from 'next/font/google'
 import { Layout } from '../Components/Layouts'
@@ -8,10 +8,11 @@ import '../styles/main.scss'
 import Head from 'next/head'
 import GlobalContext from '../Components/Common/GlobalContext'
 import ReactGA from 'react-ga4'
-
+import { Provider, useDispatch, useSelector } from 'react-redux'
 import { createAccessLogs } from './api/onboarding'
 import { usePathname } from 'next/navigation'
-import { isuserLoggedIn } from '../Components/Common/Methods'
+import { store, RootState } from '../stores/slices/configureStore'
+
 const epilogue = Epilogue({
   subsets: ['latin'],
   weight: ['300', '400', '500', '600'],
@@ -19,6 +20,14 @@ const epilogue = Epilogue({
 })
 
 const MyApp: React.FC<AppProps> = ({ Component, pageProps }) => {
+  return (
+    <Provider store={store}>
+      <AppContent Component={Component} pageProps={pageProps} />
+    </Provider>
+  )
+}
+
+const AppContent = ({ Component, pageProps }: any) => {
   React.useEffect(() => {
     if (typeof window !== 'undefined') {
       const userDetails: any = localStorage.getItem('userDetails')
@@ -27,16 +36,18 @@ const MyApp: React.FC<AppProps> = ({ Component, pageProps }) => {
       }
     }
   }, [])
-
   const router = useRouter()
   const pathname = usePathname()
-  const [pageTitle, setPageTitle] = useState('Actualized')
-  // Initialize Google Analytics with your Tracking ID
+  const title = useSelector((state: RootState) => state.buildprofile.title)
+
   ReactGA.initialize('G-PX77MQQSG9')
 
-  React.useEffect(() => {
-    ReactGA.send({ hitType: 'pageview', page: pathname })
-  }, [pathname])
+  useEffect(() => {
+    if (!pathname) return
+    const pagePath = title ? `${pathname}/${title}` : pathname
+    ReactGA.send({ hitType: 'pageview', page: pagePath })
+    console.log("--title2--",pagePath)
+  }, [pathname, title])
 
   React.useEffect(() => {
     const utmMatch = router.asPath.match(/utm_value=([^&]*)/)
@@ -47,41 +58,12 @@ const MyApp: React.FC<AppProps> = ({ Component, pageProps }) => {
     }
     createAccessLogs(reqBody)
   }, [pathname, router.asPath, router.query])
-  useEffect(() => {
-    if (!pathname) return
 
-    const pathSegments = pathname.split('/').filter(Boolean)
-    const lastSegment = pathSegments[pathSegments.length - 1] || ''
-    let titlePart = 'Actualized'
-
-    if (!isuserLoggedIn()) {
-      // If not logged in, show based on path like `/registration`, `/createpassword`, etc.
-      if (lastSegment) {
-        titlePart = lastSegment
-          .replace(/-/g, ' ')
-          .replace(/\b\w/g, (char) => char.toUpperCase())
-      }
-    } else {
-      // Logged-in users should also get the path-based title, just like in `handleNextStep`
-      if (
-        pathname.includes('/registration/createAccount') ||
-        pathname.includes('/registration/allSet')
-      ) {
-        titlePart = lastSegment
-          .replace(/-/g, ' ')
-          .replace(/\b\w/g, (char) => char.toUpperCase())
-      }
-    }
-
-    setPageTitle(
-      `${titlePart !== 'Actualized' ? `${titlePart}` : 'Actualized'}`,
-    )
-  }, [pathname])
-
+  
   return (
     <main className={`${epilogue.className}`}>
       <Head>
-        <title>{pageTitle}</title>
+        <title>Actualized</title>
         <meta name="description" content="Actualized" />
         <link rel="icon" href="/blueLogo.svg" />
       </Head>
@@ -93,6 +75,5 @@ const MyApp: React.FC<AppProps> = ({ Component, pageProps }) => {
     </main>
   )
 }
-
 
 export default MyApp
