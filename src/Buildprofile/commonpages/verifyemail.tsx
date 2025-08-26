@@ -14,7 +14,8 @@ import {
   getUserdetails,
   registerCompany,
 } from '../../pages/api/companiesOnboarding'
-
+import { useDispatch } from 'react-redux'
+import { setTitle } from '../../stores/slices/buildprofileSlice'
 interface FormValues {
   password: string
 }
@@ -27,7 +28,7 @@ const CreatePassword = ({ customNextStep, ownerEmail, companyType }: any) => {
   const togglePasswordVisibility = () => {
     setShowPassword((prevShowPassword) => !prevShowPassword)
   }
-
+const dispatch = useDispatch()
   const initialValues: FormValues = {
     password: '',
   }
@@ -70,6 +71,7 @@ const CreatePassword = ({ customNextStep, ownerEmail, companyType }: any) => {
       .then((res: any) => {
         if (res.data.success) {
           getUserdetails().then((res1: any) => {
+            dispatch(setTitle('Password'))
             if (res1.data.success) {
               if (!companyType) {
                 customNextStep(6, '')

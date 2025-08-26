@@ -29,10 +29,13 @@ import {
   updateCompany,
 } from '../../pages/api/companiesOnboarding'
 import CompanyProfile from '../../Components/Common/UserProfile/CompanyProfile'
+import { useDispatch } from 'react-redux'
+import { setTitle } from '../../stores/slices/buildprofileSlice'
 const PrivatePage = () => {
   const router = useRouter()
-  const totalSteps = 14 // Update this based on the total number of steps
+  const totalSteps = 14 
   const [currentStep, setCurrentStep] = useState(1)
+  const dispatch = useDispatch()
   const [alldata, setAllData] = useState<any>()
   const [dataset, setDataset] = useState<any>()
   const [showError, setshowError] = useState<any>()
@@ -40,6 +43,7 @@ const PrivatePage = () => {
   const [errorComp, setErrorComp] = useState<any>()
   const handleNextStep = () => {
     if (currentStep === 6) {
+      dispatch(setTitle('Allset'))
       setCurrentStep(currentStep + 1)
     }
     if (
@@ -78,6 +82,35 @@ const PrivatePage = () => {
                 setCurrentStep(currentStep + 1)
                 setDataset('')
                 setErrorComp('')
+                if (currentStep === 7) {
+                  dispatch(setTitle('Your company annual revenue is:'))
+                }
+                if (currentStep === 8) {
+                  dispatch(setTitle('Your company operates in:'))
+                }
+                if (currentStep === 9) {
+                  dispatch(setTitle('The CEO leading your company is:'))
+                }
+                if (currentStep === 10) {
+                  dispatch(setTitle('Number of employees in your company'))
+                }
+                if (currentStep === 11) {
+                  dispatch(
+                    setTitle(
+                      'Number of employees reporting to the CEO (C-Suit)',
+                    ),
+                  )
+                }
+                if (currentStep === 12) {
+                  dispatch(
+                    setTitle(
+                      'Revenue Growth (CAGR) of your company for the past 3 years?',
+                    ),
+                  )
+                }
+                if (currentStep === 13) {
+                  dispatch(setTitle('Net Income of your company?'))
+                }
               }
             }
           })
@@ -134,7 +167,6 @@ const PrivatePage = () => {
     setOwneremail(val)
   }
   const goToPortfolio = () => {
-    // alert('Your done...')
     router.push('/companieslite/portfolio')
   }
   const { data, postdata } = Datafetch('private')

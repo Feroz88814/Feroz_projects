@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 
 import { ErrorMessage, Field, Form, Formik } from 'formik'
 import { showToast, useRemoveBodyBorder } from '../../Components/Common/Methods'
@@ -7,13 +7,20 @@ import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import Link from 'next/link'
 import { createCompany } from '../../pages/api/companiesOnboarding'
 import DynamicCompanies from '../../Components/DynamicCompanies'
-
+import { useDispatch } from 'react-redux'
+import { setTitle } from '../../stores/slices/buildprofileSlice'
 const Commonpage = (props: any) => {
   const { data, handleSelectedvalues, customNextStep, alldata } = props
   useRemoveBodyBorder()
 
   const [companyName, setCompanyName] = useState<any>()
+   const dispatch = useDispatch()
 
+useEffect(() => {
+    if (data?.onboardingOption?.[0]?.onboading_dropdown?.[0]?.items) {
+      dispatch(setTitle(data.onboardingOption[0].onboading_dropdown[0].items))
+    }
+  }, [data, dispatch])
   return (
     <div>
       <Formik

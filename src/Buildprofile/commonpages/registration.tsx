@@ -16,7 +16,8 @@ import {
   otpVerify,
   resendOTP,
 } from '../../pages/api/companiesOnboarding'
-
+import { useDispatch } from 'react-redux'
+import { setTitle } from '../../stores/slices/buildprofileSlice'
 interface RegistrationFormValues {
   otp: any
   email: string
@@ -26,6 +27,7 @@ const Registration = (props: any) => {
   const { customNextStep, ownerEmail, companyType } = props
   useRemoveBodyBorder()
   //const router = useRouter()
+  const dispatch = useDispatch()
   const [currentStep, setCurrentStep] = useState(1)
   const [submittedEmail, setSubmittedEmail] = useState('')
   const [userToken, setUserToken] = useState(null)
@@ -112,9 +114,11 @@ const Registration = (props: any) => {
     if (currentStep === 1) {
       createCompany({ owner_email: values.email }).then((res: any) => {
         if (res.data.success) {
+
           setUserToken(res.data?.token)
           setSubmittedEmail(values.email)
           setCurrentStep(2)
+          dispatch(setTitle('Registration'))
         } else showToast(res.data.message)
         // else {
         //   alert(`Error: ${res?.data?.message}`)
@@ -129,6 +133,7 @@ const Registration = (props: any) => {
             companyType
               ? customNextStep(6, submittedEmail)
               : customNextStep(5, submittedEmail)
+              dispatch(setTitle('Verify OTP'))
           } else {
             // alert(`Error: ${res?.data?.message}`)
             setshowError(true)
@@ -145,6 +150,7 @@ const Registration = (props: any) => {
       if (res.data.success) {
         showToast(`Success: ${res?.data?.message}`, 'success')
         setshowError(false)
+         dispatch(setTitle('Resend OTP'))
       } else {
         showToast(`Error: ${res?.data?.message}`, 'error')
         setshowError(false)
