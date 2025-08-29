@@ -368,6 +368,8 @@ const Executive = ({ heading }: any) => {
     }
     setFormData({ ...formData, [currentStep]: val })
   }
+
+  console.log('--val--', validate)
   const [filterData, setFilterData] = useState<any>([])
   const handleFilterChange = (filteredData: any) => {
     setFilterData(filteredData)
@@ -560,14 +562,16 @@ const Executive = ({ heading }: any) => {
                                 3 ||
                               !Object.values(formData[currentStep]).every(
                                 (x) => x !== '' || x.length !== 0,
-                              )
+                              ) ||
+                              validate !== ''
                             : currentStep === 3
                               ? formData[currentStep] === '' ||
                                 Object.values(formData[currentStep]).length !==
                                   4 ||
                                 !Object.values(formData[currentStep]).every(
                                   (x) => x !== '' || x.length !== 0,
-                                )
+                                ) ||
+                                validate !== ''
                               : false
                       }
                       className={`${styles.act_stepNext} ${
@@ -644,7 +648,9 @@ const Executive = ({ heading }: any) => {
           <FlickrLoader />
           {currentStep === 3 && (
             <div className={styles.loadingTextOverlay}>
-              <p className={styles.overlayText}>Your executive shortlist is seconds away...</p>
+              <p className={styles.overlayText}>
+                Your executive shortlist is seconds away...
+              </p>
             </div>
           )}
         </>
