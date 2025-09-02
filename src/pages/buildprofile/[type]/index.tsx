@@ -6,7 +6,8 @@ import PublicPage from '../../../Buildprofile/Public'
 import PrivatePage from '../../../Buildprofile/Private'
 import Leftvideo from '../../../Onboarding/Common/leftVideo'
 import { useRemoveBodyBorder } from '../../../Components/Common/Methods'
-
+import { RootState } from '../../../stores/slices/configureStore'
+import { useSelector } from "react-redux";
 const RolePage = () => {
   const router = useRouter()
   const { type } = router.query
@@ -19,13 +20,16 @@ const RolePage = () => {
       case 'Public':
         return <PublicPage />
       case 'Private':
-        return <PrivatePage />
+        return <PrivatePage/>
 
       default:
         return <p>Invalid type</p>
     }
   }
-  const [isVideoSmall] = React.useState(false)
+   const isVideoSmall = useSelector(
+    (state: RootState) => state.video.isVideoSmall
+  );
+//  const [isVideoSmall] = React.useState(false)
   return (
     <div
       className={`${styles.act_gridsplit} ${
