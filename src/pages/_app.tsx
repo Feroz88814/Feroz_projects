@@ -40,7 +40,10 @@ const AppContent = ({ Component, pageProps }: any) => {
   const pathname = usePathname()
   const title = useSelector((state: RootState) => state.buildprofile.title)
 
-  ReactGA.initialize('G-PX77MQQSG9')
+  //dev
+  // ReactGA.initialize('G-PX77MQQSG9')
+  //prod
+   ReactGA.initialize('G-SDT0RD04VJ')
 
   useEffect(() => {
     if (!pathname) return
