@@ -11,6 +11,7 @@ import Link from 'next/link'
 import StepComponent from '../../Onboarding/Common/StepComponent'
 import { showToast, useRemoveBodyBorder } from '../../Components/Common/Methods'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
+import { setIsVideoSmall } from '../../stores/slices/videoSlice'
 import {
   createCompany,
   otpVerify,
@@ -18,13 +19,14 @@ import {
 } from '../../pages/api/companiesOnboarding'
 import { useDispatch } from 'react-redux'
 import { setTitle } from '../../stores/slices/buildprofileSlice'
+import RightContent from '../../pages/registration/rightContent'
 interface RegistrationFormValues {
   otp: any
   email: string
 }
 
 const Registration = (props: any) => {
-  const { customNextStep, ownerEmail, companyType } = props
+  const { customNextStep, email, companyType } = props
   useRemoveBodyBorder()
   //const router = useRouter()
   const dispatch = useDispatch()
@@ -52,6 +54,14 @@ const Registration = (props: any) => {
     inputRefs.current[0]?.focus()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  React.useEffect(() => {
+    if (currentStep === 1) {
+      dispatch(setIsVideoSmall(true))
+    } else {
+      dispatch(setIsVideoSmall(false))
+    }
+  }, [dispatch, currentStep])
   const onPaste = (e: React.ClipboardEvent, index: number) => {
     e.preventDefault()
     const paste = e.clipboardData.getData('text/plain').split('')
@@ -114,7 +124,6 @@ const Registration = (props: any) => {
     if (currentStep === 1) {
       createCompany({ owner_email: values.email }).then((res: any) => {
         if (res.data.success) {
-
           setUserToken(res.data?.token)
           setSubmittedEmail(values.email)
           setCurrentStep(2)
@@ -133,7 +142,7 @@ const Registration = (props: any) => {
             companyType
               ? customNextStep(6, submittedEmail)
               : customNextStep(5, submittedEmail)
-              dispatch(setTitle('Verify OTP'))
+            dispatch(setTitle('Verify OTP'))
           } else {
             // alert(`Error: ${res?.data?.message}`)
             setshowError(true)
@@ -150,7 +159,7 @@ const Registration = (props: any) => {
       if (res.data.success) {
         showToast(`Success: ${res?.data?.message}`, 'success')
         setshowError(false)
-         dispatch(setTitle('Resend OTP'))
+        dispatch(setTitle('Resend OTP'))
       } else {
         showToast(`Error: ${res?.data?.message}`, 'error')
         setshowError(false)
@@ -159,7 +168,7 @@ const Registration = (props: any) => {
   }
 
   return (
-    <div>
+    <div className={`${styles.act_stepsgrid} `}>
       <Formik
         initialValues={{ email: '', otp: '' }}
         validationSchema={
@@ -217,7 +226,7 @@ const Registration = (props: any) => {
                         className="form-control fs-20"
                         name="email"
                         id="email"
-                        default={ownerEmail}
+                        default={email}
                         autoComplete="off"
                         placeholder=" "
                       />
@@ -318,6 +327,7 @@ const Registration = (props: any) => {
           </Form>
         )}
       </Formik>
+      {currentStep == 1 && <RightContent />}
     </div>
   )
 }
