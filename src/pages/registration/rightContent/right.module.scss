@@ -86,3 +86,15 @@
     }
   }
 }
+.act_stepsgrid {
+  gap: rem(25px);
+  width: 100%;
+  display: flex;
+  flex-direction: column-reverse;
+
+  @include respond(medium) {
+    gap: rem(80px);
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 485px);
+  }
+}
