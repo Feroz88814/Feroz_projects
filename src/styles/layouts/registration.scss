@@ -1,13 +1,12 @@
 .onboardbodyContent {
-  // @include respond(small) {
-  //   display: flex;
-  //   flex-direction: column;
-  //   justify-content: space-between;
-  //   height: 100%;
-  //   width: rem(665px);
-  //   max-width: 100%;
-  // }
-
+  @include respond(small) {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    width: rem(665px);
+    max-width: 100%;
+  }
   h1 {
     margin-bottom: 0;
   }

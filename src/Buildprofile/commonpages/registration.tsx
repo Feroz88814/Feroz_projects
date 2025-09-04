@@ -10,6 +10,7 @@ import { ErrorMessage, Field, Form, Formik } from 'formik'
 import Link from 'next/link'
 import StepComponent from '../../Onboarding/Common/StepComponent'
 import { showToast, useRemoveBodyBorder } from '../../Components/Common/Methods'
+ import styles1 from "../../pages/registration/rightContent/right.module.scss";
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import { setIsVideoSmall } from '../../stores/slices/videoSlice'
 import {
@@ -168,7 +169,7 @@ const Registration = (props: any) => {
   }
 
   return (
-    <div className={`${styles.act_stepsgrid} `}>
+    <div className={`${styles1.act_stepsgrid} `}>
       <Formik
         initialValues={{ email: '', otp: '' }}
         validationSchema={
@@ -197,7 +198,7 @@ const Registration = (props: any) => {
         }}
       >
         {() => (
-          <Form className="contact_form mt-0 onboardbodyContent">
+          <Form className="contact_form mt-0">
             <div className="act-formcontent-group">
               <StepComponent heading="Secured environment ahead" />
               <div>

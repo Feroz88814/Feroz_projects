@@ -8,6 +8,7 @@ import React, {
 import * as Yup from 'yup'
 import { useRouter } from 'next/router'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
+ import styles1 from "../../pages/registration/rightContent/right.module.scss";
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import Leftvideo from '../../Onboarding/Common/leftVideo'
 import Link from 'next/link'
@@ -214,7 +215,7 @@ const Registration = () => {
             </div>
           </div>
           {/* Main content */}
-          <div className={`${styles.act_stepsgrid} `}>
+          <div className={`${styles1.act_stepsgrid} `}>
             <Formik
               initialValues={{ email: '', otp: '' }}
               validationSchema={
@@ -243,7 +244,7 @@ const Registration = () => {
               }}
             >
               {() => (
-                <Form className="contact_form mt-0 onboardbodyContent">
+                <Form className="contact_form mt-0">
                   <div className="act-formcontent-group">
                     <StepComponent heading="Secured environment ahead" />
                     <div>
