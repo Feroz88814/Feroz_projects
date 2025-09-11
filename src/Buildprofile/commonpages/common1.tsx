@@ -68,7 +68,7 @@ const Commonpage = (props: any) => {
                 {data?.onboardingOption[0]?.onboading_dropdown[0]?.items ||
                   'Loading...'}
               </h1>
-              <div className="form-floating form-group act-bgtransparent my-1 my-lg-3 me-xl-5 pe-xl-5">
+              <div className="form-floating form-group act-bgtransparent my-1 my-lg-3 me-xl-5">
                 <DynamicCompanies
                   values={companyName}
                   setValues={setCompanyName}
@@ -88,7 +88,7 @@ const Commonpage = (props: any) => {
                 {data?.onboardingOption[0]?.onboading_dropdown[1]?.items ||
                   'Loading...'}
               </h1>
-              <div className="form-floating form-group act-bgtransparent my-1 my-lg-3 me-xl-5 pe-xl-5">
+              <div className="form-floating form-group act-bgtransparent my-1 my-lg-3 me-xl-5">
                 <Field
                   type="text"
                   className="form-control fs-20"
@@ -97,7 +97,7 @@ const Commonpage = (props: any) => {
                   autoComplete="off"
                   placeholder=" "
                 />
-                <div className="position-absolute top-50 end-0 translate-middle-y me-5">
+                <div className="position-absolute top-50 end-0 translate-middle-y">
                   <WarningSign message="e.g., https://example.com" />
                 </div>
                 <label htmlFor="floatingInput" className="form-label fs-20">
