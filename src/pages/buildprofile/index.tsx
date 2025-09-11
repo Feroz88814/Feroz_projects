@@ -14,6 +14,7 @@ import {
   getCompaniesTempToken,
 } from '../api/companiesOnboarding'
 import DynamicCompanies from '../../Components/DynamicCompanies'
+import WarningSign from '../../Components/Common/WarningSign'
 const Leftvideo = dynamic(() => import('../../Onboarding/Common/leftVideo'), {
   ssr: false,
 })
@@ -248,6 +249,9 @@ const PrifileIndexPage: React.FC = () => {
                           autoComplete="off"
                           placeholder=" "
                         />
+                        <div className="position-absolute top-50 end-0 translate-middle-y">
+                          <WarningSign message="e.g., https://example.com" />
+                        </div>
                         <label
                           htmlFor="website_url"
                           className="form-label fs-20"
