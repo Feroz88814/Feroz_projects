@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react'
-
 import { ErrorMessage, Field, Form, Formik } from 'formik'
 import { showToast, useRemoveBodyBorder } from '../../Components/Common/Methods'
 import * as Yup from 'yup'
@@ -9,14 +8,15 @@ import { createCompany } from '../../pages/api/companiesOnboarding'
 import DynamicCompanies from '../../Components/DynamicCompanies'
 import { useDispatch } from 'react-redux'
 import { setTitle } from '../../stores/slices/buildprofileSlice'
+import WarningSign from '../../Components/Common/WarningSign'
 const Commonpage = (props: any) => {
   const { data, handleSelectedvalues, customNextStep, alldata } = props
   useRemoveBodyBorder()
 
   const [companyName, setCompanyName] = useState<any>()
-   const dispatch = useDispatch()
+  const dispatch = useDispatch()
 
-useEffect(() => {
+  useEffect(() => {
     if (data?.onboardingOption?.[0]?.onboading_dropdown?.[0]?.items) {
       dispatch(setTitle(data.onboardingOption[0].onboading_dropdown[0].items))
     }
@@ -97,9 +97,13 @@ useEffect(() => {
                   autoComplete="off"
                   placeholder=" "
                 />
+                <div className="position-absolute top-50 end-0 translate-middle-y me-5">
+                  <WarningSign message="e.g., https://example.com" />
+                </div>
                 <label htmlFor="floatingInput" className="form-label fs-20">
                   Company Website
                 </label>
+
                 <ErrorMessage
                   className="error"
                   name="website_url"
