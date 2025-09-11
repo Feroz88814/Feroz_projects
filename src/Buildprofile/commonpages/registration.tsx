@@ -10,9 +10,7 @@ import { ErrorMessage, Field, Form, Formik } from 'formik'
 import Link from 'next/link'
 import StepComponent from '../../Onboarding/Common/StepComponent'
 import { showToast, useRemoveBodyBorder } from '../../Components/Common/Methods'
- import styles1 from "../../pages/registration/rightContent/right.module.scss";
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
-import { setIsVideoSmall } from '../../stores/slices/videoSlice'
 import {
   createCompany,
   otpVerify,
@@ -20,7 +18,6 @@ import {
 } from '../../pages/api/companiesOnboarding'
 import { useDispatch } from 'react-redux'
 import { setTitle } from '../../stores/slices/buildprofileSlice'
-import RightContent from '../../pages/registration/rightContent'
 interface RegistrationFormValues {
   otp: any
   email: string
@@ -56,13 +53,7 @@ const Registration = (props: any) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  React.useEffect(() => {
-    if (currentStep === 1) {
-      dispatch(setIsVideoSmall(true))
-    } else {
-      dispatch(setIsVideoSmall(false))
-    }
-  }, [dispatch, currentStep])
+
   const onPaste = (e: React.ClipboardEvent, index: number) => {
     e.preventDefault()
     const paste = e.clipboardData.getData('text/plain').split('')
@@ -169,7 +160,7 @@ const Registration = (props: any) => {
   }
 
   return (
-    <div className={`${styles1.act_stepsgrid} `}>
+    <div>
       <Formik
         initialValues={{ email: '', otp: '' }}
         validationSchema={
@@ -328,7 +319,6 @@ const Registration = (props: any) => {
           </Form>
         )}
       </Formik>
-      {currentStep == 1 && <RightContent />}
     </div>
   )
 }

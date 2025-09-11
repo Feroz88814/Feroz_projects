@@ -1,0 +1,38 @@
+import React from "react"
+import Image, { StaticImageData } from "next/image"
+import warningIcon from "../../../public/images/svg/warning.svg"
+import { OverlayTrigger, Tooltip } from "react-bootstrap"
+
+interface WarningSignProps {
+  message: string
+  iconSrc?: string | StaticImageData
+}
+
+const WarningSign: React.FC<WarningSignProps> = ({
+  message,
+  iconSrc = warningIcon, 
+}) => {
+  return (
+    <OverlayTrigger
+      placement="top"
+      delay={{ show: 250, hide: 250 }}
+      overlay={(props) => (
+        <Tooltip {...props} className="onboardingTooltip">
+          {message}
+        </Tooltip>
+      )}
+    >
+      <span>
+        <Image
+          src={iconSrc}
+          alt="warning"
+          width={20}
+          height={20}
+          className="cursor-pointer"
+        />
+      </span>
+    </OverlayTrigger>
+  )
+}
+
+export default WarningSign
