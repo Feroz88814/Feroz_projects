@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { ErrorMessage, Field, Form, Formik } from 'formik'
+import { ErrorMessage, Field, Form, Formik, useFormikContext } from 'formik'
 import { showToast, useRemoveBodyBorder } from '../../Components/Common/Methods'
 import * as Yup from 'yup'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
@@ -9,6 +9,22 @@ import DynamicCompanies from '../../Components/DynamicCompanies'
 import { useDispatch } from 'react-redux'
 import { setTitle } from '../../stores/slices/buildprofileSlice'
 import WarningSign from '../../Components/Common/WarningSign'
+
+const WebsiteLabel: React.FC = () => {
+  const { errors, touched } = useFormikContext<any>()
+
+  const showFormatHint =
+    touched.website_url && errors.website_url === 'Invalid URL format'
+
+  return (
+    <label htmlFor="website_url" className="form-label fs-20">
+      Company Website{' '}
+      {showFormatHint && (
+        <span className="text-muted">(valid format: https://example.com)</span>
+      )}
+    </label>
+  )
+}
 const Commonpage = (props: any) => {
   const { data, handleSelectedvalues, customNextStep, alldata } = props
   useRemoveBodyBorder()
@@ -100,9 +116,10 @@ const Commonpage = (props: any) => {
                 <div className="position-absolute top-50 end-0 translate-middle-y">
                   <WarningSign message="e.g., https://example.com" />
                 </div>
-                <label htmlFor="floatingInput" className="form-label fs-20">
+                {/* <label htmlFor="floatingInput" className="form-label fs-20">
                   Company Website
-                </label>
+                </label> */}
+                <WebsiteLabel/>
 
                 <ErrorMessage
                   className="error"
