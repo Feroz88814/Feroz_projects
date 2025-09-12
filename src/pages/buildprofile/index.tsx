@@ -6,7 +6,7 @@ import { useRouter } from 'next/router'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import Brandlogo from '../../../public/images/svg/mobile-logo.svg'
 import * as Yup from 'yup'
-import { ErrorMessage, Field, Form, Formik } from 'formik'
+import { ErrorMessage, Field, Form, Formik, useFormikContext } from 'formik'
 import Link from 'next/link'
 import { showToast, useRemoveBodyBorder } from '../../Components/Common/Methods'
 import {
@@ -29,7 +29,21 @@ const profileOptions: profileOption[] = [
   { id: 1, value: 'Public', label: 'Public' },
   { id: 2, value: 'Private', label: 'Private' },
 ]
+const WebsiteLabel: React.FC = () => {
+  const { errors, touched } = useFormikContext<any>()
 
+  const showFormatHint =
+    touched.website_url && errors.website_url === 'Invalid URL format'
+
+  return (
+    <label htmlFor="website_url" className="form-label fs-20">
+      Company Website *
+      {showFormatHint && (
+        <span className="text-muted">(valid format: https://example.com)</span>
+      )}
+    </label>
+  )
+}
 const PrifileIndexPage: React.FC = () => {
   const router = useRouter()
   const daat: any = router?.query?.data
@@ -252,12 +266,13 @@ const PrifileIndexPage: React.FC = () => {
                         <div className="position-absolute top-50 end-0 translate-middle-y">
                           <WarningSign message="e.g., https://example.com" />
                         </div>
-                        <label
+                        {/* <label
                           htmlFor="website_url"
                           className="form-label fs-20"
                         >
                           Company Website *
-                        </label>
+                        </label> */}
+                        <WebsiteLabel/>
                         <ErrorMessage
                           className="error"
                           name="website_url"
