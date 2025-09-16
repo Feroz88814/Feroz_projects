@@ -8,14 +8,10 @@ const InvitePeersForm: React.FC<{
   const [emails, setEmails] = useState<string[]>([])
   const [inputValue, setInputValue] = useState('')
   const [message, setMessage] = useState('')
-
-  // ✅ TLD must be ≥ 2 letters; supports things like .co.uk as well
   const emailRegex =
     /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.(com|org|net|edu|gov|io|in|co\.uk)$/i
 
   const isValidEmail = (email: string) => emailRegex.test(email)
-
-  // optional: de-dup helper
   const addEmail = (raw: string) => {
     const e = raw.trim().toLowerCase()
     if (isValidEmail(e) && !emails.includes(e)) {
@@ -26,16 +22,12 @@ const InvitePeersForm: React.FC<{
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value
     setInputValue(value)
-
-    // If user typed a separator, chip any complete emails immediately
     const parts = value.split(/[,\s;]+/).filter(Boolean)
     if (parts.length > 1) {
       parts.forEach(addEmail)
       setInputValue('') // clear after tokenizing
       return
     }
-
-    // Otherwise, chip as soon as the single token becomes a complete email
     if (isValidEmail(value)) {
       addEmail(value)
       setInputValue('')
@@ -55,7 +47,6 @@ const InvitePeersForm: React.FC<{
         Add emails to invite peers for feedback
       </p>
 
-      {/* Email input with chips */}
       <div className={styles['main-container']}>
         <div className={styles['chip-input-container']}>
           {emails.map((email, index) => (
@@ -97,7 +88,7 @@ const InvitePeersForm: React.FC<{
         </button>
         <button
           type="submit"
-          className="act-btn act-btn-primary py-2 px-5 fs-14 fw-medium"
+          className="act-btn act-btn-primary px-5 fs-14 fw-medium"
           onClick={onSend}
           disabled={emails.length === 0}
         >
