@@ -35,7 +35,6 @@ const Achievements: React.FC<AchievementsProps> = ({
 }) => {
   const user = userDetails ? JSON.parse(userDetails) : ''
 
-
   const role = user?.user_role
     ? typeof user?.user_role === 'object'
       ? user?.user_role[0]
@@ -235,15 +234,7 @@ const Achievements: React.FC<AchievementsProps> = ({
           dynamicClass="act-modal-sm"
           backdrop="static"
           keyboard={false}
-          content={
-            <SuccessModal
-              onCancel={() => setShowModal?.(false)}
-              onSend={() => {
-                console.log('Send request clicked')
-                setShowModal?.(false)
-              }}
-            />
-          }
+          content={<SuccessModal />}
         />
       )}
     </div>
