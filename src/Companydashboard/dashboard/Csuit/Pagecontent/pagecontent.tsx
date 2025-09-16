@@ -18,9 +18,9 @@ const PageContent = (props: any) => {
 
   if (
     checkType === 'CLevelSuccessor' &&
-    !uniqueOptions.includes('Head of Enterprise Customer Experience')
+    !uniqueOptions.includes('Head of Customer Experience')
   ) {
-    uniqueOptions.push('Head of Enterprise Customer Experience')
+    uniqueOptions.push('Head of Customer Experience')
   }
 
   const options = uniqueOptions.map((item) => ({ value: item, label: item }))
