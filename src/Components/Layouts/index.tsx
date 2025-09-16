@@ -31,6 +31,7 @@ export const Layout = ({ children }: Props) => {
     '/buildprofile',
     '/companieslite',
     '/companies/forgotPassword',
+    '/feedback',
   ]
   const hideHeaderAndFooter = routesWithoutHeaderAndFooter.some((route) =>
     router.pathname.startsWith(route),

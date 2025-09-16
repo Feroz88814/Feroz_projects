@@ -11,14 +11,20 @@ import axios from 'axios'
 import { base_url } from '../../../pages/api/base'
 import { showToast, useRemoveBodyBorder } from '../../Common/Methods'
 import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
+import CustomModal from '../../Common/modal'
 import Head from 'next/head'
+import InvitePeersForm from './InvitepeersForm'
+import FeedbackPanel from './feedbackPanel'
 
 const Portfolio = () => {
   useRemoveBodyBorder()
   const userDetails = getUserType('userDetails')
   const [options, setOptions] = React.useState<any>([])
   const [workExp, setWorkExp] = useState<any>([])
+  const [isFeedbackModalOpen, setIsFeedbackModalOpen] = useState(false)
 
+  const openFeedbackModal = () => setIsFeedbackModalOpen(true)
+  const closeFeedbackModal = () => setIsFeedbackModalOpen(false)
   const companySize = {
     revenue: workExp?.[0]?.totalExperienceByRole?.[0]?.userData?.[0]?.revenue,
     employees:
@@ -90,6 +96,27 @@ const Portfolio = () => {
             />
           )}
         </div>
+        <FeedbackPanel
+          title="Peer Insight Chart"
+          description={`Discover how peers see your strengths. Their feedback builds your insights chart<br/>A clear way to showcase your value.`}
+          onOpenModal={openFeedbackModal}
+        />
+        <CustomModal
+          isOpen={isFeedbackModalOpen}
+          closeModal={closeFeedbackModal}
+          dynamicClass="act-modal-sm"
+          backdrop="static"
+          keyboard={false}
+          content={
+            <InvitePeersForm
+              onCancel={closeFeedbackModal}
+              onSend={() => {
+                console.log('Send request clicked')
+                closeFeedbackModal()
+              }}
+            />
+          }
+        />
       </div>
       {loading && <ModalOverlay />}
     </div>

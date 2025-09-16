@@ -26,7 +26,6 @@ $gap-inline: 25px;
   gap: $gap-inline;
   @include respond(small) {
     grid-template-columns: repeat(2, 1fr);
-
   }
 }
 
@@ -74,32 +73,32 @@ $gap-inline: 25px;
   }
   &__item {
     position: relative;
-    padding-left: .8rem !important;
+    padding-left: 0.8rem !important;
     @include respond(small) {
       padding-left: 1.2rem !important;
     }
     span {
-        display: block;
-        color: var(--gray-500);
-        font-weight: var(--fw-500);
+      display: block;
+      color: var(--gray-500);
+      font-weight: var(--fw-500);
     }
   }
 }
 
 .act-gradient-circle {
-    height: rem(8px);
-    width: rem(8px);
-    border-radius: 50%;
-    position: absolute;
-    top: 6px;
-    left: 0;
-    @include respond(small) {
-      height: rem(12px);
-       width: rem(12px);
-    }
+  height: rem(8px);
+  width: rem(8px);
+  border-radius: 50%;
+  position: absolute;
+  top: 6px;
+  left: 0;
+  @include respond(small) {
+    height: rem(12px);
+    width: rem(12px);
+  }
 }
 
-// 
+//
 
 .act-listmax {
   width: 550px;
@@ -110,10 +109,132 @@ $gap-inline: 25px;
   }
 }
 
-// Mobile 
+// Mobile
 
 .act-pieyear {
   @include respond(mobile) {
-      font-size: 14px !important;
+    font-size: 14px !important;
   }
 }
+//portfolio feedback card
+
+.act_feedbackBtn {
+  color: #fff; // white text
+  font-size: 14px;
+  font-weight: 500;
+  padding: 12px 45px;
+  cursor: pointer;
+}
+
+// get feedback modal
+.container_form {
+  text-align: center;
+
+  h4 {
+    font-family: Epilogue, sans-serif;
+    line-height: 140%;
+    letter-spacing: 0;
+    color: var(--primary-blue-700, #04102b);
+    @include respond(mobile) {
+      font-size: rem(20px);
+    }
+  }
+
+  p {
+    font-family: Epilogue, sans-serif;
+    line-height: 140%;
+    letter-spacing: 0;
+    color: var(--primary-blue-700, #04102b);
+    @include respond(mobile) {
+      font-size: rem(16px);
+    }
+  }
+}
+
+.main-container {
+  display: grid;
+  flex-wrap: wrap;
+  align-items: center;
+
+  .chip-input-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid #d1d5db;
+    margin-bottom: 16px;
+    min-height: 44px;
+    padding-bottom: 10px;
+
+    span {
+      background:
+        linear-gradient(90deg, #ff4443 1.5%, #a36bff),
+        -webkit-linear-gradient(90deg, #ff4443 1.5%, #a36bff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+
+      button {
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        font-size: 14px;
+        line-height: 1;
+        padding: 0;
+      }
+    }
+
+    input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 14px;
+      min-width: 150px; // ensures input stays visible
+      background: transparent;
+      &::placeholder {
+        line-height: 140%;
+        letter-spacing: -0.01em; // -1%
+        color: #04102b;
+      }
+    }
+  }
+
+  .chip {
+    border-width: 1px;
+    border-radius: 12px !important;
+    border-style: solid;
+    border-image: linear-gradient(90deg, #5f94fb, #ff4847) 1;
+    background-color: hsla(0, 100%, 93%, 0.2) !important;
+    padding: 0.2rem 0.65rem;
+  }
+
+  .chip-close {
+    background: transparent;
+    border: none;
+    margin-left: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #383838;
+    line-height: 1;
+  }
+
+  textarea {
+    // padding: 10px 14px;
+    // border: 1px solid #d1d5db;
+    // border-radius: 8px;
+    // font-size: 14px;
+    resize: none;
+    outline: none;
+    border-width: 1px;
+    border-radius: 12px !important;
+    border-style: solid;
+    border-image: linear-gradient(90deg, #5f94fb, #ff4847) 1;
+    padding: 0.2rem 0.65rem;
+    margin-bottom: 16px;
+
+    @include respond(mobile) {
+      font-size: 13px;
+      padding: 8px 12px;
+    }
+  }
+}
+

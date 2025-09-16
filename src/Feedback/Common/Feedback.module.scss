@@ -1,0 +1,145 @@
+@import '../../styles/0-base/functions';
+@import '../../styles/utilities/text';
+.act_gridsplit {
+  height: calc(100vh);
+  // gap: 65px;
+  // overflow: hidden;
+  background: var(--grey-50);
+
+  @include respond(small) {
+    // height: calc(100vh);
+    display: grid;
+    grid-template-columns: minmax(0, 35.5%) 1fr;
+  }
+
+  @include respond(extralarge) {
+    grid-template-columns: minmax(0, 30%) 1fr;
+  }
+  @include respond(mobile) {
+    height: 100vh;
+  }
+}
+
+.act_onboardContent {
+  padding-block: rem(20px);
+  padding-inline: rem(15px);
+
+  @include respond(mobile) {
+    height: 100%;
+  }
+
+  @include respond(small) {
+    overflow: auto;
+    padding-block: rem(70px);
+    padding-inline: rem(70px);
+  }
+
+  &__steps {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+
+    @include respond(mobile) {
+      height: 100%;
+      overflow-y: auto;
+      padding-bottom: 1.5rem;
+    }
+  }
+
+  &__changes {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    @include respond(mobile) {
+      height: 100%;
+      overflow-y: auto;
+    }
+  }
+}
+
+.act_stepNext {
+  border-radius: 8px;
+  padding: 12px 32px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  transition: all 0.3s ease;
+  cursor: pointer;
+
+  @include respond(mobile) {
+    width: 100%;
+    font-size: rem(18px);
+  }
+
+  &.act-btn-primary {
+    background: var(--primary-blue-600, #112c61);
+    color: #fff;
+    border: 1px solid #04102b;
+  }
+
+  &.act-btn-outline {
+    background: #fff;
+    color: var(--primary-blue-base, #112c61);
+
+    border: 2px solid var(--primary-blue-600, #112c61);
+  }
+}
+
+.act_stepsFooter {
+  display: flex;
+  gap: 16px;
+
+  @include respond(mobile) {
+    flex-direction: column;
+    width: 100%;
+    .act_stepNext {
+      width: 100%;
+    }
+  }
+}
+
+.act_userlabel {
+  display: flex;
+  gap: 16px;
+
+  @include respond(mobile) {
+    flex-direction: column;
+    width: 100%;
+    .act_stepNext {
+      width: 100%;
+    }
+  }
+}
+.act_stepsFooter {
+  display: inline-flex;
+  flex-direction: column;
+  gap: rem(25px);
+
+  @include respond(mobile) {
+    justify-content: flex-end;
+    width: 100%;
+    padding-top: rem(62px);
+  }
+
+  @include respond(medium) {
+    align-items: flex-start;
+    gap: rem(40px);
+    padding-top: 24px;
+    justify-content: end;
+  }
+}
+.act_mobileLogo {
+  display: none;
+
+  @include respond(mobile) {
+    display: block;
+    margin-bottom: rem(40px);
+  }
+}
+.build_heading {
+  @include respond(mobile) {
+    font-size: 32px !important;
+  }
+}

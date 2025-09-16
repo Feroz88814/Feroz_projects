@@ -39,43 +39,66 @@ const LoginForm = (props: any) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  const onSubmit = (values: any) => {
-    setLoading(true)
-    if (type === 'executive') {
-      authLogin(values).then((res: any) => {
-        if (res?.data?.success) {
-          getUserdetails().then((res: any) => {
+const onSubmit = (values: any) => {
+  setLoading(true)
+
+  if (type === 'executive') {
+    authLogin(values).then((res: any) => {
+      if (res?.data?.success) {
+        getUserdetails().then((res: any) => {
+          setLoading(false)
+          if (res?.data?.success) {
+            router.push('/executive-dashboard/dashboard')
+          } else {
             setLoading(false)
-            if (res?.data?.success) {
-              router.push('/executive-dashboard/dashboard')
-            } else {
-              setLoading(false)
-              showToast(
-                res?.data?.message || 'Something went wrong, please try again',
-              )
-            }
-          })
-        } else {
-          setLoading(false)
-          showToast(
-            res?.data?.message || 'Something went wrong, please try again',
-          )
-        }
-      })
-    } else {
-      companyAuthLogin(values).then((res: any) => {
+            showToast(
+              res?.data?.message || 'Something went wrong, please try again',
+            )
+          }
+        })
+      } else {
         setLoading(false)
-        if (res?.data?.success) {
-          router.push('/companieslite/dashboard')
-        } else {
+        showToast(
+          res?.data?.message || 'Something went wrong, please try again',
+        )
+      }
+    })
+  } else if (type === 'existing') {
+    authLogin(values).then((res: any) => {
+      if (res?.data?.success) {
+        getUserdetails().then((res: any) => {
           setLoading(false)
-          showToast(
-            res?.data?.message || 'Something went wrong, please try again',
-          )
-        }
-      })
-    }
+          if (res?.data?.success) {
+            router.push('/feedback/Existing')
+          } else {
+            setLoading(false)
+            showToast(
+              res?.data?.message || 'Something went wrong, please try again',
+            )
+          }
+        })
+      } else {
+        setLoading(false)
+        showToast(
+          res?.data?.message || 'Something went wrong, please try again',
+        )
+      }
+    })
+  } else {
+    companyAuthLogin(values).then((res: any) => {
+      setLoading(false)
+      if (res?.data?.success) {
+        router.push('/companieslite/dashboard')
+      } else {
+        setLoading(false)
+        showToast(
+          res?.data?.message || 'Something went wrong, please try again',
+        )
+      }
+    })
   }
+}
+
 
   const handleClick = () => {
     if (type === 'company') {

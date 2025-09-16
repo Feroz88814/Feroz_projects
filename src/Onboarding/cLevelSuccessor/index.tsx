@@ -18,6 +18,8 @@ import { getDashboarddata } from '../../pages/api/dashboard'
 import { getBottomTitle, saveData } from '../../pages/api/onboarding'
 import BackIcon from '../../Components/Common/BackIcon'
 import UserProfile from '../../Components/Common/UserProfile'
+import { useDispatch } from 'react-redux'
+import { setTitle } from '../../stores/slices/buildprofileSlice'
 import {
   isuserLoggedIn,
   scrollTop,
@@ -26,7 +28,7 @@ import {
 import Head from 'next/head'
 const CLevelSuccessor = (props: VideoTypeProps) => {
   const { setIsVideoSmall } = props
-
+  const dispatch = useDispatch()
   const router = useRouter()
   const tempUserId = router?.query?.uId
   const totalSteps = 6 // Update this based on the total number of steps
@@ -40,8 +42,15 @@ const CLevelSuccessor = (props: VideoTypeProps) => {
     key_attribute: '',
     sec_data: '',
   })
-  const [bottomTitle, setBottomTitle] = useState<string | null>(null);
-
+  const [bottomTitle, setBottomTitle] = useState<string | null>(null)
+  const stepTitles: Record<number, string> = {
+    1: 'My Direct Manager is',
+    2: 'My Role is',
+    3: 'Industry Group of my Company',
+    4: 'My company’s Annual Revenue is',
+    5: 'Number of employees in my company',
+    6: 'I have been in my role for',
+  }
   useEffect(() => {
     if (isuserLoggedIn()) {
       if (typeof window !== 'undefined') {
@@ -104,7 +113,7 @@ const CLevelSuccessor = (props: VideoTypeProps) => {
         .then((res: any) => {
           if (
             res?.data?.data[0]?.key_attribute ===
-            'industry-group-of-my-company-3' ||
+              'industry-group-of-my-company-3' ||
             res?.data?.data?.key_attribute === 'industry-group-of-my-company-3'
           ) {
             localStorage.setItem('industry', JSON.stringify(res.data))
@@ -116,7 +125,9 @@ const CLevelSuccessor = (props: VideoTypeProps) => {
           ) {
             localStorage.setItem('revenue', res?.data?.data?.answer)
           }
-
+          if (stepTitles[currentStep]) {
+            dispatch(setTitle(stepTitles[currentStep]))
+          }
           if (currentStep < totalSteps) {
             setCurrentStep(currentStep + 1)
           } else {
@@ -176,23 +187,23 @@ const CLevelSuccessor = (props: VideoTypeProps) => {
   useEffect(() => {
     const fetchBottomTitle = async () => {
       try {
-        setLoading(true);
-        const response = await getBottomTitle();
+        setLoading(true)
+        const response = await getBottomTitle()
         if (response?.data) {
-          console.log('response', response?.data);
-          setBottomTitle(response.data.onboarding.bottomText);
+          console.log('response', response?.data)
+          setBottomTitle(response.data.onboarding.bottomText)
         } else {
-          console.error('No data found in response:', response);
+          console.error('No data found in response:', response)
         }
       } catch (error) {
-        console.error('Error fetching bottom title:', error);
+        console.error('Error fetching bottom title:', error)
       } finally {
-        setLoading(false);
+        setLoading(false)
       }
-    };
+    }
 
-    fetchBottomTitle();
-  }, []);
+    fetchBottomTitle()
+  }, [])
 
   return (
     <>

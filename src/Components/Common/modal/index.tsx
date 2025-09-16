@@ -8,6 +8,8 @@ interface CustomModalProps {
   size?: 'sm' | 'lg' | 'xl' | undefined
   title?: string
   dynamicClass?: string
+  backdrop?: boolean | 'static'
+  keyboard?: boolean
 }
 
 const CustomModal: React.FC<CustomModalProps> = ({
@@ -17,6 +19,8 @@ const CustomModal: React.FC<CustomModalProps> = ({
   size,
   title,
   dynamicClass,
+  backdrop,
+  keyboard,
 }) => {
   return (
     <Modal
@@ -25,9 +29,11 @@ const CustomModal: React.FC<CustomModalProps> = ({
       onHide={closeModal}
       size={size}
       centered
+      backdrop={backdrop}
+      keyboard={keyboard}
     >
       <Modal.Title>{title}</Modal.Title>
-      <Modal.Body className="p-0">{content}</Modal.Body>
+      <Modal.Body>{content}</Modal.Body>
     </Modal>
   )
 }
