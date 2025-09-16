@@ -21,11 +21,11 @@ const SuccessModal: React.FC = () => {
       <p className="mt-2 text-gray-600">Thank you for your feedback!</p>
       <p className="text-gray-600">Your input has been shared with Alex.</p>
 
-      <div className="pt-4">
+      <div className="pt-5">
         <Image src={successImg} alt="Success Icon" width={140} height={140} />
       </div>
 
-      <div className="d-flex justify-content-center gap-4 pt-4">
+      <div className="d-flex justify-content-center gap-4 pt-5">
         {checkType === "Existing" && (
           <button
             onClick={handleExisting}
