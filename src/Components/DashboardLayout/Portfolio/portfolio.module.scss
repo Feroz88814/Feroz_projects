@@ -247,7 +247,7 @@ $gap-inline: 25px;
   width: fit-content;
   min-height: 275px;
   display: block;
-  margin: 110px;
+  margin: 0 auto;
 
   &_web {
     width: 170px;
@@ -291,6 +291,208 @@ $gap-inline: 25px;
 
     @include respond(medium) {
       width: 110px;
+    }
+  }
+}
+
+.feedbackHeader {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+
+  @include respond(mobile) {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 1.25rem;
+    gap: 10px;
+  }
+}
+
+.feedbackText {
+  flex: 1;
+
+  p {
+    margin-bottom: 0; // avoid extra spacing
+  }
+}
+
+.feedbackWrapper {
+  display: flex;
+  width: 100%;
+  margin-top: 1rem;
+
+  @include respond(mobile) {
+    flex-direction: column;
+    margin-top: 1.25rem;
+  }
+
+  .verticalBorder {
+    width: 2px;
+    height: 480px;
+    background-color: #e5e7eb;
+    align-self: center;
+
+    @include respond(mobile) {
+      display: none;
+    }
+  }
+}
+
+.feedbackLeft {
+  flex: 0.9; // smaller (40%)
+  padding-right: 1.5rem;
+
+  @include respond(mobile) {
+    flex: unset; 
+    padding-right: 0;
+    border-bottom: 1px solid #e5e7eb;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+}
+
+.feedbackRight {
+  flex: 1.2; // larger (60%)
+  padding-left: 1.5rem;
+
+  @include respond(mobile) {
+    flex: unset;
+    padding-left: 0;
+  }
+
+  .peersTitle {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    padding-left: 0;
+    margin-left: -10px;
+  }
+
+  .peersList {
+    margin: 0;
+    padding-left: 0;
+
+    .peersItems {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .peerCard {
+      border-bottom: 1px solid #eee;
+      padding-bottom: 1rem;
+
+      .peerHeader {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+
+        .peerName {
+          font-weight: 600;
+          font-size: 20px;
+          color: var(--primary-blue-600, #112c61);
+        }
+
+        .peerBadge {
+          color: #2968e4;
+          border: 1px solid;
+          border-image: linear-gradient(90deg, #5f94fb, #ff4847) 1;
+        }
+      }
+
+      .peerCompany {
+        font-size: 14px;
+        color: #a3a3a3;
+        font-weight: 500;
+        margin: 2px 0 6px;
+      }
+
+      .peerSkills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+
+        .peerSkill {
+          font-size: 14px;
+          font-weight: 500;
+          color: var(--primary-blue-600, #112c61);
+          position: relative;
+
+          &:not(:last-child)::after {
+            content: '｜';
+            margin-left: 0.5rem;
+            color: var(--primary-blue-600, #112c61);
+          }
+        }
+      }
+    }
+  }
+}
+
+/* ------------------ Top Skills ------------------ */
+.topSkills {
+  margin-top: 1.5rem;
+
+  .topSkillsTitle {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #111827;
+    margin-bottom: 0.75rem;
+  }
+
+  .topSkillsList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 20px;
+
+    li {
+      display: flex;
+      align-items: center;
+      margin-bottom: 0.75rem;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      .skillIndicator {
+        width: 6px;
+        height: 24px;
+        border-radius: 4px;
+        margin-right: 10px;
+      }
+
+      &:nth-child(1) .skillIndicator {
+        background: linear-gradient(180deg, #dee3fb 0%, #c2ccff 100%);
+      }
+      &:nth-child(2) .skillIndicator {
+        background: linear-gradient(180deg, #7192f1 0%, #4065ce 100%);
+      }
+      &:nth-child(3) .skillIndicator {
+        background: linear-gradient(136.33deg, #214b9c 24.37%, #214b9c 75.58%);
+      }
+
+      .skillText {
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: #1e3a8a;
+      }
+    }
+  }
+
+  @include respond(mobile) {
+    .topSkillsTitle {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+    .topSkillsList li {
+      margin-bottom: 0.5rem;
+    }
+    .skillText {
+      font-size: 0.9rem;
     }
   }
 }
