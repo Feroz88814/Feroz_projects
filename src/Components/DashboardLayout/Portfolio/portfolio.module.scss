@@ -168,7 +168,7 @@ $gap-inline: 25px;
 
     span {
       background:
-        linear-gradient(90deg, #ff4443 1.5%, #a36bff),
+        // linear-gradient(90deg, #ff4443 1.5%, #a36bff),
         -webkit-linear-gradient(90deg, #ff4443 1.5%, #a36bff);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -237,4 +237,60 @@ $gap-inline: 25px;
     }
   }
 }
+/* Vertical divider for left column */
+.act_cust_divider {
+  border-right: 1px solid #e5e7eb; /* Tailwind's gray-200 */
+}
 
+.web_chart {
+  position: relative;
+  width: fit-content;
+  min-height: 275px;
+  display: block;
+  margin: 110px;
+
+  &_web {
+    width: 170px;
+    height: 170px;
+
+    @include respond(medium) {
+      width: 225px;
+      height: 225px;
+    }
+  }
+
+  &_option {
+    position: absolute;
+    right: 0;
+    width: 70px;
+    font-size: 10px;
+    margin-left: 2.5px !important;
+
+    @include respond(medium) {
+      width: 85px;
+      font-size: 11px;
+    }
+
+    text-align: center;
+  }
+
+  &_center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+  }
+
+  &_pointer {
+    position: absolute;
+    top: 50%;
+    left: 1%;
+    transform-origin: center right;
+    translate: (0 -1%);
+    width: 83px;
+
+    @include respond(medium) {
+      width: 110px;
+    }
+  }
+}

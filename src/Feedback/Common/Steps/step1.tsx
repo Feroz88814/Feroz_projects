@@ -1,41 +1,24 @@
 import React, { useState } from 'react'
 import { useRouter } from 'next/router'
 import { Formik, Field, Form, ErrorMessage } from 'formik'
-import * as Yup from 'yup'
-import styles from '../../../Onboarding/Common/Onboarding.module.scss'
-import Leftvideo from '../../../Onboarding/Common/leftVideo'
 import StepComponent from '../../../Onboarding/Common/StepComponent'
-import Link from 'next/link'
-import { createAccount } from '../../../pages/api/onboarding'
-import Styles1 from '../../../Components/MyAccount/Myaccount.module.scss'
+import { createAccount , getUserType } from '../../../pages/api/onboarding'
+
 import {
   showToast,
   useRemoveBodyBorder,
 } from '../../../Components/Common/Methods'
-import { getUserType } from '../../../pages/api/onboarding'
+
 import { CommonContext } from '../../../Components/Common/GlobalContext'
 import { CustomDropdown } from '../../../Components/customDropdown'
-// import UserProfile from '../../../Components/Common/UserProfile'
-// const CreateAccountSchema = Yup.object().shape({
-//   fullName: Yup.string()
-//     .required('Enter your Full Name')
-//     .matches(
-//       /^[A-Za-z\s]+$/,
-//       'Full name must contain only alphabetic characters',
-//     )
-//     .min(3, 'Full Name must be at least 3 characters')
-//     .max(50, 'Full Name must be less than 50 characters'),
-//   company: Yup.string()
-//     .required('Company Name is required')
-//     .min(4, 'Company Name must be at least 4 characters'),
-// })
+
 
 interface Step1Props {
   savedData?: any
   curCompany?: any
   data?: any
-  handleChangeQut?: (payload: any) => void
-  setIsVideoSmall: (val: boolean) => void
+//   handleChangeQut?: (payload: any) => void
+  setIsVideoSmall: any
 }
 
 const Step1: React.FC<Step1Props> = ({
@@ -76,13 +59,14 @@ const Step1: React.FC<Step1Props> = ({
   }, [curCompany?.role])
 
   useRemoveBodyBorder()
-  const handleOptionClick = (option: string) => {
-    setSelectedOption(option)
-  }
+//   const handleOptionClick = (option: string) => {
+//     setSelectedOption(option)
+//   }
 
   React.useEffect(() => {
     setIsVideoSmall(false)
   }, [setIsVideoSmall])
+  
   const handleSubmit = (values: any) => {
     createAccount({
       full_name: values.fullName,

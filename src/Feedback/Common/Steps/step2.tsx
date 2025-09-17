@@ -7,7 +7,6 @@ import Spider from '../../../../public/images/spider-chart.svg'
 import center from '../../../../public/images/svg/slider-knob.svg'
 import Horizon from '../../../../public/images/svg/Horizontal.svg'
 import CustomModal from '../../../Components/Common/modal'
-import { useRouter } from 'next/router'
 import SuccessModal from '../successModal'
 
 interface AchievementsProps {
@@ -16,10 +15,10 @@ interface AchievementsProps {
   userDetails?: any
   userRole?: string
   successorRole?: string
-  setIsVideoSmall: (val: boolean) => void
+  setIsVideoSmall: any
   title: string
   showModal?: boolean
-  setShowModal?: (val: boolean) => void
+  setShowModal?: any
 }
 
 const Achievements: React.FC<AchievementsProps> = ({

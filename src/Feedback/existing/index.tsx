@@ -1,5 +1,5 @@
 // pages/onboarding/ceo.tsx
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
@@ -23,6 +23,7 @@ import ProgressBar from '../Common/ProgressBar'
 
 interface ExistingProps extends VideoTypeProps {
   stepLabels: string[]
+  
 }
 const Existing: React.FC<ExistingProps> = ({ setIsVideoSmall, stepLabels }) => {
   const userDetails = getUserType('userDetails')
@@ -30,7 +31,7 @@ const Existing: React.FC<ExistingProps> = ({ setIsVideoSmall, stepLabels }) => {
   const router = useRouter()
   const totalSteps = 2
   const [currentStep, setCurrentStep] = useState(1)
-  const [users, SetUsers] = React.useState<any>()
+  const [users, setUsers] = React.useState<any>()
   const [savedData, setSavedData] = useState<any>({})
   const [curCompany, setCurCompany] = useState<any>({})
   const [options, setOptions] = React.useState<any>([])
@@ -74,7 +75,7 @@ const Existing: React.FC<ExistingProps> = ({ setIsVideoSmall, stepLabels }) => {
 
   React.useEffect(() => {
     getUserdetails().then((res: any) => {
-      SetUsers(res?.data?.data?.[0])
+      setUsers(res?.data?.data?.[0])
     })
   }, [])
   const [loading, setLoading] = useState(false)
@@ -96,7 +97,7 @@ const Existing: React.FC<ExistingProps> = ({ setIsVideoSmall, stepLabels }) => {
     }
   }
 
-  const handleChangeQut = (quesData: any) => {}
+  // const handleChangeQut = (quesData: any) => {}
 
   React.useEffect(() => {
     axios
@@ -150,7 +151,7 @@ const Existing: React.FC<ExistingProps> = ({ setIsVideoSmall, stepLabels }) => {
                 savedData={savedData}
                 setIsVideoSmall={setIsVideoSmall}
                 curCompany={curCompany}
-                handleChangeQut={handleChangeQut}
+                // handleChangeQut={handleChangeQut}
                 data={myaccount}
               />
             </Step>

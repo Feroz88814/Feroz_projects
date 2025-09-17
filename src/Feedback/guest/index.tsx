@@ -1,5 +1,5 @@
 // pages/onboarding/ceo.tsx
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import styles from '../../Onboarding/Common/Onboarding.module.scss'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
@@ -55,7 +55,7 @@ const Guest: React.FC<GuestProps> = ({ setIsVideoSmall, stepLabels }) => {
       roles: roles,
     },
   }
-  const handleChangeQut = (quesData: any) => {}
+//   const handleChangeQut = (quesData: any) => {}
 
   React.useEffect(() => {
     axios
@@ -108,7 +108,7 @@ const Guest: React.FC<GuestProps> = ({ setIsVideoSmall, stepLabels }) => {
 
             <Step stepNumber={1} currentStep={currentStep}>
               <FirstStep
-                handleChangeQut={handleChangeQut}
+                // handleChangeQut={handleChangeQut}
                 data={myaccount}
                 setIsVideoSmall={setIsVideoSmall}
               />
