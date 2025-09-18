@@ -158,6 +158,36 @@ const FeedbackPanel: React.FC<FeedbackPanelProps> = ({
                     'Profile Improvement',
                   ],
                 },
+                  {
+                  name: 'Charlie Dokidis',
+                  role: 'CEO',
+                  company: 'ABC solutions Pvt Ltd',
+                  skills: [
+                    'Cost Management',
+                    'Financial planning & analytics',
+                    'Profile Improvement',
+                  ],
+                },
+                  {
+                  name: 'Charlie Dokidis',
+                  role: 'CEO',
+                  company: 'ABC solutions Pvt Ltd',
+                  skills: [
+                    'Cost Management',
+                    'Financial planning & analytics',
+                    'Profile Improvement',
+                  ],
+                },
+                  {
+                  name: 'Charlie Dokidis',
+                  role: 'CEO',
+                  company: 'ABC solutions Pvt Ltd',
+                  skills: [
+                    'Cost Management',
+                    'Financial planning & analytics',
+                    'Profile Improvement',
+                  ],
+                },
               ].map((peer, index) => (
                 <li
                   key={index}

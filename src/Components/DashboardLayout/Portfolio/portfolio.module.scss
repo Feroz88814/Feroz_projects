@@ -249,7 +249,7 @@ $gap-inline: 25px;
   display: block;
   margin: 0 auto;
   @include respond(mobile) {
-    min-height: auto; 
+    min-height: auto;
   }
   &_web {
     width: 170px;
@@ -328,15 +328,14 @@ $gap-inline: 25px;
     margin-top: 1.25rem;
   }
 
-.verticalBorder {
-  width: 2px;
-  background-color: #e5e7eb;
-  align-self: stretch;
-  @include respond(mobile) {
-    display: none;
+  .verticalBorder {
+    width: 2px;
+    background-color: #e5e7eb;
+    align-self: stretch;
+    @include respond(mobile) {
+      display: none;
+    }
   }
-}
-
 }
 
 .feedbackLeft {
@@ -353,19 +352,34 @@ $gap-inline: 25px;
 }
 
 .feedbackRight {
-  flex: 1.2; // larger (60%)
+  flex: 1.2; 
   padding-left: 1.5rem;
+max-height: 480px;
+  overflow-y: auto;   // allow vertical scroll only
 
   @include respond(mobile) {
-    flex: unset;
-    padding-left: 0;
+    max-height: none;
+    overflow-y: visible;
+  }
+
+  // show scrollbar
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: #c1c1c1;
+    border-radius: 4px;
+  }
+  &::-webkit-scrollbar-track {
+    background: #f5f5f5;
   }
 
   .peersTitle {
-    font-size: 1rem;
-    font-weight: 600;
-    margin-bottom: 1rem;
-    padding-left: 0;
+    position: sticky;
+    top: 0;             // stick to top of container
+    background: #fff;   // add background to avoid overlap
+    z-index: 5;         // ensure it stays above list items
+    // padding: 0.5rem 0;  // optional spacing
     margin-left: -10px;
   }
 
