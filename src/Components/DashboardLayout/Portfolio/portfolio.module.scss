@@ -168,7 +168,6 @@ $gap-inline: 25px;
 
     span {
       background:
-        // linear-gradient(90deg, #ff4443 1.5%, #a36bff),
         -webkit-linear-gradient(90deg, #ff4443 1.5%, #a36bff);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -250,6 +249,7 @@ $gap-inline: 25px;
   margin: 0 auto;
   @include respond(mobile) {
     min-height: auto;
+    margin-bottom: 1.25rem;
   }
   &_web {
     width: 170px;
@@ -305,7 +305,7 @@ $gap-inline: 25px;
   @include respond(mobile) {
     flex-direction: column;
     align-items: flex-start;
-    margin-bottom: 1.25rem;
+    margin-bottom: 2.25rem;
     gap: 10px;
   }
 }
@@ -314,7 +314,7 @@ $gap-inline: 25px;
   flex: 1;
 
   p {
-    margin-bottom: 0; // avoid extra spacing
+    margin-bottom: 0;
   }
 }
 
@@ -352,10 +352,10 @@ $gap-inline: 25px;
 }
 
 .feedbackRight {
-  flex: 1.2; 
+  flex: 1.2;
   padding-left: 1.5rem;
-max-height: 480px;
-  overflow-y: auto;   // allow vertical scroll only
+  max-height: 480px;
+  overflow-y: auto; // allow vertical scroll only
 
   @include respond(mobile) {
     max-height: none;
@@ -376,9 +376,9 @@ max-height: 480px;
 
   .peersTitle {
     position: sticky;
-    top: 0;             // stick to top of container
-    background: #fff;   // add background to avoid overlap
-    z-index: 5;         // ensure it stays above list items
+    top: 0; // stick to top of container
+    background: #fff; // add background to avoid overlap
+    z-index: 5; // ensure it stays above list items
     // padding: 0.5rem 0;  // optional spacing
     margin-left: -10px;
   }

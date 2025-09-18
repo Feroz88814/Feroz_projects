@@ -7,7 +7,6 @@ import axios from 'axios'
 import { base_url } from '../../../pages/api/base'
 import { getPortfolioexperience } from '../../../pages/api/dashboard'
 import FeedbackAchievements from '../../../Feedback/FeedbackAchievements'
-import { load } from '@amcharts/amcharts4/.internal/core/utils/Net'
 interface FeedbackPanelProps {
   title: string
   description: string

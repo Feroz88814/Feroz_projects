@@ -30,7 +30,7 @@ const Step1: React.FC<Step1Props> = ({
   const router = useRouter()
   const [userType, setUserType] = useState<any>()
   const [userDetails, setUserDetails] = useState<any>()
-  const [selectedOption, setSelectedOption] = useState<string | null>()
+//   const [selectedOption, setSelectedOption] = useState<string | null>()
   const [role, setRole] = React.useState<any>()
   const options = data?.options?.roles || []
 
@@ -71,7 +71,7 @@ const Step1: React.FC<Step1Props> = ({
     createAccount({
       full_name: values.fullName,
       company_name: values.company,
-      company_type: selectedOption,
+    //   company_type: selectedOption,
     }).then((res: any) => {
       if (res.data.success) {
         if (userType && userDetails) {
