@@ -65,9 +65,7 @@ const FeedbackPanel: React.FC<FeedbackPanelProps> = ({
         </div>
       </div>
 
-      {/* Charts Section */}
       <div className={styles.feedbackWrapper}>
-        {/* Left Section */}
         <div className={styles.feedbackLeft}>
           <FeedbackAchievements
             userDetails={userDetails}
@@ -79,9 +77,9 @@ const FeedbackPanel: React.FC<FeedbackPanelProps> = ({
             successorRole={
               workExp?.[0]?.totalExperienceByRole?.[0]?.userData?.[0]?.role
             }
-          />
-          <div className={styles.topSkills}>
-            <h5 className={styles.topSkillsTitle}>Top Skills</h5>
+          />  
+         <div className={`${styles.topSkills} d-grid gap-3`}>
+            <p className={styles.topSkillsTitle}>Top Skills</p>
             <ul className={styles.topSkillsList}>
               <li>
                 <span className={styles.skillIndicator}></span>

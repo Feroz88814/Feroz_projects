@@ -248,7 +248,9 @@ $gap-inline: 25px;
   min-height: 275px;
   display: block;
   margin: 0 auto;
-
+  @include respond(mobile) {
+    min-height: auto; 
+  }
   &_web {
     width: 170px;
     height: 170px;
@@ -298,7 +300,7 @@ $gap-inline: 25px;
 .feedbackHeader {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 1rem;
+  margin-bottom: 2rem;
 
   @include respond(mobile) {
     flex-direction: column;
@@ -326,16 +328,15 @@ $gap-inline: 25px;
     margin-top: 1.25rem;
   }
 
-  .verticalBorder {
-    width: 2px;
-    height: 480px;
-    background-color: #e5e7eb;
-    align-self: center;
-
-    @include respond(mobile) {
-      display: none;
-    }
+.verticalBorder {
+  width: 2px;
+  background-color: #e5e7eb;
+  align-self: stretch;
+  @include respond(mobile) {
+    display: none;
   }
+}
+
 }
 
 .feedbackLeft {
@@ -343,7 +344,7 @@ $gap-inline: 25px;
   padding-right: 1.5rem;
 
   @include respond(mobile) {
-    flex: unset; 
+    flex: unset;
     padding-right: 0;
     border-bottom: 1px solid #e5e7eb;
     margin-bottom: 0.75rem;
@@ -433,12 +434,12 @@ $gap-inline: 25px;
 
 /* ------------------ Top Skills ------------------ */
 .topSkills {
-  margin-top: 1.5rem;
+  // margin-top: 1.5rem;
 
   .topSkillsTitle {
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: #111827;
+    font-size: 20px;
+    font-weight: 400;
+    color: #04102b;
     margin-bottom: 0.75rem;
   }
 
