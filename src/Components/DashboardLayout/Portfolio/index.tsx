@@ -14,7 +14,7 @@ import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
 import CustomModal from '../../Common/modal'
 import Head from 'next/head'
 import InvitePeersForm from './InvitepeersForm'
-import FeedbackPanel from './feedbackPanel'
+import FeedbackPanel from '../Portfolio/getFeedback'
 
 const Portfolio = () => {
   useRemoveBodyBorder()
