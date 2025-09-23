@@ -2,7 +2,10 @@ import React from 'react'
 import { useRouter } from 'next/router'
 import styles from '../../../Onboarding/Common/Onboarding.module.scss'
 import Leftvideo from '../../../Onboarding/Common/leftVideo'
-import { useRemoveBodyBorder } from '../../../Components/Common/Methods'
+import {
+  useRemoveBodyBorder,
+  isuserLoggedIn,
+} from '../../../Components/Common/Methods'
 const Guest = dynamic(() => import('../../../Feedback/guest'))
 const Existing = dynamic(() => import('../../../Feedback/existing'))
 const LoginForm = dynamic(() => import('../../../Components/loginForm'))
@@ -15,18 +18,34 @@ const RolePage = () => {
   useRemoveBodyBorder()
 
   const renderRoleSpecificComponents = () => {
+    if (!user) return null
+
     switch (user) {
       case 'Guest':
-        return <Guest setIsVideoSmall={setIsVideoSmall} stepLabels={stepLabels}/>
-
-      case 'login':
         return (
-          <div className={`${styles.act_onboardContent} onboardContentbetween`}>
-            <LoginForm title="Log into your Company Profile" type="existing" />
-          </div>
+          <Guest setIsVideoSmall={setIsVideoSmall} stepLabels={stepLabels} />
         )
+
       case 'Existing':
-        return <Existing setIsVideoSmall={setIsVideoSmall} stepLabels={stepLabels}/>
+        if (isuserLoggedIn()) {
+          return (
+            <Existing
+              setIsVideoSmall={setIsVideoSmall}
+              stepLabels={stepLabels}
+            />
+          )
+        } else {
+          return (
+            <div
+              className={`${styles.act_onboardContent} onboardContentbetween`}
+            >
+              <LoginForm
+                title="Log into your Company Profile"
+                type="existing"
+              />
+            </div>
+          )
+        }
 
       default:
         return <div>Invalid User</div>

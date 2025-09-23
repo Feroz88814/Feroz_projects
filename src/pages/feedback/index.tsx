@@ -35,8 +35,11 @@ const Feedback = () => {
   useRemoveBodyBorder()
 
   const navigateToSelection = (option: string) => {
-    const targetRoute = option === 'Existing' ? 'login' : option
-    router.push(`/feedback/${targetRoute}`)
+    if (option === 'Guest') {
+      router.push('/feedback/Guest')
+    } else if (option === 'Existing') {
+      router.push('/feedback/Existing')
+    }
   }
 
   return (
