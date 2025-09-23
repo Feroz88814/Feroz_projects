@@ -66,6 +66,7 @@ export default function Home({ data, error }: any) {
           content="black-translucent"
         />
         <link rel="icon" href="/favicon.ico" />
+        <link rel="canonical" href="https://actualized.ai/" />
       </Head>
       <Banner
         videoUrl={`./api/proxy-video?videoUrl=${encodeURIComponent(
