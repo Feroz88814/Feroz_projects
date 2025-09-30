@@ -6,18 +6,20 @@ import { OverlayTrigger, Tooltip } from "react-bootstrap"
 interface WarningSignProps {
   message: string
   iconSrc?: string | StaticImageData
+  placement?:any
 }
 
 const WarningSign: React.FC<WarningSignProps> = ({
   message,
   iconSrc = warningIcon, 
+  placement
 }) => {
   return (
     <OverlayTrigger
-      placement="top"
+      placement={placement}
       delay={{ show: 250, hide: 250 }}
       overlay={(props) => (
-        <Tooltip {...props} className="onboardingTooltip">
+        <Tooltip {...props} className="comparisonTooltip">
           {message}
         </Tooltip>
       )}

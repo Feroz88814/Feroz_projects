@@ -1,5 +1,6 @@
 import React, { lazy } from 'react'
 import MyTabsComponent from '../../../Common/navTabs'
+import ExistinguserTitle from '../../../../Salarycomparison/Common/ExistinguserTitle'
 // import { useWindowSize } from '../../../Common/Methods'
 
 const PlayContent = lazy(() => import('./Play'))
@@ -25,6 +26,10 @@ const TabsDasboard = ({ data, activeTabs, setLoading, setId, name }: any) => {
   // const isDesktop = width >= desktopWidthThreshold
   return (
     <div className="act-tabswrap">
+      <div className='p-4'>
+        <ExistinguserTitle />
+      </div>
+
       <MyTabsComponent
         tabs={tabsData}
         dataset={data}

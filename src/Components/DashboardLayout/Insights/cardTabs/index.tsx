@@ -163,7 +163,8 @@ const CardTabs = ({
       />
       <div>
         {isDesktop ? (
-          <div id="moreInsight" style={{ marginBottom: '4rem' }}>
+          <div id="moreInsight">
+            {/* style={{ marginBottom: '4rem' }} */}
             {tabsData.map((tab, index) => (
               <div
                 key={index}

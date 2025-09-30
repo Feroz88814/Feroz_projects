@@ -4,7 +4,8 @@ import Image from 'next/image'
 import { useRouter } from 'next/router'
 import Aquire_Img from '../../../public/images/portfolio/aquire_tal.png'
 import Portfolio_Img from '../../../public/images/portfolio/portfolio.png'
-import Coming_Img from '../../../public/images/portfolio/cmng_soon.png'
+import salary_Img from '../../../public/images/portfolio/salary_comp.png'
+// import Coming_Img from '../../../public/images/portfolio/cmng_soon.png'
 import styles from './portfolio.module.scss'
 // interface PortfolioBannersProps {
 //   newSearchPage: () => void
@@ -24,11 +25,11 @@ const PortData = [
     action: '/companieslite/portfolio',
   },
   {
-    icon: Coming_Img,
-    title: 'Company Dashboard',
-    button: 'Coming Soon',
-    action: '/path-to-coming-soon', // Update with the actual path
-    disabled: true, // Set to true to disable the button
+    icon: salary_Img,
+    title: 'Benchmark C-Suite Salaries',
+    button: 'View Comparison',
+    action: '/companieslite/comparison', 
+    disabled: false, 
   },
 ]
 

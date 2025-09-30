@@ -114,7 +114,7 @@ const Commonpage = (props: any) => {
                   placeholder=" "
                 />
                 <div className="position-absolute top-50 end-0 translate-middle-y">
-                  <WarningSign message="e.g., https://example.com" />
+                  <WarningSign message="e.g., https://example.com" placement='top'/>
                 </div>
                 {/* <label htmlFor="floatingInput" className="form-label fs-20">
                   Company Website

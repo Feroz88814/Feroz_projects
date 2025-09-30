@@ -19,9 +19,13 @@ const MyAccountExecutive = dynamic(
 const Feedback = dynamic(
   () => import('../../Components/DashboardLayout/Jobs/Feedback'),
 )
+const SalaryComparison = dynamic(
+  () => import('../../Salarycomparison/Mainform'),
+)
 import { isuserLoggedIn } from '../../Components/Common/Methods'
 import DashboardLayout from '../../Components/DashboardLayout/DashboardLayout'
 import { getExecNews } from '../api/dashboard'
+
 
 const DashboardPage = () => {
   const router = useRouter()
@@ -57,6 +61,8 @@ const DashboardPage = () => {
         return <MyAccountExecutive />
       case 'feedback':
         return <Feedback />
+      case 'salarycomparison':
+        return <SalaryComparison />
       default:
         return <Dashboard />
     }

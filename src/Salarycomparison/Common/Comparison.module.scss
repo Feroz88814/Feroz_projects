@@ -1,0 +1,415 @@
+@import '../../styles/0-base/functions';
+@import '../../styles/utilities/utilities';
+@import '../../styles/utilities/colors';
+@import '../../styles/components/button.scss';
+
+.company_info {
+  .act-rcslider-box {
+    background: transparent !important;
+  }
+}
+
+.edit {
+  cursor: pointer;
+}
+
+.communicationPref .card {
+  background-color: red;
+}
+
+.main_layout {
+  background-color: #f2f4fd;
+}
+
+.inner_layout {
+  margin: 0px 30px 30px 30px;
+  padding: 20px 0;
+
+  @include respond(mobile) {
+    margin: 0px 10px 0;
+  }
+
+  .sticky_card {
+    position: sticky;
+    top: -10px;
+    // z-index: 1056;
+    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.05);
+    border-bottom: 1px solid #e3e3e4 !important;
+    border-radius: 8px 8px 0 0 !important;
+  }
+}
+
+.textarea {
+  border: 1px solid var(--grey-200) !important;
+  border-radius: 12px;
+  min-height: 100px;
+  margin-top: 46px;
+  width: 100%;
+  resize: none;
+  outline: none;
+}
+
+.dropdownstyle {
+  width: auto !important;
+}
+
+.cust-drop .react-dropdown-select-input span,
+.cust-drop .react-dropdown-select-content span {
+  padding-left: 5px;
+  height: 58px;
+}
+
+.security_tab {
+  .subtitle {
+    color: var(--grey-400);
+  }
+}
+
+.membership_card {
+  background:
+    linear-gradient(90deg, #2968e4 1.5%, #d74afe 100%),
+    -webkit-linear-gradient(90deg, #2968e4 1.5%, #d74afe 100%);
+  max-width: 27rem;
+  height: 15rem;
+}
+
+.card_header {
+  color: white;
+  padding: 1rem;
+  border: none;
+}
+
+.member_round {
+  background-color: #fff;
+  border-radius: 50%;
+  padding: 8px 6px;
+  margin: 6px;
+}
+
+.card_body {
+  color: white;
+  border: none;
+  padding-top: 2.5rem;
+}
+
+.card_number_head {
+  font-weight: normal;
+  color: #ddd;
+}
+
+.card_footer {
+  color: white;
+  border: none;
+}
+
+.addnewcard {
+  border: 4px dashed #ddd;
+  max-width: 27rem;
+  height: 15rem;
+  border-radius: 5px;
+}
+
+.member_notes {
+  background-color: #dee3fb80;
+  // border: 1px solid #336cdc;
+  border-left: 4px solid #336cdc !important;
+  border-radius: 12px;
+}
+
+.checkboxswitch {
+  font-size: 1.5rem;
+  margin-top: -4px;
+  box-shadow: none !important;
+  background-color: transparent;
+
+  &:checked {
+    border-color: #112c61 !important;
+    background-color: #112c61 !important;
+  }
+}
+
+.checkboxformswitch {
+  float: right;
+}
+
+// .tablebgheader {
+//   background: #dee3fb !important;
+//   border: 1px solid #fff;
+// }
+.tableStatuspaid {
+  background: #cdf7c3;
+  border-radius: 5px;
+  margin: 0 6px;
+  color: #016001;
+  text-align: center;
+  padding: 2px;
+}
+
+.tableStatuspending {
+  background: #f9e0b3;
+  border-radius: 5px;
+  margin: 0 6px;
+  color: #000000;
+  text-align: center;
+  padding: 2px;
+}
+
+.tableStatusfailed {
+  background: #ffa0a0;
+  border-radius: 5px;
+  margin: 0 6px;
+  color: #000000;
+  text-align: center;
+  padding: 2px;
+}
+
+.notifications_border {
+  padding: 10px 0 10px 0;
+  border-bottom: 1px solid var(--bs-border-color-translucent);
+}
+
+.previous {
+  // border: 1px solid #bcbcbe;
+  // border-radius: 6px;
+  h2 {
+    margin: 0 20px;
+    border-bottom: 0.1px solid #dee2e6;
+
+    button {
+      box-shadow: none !important;
+      background-color: transparent !important;
+      padding: 20px 0;
+      font-weight: 600;
+    }
+  }
+}
+
+.float_label {
+  label {
+    padding-left: 0;
+  }
+
+  input {
+    @extend .fs-18;
+    border-bottom: 1px solid var(--grey-200) !important;
+    border-radius: 0 !important;
+
+    &:focus {
+      border-image: none !important;
+    }
+
+    &:not(:placeholder-shown) {
+      border-image: none !important;
+    }
+  }
+}
+
+.invoicedetails {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #2968e4 rgb(225, 221, 221);
+
+  table {
+    min-width: 700px;
+  }
+}
+
+.custom_table {
+  thead {
+    tr {
+      th {
+        padding: 0;
+        color: #000;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 146%;
+        background: #dee3fb !important;
+        padding: 13px 20px !important;
+        border: 1px solid #fff;
+        border-right: 1px solid #fff;
+
+        &:first-child {
+          border-radius: 12px 0 0 0;
+        }
+
+        &:last-child {
+          border-radius: 0px 12px 0 0;
+        }
+      }
+    }
+  }
+
+  tbody {
+    tr {
+      // &:last-child{
+      //   background-color: red;
+      //   td{
+      //     &:first-child{
+      //       border-radius: 0px 0 0 12px;
+      //     }
+      //     &:last-child{
+      //       border-radius: 0px 0px 12px 0;
+      //     }
+      //   }
+      // }
+      td {
+        padding: 13px 20px 7px 20px !important;
+        color: #04102b;
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 146%;
+      }
+    }
+  }
+}
+
+.save_btn {
+  width: fit-content !important;
+  padding-left: 40px;
+  padding-right: 40px;
+  @extend .act-btn;
+  @extend .act-btn-primary;
+}
+.button_css_mb {
+  button {
+    @include respond(mobile) {
+      width: auto !important;
+      justify-content: baseline !important;
+    }
+  }
+  @include respond(mobile) {
+    justify-content: start !important;
+  }
+}
+.form_mb_css {
+  @include respond(mobile) {
+    margin-top: 25px !important;
+  }
+}
+.button_btn_css {
+  @include respond(mobile) {
+    width: 100%;
+    margin-top: 10px;
+  }
+}
+.react_drop_down_css {
+  @include respond(mobile) {
+    input {
+      width: auto !important;
+    }
+  }
+}
+@media screen and (max-width: 392px) {
+  .mobile_css_sec {
+    margin-bottom: 12px !important;
+  }
+}
+
+@media screen and (min-width: 393px) and (max-width: 767px) {
+  .mobile_css_sec {
+    margin-bottom: 12px !important;
+  }
+}
+.main_tag {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  .selectedTag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 12px;
+
+    // 👇 This creates gradient border with white inside
+    background: linear-gradient(#fff, #fff) padding-box,
+                linear-gradient(90deg, #ff4d4d, #a64dff) border-box;
+    border: 1px solid transparent;
+
+    // label text gradient
+    .label {
+      font-weight: 600;
+      background: linear-gradient(90deg, #ff4d4d, #a64dff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    // X button stays normal (not gradient)
+    button {
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-size: 14px;
+      color: #444;
+    }
+  }
+}
+
+.form_card {
+  border-radius: 0 0 8px 8px !important;
+  box-shadow: 0px 4px 20px 0px #0000001a;
+}
+.form_card_box {
+  border-radius: 8px !important;
+  box-shadow: 0px 4px 20px 0px #0000001a;
+  @include respond(mobile) {
+    padding-bottom: 3rem !important;
+    margin-bottom: 5rem !important;
+  }
+  .searchWrapper {
+    position: relative;
+    width: 100%;
+
+    .searchInput {
+      padding-left: 25px !important; // creates space for the icon
+    }
+  }
+}
+.salary_summary {
+  border-radius: 8px;
+  padding: 12px 16px;
+
+  .salary_text {
+    font-size: 18px;
+    color: var(--primary-blue-700, #04102b);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .salary_amount {
+    font-size: 20px;
+  }
+
+  @include respond(mobile) {
+    padding: 10px 12px;
+
+    .salary_text {
+      font-size: 14px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .salary_amount {
+      font-size: 16px;
+    }
+  }
+}
+
+.custom-tooltip .tooltip-inner {
+  background-color: #eef1ff;
+  color: #333;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  max-width: 260px;
+  text-align: left;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+}
+.custom-tooltip.bs-tooltip-bottom .tooltip-arrow::before {
+  border-bottom-color: #eef1ff !important;
+}
