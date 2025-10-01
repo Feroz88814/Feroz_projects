@@ -92,6 +92,8 @@
     background: transparent;
     text-align: center;
     width: fit-content;
+    display: flex;
+    align-items: center;
   }
 
   .act_persBtn::before {
