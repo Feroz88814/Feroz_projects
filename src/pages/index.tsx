@@ -120,7 +120,7 @@ export default function Home({ data, error }: any) {
                   ? 'companieslite'
                   : 'executive-dashboard'
               }/dashboard`
-            : data.hero.ctaLink
+            : data.hero.ctaLink || '#'
         }
       />
       <Slider
