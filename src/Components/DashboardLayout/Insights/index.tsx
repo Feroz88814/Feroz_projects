@@ -13,6 +13,7 @@ import {
 } from '../../Common/Methods'
 import { OverlayTrigger, Tooltip } from 'react-bootstrap'
 import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
+import ExistinguserTitle from '../../../Salarycomparison/Common/ExistinguserTitle'
 
 const Insights = () => {
   useRemoveBodyBorder()
@@ -85,6 +86,10 @@ const Insights = () => {
           name={name}
         />
       )}
+      <div className='mb-5 p-2'>
+        <ExistinguserTitle />
+      </div>
+
       {initialLoading && <ModalOverlay />}
     </div>
   )

@@ -306,3 +306,20 @@ section {
     transform: scale(0.85) translateY(-1.5rem) translateX(-0.5rem) !important;
   }
 }
+.comparisonTooltip {
+  .tooltip-inner {
+    background: var(--primary-blue-100, #dee3fb);
+    color: var(--grey-500, #4e4e54);
+    font-weight: 400 !important;
+    max-width: 500px;
+    padding: 10px 30px;
+  }
+
+  .tooltip-arrow::before {
+    border-bottom-color: var(--primary-blue-100, #dee3fb) !important;
+  }
+}
+.comparisonHeading{
+  background: #F8FAFF;
+
+}

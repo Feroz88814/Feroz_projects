@@ -38,6 +38,29 @@
       }
     }
   }
+  .act-text-btn {
+    display: flex;
+    gap: 1rem;
+    padding-bottom: 0.5rem;
+    @include respond(mobile) {
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      
+      button {
+        order: 1;
+        width: 100%;
+        font-size: 13px;
+        margin-top: 0.5rem;
+      }
+
+      span {
+        order: 2; // text comes below button
+        font-size: 13px;
+        margin-top: 0;
+      }
+    }
+  }
 }
 
 .act-navbarcustom {
@@ -122,3 +145,4 @@
     -webkit-box-orient: vertical;
   }
 }
+/* Custom Popover container */
