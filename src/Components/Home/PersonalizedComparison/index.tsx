@@ -1,0 +1,96 @@
+import React, { useEffect } from 'react'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
+import styles from '../../../Components/Home/LeadershipHub/leadership.module.scss'
+import { Row, Col, Container } from 'react-bootstrap'
+import Image from 'next/image'
+import Link from 'next/link'
+
+import patterTop from '../../../../public/images/svg/Capaup.svg'
+import patterBottom from '../../../../public/images/svg/Capadown.svg'
+import NewBadge from '../../../Salarycomparison/Common/NewBadge'
+
+gsap.registerPlugin(ScrollTrigger)
+
+const PersonalizedComparison = ({
+  heading,
+  subText,
+  buttonText,
+  buttonURL,
+  imgPATH,
+}: any) => {
+  useEffect(() => {
+    gsap.from('.gsp-sheading', {
+      opacity: 0,
+      y: 50,
+      duration: 1,
+      ease: 'power4.out',
+      scrollTrigger: { trigger: '.gsp-sheading', start: 'top 85%' },
+    })
+
+    gsap.from('.gsp-spara', {
+      opacity: 0,
+      y: 50,
+      duration: 1,
+      delay: 0.3,
+      ease: 'power4.out',
+      scrollTrigger: { trigger: '.gsp-spara', start: 'top 85%' },
+    })
+  }, [])
+
+  return (
+    <section className="act-bgradial act-section120 act-overflow">
+      {/* Top pattern */}
+      <div className={`${styles.act_pattern} ${styles.act_pattern_rightTop}`}>
+        <Image src={patterTop} alt="pattern top" />
+      </div>
+
+      <Container>
+        <Row className="align-items-center">
+          {/* Left column: badge + heading + image */}
+          <Col xl={6} lg={6} className="mb-4 mb-lg-0">
+            <div className="mb-3  gap-2">
+              <NewBadge />
+              <h3
+                className={`${styles.act_sectionheading} h3 gsp-sheading mb-0`}
+                dangerouslySetInnerHTML={{ __html: heading }}
+              />
+            </div>
+
+            <Image
+              src={imgPATH}
+              alt="Comparison Preview"
+              width={526}
+              height={305}
+              className="img-fluid mt-3"
+            />
+          </Col>
+
+          {/* Right column: text + button */}
+          <Col xl={6} lg={6}>
+            <div
+              className={`${styles.act_contentlist} gsp-spara mb-4`}
+              dangerouslySetInnerHTML={{ __html: subText }}
+            />
+
+            {buttonText && (
+              <Link
+                href={buttonURL || '/'}
+                className={`${styles.act_persBtn} act-btn act-border-pri-info bg-transparent`}
+              >
+                {buttonText}
+              </Link>
+            )}
+          </Col>
+        </Row>
+      </Container>
+
+      {/* Bottom pattern */}
+      <div className={`${styles.act_pattern} ${styles.act_pattern_bottomLeft}`}>
+        <Image src={patterBottom} alt="pattern Down" />
+      </div>
+    </section>
+  )
+}
+
+export default PersonalizedComparison
