@@ -10,6 +10,7 @@ import Image from 'next/image'
 import { useRouter } from 'next/router'
 import Poster from '../../../../public/images/Banners/homebanner.webp'
 import { CommonContext } from '../../Common/GlobalContext'
+import NewBadge from '../../../Salarycomparison/Common/NewBadge'
 
 interface BannerProps {
   videoUrl?: string
@@ -21,6 +22,8 @@ interface BannerProps {
   Bannervideo?: boolean
   buttonURL?: string
   buttonURL2?: string
+  comparisonButton?:string
+  comparisonURL?:string
 }
 
 // gsap.registerPlugin(ScrollTrigger);
@@ -35,6 +38,8 @@ const Banner: React.FC<BannerProps> = ({
   Bannervideo,
   buttonURL,
   buttonURL2,
+  comparisonButton,
+  comparisonURL
 }) => {
   const textRef = useRef<HTMLDivElement>(null)
   const { userLoggedIn, userDetails } = React.useContext(CommonContext)
@@ -212,12 +217,22 @@ const Banner: React.FC<BannerProps> = ({
                     {bannerDescription}
                   </p>
                   {Bannervideo ? (
-                    <Link
-                      href={buttonURL || '/'}
-                      className="act-btn act-btn--lg act-btn-default mt-4 mt-md-5 gsp-link"
-                    >
-                      {buttonText}
-                    </Link>
+                    <div className={`${styles.act_main_persBtn}`}>
+                      <Link
+                        href={buttonURL || '/'}
+                        className="act-btn act-btn--lg act-btn-default mt-4 mt-md-5 gsp-link"
+                      >
+                        {buttonText}
+                      </Link>
+                      {!userLoggedIn && (
+                        <Link
+                          href={comparisonURL || '/'}
+                          className={`${styles.act_persBtn} act-btn text-white align-content-center mt-4 mt-md-5 gsp-link`}
+                        >
+                          <NewBadge />{comparisonButton}
+                        </Link>
+                      )}
+                    </div>
                   ) : null}
                 </Col>
               )
