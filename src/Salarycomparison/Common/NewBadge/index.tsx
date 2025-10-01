@@ -6,7 +6,7 @@ interface NewBadgeProps {
   className?: string
 }
 
-const NewBadge: React.FC<NewBadgeProps> = ({ text = 'NEW', className }) => {
+const NewBadge: React.FC<NewBadgeProps> = ({ text = 'NEW'}) => {
   return <div className={`${styles.newBadge}`}><span >{text}</span></div>
 }
 
