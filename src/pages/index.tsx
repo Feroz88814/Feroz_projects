@@ -11,6 +11,7 @@ import React from 'react'
 import { CommonContext } from '../Components/Common/GlobalContext'
 
 export default function Home({ data, error }: any) {
+       console.log("--res--",data)
   const { userLoggedIn, userDetails } = React.useContext(CommonContext)
 
   if (error) {
@@ -76,6 +77,8 @@ export default function Home({ data, error }: any) {
         bannerText={data?.banner?.heading}
         bannerDescription={data?.banner?.subHeading}
         buttonText={userLoggedIn ? 'My Dashboard' : data?.banner?.cta.text}
+        comparisonButton={data?.banner?.ctaNew.text}
+        comparisonURL={data?.banner?.ctaNew.link}
         buttonURL={
           userLoggedIn
             ? `/${
@@ -121,10 +124,13 @@ export default function Home({ data, error }: any) {
     </>
   )
 }
+console.log("--url--",base_url)
 export async function getServerSideProps() {
   try {
     const response = await axios.post(`${base_url}/home`)
+   
     const data = response.data.data[0]
+
     return { props: { data } }
   } catch (error: any) {
     return { props: { error: error.message } }
