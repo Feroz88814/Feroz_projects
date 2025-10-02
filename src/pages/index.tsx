@@ -9,6 +9,7 @@ import { base_url } from './api/base'
 import axios from 'axios'
 import React from 'react'
 import { CommonContext } from '../Components/Common/GlobalContext'
+import PersonalizedComparison from '../Components/Home/PersonalizedComparison'
 
 export default function Home({ data, error }: any) {
   const { userLoggedIn, userDetails } = React.useContext(CommonContext)
@@ -76,6 +77,8 @@ export default function Home({ data, error }: any) {
         bannerText={data?.banner?.heading}
         bannerDescription={data?.banner?.subHeading}
         buttonText={userLoggedIn ? 'My Dashboard' : data?.banner?.cta.text}
+        comparisonButton={data?.banner?.ctaNew.text}
+        comparisonURL={data?.banner?.ctaNew.link}
         buttonURL={
           userLoggedIn
             ? `/${
@@ -99,6 +102,13 @@ export default function Home({ data, error }: any) {
         }
       />
       <YourData heading={data.hero.title} subText={data.hero.subText} />
+      <PersonalizedComparison
+        heading={data.card_with_image_and_button.heading}
+        subText={data.card_with_image_and_button.content}
+        buttonText={data.card_with_image_and_button.ctaTxt}
+        buttonURL={data.card_with_image_and_button.ctaLink}
+        imgPATH={data.card_with_image_and_button.image?.url}
+      />
       <SuiteLeaders
         headingFirst={data.hero.heading}
         headingLast={data.hero.headingTwo}
@@ -111,7 +121,7 @@ export default function Home({ data, error }: any) {
                   ? 'companieslite'
                   : 'executive-dashboard'
               }/dashboard`
-            : data.hero.ctaLink
+            : data.hero.ctaLink || '#'
         }
       />
       <Slider

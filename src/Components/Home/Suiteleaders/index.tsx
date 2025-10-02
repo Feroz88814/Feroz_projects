@@ -56,7 +56,7 @@ const SuiteLeaders = (props: any) => {
               {headingLast}
             </h2>
             <Link
-              href={url}
+              href={url || '#'}
               className="act-btn act-btn-primary mt-4 mt-md-5 txt-scroll w-auto"
             >
               {buttonText}

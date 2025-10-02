@@ -1,7 +1,6 @@
 @import '../../../styles/0-base/functions';
 @import '../../../styles/utilities/utilities';
 
-
 .act_bannerwrapper {
   position: relative;
   @include respond(mobile) {
@@ -61,7 +60,6 @@
   }
 }
 
-
 // Mobile
 
 .act-wordbreak {
@@ -70,7 +68,47 @@
     margin: 0 auto;
   }
   strong {
-      font-weight: var(--fw-500);
-      color: var(--white);
+    font-weight: var(--fw-500);
+    color: var(--white);
   }
 }
+
+.act_main_persBtn {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-direction: row; // default: desktop horizontal
+  @include respond(mobile) {
+    flex-direction: column;
+    align-items: center; // center the stacked buttons
+    gap: 12px; // adjust spacing for mobile
+  }
+
+  .act_persBtn {
+    position: relative;
+    border-radius: 12px;
+    padding: 8px 16px;
+    font-weight: 600;
+    background: transparent;
+    text-align: center;
+    width: fit-content;
+    display: flex;
+    align-items: center;
+  }
+
+  .act_persBtn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    padding: 1.5px; // border thickness
+    background: linear-gradient(90deg, #ff4443 0%, #a36bff 100%);
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
