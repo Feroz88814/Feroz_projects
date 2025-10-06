@@ -1,5 +1,6 @@
-import React from 'react'
-
+import React, { ReactNode } from 'react'
+import Image from 'next/image'
+import Notification from '../../../public/images/SalaryComparison/Group.svg'
 import styles from '../Common/Comparison.module.scss'
 import CustomModal from '../../Components/Common/modal'
 interface ConfirmationModalProps {
@@ -7,7 +8,7 @@ interface ConfirmationModalProps {
   onClose: () => void
   onContinue: () => void
   onRedirect?: () => void
-  message: string
+  message: ReactNode
 }
 
 const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
@@ -25,28 +26,27 @@ const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
       backdrop="static"
       keyboard={false}
       content={
-        <div className={styles.confirmModal}>
+        <div className='p-2'>
           <div className="text-center">
-            <div className="mb-3">
-              <span role="img" aria-label="alert" style={{ fontSize: 40 }}>
-                🔔
-              </span>
-            </div>
+            <span role="img" aria-label="alert">
+              <Image height={80} width={70} src={Notification} alt="check" />
+            </span>
+
             <h5 className="fw-bold">Details pending!</h5>
             <p className="text-muted mt-2">{message}</p>
           </div>
 
           <div className="d-flex justify-content-center gap-3 mt-4">
-            <button className="btn btn-outline-primary" onClick={onContinue}>
+            <button className="act-btn act-border-pri-info" onClick={onContinue}>
               Continue To Payment Anyway
             </button>
-            <button className="btn btn-primary" onClick={onRedirect}>
+            <button className="act-btn act-btn-primary" onClick={onRedirect}>
               Ok, Got It
             </button>
           </div>
 
           <div className="text-center mt-3">
-            <button className="btn btn-link text-danger" onClick={onClose}>
+            <button className="act-btn" onClick={onClose}>
               Cancel
             </button>
           </div>

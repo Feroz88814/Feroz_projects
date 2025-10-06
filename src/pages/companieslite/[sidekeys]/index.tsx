@@ -8,7 +8,7 @@ import Companydashboard from '../../../Companydashboard'
 import { Gatekeeper } from '../../../Components/Common/GateKeeper'
 import { getLoggedInUser, getNews } from '../../api/companiesLite'
 import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
-import SalaryComparison from '../../../Salarycomparison/Mainform'
+import SalaryComparison from '../../../Companydashboard/salarycomparison'
 
 const DashboardPage = () => {
   const router = useRouter()
@@ -37,8 +37,6 @@ const DashboardPage = () => {
         return <Dashboard />
       case 'portfolio':
         return <Portfolio />
-      case 'comparison':
-        return <SalaryComparison />
       case 'news':
         return (
           cardData &&
@@ -46,7 +44,8 @@ const DashboardPage = () => {
         )
       case 'account':
         return <MyAccountCompanies />
-
+      case 'salarycomparison':
+        return <SalaryComparison />
       default:
         return <Dashboard />
     }

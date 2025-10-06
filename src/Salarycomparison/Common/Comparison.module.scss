@@ -323,8 +323,9 @@
     border-radius: 12px;
 
     // 👇 This creates gradient border with white inside
-    background: linear-gradient(#fff, #fff) padding-box,
-                linear-gradient(90deg, #ff4d4d, #a64dff) border-box;
+    background:
+      linear-gradient(#fff, #fff) padding-box,
+      linear-gradient(90deg, #ff4d4d, #a64dff) border-box;
     border: 1px solid transparent;
 
     // label text gradient
@@ -412,4 +413,9 @@
 }
 .custom-tooltip.bs-tooltip-bottom .tooltip-arrow::before {
   border-bottom-color: #eef1ff !important;
+}
+
+.role_error {
+  background: var(--primary-red-100, #ffd9d9);
+  color: var(--primary-red-400, #e00201);
 }

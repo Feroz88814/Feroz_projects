@@ -28,7 +28,7 @@ const PortData = [
     icon: salary_Img,
     title: 'Benchmark C-Suite Salaries',
     button: 'View Comparison',
-    action: '/companieslite/comparison', 
+    action: '/companieslite/salarycomparison', 
     disabled: false, 
   },
 ]

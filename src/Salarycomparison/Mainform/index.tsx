@@ -3,9 +3,6 @@ import { Card, Tab } from 'react-bootstrap'
 import { useRemoveBodyBorder } from '../../Components/Common/Methods'
 import styles from '../Common/Comparison.module.scss'
 import CustomTabs from '../../Components/DashboardLayout/Common/customTabs'
-import { showToast } from '../../Components/Common/Methods'
-import { getUserdetails } from '../../pages/api/onboarding'
-
 import ModalOverlay from '../../Onboarding/Common/screenOverlay'
 import Head from 'next/head'
 import LinearHeading from '../LinearHeading'
@@ -13,16 +10,18 @@ import CurrentSalary from '../CurrentSalary'
 import Footer from '../Footer'
 import ExpectedSalary from '../ExpectedSalary'
 import { CommonContext } from '../../Components/Common/GlobalContext'
-import NavbarCustom from '../../Components/DashboardLayout/navbarCustom'
 import Datafetch from '../../Onboarding/DataFetching'
-import BackIcon from '../../Components/Common/BackIcon'
+import { getCompaniesWithDesignation } from '../../pages/api/salaryComparison'
 import { useRouter } from 'next/router'
 import HeadingComponent from '../../Components/DashboardLayout/Common/Title'
 import PaymentModal from '../PaymentModal'
 import ConfirmationModal from './ConfirmationModal'
+import { usePathname } from 'next/navigation'
 
 const MainForm: React.FC = () => {
   const router = useRouter()
+  const pathname = usePathname()
+//   const isCompaniesLite = pathname?.includes('/companieslite')
   useRemoveBodyBorder()
   const { data } = Datafetch('c-suite-executive')
   const roles = data[0]?.onboardingOption[0]?.onboading_dropdown?.map(
@@ -34,11 +33,11 @@ const MainForm: React.FC = () => {
       roles: roles,
     },
   }
-  const [users, SetUsers] = React.useState<any>()
+
   const { userLoggedIn } = React.useContext(CommonContext)
   const [isPaymentModalOpen, setPaymentModalOpen] = useState(false)
   const [isConfirmModalOpen, setConfirmModalOpen] = useState(false)
-  const [confirmMessage, setConfirmMessage] = useState<string>('')
+  const [confirmMessage, setConfirmMessage] = useState<ReactNode>('')
   const [currentFormValues, setCurrentFormValues] = useState(null)
   const [expectedFormValues, setExpectedFormValues] = useState(null)
   const [currentSalaryData, setCurrentSalaryData] = useState<any>(null)
@@ -58,25 +57,18 @@ const MainForm: React.FC = () => {
     setActiveTab(index)
   }
 
-  React.useEffect(() => {
-    getUserdetails().then((res: any) => {
-      SetUsers(res?.data?.data?.[0])
-    })
-  }, [])
+  console.log('--60--', currentSalaryData)
   // separate company states
   const [currentCompanies, setCurrentCompanies] = useState<string[]>([])
   const [expectedCompanies, setExpectedCompanies] = useState<string[]>([])
 
   const [curCompany, setCurCompany] = useState<any>({})
   const [loading, setLoading] = useState(false)
-  const [curStatusChanged, setCurStatusChanged] = useState(false)
-  const [selectedCompanies, setSelectedCompanies] = useState<string[]>([])
 
   const Tab1Content = () => (
     <CurrentSalary
       data={jobrole}
       curCompany={curCompany}
-      setCurStatusChanged={setCurStatusChanged}
       selectedCompanies={currentCompanies}
       setSelectedCompanies={setCurrentCompanies}
       onFormChange={setCurrentSalaryData}
@@ -100,67 +92,10 @@ const MainForm: React.FC = () => {
   const [activeTab, setActiveTab] = useState(0)
   const TabContentComponent = tabComponents[activeTab]
 
-  //   React.useEffect(() => {
-  //     setLoading(true)
-  //     getProfileDetails()
-  //       .then((res) => {
-  //         setSavedData(res?.data?.data[0])
-  //         setCurCompany(res?.data?.data[0]?.userAnswers[0])
-  //         setLoading(false)
-  //       })
-  //       .catch((err) => {
-  //         !err.response ? showToast('Networ Error') : showToast(err.message)
-  //       })
-  //     //.finally(() => setLoading(false))
-  //   }, [curStatusChanged])
   const handlePrevStep = () => {
     router.push('/executive-dashboard/dashboard')
   }
 
-  // const handleMakePayment = async () => {
-  //   // 👉 Existing users: always require both forms filled
-  //   if (userLoggedIn) {
-  //     if (!currentSalaryData || !expectedSalaryData) {
-  //       // redirect user to missing tab
-  //       if (!currentSalaryData) setActiveTab(0);
-  //       else if (!expectedSalaryData) setActiveTab(1);
-  //       return;
-  //     }
-  //     setPaymentModalOpen(true);
-  //     return;
-  //   }
-
-  //   // 👉 New users: only Current Salary mandatory
-  //   let currentValid = false;
-
-  //   // Validate Current Salary
-  //   if (currentSalaryRef.current) {
-  //     await currentSalaryRef.current.submitForm();
-  //     if (currentSalaryRef.current.isValid) {
-  //       currentValid = true;
-  //     }
-  //   }
-
-  //   if (!currentValid) {
-  //     // Current Salary invalid → show form validation errors
-  //     setActiveTab(0);
-  //     return;
-  //   }
-
-  //   // Current Salary is valid, now check Expected Salary
-  //   if (!expectedSalaryData) {
-  //     setConfirmMessage(
-  //       "You have not filled the Expected Salary details. Do you want to continue without filling it?"
-  //     );
-  //     setConfirmModalOpen(true);
-  //     return;
-  //   }
-
-  //   // Both are valid (or user already filled Expected Salary)
-  //   setPaymentModalOpen(true);
-  // };
-  console.log('--163--', currentSalaryData)
-  // ---- Conditions ----
   const isCurrentSalaryValid =
     currentSalaryData?.base_salary &&
     currentSalaryData?.cash_bonus &&
@@ -175,59 +110,41 @@ const MainForm: React.FC = () => {
     expectedSalaryData?.role &&
     expectedSalaryData?.selectedCompanies?.length >= 2
 
-  console.log('--177--', isCurrentSalaryValid)
-  console.log('--178--', isExpectedSalaryValid)
-  // Disable logic
-const disablePayment = userLoggedIn
-  ? !isCurrentSalaryValid || !isExpectedSalaryValid
-  : !isCurrentSalaryValid || (!!expectedSalaryData && !isExpectedSalaryValid)
+  const disablePayment = userLoggedIn
+    ? !isCurrentSalaryValid || !isExpectedSalaryValid
+    : !isCurrentSalaryValid || (!!expectedSalaryData && !isExpectedSalaryValid)
 
-
-const handleMakePayment = async () => {
-  if (userLoggedIn) {
-    // existing user: both required
-    if (!isCurrentSalaryValid) {
-      setActiveTab(0)
-      showToast('Please complete your Current Salary details')
+  const handleMakePayment = async () => {
+    if (userLoggedIn) {
+      if (!isCurrentSalaryValid) {
+        setActiveTab(0)
+      }
+      if (!isExpectedSalaryValid) {
+        setActiveTab(1)
+      }
+      setPaymentModalOpen(true)
       return
     }
-    if (!isExpectedSalaryValid) {
+    if (!isCurrentSalaryValid) {
+      setActiveTab(0)
+    }
+
+    if (expectedSalaryData && !isExpectedSalaryValid) {
       setActiveTab(1)
-      showToast('Please complete your Expected Salary details')
+    }
+    if (!expectedSalaryData) {
+      setConfirmMessage(
+        <span>
+          You have not filled the <strong>Expected Salary</strong> fields.
+          <br />
+          Please fill the details before you continue to payment.
+        </span>,
+      )
+      setConfirmModalOpen(true)
       return
     }
     setPaymentModalOpen(true)
-    return
   }
-
-
-  if (!isCurrentSalaryValid) {
-    setActiveTab(0)
-    showToast('Please complete your Current Salary details')
-    return
-  }
-
-
-  if (expectedSalaryData && !isExpectedSalaryValid) {
-    setActiveTab(1)
-    showToast(
-      'Please complete all Expected Salary fields (including selecting companies)',
-    )
-    return
-  }
-
-  // if Expected is not filled → ask confirmation
-  if (!expectedSalaryData) {
-    setConfirmMessage(
-      'You have not filled the Expected Salary details. Do you want to continue without filling it?',
-    )
-    setConfirmModalOpen(true)
-    return
-  }
-
-  // fully valid
-  setPaymentModalOpen(true)
-}
 
   return (
     <>
@@ -246,7 +163,7 @@ const handleMakePayment = async () => {
             />
           ) : (
             <HeadingComponent
-              title="Personalized Salary Comparison"
+              title={'Personalized Salary Comparison'}
               backButton={true}
             />
           )}
@@ -279,14 +196,12 @@ const handleMakePayment = async () => {
         message={confirmMessage}
         onClose={() => setConfirmModalOpen(false)}
         onContinue={() => {
-          // user chose to continue without Expected Salary
           setConfirmModalOpen(false)
           setPaymentModalOpen(true)
         }}
         onRedirect={() => {
-          // user chose "Okay Got It"
+          setActiveTab(1)
           setConfirmModalOpen(false)
-          setActiveTab(1) // Switch to Expected Salary
         }}
       />
 

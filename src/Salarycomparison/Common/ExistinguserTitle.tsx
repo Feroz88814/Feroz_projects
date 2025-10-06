@@ -1,8 +1,9 @@
 // components/DashboardLayout/Header.js
 import React from 'react'
 import styles from '../Common/ExistingUser.module.scss'
+import EditIcon from '../../../public/images/SalaryComparison/edit-icon.svg'
 import Link from 'next/link'
-
+import Image from 'next/image'
 const ExistinguserTitle = () => {
   return (
     <div className={`${styles.newFeatureBox} comparisonHeading p-4`}>
@@ -25,7 +26,7 @@ const ExistinguserTitle = () => {
       </div>
       <Link href="/executive-dashboard/salarycomparison">
         <button className={styles.ctaBtn}>
-          Personalized Salary Comparison ✎
+          Personalized Salary Comparison <Image src={EditIcon} alt="edit"/>
         </button>
       </Link>
     </div>
