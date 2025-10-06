@@ -39,7 +39,7 @@ const PersonalizedComparison = ({
   }, [])
 
   return (
-    <section className="act-bgradial act-section120 act-overflow">
+    <section className="act-bgradial p-5 act-overflow">
       {/* Top pattern */}
       <div className={`${styles.act_pattern} ${styles.act_pattern_rightTop}`}>
         <Image src={patterTop} alt="pattern top" />
@@ -47,16 +47,14 @@ const PersonalizedComparison = ({
 
       <Container>
         <Row className="align-items-center">
-          {/* Left column: badge + heading + image */}
+          <div className="mb-3 gap-2">
+            <NewBadge />
+            <h2
+              className={`${styles.act_sectionheading} h2 gsp-sheading mb-0`}
+              dangerouslySetInnerHTML={{ __html: heading }}
+            />
+          </div>
           <Col xl={6} lg={6} className="mb-4 mb-lg-0">
-            <div className="mb-3  gap-2">
-              <NewBadge />
-              <h3
-                className={`${styles.act_sectionheading} h3 gsp-sheading mb-0`}
-                dangerouslySetInnerHTML={{ __html: heading }}
-              />
-            </div>
-
             <Image
               src={imgPATH}
               alt="Comparison Preview"

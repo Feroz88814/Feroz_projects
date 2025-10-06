@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import ScrollTrigger from 'gsap/dist/ScrollTrigger'
 import styles from './Banner.module.scss'
+import gradientStyle from '../../../Salarycomparison/Common/NewBadge/NewBadge.module.scss'
 import Container from 'react-bootstrap/Container'
 import Row from 'react-bootstrap/Row'
 import Col from 'react-bootstrap/Col'
@@ -22,8 +23,8 @@ interface BannerProps {
   Bannervideo?: boolean
   buttonURL?: string
   buttonURL2?: string
-  comparisonButton?:string
-  comparisonURL?:string
+  comparisonButton?: string
+  comparisonURL?: string
 }
 
 // gsap.registerPlugin(ScrollTrigger);
@@ -39,7 +40,7 @@ const Banner: React.FC<BannerProps> = ({
   buttonURL,
   buttonURL2,
   comparisonButton,
-  comparisonURL
+  comparisonURL,
 }) => {
   const textRef = useRef<HTMLDivElement>(null)
   const { userLoggedIn, userDetails } = React.useContext(CommonContext)
@@ -161,12 +162,23 @@ const Banner: React.FC<BannerProps> = ({
                     {bannerDescription}
                   </p>
                   {buttonText && (
-                    <Link
-                      href={buttonURL || '/'}
-                      className="act-btn act-btn--lg act-btn-default mt-4 mt-md-5 gsp-link"
-                    >
-                      {buttonText}
-                    </Link>
+                    <div className={`${gradientStyle.act_main_persBtn}`}>
+                      <Link
+                        href={buttonURL || '/'}
+                        className="act-btn act-btn--lg act-btn-default mt-4 mt-md-5 gsp-link"
+                      >
+                        {buttonText}
+                      </Link>
+                      {!userLoggedIn && (
+                        <Link
+                          href={comparisonURL || '/'}
+                          className={`${gradientStyle.act_persBtn} act-btn text-white align-content-center mt-4 mt-md-5 gsp-link`}
+                        >
+                          <NewBadge />
+                          {comparisonButton}
+                        </Link>
+                      )}
+                    </div>
                   )}
                 </Col>
               ) : // Compaines page
@@ -185,21 +197,32 @@ const Banner: React.FC<BannerProps> = ({
                     {bannerDescription}
                   </p>
                   <div className={styles.act_btngroup}>
-                    {buttonText && (
+                    {/* {buttonText && (
                       <Link
                         href={link}
                         className="act-btn act-btn-auto act-btn-default gsp-link"
                       >
                         {buttonText}
                       </Link>
-                    )}
+                    )} */}
                     {buttonText2 && (
-                      <Link
-                        href={buttonURL2 || '/'}
-                        className="act-btn act-border act-btn-auto act-btn--txt-wh gsp-link"
-                      >
-                        {buttonText2}
-                      </Link>
+                      <div className={`${gradientStyle.act_main_persBtn}`}>
+                        <Link
+                          href={buttonURL2 || '/'}
+                          className="act-btn act-border act-btn-auto act-btn--txt-wh mt-md-5 gsp-link"
+                        >
+                          {buttonText2}
+                        </Link>
+                        {!userLoggedIn && (
+                          <Link
+                            href={comparisonURL || '/'}
+                            className={`${gradientStyle.act_persBtn} act-btn text-white align-content-center mt-4 mt-md-5 gsp-link`}
+                          >
+                            <NewBadge />
+                            {comparisonButton}
+                          </Link>
+                        )}
+                      </div>
                     )}
                   </div>
                 </Col>
@@ -217,7 +240,7 @@ const Banner: React.FC<BannerProps> = ({
                     {bannerDescription}
                   </p>
                   {Bannervideo ? (
-                    <div className={`${styles.act_main_persBtn}`}>
+                    <div className={`${gradientStyle.act_main_persBtn}`}>
                       <Link
                         href={buttonURL || '/'}
                         className="act-btn act-btn--lg act-btn-default mt-4 mt-md-5 gsp-link"
@@ -227,9 +250,10 @@ const Banner: React.FC<BannerProps> = ({
                       {!userLoggedIn && (
                         <Link
                           href={comparisonURL || '/'}
-                          className={`${styles.act_persBtn} act-btn text-white align-content-center mt-4 mt-md-5 gsp-link`}
+                          className={`${gradientStyle.act_persBtn} act-btn text-white align-content-center mt-4 mt-md-5 gsp-link`}
                         >
-                          <NewBadge />{comparisonButton}
+                          <NewBadge />
+                          {comparisonButton}
                         </Link>
                       )}
                     </div>
