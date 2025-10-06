@@ -9,9 +9,10 @@ import FAQ from '../../Components/Executive/FAQ'
 import ExecCheckMembership from '../../Components/Executive/checkMemb'
 import { CommonContext } from '../../Components/Common/GlobalContext'
 import Head from 'next/head'
+import PersonalizedComparison from '../../Components/Home/PersonalizedComparison'
 
 const Executives = ({ data, error }: any) => {
-  const { userLoggedIn } = React.useContext(CommonContext)
+    const { userLoggedIn, userDetails } = React.useContext(CommonContext)
 
   if (error) {
     return (
@@ -34,6 +35,8 @@ const Executives = ({ data, error }: any) => {
         bannerDescription={data?.banner?.subText}
         buttonText={!userLoggedIn && data?.banner?.ctaText}
         buttonURL={data?.banner?.ctaLink}
+        comparisonButton={data?.banner?.ctaNew.text}
+        comparisonURL={data?.banner?.ctaNew.link}
       />
       <BuildPortfolio
         heading={data.dashboard.heading}
@@ -47,6 +50,22 @@ const Executives = ({ data, error }: any) => {
         className="act-secondary"
         heading={data.hero.heading}
         subText={data.hero.subText}
+      />
+      <PersonalizedComparison
+        heading={data.card_with_image_and_button.heading}
+        subText={data.card_with_image_and_button.content}
+        buttonText={data.card_with_image_and_button.ctaTxt}
+        // buttonURL={data.card_with_image_and_button.ctaLink}
+         buttonURL={
+          userLoggedIn
+            ? `/${
+                userDetails?.company_id
+                  ? 'companieslite'
+                  : 'executive-dashboard'
+              }/salarycomparison`
+            : data.card_with_image_and_button.ctaLink
+        }
+        imgPATH={data.card_with_image_and_button.image}
       />
       <ExecCheckMembership
         heading={data.hero.heroText}

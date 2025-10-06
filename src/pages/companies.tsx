@@ -9,10 +9,11 @@ import Slider from '../Components/Slider'
 import BuildbestTeam from '../Components/Companies/BuildbestTeam'
 import { CommonContext } from '../Components/Common/GlobalContext'
 import Head from 'next/head'
+import BenchmarkSalary from '../Components/Home/BenchmarkSalary'
 // import GalleryComponent from '../Components/Common/ScrollSticky'
 
 const Companies = ({ data, error }: any) => {
-  const { userLoggedIn } = React.useContext(CommonContext)
+  const { userLoggedIn,userDetails} = React.useContext(CommonContext)
 
   if (error) {
     return (
@@ -32,12 +33,14 @@ const Companies = ({ data, error }: any) => {
         videoUrl="video/executive12.mp4"
         bannerText={data?.banner?.heading}
         bannerDescription={data.banner.subText}
-        buttonText={
-          userLoggedIn ? 'My Dashboard' : data?.banner?.cta.company.text
-        }
+        // buttonText={
+        //   userLoggedIn ? 'My Dashboard' : data?.banner?.cta.company.text
+        // }
         buttonText2={!userLoggedIn && data?.banner?.cta.acquire.text}
         buttonURL={data?.banner?.cta.company.url}
         buttonURL2={data?.banner?.cta.acquire.url}
+        comparisonButton={data?.banner?.ctaNew.text}
+        comparisonURL={data?.banner?.ctaNew.link}
       />
       <PlatformCeo heading={data.intro.heading} subText={data.intro.content} />
       <BuildbestTeam
@@ -56,7 +59,22 @@ const Companies = ({ data, error }: any) => {
         heading={data.hero.heading}
         subText={data.hero.content}
       />
-
+      <BenchmarkSalary
+         heading={data.card_with_image_and_button.heading}
+        subText={data.card_with_image_and_button.content}
+        buttonText={data.card_with_image_and_button.ctaTxt}
+        // buttonURL={data.card_with_image_and_button.ctaLink}
+              buttonURL={
+          userLoggedIn
+            ? `/${
+                userDetails?.company_id
+                  ? 'companieslite'
+                  : 'companieslite'
+              }/salarycomparison`
+            : data.card_with_image_and_button.ctaLink
+        }
+        imgPATH={data.card_with_image_and_button.image}
+      />
       <Slider
         sliderHeading={data.industryPersp.heading}
         cards={data.industryPersp.cards}

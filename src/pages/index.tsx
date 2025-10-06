@@ -67,7 +67,6 @@ export default function Home({ data, error }: any) {
           content="black-translucent"
         />
         <link rel="icon" href="/favicon.ico" />
-        <link rel="canonical" href="https://actualized.ai/" />
       </Head>
       <Banner
         videoUrl={`./api/proxy-video?videoUrl=${encodeURIComponent(
@@ -106,7 +105,16 @@ export default function Home({ data, error }: any) {
         heading={data.card_with_image_and_button.heading}
         subText={data.card_with_image_and_button.content}
         buttonText={data.card_with_image_and_button.ctaTxt}
-        buttonURL={data.card_with_image_and_button.ctaLink}
+        // buttonURL={data.card_with_image_and_button.ctaLink}
+           buttonURL={
+          userLoggedIn
+            ? `/${
+                userDetails?.company_id
+                  ? 'companieslite'
+                  : 'executive-dashboard'
+              }/salarycomparison`
+            : data.card_with_image_and_button.ctaLink
+        }
         imgPATH={data.card_with_image_and_button.image?.url}
       />
       <SuiteLeaders
