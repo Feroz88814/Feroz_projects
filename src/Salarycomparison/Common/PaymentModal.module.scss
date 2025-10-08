@@ -40,7 +40,7 @@
   background: #fff;
   z-index: 2001;
   padding: 1rem 1.5rem;
- border-radius: 12px 0px;
+  border-radius: 12px 0px;
 
   h2 {
     font-size: 1.25rem;
@@ -52,6 +52,11 @@
     border: none;
     font-size: 1.25rem;
     cursor: pointer;
+    
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
   }
 }
 
@@ -69,6 +74,124 @@
   overflow-y: auto;
 }
 
+// Payment Processing States
+.processingContainer {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  min-height: 300px;
+}
+
+.processingState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+}
+
+// Modern Spinner Design
+.spinner {
+  width: 60px;
+  height: 60px;
+  border: 3px solid #f8f9fa;
+  border-top: 3px solid var(--primary-blue-600, #112c61);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  position: relative;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    border: 3px solid transparent;
+    border-top: 3px solid var(--primary-blue-400, #336CDC);
+    border-radius: 50%;
+    animation: spin 1.5s linear infinite;
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.processingTitle {
+  color: #333;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.processingMessage {
+  color: #6c757d;
+  font-size: 0.9rem;
+  margin: 0;
+  line-height: 1.5;
+}
+
+// Success State
+.successState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+}
+
+.successIcon {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #28a745, #20c997);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 2rem;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+  animation: scaleIn 0.5s ease-out;
+}
+
+@keyframes scaleIn {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.successTitle {
+  color: #28a745;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.successMessage {
+  color: #6c757d;
+  font-size: 0.9rem;
+  margin: 0;
+  line-height: 1.5;
+}
+
+// Payment Form Styles
 .section {
   margin-bottom: 1.5rem;
 
@@ -84,9 +207,24 @@
     padding: 1rem 1rem;
     cursor: pointer;
     font-weight: 600;
+    border: 2px solid #e9ecef;
+    display: flex;
+    transition: all 0.2s ease;
+
+    &:hover {
+      border-color: var(--primary-blue-400, #336CDC);
+      background: #f8f9ff;
+    }
 
     input {
       margin-right: 0.5rem;
+      width: 18px;
+      height: 18px;
+    }
+
+    span {
+      display: flex;
+      align-items: center;
     }
   }
 
@@ -96,13 +234,58 @@
   }
 }
 
+// Card Form Styles
+.cardForm {
+  margin-top: 1rem;
+  
+  .form-floating {
+    position: relative;
+    margin-bottom: 1rem;
+    
+    .form-control {
+      border: 2px solid #e9ecef;
+      border-radius: 8px;
+      padding: 1rem 0.75rem;
+      font-size: 1rem;
+      transition: all 0.2s ease;
+      
+      &:focus {
+        border-color: var(--primary-blue-400, #336CDC);
+        box-shadow: 0 0 0 0.2rem rgba(51, 108, 220, 0.1);
+      }
+    }
+    
+    label {
+      color: #6c757d;
+      font-size: 0.9rem;
+    }
+  }
+}
+
+.form-check {
+  display: flex;
+  align-items: center;
+  margin-top: 1rem;
+  
+  .form-check-input {
+    margin-right: 0.5rem;
+    width: 18px;
+    height: 18px;
+  }
+  
+  .form-check-label {
+    font-size: 0.9rem;
+    color: #6c757d;
+  }
+}
+
 .footer {
   flex-shrink: 0;
   padding: 1rem 1.5rem;
   background: #fff;
   border-top: 1px solid #eee;
   width: 100%;
-  box-sizing: border-box; /* Ensure padding doesn't affect width */
+  box-sizing: border-box;
 }
 
 .footer .payBtn {
@@ -115,9 +298,21 @@
   padding: 0.75rem;
   font-size: 18px;
   cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: var(--primary-blue-600, #112c61);
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(17, 44, 97, 0.3);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
 }
 
-/* Mobile responsiveness */
+// Mobile responsiveness
 @include respond(mobile) {
   .drawer {
     width: 100%;
@@ -131,14 +326,75 @@
     padding: 0 1rem 1rem;
   }
 
+  .processingContainer {
+    padding: 1.5rem 1rem;
+    min-height: 250px;
+  }
+
+  .spinner {
+    width: 50px;
+    height: 50px;
+  }
+
+  .successIcon {
+    width: 50px;
+    height: 50px;
+    font-size: 1.75rem;
+  }
+
+  .processingTitle,
+  .successTitle {
+    font-size: 1.1rem;
+  }
+
+  .processingMessage,
+  .successMessage {
+    font-size: 0.85rem;
+  }
+
   .footer {
     padding: 0.5rem 1rem;
-    position: relative; /* Remove sticky on mobile to allow natural flow */
-    margin-top: auto; /* Push footer to bottom */
+    position: relative;
+    margin-top: auto;
   }
 
   .footer .payBtn {
     font-size: 16px;
     padding: 0.5rem;
+  }
+}
+
+// Loading animation for text
+.loadingText {
+  display: inline-block;
+  position: relative;
+  
+  &::after {
+    content: '...';
+    animation: dots 1.5s steps(4, end) infinite;
+  }
+}
+
+@keyframes dots {
+  0%, 20% { content: '.'; }
+  40% { content: '..'; }
+  60%, 100% { content: '...'; }
+}
+
+// Ensure form elements are properly styled
+.myaccount_form {
+  .form-control {
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    
+    &:focus {
+      border-color: var(--primary-blue-400, #336CDC);
+      box-shadow: 0 0 0 0.2rem rgba(51, 108, 220, 0.1);
+    }
+  }
+  
+  .text-danger {
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
   }
 }

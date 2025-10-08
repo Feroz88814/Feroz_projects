@@ -12,35 +12,16 @@ import { authLogout } from '../pages/api/auth'
 import { OverlayTrigger, Popover, Tooltip } from 'react-bootstrap'
 
 const MainHeader = ({}) => {
-  const { width } = useWindowSize()
   const router = useRouter()
   const isSalaryPage = router.pathname === '/salarycomparison'
-  const isDesktop = width >= 768
-  const [isOpen, setIsOpen] = React.useState(false)
-  const { setUserLoggedIn } = React.useContext(CommonContext)
+  const rolebenchmark = router.pathname === '/salarycomparison/rolebenchmarked'
 
-  const handleLogout = async () => {
-    setUserLoggedIn(false)
-    const logout = await authLogout()
-    if (logout) {
-      showToast('Logged out successfully', 'success')
-      router.push('/')
-    } else {
-      showToast('Some things went wrong')
-    }
-  }
-const whyActualizedPopover = (
-  <Popover id="why-actualized-popover" className="custom-popover">
-    <Popover.Body>
-      Join Actualized for free to access C-Suite opportunities effortlessly,
-      while staying current with the latest salary and performance data.
-    </Popover.Body>
-  </Popover>
-)
   return (
     <header
       className={`${
-        isSalaryPage ? `${styles.headersticky} m-0` : styles.headersticky
+        isSalaryPage || rolebenchmark
+          ? `${styles.headersticky} m-0`
+          : styles.headersticky
       } act-sideexpand`}
     >
       <div className={`${styles['act-navbarcustom']}`}>
@@ -61,7 +42,10 @@ const whyActualizedPopover = (
             placement="bottom"
             delay={{ show: 250, hide: 250 }}
             overlay={
-              <Tooltip id="why-actualized-tooltip"className="comparisonTooltip">
+              <Tooltip
+                id="why-actualized-tooltip"
+                className="comparisonTooltip"
+              >
                 Join Actualized for free to access C-Suite opportunities
                 effortlessly, while staying current with the latest salary and
                 performance data.

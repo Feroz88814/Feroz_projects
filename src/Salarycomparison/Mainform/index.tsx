@@ -35,6 +35,9 @@ const MainForm: React.FC = () => {
   const [isPaymentModalOpen, setPaymentModalOpen] = useState(false)
   const [isConfirmModalOpen, setConfirmModalOpen] = useState(false)
   const [confirmMessage, setConfirmMessage] = useState<ReactNode>('')
+  const [paymentStatus, setPaymentStatus] = useState<
+    'idle' | 'processing' | 'success'
+  >('idle')
 
   const [curCompany, setCurCompany] = useState<any>(null)
   const [loading, setLoading] = useState(false)
@@ -51,7 +54,7 @@ const MainForm: React.FC = () => {
     if (userLoggedIn) {
       getUserdetails()
         .then((res: any) => {
-            console.log("--res--",res)
+          console.log('--res--', res)
           const userData = res?.data?.data?.[0]
           if (userData) {
             setCurCompany({
@@ -59,13 +62,48 @@ const MainForm: React.FC = () => {
               base_salary: userData.annual_base_salary,
               cash_bonus: userData.cash_bonus,
               stock_grant: userData.stock_grant,
-           
             })
           }
         })
         .catch((err) => console.error('Error fetching user details:', err))
     }
   }, [userLoggedIn])
+
+  // Handle payment success and redirect
+  useEffect(() => {
+    if (paymentStatus === 'success') {
+      const timer = setTimeout(() => {
+        // Here you can send salary data to database before redirecting
+        sendSalaryDataToDatabase()
+        router.push('/executive-dashboard/dashboard')
+      }, 1500)
+
+      return () => clearTimeout(timer)
+    }
+  }, [paymentStatus, router])
+
+  // Simulate API call to send salary data to database
+  const sendSalaryDataToDatabase = async () => {
+    try {
+      // Prepare data to send to database
+      const salaryData = {
+        currentSalary: currentSalaryData,
+        expectedSalary: expectedSalaryData,
+        paymentStatus: 'completed',
+        timestamp: new Date().toISOString(),
+      }
+
+      console.log('Sending salary data to database:', salaryData)
+
+      // TODO: Replace with actual API call when ready
+      // await api.submitSalaryComparison(salaryData)
+
+      // For now, just log the data
+      console.log('Salary data would be sent to database:', salaryData)
+    } catch (error) {
+      console.error('Error sending salary data to database:', error)
+    }
+  }
 
   const tabsData = [
     { title: 'Current Salary', key: 'Current' },
@@ -106,9 +144,13 @@ const MainForm: React.FC = () => {
     : !isCurrentSalaryValid || (!!expectedSalaryData && !isExpectedSalaryValid)
 
   const handleMakePayment = () => {
-    if (!isCurrentSalaryValid) setActiveTab(0)
-    else if (expectedSalaryData && !isExpectedSalaryValid) setActiveTab(1)
-    else if (!expectedSalaryData) {
+    if (!isCurrentSalaryValid) {
+      setActiveTab(0)
+      return
+    } else if (expectedSalaryData && !isExpectedSalaryValid) {
+      setActiveTab(1)
+      return
+    } else if (!expectedSalaryData) {
       setConfirmMessage(
         <span>
           You have not filled the <strong>Expected Salary</strong> fields.
@@ -119,11 +161,43 @@ const MainForm: React.FC = () => {
       setConfirmModalOpen(true)
       return
     }
+
+    // All validations passed, open payment modal
     setPaymentModalOpen(true)
+    setPaymentStatus('idle')
   }
-  console.log('--121--', isExpectedSalaryValid)
-  console.log('--curr--', currentSalaryData)
-  console.log('--exp--', expectedSalaryData)
+
+  const handlePaymentConfirm = async (paymentData: any) => {
+    console.log('Payment data received:', paymentData)
+    console.log('Current salary data:', currentSalaryData)
+    console.log('Expected salary data:', expectedSalaryData)
+
+    setPaymentStatus('processing')
+
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 3000))
+
+      setPaymentStatus('success')
+    } catch (error) {
+      console.error('Payment failed:', error)
+      setPaymentStatus('idle')
+      // Handle payment failure - show error message, etc.
+    }
+  }
+
+  const handlePaymentClose = () => {
+    if (paymentStatus === 'processing') {
+      // Don't allow closing during processing
+      return
+    }
+    setPaymentModalOpen(false)
+    setPaymentStatus('idle')
+  }
+
+  console.log('--Expected Salary Valid--', isExpectedSalaryValid)
+  console.log('--Current Salary Data--', currentSalaryData)
+  console.log('--Expected Salary Data--', expectedSalaryData)
+
   return (
     <>
       <div className={`${styles.main_layout}`}>
@@ -138,7 +212,10 @@ const MainForm: React.FC = () => {
               subText="Enter Salary Details → Select Companies → Make Payment → Get Results"
             />
           ) : (
-            <HeadingComponent title="Personalized Salary Comparison" backButton />
+            <HeadingComponent
+              title="Personalized Salary Comparison"
+              backButton
+            />
           )}
 
           <Tab.Container id="myaccount" defaultActiveKey="0">
@@ -187,8 +264,9 @@ const MainForm: React.FC = () => {
 
       <PaymentModal
         isOpen={isPaymentModalOpen}
-        closeModal={() => setPaymentModalOpen(false)}
-        onConfirm={() => setPaymentModalOpen(false)}
+        closeModal={handlePaymentClose}
+        onConfirm={handlePaymentConfirm}
+        paymentStatus={paymentStatus}
       />
     </>
   )

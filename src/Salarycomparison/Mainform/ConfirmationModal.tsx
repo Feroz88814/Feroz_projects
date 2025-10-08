@@ -1,7 +1,6 @@
 import React, { ReactNode } from 'react'
 import Image from 'next/image'
 import Notification from '../../../public/images/SalaryComparison/Group.svg'
-import styles from '../Common/Comparison.module.scss'
 import CustomModal from '../../Components/Common/modal'
 interface ConfirmationModalProps {
   isOpen: boolean

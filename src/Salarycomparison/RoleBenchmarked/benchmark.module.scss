@@ -1,0 +1,106 @@
+@import '../../styles/0-base/functions';
+@import '../../styles/utilities/text';
+
+.act-maincontent-wrap {
+  @include respond(mobile) {
+    padding-inline: 1rem;
+    padding-block: 1.2rem;
+  }
+  @include respond(small) {
+    padding-inline: var(--space-inline);
+    display: grid;
+    gap: 25px;
+  }
+}
+
+.act-mob-flexVr {
+  @include respond(mobile) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+// Main Content with graphs
+
+.act-graph-container {
+  display: grid;
+  gap: 15px;
+  @include respond(small) {
+    gap: 20px;
+  }
+}
+
+.act-thumbnail-group {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  @include respond(mobile) {
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+  }
+
+}
+
+.act-market-title {
+    
+  min-height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin-bottom: 1rem;
+  
+  h5 {
+    // Clean text-only design as per image
+    padding: 0;
+    margin: 0;
+    text-align: center;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333333;
+    width: 100%;
+    line-height: 1.3;
+    
+    // No borders, no backgrounds, no effects
+    box-shadow: none;
+    transition: none;
+    
+    &::before,
+    &::after {
+      display: none;
+    }
+    
+    @include respond(mobile) {
+      font-size: 14px;
+    }
+  }
+}
+
+.tabs_css_alignment {
+  @include respond(mobile) {
+    padding: 0rem !important;
+  }
+}
+
+// Responsive adjustments
+@include respond(mobile) {
+  .act-market-title {
+    margin-bottom: 0.75rem;
+    
+    h5 {
+      font-size: 14px;
+    }
+  }
+}
+
+@include respond(tablet) {
+  .act-market-title {
+    h5 {
+      font-size: 16px;
+    }
+  }
+}
