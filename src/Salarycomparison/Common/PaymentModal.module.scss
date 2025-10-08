@@ -52,7 +52,7 @@
     border: none;
     font-size: 1.25rem;
     cursor: pointer;
-    
+
     &:disabled {
       opacity: 0.5;
       cursor: not-allowed;
@@ -81,9 +81,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 2rem 1.5rem;
   text-align: center;
-  min-height: 300px;
 }
 
 .processingState {
@@ -94,33 +92,14 @@
   width: 100%;
 }
 
-// Modern Spinner Design
-.spinner {
-  width: 60px;
-  height: 60px;
-  border: 3px solid #f8f9fa;
-  border-top: 3px solid var(--primary-blue-600, #112c61);
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-  position: relative;
-  
-  &::after {
-    content: '';
-    position: absolute;
-    top: -3px;
-    left: -3px;
-    right: -3px;
-    bottom: -3px;
-    border: 3px solid transparent;
-    border-top: 3px solid var(--primary-blue-400, #336CDC);
-    border-radius: 50%;
-    animation: spin 1.5s linear infinite;
-  }
-}
 
 @keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 .processingTitle {
@@ -138,30 +117,6 @@
   line-height: 1.5;
 }
 
-// Success State
-.successState {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2rem;
-  width: 100%;
-}
-
-.successIcon {
-  width: 60px;
-  height: 60px;
-  background: linear-gradient(135deg, #28a745, #20c997);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-size: 2rem;
-  font-weight: bold;
-  box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
-  animation: scaleIn 0.5s ease-out;
-}
-
 @keyframes scaleIn {
   0% {
     transform: scale(0);
@@ -177,7 +132,7 @@
 }
 
 .successTitle {
-  color: #28a745;
+  color: var(--primary-blue-700, #04102b);
   font-size: 1.25rem;
   font-weight: 600;
   margin: 0;
@@ -202,7 +157,7 @@
 
   .option {
     align-items: center;
-    color: var(--primary-blue-400, #336CDC);
+    color: var(--primary-blue-400, #336cdc);
     border-radius: 8px;
     padding: 1rem 1rem;
     cursor: pointer;
@@ -212,7 +167,7 @@
     transition: all 0.2s ease;
 
     &:hover {
-      border-color: var(--primary-blue-400, #336CDC);
+      border-color: var(--primary-blue-400, #336cdc);
       background: #f8f9ff;
     }
 
@@ -237,24 +192,24 @@
 // Card Form Styles
 .cardForm {
   margin-top: 1rem;
-  
+
   .form-floating {
     position: relative;
     margin-bottom: 1rem;
-    
+
     .form-control {
       border: 2px solid #e9ecef;
       border-radius: 8px;
       padding: 1rem 0.75rem;
       font-size: 1rem;
       transition: all 0.2s ease;
-      
+
       &:focus {
-        border-color: var(--primary-blue-400, #336CDC);
+        border-color: var(--primary-blue-400, #336cdc);
         box-shadow: 0 0 0 0.2rem rgba(51, 108, 220, 0.1);
       }
     }
-    
+
     label {
       color: #6c757d;
       font-size: 0.9rem;
@@ -266,13 +221,13 @@
   display: flex;
   align-items: center;
   margin-top: 1rem;
-  
+
   .form-check-input {
     margin-right: 0.5rem;
     width: 18px;
     height: 18px;
   }
-  
+
   .form-check-label {
     font-size: 0.9rem;
     color: #6c757d;
@@ -331,11 +286,6 @@
     min-height: 250px;
   }
 
-  .spinner {
-    width: 50px;
-    height: 50px;
-  }
-
   .successIcon {
     width: 50px;
     height: 50px;
@@ -368,7 +318,7 @@
 .loadingText {
   display: inline-block;
   position: relative;
-  
+
   &::after {
     content: '...';
     animation: dots 1.5s steps(4, end) infinite;
@@ -376,9 +326,17 @@
 }
 
 @keyframes dots {
-  0%, 20% { content: '.'; }
-  40% { content: '..'; }
-  60%, 100% { content: '...'; }
+  0%,
+  20% {
+    content: '.';
+  }
+  40% {
+    content: '..';
+  }
+  60%,
+  100% {
+    content: '...';
+  }
 }
 
 // Ensure form elements are properly styled
@@ -386,13 +344,13 @@
   .form-control {
     border: 2px solid #e9ecef;
     border-radius: 8px;
-    
+
     &:focus {
-      border-color: var(--primary-blue-400, #336CDC);
+      border-color: var(--primary-blue-400, #336cdc);
       box-shadow: 0 0 0 0.2rem rgba(51, 108, 220, 0.1);
     }
   }
-  
+
   .text-danger {
     font-size: 0.8rem;
     margin-top: 0.25rem;

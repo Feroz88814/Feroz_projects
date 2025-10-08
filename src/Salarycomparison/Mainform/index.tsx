@@ -15,11 +15,36 @@ import { useRouter } from 'next/router'
 import HeadingComponent from '../../Components/DashboardLayout/Common/Title'
 import PaymentModal from '../../Salarycomparison/PaymentModal'
 import ConfirmationModal from '../../Salarycomparison/Mainform/ConfirmationModal'
-import { getUserdetails } from '../../pages/api/onboarding'
+import { getUserdetails, getUserTempToken } from '../../pages/api/onboarding'
 import { useSelector } from 'react-redux'
 import { RootState } from '../../stores/slices/configureStore'
+import { getLoggedInUser } from '../../pages/api/dashboard'
+import {
+  makePayment,
+  createSalaryComparison,
+} from '../../pages/api/salaryComparison'
+import { base_url_app } from '../../pages/api/base'
+interface SalaryComponent {
+  value: number;
+  sec_data: null;
+}
 
+interface SalaryData {
+  role: string;
+  base_salary: SalaryComponent;
+  cash_bonus: SalaryComponent;
+  stock_grant: SalaryComponent;
+  compare_companies: string[];
+}
+
+interface SalaryPayload {
+  entity_type: string;
+  total_comp: number;
+  current_salary: SalaryData;
+  expected_salary: SalaryData | null;
+}
 const MainForm: React.FC = () => {
+    console.log("--url--",base_url_app)
   useRemoveBodyBorder()
   const router = useRouter()
   const { data } = Datafetch('c-suite-executive')
@@ -42,6 +67,8 @@ const MainForm: React.FC = () => {
   const [curCompany, setCurCompany] = useState<any>(null)
   const [loading, setLoading] = useState(false)
   const [activeTab, setActiveTab] = useState(0)
+  const [userTemp, setUserTemp] = useState<string | null>(null)
+  const [user, setUser] = useState<any>(null)
 
   const currentSalaryData = useSelector(
     (state: RootState) => state.salary.currentSalary,
@@ -51,7 +78,13 @@ const MainForm: React.FC = () => {
   )
 
   useEffect(() => {
-    if (userLoggedIn) {
+    const loggedInuser: any = getLoggedInUser()
+    if (loggedInuser) {
+      const userDetails: any = localStorage.getItem('userDetails')
+      console.log('--206--', userDetails)
+      setUser(JSON.parse(userDetails))
+
+      // Fetch user details for logged in users
       getUserdetails()
         .then((res: any) => {
           console.log('--res--', res)
@@ -66,6 +99,13 @@ const MainForm: React.FC = () => {
           }
         })
         .catch((err) => console.error('Error fetching user details:', err))
+    } else {
+      const fetchData = async () => {
+        const tempToken = await getUserTempToken()
+        console.log('--token--', tempToken)
+        setUserTemp(tempToken?.data?.data?.[0].user_temp_id)
+      }
+      fetchData()
     }
   }, [userLoggedIn])
 
@@ -73,35 +113,89 @@ const MainForm: React.FC = () => {
   useEffect(() => {
     if (paymentStatus === 'success') {
       const timer = setTimeout(() => {
-        // Here you can send salary data to database before redirecting
-        sendSalaryDataToDatabase()
-        router.push('/executive-dashboard/dashboard')
-      }, 1500)
+        router.push('/salarycomparison/rolebenchmarked')
+      }, 2000)
 
       return () => clearTimeout(timer)
     }
   }, [paymentStatus, router])
 
-  // Simulate API call to send salary data to database
-  const sendSalaryDataToDatabase = async () => {
-    try {
-      // Prepare data to send to database
-      const salaryData = {
-        currentSalary: currentSalaryData,
-        expectedSalary: expectedSalaryData,
-        paymentStatus: 'completed',
-        timestamp: new Date().toISOString(),
-      }
 
-      console.log('Sending salary data to database:', salaryData)
 
-      // TODO: Replace with actual API call when ready
-      // await api.submitSalaryComparison(salaryData)
+const prepareSalaryData = (): SalaryPayload => {
+  const safeParseInt = (value: any): number => {
+    if (typeof value === 'string') {
+      return parseInt(value) || 0
+    }
+    if (typeof value === 'number') {
+      return value
+    }
+    return 0
+  }
 
-      // For now, just log the data
-      console.log('Salary data would be sent to database:', salaryData)
-    } catch (error) {
-      console.error('Error sending salary data to database:', error)
+  const baseSalaryData: SalaryPayload = {
+    entity_type: userLoggedIn ? 'executives' : 'new_user',
+    total_comp: currentSalaryData?.totalSalary || 0,
+    current_salary: {
+      role: currentSalaryData?.role || '',
+      base_salary: {
+        value: safeParseInt(currentSalaryData?.base_salary),
+        sec_data: null,
+      },
+      cash_bonus: {
+        value: safeParseInt(currentSalaryData?.cash_bonus),
+        sec_data: null,
+      },
+      stock_grant: {
+        value: safeParseInt(currentSalaryData?.stock_grant),
+        sec_data: null,
+      },
+      compare_companies: currentSalaryData?.selectedCompanies || [],
+    },
+    expected_salary: null,
+  }
+
+
+  if (
+    expectedSalaryData &&
+    expectedSalaryData.base_salary &&
+    expectedSalaryData.cash_bonus &&
+    expectedSalaryData.stock_grant &&
+    expectedSalaryData.role &&
+    expectedSalaryData.selectedCompanies?.length >= 2
+  ) {
+    baseSalaryData.expected_salary = {
+      role: expectedSalaryData.role,
+      base_salary: {
+        value: safeParseInt(expectedSalaryData.base_salary),
+        sec_data: null,
+      },
+      cash_bonus: {
+        value: safeParseInt(expectedSalaryData.cash_bonus),
+        sec_data: null,
+      },
+      stock_grant: {
+        value: safeParseInt(expectedSalaryData.stock_grant),
+        sec_data: null,
+      },
+      compare_companies: expectedSalaryData.selectedCompanies || [],
+    }
+  }
+
+  return baseSalaryData
+}
+
+  // Prepare payment data for API
+  const preparePaymentData = (formData: any) => {
+    return {
+      card_type: 'debit',
+      amount: 10.0,
+      card_number: formData.cardNumber || '4111111111111111',
+      name_on_card: formData.cardName || 'User',
+      expiration_date: formData.expiry
+        ? formData.expiry.replace('/', '-')
+        : '2026-12',
+      cvv: formData.cvc || '123',
     }
   }
 
@@ -167,27 +261,37 @@ const MainForm: React.FC = () => {
     setPaymentStatus('idle')
   }
 
-  const handlePaymentConfirm = async (paymentData: any) => {
-    console.log('Payment data received:', paymentData)
+  const handlePaymentConfirm = async (paymentFormData: any) => {
+    console.log('Payment data received:', paymentFormData)
     console.log('Current salary data:', currentSalaryData)
     console.log('Expected salary data:', expectedSalaryData)
-
+    console.log('User Temp Token:', userTemp) 
+    console.log('User Logged In:', userLoggedIn) 
     setPaymentStatus('processing')
 
     try {
-      await new Promise((resolve) => setTimeout(resolve, 3000))
+      // Step 1: Prepare and send salary data
+      const salaryData = prepareSalaryData()
+      console.log('Sending salary data:', salaryData)
 
+      await createSalaryComparison(salaryData, userTemp, userLoggedIn)
+
+      // Step 2: Process payment
+      const paymentData = preparePaymentData(paymentFormData)
+      console.log('Sending payment data:', paymentData)
+
+      await makePayment(paymentData, userTemp)
+
+      // Step 3: If both APIs succeed, show success
       setPaymentStatus('success')
     } catch (error) {
-      console.error('Payment failed:', error)
+      console.error('Payment process failed:', error)
       setPaymentStatus('idle')
-      // Handle payment failure - show error message, etc.
     }
   }
 
   const handlePaymentClose = () => {
     if (paymentStatus === 'processing') {
-      // Don't allow closing during processing
       return
     }
     setPaymentModalOpen(false)
@@ -197,6 +301,8 @@ const MainForm: React.FC = () => {
   console.log('--Expected Salary Valid--', isExpectedSalaryValid)
   console.log('--Current Salary Data--', currentSalaryData)
   console.log('--Expected Salary Data--', expectedSalaryData)
+  console.log('--userTemp--', userTemp)
+  console.log('--user--', user)
 
   return (
     <>

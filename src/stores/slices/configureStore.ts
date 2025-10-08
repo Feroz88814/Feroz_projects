@@ -2,7 +2,6 @@ import { configureStore } from '@reduxjs/toolkit'
 import titleReducer from '../slices/titleSlice'
 import buildprofileReducer from "../slices/buildprofileSlice";
 import comparisonReducer from "../slices/comparisonSlice";
-import currentSalaryReducer from "./currentSalSlice";
 import videoReducer from "../slices/videoSlice";
 import salaryReducer from "../slices/salarySlice"
 export const store = configureStore({
@@ -11,7 +10,6 @@ export const store = configureStore({
     title: titleReducer,
     buildprofile: buildprofileReducer,
     comparison: comparisonReducer,
-    CurrentSal:currentSalaryReducer,
     salary: salaryReducer,
 
   },

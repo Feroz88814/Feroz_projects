@@ -8,7 +8,7 @@
   }
   @include respond(small) {
     padding-inline: var(--space-inline);
-    display: grid;
+    // display: grid;
     gap: 25px;
   }
 }
@@ -22,7 +22,6 @@
 }
 
 // Main Content with graphs
-
 .act-graph-container {
   display: grid;
   gap: 15px;
@@ -33,26 +32,95 @@
 
 .act-thumbnail-group {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
-  @include respond(mobile) {
-    display: grid;
-    grid-template-columns: repeat(1, 1fr);
+  grid-template-columns: repeat(4, minmax(390px, 1fr)); // Fixed: added minmax
+  gap: 20px;
+  width: 100%;
+  overflow-x: auto;
+  padding: 15px 10px 20px 10px; // Added padding on all sides
+  margin: 0 -10px; // Compensate for padding to maintain alignment
+
+  // Custom scrollbar styling
+  &::-webkit-scrollbar {
+    height: 8px;
   }
 
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+    margin: 0 10px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+
+    &:hover {
+      background: #a8a8a8;
+    }
+  }
+
+  // Large desktop - more spacing
+  @media (min-width: 1440px) {
+    gap: 25px;
+  }
+
+  // Tablet - 2 columns
+  @media (max-width: 1200px) {
+    grid-template-columns: repeat(2, minmax(280px, 1fr));
+  }
+
+  // Small tablet - switch to horizontal scroll
+  @media (max-width: 900px) {
+    grid-template-columns: repeat(
+      4,
+      280px
+    ); // Fixed width for horizontal scroll
+    gap: 15px;
+  }
+
+  // Mobile - single column
+  @include respond(mobile) {
+    grid-template-columns: 1fr;
+    overflow-x: visible;
+    gap: 15px;
+    padding: 0;
+    margin: 0;
+  }
+}
+
+// Fix card styling to prevent border cutting
+.act-border-rec {
+  width: 100%;
+  box-sizing: border-box; // Include padding and border in width calculation
+  overflow: hidden; // Prevent content from overflowing the card
+  position: relative;
+
+  // Ensure the graph container doesn't overflow
+  .act-graph-container {
+    width: 100%;
+    overflow: hidden;
+  }
+}
+
+// Additional styling for the cards to ensure proper borders
+.act-panelcard-highlight {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #e0e0e0; // Ensure consistent border
+  border-radius: 8px;
+  background: white;
 }
 
 .act-market-title {
-    
   min-height: auto;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0;
   margin-bottom: 1rem;
-  
+
   h5 {
-    // Clean text-only design as per image
     padding: 0;
     margin: 0;
     text-align: center;
@@ -64,16 +132,14 @@
     color: #333333;
     width: 100%;
     line-height: 1.3;
-    
-    // No borders, no backgrounds, no effects
     box-shadow: none;
     transition: none;
-    
+
     &::before,
     &::after {
       display: none;
     }
-    
+
     @include respond(mobile) {
       font-size: 14px;
     }
@@ -81,8 +147,35 @@
 }
 
 .tabs_css_alignment {
-  @include respond(mobile) {
-    padding: 0rem !important;
+    @include respond(mobile) {
+      padding: 0.0rem !important;
+    }
+  .roleAllCardHead {
+    border-radius: 12px 12px 0px 0px;
+    background: var(--bg-linegradient);
+    border-radius: 12px 12px 0 0;
+    padding: 1px;
+    .roleAllCardHeadContent {
+      background: var(--white);
+      padding: 15px 23px;
+      border-radius: 12px 12px 0 0;
+    }
+  }
+  .roleAllCardBody {
+    border: 1px solid #e3e3e4;
+    padding: 24px 24px 0px 24px;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+  }
+}
+// Ensure gauge charts are properly contained
+.act-anim-speedmeter {
+  width: 100% !important;
+  max-width: 100%;
+  height: 250px !important;
+
+  @media (max-width: 768px) {
+    height: 220px !important;
   }
 }
 
@@ -90,7 +183,7 @@
 @include respond(mobile) {
   .act-market-title {
     margin-bottom: 0.75rem;
-    
+
     h5 {
       font-size: 14px;
     }
@@ -102,5 +195,12 @@
     h5 {
       font-size: 16px;
     }
+  }
+}
+@include respond(mobile) {
+  .whyActualized {
+   display: flex;
+   gap: 20px;
+
   }
 }

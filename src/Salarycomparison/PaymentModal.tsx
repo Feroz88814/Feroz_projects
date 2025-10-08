@@ -5,6 +5,8 @@ import { Formik, Form, Field, ErrorMessage } from 'formik'
 import * as Yup from 'yup'
 import Image from 'next/image'
 import Visa from '../../public/images/SalaryComparison/visa.png'
+import paymentSuccess from '../../public/images/SalaryComparison/payment.png'
+import Loader from '../../public/images/SalaryComparison/loader.gif'
 
 interface PaymentModalProps {
   isOpen: boolean
@@ -67,9 +69,9 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
         {/* Header */}
         <div className={`${styles.header} border-bottom p-3`}>
           <h2>Payment Details</h2>
-          <button 
-            onClick={closeModal} 
-            className={styles.closeBtn} 
+          <button
+            onClick={closeModal}
+            className={styles.closeBtn}
             disabled={paymentStatus === 'processing'}
           >
             ✕
@@ -80,20 +82,38 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
           {paymentStatus === 'processing' || paymentStatus === 'success' ? (
             <div className={styles.processingContainer}>
               {paymentStatus === 'success' ? (
-                // Success State
-                <div className={styles.successState}>
-                  <div className={styles.successIcon}>✓</div>
-                  <h3 className={styles.successTitle}>Payment Successful!</h3>
-                  <p className={styles.successMessage}>
-                    Your payment has been processed successfully.
-                    <br />
-                    Redirecting to dashboard...
-                  </p>
+                // Success State with Image
+                <div className="d-grid gap-3">
+                  <div>
+                    <Image
+                      src={paymentSuccess}
+                      alt="Payment Successful"
+                      width={80}
+                      height={80}
+                      className={styles.successIcon}
+                    />
+                  </div>
+                  <div className="pt-3">
+                    <h3 className={styles.successTitle}>Payment Successful!</h3>
+                    <p className={styles.successMessage}>
+                      Your payment has been processed successfully.
+                      <br />
+                      Redirecting to dashboard...
+                    </p>
+                  </div>
                 </div>
               ) : (
-                // Processing State - Matching your design
+                // Processing State with Loader GIF
                 <div className={styles.processingState}>
-                  <div className={styles.spinner}></div>
+                  <div className={styles.loaderContainer}>
+                    <Image
+                      src={Loader}
+                      alt="Processing payment"
+                      width={80}
+                      height={80}
+                      className={styles.loaderGif}
+                    />
+                  </div>
                   <div>
                     <h3 className={styles.processingTitle}>
                       Payment in progress
@@ -120,7 +140,14 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                 validateOnChange={true}
                 validateOnBlur={true}
               >
-                {({ handleSubmit, isValid, dirty, errors, touched, values }) => (
+                {({
+                  handleSubmit,
+                  isValid,
+                  dirty,
+                  errors,
+                  touched,
+                  values,
+                }) => (
                   <>
                     <Form onSubmit={handleSubmit} id="payment-form">
                       {userLoggedIn && (
@@ -137,7 +164,12 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                                 onChange={() => setSelectedMethod('saved')}
                               />
                               <span>
-                                <Image height={25} width={55} src={Visa} alt="Visa" /> 
+                                <Image
+                                  height={25}
+                                  width={55}
+                                  src={Visa}
+                                  alt="Visa"
+                                />
                                 &nbsp; Visa **** 8243
                               </span>
                             </label>
@@ -164,14 +196,18 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
 
                       {/* Card details form */}
                       {selectedMethod === 'card' && (
-                        <div className={`${styles.cardForm} mt-3 myaccount_form `}>
+                        <div
+                          className={`${styles.cardForm} mt-3 myaccount_form `}
+                        >
                           <div className="form-floating mb-3">
                             <Field
                               type="text"
                               name="cardName"
                               id="cardName"
                               className={`form-control act-border-gray fs-20 ${
-                                errors.cardName && touched.cardName ? 'is-invalid' : ''
+                                errors.cardName && touched.cardName
+                                  ? 'is-invalid'
+                                  : ''
                               }`}
                               placeholder=" "
                             />
@@ -189,7 +225,9 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                               name="cardNumber"
                               id="cardNumber"
                               className={`form-control act-border-gray fs-20 ${
-                                errors.cardNumber && touched.cardNumber ? 'is-invalid' : ''
+                                errors.cardNumber && touched.cardNumber
+                                  ? 'is-invalid'
+                                  : ''
                               }`}
                               placeholder=" "
                             />
@@ -208,7 +246,9 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                                 name="expiry"
                                 id="expiry"
                                 className={`form-control act-border-gray fs-20 ${
-                                  errors.expiry && touched.expiry ? 'is-invalid' : ''
+                                  errors.expiry && touched.expiry
+                                    ? 'is-invalid'
+                                    : ''
                                 }`}
                                 placeholder=" "
                               />
@@ -266,21 +306,25 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
         </div>
         {paymentStatus === 'idle' && (
           <div className={styles.footer}>
-            <button 
-              type="button" 
+            <button
+              type="button"
               className={styles.payBtn}
               onClick={() => {
                 console.log('Make Payment button clicked')
-                
+
                 if (selectedMethod === 'saved') {
                   // Use saved payment method
                   console.log('Using saved payment method')
                   onConfirm({ method: 'saved' })
                 } else {
                   // Trigger form submission for card payment
-                  const form = document.getElementById('payment-form') as HTMLFormElement
+                  const form = document.getElementById(
+                    'payment-form',
+                  ) as HTMLFormElement
                   if (form) {
-                    form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }))
+                    form.dispatchEvent(
+                      new Event('submit', { cancelable: true, bubbles: true }),
+                    )
                   }
                 }
               }}

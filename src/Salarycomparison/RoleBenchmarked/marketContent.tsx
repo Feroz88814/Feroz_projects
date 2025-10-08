@@ -117,253 +117,179 @@ const MarketContent = ({ dashData }: any) => {
   }, [dashData])
   return (
     <>
+      <h4 className='fs-24 fw-semibold'>Current Salary</h4>
       <div
         className={`${Insights['act-thumbnail-group']} ${Insights.tabs_css_alignment}`}
       >
-        <div className={`act-border-rec ${Insights['act-heading-tab']}`}>
-          <div className={`${Insights['act-market-title']}`}>
-            <h5 className="text-center fs-18 fw-semibold">
-              Annual Base Salary
-            </h5>
+        <div>
+          <div className={`${Insights.roleAllCardHead}`}>
+            <div className={`${Insights.roleAllCardHeadContent}`}>
+              <h5 className="text-center fs-18 fw-semibold">
+                Annual Base Salary
+              </h5>
+            </div>
           </div>
           <div
-            className={`${Insights['act-graph-container']} text-center act-panelcard-highlight`}
+            className={`${Insights['act-graph-container']} text-center act-panelcard-highlight ${Insights.roleAllCardBody}`}
           >
             <div className="act-flexVr" style={{ padding: '0 ! important' }}>
-              {baseSalary !== undefined && !isNaN(baseSalary) ? (
-                <AnimatedGaugeChart
-                  dataSet={baseSalary}
-                  containerId="annualchartdiv1"
-                  errorLabel={true}
-                />
-              ) : (
-                <h3
-                  style={{ padding: '3rem 0' }}
-                  className="act-textgradient--slide"
-                >
-                  Loading...
-                </h3>
-              )}
+              <AnimatedGaugeChart
+                dataSet={baseSalary}
+                containerId="annualchartdiv1"
+                errorLabel={true}
+              />
             </div>
-            <span className="act-chart-tagline">
-              Based on data of public companies
-            </span>
           </div>
         </div>
 
-        <div className="act-border-rec">
-          <div className={`${Insights['act-market-title']}`}>
-            <h5 className="text-center fs-18 fw-semibold">Annual Cash Bonus</h5>
-          </div>
-          <div
-            className={`${Insights['act-graph-container']} text-center act-panelcard-highlight`}
-          >
-            <div>
-              <div className="act-flexVr" style={{ padding: '0 ! important' }}>
-                {targetBonus !== undefined && !isNaN(targetBonus) ? (
-                  <AnimatedGaugeChart
-                    dataSet={targetBonus}
-                    containerId={'annualcash'}
-                    errorLabel={true}
-                  />
-                ) : (
-                  <h3
-                    style={{ padding: '3rem 0' }}
-                    className="act-textgradient--slide"
-                  >
-                    Loading...
-                  </h3>
-                )}
-              </div>
+        <div>
+          <div className={`${Insights.roleAllCardHead}`}>
+            <div className={`${Insights.roleAllCardHeadContent}`}>
+              <h5 className="text-center fs-18 fw-semibold">
+                Annual Cash Bonus
+              </h5>
             </div>
-            <span className="act-chart-tagline">
-              Based on data of public companies
-            </span>
-          </div>
-        </div>
-        <div className="act-border-rec">
-          <div className={`${Insights['act-market-title']}`}>
-            <h5 className="text-center fs-18 fw-semibold">
-              Annual Value of Stock Grant
-            </h5>
           </div>
           <div
-            className={`${Insights['act-graph-container']} text-center act-panelcard-highlight`}
+            className={`${Insights['act-graph-container']} text-center act-panelcard-highlight ${Insights.roleAllCardBody}`}
           >
             <div className="act-flexVr" style={{ padding: '0 ! important' }}>
-              {annualStock !== undefined && !isNaN(annualStock) ? (
-                <AnimatedGaugeChart
-                  dataSet={annualStock}
-                  containerId={'stockchartdiv3'}
-                  errorLabel={true}
-                />
-              ) : (
-                <h3
-                  style={{ padding: '3rem 0' }}
-                  className="act-textgradient--slide"
-                >
-                  Loading...
-                </h3>
-              )}
+              <AnimatedGaugeChart
+                dataSet={baseSalary}
+                containerId="annualCash"
+                errorLabel={true}
+              />
             </div>
-            <span className="act-chart-tagline">
-              Based on data of public companies
-            </span>
           </div>
         </div>
-        <div className="act-border-rec">
-          <div className={`${Insights['act-market-title']}`}>
-            <h5 className="text-center fs-18 fw-semibold">
-              Annual Total Salary
-            </h5>
+
+        <div>
+          <div className={`${Insights.roleAllCardHead}`}>
+            <div className={`${Insights.roleAllCardHeadContent}`}>
+              <h5 className="text-center fs-18 fw-semibold">
+                Annual Value of Stock Grant
+              </h5>
+            </div>
           </div>
           <div
-            className={`${Insights['act-graph-container']} text-center act-panelcard-highlight`}
+            className={`${Insights['act-graph-container']} text-center act-panelcard-highlight ${Insights.roleAllCardBody}`}
           >
             <div className="act-flexVr" style={{ padding: '0 ! important' }}>
-              {annualStock !== undefined && !isNaN(annualStock) ? (
-                <AnimatedGaugeChart
-                  dataSet={annualStock}
-                  containerId={'stockchartdiv3'}
-                  errorLabel={true}
-                />
-              ) : (
-                <h3
-                  style={{ padding: '3rem 0' }}
-                  className="act-textgradient--slide"
-                >
-                  Loading...
-                </h3>
-              )}
+              <AnimatedGaugeChart
+                dataSet={baseSalary}
+                containerId="annualStock"
+                errorLabel={true}
+              />
             </div>
-            <span className="act-chart-tagline">
-              Based on data of public companies
-            </span>
+          </div>
+        </div>
+
+        <div>
+          <div className={`${Insights.roleAllCardHead}`}>
+            <div className={`${Insights.roleAllCardHeadContent}`}>
+              <h5 className="text-center fs-18 fw-semibold">
+                Annual Total Salary
+              </h5>
+            </div>
+          </div>
+          <div
+            className={`${Insights['act-graph-container']} text-center act-panelcard-highlight ${Insights.roleAllCardBody}`}
+          >
+            <div className="act-flexVr" style={{ padding: '0 ! important' }}>
+              <AnimatedGaugeChart
+                dataSet={baseSalary}
+                containerId="annualTotal"
+                errorLabel={true}
+              />
+            </div>
           </div>
         </div>
       </div>
+         <h4 className='fs-24 fw-semibold'>Target Salary</h4>
       <div
         className={`${Insights['act-thumbnail-group']} ${Insights.tabs_css_alignment}`}
       >
-        <div className="act-border-rec">
-          <div className={`${Insights['act-market-title']}`}>
-            <h5 className="text-center fs-18 fw-semibold">
-              Annual Base Salary
-            </h5>
+        <div>
+          <div className={`${Insights.roleAllCardHead}`}>
+            <div className={`${Insights.roleAllCardHeadContent}`}>
+              <h5 className="text-center fs-18 fw-semibold">
+                Annual Base Salary
+              </h5>
+            </div>
           </div>
           <div
-            className={`${Insights['act-graph-container']} text-center act-panelcard-highlight`}
+            className={`${Insights['act-graph-container']} text-center act-panelcard-highlight ${Insights.roleAllCardBody}`}
           >
             <div className="act-flexVr" style={{ padding: '0 ! important' }}>
-              {baseSalary !== undefined && !isNaN(baseSalary) ? (
-                <AnimatedGaugeChart
-                  dataSet={baseSalary}
-                  containerId="annualchartdiv1"
-                  errorLabel={true}
-                />
-              ) : (
-                <h3
-                  style={{ padding: '3rem 0' }}
-                  className="act-textgradient--slide"
-                >
-                  Loading...
-                </h3>
-              )}
+              <AnimatedGaugeChart
+                dataSet={baseSalary}
+                containerId="targetanualBase"
+                errorLabel={true}
+              />
             </div>
-            <span className="act-chart-tagline">
-              Based on data of public companies
-            </span>
           </div>
         </div>
 
-        <div className="act-border-rec">
-          <div className={`${Insights['act-market-title']}`}>
-            <h5 className="text-center fs-18 fw-semibold">Annual Cash Bonus</h5>
-          </div>
-          <div
-            className={`${Insights['act-graph-container']} text-center act-panelcard-highlight`}
-          >
-            <div>
-              <div className="act-flexVr" style={{ padding: '0 ! important' }}>
-                {targetBonus !== undefined && !isNaN(targetBonus) ? (
-                  <AnimatedGaugeChart
-                    dataSet={targetBonus}
-                    containerId={'annualcash'}
-                    errorLabel={true}
-                  />
-                ) : (
-                  <h3
-                    style={{ padding: '3rem 0' }}
-                    className="act-textgradient--slide"
-                  >
-                    Loading...
-                  </h3>
-                )}
-              </div>
+        <div>
+          <div className={`${Insights.roleAllCardHead}`}>
+            <div className={`${Insights.roleAllCardHeadContent}`}>
+              <h5 className="text-center fs-18 fw-semibold">
+                Annual Cash Bonus
+              </h5>
             </div>
-            <span className="act-chart-tagline">
-              Based on data of public companies
-            </span>
-          </div>
-        </div>
-        <div className="act-border-rec">
-          <div className={`${Insights['act-market-title']}`}>
-            <h5 className="text-center fs-18 fw-semibold">
-              Annual Value of Stock Grant
-            </h5>
           </div>
           <div
-            className={`${Insights['act-graph-container']} text-center act-panelcard-highlight`}
+            className={`${Insights['act-graph-container']} text-center act-panelcard-highlight ${Insights.roleAllCardBody}`}
           >
             <div className="act-flexVr" style={{ padding: '0 ! important' }}>
-              {annualStock !== undefined && !isNaN(annualStock) ? (
-                <AnimatedGaugeChart
-                  dataSet={annualStock}
-                  containerId={'stockchartdiv3'}
-                  errorLabel={true}
-                />
-              ) : (
-                <h3
-                  style={{ padding: '3rem 0' }}
-                  className="act-textgradient--slide"
-                >
-                  Loading...
-                </h3>
-              )}
+              <AnimatedGaugeChart
+                dataSet={baseSalary}
+                containerId="TargerannualCash"
+                errorLabel={true}
+              />
             </div>
-            <span className="act-chart-tagline">
-              Based on data of public companies
-            </span>
           </div>
         </div>
-        <div className="act-border-rec">
-          <div className={`${Insights['act-market-title']}`}>
-            <h5 className="text-center fs-18 fw-semibold">
-              Annual Total Salary
-            </h5>
+
+        <div>
+          <div className={`${Insights.roleAllCardHead}`}>
+            <div className={`${Insights.roleAllCardHeadContent}`}>
+              <h5 className="text-center fs-18 fw-semibold">
+                Annual Value of Stock Grant
+              </h5>
+            </div>
           </div>
           <div
-            className={`${Insights['act-graph-container']} text-center act-panelcard-highlight`}
+            className={`${Insights['act-graph-container']} text-center act-panelcard-highlight ${Insights.roleAllCardBody}`}
           >
             <div className="act-flexVr" style={{ padding: '0 ! important' }}>
-              {annualStock !== undefined && !isNaN(annualStock) ? (
-                <AnimatedGaugeChart
-                  dataSet={annualStock}
-                  containerId={'stockchartdiv3'}
-                  errorLabel={true}
-                />
-              ) : (
-                <h3
-                  style={{ padding: '3rem 0' }}
-                  className="act-textgradient--slide"
-                >
-                  Loading...
-                </h3>
-              )}
+              <AnimatedGaugeChart
+                dataSet={baseSalary}
+                containerId="TargetannualStock"
+                errorLabel={true}
+              />
             </div>
-            <span className="act-chart-tagline">
-              Based on data of public companies
-            </span>
+          </div>
+        </div>
+
+        <div>
+          <div className={`${Insights.roleAllCardHead}`}>
+            <div className={`${Insights.roleAllCardHeadContent}`}>
+              <h5 className="text-center fs-18 fw-semibold">
+                Annual Total Salary
+              </h5>
+            </div>
+          </div>
+          <div
+            className={`${Insights['act-graph-container']} text-center act-panelcard-highlight ${Insights.roleAllCardBody}`}
+          >
+            <div className="act-flexVr" style={{ padding: '0 ! important' }}>
+              <AnimatedGaugeChart
+                dataSet={baseSalary}
+                containerId="TargetannualTotal"
+                errorLabel={true}
+              />
+            </div>
           </div>
         </div>
       </div>
