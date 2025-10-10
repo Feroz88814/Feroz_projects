@@ -1,14 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import Insights from '../../Salarycomparison/RoleBenchmarked/benchmark.module.scss'
 import dynamic from 'next/dynamic'
-import {
-  getExecutiveBonusComparisonWithSelectedCompanies,
-  getExecutiveSalaryComparisonWithSelectedCompanies,
-  getExecutiveStockGrantComparisonWithSelectedCompanies,
-  getSalaryComparisonById,
-  getTotalCompensationPercentile,
-} from '../../pages/api/salaryComparison'
-import { prepareComparisonPayload } from '../../utils/salaryHelpers'
+import { getSalaryComparisonById } from '../../pages/api/salaryComparison'
 import { CommonContext } from '../../Components/Common/GlobalContext'
 import { getUserTempToken } from '../../pages/api/onboarding'
 import { useComparisonData } from '../../pages/salarycomparison/useComparison'
@@ -18,7 +11,7 @@ const AnimatedGaugeChart = dynamic(
   { ssr: false },
 )
 
-const MarketContent = () => {
+const MarketContent = ({ download }: { download?: boolean }) => {
   const { userLoggedIn } = React.useContext(CommonContext)
   const {
     baseSalary,
@@ -63,183 +56,197 @@ const MarketContent = () => {
     fetchSalaryData()
   }, [userLoggedIn])
 
-  console.log('--base--', expectedBase)
   return (
     <>
-      <h4 className="fs-24 fw-semibold">Current Salary Data</h4>
-      <div
-        className={`${Insights['act-thumbnail-group']} ${Insights.tabs_css_alignment}`}
-      >
-        <div>
-          <div className={`${Insights.roleAllCardHead}`}>
-            <div className={`${Insights.roleAllCardHeadContent}`}>
-              <h5 className="text-center fs-18 fw-semibold">
-                Annual Base Salary
-              </h5>
+      {/* Current Salary Data Section */}
+      <div id="currentSalaryData">
+        <h4 className="fs-24 fw-semibold">Current Salary Data</h4>
+        <div
+          className={`${Insights['act-thumbnail-group']} ${Insights.tabs_css_alignment}`}
+          style={{
+            display: download ? 'grid' : 'undefined',
+            marginBottom: download ? '2rem' : 'undefined',
+          }}
+        >
+          <div>
+            <div className={`${Insights.roleAllCardHead}`}>
+              <div className={`${Insights.roleAllCardHeadContent}`}>
+                <h5 className="text-center fs-18 fw-semibold">
+                  Annual Base Salary
+                </h5>
+              </div>
+            </div>
+            <div
+              className={`${Insights['act-graph-container']} text-center act-panelcard-highlight ${Insights.roleAllCardBody}`}
+            >
+              <div className="act-flexVr" style={{ padding: '0 ! important' }}>
+                <AnimatedGaugeChart
+                  dataSet={baseSalary}
+                  containerId="annualchartdiv1"
+                  errorLabel={true}
+                />
+              </div>
             </div>
           </div>
-          <div
-            className={`${Insights['act-graph-container']} text-center act-panelcard-highlight ${Insights.roleAllCardBody}`}
-          >
-            <div className="act-flexVr" style={{ padding: '0 ! important' }}>
-              <AnimatedGaugeChart
-                dataSet={baseSalary}
-                containerId="annualchartdiv1"
-                errorLabel={true}
-              />
-            </div>
-          </div>
-        </div>
 
-        <div>
-          <div className={`${Insights.roleAllCardHead}`}>
-            <div className={`${Insights.roleAllCardHeadContent}`}>
-              <h5 className="text-center fs-18 fw-semibold">
-                Annual Cash Bonus
-              </h5>
+          <div>
+            <div className={`${Insights.roleAllCardHead}`}>
+              <div className={`${Insights.roleAllCardHeadContent}`}>
+                <h5 className="text-center fs-18 fw-semibold">
+                  Annual Cash Bonus
+                </h5>
+              </div>
+            </div>
+            <div
+              className={`${Insights['act-graph-container']} text-center act-panelcard-highlight ${Insights.roleAllCardBody}`}
+            >
+              <div className="act-flexVr" style={{ padding: '0 ! important' }}>
+                <AnimatedGaugeChart
+                  dataSet={cashBonus}
+                  containerId="annualCash"
+                  errorLabel={true}
+                />
+              </div>
             </div>
           </div>
-          <div
-            className={`${Insights['act-graph-container']} text-center act-panelcard-highlight ${Insights.roleAllCardBody}`}
-          >
-            <div className="act-flexVr" style={{ padding: '0 ! important' }}>
-              <AnimatedGaugeChart
-                dataSet={cashBonus}
-                containerId="annualCash"
-                errorLabel={true}
-              />
-            </div>
-          </div>
-        </div>
 
-        <div>
-          <div className={`${Insights.roleAllCardHead}`}>
-            <div className={`${Insights.roleAllCardHeadContent}`}>
-              <h5 className="text-center fs-18 fw-semibold">
-                Annual Value of Stock Grant
-              </h5>
+          <div>
+            <div className={`${Insights.roleAllCardHead}`}>
+              <div className={`${Insights.roleAllCardHeadContent}`}>
+                <h5 className="text-center fs-18 fw-semibold">
+                  Annual Value of Stock Grant
+                </h5>
+              </div>
+            </div>
+            <div
+              className={`${Insights['act-graph-container']} text-center act-panelcard-highlight ${Insights.roleAllCardBody}`}
+            >
+              <div className="act-flexVr" style={{ padding: '0 ! important' }}>
+                <AnimatedGaugeChart
+                  dataSet={stockGrant}
+                  containerId="annualStock"
+                  errorLabel={true}
+                />
+              </div>
             </div>
           </div>
-          <div
-            className={`${Insights['act-graph-container']} text-center act-panelcard-highlight ${Insights.roleAllCardBody}`}
-          >
-            <div className="act-flexVr" style={{ padding: '0 ! important' }}>
-              <AnimatedGaugeChart
-                dataSet={stockGrant}
-                containerId="annualStock"
-                errorLabel={true}
-              />
-            </div>
-          </div>
-        </div>
 
-        <div>
-          <div className={`${Insights.roleAllCardHead}`}>
-            <div className={`${Insights.roleAllCardHeadContent}`}>
-              <h5 className="text-center fs-18 fw-semibold">
-                Annual Total Salary
-              </h5>
+          <div>
+            <div className={`${Insights.roleAllCardHead}`}>
+              <div className={`${Insights.roleAllCardHeadContent}`}>
+                <h5 className="text-center fs-18 fw-semibold">
+                  Annual Total Salary
+                </h5>
+              </div>
             </div>
-          </div>
-          <div
-            className={`${Insights['act-graph-container']} text-center act-panelcard-highlight ${Insights.roleAllCardBody}`}
-          >
-            <div className="act-flexVr" style={{ padding: '0 ! important' }}>
-              <AnimatedGaugeChart
-                dataSet={totalSalary}
-                containerId="annualTotal"
-                errorLabel={true}
-              />
+            <div
+              className={`${Insights['act-graph-container']} text-center act-panelcard-highlight ${Insights.roleAllCardBody}`}
+            >
+              <div className="act-flexVr" style={{ padding: '0 ! important' }}>
+                <AnimatedGaugeChart
+                  dataSet={totalSalary}
+                  containerId="annualTotal"
+                  errorLabel={true}
+                />
+              </div>
             </div>
           </div>
         </div>
       </div>
-      <h4 className="fs-24 fw-semibold">
-        {userLoggedIn ? 'Expected Salary Data' : 'Targeted Salary'}
-      </h4>
-      <div
-        className={`${Insights['act-thumbnail-group']} ${Insights.tabs_css_alignment}`}
-      >
-        <div>
-          <div className={`${Insights.roleAllCardHead}`}>
-            <div className={`${Insights.roleAllCardHeadContent}`}>
-              <h5 className="text-center fs-18 fw-semibold">
-                Annual Base Salary
-              </h5>
-            </div>
-          </div>
-          <div
-            className={`${Insights['act-graph-container']} text-center act-panelcard-highlight ${Insights.roleAllCardBody}`}
-          >
-            <div className="act-flexVr" style={{ padding: '0 ! important' }}>
-              <AnimatedGaugeChart
-                dataSet={expectedBase}
-                containerId="targetanualBase"
-                errorLabel={true}
-              />
-            </div>
-          </div>
-        </div>
 
-        <div>
-          <div className={`${Insights.roleAllCardHead}`}>
-            <div className={`${Insights.roleAllCardHeadContent}`}>
-              <h5 className="text-center fs-18 fw-semibold">
-                Annual Cash Bonus
-              </h5>
+      {/* Targeted Salary Section */}
+      <div id="targetedSalaryData">
+        <h4 className="fs-24 fw-semibold">
+          {userLoggedIn ? 'Expected Salary Data' : 'Targeted Salary'}
+        </h4>
+        <div
+          className={`${Insights['act-thumbnail-group']} ${Insights.tabs_css_alignment}`}
+          style={{
+            display: download ? 'grid' : 'undefined',
+            marginBottom: download ? '2rem' : 'undefined',
+          }}
+        >
+          <div>
+            <div className={`${Insights.roleAllCardHead}`}>
+              <div className={`${Insights.roleAllCardHeadContent}`}>
+                <h5 className="text-center fs-18 fw-semibold">
+                  Annual Base Salary
+                </h5>
+              </div>
+            </div>
+            <div
+              className={`${Insights['act-graph-container']} text-center act-panelcard-highlight ${Insights.roleAllCardBody}`}
+            >
+              <div className="act-flexVr" style={{ padding: '0 ! important' }}>
+                <AnimatedGaugeChart
+                  dataSet={expectedBase}
+                  containerId="targetanualBase"
+                  errorLabel={true}
+                />
+              </div>
             </div>
           </div>
-          <div
-            className={`${Insights['act-graph-container']} text-center act-panelcard-highlight ${Insights.roleAllCardBody}`}
-          >
-            <div className="act-flexVr" style={{ padding: '0 ! important' }}>
-              <AnimatedGaugeChart
-                dataSet={expectedBonus}
-                containerId="TargerannualCash"
-                errorLabel={true}
-              />
-            </div>
-          </div>
-        </div>
 
-        <div>
-          <div className={`${Insights.roleAllCardHead}`}>
-            <div className={`${Insights.roleAllCardHeadContent}`}>
-              <h5 className="text-center fs-18 fw-semibold">
-                Annual Value of Stock Grant
-              </h5>
+          <div>
+            <div className={`${Insights.roleAllCardHead}`}>
+              <div className={`${Insights.roleAllCardHeadContent}`}>
+                <h5 className="text-center fs-18 fw-semibold">
+                  Annual Cash Bonus
+                </h5>
+              </div>
+            </div>
+            <div
+              className={`${Insights['act-graph-container']} text-center act-panelcard-highlight ${Insights.roleAllCardBody}`}
+            >
+              <div className="act-flexVr" style={{ padding: '0 ! important' }}>
+                <AnimatedGaugeChart
+                  dataSet={expectedBonus}
+                  containerId="TargerannualCash"
+                  errorLabel={true}
+                />
+              </div>
             </div>
           </div>
-          <div
-            className={`${Insights['act-graph-container']} text-center act-panelcard-highlight ${Insights.roleAllCardBody}`}
-          >
-            <div className="act-flexVr" style={{ padding: '0 ! important' }}>
-              <AnimatedGaugeChart
-                dataSet={expectedStock}
-                containerId="TargetannualStock"
-                errorLabel={true}
-              />
-            </div>
-          </div>
-        </div>
 
-        <div>
-          <div className={`${Insights.roleAllCardHead}`}>
-            <div className={`${Insights.roleAllCardHeadContent}`}>
-              <h5 className="text-center fs-18 fw-semibold">
-                Annual Total Salary
-              </h5>
+          <div>
+            <div className={`${Insights.roleAllCardHead}`}>
+              <div className={`${Insights.roleAllCardHeadContent}`}>
+                <h5 className="text-center fs-18 fw-semibold">
+                  Annual Value of Stock Grant
+                </h5>
+              </div>
+            </div>
+            <div
+              className={`${Insights['act-graph-container']} text-center act-panelcard-highlight ${Insights.roleAllCardBody}`}
+            >
+              <div className="act-flexVr" style={{ padding: '0 ! important' }}>
+                <AnimatedGaugeChart
+                  dataSet={expectedStock}
+                  containerId="TargetannualStock"
+                  errorLabel={true}
+                />
+              </div>
             </div>
           </div>
-          <div
-            className={`${Insights['act-graph-container']} text-center act-panelcard-highlight ${Insights.roleAllCardBody}`}
-          >
-            <div className="act-flexVr" style={{ padding: '0 ! important' }}>
-              <AnimatedGaugeChart
-                dataSet={expectedTotal}
-                containerId="TargetannualTotal"
-                errorLabel={true}
-              />
+
+          <div>
+            <div className={`${Insights.roleAllCardHead}`}>
+              <div className={`${Insights.roleAllCardHeadContent}`}>
+                <h5 className="text-center fs-18 fw-semibold">
+                  Annual Total Salary
+                </h5>
+              </div>
+            </div>
+            <div
+              className={`${Insights['act-graph-container']} text-center act-panelcard-highlight ${Insights.roleAllCardBody}`}
+            >
+              <div className="act-flexVr" style={{ padding: '0 ! important' }}>
+                <AnimatedGaugeChart
+                  dataSet={expectedTotal}
+                  containerId="TargetannualTotal"
+                  errorLabel={true}
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -247,4 +254,5 @@ const MarketContent = () => {
     </>
   )
 }
+
 export default MarketContent

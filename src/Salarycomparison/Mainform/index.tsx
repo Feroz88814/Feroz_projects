@@ -126,10 +126,10 @@ const MainForm: React.FC = () => {
   }, [paymentStatus, userLoggedIn, router, dispatch])
 
   const [userType, setUserType] = React.useState<any>(null)
-  React.useEffect(() => {
-    const type = localStorage.getItem('pathName')
-    setUserType(type)
-  }, [])
+ React.useEffect(() => {
+  const type = localStorage.getItem('pathName')
+  setUserType(type || 'executives') 
+}, [])
 
   const prepareSalaryData = (): SalaryPayload => {
     const safeParseInt = (value: any): number =>
@@ -276,10 +276,13 @@ const MainForm: React.FC = () => {
     ? !isCurrentSalaryValid || !isExpectedSalaryValid
     : !isCurrentSalaryValid || (!!expectedSalaryData && !isExpectedSalaryValid)
 
-  const tabsData = [
-    { title: 'Current Salary', key: 'Current' },
-    { title: 'Expected Salary', key: 'Expected' },
-  ]
+const tabsData = [
+  { title: 'Current Salary', key: 'Current' },
+  {
+    title: userType === 'executives' ? 'Expected Salary' : 'Targeted Salary',
+    key: 'Expected',
+  },
+]
 
   const TabContentComponent =
     activeTab === 0
@@ -355,8 +358,7 @@ const MainForm: React.FC = () => {
         closeModal={handlePaymentClose}
         onConfirm={handlePaymentConfirm}
         paymentStatus={paymentStatus}
-        setPaymentStatus={setPaymentStatus} 
-        
+        setPaymentStatus={setPaymentStatus}
       />
     </>
   )
