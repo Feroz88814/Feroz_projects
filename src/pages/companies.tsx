@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { base_url } from './api/base'
 import axios from 'axios'
 import Banner from '../Components/Home/Banner'
@@ -10,10 +10,18 @@ import BuildbestTeam from '../Components/Companies/BuildbestTeam'
 import { CommonContext } from '../Components/Common/GlobalContext'
 import Head from 'next/head'
 import BenchmarkSalary from '../Components/Home/BenchmarkSalary'
+import { useRouter } from 'next/router'
 // import GalleryComponent from '../Components/Common/ScrollSticky'
 
 const Companies = ({ data, error }: any) => {
   const { userLoggedIn,userDetails} = React.useContext(CommonContext)
+    const router = useRouter()
+useEffect(() => {
+  if (router.pathname) {
+    const cleanPath = router.pathname.replace(/^\/+/, ""); 
+    localStorage.setItem("pathName", cleanPath);
+  }
+}, [router.pathname]);
 
   if (error) {
     return (

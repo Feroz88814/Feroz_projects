@@ -7,13 +7,20 @@ import YourData from '../Components/Home/YourData'
 import SuiteLeaders from '../Components/Home/Suiteleaders'
 import { base_url } from './api/base'
 import axios from 'axios'
-import React from 'react'
+import React, { useEffect } from 'react'
 import { CommonContext } from '../Components/Common/GlobalContext'
 import PersonalizedComparison from '../Components/Home/PersonalizedComparison'
+import { useRouter } from 'next/router'
 
 export default function Home({ data, error }: any) {
   const { userLoggedIn, userDetails } = React.useContext(CommonContext)
-
+      const router = useRouter()
+useEffect(() => {
+  if (router.pathname) {
+    const cleanPath = router.pathname.replace(/^\/+/, ""); 
+    localStorage.setItem("pathName", cleanPath);
+  }
+}, [router.pathname]);
   if (error) {
     return (
       <h1 className="text-center w-100 h-100 my-5">

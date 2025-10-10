@@ -1,18 +1,17 @@
 import React from 'react'
 import MainHeader from '../../Salarycomparison/mainheader'
 import RoleBenchmarked from '../../Salarycomparison/RoleBenchmarked'
-import BenchmarkHeader from '../../Salarycomparison/RoleBenchmarked/benchmarkHeader'
 import WhyjoinActualized from '../../Salarycomparison/RoleBenchmarked/whyjoinActualized'
+import { CommonContext } from '../../Components/Common/GlobalContext'
 
 const RoleBenchmark = () => {
+  const { userLoggedIn } = React.useContext(CommonContext)
+  
   return (
     <>
       <MainHeader />
-      <div className='border-bottom pb-3'>
-        <BenchmarkHeader/>
-      </div>
       <RoleBenchmarked />
-      <WhyjoinActualized/>
+      {!userLoggedIn && <WhyjoinActualized />}
     </>
   )
 }

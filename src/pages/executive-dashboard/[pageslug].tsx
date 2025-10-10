@@ -25,6 +25,7 @@ const SalaryComparison = dynamic(
 import { isuserLoggedIn } from '../../Components/Common/Methods'
 import DashboardLayout from '../../Components/DashboardLayout/DashboardLayout'
 import { getExecNews } from '../api/dashboard'
+import RoleBenchmarked from '../../Salarycomparison/RoleBenchmarked'
 
 
 const DashboardPage = () => {
@@ -63,6 +64,8 @@ const DashboardPage = () => {
         return <Feedback />
       case 'salarycomparison':
         return <SalaryComparison />
+            case 'rolebenchmarked':
+        return <RoleBenchmarked />
       default:
         return <Dashboard />
     }

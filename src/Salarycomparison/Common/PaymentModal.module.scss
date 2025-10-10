@@ -23,9 +23,40 @@
 @keyframes slideIn {
   from {
     transform: translateX(100%);
+    opacity: 0;
   }
   to {
     transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+// Animation classes
+.fadeIn {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.slideIn {
+  animation: slideInUp 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
   }
 }
 
@@ -52,6 +83,11 @@
     border: none;
     font-size: 1.25rem;
     cursor: pointer;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.7;
+    }
 
     &:disabled {
       opacity: 0.5;
@@ -75,31 +111,47 @@
 }
 
 // Payment Processing States
-.processingContainer {
+.processingContainer,
+.successContainer,
+.errorContainer {
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
+  padding: 2rem;
 }
 
-.processingState {
+.processingState,
+.successContent,
+.errorContent {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 2rem;
   width: 100%;
+  max-width: 300px;
 }
 
+// Processing State
+.loaderContainer {
+  animation: pulse 2s infinite;
+}
 
-@keyframes spin {
-  0% {
-    transform: rotate(0deg);
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
   }
-  100% {
-    transform: rotate(360deg);
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
   }
+}
+
+.loaderGif {
+  border-radius: 50%;
 }
 
 .processingTitle {
@@ -117,13 +169,47 @@
   line-height: 1.5;
 }
 
-@keyframes scaleIn {
+.loadingDots {
+  margin-top: 1rem;
+}
+
+.loadingText {
+  color: #336cdc;
+  font-weight: 500;
+  
+  &::after {
+    content: '...';
+    animation: dots 1.5s steps(4, end) infinite;
+  }
+}
+
+@keyframes dots {
+  0%, 20% {
+    content: '.';
+  }
+  40% {
+    content: '..';
+  }
+  60%, 100% {
+    content: '...';
+  }
+}
+
+// Success State
+.successIconWrapper {
+  animation: bounceIn 0.6s ease-out;
+}
+
+@keyframes bounceIn {
   0% {
-    transform: scale(0);
+    transform: scale(0.3);
     opacity: 0;
   }
-  70% {
+  50% {
     transform: scale(1.1);
+  }
+  70% {
+    transform: scale(0.9);
   }
   100% {
     transform: scale(1);
@@ -131,8 +217,27 @@
   }
 }
 
+.successIcon {
+  filter: drop-shadow(0 4px 8px rgba(76, 175, 80, 0.3));
+}
+
+.successText {
+  animation: fadeInUp 0.5s ease-out 0.2s both;
+}
+
+@keyframes fadeInUp {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
 .successTitle {
-  color: var(--primary-blue-700, #04102b);
+  color: #2e7d32;
   font-size: 1.25rem;
   font-weight: 600;
   margin: 0;
@@ -145,6 +250,109 @@
   margin: 0;
   line-height: 1.5;
 }
+
+.progressBar {
+  width: 100%;
+  height: 4px;
+  background: #e0e0e0;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 1rem;
+}
+
+.progressFill {
+  height: 100%;
+  background: #4caf50;
+  animation: progress 2s ease-in-out forwards;
+}
+
+@keyframes progress {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+// Error State
+.errorIconWrapper {
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+.errorIcon {
+  filter: drop-shadow(0 4px 8px rgba(244, 67, 54, 0.3));
+}
+
+.errorTitle {
+  color: #d32f2f;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.errorMessage {
+  color: #6c757d;
+  font-size: 0.9rem;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.errorActions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+  width: 100%;
+}
+
+.retryButton {
+  flex: 1;
+  background: #d32f2f;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #b71c1c;
+    transform: translateY(-1px);
+  }
+}
+
+.cancelButton {
+  flex: 1;
+  background: transparent;
+  color: #6c757d;
+  border: 1px solid #6c757d;
+  border-radius: 8px;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #6c757d;
+    color: white;
+  }
+}
+
+// ... rest of your existing CSS styles (section, cardForm, footer, etc.) remain the same
 
 // Payment Form Styles
 .section {
@@ -181,11 +389,6 @@
       display: flex;
       align-items: center;
     }
-  }
-
-  .expiry {
-    font-size: 0.85rem;
-    color: #666;
   }
 }
 
@@ -281,78 +484,41 @@
     padding: 0 1rem 1rem;
   }
 
-  .processingContainer {
+  .processingContainer,
+  .successContainer,
+  .errorContainer {
     padding: 1.5rem 1rem;
     min-height: 250px;
   }
 
-  .successIcon {
-    width: 50px;
-    height: 50px;
-    font-size: 1.75rem;
+  .successIcon,
+  .errorIcon {
+    width: 60px;
+    height: 60px;
   }
 
   .processingTitle,
-  .successTitle {
+  .successTitle,
+  .errorTitle {
     font-size: 1.1rem;
   }
 
   .processingMessage,
-  .successMessage {
+  .successMessage,
+  .errorMessage {
     font-size: 0.85rem;
+  }
+
+  .errorActions {
+    flex-direction: column;
   }
 
   .footer {
     padding: 0.5rem 1rem;
-    position: relative;
-    margin-top: auto;
   }
 
   .footer .payBtn {
     font-size: 16px;
     padding: 0.5rem;
-  }
-}
-
-// Loading animation for text
-.loadingText {
-  display: inline-block;
-  position: relative;
-
-  &::after {
-    content: '...';
-    animation: dots 1.5s steps(4, end) infinite;
-  }
-}
-
-@keyframes dots {
-  0%,
-  20% {
-    content: '.';
-  }
-  40% {
-    content: '..';
-  }
-  60%,
-  100% {
-    content: '...';
-  }
-}
-
-// Ensure form elements are properly styled
-.myaccount_form {
-  .form-control {
-    border: 2px solid #e9ecef;
-    border-radius: 8px;
-
-    &:focus {
-      border-color: var(--primary-blue-400, #336cdc);
-      box-shadow: 0 0 0 0.2rem rgba(51, 108, 220, 0.1);
-    }
-  }
-
-  .text-danger {
-    font-size: 0.8rem;
-    margin-top: 0.25rem;
   }
 }

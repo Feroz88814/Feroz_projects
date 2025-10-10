@@ -1,80 +1,203 @@
 import axios from 'axios'
 import { base_url_sec, base_url_app } from './base'
-
+import Com_api from './companiesAuthactions'
+import api from './authActions' 
+import { extractDesignation } from '../../utils/salaryHelpers'
 
 const SALARY_BASE_URL = `${base_url_app}/salary-comp`
+
 
 export const getCompaniesWithDesignation = async (designation: string, search: string) => {
   try {
     const response = await axios.get(`${base_url_sec}/getCompaniesWithDesignation`, {
       params: { designation, search },
     })
-    return response.data     
+    return response.data
   } catch (error: any) {
     console.error('Error fetching companies:', error)
-    return []                 
+    return []
   }
 }
 
 
-const makeApiRequest = async (endpoint: string, data: any, headers: any = {}) => {
-  const defaultHeaders = {
-    'Content-Type': 'application/json',
-    ...headers
-  }
+const makeApiRequest = async (
+  endpoint: string,
+  data: any,
+  headers: any = {},
+  useComApi: boolean = false
+) => {
+  try {
+    const apiInstance = useComApi ? Com_api : api
 
-  console.log(` API Request to ${endpoint}:`, {
-    url: `${SALARY_BASE_URL}/${endpoint}`,
-    headers: defaultHeaders,
-    body: data
-  })
-
-  const response = await fetch(`${SALARY_BASE_URL}/${endpoint}`, {
-    method: 'POST',
-    headers: defaultHeaders,
-    body: JSON.stringify(data),
-  })
-
-  if (!response.ok) {
-    const errorText = await response.text()
-    console.error(`API Error (${endpoint}):`, {
-      status: response.status,
-      statusText: response.statusText,
-      error: errorText
+    const response = await apiInstance.post(`${SALARY_BASE_URL}/${endpoint}`, data, {
+      headers: {
+        'Content-Type': 'application/json',
+        ...headers,
+      },
     })
-    throw new Error(`${endpoint} failed: ${response.status} ${response.statusText}`)
-  }
 
-  const responseData = await response.json()
-  console.log(` API Success (${endpoint}):`, responseData)
-  return responseData
+    console.log(` API Success (${endpoint}):`, response.data)
+    return response.data
+  } catch (error: any) {
+    console.error(` API Error (${endpoint}):`, error.response || error.message)
+    throw error
+  }
 }
 
-// Payment API
-export const makePayment = async (paymentData: any, userTempId?: string | null) => {
+
+
+export const makePayment = async (
+  paymentData: any,
+  userTempId?: string | null,
+  isLoggedIn?: boolean
+) => {
+  let endpoint = 'make-payment'
   const headers: any = {}
 
-
-  if (userTempId) {
+  if (isLoggedIn) {
+    // existing user → use dedicated endpoint
+    endpoint = 'exist-user-make-payment'
+    // token will be auto-attached from interceptor
+  } else if (userTempId) {
+    // guest users → fingerprint required
     headers['x-clientfingerprint'] = userTempId
   }
 
-  return makeApiRequest('make-payment', paymentData, headers)
+  return makeApiRequest(endpoint, paymentData, headers)
 }
 
-// Create Salary Comparison API
-export const createSalaryComparison = async (salaryData: any, userTempId?: string | null, isLoggedIn?: boolean) => {
+
+// -------------------------
+// Create Salary Comparison
+// -------------------------
+export const createSalaryComparison = async (
+  salaryData: any,
+  userTempId?: string | null,
+  isLoggedIn?: boolean,
+  userType?: string
+) => {
+  let endpoint = 'create'
   const headers: any = {}
 
-  // Add temp token only for non-logged in users
-  if (userTempId && !isLoggedIn) {
+  if (isLoggedIn) {
+    endpoint = 'existing-user-create'
+  } else if (userTempId) {
     headers['x-clientfingerprint'] = userTempId
   }
 
-  // For logged in users, add authentication header here when needed
-  // if (isLoggedIn) {
-  //   headers['Authorization'] = `Bearer ${getAuthToken()}`
-  // }
+  const useComApi = userType === 'companieslite'
 
-  return makeApiRequest('create', salaryData, headers)
+  return makeApiRequest(endpoint, salaryData, headers, useComApi)
+}
+
+export const getSalaryComparisonById = async (
+  comparisonId: string,
+  userTempId?: string | null,
+  isLoggedIn?: boolean
+) => {
+  try {
+    const headers: any = {}
+    let endpoint = ""
+
+    if (isLoggedIn) {
+      endpoint = `exist-user-getSal/${comparisonId}`
+      console.log(`Fetching salary comparison for logged-in user: ${endpoint}`)
+      const response = await api.get(`${SALARY_BASE_URL}/${endpoint}`, { headers })
+      console.log('Logged-in user response:', response.data)
+      return response.data
+    } else if (userTempId) {
+      endpoint = `new-user-getSal/${comparisonId}`
+      headers["x-clientfingerprint"] = userTempId
+      console.log(`Fetching salary comparison for guest user: ${endpoint}`, { userTempId })
+      const response = await Com_api.get(`${SALARY_BASE_URL}/${endpoint}`, { headers })
+      console.log('Guest user response:', response.data)
+      return response.data
+    } else {
+      throw new Error("Unable to determine user type for fetching salary comparison")
+    }
+  } catch (error: any) {
+    console.error(`Error in getSalaryComparisonById:`, error.response?.data || error.message)
+    throw error
+  }
+}
+export const getExecutiveSalaryComparisonWithSelectedCompanies = async (
+  salaryData: any
+) => {
+  try {
+    const designation = extractDesignation(salaryData.role)
+    const response = await axios.get(
+      `${base_url_sec}/getExecutiveSalaryComparisonWithSelectedCompanies`,
+      {
+        params: {
+          designation,
+          salary: salaryData.totalSalary,
+          selected_companies: salaryData.selectedCompanies.join('; '),
+        },
+      },
+    )
+    return response.data
+  } catch (error: any) {
+    console.error('Error fetching salary comparison:', error)
+    throw error
+  }
+}
+
+export const getExecutiveBonusComparisonWithSelectedCompanies = async (data: any) => {
+  try {
+    const designation = extractDesignation(data.role)
+    const response = await axios.get(
+      `${base_url_sec}/getExecutiveBonusComparisonWithSelectedCompanies`,
+      {
+        params: {
+          designation,
+          CashBonusVal: data.cashBonus,
+          selected_companies: data.selectedCompanies.join('; '),
+        },
+      }
+    )
+    return response.data
+  } catch (error: any) {
+    console.error('Error fetching bonus comparison:', error)
+    throw error
+  }
+}
+
+export const getExecutiveStockGrantComparisonWithSelectedCompanies = async (data: any) => {
+  try {
+    const designation = extractDesignation(data.role)
+    const response = await axios.get(
+      `${base_url_sec}/getExecutiveStockGrantComparisonWithSelectedCompanies`,
+      {
+        params: {
+          designation,
+          AnnualStockGrandVal: data.stockGrant,
+          selected_companies: data.selectedCompanies.join('; '),
+        },
+      }
+    )
+    return response.data
+  } catch (error: any) {
+    console.error('Error fetching stock grant comparison:', error)
+    throw error
+  }
+}
+
+export const getTotalCompensationPercentile = async (data: any) => {
+  try {
+    const designation = extractDesignation(data.role)
+    const response = await axios.get(
+      `${base_url_sec}/getTotalCompensationPercentile`,
+      {
+        params: {
+          designation,
+          total_comp: data.total_comp,
+          selected_companies: data.selectedCompanies.join('; '),
+        },
+      }
+    )
+    return response.data
+  } catch (error: any) {
+    console.error('Error fetching total comp percentile:', error)
+    throw error
+  }
 }

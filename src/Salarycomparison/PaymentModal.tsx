@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import styles from '../Salarycomparison/Common/PaymentModal.module.scss'
 import { CommonContext } from '../Components/Common/GlobalContext'
 import { Formik, Form, Field, ErrorMessage } from 'formik'
@@ -7,12 +7,22 @@ import Image from 'next/image'
 import Visa from '../../public/images/SalaryComparison/visa.png'
 import paymentSuccess from '../../public/images/SalaryComparison/payment.png'
 import Loader from '../../public/images/SalaryComparison/loader.gif'
+import ErrorIcon from '../../public/images/SalaryComparison/Danger_Circle.svg'
 
 interface PaymentModalProps {
   isOpen: boolean
   closeModal: () => void
   onConfirm: (values: any) => void
-  paymentStatus: 'idle' | 'processing' | 'success'
+  paymentStatus: 'idle' | 'processing' | 'success' | 'error'
+  setPaymentStatus: (status: 'idle' | 'processing' | 'success' | 'error') => void
+}
+
+interface PaymentFormValues {
+  cardName: string
+  cardNumber: string
+  expiry: string
+  cvc: string
+  saveCard: boolean
 }
 
 const PaymentModal: React.FC<PaymentModalProps> = ({
@@ -20,11 +30,61 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   closeModal,
   onConfirm,
   paymentStatus,
+  setPaymentStatus,
 }) => {
   const { userLoggedIn } = React.useContext(CommonContext)
   const [selectedMethod, setSelectedMethod] = useState<'saved' | 'card'>(
     userLoggedIn ? 'saved' : 'card',
   )
+  const [showSuccess, setShowSuccess] = useState(false)
+  const [showError, setShowError] = useState(false)
+  const [errorMessage, setErrorMessage] = useState('')
+  const [savedCards, setSavedCards] = useState<any[]>([])
+  const [formValid, setFormValid] = useState(false)
+
+  // Load saved cards from localStorage on component mount
+  useEffect(() => {
+    if (userLoggedIn) {
+      const saved = localStorage.getItem('savedPaymentMethods')
+      if (saved) {
+        try {
+          const parsedCards = JSON.parse(saved)
+          setSavedCards(parsedCards)
+          
+          // If there are saved cards, set the first one as selected by default
+          if (parsedCards.length > 0) {
+            setSelectedMethod('saved')
+          }
+        } catch (error) {
+          console.error('Error loading saved payment methods:', error)
+        }
+      }
+    }
+  }, [userLoggedIn])
+
+  // Handle payment status changes with transitions
+  useEffect(() => {
+    if (paymentStatus === 'success') {
+      setShowSuccess(true)
+      setShowError(false)
+    } else if (paymentStatus === 'error') {
+      setShowError(true)
+      setShowSuccess(false)
+    } else {
+      setShowSuccess(false)
+      setShowError(false)
+    }
+  }, [paymentStatus])
+
+  // Reset states when modal closes
+  useEffect(() => {
+    if (!isOpen) {
+      setShowSuccess(false)
+      setShowError(false)
+      setErrorMessage('')
+      setFormValid(false)
+    }
+  }, [isOpen])
 
   // Yup validation schema
   const PaymentSchema = Yup.object().shape({
@@ -53,12 +113,92 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
     saveCard: Yup.boolean(),
   })
 
-  const initialValues = {
+  const initialValues: PaymentFormValues = {
     cardName: '',
     cardNumber: '',
     expiry: '',
     cvc: '',
     saveCard: false,
+  }
+
+  const handleFormSubmit = (values: PaymentFormValues) => {
+    console.log('Form submitted with values:', values)
+    
+    // If user wants to save card and is logged in, save the payment method
+    if (values.saveCard && userLoggedIn && selectedMethod === 'card') {
+      savePaymentMethod(values)
+    }
+    
+    onConfirm(values)
+  }
+
+  const savePaymentMethod = (cardData: PaymentFormValues) => {
+    try {
+      const cardToSave = {
+        id: Date.now().toString(),
+        type: 'visa', // You can detect card type based on card number
+        lastFour: cardData.cardNumber.slice(-4),
+        expiry: cardData.expiry,
+        name: cardData.cardName,
+        savedAt: new Date().toISOString()
+      }
+
+      const updatedCards = [...savedCards, cardToSave]
+      setSavedCards(updatedCards)
+      
+      // Save to localStorage
+      localStorage.setItem('savedPaymentMethods', JSON.stringify(updatedCards))
+      
+      console.log('Payment method saved successfully')
+    } catch (error) {
+      console.error('Error saving payment method:', error)
+    }
+  }
+
+  const getCardIcon = (cardType: string) => {
+    // You can add more card types here
+    switch (cardType.toLowerCase()) {
+      case 'visa':
+        return Visa
+      default:
+        return Visa
+    }
+  }
+
+  const formatExpiry = (expiry: string) => {
+    if (!expiry) return ''
+    return expiry.replace('-', '/')
+  }
+
+  const handleRetryPayment = () => {
+    // Reset all states to show the payment form again
+    setShowError(false)
+    setErrorMessage('')
+    setPaymentStatus('idle') // This will now work
+  }
+
+  const handleSavedCardSelect = () => {
+    setSelectedMethod('saved')
+    setFormValid(true) // Saved method is always valid
+  }
+
+  const handleNewCardSelect = () => {
+    setSelectedMethod('card')
+    setFormValid(false) // Reset validation for new card
+  }
+
+  // Function to validate form and update formValid state
+  const validateForm = (values: PaymentFormValues, errors: any) => {
+    if (selectedMethod === 'saved') {
+      setFormValid(true)
+      return
+    }
+
+    // For card method, check if all required fields are filled and valid
+    const hasErrors = Object.keys(errors).length > 0
+    const allFieldsFilled = values.cardName && values.cardNumber && values.expiry && values.cvc
+    
+    setFormValid(!hasErrors && !!allFieldsFilled)
   }
 
   if (!isOpen) return null
@@ -79,100 +219,159 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
         </div>
 
         <div className={styles.contentWrapper}>
-          {paymentStatus === 'processing' || paymentStatus === 'success' ? (
-            <div className={styles.processingContainer}>
-              {paymentStatus === 'success' ? (
-                // Success State with Image
-                <div className="d-grid gap-3">
-                  <div>
-                    <Image
-                      src={paymentSuccess}
-                      alt="Payment Successful"
-                      width={80}
-                      height={80}
-                      className={styles.successIcon}
-                    />
-                  </div>
-                  <div className="pt-3">
-                    <h3 className={styles.successTitle}>Payment Successful!</h3>
-                    <p className={styles.successMessage}>
-                      Your payment has been processed successfully.
-                      <br />
-                      Redirecting to dashboard...
-                    </p>
+          {/* Processing State */}
+          {paymentStatus === 'processing' && (
+            <div className={`${styles.processingContainer} ${styles.fadeIn}`}>
+              <div className={styles.processingState}>
+                <div className={styles.loaderContainer}>
+                  <Image
+                    src={Loader}
+                    alt="Processing payment"
+                    width={80}
+                    height={80}
+                    className={styles.loaderGif}
+                  />
+                </div>
+                <div>
+                  <h3 className={styles.processingTitle}>
+                    Payment in progress
+                  </h3>
+                  <p className={styles.processingMessage}>
+                    Please wait while we process your payment.
+                    <br />
+                    Do not close this window.
+                  </p>
+                  <div className={styles.loadingDots}>
+                    <span className={styles.loadingText}>Processing</span>
                   </div>
                 </div>
-              ) : (
-                // Processing State with Loader GIF
-                <div className={styles.processingState}>
-                  <div className={styles.loaderContainer}>
-                    <Image
-                      src={Loader}
-                      alt="Processing payment"
-                      width={80}
-                      height={80}
-                      className={styles.loaderGif}
-                    />
-                  </div>
-                  <div>
-                    <h3 className={styles.processingTitle}>
-                      Payment in progress
-                    </h3>
-                    <p className={styles.processingMessage}>
-                      Please wait while we process your payment.
-                      <br />
-                      Do not close this window.
-                    </p>
-                  </div>
-                </div>
-              )}
+              </div>
             </div>
-          ) : (
-            // Payment Form
-            <div className={styles.body}>
+          )}
+
+          {/* Success State */}
+          {paymentStatus === 'success' && showSuccess && (
+            <div className={`${styles.successContainer} ${styles.slideIn}`}>
+              <div className={styles.successContent}>
+                <div className={styles.successIconWrapper}>
+                  <Image
+                    src={paymentSuccess}
+                    alt="Payment Successful"
+                    width={80}
+                    height={80}
+                    className={styles.successIcon}
+                  />
+                </div>
+                <div className={styles.successText}>
+                  <h3 className={styles.successTitle}>Payment Successful!</h3>
+                  <p className={styles.successMessage}>
+                    Your payment has been processed successfully.
+                    <br />
+                    {userLoggedIn && selectedMethod === 'card' && initialValues.saveCard && 
+                      'Your card details have been saved for future payments.'
+                    }
+                    <br />
+                    Redirecting to dashboard...
+                  </p>
+                </div>
+                <div className={styles.progressBar}>
+                  <div className={styles.progressFill}></div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Error State */}
+          {paymentStatus === 'error' && showError && (
+            <div className={`${styles.errorContainer} ${styles.slideIn}`}>
+              <div className={styles.errorContent}>
+                <div className={styles.errorIconWrapper}>
+                  <Image
+                    src={ErrorIcon}
+                    alt="Payment Failed"
+                    width={80}
+                    height={80}
+                    className={styles.errorIcon}
+                  />
+                </div>
+                <div className={styles.errorText}>
+                  <h3 className={styles.errorTitle}>Payment Failed</h3>
+                  <p className={styles.errorMessage}>
+                    {errorMessage || 'There was an issue processing your payment. Please try again.'}
+                  </p>
+                </div>
+                <div className={styles.errorActions}>
+                  <button
+                    onClick={handleRetryPayment}
+                    className={styles.retryButton}
+                  >
+                    Try Again
+                  </button>
+                  <button
+                    onClick={closeModal}
+                    className={styles.cancelButton}
+                  >
+                    Cancel
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Payment Form (Idle State) */}
+          {paymentStatus === 'idle' && !showError && (
+            <div className={`${styles.body} ${styles.fadeIn}`}>
               <Formik
                 initialValues={initialValues}
                 validationSchema={PaymentSchema}
-                onSubmit={(values) => {
-                  console.log('Form submitted with values:', values)
-                  onConfirm(values)
-                }}
+                onSubmit={handleFormSubmit}
                 validateOnChange={true}
                 validateOnBlur={true}
               >
                 {({
                   handleSubmit,
-                  isValid,
-                  dirty,
                   errors,
                   touched,
                   values,
-                }) => (
-                  <>
+                  setFieldValue,
+                }) => {
+                  // Update form validation status when values or errors change
+                  useEffect(() => {
+                    validateForm(values, errors)
+                  }, [values, errors])
+
+                  return (
                     <Form onSubmit={handleSubmit} id="payment-form">
-                      {userLoggedIn && (
+                      {/* Saved Payment Methods - Only show for logged-in users with saved cards */}
+                      {userLoggedIn && savedCards.length > 0 && (
                         <>
                           <div className={styles.section}>
                             <h4>Saved details</h4>
-                            <label
-                              className={`${styles.option} comparisonHeading w-100`}
-                            >
-                              <input
-                                type="radio"
-                                name="paymentMethod"
-                                checked={selectedMethod === 'saved'}
-                                onChange={() => setSelectedMethod('saved')}
-                              />
-                              <span>
-                                <Image
-                                  height={25}
-                                  width={55}
-                                  src={Visa}
-                                  alt="Visa"
+                            {savedCards.map((card) => (
+                              <label
+                                key={card.id}
+                                className={`${styles.option} comparisonHeading w-100`}
+                              >
+                                <input
+                                  type="radio"
+                                  name="paymentMethod"
+                                  checked={selectedMethod === 'saved'}
+                                  onChange={handleSavedCardSelect}
                                 />
-                                &nbsp; Visa **** 8243
-                              </span>
-                            </label>
+                                <span>
+                                  <Image
+                                    height={25}
+                                    width={55}
+                                    src={getCardIcon(card.type)}
+                                    alt={card.type}
+                                  />
+                                  &nbsp; {card.type.charAt(0).toUpperCase() + card.type.slice(1)} **** {card.lastFour}
+                                  <span className={styles.expiry}>
+                                    &nbsp; Expires {formatExpiry(card.expiry)}
+                                  </span>
+                                </span>
+                              </label>
+                            ))}
                           </div>
                           <hr />
                         </>
@@ -188,7 +387,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                             type="radio"
                             name="paymentMethod"
                             checked={selectedMethod === 'card'}
-                            onChange={() => setSelectedMethod('card')}
+                            onChange={handleNewCardSelect}
                           />
                           <span>Credit/Debit Card</span>
                         </label>
@@ -230,6 +429,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                                   : ''
                               }`}
                               placeholder=" "
+                              maxLength={16}
                             />
                             <label htmlFor="cardNumber">Card Number</label>
                             <ErrorMessage
@@ -251,8 +451,9 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                                     : ''
                                 }`}
                                 placeholder=" "
+                                maxLength={5}
                               />
-                              <label htmlFor="expiry">Expiry Date</label>
+                              <label htmlFor="expiry">Expiry Date (MM/YY)</label>
                               <ErrorMessage
                                 name="expiry"
                                 component="div"
@@ -269,6 +470,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                                   errors.cvc && touched.cvc ? 'is-invalid' : ''
                                 }`}
                                 placeholder=" "
+                                maxLength={4}
                               />
                               <label htmlFor="cvc">CVC</label>
                               <ErrorMessage
@@ -279,6 +481,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                             </div>
                           </div>
 
+                          {/* Save Card Option - Only show for logged-in users */}
                           {userLoggedIn && (
                             <div className="form-check mt-2">
                               <Field
@@ -298,13 +501,15 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                         </div>
                       )}
                     </Form>
-                  </>
-                )}
+                  )
+                }}
               </Formik>
             </div>
           )}
         </div>
-        {paymentStatus === 'idle' && (
+
+        {/* Footer with Pay Button (only show in idle state) */}
+        {paymentStatus === 'idle' && !showError && (
           <div className={styles.footer}>
             <button
               type="button"
@@ -312,12 +517,14 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
               onClick={() => {
                 console.log('Make Payment button clicked')
 
-                if (selectedMethod === 'saved') {
-                  // Use saved payment method
-                  console.log('Using saved payment method')
-                  onConfirm({ method: 'saved' })
+                if (selectedMethod === 'saved' && savedCards.length > 0) {
+                  // Use the first saved card (you can enhance this to let users select which saved card to use)
+                  const savedCard = savedCards[0]
+                  onConfirm({ 
+                    method: 'saved',
+                    savedCardId: savedCard.id 
+                  })
                 } else {
-                  // Trigger form submission for card payment
                   const form = document.getElementById(
                     'payment-form',
                   ) as HTMLFormElement
@@ -328,6 +535,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                   }
                 }
               }}
+              disabled={!formValid}
             >
               Make Payment →
             </button>

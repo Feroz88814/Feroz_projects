@@ -2,122 +2,71 @@ import React, { useEffect, useState } from 'react'
 import Insights from '../../Salarycomparison/RoleBenchmarked/benchmark.module.scss'
 import dynamic from 'next/dynamic'
 import {
-  getAnnualStockGrantComparisonData,
-  getExecutiveBonusComparisonData,
-  getExecutiveSalaryComparisonData,
-} from '../../pages/api/onboardingSec'
-import { getLoggedInUser } from '../../pages/api/dashboard'
-//import { calculatePercentages } from '../../../Common/Methods'
-// const BarChart = dynamic(() => import('../../../Common/BarGraph/BarChart'), {
-//   ssr: false,
-// })
+  getExecutiveBonusComparisonWithSelectedCompanies,
+  getExecutiveSalaryComparisonWithSelectedCompanies,
+  getExecutiveStockGrantComparisonWithSelectedCompanies,
+  getSalaryComparisonById,
+  getTotalCompensationPercentile,
+} from '../../pages/api/salaryComparison'
+import { prepareComparisonPayload } from '../../utils/salaryHelpers'
+import { CommonContext } from '../../Components/Common/GlobalContext'
+import { getUserTempToken } from '../../pages/api/onboarding'
+import { useComparisonData } from '../../pages/salarycomparison/useComparison'
+
 const AnimatedGaugeChart = dynamic(
   () => import('../../Components/Common/SpeedMeter/AnimatedGaugeChart'),
   { ssr: false },
 )
 
-const MarketContent = ({ dashData }: any) => {
-  const [baseSalary, setBaseSalary] = useState<any>()
-  const [targetBonus, setTargetbouns] = useState<any>()
-  const [annualStock, setAnnualstock] = useState<any>()
+const MarketContent = () => {
+  const { userLoggedIn } = React.useContext(CommonContext)
+  const {
+    baseSalary,
+    cashBonus,
+    stockGrant,
+    totalSalary,
+    expectedBase,
+    expectedBonus,
+    expectedStock,
+    expectedTotal,
+    fetchComparisonData,
+  } = useComparisonData()
+
   useEffect(() => {
-    const loggedInuser: any = getLoggedInUser()
-    if (loggedInuser) {
-      const userType = JSON.parse(loggedInuser).user_type
-      const getrole: any = Object.values(dashData).filter(
-        (value: any) =>
-          value?.answer_type === 'cRole' || value?.answer_type === 'myManager',
-      )
-      const mystring =
-        typeof getrole?.[0]?.answer === 'string'
-          ? getrole?.[0]?.answer
-          : getrole?.[0]?.answer?.[0]
-      const getTitle = mystring?.match(/\((.*?)\)/)
+    const fetchSalaryData = async () => {
+      try {
+        const comparisonId = localStorage.getItem('salaryCompId')
+        let userTempId: string | null = null
 
-      const getIndustry: any = Object.values(dashData).filter(
-        (value: any) =>
-          value?.answer_type === 'userType' ||
-          value?.answer_type === 'industry' ||
-          value?.answer_type === 'cIndustry' ||
-          value?.answer_type === 'cLIndustry',
-      )
-      const industryValue = getIndustry?.[0]?.answer
-      const annualbasesalary: any =
-        dashData &&
-        Object.values(dashData).filter(
-          (value: any) => value?.answer_type === 'annualbasesalary',
-        )
-      const salValue = annualbasesalary?.[0]?.answer
-      const getRevenue: any = Object.values(dashData).filter(
-        (value: any) =>
-          value?.answer_type === 'revenue' ||
-          value?.answer_type === 'cLRevenue' ||
-          value?.answer_type === 'Crevenue',
-      )
-      const revenueValue = getRevenue?.[0]?.answer
-      const reqBody = {
-        industry:
-          typeof industryValue === 'object' ? industryValue[0] : industryValue,
-        revenue:
-          typeof revenueValue === 'object' ? revenueValue[0] : revenueValue,
-        designation: userType != 'CEO' ? getTitle?.[1] : userType,
-        salary: typeof salValue === 'object' ? salValue[0] : salValue,
-      }
-      getExecutiveSalaryComparisonData(reqBody)
-        .then((res: any) => {
-          setBaseSalary(res.data?.Yours || 0)
-        })
-        .catch((err: any) => console.log(err))
-
-      const getTargetbonus: any = Object.values(dashData).filter((itm: any) => {
-        if (itm.answer_type === 'targetBonus') {
-          return itm
+        if (!userLoggedIn) {
+          const tempToken = await getUserTempToken()
+          userTempId = tempToken?.data?.data?.[0]?.user_temp_id || null
         }
-      })
-      const cashBonus = getTargetbonus?.[0]?.answer
-      // const cashBonus = calculatePercentages(
-      //   typeof salValue === 'object' ? salValue?.[0] : salValue,
-      //   typeof getTargetbonus === 'object' ? getPrc?.[0] : getPrc,
-      // )
-      const reqBodyCash = {
-        ...reqBody,
-        CashBonusVal: Math.round(cashBonus) || 0,
-      }
-      getExecutiveBonusComparisonData(reqBodyCash)
-        .then((res: any) => {
-          // const salChart = {
-          //   median: 40,
-          //   Yours: res.data?.Yours || 0,
-          //   '90th_Percentile': 90,
-          // }
-          setTargetbouns(res.data?.Yours || 0)
-        })
-        .catch((error: any) => {
-          console.log('error', error)
-        })
 
-      const getValueofStock: any = Object.values(dashData).filter(
-        (value: any) => value?.answer_type === 'annualvalueofstock',
-      )
-      const stockValue = getValueofStock?.[0]?.answer
+        if (!comparisonId) return
 
-      const reqBodyStock = {
-        ...reqBody,
-        AnnualStockGrandVal:
-          typeof stockValue === 'object' ? stockValue[0] : stockValue,
+        const response = await getSalaryComparisonById(
+          comparisonId,
+          userTempId,
+          userLoggedIn,
+        )
+        const { current_salary, expected_salary } = response?.data || {}
+
+        if (current_salary) {
+          await fetchComparisonData(current_salary, expected_salary)
+        }
+      } catch (err) {
+        console.error('Error fetching salary comparison:', err)
       }
-      getAnnualStockGrantComparisonData(reqBodyStock)
-        .then((res: any) => {
-          setAnnualstock(res.data?.Yours || 0)
-        })
-        .catch((error: any) => {
-          console.log('error', error, targetBonus)
-        })
     }
-  }, [dashData])
+
+    fetchSalaryData()
+  }, [userLoggedIn])
+
+  console.log('--base--', expectedBase)
   return (
     <>
-      <h4 className='fs-24 fw-semibold'>Current Salary</h4>
+      <h4 className="fs-24 fw-semibold">Current Salary Data</h4>
       <div
         className={`${Insights['act-thumbnail-group']} ${Insights.tabs_css_alignment}`}
       >
@@ -155,7 +104,7 @@ const MarketContent = ({ dashData }: any) => {
           >
             <div className="act-flexVr" style={{ padding: '0 ! important' }}>
               <AnimatedGaugeChart
-                dataSet={baseSalary}
+                dataSet={cashBonus}
                 containerId="annualCash"
                 errorLabel={true}
               />
@@ -176,7 +125,7 @@ const MarketContent = ({ dashData }: any) => {
           >
             <div className="act-flexVr" style={{ padding: '0 ! important' }}>
               <AnimatedGaugeChart
-                dataSet={baseSalary}
+                dataSet={stockGrant}
                 containerId="annualStock"
                 errorLabel={true}
               />
@@ -197,7 +146,7 @@ const MarketContent = ({ dashData }: any) => {
           >
             <div className="act-flexVr" style={{ padding: '0 ! important' }}>
               <AnimatedGaugeChart
-                dataSet={baseSalary}
+                dataSet={totalSalary}
                 containerId="annualTotal"
                 errorLabel={true}
               />
@@ -205,7 +154,9 @@ const MarketContent = ({ dashData }: any) => {
           </div>
         </div>
       </div>
-         <h4 className='fs-24 fw-semibold'>Target Salary</h4>
+      <h4 className="fs-24 fw-semibold">
+        {userLoggedIn ? 'Expected Salary Data' : 'Targeted Salary'}
+      </h4>
       <div
         className={`${Insights['act-thumbnail-group']} ${Insights.tabs_css_alignment}`}
       >
@@ -222,7 +173,7 @@ const MarketContent = ({ dashData }: any) => {
           >
             <div className="act-flexVr" style={{ padding: '0 ! important' }}>
               <AnimatedGaugeChart
-                dataSet={baseSalary}
+                dataSet={expectedBase}
                 containerId="targetanualBase"
                 errorLabel={true}
               />
@@ -243,7 +194,7 @@ const MarketContent = ({ dashData }: any) => {
           >
             <div className="act-flexVr" style={{ padding: '0 ! important' }}>
               <AnimatedGaugeChart
-                dataSet={baseSalary}
+                dataSet={expectedBonus}
                 containerId="TargerannualCash"
                 errorLabel={true}
               />
@@ -264,7 +215,7 @@ const MarketContent = ({ dashData }: any) => {
           >
             <div className="act-flexVr" style={{ padding: '0 ! important' }}>
               <AnimatedGaugeChart
-                dataSet={baseSalary}
+                dataSet={expectedStock}
                 containerId="TargetannualStock"
                 errorLabel={true}
               />
@@ -285,7 +236,7 @@ const MarketContent = ({ dashData }: any) => {
           >
             <div className="act-flexVr" style={{ padding: '0 ! important' }}>
               <AnimatedGaugeChart
-                dataSet={baseSalary}
+                dataSet={expectedTotal}
                 containerId="TargetannualTotal"
                 errorLabel={true}
               />

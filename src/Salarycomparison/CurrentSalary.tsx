@@ -566,7 +566,7 @@ const CurrentSalary = ({ data, curCompany }: any) => {
               {/* Company List */}
               {searchText && values.role && (
                 <Card
-                  className={`mt-3 p-3 border-0 rounded-0 ${styles.form_card_box}`}
+                  className={`mt-3 p-3 border-0 rounded-0 w-50 ${styles.form_card_box}`}
                 >
                   {loading ? (
                     <p className="text-muted fs-14 mb-3">

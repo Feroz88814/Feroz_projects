@@ -9,6 +9,7 @@ import { Gatekeeper } from '../../../Components/Common/GateKeeper'
 import { getLoggedInUser, getNews } from '../../api/companiesLite'
 import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
 import SalaryComparison from '../../../Companydashboard/salarycomparison'
+import RoleBenchmarked from '../../../Salarycomparison/RoleBenchmarked'
 
 const DashboardPage = () => {
   const router = useRouter()
@@ -46,6 +47,8 @@ const DashboardPage = () => {
         return <MyAccountCompanies />
       case 'salarycomparison':
         return <SalaryComparison />
+              case 'rolebenchmarked':
+        return <RoleBenchmarked />
       default:
         return <Dashboard />
     }

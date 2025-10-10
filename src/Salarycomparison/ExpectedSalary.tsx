@@ -20,7 +20,6 @@ import RoleErrorMessage from './Common/RoleErrorMessage'
 import WarningSign from '../Components/Common/WarningSign'
 import ScrollToFieldError from '../Components/Common/ScrollToFieldError'
 
-
 const highlightMatchingText = (text: string, searchTerm: string) => {
   if (!searchTerm.trim()) return text
 
@@ -43,6 +42,7 @@ const highlightMatchingText = (text: string, searchTerm: string) => {
   )
 }
 const ExpectedSalary = ({ data, curCompany }: any) => {
+    console.log(curCompany)
   const dispatch = useDispatch()
   const options = data?.options?.roles || []
 
@@ -57,24 +57,21 @@ const ExpectedSalary = ({ data, curCompany }: any) => {
     base_salary: expectedSalary?.base_salary || '',
     cash_bonus: expectedSalary?.cash_bonus || '',
     stock_grant: expectedSalary?.stock_grant || '',
-    role:
-      expectedSalary?.role !== undefined
-        ? expectedSalary.role
-        : curCompany?.role || '',
+    role: expectedSalary?.role || '',
   }
 
-//   const validationSchema = Yup.object({
-//     base_salary: Yup.number()
-//       .typeError('Enter valid salary')
-//       .required('Enter your annual base salary'),
-//     cash_bonus: Yup.number()
-//       .typeError('Enter valid bonus')
-//       .required('Enter your annual cash bonus'),
-//     stock_grant: Yup.number()
-//       .typeError('Enter valid stock value')
-//       .required('Enter your annual stock grant'),
-//     role: Yup.string().required('Select your role title'),
-//   })
+  //   const validationSchema = Yup.object({
+  //     base_salary: Yup.number()
+  //       .typeError('Enter valid salary')
+  //       .required('Enter your annual base salary'),
+  //     cash_bonus: Yup.number()
+  //       .typeError('Enter valid bonus')
+  //       .required('Enter your annual cash bonus'),
+  //     stock_grant: Yup.number()
+  //       .typeError('Enter valid stock value')
+  //       .required('Enter your annual stock grant'),
+  //     role: Yup.string().required('Select your role title'),
+  //   })
 
   const [loading, setLoading] = useState(false)
   const [searchInput, setSearchInput] = useState('')
@@ -493,7 +490,7 @@ const ExpectedSalary = ({ data, curCompany }: any) => {
               {/* Company List */}
               {searchText && values.role && (
                 <Card
-                  className={`mt-3 p-3 border-0 rounded-0 ${styles.form_card_box}`}
+                  className={`mt-3 p-3 border-0 rounded-0 w-50 ${styles.form_card_box}`}
                 >
                   {loading ? (
                     <p className="text-muted fs-14 mb-3">

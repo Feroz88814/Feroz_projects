@@ -1,5 +1,5 @@
 import axios from 'axios'
-import React from 'react'
+import React, { useEffect } from 'react'
 import { base_url } from '../api/base'
 import Banner from '../../Components/Home/Banner'
 import BuildPortfolio from '../../Components/Executive/Porfolio'
@@ -10,10 +10,16 @@ import ExecCheckMembership from '../../Components/Executive/checkMemb'
 import { CommonContext } from '../../Components/Common/GlobalContext'
 import Head from 'next/head'
 import PersonalizedComparison from '../../Components/Home/PersonalizedComparison'
+import { useRouter } from 'next/router'
 
 const Executives = ({ data, error }: any) => {
-    const { userLoggedIn, userDetails } = React.useContext(CommonContext)
-
+  const { userLoggedIn, userDetails } = React.useContext(CommonContext)
+  const router = useRouter()
+  useEffect(() => {
+      const cleanPath = router.pathname.replace(/^\/+/, '')
+      localStorage.setItem('pathName', cleanPath)
+    
+  }, [router.pathname])
   if (error) {
     return (
       <h1 className="text-center w-100 h-100 my-5">
@@ -56,7 +62,7 @@ const Executives = ({ data, error }: any) => {
         subText={data.card_with_image_and_button.content}
         buttonText={data.card_with_image_and_button.ctaTxt}
         // buttonURL={data.card_with_image_and_button.ctaLink}
-         buttonURL={
+        buttonURL={
           userLoggedIn
             ? `/${
                 userDetails?.company_id
