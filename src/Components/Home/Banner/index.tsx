@@ -169,15 +169,17 @@ const Banner: React.FC<BannerProps> = ({
                       >
                         {buttonText}
                       </Link>
-                      {!userLoggedIn && (
-                        <Link
-                          href={comparisonURL || '/'}
-                          className={`${gradientStyle.act_persBtn} act-btn text-white align-content-center mt-4 mt-md-5 gsp-link`}
-                        >
-                          <NewBadge />
-                          {comparisonButton}
-                        </Link>
-                      )}
+                      {!userLoggedIn &&
+                        typeof window !== 'undefined' &&
+                        window.location.hostname !== 'actualized.ai' && (
+                          <Link
+                            href={comparisonURL || '/'}
+                            className={`${gradientStyle.act_persBtn} act-btn text-white align-content-center mt-4 mt-md-5 gsp-link`}
+                          >
+                            <NewBadge />
+                            {comparisonButton}
+                          </Link>
+                        )}
                     </div>
                   )}
                 </Col>
@@ -213,15 +215,17 @@ const Banner: React.FC<BannerProps> = ({
                         >
                           {buttonText2}
                         </Link>
-                        {!userLoggedIn && (
-                          <Link
-                            href={comparisonURL || '/'}
-                            className={`${gradientStyle.act_persBtn} act-btn text-white align-content-center mt-4 mt-md-5 gsp-link`}
-                          >
-                            <NewBadge />
-                            {comparisonButton}
-                          </Link>
-                        )}
+                        {!userLoggedIn &&
+                          typeof window !== 'undefined' &&
+                          window.location.hostname !== 'actualized.ai' && (
+                            <Link
+                              href={comparisonURL || '/'}
+                              className={`${gradientStyle.act_persBtn} act-btn text-white align-content-center mt-4 mt-md-5 gsp-link`}
+                            >
+                              <NewBadge />
+                              {comparisonButton}
+                            </Link>
+                          )}
                       </div>
                     )}
                   </div>
@@ -247,15 +251,17 @@ const Banner: React.FC<BannerProps> = ({
                       >
                         {buttonText}
                       </Link>
-                      {!userLoggedIn && (
-                        <Link
-                          href={comparisonURL || '/'}
-                          className={`${gradientStyle.act_persBtn} act-btn text-white align-content-center mt-4 mt-md-5 gsp-link`}
-                        >
-                          <NewBadge />
-                          {comparisonButton}
-                        </Link>
-                      )}
+                      {!userLoggedIn &&
+                        typeof window !== 'undefined' &&
+                        window.location.hostname !== 'actualized.ai' && (
+                          <Link
+                            href={comparisonURL || '/'}
+                            className={`${gradientStyle.act_persBtn} act-btn text-white align-content-center mt-4 mt-md-5 gsp-link`}
+                          >
+                            <NewBadge />
+                            {comparisonButton}
+                          </Link>
+                        )}
                     </div>
                   ) : null}
                 </Col>

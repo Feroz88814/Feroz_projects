@@ -19,11 +19,7 @@ const BenchmarkSalary = ({
   buttonURL,
   imgPATH,
 }: any) => {
-
-const formattedSubText = subText.replace(
-  /(\.)(\s+This\s)/,
-  '$1<br/><br/>$2'
-)
+  const formattedSubText = subText.replace(/(\.)(\s+This\s)/, '$1<br/><br/>$2')
 
   return (
     <section className="p-5 position-relative act-overflow">
@@ -62,6 +58,24 @@ const formattedSubText = subText.replace(
               <Link
                 href={buttonURL || '/'}
                 className={`${styles.act_persBtn} act-btn act-border-pri-info bg-transparent`}
+                onClick={(e) => {
+                  if (
+                    typeof window !== 'undefined' &&
+                    window.location.hostname === 'actualized.ai'
+                  ) {
+                    e.preventDefault() // block navigation
+                  }
+                }}
+                style={
+                  typeof window !== 'undefined' &&
+                  window.location.hostname === 'actualized.ai'
+                    ? {
+                        pointerEvents: 'none',
+                        opacity: 0.5,
+                        cursor: 'not-allowed',
+                      }
+                    : {}
+                }
               >
                 {buttonText}
               </Link>
