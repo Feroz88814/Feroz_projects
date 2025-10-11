@@ -41,6 +41,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   const [errorMessage, setErrorMessage] = useState('')
   const [savedCards, setSavedCards] = useState<any[]>([])
   const [formValid, setFormValid] = useState(false)
+  const [retryAttempt, setRetryAttempt] = useState(0)
 
   // Load saved cards from localStorage on component mount
   useEffect(() => {
@@ -62,17 +63,23 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
     }
   }, [userLoggedIn])
 
-  // Handle payment status changes with transitions
+
   useEffect(() => {
+    console.log('Payment status changed:', paymentStatus)
+    
     if (paymentStatus === 'success') {
       setShowSuccess(true)
       setShowError(false)
+      setErrorMessage('')
     } else if (paymentStatus === 'error') {
       setShowError(true)
       setShowSuccess(false)
+      // Set a generic error message if none is provided
+      setErrorMessage(prev => prev || 'There was an issue processing your payment. Please try again.')
     } else {
       setShowSuccess(false)
       setShowError(false)
+      setErrorMessage('')
     }
   }, [paymentStatus])
 
@@ -83,8 +90,13 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
       setShowError(false)
       setErrorMessage('')
       setFormValid(false)
+      setRetryAttempt(0)
+      // Reset payment status when modal closes completely
+      if (paymentStatus !== 'success') {
+        setPaymentStatus('idle')
+      }
     }
-  }, [isOpen])
+  }, [isOpen, paymentStatus, setPaymentStatus])
 
   // Yup validation schema
   const PaymentSchema = Yup.object().shape({
@@ -123,6 +135,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
 
   const handleFormSubmit = (values: PaymentFormValues) => {
     console.log('Form submitted with values:', values)
+    console.log('Retry attempt:', retryAttempt)
     
     // If user wants to save card and is logged in, save the payment method
     if (values.saveCard && userLoggedIn && selectedMethod === 'card') {
@@ -171,23 +184,30 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   }
 
   const handleRetryPayment = () => {
-    // Reset all states to show the payment form again
+    console.log('Retry payment clicked, resetting to idle state')
     setShowError(false)
     setErrorMessage('')
-    setPaymentStatus('idle') // This will now work
+    setRetryAttempt(prev => prev + 1)
+    
+
+    setPaymentStatus('idle')
+
+    setTimeout(() => {
+      setFormValid(selectedMethod === 'saved')
+    }, 100)
   }
 
   const handleSavedCardSelect = () => {
     setSelectedMethod('saved')
-    setFormValid(true) // Saved method is always valid
+    setFormValid(true) 
   }
 
   const handleNewCardSelect = () => {
     setSelectedMethod('card')
-    setFormValid(false) // Reset validation for new card
+    setFormValid(false) 
   }
 
-  // Function to validate form and update formValid state
+
   const validateForm = (values: PaymentFormValues, errors: any) => {
     if (selectedMethod === 'saved') {
       setFormValid(true)
@@ -201,6 +221,18 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
     setFormValid(!hasErrors && !!allFieldsFilled)
   }
 
+  // Enhanced close modal handler
+  const handleCloseModal = () => {
+    if (paymentStatus !== 'processing') {
+      // Reset states before closing
+      setShowError(false)
+      setErrorMessage('')
+      setRetryAttempt(0)
+      setPaymentStatus('idle')
+      closeModal()
+    }
+  }
+
   if (!isOpen) return null
 
   return (
@@ -210,7 +242,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
         <div className={`${styles.header} border-bottom p-3`}>
           <h2>Payment Details</h2>
           <button
-            onClick={closeModal}
+            onClick={handleCloseModal}
             className={styles.closeBtn}
             disabled={paymentStatus === 'processing'}
           >
@@ -295,10 +327,17 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                   />
                 </div>
                 <div className={styles.errorText}>
-                  <h3 className={styles.errorTitle}>Payment Failed</h3>
+                  <h3 className={styles.errorTitle}>
+                    Payment Failed {retryAttempt > 0 ? `(Attempt ${retryAttempt + 1})` : ''}
+                  </h3>
                   <p className={styles.errorMessage}>
                     {errorMessage || 'There was an issue processing your payment. Please try again.'}
                   </p>
+                  {retryAttempt > 0 && (
+                    <p className={styles.retryNote}>
+                      Previous attempts: {retryAttempt}
+                    </p>
+                  )}
                 </div>
                 <div className={styles.errorActions}>
                   <button
@@ -308,7 +347,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                     Try Again
                   </button>
                   <button
-                    onClick={closeModal}
+                    onClick={handleCloseModal}
                     className={styles.cancelButton}
                   >
                     Cancel
@@ -322,6 +361,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
           {paymentStatus === 'idle' && !showError && (
             <div className={`${styles.body} ${styles.fadeIn}`}>
               <Formik
+                key={retryAttempt} // Add key to force re-render on retry
                 initialValues={initialValues}
                 validationSchema={PaymentSchema}
                 onSubmit={handleFormSubmit}
@@ -334,7 +374,15 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                   touched,
                   values,
                   setFieldValue,
+                  resetForm,
                 }) => {
+                  // Reset form when retry is attempted
+                  useEffect(() => {
+                    if (retryAttempt > 0) {
+                      resetForm()
+                    }
+                  }, [retryAttempt, resetForm])
+
                   // Update form validation status when values or errors change
                   useEffect(() => {
                     validateForm(values, errors)
@@ -515,7 +563,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
               type="button"
               className={styles.payBtn}
               onClick={() => {
-                console.log('Make Payment button clicked')
+                console.log('Make Payment button clicked, retry attempt:', retryAttempt)
 
                 if (selectedMethod === 'saved' && savedCards.length > 0) {
                   // Use the first saved card (you can enhance this to let users select which saved card to use)

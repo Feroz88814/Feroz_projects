@@ -46,7 +46,7 @@ interface SalaryPayload {
 const MainForm: React.FC = () => {
   useRemoveBodyBorder()
   const router = useRouter()
-  const { data } = Datafetch('c-suite-executive')
+  const { data } = Datafetch('c-level-leader')
 
   const roles = data[0]?.onboardingOption[0]?.onboading_dropdown?.map(
     (el: any) => ({ value: el.items, label: el.items }),
@@ -74,10 +74,10 @@ const MainForm: React.FC = () => {
   // -------------------------
   useEffect(() => {
     const loggedInUser: any = getLoggedInUser()
-    console.log("--userLog--",loggedInUser)
+
     if (loggedInUser) {
       const userDetails: any = localStorage.getItem('userDetails')
-      console.log("--userDet--",JSON.parse(userDetails))
+
       setUser(JSON.parse(userDetails))
 
       getUserdetails()
@@ -153,13 +153,14 @@ const prepareSalaryData = (): SalaryPayload => {
 
 
 
-
   const preparePaymentData = (formData: any) => ({
     card_type: 'debit',
     amount: 10.0,
     card_number: formData.cardNumber || '4111111111111111',
     name_on_card: formData.cardName || 'User',
-    expiration_date: formData.expiry ? formData.expiry.replace('/', '-') : '2026-12',
+    expiration_date: formData.expiry
+      ? formData.expiry.replace('/', '-')
+      : '2026-12',
     cvv: formData.cvc || '123',
   })
 
@@ -195,12 +196,10 @@ const handlePaymentConfirm = async (paymentFormData: any) => {
       salaryData,
       userTemp,
       userLoggedIn,
-      userType
+      userType,
     )
 
-    // store _id in localStorage for later use
     const salaryCompId = createResponse?.data?._id
-    console.log("--salID--",salaryCompId)
     if (salaryCompId) {
       localStorage.setItem('salaryCompId', salaryCompId)
     }
@@ -211,18 +210,18 @@ const handlePaymentConfirm = async (paymentFormData: any) => {
     setPaymentStatus('success')
   } catch (error) {
     console.error('Payment process failed:', error)
-    setPaymentStatus('idle')
+    setPaymentStatus('error')
+    // Keep modal open for retry
   }
 }
 
 
-  const handlePaymentClose = () => {
-    if (paymentStatus !== 'processing') {
-      setPaymentModalOpen(false)
-      setPaymentStatus('idle')
-    }
+const handlePaymentClose = () => {
+  if (paymentStatus !== 'processing') {
+    setPaymentModalOpen(false)
+    setPaymentStatus('idle') 
   }
-
+}
   const isCurrentSalaryValid =
     currentSalaryData?.base_salary &&
     currentSalaryData?.cash_bonus &&

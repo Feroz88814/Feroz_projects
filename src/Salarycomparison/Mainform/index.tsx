@@ -225,38 +225,39 @@ const MainForm: React.FC = () => {
     setPaymentStatus('idle')
   }
 
-  const handlePaymentConfirm = async (paymentFormData: any) => {
-    setPaymentStatus('processing')
-    try {
-      const salaryData = prepareSalaryData()
-      const createResponse = await createSalaryComparison(
-        salaryData,
-        userTemp,
-        userLoggedIn,
-        userType,
-      )
+const handlePaymentConfirm = async (paymentFormData: any) => {
+  setPaymentStatus('processing')
+  try {
+    const salaryData = prepareSalaryData()
+    const createResponse = await createSalaryComparison(
+      salaryData,
+      userTemp,
+      userLoggedIn,
+      userType,
+    )
 
-      const salaryCompId = createResponse?.data?._id
-      if (salaryCompId) {
-        localStorage.setItem('salaryCompId', salaryCompId)
-      }
-
-      const paymentData = preparePaymentData(paymentFormData)
-      await makePayment(paymentData, userTemp, userLoggedIn)
-
-      setPaymentStatus('success')
-    } catch (error) {
-      console.error('Payment process failed:', error)
-      setPaymentStatus('error')
+    const salaryCompId = createResponse?.data?._id
+    if (salaryCompId) {
+      localStorage.setItem('salaryCompId', salaryCompId)
     }
-  }
 
-  const handlePaymentClose = () => {
-    if (paymentStatus !== 'processing') {
-      setPaymentModalOpen(false)
-      setPaymentStatus('idle')
-    }
+    const paymentData = preparePaymentData(paymentFormData)
+    await makePayment(paymentData, userTemp, userLoggedIn)
+
+    setPaymentStatus('success')
+  } catch (error) {
+    console.error('Payment process failed:', error)
+    setPaymentStatus('error')
+    // Keep modal open for retry
   }
+}
+
+const handlePaymentClose = () => {
+  if (paymentStatus !== 'processing') {
+    setPaymentModalOpen(false)
+    setPaymentStatus('idle') 
+  }
+}
 
   const isCurrentSalaryValid =
     currentSalaryData?.base_salary &&

@@ -248,6 +248,17 @@ const CurrentSalary = ({ data, curCompany }: any) => {
     dispatch(setCurrentSalary(payload))
   }
 
+  // Clear all selected companies
+  const handleClearAll = (values: SalaryFormValues) => {
+    const total = calculateTotal(values)
+    const payload = {
+      ...values,
+      totalSalary: total,
+      selectedCompanies: [],
+    }
+    dispatch(setCurrentSalary(payload))
+  }
+
   const handleRoleClear = (setFieldValue: any, values: SalaryFormValues) => {
     setFieldValue('role', '')
     setCompanyList([])
@@ -545,13 +556,23 @@ const CurrentSalary = ({ data, curCompany }: any) => {
                             </span>
                           )}
                           {expanded && selectedCompanies.length > 5 && (
-                            <span
-                              onClick={() => setExpanded(false)}
-                              className="mt-3 text-primary"
-                              style={{ cursor: 'pointer' }}
-                            >
-                              Show less
-                            </span>
+                            <div className="d-flex align-items-center gap-2">
+                              <span
+                                onClick={() => setExpanded(false)}
+                                className="mt-3 text-primary-emphasis fw-bold"
+                                style={{ cursor: 'pointer' }}
+                              >
+                                Show less 
+                              </span>
+                              <span className="fw-bold mt-3 text-body-tertiary">|</span>
+                              <span
+                                onClick={() => handleClearAll(values)}
+                                className="mt-3 text-primary-emphasis fw-bold"
+                                style={{ cursor: 'pointer' }}
+                              >
+                                Clear all
+                              </span>
+                            </div>
                           )}
                         </div>
                       )}

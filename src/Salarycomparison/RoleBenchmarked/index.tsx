@@ -180,7 +180,7 @@ const RoleBenchmarked = () => {
               onClick={downloadInsight}
               disabled={loading}
             >
-              <span>Download</span>
+              <span>Download Report</span>
               {loading ? (
                 <span className="spinner-border spinner-border-sm" />
               ) : (

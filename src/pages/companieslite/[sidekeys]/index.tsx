@@ -9,7 +9,7 @@ import { Gatekeeper } from '../../../Components/Common/GateKeeper'
 import { getLoggedInUser, getNews } from '../../api/companiesLite'
 import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
 import SalaryComparison from '../../../Companydashboard/salarycomparison'
-import RoleBenchmarked from '../../../Salarycomparison/RoleBenchmarked'
+import RoleBenchmarked from '../../../Companydashboard/salarycomparison/rolebenchmarked'
 
 const DashboardPage = () => {
   const router = useRouter()
