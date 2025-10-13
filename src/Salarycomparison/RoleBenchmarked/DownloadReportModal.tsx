@@ -1,0 +1,130 @@
+// components/DownloadReportCard.tsx
+import React, { useState, useRef, useEffect } from 'react'
+import styles from '../RoleBenchmarked/DownloadReportModal.module.scss'
+
+interface DownloadReportCardProps {
+  isOpen: boolean
+  onClose: () => void
+  onShare: (email: string) => void
+  loading?: boolean
+  triggerRef: React.RefObject<HTMLButtonElement>
+}
+
+const DownloadReportCard: React.FC<DownloadReportCardProps> = ({
+  isOpen,
+  onClose,
+  onShare,
+  loading = false,
+  triggerRef
+}) => {
+  const [email, setEmail] = useState('')
+  const [emailError, setEmailError] = useState('')
+  const cardRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        cardRef.current && 
+        !cardRef.current.contains(event.target as Node) &&
+        triggerRef.current &&
+        !triggerRef.current.contains(event.target as Node)
+      ) {
+        onClose()
+      }
+    }
+
+    if (isOpen) {
+      document.addEventListener('mousedown', handleClickOutside)
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+    }
+  }, [isOpen, onClose, triggerRef])
+
+  const validateEmail = (email: string) => {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    return emailRegex.test(email)
+  }
+
+  const handleShare = () => {
+    if (!email.trim()) {
+      setEmailError('Please enter your email address')
+      return
+    }
+    
+    if (!validateEmail(email)) {
+      setEmailError('Please enter a valid email address')
+      return
+    }
+
+    setEmailError('')
+    onShare(email)
+  }
+
+  const handleClose = () => {
+    setEmail('')
+    setEmailError('')
+    onClose()
+  }
+
+  if (!isOpen) return null
+
+  return (
+    <div ref={cardRef} className={styles.downloadCard}>
+      <div className={styles.cardContent}>
+        <div className={styles.inputSection}>
+          <p className={styles.inputLabel}>Enter your email ID to download report</p>
+          <input
+            type="email"
+            placeholder="example@email.com"
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value)
+              if (emailError) setEmailError('')
+            }}
+            className={`${styles.emailInput} ${emailError ? styles.inputError : ''}`}
+            disabled={loading}
+          />
+          {emailError && (
+            <div className={styles.errorMessage}>{emailError}</div>
+          )}
+        </div>
+
+        <div className={styles.note}>
+          <strong>Note:</strong> The report will be shared to the mail ID shared.
+        </div>
+
+        <div className="d-flex justify-content-around">
+          <button
+            className="act-btn act-border-pri-info"
+            onClick={handleClose}
+            disabled={loading}
+            type="button"
+          >
+            Cancel
+          </button>
+          <button
+            className="act-btn act-btn-primary"
+            onClick={handleShare}
+            disabled={loading}
+            type="button"
+          >
+            {loading ? (
+              <>
+                <span className="spinner-border spinner-border-sm me-2" />
+                Sharing...
+              </>
+            ) : (
+              'Share Report'
+            )}
+          </button>
+        </div>
+
+     
+      </div>
+    </div>
+  )
+}
+
+export default DownloadReportCard

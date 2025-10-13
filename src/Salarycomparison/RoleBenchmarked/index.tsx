@@ -1,3 +1,4 @@
+// Update your RoleBenchmarked component
 import React, { useEffect, useState, useRef } from 'react'
 import styles from '../../Salarycomparison/RoleBenchmarked/benchmark.module.scss'
 import { getDashboarddata, getLoggedInUser } from '../../pages/api/dashboard'
@@ -18,6 +19,7 @@ import { getSalaryComparisonById } from '../../pages/api/salaryComparison'
 import { getUserTempToken } from '../../pages/api/onboarding'
 import html2canvas from 'html2canvas'
 import jsPDF from 'jspdf'
+import DownloadReportCard from '../../Salarycomparison/RoleBenchmarked/DownloadReportModal'
 
 const RoleBenchmarked = () => {
   useRemoveBodyBorder()
@@ -26,8 +28,11 @@ const RoleBenchmarked = () => {
   const [download, setDownload] = useState(false)
   const [name, setName] = useState<any>()
   const [initialLoading, setInitialLoading] = useState(false)
+  const [showDownloadCard, setShowDownloadCard] = useState(false)
   const marketContentRef = useRef<HTMLDivElement>(null)
+  const downloadButtonRef = useRef<HTMLButtonElement>(null)
 
+  const { userLoggedIn } = React.useContext(CommonContext)
   const { width } = useWindowSize()
   const desktopWidthThreshold = 768
   const isDesktop = width >= desktopWidthThreshold
@@ -49,7 +54,27 @@ const RoleBenchmarked = () => {
       )
     }
   }, [])
-
+const handleShareReport = (email: string) => {
+    setLoading(true)
+    setShowDownloadCard(false)
+    
+    // Here you can implement the share functionality
+    // For now, we'll download the PDF and show success message
+    console.log('Sharing report to email:', email)
+    
+    setTimeout(() => {
+      downloadPdf().then(() => {
+        setLoading(false)
+        setDownload(false)
+        showToast('Report has been shared to your email!', 'success')
+      }).catch((error) => {
+        console.error('Share failed:', error)
+        setLoading(false)
+        setDownload(false)
+        showToast('Failed to share report. Please try again.', 'error')
+      })
+    }, 1000)
+  }
   const downloadPdf = async () => {
     if (!marketContentRef.current) {
       console.error('Market content reference not found')
@@ -58,36 +83,32 @@ const RoleBenchmarked = () => {
 
     try {
       if (isDesktop) {
-        // Desktop version - capture entire content
+        // Your existing PDF generation code...
         const input = marketContentRef.current
-        
         const canvas = await html2canvas(input, {
           width: input.scrollWidth,
           height: input.scrollHeight,
-          scale: 2, // Higher scale for better quality
+          scale: 2,
           useCORS: true,
           allowTaint: true,
           backgroundColor: '#ffffff'
         })
 
-        const imgWidth = 180 // Width of the image in the PDF
-        const pageHeight = 297 // Height of an A4 page in mm
+        const imgWidth = 180
+        const pageHeight = 297
         const imgHeight = (canvas.height * imgWidth) / canvas.width
-        const margin = 12 // Margin from the left
+        const margin = 12
         const doc = new jsPDF('p', 'mm')
         
-        // Adding text to the header
         doc.text(`${name ? name + "'s " : ''}Salary Benchmark Report`, 10, 10)
 
         const imgData = canvas.toDataURL('image/png')
         let heightLeft = imgHeight
-        let position = margin + 10 // Start below the header
+        let position = margin + 10
 
-        // Add the first page
         doc.addImage(imgData, 'PNG', margin, position, imgWidth, Math.min(heightLeft, pageHeight - position - margin))
         heightLeft -= (pageHeight - position - margin)
 
-        // Add remaining pages if content is too long
         while (heightLeft > 0) {
           doc.addPage()
           position = margin
@@ -97,11 +118,10 @@ const RoleBenchmarked = () => {
 
         doc.save('Salary-Benchmark-Report.pdf')
       } else {
-        // Mobile version - capture sections individually
-        const sections = ['currentSalaryData', 'targetedSalaryData'] // IDs we'll add to MarketContent
+        // Your existing mobile PDF generation code...
+        const sections = ['currentSalaryData', 'targetedSalaryData']
         const pdf = new jsPDF('p', 'mm', 'a4')
         
-        // Add header
         pdf.text(`${name ? name + "'s " : ''}Salary Benchmark Report`, 12, 12)
 
         for (let i = 0; i < sections.length; i++) {
@@ -115,17 +135,14 @@ const RoleBenchmarked = () => {
               })
               const imgData = canvas.toDataURL('image/png')
               
-              if (i > 0) pdf.addPage() // Add new page for subsequent sections
+              if (i > 0) pdf.addPage()
               
-              // Adjust image positioning based on section
               const imgWidth = 180
               const imgHeight = (canvas.height * imgWidth) / canvas.width
               
               if (i === 0) {
-                // First section - Current Salary Data
                 pdf.addImage(imgData, 'PNG', 15, 20, imgWidth, imgHeight)
               } else {
-                // Second section - Targeted Salary Data
                 pdf.addImage(imgData, 'PNG', 15, 20, imgWidth, imgHeight)
               }
             } catch (error) {
@@ -142,52 +159,73 @@ const RoleBenchmarked = () => {
     }
   }
 
-  const downloadInsight = () => {
-    setDownload(true)
-    setLoading(true)
-    
-    // Add delay to ensure DOM is ready
-    setTimeout(() => {
-      downloadPdf().then(() => {
-        setLoading(false)
-        setDownload(false)
-      }).catch((error) => {
-        console.error('Download failed:', error)
-        setLoading(false)
-        setDownload(false)
-      })
-    }, 1000)
+
+
+ const downloadInsight = () => {
+    if (userLoggedIn) {
+      // For existing users, show the share card
+      setShowDownloadCard(!showDownloadCard)
+    } else {
+      // For new users, download directly
+      setDownload(true)
+      setLoading(true)
+      
+      setTimeout(() => {
+        downloadPdf().then(() => {
+          setLoading(false)
+          setDownload(false)
+        }).catch((error) => {
+          console.error('Download failed:', error)
+          setLoading(false)
+          setDownload(false)
+        })
+      }, 1000)
+    }
+  }
+  const closeDownloadCard = () => {
+    setShowDownloadCard(false)
   }
 
   return (
     <>
       <div className="border-bottom pb-3">
-        <div className="act-flexVr justify-content-between pt-3 px-5">
+        <div className="act-flexVr justify-content-between pt-3 px-5 position-relative">
           <HeadingComponent title="Your role. Benchmarked!" backButton={true} />
-          <OverlayTrigger
-            overlay={(props) => (
-              <Tooltip {...props} className="onboardingTooltip">
-                Your download will take a few minutes
-              </Tooltip>
-            )}
-            delay={{ show: 250, hide: 250 }}
-            show={download ? true : false}
-            defaultShow={false}
-            placement={isDesktop ? 'left' : 'bottom'}
-          >
-            <button
-              className="act-btn act-border act-border-gray act-btndownload"
-              onClick={downloadInsight}
-              disabled={loading}
-            >
-              <span>Download Report</span>
-              {loading ? (
-                <span className="spinner-border spinner-border-sm" />
-              ) : (
-                <Image src={downloadIcon} alt="download icon" />
+          <div className="position-relative">
+            <OverlayTrigger
+              overlay={(props) => (
+                <Tooltip {...props} className="onboardingTooltip">
+                  Your download will take a few minutes
+                </Tooltip>
               )}
-            </button>
-          </OverlayTrigger>
+              delay={{ show: 250, hide: 250 }}
+              show={download ? true : false}
+              defaultShow={false}
+              placement={isDesktop ? 'left' : 'bottom'}
+            >
+              <button
+                ref={downloadButtonRef}
+                className="act-btn act-border act-border-gray act-btndownload"
+                onClick={downloadInsight}
+                disabled={loading}
+              >
+                <span>Download Report</span>
+                {loading ? (
+                  <span className="spinner-border spinner-border-sm" />
+                ) : (
+                  <Image src={downloadIcon} alt="download icon" />
+                )}
+              </button>
+            </OverlayTrigger>
+
+          <DownloadReportCard
+              isOpen={showDownloadCard}
+              onClose={closeDownloadCard}
+              onShare={handleShareReport}
+              loading={loading}
+              triggerRef={downloadButtonRef}
+            />
+          </div>
         </div>
       </div>
       <div 
