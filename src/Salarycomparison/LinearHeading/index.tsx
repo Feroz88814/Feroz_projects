@@ -2,9 +2,7 @@ import React, { useEffect } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
 import styles from '../LinearHeading/linearheading.module.scss'
-import { Row, Col, Container } from 'react-bootstrap'
 import Image from 'next/image'
-
 import patterTop from '../../../public/images/svg/Capaup.svg'
 import patterBottom from '../../../public/images/svg/Capadown.svg'
 

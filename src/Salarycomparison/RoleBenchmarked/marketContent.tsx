@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect } from 'react'
 import Insights from '../../Salarycomparison/RoleBenchmarked/benchmark.module.scss'
 import dynamic from 'next/dynamic'
 import { getSalaryComparisonById } from '../../pages/api/salaryComparison'
@@ -54,7 +54,7 @@ const MarketContent = ({ download }: { download?: boolean }) => {
     }
 
     fetchSalaryData()
-  }, [userLoggedIn])
+  }, [fetchComparisonData, userLoggedIn])
 
   return (
     <>

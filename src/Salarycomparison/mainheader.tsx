@@ -4,12 +4,10 @@ import Image from 'next/image'
 import styles from '../Components/DashboardLayout/navbarCustom/navbarCustom.module.scss'
 import NavbarLogo from '../../public/images/svg/mobile-logo.svg'
 import Link from 'next/link'
-import { showToast, useWindowSize } from '../Components/Common/Methods'
-import { CommonContext } from '../Components/Common/GlobalContext'
-import { useRouter } from 'next/router'
-import { authLogout } from '../pages/api/auth'
 
-import { OverlayTrigger, Popover, Tooltip } from 'react-bootstrap'
+import { useRouter } from 'next/router'
+
+import { OverlayTrigger, Tooltip } from 'react-bootstrap'
 
 const MainHeader = ({}) => {
   const router = useRouter()

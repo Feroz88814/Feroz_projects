@@ -8,13 +8,18 @@ import Visa from '../../public/images/SalaryComparison/visa.png'
 import paymentSuccess from '../../public/images/SalaryComparison/payment.png'
 import Loader from '../../public/images/SalaryComparison/loader.gif'
 import ErrorIcon from '../../public/images/SalaryComparison/Danger_Circle.svg'
+import { getCardDetails } from '../pages/api/salaryComparison'
+
 
 interface PaymentModalProps {
   isOpen: boolean
   closeModal: () => void
+  // eslint-disable-next-line no-unused-vars
   onConfirm: (values: any) => void
   paymentStatus: 'idle' | 'processing' | 'success' | 'error'
+  // eslint-disable-next-line no-unused-vars
   setPaymentStatus: (status: 'idle' | 'processing' | 'success' | 'error') => void
+    userType?: string 
 }
 
 interface PaymentFormValues {
@@ -25,12 +30,22 @@ interface PaymentFormValues {
   saveCard: boolean
 }
 
+interface SavedCard {
+  id: string
+  type: string
+  lastFour: string
+  expiry: string
+  name: string
+  savedAt: string
+}
+
 const PaymentModal: React.FC<PaymentModalProps> = ({
   isOpen,
   closeModal,
   onConfirm,
   paymentStatus,
   setPaymentStatus,
+  userType,
 }) => {
   const { userLoggedIn } = React.useContext(CommonContext)
   const [selectedMethod, setSelectedMethod] = useState<'saved' | 'card'>(
@@ -39,30 +54,61 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   const [showSuccess, setShowSuccess] = useState(false)
   const [showError, setShowError] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
-  const [savedCards, setSavedCards] = useState<any[]>([])
+  const [savedCards, setSavedCards] = useState<SavedCard[]>([])
   const [formValid, setFormValid] = useState(false)
   const [retryAttempt, setRetryAttempt] = useState(0)
+  const [loadingCards, setLoadingCards] = useState(false)
 
-  // Load saved cards from localStorage on component mount
+  // Load saved cards from API for logged-in users
   useEffect(() => {
-    if (userLoggedIn) {
-      const saved = localStorage.getItem('savedPaymentMethods')
-      if (saved) {
+    const fetchSavedCards = async () => {
+      if (userLoggedIn && isOpen) {
+        setLoadingCards(true)
         try {
-          const parsedCards = JSON.parse(saved)
-          setSavedCards(parsedCards)
+
+          const response = await getCardDetails(userType)
+          console.log('API response for saved cards:', response)
           
-          // If there are saved cards, set the first one as selected by default
-          if (parsedCards.length > 0) {
-            setSelectedMethod('saved')
+          if (response?.data?.cards && Array.isArray(response.data.cards)) {
+            const formattedCards: SavedCard[] = response.data.cards.map((card: any) => ({
+              id: card.id || card.card_id || Date.now().toString(),
+              type: card.card_type?.toLowerCase() || 'visa',
+              lastFour: card.last_four_digits || card.lastFour || '0000',
+              expiry: card.expiry_date || card.expiry || '',
+              name: card.card_holder_name || card.name || '',
+              savedAt: card.created_at || card.savedAt || new Date().toISOString()
+            }))
+            setSavedCards(formattedCards)
+            
+
+            if (formattedCards.length > 0) {
+              setSelectedMethod('saved')
+              setFormValid(true)
+            } else {
+              setSelectedMethod('card')
+              setFormValid(false)
+            }
+          } else {
+            console.log('No saved cards found in API response')
+            setSavedCards([])
+            setSelectedMethod('card')
+            setFormValid(false)
           }
         } catch (error) {
-          console.error('Error loading saved payment methods:', error)
+          console.error('Error fetching saved cards from API:', error)
+          setSavedCards([])
+          setSelectedMethod('card')
+          setFormValid(false)
+        } finally {
+          setLoadingCards(false)
         }
       }
     }
-  }, [userLoggedIn])
 
+    if (isOpen && userLoggedIn) {
+      fetchSavedCards()
+    }
+  }, [isOpen, userLoggedIn, userType])
 
   useEffect(() => {
     console.log('Payment status changed:', paymentStatus)
@@ -74,7 +120,6 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
     } else if (paymentStatus === 'error') {
       setShowError(true)
       setShowSuccess(false)
-      // Set a generic error message if none is provided
       setErrorMessage(prev => prev || 'There was an issue processing your payment. Please try again.')
     } else {
       setShowSuccess(false)
@@ -135,43 +180,29 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
 
   const handleFormSubmit = (values: PaymentFormValues) => {
     console.log('Form submitted with values:', values)
+    console.log('Save card checked:', values.saveCard)
     console.log('Retry attempt:', retryAttempt)
     
-    // If user wants to save card and is logged in, save the payment method
-    if (values.saveCard && userLoggedIn && selectedMethod === 'card') {
-      savePaymentMethod(values)
+    // Prepare payment data with save_payment_details
+    const paymentData = {
+      ...values,
+      save_payment_details: values.saveCard // This will be true/false based on checkbox
     }
     
-    onConfirm(values)
-  }
-
-  const savePaymentMethod = (cardData: PaymentFormValues) => {
-    try {
-      const cardToSave = {
-        id: Date.now().toString(),
-        type: 'visa', // You can detect card type based on card number
-        lastFour: cardData.cardNumber.slice(-4),
-        expiry: cardData.expiry,
-        name: cardData.cardName,
-        savedAt: new Date().toISOString()
-      }
-
-      const updatedCards = [...savedCards, cardToSave]
-      setSavedCards(updatedCards)
-      
-      // Save to localStorage
-      localStorage.setItem('savedPaymentMethods', JSON.stringify(updatedCards))
-      
-      console.log('Payment method saved successfully')
-    } catch (error) {
-      console.error('Error saving payment method:', error)
-    }
+    console.log('Payment data being sent:', paymentData)
+    
+    onConfirm(paymentData)
   }
 
   const getCardIcon = (cardType: string) => {
-    // You can add more card types here
     switch (cardType.toLowerCase()) {
       case 'visa':
+        return Visa
+      case 'mastercard':
+        // Add mastercard icon import if available
+        return Visa
+      case 'amex':
+        // Add amex icon import if available
         return Visa
       default:
         return Visa
@@ -188,8 +219,6 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
     setShowError(false)
     setErrorMessage('')
     setRetryAttempt(prev => prev + 1)
-    
-
     setPaymentStatus('idle')
 
     setTimeout(() => {
@@ -197,16 +226,16 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
     }, 100)
   }
 
-  const handleSavedCardSelect = () => {
+  const handleSavedCardSelect = (cardId?: string) => {
+    console.log(cardId)
     setSelectedMethod('saved')
-    setFormValid(true) 
+    setFormValid(true)
   }
 
   const handleNewCardSelect = () => {
     setSelectedMethod('card')
-    setFormValid(false) 
+    setFormValid(false)
   }
-
 
   const validateForm = (values: PaymentFormValues, errors: any) => {
     if (selectedMethod === 'saved') {
@@ -361,7 +390,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
           {paymentStatus === 'idle' && !showError && (
             <div className={`${styles.body} ${styles.fadeIn}`}>
               <Formik
-                key={retryAttempt} // Add key to force re-render on retry
+                key={retryAttempt}
                 initialValues={initialValues}
                 validationSchema={PaymentSchema}
                 onSubmit={handleFormSubmit}
@@ -373,17 +402,17 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                   errors,
                   touched,
                   values,
-                  setFieldValue,
                   resetForm,
                 }) => {
                   // Reset form when retry is attempted
+                  // eslint-disable-next-line react-hooks/rules-of-hooks
                   useEffect(() => {
                     if (retryAttempt > 0) {
                       resetForm()
                     }
-                  }, [retryAttempt, resetForm])
+                  }, [resetForm])
 
-                  // Update form validation status when values or errors change
+                  // eslint-disable-next-line react-hooks/rules-of-hooks
                   useEffect(() => {
                     validateForm(values, errors)
                   }, [values, errors])
@@ -391,35 +420,45 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                   return (
                     <Form onSubmit={handleSubmit} id="payment-form">
                       {/* Saved Payment Methods - Only show for logged-in users with saved cards */}
-                      {userLoggedIn && savedCards.length > 0 && (
+                      {userLoggedIn && (
                         <>
                           <div className={styles.section}>
                             <h4>Saved details</h4>
-                            {savedCards.map((card) => (
-                              <label
-                                key={card.id}
-                                className={`${styles.option} comparisonHeading w-100`}
-                              >
-                                <input
-                                  type="radio"
-                                  name="paymentMethod"
-                                  checked={selectedMethod === 'saved'}
-                                  onChange={handleSavedCardSelect}
-                                />
-                                <span>
-                                  <Image
-                                    height={25}
-                                    width={55}
-                                    src={getCardIcon(card.type)}
-                                    alt={card.type}
+                            {loadingCards ? (
+                              <div className={styles.loadingCards}>
+                                <p>Loading saved cards...</p>
+                              </div>
+                            ) : savedCards.length > 0 ? (
+                              savedCards.map((card) => (
+                                <label
+                                  key={card.id}
+                                  className={`${styles.option} comparisonHeading w-100`}
+                                >
+                                  <input
+                                    type="radio"
+                                    name="paymentMethod"
+                                    checked={selectedMethod === 'saved'}
+                                    onChange={() => handleSavedCardSelect(card.id)}
                                   />
-                                  &nbsp; {card.type.charAt(0).toUpperCase() + card.type.slice(1)} **** {card.lastFour}
-                                  <span className={styles.expiry}>
-                                    &nbsp; Expires {formatExpiry(card.expiry)}
+                                  <span>
+                                    <Image
+                                      height={25}
+                                      width={55}
+                                      src={getCardIcon(card.type)}
+                                      alt={card.type}
+                                    />
+                                    &nbsp; {card.type.charAt(0).toUpperCase() + card.type.slice(1)} **** {card.lastFour}
+                                    <span className={styles.expiry}>
+                                      &nbsp; Expires {formatExpiry(card.expiry)}
+                                    </span>
                                   </span>
-                                </span>
-                              </label>
-                            ))}
+                                </label>
+                              ))
+                            ) : (
+                              <p className={styles.noCardsMessage}>
+                                No saved cards found
+                              </p>
+                            )}
                           </div>
                           <hr />
                         </>
@@ -566,11 +605,12 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                 console.log('Make Payment button clicked, retry attempt:', retryAttempt)
 
                 if (selectedMethod === 'saved' && savedCards.length > 0) {
-                  // Use the first saved card (you can enhance this to let users select which saved card to use)
+                  // Use the first saved card
                   const savedCard = savedCards[0]
                   onConfirm({ 
                     method: 'saved',
-                    savedCardId: savedCard.id 
+                    savedCardId: savedCard.id,
+                    save_payment_details: false // For saved cards, we don't need to save again
                   })
                 } else {
                   const form = document.getElementById(
@@ -583,7 +623,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                   }
                 }
               }}
-              disabled={!formValid}
+              disabled={!formValid || (userLoggedIn && selectedMethod === 'saved' && savedCards.length === 0)}
             >
               Make Payment →
             </button>

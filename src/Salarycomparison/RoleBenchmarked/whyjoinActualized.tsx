@@ -1,7 +1,6 @@
 import styles from '../../Salarycomparison/RoleBenchmarked/benchmark.module.scss'
 import {
   useRemoveBodyBorder,
-  useWindowSize,
 } from '../../Components/Common/Methods'
 import { Col, Row } from 'react-bootstrap'
 import Image from 'next/image'
@@ -11,9 +10,8 @@ import Diagram from '../../../public/images/SalaryComparison/diagram.svg'
 import Check from '../../../public/images/SalaryComparison/check-circle.svg'
 const WhyjoinActualized = () => {
   useRemoveBodyBorder()
-  const { width } = useWindowSize()
-  const desktopWidthThreshold = 768
-  const isDesktop = width >= desktopWidthThreshold
+
+
 
   return (
     <div className={`${styles.comparisonHeading}`}>
@@ -92,7 +90,7 @@ const WhyjoinActualized = () => {
                     />
                   </div>
                   <h2 className="h5 mb-3  fw-semibold">
-                    Create an 'Always-ready' <br/> Successor Bench
+                    Create an Always-ready <br/> Successor Bench
                   </h2>
                   <p className="mb-3 fs-16 text-muted text-black-50">
                     Identify and engage with future C-suite talent in the

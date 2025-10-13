@@ -1,312 +1,168 @@
-import React, { useState, useCallback, useEffect, useMemo } from 'react'
-import { Card, FormCheck } from 'react-bootstrap'
-import * as Yup from 'yup'
+import React from 'react'
+import { Card } from 'react-bootstrap'
+
 import { ErrorMessage, Field, Form, Formik } from 'formik'
 import styles from '../Salarycomparison/Common/Comparison.module.scss'
-import ModalOverlay from '../Onboarding/Common/screenOverlay'
+// import ModalOverlay from '../Onboarding/Common/screenOverlay'
 import { CustomDropdown } from '../Components/customDropdown'
-import searchImg from '../../public/images/dashboard/search_icon.png'
-import Image from 'next/image'
-import { debounce } from 'lodash'
-import { getCompaniesWithDesignation } from '../pages/api/salaryComparison'
 import { useDispatch, useSelector } from 'react-redux'
 import { RootState } from '../stores/slices/configureStore'
-import {
-  setRoleErrorMsg,
-  clearRoleErrorMsg,
-} from '../stores/slices/comparisonSlice'
 import { setExpectedSalary } from '../stores/slices/salarySlice'
-import RoleErrorMessage from './Common/RoleErrorMessage'
-import WarningSign from '../Components/Common/WarningSign'
 import ScrollToFieldError from '../Components/Common/ScrollToFieldError'
+import CompanySearch from './Common/CompanySearch'
 
-const highlightMatchingText = (text: string, searchTerm: string) => {
-  if (!searchTerm.trim()) return text
+type SalaryField = 'base_salary' | 'cash_bonus' | 'stock_grant'
 
-  const lowerText = text.toLowerCase()
-  const lowerSearch = searchTerm.toLowerCase()
-  const matchIndex = lowerText.indexOf(lowerSearch)
-
-  if (matchIndex === -1) return text
-
-  const beforeMatch = text.substring(0, matchIndex)
-  const match = text.substring(matchIndex, matchIndex + searchTerm.length)
-  const afterMatch = text.substring(matchIndex + searchTerm.length)
-
-  return (
-    <>
-      {beforeMatch}
-      <strong>{match}</strong>
-      {afterMatch}
-    </>
-  )
+interface ExpectedSalaryFormValues {
+  base_salary: string
+  cash_bonus: string
+  stock_grant: string
+  role: string
+  totalSalary: number
+  selectedCompanies: string[]
 }
-const ExpectedSalary = ({ data, curCompany }: any) => {
-    console.log(curCompany)
+
+interface ExpectedSalaryProps {
+  data: any
+  curCompany: any
+  currentSalaryData?: any
+}
+
+const ExpectedSalary = ({ data, currentSalaryData }: ExpectedSalaryProps) => {
   const dispatch = useDispatch()
   const options = data?.options?.roles || []
-
-  const roleErrorMsg = useSelector(
-    (state: RootState) => state.comparison.roleErrorMsg,
-  )
   const expectedSalary = useSelector(
     (state: RootState) => state.salary.expectedSalary,
   )
 
-  const initialValues = {
-    base_salary: expectedSalary?.base_salary || '',
-    cash_bonus: expectedSalary?.cash_bonus || '',
-    stock_grant: expectedSalary?.stock_grant || '',
-    role: expectedSalary?.role || '',
+  const getInitialValues = (): ExpectedSalaryFormValues => {
+    const defaultCompanies = currentSalaryData?.selectedCompanies || []
+
+    if (expectedSalary) {
+      return {
+        base_salary: expectedSalary.base_salary || '',
+        cash_bonus: expectedSalary.cash_bonus || '',
+        stock_grant: expectedSalary.stock_grant || '',
+        role: expectedSalary.role || currentSalaryData?.role || '',
+        totalSalary: expectedSalary.totalSalary || 0,
+        selectedCompanies: expectedSalary.selectedCompanies || defaultCompanies,
+      }
+    }
+
+    return {
+      base_salary: '',
+      cash_bonus: '',
+      stock_grant: '',
+      role: currentSalaryData?.role || '',
+      totalSalary: 0,
+      selectedCompanies: defaultCompanies,
+    }
   }
 
-  //   const validationSchema = Yup.object({
-  //     base_salary: Yup.number()
-  //       .typeError('Enter valid salary')
-  //       .required('Enter your annual base salary'),
-  //     cash_bonus: Yup.number()
-  //       .typeError('Enter valid bonus')
-  //       .required('Enter your annual cash bonus'),
-  //     stock_grant: Yup.number()
-  //       .typeError('Enter valid stock value')
-  //       .required('Enter your annual stock grant'),
-  //     role: Yup.string().required('Select your role title'),
-  //   })
+  const initialValues: ExpectedSalaryFormValues = getInitialValues()
 
-  const [loading, setLoading] = useState(false)
-  const [searchInput, setSearchInput] = useState('')
-  const [searchText, setSearchText] = useState('')
-  const [expanded, setExpanded] = useState(false)
-  const [companyList, setCompanyList] = useState<string[]>([])
-  const [shouldShowLoader, setShouldShowLoader] = useState(false)
+  // Calculate total salary
+  const calculateTotal = (values: ExpectedSalaryFormValues): number => {
+    const base = Number(values.base_salary) || 0
+    const bonus = Number(values.cash_bonus) || 0
+    const stock = Number(values.stock_grant) || 0
+    return base + bonus + stock
+  }
 
-  const selectedCompanies = expectedSalary?.selectedCompanies || []
-
-  // Debounced search setter
-  const debouncedSetSearch = useMemo(
-    () =>
-      debounce((val: string) => {
-        setSearchText(val)
-      }, 400),
-    [],
-  )
-
-  // Fetch companies API
-  const fetchCompanies = useCallback(
-    async (role: string, search: string, showLoader: boolean = true) => {
-      if (!role) {
-        setCompanyList([])
-        return
-      }
-      try {
-        if (showLoader) {
-          setLoading(true)
-          setShouldShowLoader(true)
-        }
-        dispatch(clearRoleErrorMsg())
-        const cleanRole = role.match(/\(([^)]+)\)/)?.[1] || role
-        const response = await getCompaniesWithDesignation(cleanRole, search)
-        const companiesArray = response?.matching_companies || []
-
-        if (response?.result === 0) {
-          dispatch(
-            setRoleErrorMsg(
-              "Comparison for this role is not possible since we don't have enough companies. Please try another role.",
-            ),
-          )
-          setCompanyList([])
-          return
-        }
-        setCompanyList(companiesArray)
-      } catch (error) {
-        console.error('Error fetching companies:', error)
-        setCompanyList([])
-      } finally {
-        if (showLoader) {
-          setLoading(false)
-          setShouldShowLoader(false)
-        }
-      }
-    },
-    [dispatch],
-  )
-
-  // Debounced fetch companies for search
-  const debouncedFetchCompanies = useMemo(
-    () =>
-      debounce((role: string, search: string) => {
-        fetchCompanies(role, search, true)
-      }, 400),
-    [fetchCompanies],
-  )
-
-  // Initial load or when role changes - don't show loader for initial load
-  useEffect(() => {
-    if (initialValues.role && !searchText) {
-      fetchCompanies(initialValues.role, '', false) // Don't show loader for initial load
-    }
-  }, [initialValues.role]) // Removed searchText dependency for initial load
-
-  // When search text changes, fetch with loader
-  useEffect(() => {
-    if (initialValues.role && searchText) {
-      debouncedFetchCompanies(initialValues.role, searchText)
-    }
-  }, [searchText, initialValues.role, debouncedFetchCompanies])
-
-  // Cleanup debounce on unmount
-  useEffect(() => {
-    return () => {
-      debouncedSetSearch.cancel()
-      debouncedFetchCompanies.cancel()
-    }
-  }, [debouncedSetSearch, debouncedFetchCompanies])
-
-  // Memoized filtered list
-  const filteredCompanies = useMemo(() => {
-    if (!searchText) return companyList
-    const lowerSearch = searchText.toLowerCase()
-    return companyList.filter((c) => c.toLowerCase().includes(lowerSearch))
-  }, [companyList, searchText])
-
-  // Debounced redux dispatcher
-  const debouncedDispatch = useMemo(
-    () =>
-      debounce((payload) => {
-        dispatch(setExpectedSalary(payload))
-      }, 500),
-    [dispatch],
-  )
-
-  // Immediate checkbox handler without debounce for better UX
-  const handleCheckboxChange = (company: string, values: any) => {
-    const updatedCompanies = selectedCompanies.includes(company)
-      ? selectedCompanies.filter((c: string) => c !== company)
-      : [...selectedCompanies, company]
-
-    const total =
-      (Number(values.base_salary) || 0) +
-      (Number(values.cash_bonus) || 0) +
-      (Number(values.stock_grant) || 0)
-
-    const payload = {
+  // Handle companies change
+  const handleCompaniesChange = (
+    companies: string[],
+    values: ExpectedSalaryFormValues,
+  ) => {
+    const total = calculateTotal(values)
+    const payload: ExpectedSalaryFormValues = {
       ...values,
       totalSalary: total,
-      selectedCompanies: updatedCompanies,
+      selectedCompanies: companies,
     }
-
     dispatch(setExpectedSalary(payload))
   }
 
-  // Handle role clearing properly
-  const handleRoleClear = (setFieldValue: any, values: any) => {
-    setFieldValue('role', '')
-    setCompanyList([])
-    setSearchInput('')
-    setSearchText('')
-
-    const total =
-      (Number(values.base_salary) || 0) +
-      (Number(values.cash_bonus) || 0) +
-      (Number(values.stock_grant) || 0)
-
-    const payload = {
-      ...values,
-      role: '',
-      totalSalary: total,
-      selectedCompanies: [],
-    }
-    dispatch(setExpectedSalary(payload))
-  }
-  type SalaryField = 'base_salary' | 'cash_bonus' | 'stock_grant'
   const handleFieldChange = (
     field: SalaryField,
     value: string,
     setFieldValue: any,
-    values: typeof initialValues,
+    values: ExpectedSalaryFormValues,
   ) => {
     const rawValue = value.replace(/[^0-9]/g, '')
     setFieldValue(field, rawValue)
 
-    const updatedValues = { ...values, [field]: rawValue }
-    const total =
-      (Number(updatedValues.base_salary) || 0) +
-      (Number(updatedValues.cash_bonus) || 0) +
-      (Number(updatedValues.stock_grant) || 0)
-
-    const payload = {
+    const updatedValues: ExpectedSalaryFormValues = {
+      ...values,
+      [field]: rawValue,
+    }
+    const total = calculateTotal(updatedValues)
+    const payload: ExpectedSalaryFormValues = {
       ...updatedValues,
       totalSalary: total,
     }
-    debouncedDispatch(payload)
+    dispatch(setExpectedSalary(payload))
   }
 
-  const handleDropdownChange = (
-    selected: any,
+  // Format currency display
+  const formatCurrencyDisplay = (val: string): string => {
+    if (!val) return ''
+    const numericValue = val.replace(/[^0-9]/g, '')
+    return numericValue ? `$${numericValue}` : ''
+  }
+
+  const hasValue = (val: string): boolean => {
+    return !!val && val.replace(/[^0-9]/g, '').length > 0
+  }
+
+  const handleFieldClear = (
+    field: SalaryField,
     setFieldValue: any,
-    values: any,
-    total: number,
+    values: ExpectedSalaryFormValues,
   ) => {
-    let roleValue = ''
-
-    if (Array.isArray(selected)) {
-      if (selected.length === 0) {
-        handleRoleClear(setFieldValue, values)
-        return
-      }
-      roleValue = selected[0]?.value || ''
-    } else {
-      if (!selected) {
-        handleRoleClear(setFieldValue, values)
-        return
-      }
-      roleValue = selected?.value || ''
-    }
-
-    setFieldValue('role', roleValue)
-    setSearchInput('')
-    setSearchText('')
-
-    const payload = {
+    setFieldValue(field, '')
+    const updatedValues: ExpectedSalaryFormValues = {
       ...values,
-      role: roleValue,
+      [field]: '',
+    }
+    const total = calculateTotal(updatedValues)
+    const payload: ExpectedSalaryFormValues = {
+      ...updatedValues,
       totalSalary: total,
-      selectedCompanies: [],
     }
     dispatch(setExpectedSalary(payload))
-
-    if (roleValue) {
-      fetchCompanies(roleValue, '', true) // Show loader when role changes
-    }
   }
 
-  const formatCurrency = (val: string) => {
-    if (!val) return ''
-    return val.startsWith('$') ? val : `$${val}`
-  }
+  const salaryFields = [
+    { field: 'base_salary' as SalaryField, label: 'base salary' },
+    { field: 'cash_bonus' as SalaryField, label: 'cash bonus' },
+    { field: 'stock_grant' as SalaryField, label: 'stock grant' },
+  ]
+
+  const isRoleDisabled = !!currentSalaryData?.role
+
+  const selectedCompanies =
+    expectedSalary?.selectedCompanies ||
+    currentSalaryData?.selectedCompanies ||
+    []
 
   return (
     <div>
       <Formik
         initialValues={initialValues}
-        // validationSchema={validationSchema}
         onSubmit={() => {}}
         enableReinitialize
       >
         {({ values, setFieldValue }) => {
-          const total =
-            (Number(values.base_salary) || 0) +
-            (Number(values.cash_bonus) || 0) +
-            (Number(values.stock_grant) || 0)
+          const total = calculateTotal(values)
 
           return (
-            <Form name="current-salary-form">
+            <Form name="expected-salary-form">
               <ScrollToFieldError />
               <Card className={`p-4 rounded-0 border-0 ${styles.form_card}`}>
                 <h3 className="fw-semibold fs-24">1. Role & Salary Details</h3>
                 <Card.Body className="ps-0 border-0 rounded-0">
                   <div className="myaccount_form row">
-                    {/* Role */}
                     <div className="form-group col-md-6">
                       <CustomDropdown
                         placeholder="Select your role title *"
@@ -316,17 +172,16 @@ const ExpectedSalary = ({ data, curCompany }: any) => {
                             ? [{ label: values.role, value: values.role }]
                             : []
                         }
-                        onChange={(selected: any) =>
-                          handleDropdownChange(
-                            selected,
-                            setFieldValue,
-                            values,
-                            total,
-                          )
-                        }
+                        onChange={() => {}}
                         options={options}
-                        isClearable={true}
+                        isClearable={false}
+                        disabled={isRoleDisabled}
                       />
+                      {isRoleDisabled && (
+                        <div className="text-muted fs-14 mt-1">
+                          Role is auto-filled from your Current Salary selection
+                        </div>
+                      )}
                       <ErrorMessage
                         className="error"
                         name="role"
@@ -334,23 +189,19 @@ const ExpectedSalary = ({ data, curCompany }: any) => {
                       />
                     </div>
 
-                    {[
-                      { field: 'base_salary', label: 'base salary' },
-                      { field: 'cash_bonus', label: 'cash bonus' },
-                      { field: 'stock_grant', label: 'stock grant' },
-                    ].map(({ field, label }) => (
+                    {salaryFields.map(({ field, label }) => (
                       <div
                         key={field}
-                        className="form-floating form-group col-md-6"
+                        className="form-floating form-group col-md-6 position-relative"
                       >
                         <Field
                           type="text"
-                          className="form-control act-border-gray fs-18"
+                          className="form-control act-border-gray fs-18 pr-5"
                           name={field}
-                          value={formatCurrency(values[field as SalaryField])} // cast safely
+                          value={formatCurrencyDisplay(values[field])}
                           onChange={(e: any) =>
                             handleFieldChange(
-                              field as SalaryField,
+                              field,
                               e.target.value,
                               setFieldValue,
                               values,
@@ -358,6 +209,30 @@ const ExpectedSalary = ({ data, curCompany }: any) => {
                           }
                           placeholder=" "
                         />
+                        {hasValue(values[field]) && (
+                          <button
+                            type="button"
+                            className="btn btn-sm position-absolute border-0 bg-transparent"
+                            style={{
+                              right: '10px',
+                              top: '50%',
+                              transform: 'translateY(-50%)',
+                              zIndex: 10,
+                              fontSize: '16px',
+                              color: '#666',
+                              cursor: 'pointer',
+                            }}
+                            onClick={() =>
+                              handleFieldClear(field, setFieldValue, values)
+                            }
+                            onMouseDown={(e) => {
+                              e.preventDefault()
+                              e.stopPropagation()
+                            }}
+                          >
+                            ✕
+                          </button>
+                        )}
                         <label className="form-label fs-20">
                           Enter your annual {label}{' '}
                           <span className="text-danger">*</span>
@@ -371,7 +246,6 @@ const ExpectedSalary = ({ data, curCompany }: any) => {
                     ))}
                   </div>
 
-                  {/* Total */}
                   <div
                     className={`mt-3 p-4 ${styles.salary_summary} comparisonHeading`}
                   >
@@ -387,149 +261,25 @@ const ExpectedSalary = ({ data, curCompany }: any) => {
                 </Card.Body>
               </Card>
 
-              {/* Companies */}
-              <Card
-                className={`mt-4 p-4 pb-3 border-0 rounded-0 ${styles.form_card_box}`}
-              >
-                <h4 className="fw-semibold fs-24">
-                  2. Select companies you want to compare with{' '}
-                  <WarningSign
-                    message={' Select minimum of 6 companies for comparison.'}
-                    placement="bottom"
-                  />
-                </h4>
-                <h6 className="fs-18 subtitle text-secondary">
-                  You must <strong>select</strong> a minimum of{' '}
-                  <strong>06</strong> companies for the comparison.
-                </h6>
-                <Card.Body className="ps-0">
-                  <Form className="myaccount_form row account_mb_padding">
-                    <div
-                      className={`form-floating form-group col-md-12 ${styles.searchWrapper}`}
-                      id="current-company-info"
-                    >
-                      <div style={{ top: '3x' }} className="position-absolute">
-                        <Image
-                          src={searchImg}
-                          alt="Search Icon"
-                          className="mt-4"
-                          width={20}
-                          height={20}
-                        />
-                      </div>
-
-                      <Field
-                        type="text"
-                        className={`form-control act-border-gray fs-20 ${styles.searchInput}`}
-                        name="search"
-                        id="search"
-                        autoComplete="off"
-                        value={searchInput}
-                        placeholder=" "
-                        onChange={(e: any) => {
-                          setSearchInput(e.target.value)
-                          debouncedSetSearch(e.target.value)
-                        }}
-                        disabled={!values.role}
-                      />
-                      <label
-                        htmlFor="floatingInput"
-                        className="form-label fs-16 mt-2 mx-4"
-                      >
-                        Search companies <span className="text-danger">*</span>
-                      </label>
-
-                      {/* Selected Companies Tags */}
-                      {selectedCompanies.length > 0 && (
-                        <div
-                          className={`mt-3 d-flex flex-wrap gap-2 ${styles.main_tag}`}
-                        >
-                          {(expanded
-                            ? selectedCompanies
-                            : selectedCompanies.slice(0, 5)
-                          ).map((c: string) => (
-                            <span key={c} className={styles.selectedTag}>
-                              <span className={styles.label}>{c}</span>
-                              <button
-                                type="button"
-                                onClick={() => handleCheckboxChange(c, values)}
-                                className={styles.removeButton}
-                              >
-                                ✕
-                              </button>
-                            </span>
-                          ))}
-                          {selectedCompanies.length > 5 && !expanded && (
-                            <span
-                              onClick={() => setExpanded(true)}
-                              className={styles.showMore}
-                              style={{ cursor: 'pointer' }}
-                            >
-                              +{selectedCompanies.length - 5}
-                            </span>
-                          )}
-                          {expanded && selectedCompanies.length > 5 && (
-                            <span
-                              onClick={() => setExpanded(false)}
-                              className="mt-3 text-primary"
-                              style={{ cursor: 'pointer' }}
-                            >
-                              Show less
-                            </span>
-                          )}
-                        </div>
-                      )}
-                      {roleErrorMsg && (
-                        <RoleErrorMessage message={roleErrorMsg} />
-                      )}
-                    </div>
-                  </Form>
-                </Card.Body>
-              </Card>
-
-              {/* Company List */}
-              {searchText && values.role && (
-                <Card
-                  className={`mt-3 p-3 border-0 rounded-0 w-50 ${styles.form_card_box}`}
-                >
-                  {loading ? (
-                    <p className="text-muted fs-14 mb-3">
-                      Loading companies...
-                    </p>
-                  ) : (
-                    <>
-                      <p className="text-muted fs-14 mb-3">
-                        We have {filteredCompanies.length} companies based on
-                        the selected role
-                      </p>
-                      <div className="d-flex flex-column gap-2">
-                        {filteredCompanies.map((company, index) => (
-                          <div
-                            key={index}
-                            className="d-flex align-items-center border-bottom py-2"
-                          >
-                            <FormCheck
-                              type="checkbox"
-                              id={`company-${index}`}
-                              label={highlightMatchingText(company, searchText)}
-                              checked={selectedCompanies.includes(company)}
-                              onChange={() =>
-                                handleCheckboxChange(company, values)
-                              }
-                              disabled={loading}
-                            />
-                          </div>
-                        ))}
-                      </div>
-                    </>
-                  )}
-                </Card>
-              )}
+              {/* Company Search Component */}
+              <CompanySearch
+                role={values.role}
+                selectedCompanies={selectedCompanies}
+                onCompaniesChange={(companies) =>
+                  handleCompaniesChange(companies, values)
+                }
+                title="2. Select companies you want to compare with"
+                disabled={!values.role}
+                showCurrentSalaryHint={true}
+                currentSalaryCompanies={
+                  currentSalaryData?.selectedCompanies || []
+                }
+              />
             </Form>
           )
         }}
       </Formik>
-      {shouldShowLoader && loading && <ModalOverlay />}
+      {/* {<ModalOverlay />} */}
     </div>
   )
 }

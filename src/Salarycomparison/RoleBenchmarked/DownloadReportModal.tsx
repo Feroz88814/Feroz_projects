@@ -5,6 +5,7 @@ import styles from '../RoleBenchmarked/DownloadReportModal.module.scss'
 interface DownloadReportCardProps {
   isOpen: boolean
   onClose: () => void
+  // eslint-disable-next-line no-unused-vars
   onShare: (email: string) => void
   loading?: boolean
   triggerRef: React.RefObject<HTMLButtonElement>

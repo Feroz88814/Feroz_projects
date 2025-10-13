@@ -1,5 +1,4 @@
 import React from 'react'
-import Image from 'next/image'
 import styles from '../Common/PaymentModalContent.module.scss'
 // import visaIcon from '../../public/images/payment/visa.png' // replace with your asset or SVG
 

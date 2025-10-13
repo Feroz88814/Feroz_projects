@@ -3,7 +3,7 @@ import { Card, Tab } from 'react-bootstrap'
 import { useRemoveBodyBorder } from '../../Components/Common/Methods'
 import styles from '../../Salarycomparison/Common/Comparison.module.scss'
 import CustomTabs from '../../Components/DashboardLayout/Common/customTabs'
-import ModalOverlay from '../../Onboarding/Common/screenOverlay'
+// import ModalOverlay from '../../Onboarding/Common/screenOverlay'
 import Head from 'next/head'
 import LinearHeading from '../../Salarycomparison/LinearHeading'
 import CurrentSalary from '../../Salarycomparison/CurrentSalary'
@@ -24,6 +24,7 @@ import {
   createSalaryComparison,
 } from '../../pages/api/salaryComparison'
 import { clearSalary } from '../../stores/slices/salarySlice'
+
 interface SalaryComponent {
   value: number
   sec_data: number | null
@@ -47,7 +48,7 @@ interface SalaryPayload {
 const MainForm: React.FC = () => {
   useRemoveBodyBorder()
   const router = useRouter()
-  const dispatch = useDispatch() // Initialize dispatch
+  const dispatch = useDispatch()
   const { data } = Datafetch('c-level-leader')
 
   const roles = data[0]?.onboardingOption[0]?.onboading_dropdown?.map(
@@ -63,10 +64,12 @@ const MainForm: React.FC = () => {
     'idle' | 'processing' | 'success' | 'error'
   >('idle')
   const [curCompany, setCurCompany] = useState<any>(null)
-  const [loading, setLoading] = useState(false)
+  // const [loading, setLoading] = useState(false)
   const [activeTab, setActiveTab] = useState(0)
   const [userTemp, setUserTemp] = useState<string | null>(null)
-  const [user, setUser] = useState<any>(null)
+
+  const [hasSeenExpectedSalaryPrompt, setHasSeenExpectedSalaryPrompt] =
+    useState(false)
 
   const currentSalaryData = useSelector(
     (state: RootState) => state.salary.currentSalary,
@@ -75,14 +78,12 @@ const MainForm: React.FC = () => {
     (state: RootState) => state.salary.expectedSalary,
   )
 
-  // -------------------------
   // Fetch user / temp id
-  // -------------------------
   useEffect(() => {
     const loggedInUser: any = getLoggedInUser()
     if (loggedInUser) {
       const userDetails: any = localStorage.getItem('userDetails')
-      setUser(JSON.parse(userDetails))
+      console.log(userDetails)
 
       getUserdetails()
         .then((res: any) => {
@@ -108,10 +109,7 @@ const MainForm: React.FC = () => {
 
   useEffect(() => {
     if (paymentStatus === 'success') {
-      // Clear salary data from Redux store
       dispatch(clearSalary())
-
-      // Reset active tab to first tab
       setActiveTab(0)
 
       if (!userLoggedIn) {
@@ -126,10 +124,10 @@ const MainForm: React.FC = () => {
   }, [paymentStatus, userLoggedIn, router, dispatch])
 
   const [userType, setUserType] = React.useState<any>(null)
- React.useEffect(() => {
-  const type = localStorage.getItem('pathName')
-  setUserType(type || 'executives') 
-}, [])
+  React.useEffect(() => {
+    const type = localStorage.getItem('pathName')
+    setUserType(type || 'executives')
+  }, [])
 
   const prepareSalaryData = (): SalaryPayload => {
     const safeParseInt = (value: any): number =>
@@ -166,7 +164,7 @@ const MainForm: React.FC = () => {
       expectedSalaryData?.base_salary &&
       expectedSalaryData?.cash_bonus &&
       expectedSalaryData?.stock_grant &&
-      expectedSalaryData?.selectedCompanies?.length >= 2
+      expectedSalaryData?.selectedCompanies?.length >= 6
     ) {
       salaryPayload.expected_salary = {
         role: expectedSalaryData.role,
@@ -190,17 +188,6 @@ const MainForm: React.FC = () => {
     return salaryPayload
   }
 
-  const preparePaymentData = (formData: any) => ({
-    card_type: 'debit',
-    amount: 10.0,
-    card_number: formData.cardNumber || '4111111111111111',
-    name_on_card: formData.cardName || 'User',
-    expiration_date: formData.expiry
-      ? formData.expiry.replace('/', '-')
-      : '2026-12',
-    cvv: formData.cvc || '123',
-  })
-
   const handleMakePayment = () => {
     if (!isCurrentSalaryValid) {
       setActiveTab(0)
@@ -210,7 +197,7 @@ const MainForm: React.FC = () => {
       setActiveTab(1)
       return
     }
-    if (!expectedSalaryData) {
+    if (!expectedSalaryData && !hasSeenExpectedSalaryPrompt) {
       setConfirmMessage(
         <span>
           You have not filled the <strong>Expected Salary</strong> fields.
@@ -221,74 +208,100 @@ const MainForm: React.FC = () => {
       setConfirmModalOpen(true)
       return
     }
+    if (!expectedSalaryData && hasSeenExpectedSalaryPrompt) {
+      // User has seen the prompt but still hasn't filled expected salary
+      setActiveTab(1)
+      return
+    }
     setPaymentModalOpen(true)
     setPaymentStatus('idle')
   }
 
-const handlePaymentConfirm = async (paymentFormData: any) => {
-  setPaymentStatus('processing')
-  try {
-    const salaryData = prepareSalaryData()
-    const createResponse = await createSalaryComparison(
-      salaryData,
-      userTemp,
-      userLoggedIn,
-      userType,
-    )
+  const handlePaymentConfirm = async (paymentFormData: any) => {
+    console.log('--222--', paymentFormData)
+    setPaymentStatus('processing')
+    try {
+      const salaryData = prepareSalaryData()
+      const createResponse = await createSalaryComparison(
+        salaryData,
+        userTemp,
+        userLoggedIn,
+        userType,
+      )
 
-    const salaryCompId = createResponse?.data?._id
-    if (salaryCompId) {
-      localStorage.setItem('salaryCompId', salaryCompId)
+      const salaryCompId = createResponse?.data?._id
+      if (salaryCompId) {
+        localStorage.setItem('salaryCompId', salaryCompId)
+      }
+
+      const paymentData = preparePaymentData(paymentFormData, salaryCompId)
+      await makePayment(paymentData, userTemp, userLoggedIn)
+
+      setPaymentStatus('success')
+    } catch (error) {
+      console.error('Payment process failed:', error)
+      setPaymentStatus('error')
     }
-
-    const paymentData = preparePaymentData(paymentFormData)
-    await makePayment(paymentData, userTemp, userLoggedIn)
-
-    setPaymentStatus('success')
-  } catch (error) {
-    console.error('Payment process failed:', error)
-    setPaymentStatus('error')
-    // Keep modal open for retry
   }
-}
 
-const handlePaymentClose = () => {
-  if (paymentStatus !== 'processing') {
-    setPaymentModalOpen(false)
-    setPaymentStatus('idle') 
+  const preparePaymentData = (formData: any, salaryCompId: string | null) => ({
+    sal_id: salaryCompId,
+    card_type: 'debit',
+    amount: 10.0,
+    card_number: formData.cardNumber || '4111111111111111',
+    name_on_card: formData.cardName || 'User',
+    expiration_date: formData.expiry
+      ? formData.expiry.replace('/', '-')
+      : '2026-12',
+    cvv: formData.cvc || '123',
+    save_payment_details: true,
+  })
+  const handlePaymentClose = () => {
+    if (paymentStatus !== 'processing') {
+      setPaymentModalOpen(false)
+      setPaymentStatus('idle')
+    }
   }
-}
 
   const isCurrentSalaryValid =
     currentSalaryData?.base_salary &&
     currentSalaryData?.cash_bonus &&
     currentSalaryData?.stock_grant &&
     currentSalaryData?.role &&
-    currentSalaryData?.selectedCompanies?.length >= 2
+    currentSalaryData?.selectedCompanies?.length >= 6
 
   const isExpectedSalaryValid =
     expectedSalaryData?.base_salary &&
     expectedSalaryData?.cash_bonus &&
     expectedSalaryData?.stock_grant &&
     expectedSalaryData?.role &&
-    expectedSalaryData?.selectedCompanies?.length >= 2
+    expectedSalaryData?.selectedCompanies?.length >= 6
 
+  // FIXED: Proper disable logic
   const disablePayment = userLoggedIn
     ? !isCurrentSalaryValid || !isExpectedSalaryValid
-    : !isCurrentSalaryValid || (!!expectedSalaryData && !isExpectedSalaryValid)
+    : !isCurrentSalaryValid ||
+      (!!expectedSalaryData && !isExpectedSalaryValid) ||
+      (!expectedSalaryData && hasSeenExpectedSalaryPrompt)
 
-const tabsData = [
-  { title: 'Current Salary', key: 'Current' },
-  {
-    title: userType === 'executives' ? 'Expected Salary' : 'Targeted Salary',
-    key: 'Expected',
-  },
-]
+  const tabsData = [
+    { title: 'Current Salary', key: 'Current' },
+    {
+      title: userType === 'executives' ? 'Expected Salary' : 'Targeted Salary',
+      key: 'Expected',
+    },
+  ]
 
   const TabContentComponent =
     activeTab === 0
       ? () => <CurrentSalary data={jobrole} curCompany={curCompany} />
-      : () => <ExpectedSalary data={jobrole} curCompany={curCompany} />
+      : () => (
+          <ExpectedSalary
+            data={jobrole}
+            curCompany={curCompany}
+            currentSalaryData={currentSalaryData}
+          />
+        )
 
   return (
     <>
@@ -326,7 +339,7 @@ const tabsData = [
           </Tab.Container>
         </div>
 
-        {loading && <ModalOverlay />}
+        {/* { <ModalOverlay />} */}
       </div>
 
       <Footer
@@ -350,6 +363,7 @@ const tabsData = [
         }}
         onRedirect={() => {
           setActiveTab(1)
+          setHasSeenExpectedSalaryPrompt(true) // Mark that user has seen the prompt
           setConfirmModalOpen(false)
         }}
       />
@@ -360,6 +374,7 @@ const tabsData = [
         onConfirm={handlePaymentConfirm}
         paymentStatus={paymentStatus}
         setPaymentStatus={setPaymentStatus}
+        userType={'executives'}
       />
     </>
   )

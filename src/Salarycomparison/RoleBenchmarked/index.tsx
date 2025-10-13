@@ -1,7 +1,7 @@
 // Update your RoleBenchmarked component
 import React, { useEffect, useState, useRef } from 'react'
 import styles from '../../Salarycomparison/RoleBenchmarked/benchmark.module.scss'
-import { getDashboarddata, getLoggedInUser } from '../../pages/api/dashboard'
+import { getLoggedInUser } from '../../pages/api/dashboard'
 import {
   CapitalizeFirstLetter,
   showToast,
@@ -9,25 +9,23 @@ import {
   useWindowSize,
 } from '../../Components/Common/Methods'
 import Image from 'next/image'
-import ModalOverlay from '../../Onboarding/Common/screenOverlay'
+// import ModalOverlay from '../../Onboarding/Common/screenOverlay'
 import MarketContent from './marketContent'
 import HeadingComponent from '../../Companydashboard/Common/Title'
 import { OverlayTrigger, Tooltip } from 'react-bootstrap'
 import downloadIcon from '../../../public/images/svg/dashboard/download.svg'
 import { CommonContext } from '../../Components/Common/GlobalContext'
-import { getSalaryComparisonById } from '../../pages/api/salaryComparison'
-import { getUserTempToken } from '../../pages/api/onboarding'
 import html2canvas from 'html2canvas'
 import jsPDF from 'jspdf'
 import DownloadReportCard from '../../Salarycomparison/RoleBenchmarked/DownloadReportModal'
 
 const RoleBenchmarked = () => {
   useRemoveBodyBorder()
-  const [dashData, setDashdata] = useState()
+
   const [loading, setLoading] = useState(false)
   const [download, setDownload] = useState(false)
   const [name, setName] = useState<any>()
-  const [initialLoading, setInitialLoading] = useState(false)
+  // const [initialLoading, setInitialLoading] = useState(false)
   const [showDownloadCard, setShowDownloadCard] = useState(false)
   const marketContentRef = useRef<HTMLDivElement>(null)
   const downloadButtonRef = useRef<HTMLButtonElement>(null)
@@ -38,11 +36,8 @@ const RoleBenchmarked = () => {
   const isDesktop = width >= desktopWidthThreshold
 
   useEffect(() => {
-    setInitialLoading(true)
-    getDashboarddata()
-      .then((res: any) => setDashdata(res.data?.answersdata))
-      .catch((err) => showToast(err.message))
-      .finally(() => setInitialLoading(false))
+
+
 
     const loggedInuser: any = getLoggedInUser()
     if (loggedInuser) {
@@ -233,7 +228,7 @@ const handleShareReport = (email: string) => {
         className={`${styles['act-maincontent-wrap']} pt-md-3`}
       >
         <MarketContent download={download} />
-        {initialLoading && <ModalOverlay />}
+        {/* {initialLoading && <ModalOverlay />} */}
       </div>
     </>
   )
