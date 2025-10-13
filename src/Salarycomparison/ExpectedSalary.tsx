@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useMemo } from 'react'
 import { Card } from 'react-bootstrap'
 
 import { ErrorMessage, Field, Form, Formik } from 'formik'
@@ -10,6 +10,7 @@ import { RootState } from '../stores/slices/configureStore'
 import { setExpectedSalary } from '../stores/slices/salarySlice'
 import ScrollToFieldError from '../Components/Common/ScrollToFieldError'
 import CompanySearch from './Common/CompanySearch'
+import { debounce } from 'lodash'
 
 type SalaryField = 'base_salary' | 'cash_bonus' | 'stock_grant'
 
@@ -60,7 +61,14 @@ const ExpectedSalary = ({ data, currentSalaryData }: ExpectedSalaryProps) => {
   }
 
   const initialValues: ExpectedSalaryFormValues = getInitialValues()
-
+  // Debounced redux dispatcher
+  const debouncedDispatch = useMemo(
+    () =>
+      debounce((payload) => {
+        dispatch(setExpectedSalary(payload))
+      }, 500),
+    [dispatch],
+  )
   // Calculate total salary
   const calculateTotal = (values: ExpectedSalaryFormValues): number => {
     const base = Number(values.base_salary) || 0
@@ -92,17 +100,16 @@ const ExpectedSalary = ({ data, currentSalaryData }: ExpectedSalaryProps) => {
     const rawValue = value.replace(/[^0-9]/g, '')
     setFieldValue(field, rawValue)
 
-    const updatedValues: ExpectedSalaryFormValues = {
-      ...values,
-      [field]: rawValue,
-    }
+    const updatedValues = { ...values, [field]: rawValue }
     const total = calculateTotal(updatedValues)
-    const payload: ExpectedSalaryFormValues = {
+
+    const payload = {
       ...updatedValues,
       totalSalary: total,
     }
-    dispatch(setExpectedSalary(payload))
+    debouncedDispatch(payload)
   }
+
 
   // Format currency display
   const formatCurrencyDisplay = (val: string): string => {
