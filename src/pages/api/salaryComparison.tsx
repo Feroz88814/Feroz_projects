@@ -212,7 +212,7 @@ export const getCardDetails = async (userType: string = 'executives') => {
     
     console.log(`Fetching card details for userType: ${userType}, using API: ${useComApi ? 'Com_api' : 'api'}`)
     
-    const response = await apiInstance.get(`${SALARY_BASE_URL}/get-card-details`)
+    const response = await apiInstance.post(`${SALARY_BASE_URL}/get-card-details`)
     console.log('get-card-details API response:', response.data)
     return response.data
   } catch (error: any) {

@@ -248,13 +248,13 @@ const MainForm: React.FC = () => {
     sal_id: salaryCompId,
     card_type: 'debit',
     amount: 10.0,
-    card_number: formData.cardNumber || '4111111111111111',
-    name_on_card: formData.cardName || 'User',
+    card_number: formData.cardNumber ,
+    name_on_card: formData.cardName,
     expiration_date: formData.expiry
       ? formData.expiry.replace('/', '-')
       : '2026-12',
     cvv: formData.cvc || '123',
-    save_payment_details: true,
+    save_payment_details:formData.saveCard,
   })
   const handlePaymentClose = () => {
     if (paymentStatus !== 'processing') {
