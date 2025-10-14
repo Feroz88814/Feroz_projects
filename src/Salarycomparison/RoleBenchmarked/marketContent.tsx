@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic'
 import { getSalaryComparisonById } from '../../pages/api/salaryComparison'
 import { CommonContext } from '../../Components/Common/GlobalContext'
 import { getUserTempToken } from '../../pages/api/onboarding'
-import { useComparisonData } from '../../pages/salarycomparison/useComparison'
+import { useComparisonData } from '../../Salarycomparison/useComparison'
 
 const AnimatedGaugeChart = dynamic(
   () => import('../../Components/Common/SpeedMeter/AnimatedGaugeChart'),

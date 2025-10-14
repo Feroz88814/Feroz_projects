@@ -4,7 +4,7 @@ import {
   getExecutiveSalaryComparisonWithSelectedCompanies,
   getExecutiveStockGrantComparisonWithSelectedCompanies,
   getTotalCompensationPercentile,
-} from '../../pages/api/salaryComparison'
+} from '../pages/api/salaryComparison'
 
 export const useComparisonData = () => {
   const [baseSalary, setBaseSalary] = useState<number>(0)
