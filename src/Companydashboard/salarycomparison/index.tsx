@@ -16,7 +16,7 @@ import HeadingComponent from '../../Components/DashboardLayout/Common/Title'
 import PaymentModal from '../../Salarycomparison/PaymentModal'
 import ConfirmationModal from '../../Salarycomparison/Mainform/ConfirmationModal'
 import { getUserdetails } from '../../pages/api/companiesOnboarding'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { RootState } from '../../stores/slices/configureStore'
 import {
   createSalaryComparison,
@@ -25,7 +25,7 @@ import {
 import { getLoggedInUser } from '../../pages/api/companiesLite'
 import { getUserTempToken } from '../../pages/api/onboarding'
 import { usePathname } from 'next/navigation'
-
+import { clearSalary } from '../../stores/slices/salarySlice'
 interface SalaryComponent {
   value: number
   sec_data: number | null
@@ -49,6 +49,7 @@ interface SalaryPayload {
 const MainForm: React.FC = () => {
   useRemoveBodyBorder()
   const router = useRouter()
+    const dispatch = useDispatch()
   const { data } = Datafetch('c-level-leader')
 
   const roles = data[0]?.onboardingOption[0]?.onboading_dropdown?.map(
@@ -111,12 +112,14 @@ console.log(userDetails)
 
   useEffect(() => {
     if (paymentStatus === 'success') {
+       dispatch(clearSalary())
+            setActiveTab(0)
       const timer = setTimeout(() => {
         router.push('/companieslite/rolebenchmarked')
       }, 2000)
       return () => clearTimeout(timer)
     }
-  }, [paymentStatus, router])
+  }, [dispatch, paymentStatus, router])
 
   const prepareSalaryData = (): SalaryPayload => {
     const safeParseInt = (value: any): number =>

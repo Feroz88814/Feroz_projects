@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
 import styles from '../../../Components/Home/LeadershipHub/leadership.module.scss'
@@ -20,7 +20,37 @@ const BenchmarkSalary = ({
   imgPATH,
 }: any) => {
   const formattedSubText = subText.replace(/(\.)(\s+This\s)/, '$1<br/><br/>$2')
+  const [isVideo, setIsVideo] = useState(false)
+  const videoRef = useRef<HTMLVideoElement>(null)
 
+    useEffect(() => {
+      // Check if the media is a video
+      if (imgPATH && typeof imgPATH === 'string') {
+        const videoExtensions = ['.webm', '.mp4', '.mov', '.avi', '.mkv']
+        const isVideoFile = videoExtensions.some((ext) =>
+          imgPATH.toLowerCase().includes(ext),
+        )
+        setIsVideo(isVideoFile)
+      }
+  
+      gsap.from('.gsp-sheading', {
+        opacity: 0,
+        y: 50,
+        duration: 1,
+        ease: 'power4.out',
+        scrollTrigger: { trigger: '.gsp-sheading', start: 'top 85%' },
+      })
+  
+      gsap.from('.gsp-spara', {
+        opacity: 0,
+        y: 50,
+        duration: 1,
+        delay: 0.3,
+        ease: 'power4.out',
+        scrollTrigger: { trigger: '.gsp-spara', start: 'top 85%' },
+      })
+    }, [imgPATH])
+  
   return (
     <section className="p-5 position-relative act-overflow">
       {/* Top pattern */}
@@ -38,13 +68,40 @@ const BenchmarkSalary = ({
             />
           </div>
           <Col xl={6} lg={6} className="mb-4 mb-lg-0">
-            <Image
-              src={imgPATH}
-              alt="Comparison Preview"
-              width={526}
-              height={305}
-              className="img-fluid mt-3"
-            />
+                  <div className="act-thumbnail-videowrap gsp-fig">
+              {isVideo ? (
+                <div className="position-relative">
+                  <video
+                    ref={videoRef}
+                    muted
+                    loop
+                    playsInline
+                    preload="auto"
+                    className={`${styles['act_bannerFig']} act-thumbnailvideo act-imgfit`}
+                    autoPlay
+                  >
+                    <source src={imgPATH} type="video/webm" />
+                    <source
+                      src={imgPATH.replace('.webm', '.mp4')}
+                      type="video/mp4"
+                    />
+                    Your browser does not support the video tag.
+                  </video>
+                </div>
+              ) : (
+                <Image
+                  src={imgPATH || '/images/fallback-comparison.jpg'}
+                  alt="Comparison Preview"
+                  width={526}
+                  height={305}
+                  className="img-fluid mt-3"
+                  style={{
+                    borderRadius: '8px',
+                    boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
+                  }}
+                />
+              )}
+            </div>
           </Col>
 
           {/* Right column: text + button */}

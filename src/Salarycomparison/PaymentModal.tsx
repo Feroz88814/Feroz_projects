@@ -10,7 +10,6 @@ import Loader from '../../public/images/SalaryComparison/loader.gif'
 import ErrorIcon from '../../public/images/SalaryComparison/Danger_Circle.svg'
 import { getCardDetails } from '../pages/api/salaryComparison'
 
-
 interface PaymentModalProps {
   isOpen: boolean
   closeModal: () => void
@@ -18,8 +17,11 @@ interface PaymentModalProps {
   onConfirm: (values: any) => void
   paymentStatus: 'idle' | 'processing' | 'success' | 'error'
   // eslint-disable-next-line no-unused-vars
-  setPaymentStatus: (status: 'idle' | 'processing' | 'success' | 'error') => void
-    userType?: string 
+  setPaymentStatus: (
+    // eslint-disable-next-line no-unused-vars
+    status: 'idle' | 'processing' | 'success' | 'error',
+  ) => void
+  userType?: string
 }
 
 interface PaymentFormValues {
@@ -28,6 +30,7 @@ interface PaymentFormValues {
   expiry: string
   cvc: string
   saveCard: boolean
+  selectedCardId?: string
 }
 
 interface SavedCard {
@@ -37,6 +40,80 @@ interface SavedCard {
   expiry: string
   name: string
   savedAt: string
+  card_number?: string
+}
+
+// Custom Expiry Field Component with auto-formatting
+const ExpiryField = ({ field, form, ...props }: any) => {
+  const formatExpiryInput = (value: string): string => {
+    const numbers = value.replace(/\D/g, '')
+    if (numbers.length >= 2) {
+      return `${numbers.slice(0, 2)}/${numbers.slice(2, 4)}`
+    }
+    return numbers
+  }
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const formattedValue = formatExpiryInput(e.target.value)
+    form.setFieldValue(field.name, formattedValue)
+  }
+
+  const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (!/[0-9]/.test(e.key) && e.key !== 'Backspace') {
+      e.preventDefault()
+    }
+  }
+
+  return (
+    <input
+      {...field}
+      {...props}
+      type="text"
+      maxLength={5}
+      onChange={handleChange}
+      onKeyPress={handleKeyPress}
+      placeholder="MM/YY"
+      className={`form-control act-border-gray fs-20 ${
+        form.errors[field.name] && form.touched[field.name] ? 'is-invalid' : ''
+      }`}
+    />
+  )
+}
+
+// Custom Card Number Field Component with auto-formatting
+const CardNumberField = ({ field, form, ...props }: any) => {
+  const formatCardNumber = (value: string): string => {
+    const numbers = value.replace(/\D/g, '')
+    return numbers.replace(/(\d{4})/g, '$1 ').trim()
+  }
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const formattedValue = formatCardNumber(e.target.value)
+    form.setFieldValue(field.name, formattedValue.replace(/\s/g, ''))
+  }
+
+  const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (!/[0-9]/.test(e.key) && e.key !== 'Backspace') {
+      e.preventDefault()
+    }
+  }
+
+  const displayValue = formatCardNumber(field.value)
+
+  return (
+    <input
+      {...field}
+      {...props}
+      value={displayValue}
+      type="text"
+      maxLength={19}
+      onChange={handleChange}
+      onKeyPress={handleKeyPress}
+      className={`form-control act-border-gray fs-20 ${
+        form.errors[field.name] && form.touched[field.name] ? 'is-invalid' : ''
+      }`}
+    />
+  )
 }
 
 const PaymentModal: React.FC<PaymentModalProps> = ({
@@ -51,6 +128,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   const [selectedMethod, setSelectedMethod] = useState<'saved' | 'card'>(
     userLoggedIn ? 'saved' : 'card',
   )
+  const [selectedCardId, setSelectedCardId] = useState<string>('')
   const [showSuccess, setShowSuccess] = useState(false)
   const [showError, setShowError] = useState(false)
   const [errorMessage, setErrorMessage] = useState('')
@@ -65,24 +143,31 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
       if (userLoggedIn && isOpen) {
         setLoadingCards(true)
         try {
-
           const response = await getCardDetails(userType)
           console.log('API response for saved cards:', response)
-          
-          if (response?.data?.cards && Array.isArray(response.data.cards)) {
-            const formattedCards: SavedCard[] = response.data.cards.map((card: any) => ({
-              id: card.id || card.card_id || Date.now().toString(),
-              type: card.card_type?.toLowerCase() || 'visa',
-              lastFour: card.last_four_digits || card.lastFour || '0000',
-              expiry: card.expiry_date || card.expiry || '',
-              name: card.card_holder_name || card.name || '',
-              savedAt: card.created_at || card.savedAt || new Date().toISOString()
-            }))
+
+          if (response?.data && Array.isArray(response.data)) {
+            const formattedCards: SavedCard[] = response.data.map(
+              (card: any) => ({
+                id: card._id || card.id || Date.now().toString(),
+                type: card.card_type?.toLowerCase() || 'visa',
+                lastFour:
+                  card.card_number?.replace(/\*/g, '').slice(-4) ||
+                  card.last_four_digits ||
+                  card.lastFour ||
+                  '0000',
+                expiry: card.expiration_date || card.expiry || '',
+                name: card.name_on_card || card.name || '',
+                savedAt:
+                  card.createdAt || card.savedAt || new Date().toISOString(),
+                card_number: card.card_number,
+              }),
+            )
             setSavedCards(formattedCards)
-            
 
             if (formattedCards.length > 0) {
               setSelectedMethod('saved')
+              setSelectedCardId(formattedCards[0].id)
               setFormValid(true)
             } else {
               setSelectedMethod('card')
@@ -112,7 +197,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
 
   useEffect(() => {
     console.log('Payment status changed:', paymentStatus)
-    
+
     if (paymentStatus === 'success') {
       setShowSuccess(true)
       setShowError(false)
@@ -120,7 +205,11 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
     } else if (paymentStatus === 'error') {
       setShowError(true)
       setShowSuccess(false)
-      setErrorMessage(prev => prev || 'There was an issue processing your payment. Please try again.')
+      setErrorMessage(
+        (prev) =>
+          prev ||
+          'There was an issue processing your payment. Please try again.',
+      )
     } else {
       setShowSuccess(false)
       setShowError(false)
@@ -136,14 +225,85 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
       setErrorMessage('')
       setFormValid(false)
       setRetryAttempt(0)
-      // Reset payment status when modal closes completely
+      setSelectedCardId('')
       if (paymentStatus !== 'success') {
         setPaymentStatus('idle')
       }
     }
   }, [isOpen, paymentStatus, setPaymentStatus])
 
-  // Yup validation schema
+  const initialValues: PaymentFormValues = {
+    cardName: '',
+    cardNumber: '',
+    expiry: '',
+    cvc: '',
+    saveCard: false,
+    selectedCardId: '',
+  }
+
+  const handleFormSubmit = (values: PaymentFormValues) => {
+    console.log('Form submitted with values:', values)
+
+    const paymentData = {
+      ...values,
+      save_payment_details: values.saveCard,
+      selectedCardId: selectedMethod === 'saved' ? selectedCardId : undefined,
+    }
+
+    console.log('Payment data being sent:', paymentData)
+    onConfirm(paymentData)
+  }
+
+  const getCardIcon = (cardType: string) => {
+    switch (cardType.toLowerCase()) {
+      case 'visa':
+        return Visa
+      case 'mastercard':
+        return Visa
+      case 'amex':
+        return Visa
+      case 'debit':
+        return Visa
+      case 'credit':
+        return Visa
+      default:
+        return Visa
+    }
+  }
+
+  const formatExpiry = (expiry: string) => {
+    if (!expiry) return ''
+    // Handle different expiry formats
+    if (expiry.includes('-')) {
+      const [year, month] = expiry.split('-')
+      return `${month}/${year.slice(-2)}`
+    }
+    return expiry.replace('-', '/')
+  }
+
+  const handleRetryPayment = () => {
+    setShowError(false)
+    setErrorMessage('')
+    setRetryAttempt((prev) => prev + 1)
+    setPaymentStatus('idle')
+
+    setTimeout(() => {
+      setFormValid(selectedMethod === 'saved' && selectedCardId !== '')
+    }, 100)
+  }
+
+  const handleSavedCardSelect = (cardId: string) => {
+    setSelectedMethod('saved')
+    setSelectedCardId(cardId)
+    setFormValid(true)
+  }
+
+  const handleNewCardSelect = () => {
+    setSelectedMethod('card')
+    setSelectedCardId('')
+    setFormValid(false)
+  }
+
   const PaymentSchema = Yup.object().shape({
     cardName:
       selectedMethod === 'card'
@@ -159,6 +319,18 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
       selectedMethod === 'card'
         ? Yup.string()
             .matches(/^(0[1-9]|1[0-2])\/\d{2}$/, 'Use MM/YY format')
+            .test('is-valid-expiry', 'Card has expired', function (value) {
+              if (!value) return false
+
+              const [month, year] = value.split('/')
+              const expiryDate = new Date(
+                2000 + parseInt(year),
+                parseInt(month) - 1,
+              )
+              const currentDate = new Date()
+
+              return expiryDate > currentDate
+            })
             .required('Expiry is required')
         : Yup.string(),
     cvc:
@@ -170,93 +342,23 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
     saveCard: Yup.boolean(),
   })
 
-  const initialValues: PaymentFormValues = {
-    cardName: '',
-    cardNumber: '',
-    expiry: '',
-    cvc: '',
-    saveCard: false,
-  }
-
-  const handleFormSubmit = (values: PaymentFormValues) => {
-    console.log('Form submitted with values:', values)
-    console.log('Save card checked:', values.saveCard)
-    console.log('Retry attempt:', retryAttempt)
-    
-    // Prepare payment data with save_payment_details
-    const paymentData = {
-      ...values,
-      save_payment_details: values.saveCard // This will be true/false based on checkbox
-    }
-    
-    console.log('Payment data being sent:', paymentData)
-    
-    onConfirm(paymentData)
-  }
-
-  const getCardIcon = (cardType: string) => {
-    switch (cardType.toLowerCase()) {
-      case 'visa':
-        return Visa
-      case 'mastercard':
-        // Add mastercard icon import if available
-        return Visa
-      case 'amex':
-        // Add amex icon import if available
-        return Visa
-      default:
-        return Visa
-    }
-  }
-
-  const formatExpiry = (expiry: string) => {
-    if (!expiry) return ''
-    return expiry.replace('-', '/')
-  }
-
-  const handleRetryPayment = () => {
-    console.log('Retry payment clicked, resetting to idle state')
-    setShowError(false)
-    setErrorMessage('')
-    setRetryAttempt(prev => prev + 1)
-    setPaymentStatus('idle')
-
-    setTimeout(() => {
-      setFormValid(selectedMethod === 'saved')
-    }, 100)
-  }
-
-  const handleSavedCardSelect = (cardId?: string) => {
-    console.log(cardId)
-    setSelectedMethod('saved')
-    setFormValid(true)
-  }
-
-  const handleNewCardSelect = () => {
-    setSelectedMethod('card')
-    setFormValid(false)
-  }
-
   const validateForm = (values: PaymentFormValues, errors: any) => {
     if (selectedMethod === 'saved') {
-      setFormValid(true)
-      return
+      setFormValid(selectedCardId !== '')
+    } else {
+      const hasErrors = Object.keys(errors).length > 0
+      const allFieldsFilled =
+        values.cardName && values.cardNumber && values.expiry && values.cvc
+      setFormValid(!hasErrors && !!allFieldsFilled)
     }
-
-    // For card method, check if all required fields are filled and valid
-    const hasErrors = Object.keys(errors).length > 0
-    const allFieldsFilled = values.cardName && values.cardNumber && values.expiry && values.cvc
-    
-    setFormValid(!hasErrors && !!allFieldsFilled)
   }
 
-  // Enhanced close modal handler
   const handleCloseModal = () => {
     if (paymentStatus !== 'processing') {
-      // Reset states before closing
       setShowError(false)
       setErrorMessage('')
       setRetryAttempt(0)
+      setSelectedCardId('')
       setPaymentStatus('idle')
       closeModal()
     }
@@ -328,9 +430,10 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                   <p className={styles.successMessage}>
                     Your payment has been processed successfully.
                     <br />
-                    {userLoggedIn && selectedMethod === 'card' && initialValues.saveCard && 
-                      'Your card details have been saved for future payments.'
-                    }
+                    {userLoggedIn &&
+                      selectedMethod === 'card' &&
+                      initialValues.saveCard &&
+                      'Your card details have been saved for future payments.'}
                     <br />
                     Redirecting to dashboard...
                   </p>
@@ -357,10 +460,12 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                 </div>
                 <div className={styles.errorText}>
                   <h3 className={styles.errorTitle}>
-                    Payment Failed {retryAttempt > 0 ? `(Attempt ${retryAttempt + 1})` : ''}
+                    Payment Failed{' '}
+                    {retryAttempt > 0 ? `(Attempt ${retryAttempt + 1})` : ''}
                   </h3>
                   <p className={styles.errorMessage}>
-                    {errorMessage || 'There was an issue processing your payment. Please try again.'}
+                    {errorMessage ||
+                      'There was an issue processing your payment. Please try again.'}
                   </p>
                   {retryAttempt > 0 && (
                     <p className={styles.retryNote}>
@@ -397,14 +502,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                 validateOnChange={true}
                 validateOnBlur={true}
               >
-                {({
-                  handleSubmit,
-                  errors,
-                  touched,
-                  values,
-                  resetForm,
-                }) => {
-                  // Reset form when retry is attempted
+                {({ handleSubmit, errors, touched, values, resetForm }) => {
                   // eslint-disable-next-line react-hooks/rules-of-hooks
                   useEffect(() => {
                     if (retryAttempt > 0) {
@@ -419,71 +517,110 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
 
                   return (
                     <Form onSubmit={handleSubmit} id="payment-form">
-                      {/* Saved Payment Methods - Only show for logged-in users with saved cards */}
+                      {/* Saved Payment Methods */}
                       {userLoggedIn && (
                         <>
                           <div className={styles.section}>
-                            <h4>Saved details</h4>
+                            <h4 className={styles.sectionTitle}>
+                              Saved details
+                            </h4>
                             {loadingCards ? (
                               <div className={styles.loadingCards}>
                                 <p>Loading saved cards...</p>
                               </div>
                             ) : savedCards.length > 0 ? (
-                              savedCards.map((card) => (
-                                <label
-                                  key={card.id}
-                                  className={`${styles.option} comparisonHeading w-100`}
-                                >
-                                  <input
-                                    type="radio"
-                                    name="paymentMethod"
-                                    checked={selectedMethod === 'saved'}
-                                    onChange={() => handleSavedCardSelect(card.id)}
-                                  />
-                                  <span>
-                                    <Image
-                                      height={25}
-                                      width={55}
-                                      src={getCardIcon(card.type)}
-                                      alt={card.type}
-                                    />
-                                    &nbsp; {card.type.charAt(0).toUpperCase() + card.type.slice(1)} **** {card.lastFour}
-                                    <span className={styles.expiry}>
-                                      &nbsp; Expires {formatExpiry(card.expiry)}
-                                    </span>
-                                  </span>
-                                </label>
-                              ))
+                              <div className={styles.savedCardsGrid}>
+                                {savedCards.map((card) => (
+                                  <div
+                                    key={card.id}
+                                    className={`${styles.cardOption} ${
+                                      selectedMethod === 'saved' &&
+                                      selectedCardId === card.id
+                                        ? styles.cardOptionSelected
+                                        : ''
+                                    }`}
+                                    onClick={() =>
+                                      handleSavedCardSelect(card.id)
+                                    }
+                                  >
+                                    <div className={styles.cardRadio}>
+                                      <input
+                                        type="radio"
+                                        name="savedCard"
+                                        checked={
+                                          selectedMethod === 'saved' &&
+                                          selectedCardId === card.id
+                                        }
+                                        onChange={() =>
+                                          handleSavedCardSelect(card.id)
+                                        }
+                                      />
+                                    </div>
+                                    <div className={styles.cardContent}>
+                                      <div className={styles.cardHeader}>
+                                        <Image
+                                          height={20}
+                                          width={40}
+                                          src={getCardIcon(card.type)}
+                                          alt={card.type}
+                                          className={styles.cardIcon}
+                                        />
+                                        <span className={styles.cardType}>
+                                          {card.type.charAt(0).toUpperCase() +
+                                            card.type.slice(1)}
+                                        </span>
+                                      </div>
+                                      <div className={styles.cardDetails}>
+                                        <span className={styles.cardNumber}>
+                                          **** {card.lastFour}
+                                        </span>
+                                        <span className={styles.cardExpiry}>
+                                          Expires {formatExpiry(card.expiry)}
+                                        </span>
+                                      </div>
+                                    </div>
+                                  </div>
+                                ))}
+                              </div>
                             ) : (
                               <p className={styles.noCardsMessage}>
                                 No saved cards found
                               </p>
                             )}
                           </div>
-                          <hr />
+                          <hr className={styles.sectionDivider} />
                         </>
                       )}
 
                       {/* Credit/Debit option */}
                       <div className={styles.section}>
-                        <h4>Payment methods</h4>
-                        <label
-                          className={`${styles.option} comparisonHeading w-100`}
+                        <h4 className={styles.sectionTitle}>Payment methods</h4>
+                        <div
+                          className={`${styles.paymentMethodOption} ${
+                            selectedMethod === 'card'
+                              ? styles.paymentMethodSelected
+                              : ''
+                          }`}
+                          onClick={handleNewCardSelect}
                         >
-                          <input
-                            type="radio"
-                            name="paymentMethod"
-                            checked={selectedMethod === 'card'}
-                            onChange={handleNewCardSelect}
-                          />
-                          <span>Credit/Debit Card</span>
-                        </label>
+                          <div className={styles.methodRadio}>
+                            <input
+                              type="radio"
+                              name="paymentMethod"
+                              checked={selectedMethod === 'card'}
+                              onChange={handleNewCardSelect}
+                            />
+                          </div>
+                          <span className={styles.methodLabel}>
+                            Credit/Debit Card
+                          </span>
+                        </div>
                       </div>
 
                       {/* Card details form */}
                       {selectedMethod === 'card' && (
                         <div
-                          className={`${styles.cardForm} mt-3 myaccount_form `}
+                          className={`${styles.cardForm} mt-3 myaccount_form`}
                         >
                           <div className="form-floating mb-3">
                             <Field
@@ -507,16 +644,10 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
 
                           <div className="form-floating mb-3">
                             <Field
-                              type="text"
                               name="cardNumber"
                               id="cardNumber"
-                              className={`form-control act-border-gray fs-20 ${
-                                errors.cardNumber && touched.cardNumber
-                                  ? 'is-invalid'
-                                  : ''
-                              }`}
                               placeholder=" "
-                              maxLength={16}
+                              component={CardNumberField}
                             />
                             <label htmlFor="cardNumber">Card Number</label>
                             <ErrorMessage
@@ -529,18 +660,14 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                           <div className="d-flex gap-3">
                             <div className="form-floating mb-3 flex-fill">
                               <Field
-                                type="text"
                                 name="expiry"
                                 id="expiry"
-                                className={`form-control act-border-gray fs-20 ${
-                                  errors.expiry && touched.expiry
-                                    ? 'is-invalid'
-                                    : ''
-                                }`}
-                                placeholder=" "
-                                maxLength={5}
+                                placeholder="MM/YY"
+                                component={ExpiryField}
                               />
-                              <label htmlFor="expiry">Expiry Date (MM/YY)</label>
+                              <label htmlFor="expiry" className='fs-16'>
+                                Expiry Date (MM/YY)
+                              </label>
                               <ErrorMessage
                                 name="expiry"
                                 component="div"
@@ -558,6 +685,16 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                                 }`}
                                 placeholder=" "
                                 maxLength={4}
+                                onKeyPress={(
+                                  e: React.KeyboardEvent<HTMLInputElement>,
+                                ) => {
+                                  if (
+                                    !/[0-9]/.test(e.key) &&
+                                    e.key !== 'Backspace'
+                                  ) {
+                                    e.preventDefault()
+                                  }
+                                }}
                               />
                               <label htmlFor="cvc">CVC</label>
                               <ErrorMessage
@@ -568,7 +705,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                             </div>
                           </div>
 
-                          {/* Save Card Option - Only show for logged-in users */}
+                          {/* Save Card Option */}
                           {userLoggedIn && (
                             <div className="form-check mt-2">
                               <Field
@@ -595,22 +732,18 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
           )}
         </div>
 
-        {/* Footer with Pay Button (only show in idle state) */}
+        {/* Footer with Pay Button */}
         {paymentStatus === 'idle' && !showError && (
           <div className={styles.footer}>
             <button
               type="button"
               className={styles.payBtn}
               onClick={() => {
-                console.log('Make Payment button clicked, retry attempt:', retryAttempt)
-
-                if (selectedMethod === 'saved' && savedCards.length > 0) {
-                  // Use the first saved card
-                  const savedCard = savedCards[0]
-                  onConfirm({ 
+                if (selectedMethod === 'saved' && selectedCardId) {
+                  onConfirm({
                     method: 'saved',
-                    savedCardId: savedCard.id,
-                    save_payment_details: false // For saved cards, we don't need to save again
+                    savedCardId: selectedCardId,
+                    save_payment_details: false,
                   })
                 } else {
                   const form = document.getElementById(
@@ -623,7 +756,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                   }
                 }
               }}
-              disabled={!formValid || (userLoggedIn && selectedMethod === 'saved' && savedCards.length === 0)}
+              disabled={!formValid}
             >
               Make Payment →
             </button>
