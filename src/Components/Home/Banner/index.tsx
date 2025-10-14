@@ -111,11 +111,11 @@ const Banner: React.FC<BannerProps> = ({
   const router = useRouter()
   const isExecutivesPage = router.pathname === '/executives'
   const isCompaniesPage = router.pathname === '/companies'
-  const link = userLoggedIn
-    ? `/${
-        userDetails?.company_id ? 'companieslite' : 'executive-dashboard'
-      }/dashboard`
-    : 'companies/buildcompany'
+  // const link = userLoggedIn
+  //   ? `/${
+  //       userDetails?.company_id ? 'companieslite' : 'executive-dashboard'
+  //     }/dashboard`
+  //   : 'companies/buildcompany'
 
   return (
     <section className={`${styles.act_bannerwrapper} px-0`}>

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger'
 import styles from '../../../Components/Home/LeadershipHub/leadership.module.scss'
@@ -7,7 +7,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import patterTop from '../../../../public/images/svg/Capaup.svg'
-import patterBottom from '../../../../public/images/svg/Capadown.svg'
+// import patterBottom from '../../../../public/images/svg/Capadown.svg'
 import NewBadge from '../../../Salarycomparison/Common/NewBadge'
 
 gsap.registerPlugin(ScrollTrigger)
