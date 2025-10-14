@@ -43,7 +43,7 @@ const Banner: React.FC<BannerProps> = ({
   comparisonURL,
 }) => {
   const textRef = useRef<HTMLDivElement>(null)
-  const { userLoggedIn, userDetails } = React.useContext(CommonContext)
+  const { userLoggedIn } = React.useContext(CommonContext)
 
   useEffect(() => {
     if (textRef.current) {
