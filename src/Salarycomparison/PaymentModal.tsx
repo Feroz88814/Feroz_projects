@@ -9,7 +9,6 @@ import paymentSuccess from '../../public/images/SalaryComparison/payment.png'
 import Loader from '../../public/images/SalaryComparison/loader.gif'
 import ErrorIcon from '../../public/images/SalaryComparison/Danger_Circle.svg'
 import { getCardDetails } from '../pages/api/salaryComparison'
-import { createPaymentToken, luhnCheck } from './Services/paymentProcessor'
 
 interface PaymentModalProps {
   isOpen: boolean
@@ -89,14 +88,14 @@ const CardNumberField = ({ field, form, ...props }: any) => {
   }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const rawValue = e.target.value.replace(/\D/g, '')
-    const formattedValue = formatCardNumber(rawValue)
+    const formattedValue = formatCardNumber(e.target.value)
+    form.setFieldValue(field.name, formattedValue.replace(/\s/g, ''))
+  }
 
-    // Store only the raw numbers in formik (without spaces)
-    form.setFieldValue(field.name, rawValue)
-
-    // Update display value (with spaces for readability)
-    e.target.value = formattedValue
+  const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (!/[0-9]/.test(e.key) && e.key !== 'Backspace') {
+      e.preventDefault()
+    }
   }
 
   const displayValue = formatCardNumber(field.value)
@@ -107,15 +106,9 @@ const CardNumberField = ({ field, form, ...props }: any) => {
       {...props}
       value={displayValue}
       type="text"
-      inputMode="numeric"
-      autoComplete="cc-number"
       maxLength={19}
       onChange={handleChange}
-      onKeyPress={(e: React.KeyboardEvent<HTMLInputElement>) => {
-        if (!/[0-9]/.test(e.key) && e.key !== 'Backspace') {
-          e.preventDefault()
-        }
-      }}
+      onKeyPress={handleKeyPress}
       className={`form-control act-border-gray fs-20 ${
         form.errors[field.name] && form.touched[field.name] ? 'is-invalid' : ''
       }`}
@@ -143,40 +136,6 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   const [formValid, setFormValid] = useState(false)
   const [retryAttempt, setRetryAttempt] = useState(0)
   const [loadingCards, setLoadingCards] = useState(false)
-
-  // Enhanced validation schema with Luhn check
-  const PaymentSchema = Yup.object().shape({
-    cardName: Yup.string()
-      .matches(/^[a-zA-Z\s]+$/, 'Name should contain only letters and spaces')
-      .min(2, 'Name too short')
-      .max(50, 'Name too long')
-      .required('Name on card is required'),
-
-    cardNumber: Yup.string()
-      .matches(/^[0-9]{16}$/, 'Card number must be 16 digits')
-      .test('luhn-check', 'Invalid card number', (value) => {
-        if (!value) return false
-        return luhnCheck(value)
-      })
-      .required('Card number is required'),
-
-    expiry: Yup.string()
-      .matches(/^(0[1-9]|1[0-2])\/\d{2}$/, 'Use MM/YY format')
-      .test('is-valid-expiry', 'Card has expired', function (value) {
-        if (!value) return false
-        const [month, year] = value.split('/')
-        const expiryDate = new Date(2000 + parseInt(year), parseInt(month) - 1)
-        const currentDate = new Date()
-        return expiryDate > currentDate
-      })
-      .required('Expiry is required'),
-
-    cvc: Yup.string()
-      .matches(/^[0-9]{3,4}$/, 'CVC must be 3 or 4 digits')
-      .required('CVC is required'),
-
-    saveCard: Yup.boolean(),
-  })
 
   // Load saved cards from API for logged-in users
   useEffect(() => {
@@ -282,64 +241,17 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
     selectedCardId: '',
   }
 
+  const handleFormSubmit = (values: PaymentFormValues) => {
+    console.log('Form submitted with values:', values)
 
-
-  const handleFormSubmit = async (values: PaymentFormValues) => {
-    console.log('Form submitted with values (masked):', {
-      cardName: values.cardName,
-      cardNumber: '****',
-      expiry: values.expiry,
-      cvc: '***',
-      saveCard: values.saveCard,
-    })
-
-    try {
-      setPaymentStatus('processing')
-
-      let paymentToken: string
-      let lastFour: string = ''
-      let cardType: string = 'card'
-
-      if (selectedMethod === 'card') {
-        const tokenResponse = await createPaymentToken({
-          cardNumber: values.cardNumber.replace(/\s/g, ''),
-          expiry: values.expiry,
-          cvc: values.cvc,
-          cardName: values.cardName,
-        })
-
-        paymentToken = tokenResponse.token
-        lastFour = tokenResponse.lastFour
-        cardType = tokenResponse.cardType
-      } else {
-        paymentToken = selectedCardId
-        const selectedCard = savedCards.find(
-          (card) => card.id === selectedCardId,
-        )
-        lastFour = selectedCard?.lastFour || ''
-        cardType = selectedCard?.type || 'card'
-      }
-
-      const paymentData = {
-        paymentToken,
-        savePayment: values.saveCard,
-        method: selectedMethod,
-        lastFour,
-        cardType,
-        cardName: values.cardName,
-      }
-
-      console.log('Secure payment data being sent to parent:', paymentData)
-      onConfirm(paymentData)
-    } catch (error) {
-      console.error('Tokenization failed:', error)
-      setPaymentStatus('error')
-      setErrorMessage(
-        error instanceof Error
-          ? error.message
-          : 'Failed to process payment details. Please try again.',
-      )
+    const paymentData = {
+      ...values,
+      save_payment_details: values.saveCard,
+      selectedCardId: selectedMethod === 'saved' ? selectedCardId : undefined,
     }
+
+    console.log('Payment data being sent:', paymentData)
+    onConfirm(paymentData)
   }
 
   const getCardIcon = (cardType: string) => {
@@ -391,6 +303,44 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
     setSelectedCardId('')
     setFormValid(false)
   }
+
+  const PaymentSchema = Yup.object().shape({
+    cardName:
+      selectedMethod === 'card'
+        ? Yup.string().required('Name on card is required')
+        : Yup.string(),
+    cardNumber:
+      selectedMethod === 'card'
+        ? Yup.string()
+            .matches(/^[0-9]{16}$/, 'Card number must be 16 digits')
+            .required('Card number is required')
+        : Yup.string(),
+    expiry:
+      selectedMethod === 'card'
+        ? Yup.string()
+            .matches(/^(0[1-9]|1[0-2])\/\d{2}$/, 'Use MM/YY format')
+            .test('is-valid-expiry', 'Card has expired', function (value) {
+              if (!value) return false
+
+              const [month, year] = value.split('/')
+              const expiryDate = new Date(
+                2000 + parseInt(year),
+                parseInt(month) - 1,
+              )
+              const currentDate = new Date()
+
+              return expiryDate > currentDate
+            })
+            .required('Expiry is required')
+        : Yup.string(),
+    cvc:
+      selectedMethod === 'card'
+        ? Yup.string()
+            .matches(/^[0-9]{3,4}$/, 'CVC must be 3 or 4 digits')
+            .required('CVC is required')
+        : Yup.string(),
+    saveCard: Yup.boolean(),
+  })
 
   const validateForm = (values: PaymentFormValues, errors: any) => {
     if (selectedMethod === 'saved') {
@@ -523,16 +473,16 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                     </p>
                   )}
                 </div>
-                <div className={"d-flex gap-3"}>
+                <div className={styles.errorActions}>
                   <button
                     onClick={handleRetryPayment}
-                    className={"act-btn act-border-pri-info"}
+                    className={styles.retryButton}
                   >
                     Try Again
                   </button>
                   <button
                     onClick={handleCloseModal}
-                    className={"act-btn act-btn-primary"}
+                    className={styles.cancelButton}
                   >
                     Cancel
                   </button>
@@ -715,7 +665,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                                 placeholder="MM/YY"
                                 component={ExpiryField}
                               />
-                              <label htmlFor="expiry" className="fs-16">
+                              <label htmlFor="expiry" className='fs-16'>
                                 Expiry Date (MM/YY)
                               </label>
                               <ErrorMessage
@@ -792,8 +742,8 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                 if (selectedMethod === 'saved' && selectedCardId) {
                   onConfirm({
                     method: 'saved',
-                    paymentToken: selectedCardId,
-                    savePayment: false,
+                    savedCardId: selectedCardId,
+                    save_payment_details: false,
                   })
                 } else {
                   const form = document.getElementById(
