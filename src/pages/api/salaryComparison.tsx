@@ -48,23 +48,22 @@ const makeApiRequest = async (
 
 export const makePayment = async (
   paymentData: any,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   userTempId?: string | null,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   isLoggedIn?: boolean
 ) => {
-  let endpoint = 'make-payment'
-  const headers: any = {}
+  let endpoint = 'make-payment';
+  const headers: any = {};
 
   if (isLoggedIn) {
-    // existing user → use dedicated endpoint
-    endpoint = 'exist-user-make-payment'
-    // token will be auto-attached from interceptor
+    endpoint = 'exist-user-make-payment';
   } else if (userTempId) {
-    // guest users → fingerprint required
-    headers['x-clientfingerprint'] = userTempId
+    headers['x-clientfingerprint'] = userTempId;
   }
 
-  return makeApiRequest(endpoint, paymentData, headers)
-}
+  return makeApiRequest(endpoint, paymentData, headers);
+};
 
 
 // -------------------------
@@ -203,22 +202,19 @@ export const getTotalCompensationPercentile = async (data: any) => {
 }
 
 
-
-// Update the getCardDetails function in salaryComparison.ts
 export const getCardDetails = async (userType: string = 'executives') => {
-  console.log("--userType--",userType)
+  console.log("--userType--", userType);
   try {
-    const useComApi = userType === 'companies'
-    const apiInstance = useComApi ? Com_api : api
-     console.log("--apiInstance--",apiInstance)
+    const useComApi = userType === 'companies' || userType === 'companieslite';
+    const apiInstance = useComApi ? Com_api : api;
     
-    console.log(`Fetching card details for userType: ${userType}, using API: ${useComApi ? 'Com_api' : 'api'}`)
+    console.log(`Fetching card details for userType: ${userType}, using API: ${useComApi ? 'Com_api' : 'api'}`);
     
-    const response = await apiInstance.post(`${SALARY_BASE_URL}/get-card-details`)
-    console.log('get-card-details API response:', response.data)
-    return response.data
+    const response = await apiInstance.post(`${SALARY_BASE_URL}/get-card-details`);
+    console.log('get-card-details API response:', response.data);
+    return response.data;
   } catch (error: any) {
-    console.error('Error fetching card details:', error.response?.data || error.message)
-    throw error
+    console.error('Error fetching card details:', error.response?.data || error.message);
+    throw error;
   }
 }

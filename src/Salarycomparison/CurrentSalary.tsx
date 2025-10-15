@@ -204,7 +204,7 @@ const CurrentSalary = ({ data, curCompany }: any) => {
   const salaryFields = [
     { field: 'base_salary' as SalaryField, label: 'base salary' },
     { field: 'cash_bonus' as SalaryField, label: 'cash bonus' },
-    { field: 'stock_grant' as SalaryField, label: 'stock grant' },
+    { field: 'stock_grant' as SalaryField, label: 'value of stock grant' },
   ]
 
   return (
@@ -240,6 +240,7 @@ const CurrentSalary = ({ data, curCompany }: any) => {
                         }
                         options={options}
                         isClearable={true}
+                        
                       />
                       <ErrorMessage
                         className="error"

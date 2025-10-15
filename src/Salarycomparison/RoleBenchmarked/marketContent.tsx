@@ -55,7 +55,12 @@ const MarketContent = ({ download }: { download?: boolean }) => {
 
     fetchSalaryData()
   }, [fetchComparisonData, userLoggedIn])
-
+  
+  const [userType, setUserType] = React.useState<any>(null)
+  React.useEffect(() => {
+    const type = localStorage.getItem('pathName')
+    setUserType(type || 'executives')
+  }, [])
   return (
     <>
       {/* Current Salary Data Section */}
@@ -157,7 +162,7 @@ const MarketContent = ({ download }: { download?: boolean }) => {
       {/* Targeted Salary Section */}
       <div id="targetedSalaryData">
         <h4 className="fs-24 fw-semibold">
-          {userLoggedIn ? 'Expected Salary Data' : 'Targeted Salary'}
+          {userLoggedIn  || userType === "executives" ? 'Expected Salary Data' : 'Targeted Salary'}
         </h4>
         <div
           className={`${Insights['act-thumbnail-group']} ${Insights.tabs_css_alignment}`}
