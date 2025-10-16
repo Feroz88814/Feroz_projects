@@ -222,3 +222,25 @@ export const getCardDetails = async (userType: string = 'executives') => {
     throw error
   }
 }
+
+export const shareSalaryReport = async (
+  shareData: {
+    entity_type: string;
+    sal_id: string;
+    email: string;
+    report_link: string;
+  },
+  userTempId?: string | null,
+  isLoggedIn?: boolean
+) => {
+  let endpoint = 'share-report';
+  const headers: any = {};
+
+  if (isLoggedIn) {
+    endpoint = 'exist-user-share';
+  } else if (userTempId) {
+    headers['x-clientfingerprint'] = userTempId;
+  }
+
+  return makeApiRequest(endpoint, shareData, headers);
+};
