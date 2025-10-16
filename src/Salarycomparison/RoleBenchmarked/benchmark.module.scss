@@ -2,232 +2,159 @@
 @import '../../styles/utilities/text';
 
 .act-maincontent-wrap {
-  @include respond(mobile) {
-    padding-inline: 1rem;
-    padding-block: 1.2rem;
-  }
-  @include respond(small) {
-    padding-inline: var(--space-inline);
-    // display: grid;
-    gap: 25px;
-  }
-}
-
-.act-mob-flexVr {
-  @include respond(mobile) {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-  }
-}
-
-// Main Content with graphs
-.act-graph-container {
-  display: grid;
-  gap: 15px;
-  @include respond(small) {
-    gap: 20px;
-  }
-}
-
-.act-thumbnail-group {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(390px, 1fr)); // Fixed: added minmax
-  gap: 20px;
   width: 100%;
-  overflow-x: auto;
-  padding: 15px 10px 20px 10px; // Added padding on all sides
-  margin: 0 -10px; // Compensate for padding to maintain alignment
-
-  // Hide scrollbar by default
-  &::-webkit-scrollbar {
-    height: 0px; // Hide scrollbar by default
-    opacity: 0;
-    transition: all 0.3s ease;
+  max-width: 100%;
+  overflow: visible;
+  padding: 0px 2.4rem;
+  
+  @include respond(mobile) {
+    padding: 0.5rem;
   }
+}
 
-  &::-webkit-scrollbar-track {
-    background: #f1f1f1;
-    border-radius: 4px;
-    margin: 0 10px;
-    opacity: 0;
-    transition: opacity 0.3s ease;
+// Salary Section
+.salarySection {
+  margin-bottom: 3rem;
+  
+  @include respond(mobile) {
+    margin-bottom: 2rem;
   }
+}
 
-  &::-webkit-scrollbar-thumb {
-    background: #c1c1c1;
-    border-radius: 4px;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-
-    &:hover {
-      background: #a8a8a8;
-    }
-  }
-
-  // Show scrollbar on hover
-  &:hover {
-    &::-webkit-scrollbar {
-      height: 8px; // Show scrollbar on hover
-      opacity: 1;
-    }
-
-    &::-webkit-scrollbar-track {
-      opacity: 1;
-    }
-
-    &::-webkit-scrollbar-thumb {
-      opacity: 1;
-    }
-  }
-
-  // Large desktop - more spacing
+// Charts Grid - Perfect 4 column layout
+.chartsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  width: 100%;
+  
+  // Large desktop
   @media (min-width: 1440px) {
-    gap: 25px;
+    gap: 2rem;
   }
-
-  // Tablet - 2 columns
-  @media (max-width: 1200px) {
-    grid-template-columns: repeat(2, minmax(280px, 1fr));
+  
+  // Small desktop
+  @media (max-width: 1200px) and (min-width: 992px) {
+    gap: 1.25rem;
   }
-
-  // Small tablet - switch to horizontal scroll
-  @media (max-width: 900px) {
-    grid-template-columns: repeat(
-      4,
-      280px
-    ); // Fixed width for horizontal scroll
-    gap: 15px;
+  
+  // Tablet
+  @media (max-width: 991px) and (min-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
   }
-
-  // Mobile - single column
+  
+  // Mobile
   @include respond(mobile) {
     grid-template-columns: 1fr;
-    overflow-x: visible;
-    gap: 15px;
-    padding: 0;
-    margin: 0;
+    gap: 1rem;
+  }
+}
 
-    // No scrollbar on mobile
-    &::-webkit-scrollbar {
-      display: none;
+// Chart Card
+.chartCard {
+  background: #ffffff;
+  border: 1px solid #e3e3e4;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 320px;
+  
+  @media (max-width: 1200px) {
+    min-height: 300px;
+  }
+  
+  @include respond(mobile) {
+    min-height: 280px;
+  }
+}
+
+// Card Header
+.cardHeader {
+  background: var(--bg-linegradient);
+  padding: 1px;
+  
+  h5 {
+    background: var(--white);
+    padding: 15px 10px;
+    margin: 0;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 11px 11px 0 0;
+    
+    @media (max-width: 1200px) {
+      font-size: 15px;
+      padding: 12px 8px;
+    }
+    
+    @include respond(mobile) {
+      font-size: 14px;
+      padding: 10px 8px;
     }
   }
 }
 
-// Fix card styling to prevent border cutting
-.act-border-rec {
-  width: 100%;
-  box-sizing: border-box; // Include padding and border in width calculation
-  overflow: hidden; // Prevent content from overflowing the card
-  position: relative;
-
-  // Ensure the graph container doesn't overflow
-  .act-graph-container {
-    width: 100%;
-    overflow: hidden;
-  }
-}
-
-// Additional styling for the cards to ensure proper borders
-.act-panelcard-highlight {
-  box-sizing: border-box;
-  width: 100%;
-  padding: 15px;
-  border: 1px solid #e0e0e0; // Ensure consistent border
-  border-radius: 8px;
-  background: white;
-}
-
-.act-market-title {
-  min-height: auto;
+// Chart Container
+.chartContainer {
+  flex: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0;
-  margin-bottom: 1rem;
-
-  h5 {
-    padding: 0;
-    margin: 0;
-    text-align: center;
-    background: transparent;
-    border: none;
-    border-radius: 0;
-    font-size: 16px;
-    font-weight: 600;
-    color: #333333;
-    width: 100%;
-    line-height: 1.3;
-    box-shadow: none;
-    transition: none;
-
-    &::before,
-    &::after {
-      display: none;
-    }
-
-    @include respond(mobile) {
-      font-size: 14px;
-    }
+  // padding: 1.5rem 1rem;
+  background: #ffffff;
+  
+  @media (max-width: 1200px) {
+    padding: 1rem 0.75rem;
+  }
+  
+  @include respond(mobile) {
+    padding: 1rem 0.5rem;
   }
 }
 
-.tabs_css_alignment {
-    @include respond(mobile) {
-      padding: 0.0rem !important;
-    }
-  .roleAllCardHead {
-    border-radius: 12px 12px 0px 0px;
-    background: var(--bg-linegradient);
-    border-radius: 12px 12px 0 0;
-    padding: 1px;
-    .roleAllCardHeadContent {
-      background: var(--white);
-      padding: 15px 23px;
-      border-radius: 12px 12px 0 0;
-    }
-  }
-  .roleAllCardBody {
-    border: 1px solid #e3e3e4;
-    padding: 24px 24px 0px 24px;
-    border-bottom-left-radius: 12px;
-    border-bottom-right-radius: 12px;
-  }
-}
-// Ensure gauge charts are properly contained
+// Animated Gauge Chart
 .act-anim-speedmeter {
   width: 100% !important;
-  max-width: 100%;
-  height: 250px !important;
-
-  @media (max-width: 768px) {
-    height: 220px !important;
+  height: 100% !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  // Ensure the chart container scales properly
+  > div {
+    width: 100% !important;
+    height: 100% !important;
   }
 }
 
-// Responsive adjustments
-@include respond(mobile) {
-  .act-market-title {
-    margin-bottom: 0.75rem;
 
-    h5 {
-      font-size: 14px;
-    }
+// Responsive text adjustments
+.fs-24 {
+  @include respond(mobile) {
+    font-size: 20px !important;
   }
 }
 
-@include respond(tablet) {
-  .act-market-title {
-    h5 {
-      font-size: 16px;
-    }
+.fs-18 {
+  @include respond(mobile) {
+    font-size: 16px !important;
   }
 }
-@include respond(mobile) {
-  .whyActualized {
-   display: flex;
-   gap: 20px;
 
+@media print {
+  .chartsGrid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 1rem !important;
   }
+  
+  .chartCard {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    min-height: 280px !important;
+  }
+}
+.sub_heading{
+  padding:0 35px;
 }

@@ -236,7 +236,7 @@ const generateFullPdf = async (): Promise<Blob> => {
   return (
     <>
       <div className="border-bottom pb-3">
-        <div className="act-flexVr justify-content-between pt-3 px-5 position-relative">
+        <div className={`${styles.sub_heading} act-flexVr justify-content-between pt-3 position-relative`}>
           <HeadingComponent title="Your role. Benchmarked!" backButton={true} />
           <div className="position-relative">
             <OverlayTrigger

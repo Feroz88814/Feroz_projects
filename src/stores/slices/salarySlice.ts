@@ -2,6 +2,7 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit"
 
 interface SalaryFormValues {
+  companySearch: string
   base_salary: string
   cash_bonus: string
   stock_grant: string
