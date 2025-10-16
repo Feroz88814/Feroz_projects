@@ -21,6 +21,7 @@ interface ExpectedSalaryFormValues {
   role: string
   totalSalary: number
   selectedCompanies: string[]
+  companySearch: string // Add this field
 }
 
 interface ExpectedSalaryProps {
@@ -47,6 +48,7 @@ const ExpectedSalary = ({ data, currentSalaryData }: ExpectedSalaryProps) => {
         role: expectedSalary.role || currentSalaryData?.role || '',
         totalSalary: expectedSalary.totalSalary || 0,
         selectedCompanies: expectedSalary.selectedCompanies || defaultCompanies,
+        companySearch: expectedSalary.companySearch || '', // Add this
       }
     }
 
@@ -57,9 +59,22 @@ const ExpectedSalary = ({ data, currentSalaryData }: ExpectedSalaryProps) => {
       role: currentSalaryData?.role || '',
       totalSalary: 0,
       selectedCompanies: defaultCompanies,
+      companySearch: '', // Add this
     }
   }
-
+  // const handleRoleClear = (setFieldValue: any, values: ExpectedSalaryFormValues) => {
+  //   setFieldValue('role', '')
+  //   setFieldValue('companySearch', '') // Clear search when role is cleared
+  //   const total = calculateTotal(values)
+  //   const payload = {
+  //     ...values,
+  //     role: '',
+  //     companySearch: '',
+  //     totalSalary: total,
+  //     selectedCompanies: [],
+  //   }
+  //   dispatch(setExpectedSalary(payload))
+  // }
   const initialValues: ExpectedSalaryFormValues = getInitialValues()
   // Debounced redux dispatcher
   const debouncedDispatch = useMemo(
@@ -90,6 +105,39 @@ const ExpectedSalary = ({ data, currentSalaryData }: ExpectedSalaryProps) => {
     }
     dispatch(setExpectedSalary(payload))
   }
+  // const handleDropdownChange = (
+  //   selected: any,
+  //   setFieldValue: any,
+  //   values: ExpectedSalaryFormValues,
+  // ) => {
+  //   let roleValue = ''
+
+  //   if (Array.isArray(selected)) {
+  //     if (selected.length === 0) {
+  //       handleRoleClear(setFieldValue, values)
+  //       return
+  //     }
+  //     roleValue = selected[0]?.value || ''
+  //   } else {
+  //     if (!selected) {
+  //       handleRoleClear(setFieldValue, values)
+  //       return
+  //     }
+  //     roleValue = selected?.value || ''
+  //   }
+
+  //   setFieldValue('role', roleValue)
+
+  //   const total = calculateTotal(values)
+  //   const payload = {
+  //     ...values,
+  //     role: roleValue,
+  //     totalSalary: total,
+  //     selectedCompanies: [],
+  //     companySearch: '', // Clear search when role changes
+  //   }
+  //   dispatch(setExpectedSalary(payload))
+  // }
 
   const handleFieldChange = (
     field: SalaryField,
@@ -109,7 +157,6 @@ const ExpectedSalary = ({ data, currentSalaryData }: ExpectedSalaryProps) => {
     }
     debouncedDispatch(payload)
   }
-
 
   // Format currency display
   const formatCurrencyDisplay = (val: string): string => {
@@ -153,6 +200,33 @@ const ExpectedSalary = ({ data, currentSalaryData }: ExpectedSalaryProps) => {
     currentSalaryData?.selectedCompanies ||
     []
 
+  const handleSearchChange = (
+    value: string,
+    setFieldValue: any,
+    values: ExpectedSalaryFormValues,
+  ) => {
+    setFieldValue('companySearch', value)
+
+    const payload = {
+      ...values,
+      companySearch: value,
+    }
+    // Use debounced dispatch for search to avoid too many updates
+    debouncedDispatch(payload)
+  }
+
+  const handleSearchClear = (
+    setFieldValue: any,
+    values: ExpectedSalaryFormValues,
+  ) => {
+    setFieldValue('companySearch', '')
+
+    const payload = {
+      ...values,
+      companySearch: '',
+    }
+    dispatch(setExpectedSalary(payload))
+  }
   return (
     <div>
       <Formik
@@ -272,10 +346,15 @@ const ExpectedSalary = ({ data, currentSalaryData }: ExpectedSalaryProps) => {
               <CompanySearch
                 role={values.role}
                 selectedCompanies={selectedCompanies}
-                onCompaniesChange={(companies) =>
+                onCompaniesChange={(companies: any) =>
                   handleCompaniesChange(companies, values)
                 }
+                searchValue={values.companySearch}
                 title="2. Select companies you want to compare with"
+                onSearchChange={(value: string) =>
+                  handleSearchChange(value, setFieldValue, values)
+                }
+                onSearchClear={() => handleSearchClear(setFieldValue, values)}
                 disabled={!values.role}
                 showCurrentSalaryHint={true}
                 currentSalaryCompanies={

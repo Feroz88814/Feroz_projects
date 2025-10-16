@@ -2,7 +2,6 @@ import React, { useMemo } from 'react'
 import { Card } from 'react-bootstrap'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
 import styles from '../Salarycomparison/Common/Comparison.module.scss'
-// import ModalOverlay from '../Onboarding/Common/screenOverlay'
 import { CustomDropdown } from '../Components/customDropdown'
 import { debounce } from 'lodash'
 import { useDispatch, useSelector } from 'react-redux'
@@ -20,6 +19,8 @@ interface SalaryFormValues {
   role: string
   totalSalary: number
   selectedCompanies: string[]
+  companySearch: string // Add this field
+
 }
 
 const CurrentSalary = ({ data, curCompany }: any) => {
@@ -39,6 +40,7 @@ const CurrentSalary = ({ data, curCompany }: any) => {
         role: currentSalary.role || '',
         totalSalary: currentSalary.totalSalary || 0,
         selectedCompanies: currentSalary.selectedCompanies || [],
+        companySearch: currentSalary.companySearch || '', // Add this
       }
     }
 
@@ -56,23 +58,11 @@ const CurrentSalary = ({ data, curCompany }: any) => {
       role: curCompany?.role || '',
       totalSalary: 0,
       selectedCompanies: [],
+      companySearch: '', // Add this
     }
   }
 
   const initialValues: SalaryFormValues = getInitialValues()
-
-  //   const validationSchema = Yup.object({
-  //     base_salary: Yup.number()
-  //       .typeError('Enter valid salary')
-  //       .required('Enter your annual base salary'),
-  //     cash_bonus: Yup.number()
-  //       .typeError('Enter valid bonus')
-  //       .required('Enter your annual cash bonus'),
-  //     stock_grant: Yup.number()
-  //       .typeError('Enter valid stock value')
-  //       .required('Enter your annual stock grant'),
-  //     role: Yup.string().required('Select your role title'),
-  //   })
 
   const selectedCompanies = currentSalary?.selectedCompanies || []
 
@@ -108,8 +98,9 @@ const CurrentSalary = ({ data, curCompany }: any) => {
   }
 
   const handleCompaniesChange = (
-    companies: string[],
+    companies: any,
     values: SalaryFormValues,
+    // setFieldValue?: any
   ) => {
     const total = calculateTotal(values)
     const payload = {
@@ -119,12 +110,15 @@ const CurrentSalary = ({ data, curCompany }: any) => {
     }
     dispatch(setCurrentSalary(payload))
   }
+
   const handleRoleClear = (setFieldValue: any, values: SalaryFormValues) => {
     setFieldValue('role', '')
+    setFieldValue('companySearch', '') // Clear search when role is cleared
     const total = calculateTotal(values)
     const payload = {
       ...values,
       role: '',
+      companySearch: '',
       totalSalary: total,
       selectedCompanies: [],
     }
@@ -168,6 +162,34 @@ const CurrentSalary = ({ data, curCompany }: any) => {
     dispatch(setCurrentSalary(payload))
   }
 
+  const handleSearchChange = (
+    value: string,
+    setFieldValue: any,
+    values: SalaryFormValues
+  ) => {
+    setFieldValue('companySearch', value)
+    
+    const payload = {
+      ...values,
+      companySearch: value,
+    }
+    // Use debounced dispatch for search to avoid too many updates
+    debouncedDispatch(payload)
+  }
+
+  const handleSearchClear = (
+    setFieldValue: any,
+    values: SalaryFormValues
+  ) => {
+    setFieldValue('companySearch', '')
+    
+    const payload = {
+      ...values,
+      companySearch: '',
+    }
+    dispatch(setCurrentSalary(payload))
+  }
+
   const handleDropdownChange = (
     selected: any,
     setFieldValue: any,
@@ -197,6 +219,7 @@ const CurrentSalary = ({ data, curCompany }: any) => {
       role: roleValue,
       totalSalary: total,
       selectedCompanies: [],
+      companySearch: '', // Clear search when role changes
     }
     dispatch(setCurrentSalary(payload))
   }
@@ -204,20 +227,18 @@ const CurrentSalary = ({ data, curCompany }: any) => {
   const salaryFields = [
     { field: 'base_salary' as SalaryField, label: 'base salary' },
     { field: 'cash_bonus' as SalaryField, label: 'cash bonus' },
-    { field: 'stock_grant' as SalaryField, label: 'value of stock grant' },
+    { field: 'stock_grant' as SalaryField, label: 'stock grant' },
   ]
 
   return (
     <div>
       <Formik
         initialValues={initialValues}
-        // validationSchema={validationSchema}
         onSubmit={() => {}}
         enableReinitialize={false}
       >
         {({ values, setFieldValue }) => {
           const total = calculateTotal(values)
-          console.log('Current Formik values:', values)
 
           return (
             <Form name="current-salary-form">
@@ -240,7 +261,6 @@ const CurrentSalary = ({ data, curCompany }: any) => {
                         }
                         options={options}
                         isClearable={true}
-                        
                       />
                       <ErrorMessage
                         className="error"
@@ -327,13 +347,19 @@ const CurrentSalary = ({ data, curCompany }: any) => {
                 onCompaniesChange={(companies: any) =>
                   handleCompaniesChange(companies, values)
                 }
+                searchValue={values.companySearch}
+                onSearchChange={(value: string) => 
+                  handleSearchChange(value, setFieldValue, values)
+                }
+                onSearchClear={() => 
+                  handleSearchClear(setFieldValue, values)
+                }
                 title="2. Select companies you want to compare with"
               />
             </Form>
           )
         }}
       </Formik>
-      {/* { <ModalOverlay />} */}
     </div>
   )
 }

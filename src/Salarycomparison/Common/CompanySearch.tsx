@@ -1,6 +1,5 @@
-// components/CompanySearch/CompanySearch.tsx
-import React, { useState, useCallback, useEffect, useMemo } from 'react'
-import { Card, FormCheck } from 'react-bootstrap'
+import React, { useState, useCallback, useEffect, useMemo, useRef } from 'react'
+import { Card } from 'react-bootstrap'
 import { Form } from 'formik'
 import styles from '../../Salarycomparison/Common/Comparison.module.scss'
 import searchImg from '../../../public/images/dashboard/search_icon.png'
@@ -21,6 +20,10 @@ interface CompanySearchProps {
   selectedCompanies: string[]
   // eslint-disable-next-line no-unused-vars
   onCompaniesChange: (companies: string[]) => void
+  searchValue: string
+  // eslint-disable-next-line no-unused-vars
+  onSearchChange: (value: string) => void
+  onSearchClear: () => void
   title?: string
   disabled?: boolean
   currentSalaryCompanies?: string[]
@@ -54,6 +57,9 @@ const CompanySearch: React.FC<CompanySearchProps> = ({
   role,
   selectedCompanies,
   onCompaniesChange,
+  searchValue,
+  onSearchChange,
+  onSearchClear,
   title = 'Select companies you want to compare with',
   disabled = false,
   currentSalaryCompanies = [],
@@ -65,24 +71,38 @@ const CompanySearch: React.FC<CompanySearchProps> = ({
   )
 
   const [loading, setLoading] = useState(false)
-  const [searchInput, setSearchInput] = useState('')
-  const [searchText, setSearchText] = useState('')
   const [expanded, setExpanded] = useState(false)
   const [companyList, setCompanyList] = useState<string[]>([])
-
   const [showCompanyList, setShowCompanyList] = useState(false)
+  
+  const searchInputRef = useRef<HTMLInputElement>(null)
+  const companyListRef = useRef<HTMLDivElement>(null)
+  const checkboxesContainerRef = useRef<HTMLDivElement>(null)
+  
+  // Use refs to track state without causing re-renders
+  const selectedCompaniesRef = useRef<string[]>(selectedCompanies)
+  const currentCompanyListRef = useRef<string[]>([])
+  const currentSearchValueRef = useRef<string>(searchValue)
 
-  // Debounced search setter
-  const debouncedSetSearch = useMemo(
-    () => debounce((val: string) => setSearchText(val), 400),
-    [],
-  )
+  // Update refs when props change
+  useEffect(() => {
+    selectedCompaniesRef.current = selectedCompanies
+  }, [selectedCompanies])
 
-  // Fetch companies API
+  useEffect(() => {
+    currentCompanyListRef.current = companyList
+  }, [companyList])
+
+  useEffect(() => {
+    currentSearchValueRef.current = searchValue
+  }, [searchValue])
+
+  // Fetch companies API - but don't update the list if it's already loaded
   const fetchCompanies = useCallback(
     async (role: string, search: string, showLoader: boolean = true) => {
       if (!role) {
         setCompanyList([])
+        setShowCompanyList(false)
         return
       }
       try {
@@ -91,6 +111,7 @@ const CompanySearch: React.FC<CompanySearchProps> = ({
         }
         dispatch(clearRoleErrorMsg())
         const cleanRole = role.match(/\(([^)]+)\)/)?.[1] || role
+        
         const response = await getCompaniesWithDesignation(cleanRole, search)
         const companiesArray = response?.matching_companies || []
 
@@ -101,12 +122,25 @@ const CompanySearch: React.FC<CompanySearchProps> = ({
             ),
           )
           setCompanyList([])
+          setShowCompanyList(false)
           return
         }
-        setCompanyList(companiesArray)
+        
+        // Only update company list if it's actually different
+        setCompanyList(prev => {
+          if (JSON.stringify(prev) === JSON.stringify(companiesArray)) {
+            return prev // No change, return previous to prevent re-render
+          }
+          return companiesArray
+        })
+        
+        if (companiesArray.length > 0) {
+          setShowCompanyList(true)
+        }
       } catch (error) {
         console.error('Error fetching companies:', error)
         setCompanyList([])
+        setShowCompanyList(false)
       } finally {
         if (showLoader) {
           setLoading(false)
@@ -125,55 +159,107 @@ const CompanySearch: React.FC<CompanySearchProps> = ({
     [fetchCompanies],
   )
 
-  // Effects
+  // Effects for initial load and role changes
   useEffect(() => {
-    if (role && !searchText) {
+    if (role) {
+      fetchCompanies(role, searchValue, false)
+    } else {
+      setCompanyList([])
+      setShowCompanyList(false)
+    }
+  }, [role])
+
+  // Effect for search changes - but don't re-fetch if we already have companies
+  useEffect(() => {
+    if (role && searchValue) {
+      debouncedFetchCompanies(role, searchValue)
+    } else if (role && !searchValue && companyList.length === 0) {
+      // Only fetch if we don't have any companies yet
       fetchCompanies(role, '', false)
     }
-  }, [fetchCompanies, role, searchText])
+    // If search is cleared but we already have companies, do nothing
+  }, [searchValue, role, debouncedFetchCompanies, fetchCompanies, companyList.length])
 
+  // Click outside handler
   useEffect(() => {
-    if (role && searchText) {
-      debouncedFetchCompanies(role, searchText)
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        searchInputRef.current && 
+        !searchInputRef.current.contains(event.target as Node) &&
+        companyListRef.current && 
+        !companyListRef.current.contains(event.target as Node)
+      ) {
+        setShowCompanyList(false)
+       onSearchClear()
+      }
     }
-  }, [searchText, role, debouncedFetchCompanies])
+
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+    }
+  }, [])
 
   useEffect(() => {
     return () => {
-      debouncedSetSearch.cancel()
       debouncedFetchCompanies.cancel()
     }
-  }, [debouncedSetSearch, debouncedFetchCompanies])
+  }, [debouncedFetchCompanies])
 
-  // Memoized filtered list
+  // Memoized filtered list - but we'll handle filtering manually in render
   const filteredCompanies = useMemo(() => {
-    if (!searchText) return companyList
-    const lowerSearch = searchText.toLowerCase()
+    if (!searchValue) return companyList
+    const lowerSearch = searchValue.toLowerCase()
     return companyList.filter((c) => c.toLowerCase().includes(lowerSearch))
-  }, [companyList, searchText])
+  }, [companyList, searchValue])
 
-  // Handle checkbox selection
-  const handleCheckboxChange = (company: string) => {
-    const updatedCompanies = selectedCompanies.includes(company)
-      ? selectedCompanies.filter((c: string) => c !== company)
-      : [...selectedCompanies, company]
+  // Handle checkbox selection - NO RE-RENDER VERSION
+  const handleCheckboxChange = useCallback((company: string) => {
+    const currentSelected = selectedCompaniesRef.current
+    const updatedCompanies = currentSelected.includes(company)
+      ? currentSelected.filter((c: string) => c !== company)
+      : [...currentSelected, company]
 
+    // Update ref immediately
+    selectedCompaniesRef.current = updatedCompanies
+    
+    // Update the checkbox in DOM directly (no React re-render)
+    const checkbox = document.getElementById(`company-checkbox-${company}`) as HTMLInputElement
+    if (checkbox) {
+      checkbox.checked = updatedCompanies.includes(company)
+    }
+    
+    // Update the tag display by forcing a minimal re-render
     onCompaniesChange(updatedCompanies)
-    setShowCompanyList(true) // Keep the list open
-  }
+    
+    setShowCompanyList(true)
+    if (searchInputRef.current) {
+      searchInputRef.current.focus()
+    }
+  }, [onCompaniesChange])
 
   // Clear all selected companies
-  const handleClearAll = () => {
+  const handleClearAll = useCallback(() => {
+    // Uncheck all checkboxes in DOM
+    if (checkboxesContainerRef.current) {
+      const checkboxes = checkboxesContainerRef.current.querySelectorAll('input[type="checkbox"]')
+      checkboxes.forEach(checkbox => {
+        (checkbox as HTMLInputElement).checked = false
+      })
+    }
+    
+    selectedCompaniesRef.current = []
     onCompaniesChange([])
-  }
+  }, [onCompaniesChange])
 
   // Handle search input change
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value
-    setSearchInput(value)
-    debouncedSetSearch(value)
+    onSearchChange(value)
 
     if (value && role) {
+      setShowCompanyList(true)
+    } else if (!value && role && companyList.length > 0) {
       setShowCompanyList(true)
     }
   }
@@ -182,7 +268,85 @@ const CompanySearch: React.FC<CompanySearchProps> = ({
   const handleSearchFocus = () => {
     if (role && companyList.length > 0) {
       setShowCompanyList(true)
+    } else if (role) {
+      fetchCompanies(role, searchValue, false)
     }
+  }
+
+  // Handle search blur
+  const handleSearchBlur = (e: React.FocusEvent<HTMLInputElement>) => {
+    setTimeout(() => {
+      const relatedTarget = e.relatedTarget as HTMLElement
+      if (
+        relatedTarget?.closest('.form-check') ||
+        relatedTarget?.closest(`.${styles.removeButton}`) ||
+        relatedTarget?.closest(`.${styles.selectedTag}`) ||
+        (companyListRef.current && companyListRef.current.contains(relatedTarget))
+      ) {
+        return
+      }
+      if (!searchValue && selectedCompanies.length === 0) {
+        setShowCompanyList(false)
+      }
+    }, 200)
+  }
+
+  // Clear search input - but don't hide the list
+  const handleClearSearch = () => {
+    onSearchClear()
+    if (searchInputRef.current) {
+      searchInputRef.current.focus()
+    }
+    // Don't re-fetch companies when clearing search - keep the current list
+    setShowCompanyList(true)
+  }
+
+  // Remove tag handler
+  const handleRemoveTag = useCallback((company: string) => {
+    handleCheckboxChange(company)
+  }, [handleCheckboxChange])
+
+  // Render checkboxes manually to avoid React re-renders
+  const renderCheckboxes = () => {
+    const companiesToShow = searchValue ? filteredCompanies : companyList
+    
+    return companiesToShow.map((company, index) => {
+      const isSelected = selectedCompanies.includes(company)
+      const isMaxReached = selectedCompanies.length >= 10 && !isSelected
+
+      return (
+        <div
+          key={`${company}-${index}`}
+          className="d-flex align-items-center border-bottom py-2"
+          style={{
+            minHeight: '44px', // Fixed height to prevent layout shifts
+            display: 'block' // Ensure consistent display
+          }}
+        >
+          <div className="form-check w-100">
+            <input
+              type="checkbox"
+              id={`company-checkbox-${company}`}
+              className="form-check-input"
+              defaultChecked={isSelected}
+              onChange={() => handleCheckboxChange(company)}
+              disabled={loading || isMaxReached}
+              style={{ 
+                transform: 'scale(1.2)',
+                marginRight: '10px'
+              }}
+            />
+            <label 
+              htmlFor={`company-checkbox-${company}`}
+              className="form-check-label"
+           
+            >
+              {highlightMatchingText(company, searchValue)}
+            </label>
+          </div>
+        </div>
+      )
+    })
   }
 
   return (
@@ -218,7 +382,7 @@ const CompanySearch: React.FC<CompanySearchProps> = ({
             <div
               className={`form-floating form-group col-md-12 ${styles.searchWrapper}`}
             >
-              <div className="position-absolute">
+              <div className="position-absolute start-0 ms-3">
                 <Image
                   src={searchImg}
                   alt="Search Icon"
@@ -228,16 +392,36 @@ const CompanySearch: React.FC<CompanySearchProps> = ({
                 />
               </div>
 
+              {/* Clear button when there's text */}
+              {searchValue && (
+                <div className="position-absolute end-0 me-3">
+                  <button
+                    type="button"
+                    onClick={handleClearSearch}
+                    className="btn btn-link p-0 mt-4 text-muted"
+                    style={{ border: 'none', background: 'none' }}
+                  >
+                    <i className="bi bi-x-lg"></i>
+                  </button>
+                </div>
+              )}
+
               <input
+                ref={searchInputRef}
                 type="text"
                 className={`form-control act-border-gray fs-20 ${styles.searchInput}`}
-                name="search"
+                name="companySearch"
                 autoComplete="off"
-                value={searchInput}
+                value={searchValue}
                 placeholder=" "
                 onChange={handleSearchChange}
                 onFocus={handleSearchFocus}
+                onBlur={handleSearchBlur}
                 disabled={!role || disabled}
+                style={{ 
+                  paddingLeft: '2.5rem',
+                  paddingRight: searchValue ? '2.5rem' : '1rem'
+                }}
               />
 
               <label className="form-label fs-16 mt-2 mx-4">
@@ -257,7 +441,7 @@ const CompanySearch: React.FC<CompanySearchProps> = ({
                       <span className={styles.label}>{company}</span>
                       <button
                         type="button"
-                        onClick={() => handleCheckboxChange(company)}
+                        onClick={() => handleRemoveTag(company)}
                         className={styles.removeButton}
                       >
                         ✕
@@ -304,7 +488,13 @@ const CompanySearch: React.FC<CompanySearchProps> = ({
       {/* SECOND CARD — company list results */}
       {showCompanyList && role && (
         <Card
+          ref={companyListRef}
           className={`mt-3 p-3 border-0 rounded-0 w-50 ${styles.form_card_box}`}
+          style={{ 
+            minHeight: '300px', // Fixed height
+            position: 'relative',
+            overflow: 'hidden'
+          }}
         >
           {loading ? (
             <p className="text-muted fs-14 mb-3">Loading companies...</p>
@@ -312,37 +502,25 @@ const CompanySearch: React.FC<CompanySearchProps> = ({
             <>
               {selectedCompanies.length >= 10 ? (
                 <p className="text-muted fs-14 mb-3">
-                  You’ve reached the maximum limit of 10 companies.
+                  You have reached the maximum limit of 10 companies.
                 </p>
               ) : (
                 <p className="text-muted fs-14 mb-1">
-                  We have {filteredCompanies.length} companies based on the
+                  We have {searchValue ? filteredCompanies.length : companyList.length} companies based on the
                   selected role
+                  {searchValue && ` matching "${searchValue}"`}
                 </p>
               )}
 
-              <div className="d-flex flex-column gap-2">
-                {filteredCompanies.map((company, index) => {
-                  const isSelected = selectedCompanies.includes(company)
-                  const isMaxReached =
-                    selectedCompanies.length >= 10 && !isSelected // disable only unselected ones
-
-                  return (
-                    <div
-                      key={index}
-                      className="d-flex align-items-center border-bottom py-2"
-                    >
-                      <FormCheck
-                        type="checkbox"
-                        id={`company-${index}`}
-                        label={highlightMatchingText(company, searchText)}
-                        checked={isSelected}
-                        onChange={() => handleCheckboxChange(company)}
-                        disabled={loading || isMaxReached}
-                      />
-                    </div>
-                  )
-                })}
+              <div 
+                ref={checkboxesContainerRef}
+                className="d-flex flex-column gap-2"
+                style={{
+                  position: 'relative',
+                  minHeight: '200px' // Fixed container height
+                }}
+              >
+                {renderCheckboxes()}
               </div>
             </>
           )}

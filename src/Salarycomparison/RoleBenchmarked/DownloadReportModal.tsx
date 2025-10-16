@@ -61,6 +61,7 @@ const DownloadReportCard: React.FC<DownloadReportCardProps> = ({
 
     setEmailError('')
     onShare(email)
+    setEmail('')
   }
 
   const handleClose = () => {
@@ -75,7 +76,7 @@ const DownloadReportCard: React.FC<DownloadReportCardProps> = ({
     <div ref={cardRef} className={styles.downloadCard}>
       <div className={styles.cardContent}>
         <div className={styles.inputSection}>
-          <p className={styles.inputLabel}>Enter your email ID to download report</p>
+          <p className={`fw-semibold fw-600`}>Enter your email ID to download report</p>
           <input
             type="email"
             placeholder="example@email.com"
@@ -84,7 +85,7 @@ const DownloadReportCard: React.FC<DownloadReportCardProps> = ({
               setEmail(e.target.value)
               if (emailError) setEmailError('')
             }}
-            className={`${styles.emailInput} ${emailError ? styles.inputError : ''}`}
+            className={`${styles.emailInput} ${emailError ? styles.inputError : ''} `}
             disabled={loading}
           />
           {emailError && (
