@@ -200,9 +200,9 @@ const MainForm: React.FC = () => {
     if (!expectedSalaryData && !hasSeenExpectedSalaryPrompt) {
       setConfirmMessage(
         <span>
-          You have not filled the <strong>‘Expected Salary’</strong> fields.
+          You have not filled the <strong>Expected Salary</strong> fields.
           <br />
-          Please fill the details before you continue to payment. 
+          Please fill them before continuing.
         </span>,
       )
       setConfirmModalOpen(true)
@@ -218,12 +218,7 @@ const MainForm: React.FC = () => {
   }
 
   const handlePaymentConfirm = async (paymentFormData: any) => {
-    console.log('Processing payment with secure token:', {
-      paymentToken: paymentFormData.paymentToken ? '***' : 'missing',
-      method: paymentFormData.method,
-      savePayment: paymentFormData.savePayment,
-    })
-
+    console.log('--222--', paymentFormData)
     setPaymentStatus('processing')
     try {
       const salaryData = prepareSalaryData()
@@ -239,15 +234,7 @@ const MainForm: React.FC = () => {
         localStorage.setItem('salaryCompId', salaryCompId)
       }
 
-      // SECURE: Only send tokenized data to your API
       const paymentData = preparePaymentData(paymentFormData, salaryCompId)
-
-      console.log('Sending secure payment data to API:', {
-        sal_id: paymentData.sal_id ? '***' : 'missing',
-        payment_token: paymentData.payment_token ? '***' : 'missing',
-        amount: paymentData.amount,
-      })
-
       await makePayment(paymentData, userTemp, userLoggedIn)
 
       setPaymentStatus('success')
@@ -257,27 +244,17 @@ const MainForm: React.FC = () => {
     }
   }
 
-  // const preparePaymentData = (formData: any, salaryCompId: string | null) => ({
-  //   sal_id: salaryCompId,
-  //   card_type: 'debit',
-  //   amount: 10.0,
-  //   card_number: formData.cardNumber ,
-  //   name_on_card: formData.cardName,
-  //   expiration_date: formData.expiry
-  //     ? formData.expiry.replace('/', '-')
-  //     : '2026-12',
-  //   cvv: formData.cvc || '123',
-  //   save_payment_details:formData.saveCard,
-  // })
   const preparePaymentData = (formData: any, salaryCompId: string | null) => ({
     sal_id: salaryCompId,
-    payment_token: formData.paymentToken, // Only token, no card numbers
-    save_payment_details: formData.savePayment,
-    payment_method: formData.method,
+    card_type: 'debit',
     amount: 10.0,
-    last_four: formData.lastFour,
-    card_type: formData.cardType,
+    card_number: formData.cardNumber ,
     name_on_card: formData.cardName,
+    expiration_date: formData.expiry
+      ? formData.expiry.replace('/', '-')
+      : '2026-12',
+    cvv: formData.cvc || '123',
+    save_payment_details:formData.saveCard,
   })
   const handlePaymentClose = () => {
     if (paymentStatus !== 'processing') {
