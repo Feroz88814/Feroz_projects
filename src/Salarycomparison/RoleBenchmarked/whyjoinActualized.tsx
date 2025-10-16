@@ -18,7 +18,7 @@ const WhyjoinActualized = () => {
       <div className="row pb-4 px-5 flex-column-reverse flex-md-row">
         <Col xs={12}>
          
-            <h4 className="fs-24 fw-semibold">{content.title}</h4>
+            <h4 className="fs-24 fw-semibold">Why join Actualized?</h4>
             <Row className={`${styles.whyActualized} py-5`}>
               <Col xs={12} md={4}>
                 <div className="h-100 p-4 rounded-3 comparisonHeading comparisonHeading text-start">
