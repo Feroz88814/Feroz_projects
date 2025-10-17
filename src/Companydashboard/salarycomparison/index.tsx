@@ -10,7 +10,6 @@ import CurrentSalary from '../../Salarycomparison/CurrentSalary'
 import Footer from '../../Salarycomparison/Footer'
 import ExpectedSalary from '../../Salarycomparison/ExpectedSalary'
 import { CommonContext } from '../../Components/Common/GlobalContext'
-import Datafetch from '../../Onboarding/DataFetching'
 import { useRouter } from 'next/router'
 import HeadingComponent from '../../Components/DashboardLayout/Common/Title'
 import PaymentModal from '../../Salarycomparison/PaymentModal'
@@ -26,6 +25,7 @@ import { getLoggedInUser } from '../../pages/api/companiesLite'
 import { getUserTempToken } from '../../pages/api/onboarding'
 import { usePathname } from 'next/navigation'
 import { clearSalary } from '../../stores/slices/salarySlice'
+import ModalOverlay from '../../Onboarding/Common/screenOverlay'
 interface SalaryComponent {
   value: number
   sec_data: number | null
@@ -46,16 +46,16 @@ interface SalaryPayload {
   expected_salary: SalaryData | null
 }
 
-const MainForm: React.FC = () => {
+interface MainFormProps {
+  data: any
+  dataLoading?: boolean
+}
+const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
   useRemoveBodyBorder()
   const router = useRouter()
-    const dispatch = useDispatch()
-  const { data } = Datafetch('c-level-leader')
-
-  const roles = data[0]?.onboardingOption[0]?.onboading_dropdown?.map(
-    (el: any) => ({ value: el.items, label: el.items }),
-  )
-  const jobrole = { options: { roles } }
+  const dispatch = useDispatch()
+  const jobrole = data || { options: { roles: [] } }
+  const [userDetailsLoading, setUserDetailsLoading] = useState(false)
   const pathname = usePathname()
   const { userLoggedIn } = React.useContext(CommonContext)
   const [isPaymentModalOpen, setPaymentModalOpen] = useState(false)
@@ -65,10 +65,9 @@ const MainForm: React.FC = () => {
     'idle' | 'processing' | 'success' | 'error'
   >('idle')
   const [curCompany, setCurCompany] = useState<any>(null)
-
+  const [loading, setLoading] = useState(false)
   const [activeTab, setActiveTab] = useState(0)
   const [userTemp, setUserTemp] = useState<string | null>(null)
-
 
   const currentSalaryData = useSelector(
     (state: RootState) => state.salary.currentSalary,
@@ -84,9 +83,7 @@ const MainForm: React.FC = () => {
     const loggedInUser: any = getLoggedInUser()
 
     if (loggedInUser) {
-      const userDetails: any = localStorage.getItem('userDetails')
-
-console.log(userDetails)
+      setUserDetailsLoading(true)
 
       getUserdetails()
         .then((res: any) => {
@@ -100,20 +97,33 @@ console.log(userDetails)
             })
           }
         })
-        .catch((err) => console.error('Error fetching user details:', err))
+        .catch((err) => {
+          console.error('Error fetching user details:', err)
+        })
+        .finally(() => {
+          setUserDetailsLoading(false)
+        })
     } else {
+      setUserDetailsLoading(true)
       const fetchTempUser = async () => {
-        const tempToken = await getUserTempToken()
-        setUserTemp(tempToken?.data?.data?.[0].user_temp_id)
+        try {
+          const tempToken = await getUserTempToken()
+          setUserTemp(tempToken?.data?.data?.[0].user_temp_id)
+        } catch (err) {
+          console.error('Error fetching temp token:', err)
+        } finally {
+          setUserDetailsLoading(false)
+        }
       }
       fetchTempUser()
     }
   }, [userLoggedIn])
 
+  const showOverlay = loading || userDetailsLoading || dataLoading
   useEffect(() => {
     if (paymentStatus === 'success') {
-       dispatch(clearSalary())
-            setActiveTab(0)
+      dispatch(clearSalary())
+      setActiveTab(0)
       const timer = setTimeout(() => {
         router.push('/companieslite/rolebenchmarked')
       }, 2000)
@@ -219,6 +229,7 @@ console.log(userDetails)
   const userType = pathname.split('/')[1]
   const handlePaymentConfirm = async (paymentFormData: any) => {
     setPaymentStatus('processing')
+    setLoading(true)
     try {
       const salaryData = prepareSalaryData()
       const createResponse = await createSalaryComparison(
@@ -240,7 +251,8 @@ console.log(userDetails)
     } catch (error) {
       console.error('Payment process failed:', error)
       setPaymentStatus('error')
-      // Keep modal open for retry
+    } finally {
+      setLoading(false)
     }
   }
 
@@ -328,7 +340,7 @@ console.log(userDetails)
         }
         totalCount={10}
         onMakePayment={handleMakePayment}
-        disabled={disablePayment}
+        disabled={disablePayment || dataLoading}
       />
 
       <ConfirmationModal
@@ -353,6 +365,7 @@ console.log(userDetails)
         setPaymentStatus={setPaymentStatus}
         userType={'companies'}
       />
+      {showOverlay && <ModalOverlay />}
     </>
   )
 }

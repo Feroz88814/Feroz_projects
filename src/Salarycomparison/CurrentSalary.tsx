@@ -68,7 +68,7 @@ const CurrentSalary = ({ data, curCompany }: any) => {
 
   // Debounced redux dispatcher
   const debouncedDispatch = useMemo(
-    () => debounce((payload) => dispatch(setCurrentSalary(payload)), 500),
+    () => debounce((payload) => dispatch(setCurrentSalary(payload)), 700),
     [dispatch],
   )
 

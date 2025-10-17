@@ -1,9 +1,6 @@
 import React, { useEffect } from 'react'
 import Styles from '../../Salarycomparison/RoleBenchmarked/benchmark.module.scss'
 import dynamic from 'next/dynamic'
-import { getSalaryComparisonById } from '../../pages/api/salaryComparison'
-import { CommonContext } from '../../Components/Common/GlobalContext'
-import { getUserTempToken } from '../../pages/api/onboarding'
 import { useComparisonData } from '../../Salarycomparison/useComparison'
 
 const AnimatedGaugeChart = dynamic(
@@ -11,8 +8,16 @@ const AnimatedGaugeChart = dynamic(
   { ssr: false },
 )
 
-const MarketContent = ({ }: { download?: boolean }) => {
-  const { userLoggedIn } = React.useContext(CommonContext)
+interface MarketContentProps {
+  download?: boolean
+  salaryData: {
+    current_salary?: any
+    expected_salary?: any
+  }
+  dataLoading: boolean
+}
+
+const MarketContent = ({ salaryData, dataLoading }: MarketContentProps) => {
   const {
     baseSalary,
     cashBonus,
@@ -26,39 +31,17 @@ const MarketContent = ({ }: { download?: boolean }) => {
   } = useComparisonData()
 
   useEffect(() => {
-    const fetchSalaryData = async () => {
-      try {
-        const comparisonId = localStorage.getItem('salaryCompId')
-        let userTempId: string | null = null
-
-        if (!userLoggedIn) {
-          const tempToken = await getUserTempToken()
-          userTempId = tempToken?.data?.data?.[0]?.user_temp_id || null
-        }
-
-        if (!comparisonId) return
-
-        const response = await getSalaryComparisonById(
-          comparisonId,
-          userTempId,
-          userLoggedIn,
-        )
-        const { current_salary, expected_salary } = response?.data || {}
-
-        if (current_salary) {
-          await fetchComparisonData(current_salary, expected_salary)
-        }
-      } catch (err) {
-        console.error('Error fetching salary comparison:', err)
-      }
+    if (salaryData?.current_salary) {
+      fetchComparisonData(salaryData.current_salary, salaryData.expected_salary)
     }
+  }, [salaryData, fetchComparisonData])
 
-    fetchSalaryData()
-  }, [fetchComparisonData, userLoggedIn])
+  if (dataLoading) {
+    return null 
+  }
 
   return (
     <>
-      {/* Current Salary Data Section */}
       <div id="currentSalaryData" className={Styles.salarySection}>
         <h4 className="fs-24 fw-semibold mb-4">Current Salary Data</h4>
         <div className={Styles.chartsGrid}>
@@ -69,11 +52,20 @@ const MarketContent = ({ }: { download?: boolean }) => {
               </h5>
             </div>
             <div className={Styles.chartContainer}>
-              <AnimatedGaugeChart
-                dataSet={baseSalary}
-                containerId="annualchartdiv1"
-                errorLabel={true}
-              />
+              {baseSalary !== undefined && !isNaN(baseSalary) ? (
+                <AnimatedGaugeChart
+                  dataSet={baseSalary}
+                  containerId="annualchartdiv1"
+                  errorLabel={true}
+                />
+              ) : (
+                <h3
+                  style={{ padding: '3rem 0' }}
+                  className="act-textgradient--slide"
+                >
+                  Loading...
+                </h3>
+              )}
             </div>
           </div>
 
@@ -84,14 +76,24 @@ const MarketContent = ({ }: { download?: boolean }) => {
               </h5>
             </div>
             <div className={Styles.chartContainer}>
-              <AnimatedGaugeChart
-                dataSet={cashBonus}
-                containerId="annualCash"
-                errorLabel={true}
-              />
+              {cashBonus !== undefined && !isNaN(cashBonus) ? (
+                <AnimatedGaugeChart
+                  dataSet={cashBonus}
+                  containerId="annualCash"
+                  errorLabel={true}
+                />
+              ) : (
+                <h3
+                  style={{ padding: '3rem 0' }}
+                  className="act-textgradient--slide"
+                >
+                  Loading...
+                </h3>
+              )}
             </div>
           </div>
 
+          {/* Stock Grant */}
           <div className={Styles.chartCard}>
             <div className={Styles.cardHeader}>
               <h5 className="text-center fs-18 fw-semibold">
@@ -99,14 +101,24 @@ const MarketContent = ({ }: { download?: boolean }) => {
               </h5>
             </div>
             <div className={Styles.chartContainer}>
-              <AnimatedGaugeChart
-                dataSet={stockGrant}
-                containerId="annualStock"
-                errorLabel={true}
-              />
+              {stockGrant !== undefined && !isNaN(stockGrant) ? (
+                <AnimatedGaugeChart
+                  dataSet={stockGrant}
+                  containerId="annualStock"
+                  errorLabel={true}
+                />
+              ) : (
+                <h3
+                  style={{ padding: '3rem 0' }}
+                  className="act-textgradient--slide"
+                >
+                  Loading...
+                </h3>
+              )}
             </div>
           </div>
 
+          {/* Total Salary */}
           <div className={Styles.chartCard}>
             <div className={Styles.cardHeader}>
               <h5 className="text-center fs-18 fw-semibold">
@@ -114,11 +126,20 @@ const MarketContent = ({ }: { download?: boolean }) => {
               </h5>
             </div>
             <div className={Styles.chartContainer}>
-              <AnimatedGaugeChart
-                dataSet={totalSalary}
-                containerId="annualTotal"
-                errorLabel={true}
-              />
+              {totalSalary !== undefined && !isNaN(totalSalary) ? (
+                <AnimatedGaugeChart
+                  dataSet={totalSalary}
+                  containerId="annualTotal"
+                  errorLabel={true}
+                />
+              ) : (
+                <h3
+                  style={{ padding: '3rem 0' }}
+                  className="act-textgradient--slide"
+                >
+                  Loading...
+                </h3>
+              )}
             </div>
           </div>
         </div>
@@ -126,10 +147,9 @@ const MarketContent = ({ }: { download?: boolean }) => {
 
       {/* Targeted Salary Section */}
       <div id="targetedSalaryData" className={Styles.salarySection}>
-        <h4 className="fs-24 fw-semibold mb-4">
-          {userLoggedIn ? 'Expected Salary Data' : 'Targeted Salary'}
-        </h4>
+        <h4 className="fs-24 fw-semibold mb-4">Targeted Salary</h4>
         <div className={Styles.chartsGrid}>
+          {/* Expected Base Salary */}
           <div className={Styles.chartCard}>
             <div className={Styles.cardHeader}>
               <h5 className="text-center fs-18 fw-semibold">
@@ -137,14 +157,24 @@ const MarketContent = ({ }: { download?: boolean }) => {
               </h5>
             </div>
             <div className={Styles.chartContainer}>
-              <AnimatedGaugeChart
-                dataSet={expectedBase}
-                containerId="targetanualBase"
-                errorLabel={true}
-              />
+              {expectedBase !== undefined && !isNaN(expectedBase) ? (
+                <AnimatedGaugeChart
+                  dataSet={expectedBase}
+                  containerId="targetanualBase"
+                  errorLabel={true}
+                />
+              ) : (
+                <h3
+                  style={{ padding: '3rem 0' }}
+                  className="act-textgradient--slide"
+                >
+                  Loading...
+                </h3>
+              )}
             </div>
           </div>
 
+          {/* Expected Cash Bonus */}
           <div className={Styles.chartCard}>
             <div className={Styles.cardHeader}>
               <h5 className="text-center fs-18 fw-semibold">
@@ -152,14 +182,24 @@ const MarketContent = ({ }: { download?: boolean }) => {
               </h5>
             </div>
             <div className={Styles.chartContainer}>
-              <AnimatedGaugeChart
-                dataSet={expectedBonus}
-                containerId="TargerannualCash"
-                errorLabel={true}
-              />
+              {expectedBonus !== undefined && !isNaN(expectedBonus) ? (
+                <AnimatedGaugeChart
+                  dataSet={expectedBonus}
+                  containerId="TargerannualCash"
+                  errorLabel={true}
+                />
+              ) : (
+                <h3
+                  style={{ padding: '3rem 0' }}
+                  className="act-textgradient--slide"
+                >
+                  Loading...
+                </h3>
+              )}
             </div>
           </div>
 
+          {/* Expected Stock Grant */}
           <div className={Styles.chartCard}>
             <div className={Styles.cardHeader}>
               <h5 className="text-center fs-18 fw-semibold">
@@ -167,14 +207,24 @@ const MarketContent = ({ }: { download?: boolean }) => {
               </h5>
             </div>
             <div className={Styles.chartContainer}>
-              <AnimatedGaugeChart
-                dataSet={expectedStock}
-                containerId="TargetannualStock"
-                errorLabel={true}
-              />
+              {expectedStock !== undefined && !isNaN(expectedStock) ? (
+                <AnimatedGaugeChart
+                  dataSet={expectedStock}
+                  containerId="TargetannualStock"
+                  errorLabel={true}
+                />
+              ) : (
+                <h3
+                  style={{ padding: '3rem 0' }}
+                  className="act-textgradient--slide"
+                >
+                  Loading...
+                </h3>
+              )}
             </div>
           </div>
 
+          {/* Expected Total Salary */}
           <div className={Styles.chartCard}>
             <div className={Styles.cardHeader}>
               <h5 className="text-center fs-18 fw-semibold">
@@ -182,11 +232,20 @@ const MarketContent = ({ }: { download?: boolean }) => {
               </h5>
             </div>
             <div className={Styles.chartContainer}>
-              <AnimatedGaugeChart
-                dataSet={expectedTotal}
-                containerId="TargetannualTotal"
-                errorLabel={true}
-              />
+              {expectedTotal !== undefined && !isNaN(expectedTotal) ? (
+                <AnimatedGaugeChart
+                  dataSet={expectedTotal}
+                  containerId="TargetannualTotal"
+                  errorLabel={true}
+                />
+              ) : (
+                <h3
+                  style={{ padding: '3rem 0' }}
+                  className="act-textgradient--slide"
+                >
+                  Loading...
+                </h3>
+              )}
             </div>
           </div>
         </div>

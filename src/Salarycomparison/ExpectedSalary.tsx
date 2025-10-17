@@ -81,7 +81,7 @@ const ExpectedSalary = ({ data, currentSalaryData }: ExpectedSalaryProps) => {
     () =>
       debounce((payload) => {
         dispatch(setExpectedSalary(payload))
-      }, 500),
+      }, 700),
     [dispatch],
   )
   // Calculate total salary
