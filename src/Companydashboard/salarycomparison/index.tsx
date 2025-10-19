@@ -282,7 +282,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
 
   const tabsData = [
     { title: 'Current Salary', key: 'Current' },
-    { title: 'Expected Salary', key: 'Expected' },
+    { title: 'Target Salary', key: 'Expected' },
   ]
 
   const TabContentComponent =

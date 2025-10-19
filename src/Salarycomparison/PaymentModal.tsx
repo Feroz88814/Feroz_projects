@@ -9,6 +9,7 @@ import paymentSuccess from '../../public/images/SalaryComparison/payment.png'
 import Loader from '../../public/images/SalaryComparison/loader.gif'
 import ErrorIcon from '../../public/images/SalaryComparison/Danger_Circle.svg'
 import { getCardDetails } from '../pages/api/salaryComparison'
+import CustomModal from '../Components/Common/modal'
 
 interface PaymentModalProps {
   isOpen: boolean
@@ -116,6 +117,71 @@ const CardNumberField = ({ field, form, ...props }: any) => {
   )
 }
 
+// Three dots menu component - FIXED VERSION
+const CardMenu: React.FC<{
+  card: SavedCard
+  // eslint-disable-next-line no-unused-vars
+  onDelete: (card: SavedCard) => void
+}> = ({ card, onDelete }) => {
+  const [showMenu, setShowMenu] = useState(false)
+  const menuRef = React.useRef<HTMLDivElement>(null)
+
+  const handleMenuButtonClick = (e: React.MouseEvent) => {
+    e.preventDefault()
+    e.stopPropagation()
+    setShowMenu((prev) => !prev)
+  }
+
+  const handleDeleteClick = (e: React.MouseEvent) => {
+    e.preventDefault()
+    e.stopPropagation()
+    onDelete(card)
+    setShowMenu(false)
+  }
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        menuRef.current &&
+        !menuRef.current.contains(event.target as Node)
+      ) {
+        setShowMenu(false)
+      }
+    }
+
+    if (showMenu) {
+      document.addEventListener('click', handleClickOutside)
+      return () => {
+        document.removeEventListener('click', handleClickOutside)
+      }
+    }
+  }, [showMenu])
+
+  return (
+    <div
+      className={styles.cardMenu}
+      ref={menuRef}
+      onClick={(e) => e.stopPropagation()}
+    >
+      <button className={styles.menuButton} onClick={handleMenuButtonClick}>
+        <span className={styles.menuDots}>•••</span>
+      </button>
+
+      {showMenu && (
+        <div
+          className={styles.menuDropdown}
+          onClick={(e) => e.stopPropagation()} // Prevent closing when clicking inside menu
+        >
+          <button className={styles.menuItem} onClick={handleDeleteClick}>
+            <span className={styles.deleteIcon}>🗑️</span>
+            Delete Card
+          </button>
+        </div>
+      )}
+    </div>
+  )
+}
+
 const PaymentModal: React.FC<PaymentModalProps> = ({
   isOpen,
   closeModal,
@@ -137,59 +203,64 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   const [retryAttempt, setRetryAttempt] = useState(0)
   const [loadingCards, setLoadingCards] = useState(false)
 
+  // Delete card states
+  const [showDeleteModal, setShowDeleteModal] = useState(false)
+  const [cardToDelete, setCardToDelete] = useState<SavedCard | null>(null)
+  const [deletingCard, setDeletingCard] = useState(false)
+
   // Load saved cards from API for logged-in users
-  useEffect(() => {
-    const fetchSavedCards = async () => {
-      if (userLoggedIn && isOpen) {
-        setLoadingCards(true)
-        try {
-          const response = await getCardDetails(userType)
-          console.log('API response for saved cards:', response)
+  const fetchSavedCards = async () => {
+    if (userLoggedIn && isOpen) {
+      setLoadingCards(true)
+      try {
+        const response = await getCardDetails(userType)
+        console.log('API response for saved cards:', response)
 
-          if (response?.data && Array.isArray(response.data)) {
-            const formattedCards: SavedCard[] = response.data.map(
-              (card: any) => ({
-                id: card._id || card.id || Date.now().toString(),
-                type: card.card_type?.toLowerCase() || 'visa',
-                lastFour:
-                  card.card_number?.replace(/\*/g, '').slice(-4) ||
-                  card.last_four_digits ||
-                  card.lastFour ||
-                  '0000',
-                expiry: card.expiration_date || card.expiry || '',
-                name: card.name_on_card || card.name || '',
-                savedAt:
-                  card.createdAt || card.savedAt || new Date().toISOString(),
-                card_number: card.card_number,
-              }),
-            )
-            setSavedCards(formattedCards)
+        if (response?.data && Array.isArray(response.data)) {
+          const formattedCards: SavedCard[] = response.data.map(
+            (card: any) => ({
+              id: card._id || card.id || Date.now().toString(),
+              type: card.card_type?.toLowerCase() || 'visa',
+              lastFour:
+                card.card_number?.replace(/\*/g, '').slice(-4) ||
+                card.last_four_digits ||
+                card.lastFour ||
+                '0000',
+              expiry: card.expiration_date || card.expiry || '',
+              name: card.name_on_card || card.name || '',
+              savedAt:
+                card.createdAt || card.savedAt || new Date().toISOString(),
+              card_number: card.card_number,
+            }),
+          )
+          setSavedCards(formattedCards)
 
-            if (formattedCards.length > 0) {
-              setSelectedMethod('saved')
-              setSelectedCardId(formattedCards[0].id)
-              setFormValid(true)
-            } else {
-              setSelectedMethod('card')
-              setFormValid(false)
-            }
+          if (formattedCards.length > 0) {
+            setSelectedMethod('saved')
+            setSelectedCardId(formattedCards[0].id)
+            setFormValid(true)
           } else {
-            console.log('No saved cards found in API response')
-            setSavedCards([])
             setSelectedMethod('card')
             setFormValid(false)
           }
-        } catch (error) {
-          console.error('Error fetching saved cards from API:', error)
+        } else {
+          console.log('No saved cards found in API response')
           setSavedCards([])
           setSelectedMethod('card')
           setFormValid(false)
-        } finally {
-          setLoadingCards(false)
         }
+      } catch (error) {
+        console.error('Error fetching saved cards from API:', error)
+        setSavedCards([])
+        setSelectedMethod('card')
+        setFormValid(false)
+      } finally {
+        setLoadingCards(false)
       }
     }
+  }
 
+  useEffect(() => {
     if (isOpen && userLoggedIn) {
       fetchSavedCards()
     }
@@ -273,7 +344,6 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
 
   const formatExpiry = (expiry: string) => {
     if (!expiry) return ''
-    // Handle different expiry formats
     if (expiry.includes('-')) {
       const [year, month] = expiry.split('-')
       return `${month}/${year.slice(-2)}`
@@ -302,6 +372,52 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
     setSelectedMethod('card')
     setSelectedCardId('')
     setFormValid(false)
+  }
+
+  // Delete card functionality
+  const handleDeleteCard = (card: SavedCard) => {
+    setCardToDelete(card)
+    setShowDeleteModal(true)
+  }
+
+  const confirmDeleteCard = async () => {
+    if (!cardToDelete) return
+
+    setDeletingCard(true)
+    try {
+      // Call your delete card API
+      // await deleteCard(cardToDelete.id, userType)
+
+      // Remove card from local state
+      const updatedCards = savedCards.filter(
+        (card) => card.id !== cardToDelete.id,
+      )
+      setSavedCards(updatedCards)
+
+      // If deleted card was selected, reset selection
+      if (selectedCardId === cardToDelete.id) {
+        if (updatedCards.length > 0) {
+          setSelectedCardId(updatedCards[0].id)
+        } else {
+          setSelectedMethod('card')
+          setSelectedCardId('')
+          setFormValid(false)
+        }
+      }
+
+      setShowDeleteModal(false)
+      setCardToDelete(null)
+    } catch (error) {
+      console.error('Error deleting card:', error)
+      setErrorMessage('Failed to delete card. Please try again.')
+    } finally {
+      setDeletingCard(false)
+    }
+  }
+
+  const closeDeleteModal = () => {
+    setShowDeleteModal(false)
+    setCardToDelete(null)
   }
 
   const PaymentSchema = Yup.object().shape({
@@ -364,406 +480,480 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
     }
   }
 
-  if (!isOpen) return null
+  // Don't render anything if not open and no delete modal
+  if (!isOpen && !showDeleteModal) return null
 
   return (
-    <div className={styles.overlay}>
-      <div className={styles.drawer}>
-        {/* Header */}
-        <div className={`${styles.header} border-bottom p-3`}>
-          <h2>Payment Details</h2>
-          <button
-            onClick={handleCloseModal}
-            className={styles.closeBtn}
-            disabled={paymentStatus === 'processing'}
-          >
-            ✕
-          </button>
-        </div>
-
-        <div className={styles.contentWrapper}>
-          {/* Processing State */}
-          {paymentStatus === 'processing' && (
-            <div className={`${styles.processingContainer} ${styles.fadeIn}`}>
-              <div className={styles.processingState}>
-                <div className={styles.loaderContainer}>
-                  <Image
-                    src={Loader}
-                    alt="Processing payment"
-                    width={80}
-                    height={80}
-                    className={styles.loaderGif}
-                  />
-                </div>
-                <div>
-                  <h3 className={styles.processingTitle}>
-                    Payment in progress
-                  </h3>
-                  <p className={styles.processingMessage}>
-                    Please wait while we process your payment.
-                    <br />
-                    Do not close this window.
-                  </p>
-                  <div className={styles.loadingDots}>
-                    <span className={styles.loadingText}>Processing</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Success State */}
-          {paymentStatus === 'success' && showSuccess && (
-            <div className={`${styles.successContainer} ${styles.slideIn}`}>
-              <div className={styles.successContent}>
-                <div className={styles.successIconWrapper}>
-                  <Image
-                    src={paymentSuccess}
-                    alt="Payment Successful"
-                    width={80}
-                    height={80}
-                    className={styles.successIcon}
-                  />
-                </div>
-                <div className={styles.successText}>
-                  <h3 className={styles.successTitle}>Payment Successful!</h3>
-                  <p className={styles.successMessage}>
-                    Your payment has been processed successfully.
-                    <br />
-                    {userLoggedIn &&
-                      selectedMethod === 'card' &&
-                      initialValues.saveCard &&
-                      'Your card details have been saved for future payments.'}
-                    <br />
-                    Redirecting to dashboard...
-                  </p>
-                </div>
-                <div className={styles.progressBar}>
-                  <div className={styles.progressFill}></div>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Error State */}
-          {paymentStatus === 'error' && showError && (
-            <div className={`${styles.errorContainer} ${styles.slideIn}`}>
-              <div className={styles.errorContent}>
-                <div className={styles.errorIconWrapper}>
-                  <Image
-                    src={ErrorIcon}
-                    alt="Payment Failed"
-                    width={80}
-                    height={80}
-                    className={styles.errorIcon}
-                  />
-                </div>
-                <div className={styles.errorText}>
-                  <h3 className={styles.errorTitle}>
-                    Payment Failed{' '}
-                    {retryAttempt > 0 ? `(Attempt ${retryAttempt + 1})` : ''}
-                  </h3>
-                  <p className={styles.errorMessage}>
-                    {errorMessage ||
-                      'There was an issue processing your payment. Please try again.'}
-                  </p>
-                  {retryAttempt > 0 && (
-                    <p className={styles.retryNote}>
-                      Previous attempts: {retryAttempt}
-                    </p>
-                  )}
-                </div>
-                <div className={styles.errorActions}>
-                  <button
-                    onClick={handleRetryPayment}
-                    className={styles.retryButton}
-                  >
-                    Try Again
-                  </button>
-                  <button
-                    onClick={handleCloseModal}
-                    className={styles.cancelButton}
-                  >
-                    Cancel
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Payment Form (Idle State) */}
-          {paymentStatus === 'idle' && !showError && (
-            <div className={`${styles.body} ${styles.fadeIn}`}>
-              <Formik
-                key={retryAttempt}
-                initialValues={initialValues}
-                validationSchema={PaymentSchema}
-                onSubmit={handleFormSubmit}
-                validateOnChange={true}
-                validateOnBlur={true}
+    <>
+      {/* Payment Modal - Only show when not showing delete confirmation */}
+      {isOpen && !showDeleteModal && (
+        <div className={styles.overlay}>
+          <div className={styles.drawer}>
+            {/* Header */}
+            <div className={`${styles.header} border-bottom p-3`}>
+              <h2>Payment Details</h2>
+              <button
+                onClick={handleCloseModal}
+                className={styles.closeBtn}
+                disabled={paymentStatus === 'processing'}
               >
-                {({ handleSubmit, errors, touched, values, resetForm }) => {
-                  // eslint-disable-next-line react-hooks/rules-of-hooks
-                  useEffect(() => {
-                    if (retryAttempt > 0) {
-                      resetForm()
-                    }
-                  }, [resetForm])
+                ✕
+              </button>
+            </div>
 
-                  // eslint-disable-next-line react-hooks/rules-of-hooks
-                  useEffect(() => {
-                    validateForm(values, errors)
-                  }, [values, errors])
+            <div className={styles.contentWrapper}>
+              {/* Enhanced Processing State with Progress Bar */}
+              {paymentStatus === 'processing' && (
+                <div className={`${styles.processingContainer} ${styles.fadeIn}`}>
+                  <div className={styles.processingState}>
+                    <div className={styles.loaderContainer}>
+                      <Image
+                        src={Loader}
+                        alt="Processing payment"
+                        width={80}
+                        height={80}
+                        className={styles.loaderGif}
+                      />
+                    </div>
+                    <div className={styles.processingContent}>
+                      <h3 className={styles.processingTitle}>
+                        Processing Your Payment
+                      </h3>
+                      <p className={styles.processingMessage}>
+                        Please wait while we securely process your payment.
+                        <br />
+                        This may take a few moments...
+                      </p>
 
-                  return (
-                    <Form onSubmit={handleSubmit} id="payment-form">
-                      {/* Saved Payment Methods */}
-                      {userLoggedIn && (
-                        <>
-                          <div className={styles.section}>
-                            <h4 className={styles.sectionTitle}>
-                              Saved details
-                            </h4>
-                            {loadingCards ? (
-                              <div className={styles.loadingCards}>
-                                <p>Loading saved cards...</p>
-                              </div>
-                            ) : savedCards.length > 0 ? (
-                              <div className={styles.savedCardsGrid}>
-                                {savedCards.map((card) => (
-                                  <div
-                                    key={card.id}
-                                    className={`${styles.cardOption} ${
-                                      selectedMethod === 'saved' &&
-                                      selectedCardId === card.id
-                                        ? styles.cardOptionSelected
-                                        : ''
-                                    }`}
-                                    onClick={() =>
-                                      handleSavedCardSelect(card.id)
-                                    }
-                                  >
-                                    <div className={styles.cardRadio}>
-                                      <input
-                                        type="radio"
-                                        name="savedCard"
-                                        checked={
-                                          selectedMethod === 'saved' &&
-                                          selectedCardId === card.id
-                                        }
-                                        onChange={() =>
-                                          handleSavedCardSelect(card.id)
-                                        }
-                                      />
-                                    </div>
-                                    <div className={styles.cardContent}>
-                                      <div className={styles.cardHeader}>
-                                        <Image
-                                          height={20}
-                                          width={40}
-                                          src={getCardIcon(card.type)}
-                                          alt={card.type}
-                                          className={styles.cardIcon}
-                                        />
-                                        <span className={styles.cardType}>
-                                          {card.type.charAt(0).toUpperCase() +
-                                            card.type.slice(1)}
-                                        </span>
-                                      </div>
-                                      <div className={styles.cardDetails}>
-                                        <span className={styles.cardNumber}>
-                                          **** {card.lastFour}
-                                        </span>
-                                        <span className={styles.cardExpiry}>
-                                          Expires {formatExpiry(card.expiry)}
-                                        </span>
-                                      </div>
-                                    </div>
-                                  </div>
-                                ))}
-                              </div>
-                            ) : (
-                              <p className={styles.noCardsMessage}>
-                                No saved cards found
-                              </p>
-                            )}
-                          </div>
-                          <hr className={styles.sectionDivider} />
-                        </>
-                      )}
-
-                      {/* Credit/Debit option */}
-                      <div className={styles.section}>
-                        <h4 className={styles.sectionTitle}>Payment methods</h4>
-                        <div
-                          className={`${styles.paymentMethodOption} ${
-                            selectedMethod === 'card'
-                              ? styles.paymentMethodSelected
-                              : ''
-                          }`}
-                          onClick={handleNewCardSelect}
-                        >
-                          <div className={styles.methodRadio}>
-                            <input
-                              type="radio"
-                              name="paymentMethod"
-                              checked={selectedMethod === 'card'}
-                              onChange={handleNewCardSelect}
-                            />
-                          </div>
-                          <span className={styles.methodLabel}>
-                            Credit/Debit Card
+                      {/* Progress Bar */}
+                      <div className={styles.progressContainer}>
+                        <div className={styles.progressBar}>
+                          <div className={styles.progressFill}></div>
+                        </div>
+                        <div className={styles.progressText}>
+                          <span className={styles.loadingText}>Processing</span>
+                          <span className={styles.progressDots}>
+                            <span className={styles.dot}></span>
+                            <span className={styles.dot}></span>
+                            <span className={styles.dot}></span>
                           </span>
                         </div>
                       </div>
+                    </div>
+                  </div>
+                </div>
+              )}
 
-                      {/* Card details form */}
-                      {selectedMethod === 'card' && (
-                        <div
-                          className={`${styles.cardForm} mt-3 myaccount_form`}
-                        >
-                          <div className="form-floating mb-3">
-                            <Field
-                              type="text"
-                              name="cardName"
-                              id="cardName"
-                              className={`form-control act-border-gray fs-20 ${
-                                errors.cardName && touched.cardName
-                                  ? 'is-invalid'
+              {/* Success State */}
+              {paymentStatus === 'success' && showSuccess && (
+                <div className={`${styles.successContainer} ${styles.slideIn}`}>
+                  <div className={styles.successContent}>
+                    <div className={styles.successIconWrapper}>
+                      <Image
+                        src={paymentSuccess}
+                        alt="Payment Successful"
+                        width={80}
+                        height={80}
+                        className={styles.successIcon}
+                      />
+                    </div>
+                    <div className={styles.successText}>
+                      <h3 className={styles.successTitle}>Payment Successful!</h3>
+                      <p className={styles.successMessage}>
+                        Your payment has been processed successfully.
+                        <br />
+                        {userLoggedIn &&
+                          selectedMethod === 'card' &&
+                          initialValues.saveCard &&
+                          'Your card details have been saved for future payments.'}
+                        <br />
+                        Redirecting to dashboard...
+                      </p>
+                    </div>
+                    <div className={styles.progressBar}>
+                      <div className={styles.progressFill}></div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Error State */}
+              {paymentStatus === 'error' && showError && (
+                <div className={`${styles.errorContainer} ${styles.slideIn}`}>
+                  <div className={styles.errorContent}>
+                    <div className={styles.errorIconWrapper}>
+                      <Image
+                        src={ErrorIcon}
+                        alt="Payment Failed"
+                        width={80}
+                        height={80}
+                        className={styles.errorIcon}
+                      />
+                    </div>
+                    <div className={styles.errorText}>
+                      <h3 className={styles.errorTitle}>
+                        Payment Failed{' '}
+                        {retryAttempt > 0 ? `(Attempt ${retryAttempt + 1})` : ''}
+                      </h3>
+                      <p className={styles.errorMessage}>
+                        {errorMessage ||
+                          'There was an issue processing your payment. Please try again.'}
+                      </p>
+                      {retryAttempt > 0 && (
+                        <p className={styles.retryNote}>
+                          Previous attempts: {retryAttempt}
+                        </p>
+                      )}
+                    </div>
+                    <div className={styles.errorActions}>
+                      <button
+                        onClick={handleRetryPayment}
+                        className={styles.retryButton}
+                      >
+                        Try Again
+                      </button>
+                      <button
+                        onClick={handleCloseModal}
+                        className={styles.cancelButton}
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Payment Form (Idle State) */}
+              {paymentStatus === 'idle' && !showError && (
+                <div className={`${styles.body} ${styles.fadeIn}`}>
+                  <Formik
+                    key={retryAttempt}
+                    initialValues={initialValues}
+                    validationSchema={PaymentSchema}
+                    onSubmit={handleFormSubmit}
+                    validateOnChange={true}
+                    validateOnBlur={true}
+                  >
+                    {({ handleSubmit, errors, touched, values, resetForm }) => {
+                      // eslint-disable-next-line react-hooks/rules-of-hooks
+                      useEffect(() => {
+                        if (retryAttempt > 0) {
+                          resetForm()
+                        }
+                      }, [resetForm])
+
+                      // eslint-disable-next-line react-hooks/rules-of-hooks
+                      useEffect(() => {
+                        validateForm(values, errors)
+                      }, [values, errors])
+
+                      return (
+                        <Form onSubmit={handleSubmit} id="payment-form">
+                          {/* Saved Payment Methods */}
+                          {userLoggedIn && (
+                            <>
+                              <div className={styles.section}>
+                                <h4 className={styles.sectionTitle}>
+                                  Saved details
+                                </h4>
+                                {loadingCards ? (
+                                  <div className={styles.loadingCards}>
+                                    <p>Loading saved cards...</p>
+                                  </div>
+                                ) : savedCards.length > 0 ? (
+                                  <div className={styles.savedCardsGrid}>
+                                    {savedCards.map((card) => (
+                                      <div
+                                        key={card.id}
+                                        className={`${styles.cardOption} ${
+                                          selectedMethod === 'saved' &&
+                                          selectedCardId === card.id
+                                            ? styles.cardOptionSelected
+                                            : ''
+                                        }`}
+                                        onClick={() =>
+                                          handleSavedCardSelect(card.id)
+                                        }
+                                      >
+                                        <div className={styles.cardRadio}>
+                                          <input
+                                            type="radio"
+                                            name="savedCard"
+                                            checked={
+                                              selectedMethod === 'saved' &&
+                                              selectedCardId === card.id
+                                            }
+                                            onChange={() =>
+                                              handleSavedCardSelect(card.id)
+                                            }
+                                          />
+                                        </div>
+                                        <div className={styles.cardContent}>
+                                          <div className={styles.cardHeader}>
+                                            <Image
+                                              height={20}
+                                              width={40}
+                                              src={getCardIcon(card.type)}
+                                              alt={card.type}
+                                              className={styles.cardIcon}
+                                            />
+                                            <span className={styles.cardType}>
+                                              {card.type.charAt(0).toUpperCase() +
+                                                card.type.slice(1)}
+                                            </span>
+                                            <CardMenu
+                                              card={card}
+                                              onDelete={handleDeleteCard}
+                                            />
+                                          </div>
+                                          <div className={styles.cardDetails}>
+                                            <span className={styles.cardNumber}>
+                                              **** {card.lastFour}
+                                            </span>
+                                            <span className={styles.cardExpiry}>
+                                              Expires {formatExpiry(card.expiry)}
+                                            </span>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    ))}
+                                  </div>
+                                ) : (
+                                  <p className={styles.noCardsMessage}>
+                                    No saved cards found
+                                  </p>
+                                )}
+                              </div>
+                              <hr className={styles.sectionDivider} />
+                            </>
+                          )}
+
+                          {/* Credit/Debit option */}
+                          <div className={styles.section}>
+                            <h4 className={styles.sectionTitle}>
+                              Payment methods
+                            </h4>
+                            <div
+                              className={`${styles.paymentMethodOption} ${
+                                selectedMethod === 'card'
+                                  ? styles.paymentMethodSelected
                                   : ''
                               }`}
-                              placeholder=" "
-                            />
-                            <label htmlFor="cardName">Name on card*</label>
-                            <ErrorMessage
-                              name="cardName"
-                              component="div"
-                              className="text-danger small mt-1"
-                            />
-                          </div>
-
-                          <div className="form-floating mb-3">
-                            <Field
-                              name="cardNumber"
-                              id="cardNumber"
-                              placeholder=" "
-                              component={CardNumberField}
-                            />
-                            <label htmlFor="cardNumber">Card Number</label>
-                            <ErrorMessage
-                              name="cardNumber"
-                              component="div"
-                              className="text-danger small mt-1"
-                            />
-                          </div>
-
-                          <div className="d-flex gap-3">
-                            <div className="form-floating mb-3 flex-fill">
-                              <Field
-                                name="expiry"
-                                id="expiry"
-                                placeholder="MM/YY"
-                                component={ExpiryField}
-                              />
-                              <label htmlFor="expiry" className='fs-16'>
-                                Expiry Date (MM/YY)
-                              </label>
-                              <ErrorMessage
-                                name="expiry"
-                                component="div"
-                                className="text-danger small mt-1"
-                              />
-                            </div>
-
-                            <div className="form-floating mb-3 flex-fill">
-                              <Field
-                                type="text"
-                                name="cvc"
-                                id="cvc"
-                                className={`form-control act-border-gray fs-20 ${
-                                  errors.cvc && touched.cvc ? 'is-invalid' : ''
-                                }`}
-                                placeholder=" "
-                                maxLength={4}
-                                onKeyPress={(
-                                  e: React.KeyboardEvent<HTMLInputElement>,
-                                ) => {
-                                  if (
-                                    !/[0-9]/.test(e.key) &&
-                                    e.key !== 'Backspace'
-                                  ) {
-                                    e.preventDefault()
-                                  }
-                                }}
-                              />
-                              <label htmlFor="cvc">CVC</label>
-                              <ErrorMessage
-                                name="cvc"
-                                component="div"
-                                className="text-danger small mt-1"
-                              />
+                              onClick={handleNewCardSelect}
+                            >
+                              <div className={styles.methodRadio}>
+                                <input
+                                  type="radio"
+                                  name="paymentMethod"
+                                  checked={selectedMethod === 'card'}
+                                  onChange={handleNewCardSelect}
+                                />
+                              </div>
+                              <span className={styles.methodLabel}>
+                                Credit/Debit Card
+                              </span>
                             </div>
                           </div>
 
-                          {/* Save Card Option */}
-                          {userLoggedIn && (
-                            <div className="form-check mt-2">
-                              <Field
-                                type="checkbox"
-                                name="saveCard"
-                                id="saveCard"
-                                className="form-check-input"
-                              />
-                              <label
-                                className="form-check-label"
-                                htmlFor="saveCard"
-                              >
-                                Save card details for future payments
-                              </label>
+                          {/* Card details form */}
+                          {selectedMethod === 'card' && (
+                            <div
+                              className={`${styles.cardForm} mt-3 myaccount_form`}
+                            >
+                              <div className="form-floating mb-3">
+                                <Field
+                                  type="text"
+                                  name="cardName"
+                                  id="cardName"
+                                  className={`form-control act-border-gray fs-20 ${
+                                    errors.cardName && touched.cardName
+                                      ? 'is-invalid'
+                                      : ''
+                                  }`}
+                                  placeholder=" "
+                                />
+                                <label htmlFor="cardName">Name on card*</label>
+                                <ErrorMessage
+                                  name="cardName"
+                                  component="div"
+                                  className="text-danger small mt-1"
+                                />
+                              </div>
+
+                              <div className="form-floating mb-3">
+                                <Field
+                                  name="cardNumber"
+                                  id="cardNumber"
+                                  placeholder=" "
+                                  component={CardNumberField}
+                                />
+                                <label htmlFor="cardNumber">Card Number</label>
+                                <ErrorMessage
+                                  name="cardNumber"
+                                  component="div"
+                                  className="text-danger small mt-1"
+                                />
+                              </div>
+
+                              <div className="d-flex gap-3">
+                                <div className="form-floating mb-3 flex-fill">
+                                  <Field
+                                    name="expiry"
+                                    id="expiry"
+                                    placeholder="MM/YY"
+                                    component={ExpiryField}
+                                  />
+                                  <label htmlFor="expiry" className="fs-16">
+                                    Expiry Date (MM/YY)
+                                  </label>
+                                  <ErrorMessage
+                                    name="expiry"
+                                    component="div"
+                                    className="text-danger small mt-1"
+                                  />
+                                </div>
+
+                                <div className="form-floating mb-3 flex-fill">
+                                  <Field
+                                    type="text"
+                                    name="cvc"
+                                    id="cvc"
+                                    className={`form-control act-border-gray fs-20 ${
+                                      errors.cvc && touched.cvc
+                                        ? 'is-invalid'
+                                        : ''
+                                    }`}
+                                    placeholder=" "
+                                    maxLength={4}
+                                    onKeyPress={(
+                                      e: React.KeyboardEvent<HTMLInputElement>,
+                                    ) => {
+                                      if (
+                                        !/[0-9]/.test(e.key) &&
+                                        e.key !== 'Backspace'
+                                      ) {
+                                        e.preventDefault()
+                                      }
+                                    }}
+                                  />
+                                  <label htmlFor="cvc">CVC</label>
+                                  <ErrorMessage
+                                    name="cvc"
+                                    component="div"
+                                    className="text-danger small mt-1"
+                                  />
+                                </div>
+                              </div>
+
+                              {/* Save Card Option */}
+                              {userLoggedIn && (
+                                <div className="form-check mt-2">
+                                  <Field
+                                    type="checkbox"
+                                    name="saveCard"
+                                    id="saveCard"
+                                    className="form-check-input"
+                                  />
+                                  <label
+                                    className="form-check-label"
+                                    htmlFor="saveCard"
+                                  >
+                                    Save card details for future payments
+                                  </label>
+                                </div>
+                              )}
                             </div>
                           )}
-                        </div>
-                      )}
-                    </Form>
-                  )
-                }}
-              </Formik>
+                        </Form>
+                      )
+                    }}
+                  </Formik>
+                </div>
+              )}
             </div>
-          )}
-        </div>
 
-        {/* Footer with Pay Button */}
-        {paymentStatus === 'idle' && !showError && (
-          <div className={styles.footer}>
-            <button
-              type="button"
-              className={styles.payBtn}
-              onClick={() => {
-                if (selectedMethod === 'saved' && selectedCardId) {
-                  onConfirm({
-                    method: 'saved',
-                    savedCardId: selectedCardId,
-                    save_payment_details: false,
-                  })
-                } else {
-                  const form = document.getElementById(
-                    'payment-form',
-                  ) as HTMLFormElement
-                  if (form) {
-                    form.dispatchEvent(
-                      new Event('submit', { cancelable: true, bubbles: true }),
-                    )
-                  }
-                }
-              }}
-              disabled={!formValid}
-            >
-              Make Payment →
-            </button>
+            {/* Footer with Pay Button */}
+            {paymentStatus === 'idle' && !showError && (
+              <div className={styles.footer}>
+                <button
+                  type="button"
+                  className={styles.payBtn}
+                  onClick={() => {
+                    if (selectedMethod === 'saved' && selectedCardId) {
+                      onConfirm({
+                        method: 'saved',
+                        savedCardId: selectedCardId,
+                        save_payment_details: false,
+                      })
+                    } else {
+                      const form = document.getElementById(
+                        'payment-form',
+                      ) as HTMLFormElement
+                      if (form) {
+                        form.dispatchEvent(
+                          new Event('submit', {
+                            cancelable: true,
+                            bubbles: true,
+                          }),
+                        )
+                      }
+                    }
+                  }}
+                  disabled={!formValid}
+                >
+                  Make Payment →
+                </button>
+              </div>
+            )}
           </div>
-        )}
-      </div>
-    </div>
+        </div>
+      )}
+
+      {/* Delete Confirmation Modal - Renders independently */}
+      <CustomModal
+        isOpen={showDeleteModal}
+        closeModal={closeDeleteModal}
+        dynamicClass="act-modal-sm"
+        backdrop="static"
+        keyboard={false}
+        content={
+          <div className="text-center">
+            <div className={styles.deleteModalIcon}>
+              <Image src={ErrorIcon} alt="Delete Card" width={48} height={48} />
+            </div>
+            <h4 className="fw-semibold mb-3">Delete Card</h4>
+            <p className="text-muted mb-4">
+              Are you sure you want to delete this card ending with{' '}
+              <strong>{cardToDelete?.lastFour}</strong>? This action cannot be
+              undone.
+            </p>
+            <div className="d-flex gap-3 justify-content-center">
+              <button
+                className="btn btn-outline-secondary"
+                onClick={closeDeleteModal}
+                disabled={deletingCard}
+              >
+                Cancel
+              </button>
+              <button
+                className="btn btn-danger"
+                onClick={confirmDeleteCard}
+                disabled={deletingCard}
+              >
+                {deletingCard ? (
+                  <>
+                    <span className="spinner-border spinner-border-sm me-2" />
+                    Deleting...
+                  </>
+                ) : (
+                  'Delete Card'
+                )}
+              </button>
+            </div>
+          </div>
+        }
+      />
+    </>
   )
 }
 
