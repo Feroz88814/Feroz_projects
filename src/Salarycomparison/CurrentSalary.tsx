@@ -24,6 +24,7 @@ interface SalaryFormValues {
 }
 
 const CurrentSalary = ({ data, curCompany }: any) => {
+  console.log("--data--",data)
   const dispatch = useDispatch()
   const options = data?.options?.roles || []
 

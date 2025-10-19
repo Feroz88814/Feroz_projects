@@ -1,5 +1,5 @@
 // pages/dashboard/[slug].js
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import dynamic from 'next/dynamic'
 import { useRouter } from 'next/router'
 const Insights = dynamic(
@@ -26,7 +26,7 @@ import { isuserLoggedIn } from '../../Components/Common/Methods'
 import DashboardLayout from '../../Components/DashboardLayout/DashboardLayout'
 import { getExecNews } from '../api/dashboard'
 import RoleBenchmarked from '../../Salarycomparison/RoleBenchmarked'
-
+import Datafetch from '../../Onboarding/DataFetching'
 
 const DashboardPage = () => {
   const router = useRouter()
@@ -34,6 +34,8 @@ const DashboardPage = () => {
   const [newMsg, setnewMsg] = useState<any>()
   const [cardData, setCardData] = useState<any[]>([])
   const [loader, setLoader] = useState<any>(true)
+  const [jobrole, setJobrole] = useState<any>(null)
+  const { data } = Datafetch('c-level-leader')
   React.useEffect(() => {
     if (!isuserLoggedIn()) {
       router.push('/login')
@@ -48,6 +50,14 @@ const DashboardPage = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loader, pageslug])
 
+  useEffect(() => {
+    if (data && data.length > 0) {
+      const roles = data[0]?.onboardingOption[0]?.onboading_dropdown?.map(
+        (el: any) => ({ value: el.items, label: el.items }),
+      )
+      setJobrole({ options: { roles } })
+    }
+  }, [data])
   const getPageContent = () => {
     switch (pageslug) {
       case 'insights':
@@ -63,8 +73,8 @@ const DashboardPage = () => {
       case 'feedback':
         return <Feedback />
       case 'salarycomparison':
-        return <SalaryComparison />
-            case 'rolebenchmarked':
+        return <SalaryComparison data={jobrole} />
+      case 'rolebenchmarked':
         return <RoleBenchmarked />
       default:
         return <Dashboard />

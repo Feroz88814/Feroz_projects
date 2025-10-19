@@ -53,6 +53,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
   const router = useRouter()
   const dispatch = useDispatch()
   const jobrole = data || { options: { roles: [] } }
+  console.log("--56--",jobrole)
   const [userDetailsLoading, setUserDetailsLoading] = useState(false) 
   const { userLoggedIn } = React.useContext(CommonContext)
   const [isPaymentModalOpen, setPaymentModalOpen] = useState(false)

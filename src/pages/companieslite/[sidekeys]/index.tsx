@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useRouter } from 'next/router'
 import Dashboard from '../../../Companydashboard/dashboard'
 import Portfolio from '../../../Companydashboard/Portfolio'
@@ -10,6 +10,7 @@ import { getLoggedInUser, getNews } from '../../api/companiesLite'
 import ModalOverlay from '../../../Onboarding/Common/screenOverlay'
 import SalaryComparison from '../../../Companydashboard/salarycomparison'
 import RoleBenchmarked from '../../../Companydashboard/salarycomparison/rolebenchmarked'
+import Datafetch from '../../../Onboarding/DataFetching'
 
 const DashboardPage = () => {
   const router = useRouter()
@@ -17,7 +18,18 @@ const DashboardPage = () => {
   const [newMsg, setnewMsg] = useState<any>()
   const [cardData, setCardData] = useState<any[]>([])
   const [loader, setLoader] = useState<any>(true)
+  const [jobrole, setJobrole] = useState<any>(null)
+  const { data } = Datafetch('c-level-leader')
 
+  useEffect(() => {
+    if (data && data.length > 0) {
+      const roles = data[0]?.onboardingOption[0]?.onboading_dropdown?.map(
+        (el: any) => ({ value: el.items, label: el.items }),
+      )
+      setJobrole({ options: { roles } })
+    }
+  }, [data])
+  
   React.useEffect(() => {
     if (!getLoggedInUser()) {
       router.push('/login')
@@ -46,8 +58,8 @@ const DashboardPage = () => {
       case 'account':
         return <MyAccountCompanies />
       case 'salarycomparison':
-        return <SalaryComparison />
-              case 'rolebenchmarked':
+        return <SalaryComparison data={jobrole}/>
+      case 'rolebenchmarked':
         return <RoleBenchmarked />
       default:
         return <Dashboard />
