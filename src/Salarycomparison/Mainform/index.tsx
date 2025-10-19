@@ -45,7 +45,7 @@ interface SalaryPayload {
   expected_salary: SalaryData | null
 }
 interface MainFormProps {
-  data: any 
+  data?: any 
   dataLoading?: boolean 
 }
 const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
