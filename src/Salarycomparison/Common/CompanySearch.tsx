@@ -484,7 +484,7 @@ const CompanySearch: React.FC<CompanySearchProps> = ({
           {showCurrentSalaryHint &&
             currentSalaryCompanies &&
             currentSalaryCompanies.length > 0 && (
-              <div className="mt-2 text-info fs-14">
+              <div className="mt-2 linearheading_act-textgradient--slide__pJA7Q fs-14">
                 <i className="bi bi-info-circle me-1"></i>
                 Companies from your Current Salary are pre-selected. You can
                 modify this list.
@@ -547,7 +547,7 @@ const CompanySearch: React.FC<CompanySearchProps> = ({
               {/* Selected Companies Tags */}
               {selectedCompanies.length > 0 && (
                 <div
-                  className={`mt-3 d-flex flex-wrap gap-2 ${styles.main_tag}`}
+                  className={`mt-3 d-flex flex-wrap gap-3 ${styles.main_tag}`}
                 >
                   {(expanded
                     ? selectedCompanies
@@ -568,7 +568,7 @@ const CompanySearch: React.FC<CompanySearchProps> = ({
                   {selectedCompanies.length > 5 && !expanded && (
                     <span
                       onClick={() => setExpanded(true)}
-                      className={styles.showMore}
+                      className={`${styles.showMore} mt-2 text-muted fw-semibold`}
                       style={{ cursor: 'pointer' }}
                     >
                       +{selectedCompanies.length - 5}
@@ -578,15 +578,15 @@ const CompanySearch: React.FC<CompanySearchProps> = ({
                     <div className="d-flex align-items-center gap-2">
                       <span
                         onClick={() => setExpanded(false)}
-                        className="mt-3 text-primary-emphasis fw-bold"
+                        className="text-primary-emphasis fw-bold"
                         style={{ cursor: 'pointer' }}
                       >
                         Show less
                       </span>
-                      <span className="fw-bold mt-3 text-body-tertiary">|</span>
+                      <span className="fw-bold text-body-tertiary">|</span>
                       <span
                         onClick={handleClearAll}
-                        className="mt-3 text-primary-emphasis fw-bold"
+                        className="text-primary-emphasis fw-bold"
                         style={{ cursor: 'pointer' }}
                       >
                         Clear all

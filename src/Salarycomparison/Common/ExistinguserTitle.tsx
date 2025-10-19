@@ -26,7 +26,7 @@ const ExistinguserTitle = () => {
       </div>
       <Link href="/executive-dashboard/salarycomparison">
         <button className={styles.ctaBtn}>
-          Personalized Salary Comparison <Image src={EditIcon} alt="edit"/>
+          Personalized Salary Comparison <Image src={EditIcon} alt="edit" width={16} height={16}/>
         </button>
       </Link>
     </div>
