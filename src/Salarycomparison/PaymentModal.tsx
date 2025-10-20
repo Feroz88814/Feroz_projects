@@ -429,8 +429,8 @@ const processPaymentWithAuthorizeNet = async (values: PaymentFormValues): Promis
     };
 
     const authData = {
-      clientKey: '9u5m3AHN6Gk79jE7',
-      apiLoginID: '8E6M6rfxH'
+      clientKey: '49nRa4vyWsU7K6ED6hs7KA7J3U7A5Cuu6AT5Xn2fEgK72eQXp6cMhPzdngZDCsd8',
+      apiLoginID: '6Lbqj6w7G8EB'
     };
     console.log('authdata.clientkey',authData.clientKey,'authdata.apiLoginID',authData.apiLoginID)
 
