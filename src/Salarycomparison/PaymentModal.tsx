@@ -387,79 +387,6 @@ useEffect(() => {
     selectedCardId: '',
   }
 
-  // Process payment with Authorize.net Accept.js
-// const processPaymentWithAuthorizeNet = async (values: PaymentFormValues): Promise<any> => {
-//   // Mock payment for local development
-//   if (typeof window !== 'undefined' && 
-//       (window.location.hostname === 'localhost' || 
-//        window.location.hostname === '127.0.0.1' ||
-//        process.env.NODE_ENV === 'development')) {
-    
-//     console.log('🟡 Local development - using mock payment');
-    
-//     return new Promise((resolve, reject) => {
-//       setTimeout(() => {
-//         // Simulate random success/failure for testing
-//         const isSuccess = Math.random() > 0.2; // 80% success rate
-        
-//         if (isSuccess) {
-//           console.log('✅ Mock payment successful');
-//           resolve({
-//             opaqueData: {
-//               dataDescriptor: 'COMMON.ACCEPT.INAPP.PAYMENT',
-//               dataValue: 'mock_token_' + Math.random().toString(36).substr(2, 9)
-//             },
-//             cardType: 'Visa',
-//             cardName: values.cardName,
-//             saveCard: values.saveCard
-//           });
-//         } else {
-//           console.log('❌ Mock payment failed');
-//           reject(new Error('Mock payment failure for testing'));
-//         }
-//       }, 2000);
-//     });
-//   }
-
-//   // Real payment processing - only for production/HTTPS
-//   return new Promise((resolve, reject) => {
-//     console.log('=== REAL PAYMENT PROCESSING ===');
-    
-//     if (!window.Accept || !acceptJsLoaded) {
-//       reject(new Error('Payment system not loaded. Please try again.'));
-//       return;
-//     }
-
-//     const cardData = {
-//       cardNumber: values.cardNumber.replace(/\s/g, ''),
-//       month: values.expiry.split('/')[0],
-//       year: `20${values.expiry.split('/')[1]}`,
-//       cardCode: values.cvc
-//     };
-
-//     const authData = {
-//       clientKey: process.env.NEXT_PUBLIC_AUTHORIZE_NET_CLIENT_KEY,
-//       apiLoginID: process.env.NEXT_PUBLIC_AUTHORIZE_NET_API_LOGIN_ID
-//     };
-
-//     const secureData = { authData, cardData };
-
-//     window.Accept.dispatchData(secureData, (response: AcceptJsResponse) => {
-//       if (response.messages.resultCode === 'Error') {
-//         const errorMessage = response.messages.message[0]?.text || 'Payment processing failed';
-//         reject(new Error(errorMessage));
-//       } else {
-//         resolve({
-//           opaqueData: response.opaqueData,
-//           cardType: response.cardType,
-//           cardName: values.cardName,
-//           saveCard: values.saveCard
-//         });
-//       }
-//     });
-//   });
-// };
-
 const processPaymentWithAuthorizeNet = async (values: PaymentFormValues): Promise<any> => {
   return new Promise((resolve, reject) => {
     console.log('=== PAYMENT DEBUG START ===');
@@ -502,8 +429,8 @@ const processPaymentWithAuthorizeNet = async (values: PaymentFormValues): Promis
     };
 
     const authData = {
-      clientKey: process.env.NEXT_PUBLIC_AUTHORIZE_NET_CLIENT_KEY,
-      apiLoginID: process.env.NEXT_PUBLIC_AUTHORIZE_NET_API_LOGIN_ID
+      clientKey: '9u5m3AHN6Gk79jE7',
+      apiLoginID: '8E6M6rfxH'
     };
     console.log('authdata.clientkey',authData.clientKey,'authdata.apiLoginID',authData.apiLoginID)
 
