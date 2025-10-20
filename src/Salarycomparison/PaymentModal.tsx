@@ -505,6 +505,7 @@ const processPaymentWithAuthorizeNet = async (values: PaymentFormValues): Promis
       clientKey: process.env.NEXT_PUBLIC_AUTHORIZE_NET_CLIENT_KEY,
       apiLoginID: process.env.NEXT_PUBLIC_AUTHORIZE_NET_API_LOGIN_ID
     };
+    console.log('authdataaaaaaa====',authData.clientKey,authData.clientKey)
 
     const secureData = { authData, cardData };
 
