@@ -229,48 +229,78 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
     setPaymentStatus('idle')
   }
 
-  const handlePaymentConfirm = async (paymentFormData: any) => {
-    console.log('--222--', paymentFormData)
-    setPaymentStatus('processing')
-    setLoading(true)
-    try {
-      const salaryData = prepareSalaryData()
-      const createResponse = await createSalaryComparison(
-        salaryData,
-        userTemp,
-        userLoggedIn,
-        userType,
-      )
+const handlePaymentConfirm = async (paymentFormData: any) => {
+  console.log('Starting payment confirmation...', paymentFormData);
+  setPaymentStatus('processing');
+  setLoading(true);
+  
+  try {
+    // 1. Create salary comparison first
+    const salaryData = prepareSalaryData();
+    const createResponse = await createSalaryComparison(
+      salaryData,
+      userTemp,
+      userLoggedIn,
+      userType,
+    );
 
-      const salaryCompId = createResponse?.data?._id
-      if (salaryCompId) {
-        localStorage.setItem('salaryCompId', salaryCompId)
-      }
-
-      const paymentData = preparePaymentData(paymentFormData, salaryCompId)
-      await makePayment(paymentData, userTemp, userLoggedIn)
-
-      setPaymentStatus('success')
-    } catch (error) {
-      console.error('Payment process failed:', error)
-      setPaymentStatus('error')
-    } finally {
-      setLoading(false)
+    const salaryCompId = createResponse?.data?._id;
+    if (salaryCompId) {
+      localStorage.setItem('salaryCompId', salaryCompId);
     }
-  }
 
-  const preparePaymentData = (formData: any, salaryCompId: string | null) => ({
-    sal_id: salaryCompId,
-    card_type: 'debit',
-    amount: 10.0,
-    card_number: formData.cardNumber,
-    name_on_card: formData.cardName,
-    expiration_date: formData.expiry
-      ? formData.expiry.replace('/', '-')
-      : '2026-12',
-    cvv: formData.cvc || '123',
-    save_payment_details: formData.saveCard,
-  })
+    // 2. Prepare payment data with secure tokens
+    const paymentData = preparePaymentData(paymentFormData, salaryCompId);
+    
+    console.log('Sending payment data to backend:', {
+      ...paymentData,
+      card_number: paymentData.card_number ? '***' + paymentData.card_number.slice(-4) : 'NOT_USED',
+      cvv: paymentData.cvv ? '***' : 'NOT_USED',
+      opaque_data_value: paymentData.opaque_data_value ? 'TOKEN_PRESENT' : 'NOT_USED'
+    });
+
+    // 3. Make payment API call
+    await makePayment(paymentData, userTemp, userLoggedIn);
+
+    setPaymentStatus('success');
+    console.log('Payment completed successfully');
+    
+  } catch (error) {
+    console.error('Payment process failed:', error);
+    setPaymentStatus('error');
+  } finally {
+    setLoading(false);
+  }
+}
+
+const preparePaymentData = (formData: any, salaryCompId: string | null) => {
+  // Check if we have opaque data (secure token) from Authorize.net
+  if (formData.opaqueData) {
+    // SECURE: Using Authorize.net tokenization
+    return {
+      sal_id: salaryCompId,
+      amount: 10.0,
+      opaque_data_descriptor: formData.opaqueData.dataDescriptor,
+      opaque_data_value: formData.opaqueData.dataValue,
+      card_type: formData.cardType || 'debit',
+      name_on_card: formData.cardName,
+      save_payment_details: formData.saveCard || false
+    };
+  } else {
+    // INSECURE: Fallback - only for development testing
+    console.warn('Using raw card data - this should only happen in development');
+    return {
+      sal_id: salaryCompId,
+      card_type: 'debit',
+      amount: 10.0,
+      card_number: formData.cardNumber,
+      name_on_card: formData.cardName,
+      expiration_date: formData.expiry ? formData.expiry.replace('/', '-') : '09-27',
+      cvv: formData.cvc || '123',
+      save_payment_details: formData.saveCard || false
+    };
+  }
+}
   const handlePaymentClose = () => {
     if (paymentStatus !== 'processing') {
       setPaymentModalOpen(false)

@@ -44,6 +44,37 @@ interface SavedCard {
   card_number?: string
 }
 
+// Authorize.net Accept.js types
+interface AcceptJsResponse {
+  messages: {
+    resultCode: 'Ok' | 'Error'
+    message: Array<{
+      code: string
+      text: string
+    }>
+  }
+  opaqueData: {
+    dataDescriptor: string
+    dataValue: string
+  }
+  cardType?: string
+}
+
+declare global {
+  // eslint-disable-next-line no-unused-vars
+  interface Window {
+    Accept?: {
+      dispatchData: (
+        // eslint-disable-next-line no-unused-vars
+        data: any,
+        // eslint-disable-next-line no-unused-vars
+        callback: (response: any) => void
+      ) => void;
+    };
+  }
+}
+
+
 // Custom Expiry Field Component with auto-formatting
 const ExpiryField = ({ field, form, ...props }: any) => {
   const formatExpiryInput = (value: string): string => {
@@ -117,7 +148,7 @@ const CardNumberField = ({ field, form, ...props }: any) => {
   )
 }
 
-// Three dots menu component - FIXED VERSION
+// Three dots menu component
 const CardMenu: React.FC<{
   card: SavedCard
   // eslint-disable-next-line no-unused-vars
@@ -170,7 +201,7 @@ const CardMenu: React.FC<{
       {showMenu && (
         <div
           className={styles.menuDropdown}
-          onClick={(e) => e.stopPropagation()} // Prevent closing when clicking inside menu
+          onClick={(e) => e.stopPropagation()}
         >
           <button className={styles.menuItem} onClick={handleDeleteClick}>
             <span className={styles.deleteIcon}>🗑️</span>
@@ -207,6 +238,50 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   const [showDeleteModal, setShowDeleteModal] = useState(false)
   const [cardToDelete, setCardToDelete] = useState<SavedCard | null>(null)
   const [deletingCard, setDeletingCard] = useState(false)
+
+  // Authorize.net Accept.js state
+  const [acceptJsLoaded, setAcceptJsLoaded] = useState(false)
+
+  // Load Authorize.net Accept.js
+useEffect(() => {
+  const loadAcceptJs = () => {
+    console.log('🟡 Loading Accept.js script...');
+    
+    if (typeof window !== 'undefined' && !window.Accept) {
+      const script = document.createElement('script');
+      script.type = 'text/javascript';
+      
+      // For local development, you might need to use the test environment with HTTP
+      if (window.location.protocol === 'http:' || window.location.hostname === 'localhost') {
+        script.src = 'http://jstest.authorize.net/v1/Accept.js';
+        console.log('🟡 Using HTTP test environment for local development');
+      } else {
+        script.src = 'https://jstest.authorize.net/v1/Accept.js';
+        console.log('🟡 Using HTTPS test environment');
+      }
+      
+      script.charset = 'utf-8';
+      
+      script.onload = () => {
+        console.log('✅ Accept.js loaded successfully');
+        setAcceptJsLoaded(true);
+      };
+      
+      script.onerror = (error) => {
+        console.error('❌ Failed to load Accept.js:', error);
+        setAcceptJsLoaded(false);
+      };
+      
+      document.head.appendChild(script);
+    } else {
+      setAcceptJsLoaded(true);
+    }
+  };
+
+  if (isOpen) {
+    loadAcceptJs();
+  }
+}, [isOpen]);
 
   // Load saved cards from API for logged-in users
   const fetchSavedCards = async () => {
@@ -312,17 +387,170 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
     selectedCardId: '',
   }
 
-  const handleFormSubmit = (values: PaymentFormValues) => {
-    console.log('Form submitted with values:', values)
+  // Process payment with Authorize.net Accept.js
+// const processPaymentWithAuthorizeNet = async (values: PaymentFormValues): Promise<any> => {
+//   // Mock payment for local development
+//   if (typeof window !== 'undefined' && 
+//       (window.location.hostname === 'localhost' || 
+//        window.location.hostname === '127.0.0.1' ||
+//        process.env.NODE_ENV === 'development')) {
+    
+//     console.log('🟡 Local development - using mock payment');
+    
+//     return new Promise((resolve, reject) => {
+//       setTimeout(() => {
+//         // Simulate random success/failure for testing
+//         const isSuccess = Math.random() > 0.2; // 80% success rate
+        
+//         if (isSuccess) {
+//           console.log('✅ Mock payment successful');
+//           resolve({
+//             opaqueData: {
+//               dataDescriptor: 'COMMON.ACCEPT.INAPP.PAYMENT',
+//               dataValue: 'mock_token_' + Math.random().toString(36).substr(2, 9)
+//             },
+//             cardType: 'Visa',
+//             cardName: values.cardName,
+//             saveCard: values.saveCard
+//           });
+//         } else {
+//           console.log('❌ Mock payment failed');
+//           reject(new Error('Mock payment failure for testing'));
+//         }
+//       }, 2000);
+//     });
+//   }
 
-    const paymentData = {
-      ...values,
-      save_payment_details: values.saveCard,
-      selectedCardId: selectedMethod === 'saved' ? selectedCardId : undefined,
+//   // Real payment processing - only for production/HTTPS
+//   return new Promise((resolve, reject) => {
+//     console.log('=== REAL PAYMENT PROCESSING ===');
+    
+//     if (!window.Accept || !acceptJsLoaded) {
+//       reject(new Error('Payment system not loaded. Please try again.'));
+//       return;
+//     }
+
+//     const cardData = {
+//       cardNumber: values.cardNumber.replace(/\s/g, ''),
+//       month: values.expiry.split('/')[0],
+//       year: `20${values.expiry.split('/')[1]}`,
+//       cardCode: values.cvc
+//     };
+
+//     const authData = {
+//       clientKey: process.env.NEXT_PUBLIC_AUTHORIZE_NET_CLIENT_KEY,
+//       apiLoginID: process.env.NEXT_PUBLIC_AUTHORIZE_NET_API_LOGIN_ID
+//     };
+
+//     const secureData = { authData, cardData };
+
+//     window.Accept.dispatchData(secureData, (response: AcceptJsResponse) => {
+//       if (response.messages.resultCode === 'Error') {
+//         const errorMessage = response.messages.message[0]?.text || 'Payment processing failed';
+//         reject(new Error(errorMessage));
+//       } else {
+//         resolve({
+//           opaqueData: response.opaqueData,
+//           cardType: response.cardType,
+//           cardName: values.cardName,
+//           saveCard: values.saveCard
+//         });
+//       }
+//     });
+//   });
+// };
+
+const processPaymentWithAuthorizeNet = async (values: PaymentFormValues): Promise<any> => {
+  return new Promise((resolve, reject) => {
+    console.log('=== PAYMENT DEBUG START ===');
+
+    // For mock payments in development
+    if (typeof window !== 'undefined' && 
+        (window.location.hostname === 'localhost' || 
+         window.location.hostname === '127.0.0.1')) {
+      
+      console.log('Local development - using mock payment');
+      
+      setTimeout(() => {
+        const mockOpaqueData = {
+          dataDescriptor: 'COMMON.ACCEPT.INAPP.PAYMENT',
+          dataValue: 'mock_' + Math.random().toString(36).substr(2, 16)
+        };
+        
+        console.log('Mock payment successful with opaque data:', mockOpaqueData);
+        resolve({
+          opaqueData: mockOpaqueData,
+          cardType: 'Visa',
+          cardName: values.cardName,
+          saveCard: values.saveCard
+        });
+      }, 1500);
+      return;
     }
 
-    console.log('Payment data being sent:', paymentData)
-    onConfirm(paymentData)
+    // Real payment processing for production
+    if (!window.Accept || !acceptJsLoaded) {
+      reject(new Error('Payment system not loaded. Please try again.'));
+      return;
+    }
+
+    const cardData = {
+      cardNumber: values.cardNumber.replace(/\s/g, ''),
+      month: values.expiry.split('/')[0],
+      year: `20${values.expiry.split('/')[1]}`,
+      cardCode: values.cvc
+    };
+
+    const authData = {
+      clientKey: process.env.NEXT_PUBLIC_AUTHORIZE_NET_CLIENT_KEY,
+      apiLoginID: process.env.NEXT_PUBLIC_AUTHORIZE_NET_API_LOGIN_ID
+    };
+
+    const secureData = { authData, cardData };
+
+    console.log('Calling Accept.dispatchData...');
+    
+    window.Accept.dispatchData(secureData, (response: AcceptJsResponse) => {
+      console.log('Accept.js response received:', response);
+      
+      if (response.messages.resultCode === 'Error') {
+        const errorMessage = response.messages.message[0]?.text || 'Payment processing failed';
+        console.error('Payment failed:', errorMessage);
+        reject(new Error(errorMessage));
+      } else {
+        console.log('Payment successful! Opaque data:', response.opaqueData);
+        resolve({
+          opaqueData: response.opaqueData,
+          cardType: response.cardType,
+          cardName: values.cardName,
+          saveCard: values.saveCard
+        });
+      }
+    });
+  });
+};
+  const handleFormSubmit = async (values: PaymentFormValues) => {
+    console.log('Form submitted with values:', values)
+    
+    try {
+      // Process payment with Authorize.net
+      const paymentResult = await processPaymentWithAuthorizeNet(values)
+      
+      const paymentData = {
+        ...values,
+        ...paymentResult,
+        save_payment_details: values.saveCard,
+        selectedCardId: selectedMethod === 'saved' ? selectedCardId : undefined,
+        payment_gateway: 'authorize_net'
+      }
+
+      console.log('Payment data being sent:', paymentData)
+      onConfirm(paymentData)
+    } catch (error: any) {
+      console.error('Payment processing error:', error)
+      setPaymentStatus('error')
+      setErrorMessage(error.message || 'Payment processing failed. Please try again.')
+    }
   }
 
   const getCardIcon = (cardType: string) => {
@@ -356,6 +584,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
     setErrorMessage('')
     setRetryAttempt((prev) => prev + 1)
     setPaymentStatus('idle')
+    setAcceptJsLoaded(false) // Reload Accept.js on retry
 
     setTimeout(() => {
       setFormValid(selectedMethod === 'saved' && selectedCardId !== '')
@@ -385,9 +614,6 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
 
     setDeletingCard(true)
     try {
-      // Call your delete card API
-      // await deleteCard(cardToDelete.id, userType)
-
       // Remove card from local state
       const updatedCards = savedCards.filter(
         (card) => card.id !== cardToDelete.id,
@@ -626,6 +852,12 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
               {/* Payment Form (Idle State) */}
               {paymentStatus === 'idle' && !showError && (
                 <div className={`${styles.body} ${styles.fadeIn}`}>
+                  {!acceptJsLoaded && (
+                    <div className={styles.loadingMessage}>
+                      <p>Loading secure payment system...</p>
+                    </div>
+                  )}
+                  
                   <Formik
                     key={retryAttempt}
                     initialValues={initialValues}
@@ -862,6 +1094,22 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                                   </label>
                                 </div>
                               )}
+
+                              {/* Secure Payment Badge */}
+                              <div className={styles.securePayment}>
+                                <div className={styles.secureBadge}>
+                                  <Image
+                                    src="/images/payment/secure-lock.png"
+                                    alt="Secure"
+                                    width={16}
+                                    height={16}
+                                  />
+                                  <span>Secured by Authorize.net</span>
+                                </div>
+                                <p className={styles.secureText}>
+                                  Your payment information is encrypted and secure
+                                </p>
+                              </div>
                             </div>
                           )}
                         </Form>
@@ -899,9 +1147,9 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                       }
                     }
                   }}
-                  disabled={!formValid}
+                  disabled={!formValid || !acceptJsLoaded}
                 >
-                  Make Payment →
+                  {!acceptJsLoaded ? 'Loading...' : 'Make Payment →'}
                 </button>
               </div>
             )}
