@@ -190,18 +190,33 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
     return salaryPayload
   }
 
-  const preparePaymentData = (formData: any, salaryCompId: string | null) => ({
-    sal_id: salaryCompId,
-    card_type: 'debit',
-    amount: 10.0,
-    card_number: formData.cardNumber || '4111111111111111',
-    name_on_card: formData.cardName || 'User',
-    expiration_date: formData.expiry
-      ? formData.expiry.replace('/', '-')
-      : '2026-12',
-    cvv: formData.cvc || '123',
-    save_payment_details: true,
-  })
+const preparePaymentData = (formData: any, salaryCompId: string | null) => {
+
+  if (formData.opaqueData) {
+    return {
+      sal_id: salaryCompId,
+      amount: 25.0,
+      opaque_data_descriptor: formData.opaqueData.dataDescriptor,
+      opaque_data_value: formData.opaqueData.dataValue,
+      card_type: formData.cardType || 'debit',
+      name_on_card: formData.cardName,
+      save_payment_details: formData.saveCard || false
+    };
+  } else {
+
+    console.warn('Using raw card data - this should only happen in development');
+    return {
+      sal_id: salaryCompId,
+      card_type: 'debit',
+      amount: 25.0,
+      card_number: formData.cardNumber,
+      name_on_card: formData.cardName,
+      expiration_date: formData.expiry ? formData.expiry.replace('/', '-') : '09-27',
+      cvv: formData.cvc || '123',
+      save_payment_details: formData.saveCard || false
+    };
+  }
+}
 
   const handleMakePayment = () => {
     if (!isCurrentSalaryValid) {

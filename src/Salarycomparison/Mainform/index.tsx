@@ -274,12 +274,12 @@ const handlePaymentConfirm = async (paymentFormData: any) => {
 }
 
 const preparePaymentData = (formData: any, salaryCompId: string | null) => {
-  // Check if we have opaque data (secure token) from Authorize.net
+
   if (formData.opaqueData) {
-    // SECURE: Using Authorize.net tokenization
+
     return {
       sal_id: salaryCompId,
-      amount: 10.0,
+      amount: 25.0,
       opaque_data_descriptor: formData.opaqueData.dataDescriptor,
       opaque_data_value: formData.opaqueData.dataValue,
       card_type: formData.cardType || 'debit',
@@ -287,12 +287,11 @@ const preparePaymentData = (formData: any, salaryCompId: string | null) => {
       save_payment_details: formData.saveCard || false
     };
   } else {
-    // INSECURE: Fallback - only for development testing
     console.warn('Using raw card data - this should only happen in development');
     return {
       sal_id: salaryCompId,
       card_type: 'debit',
-      amount: 10.0,
+      amount: 25.0,
       card_number: formData.cardNumber,
       name_on_card: formData.cardName,
       expiration_date: formData.expiry ? formData.expiry.replace('/', '-') : '09-27',

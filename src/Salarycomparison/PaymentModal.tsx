@@ -68,12 +68,11 @@ declare global {
         // eslint-disable-next-line no-unused-vars
         data: any,
         // eslint-disable-next-line no-unused-vars
-        callback: (response: any) => void
-      ) => void;
-    };
+        callback: (response: any) => void,
+      ) => void
+    }
   }
 }
-
 
 // Custom Expiry Field Component with auto-formatting
 const ExpiryField = ({ field, form, ...props }: any) => {
@@ -105,9 +104,7 @@ const ExpiryField = ({ field, form, ...props }: any) => {
       onChange={handleChange}
       onKeyPress={handleKeyPress}
       placeholder="MM/YY"
-      className={`form-control act-border-gray fs-20 ${
-        form.errors[field.name] && form.touched[field.name] ? 'is-invalid' : ''
-      }`}
+      className="form-control act-border-gray fs-20"
     />
   )
 }
@@ -141,9 +138,7 @@ const CardNumberField = ({ field, form, ...props }: any) => {
       maxLength={19}
       onChange={handleChange}
       onKeyPress={handleKeyPress}
-      className={`form-control act-border-gray fs-20 ${
-        form.errors[field.name] && form.touched[field.name] ? 'is-invalid' : ''
-      }`}
+      className="form-control act-border-gray fs-20"
     />
   )
 }
@@ -172,10 +167,7 @@ const CardMenu: React.FC<{
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (
-        menuRef.current &&
-        !menuRef.current.contains(event.target as Node)
-      ) {
+      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
         setShowMenu(false)
       }
     }
@@ -243,45 +235,48 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   const [acceptJsLoaded, setAcceptJsLoaded] = useState(false)
 
   // Load Authorize.net Accept.js
-useEffect(() => {
-  const loadAcceptJs = () => {
-    console.log('🟡 Loading Accept.js script...');
-    
-    if (typeof window !== 'undefined' && !window.Accept) {
-      const script = document.createElement('script');
-      script.type = 'text/javascript';
-      
-      // For local development, you might need to use the test environment with HTTP
-      if (window.location.protocol === 'http:' || window.location.hostname === 'localhost') {
-        script.src = 'http://jstest.authorize.net/v1/Accept.js';
-        console.log('🟡 Using HTTP test environment for local development');
-      } else {
-        script.src = 'https://jstest.authorize.net/v1/Accept.js';
-        console.log('🟡 Using HTTPS test environment');
-      }
-      
-      script.charset = 'utf-8';
-      
-      script.onload = () => {
-        console.log('✅ Accept.js loaded successfully');
-        setAcceptJsLoaded(true);
-      };
-      
-      script.onerror = (error) => {
-        console.error('❌ Failed to load Accept.js:', error);
-        setAcceptJsLoaded(false);
-      };
-      
-      document.head.appendChild(script);
-    } else {
-      setAcceptJsLoaded(true);
-    }
-  };
+  useEffect(() => {
+    const loadAcceptJs = () => {
+      console.log(' Loading Accept.js script...')
 
-  if (isOpen) {
-    loadAcceptJs();
-  }
-}, [isOpen]);
+      if (typeof window !== 'undefined' && !window.Accept) {
+        const script = document.createElement('script')
+        script.type = 'text/javascript'
+
+        // For local development, you might need to use the test environment with HTTP
+        if (
+          window.location.protocol === 'http:' ||
+          window.location.hostname === 'localhost'
+        ) {
+          script.src = 'http://jstest.authorize.net/v1/Accept.js'
+          console.log('Using HTTP test environment for local development')
+        } else {
+          script.src = 'https://jstest.authorize.net/v1/Accept.js'
+          console.log('Using HTTPS test environment')
+        }
+
+        script.charset = 'utf-8'
+
+        script.onload = () => {
+          console.log('Accept.js loaded successfully')
+          setAcceptJsLoaded(true)
+        }
+
+        script.onerror = (error) => {
+          console.error(' Failed to load Accept.js:', error)
+          setAcceptJsLoaded(false)
+        }
+
+        document.head.appendChild(script)
+      } else {
+        setAcceptJsLoaded(true)
+      }
+    }
+
+    if (isOpen) {
+      loadAcceptJs()
+    }
+  }, [isOpen])
 
   // Load saved cards from API for logged-in users
   const fetchSavedCards = async () => {
@@ -387,89 +382,102 @@ useEffect(() => {
     selectedCardId: '',
   }
 
-const processPaymentWithAuthorizeNet = async (values: PaymentFormValues): Promise<any> => {
-  return new Promise((resolve, reject) => {
-    console.log('=== PAYMENT DEBUG START ===');
+  const processPaymentWithAuthorizeNet = async (
+    values: PaymentFormValues,
+  ): Promise<any> => {
+    return new Promise((resolve, reject) => {
+      console.log('=== PAYMENT DEBUG START ===')
 
-    // For mock payments in development
-    if (typeof window !== 'undefined' && 
-        (window.location.hostname === 'localhost' || 
-         window.location.hostname === '127.0.0.1')) {
-      
-      console.log('Local development - using mock payment');
-      
-      setTimeout(() => {
-        const mockOpaqueData = {
-          dataDescriptor: 'COMMON.ACCEPT.INAPP.PAYMENT',
-          dataValue: 'mock_' + Math.random().toString(36).substr(2, 16)
-        };
-        
-        console.log('Mock payment successful with opaque data:', mockOpaqueData);
-        resolve({
-          opaqueData: mockOpaqueData,
-          cardType: 'Visa',
-          cardName: values.cardName,
-          saveCard: values.saveCard
-        });
-      }, 1500);
-      return;
-    }
+      // For mock payments in development
+      if (
+        typeof window !== 'undefined' &&
+        (window.location.hostname === 'localhost' ||
+          window.location.hostname === '127.0.0.1')
+      ) {
+        console.log('Local development - using mock payment')
 
-    // Real payment processing for production
-    if (!window.Accept || !acceptJsLoaded) {
-      reject(new Error('Payment system not loaded. Please try again.'));
-      return;
-    }
+        setTimeout(() => {
+          const mockOpaqueData = {
+            dataDescriptor: 'COMMON.ACCEPT.INAPP.PAYMENT',
+            dataValue: 'mock_' + Math.random().toString(36).substr(2, 16),
+          }
 
-    const cardData = {
-      cardNumber: values.cardNumber.replace(/\s/g, ''),
-      month: values.expiry.split('/')[0],
-      year: `20${values.expiry.split('/')[1]}`,
-      cardCode: values.cvc
-    };
-
-    const authData = {
-      clientKey: '49nRa4vyWsU7K6ED6hs7KA7J3U7A5Cuu6AT5Xn2fEgK72eQXp6cMhPzdngZDCsd8',
-      apiLoginID: '6Lbqj6w7G8EB'
-    };
-    console.log('authdata.clientkey',authData.clientKey,'authdata.apiLoginID',authData.apiLoginID)
-
-    const secureData = { authData, cardData };
-
-    console.log('Calling Accept.dispatchData...');
-    
-    window.Accept.dispatchData(secureData, (response: AcceptJsResponse) => {
-      console.log('Accept.js response received:', response);
-      
-      if (response.messages.resultCode === 'Error') {
-        const errorMessage = response.messages.message[0]?.text || 'Payment processing failed';
-        console.error('Payment failed:', errorMessage);
-        reject(new Error(errorMessage));
-      } else {
-        console.log('Payment successful! Opaque data:', response.opaqueData);
-        resolve({
-          opaqueData: response.opaqueData,
-          cardType: response.cardType,
-          cardName: values.cardName,
-          saveCard: values.saveCard
-        });
+          console.log(
+            'Mock payment successful with opaque data:',
+            mockOpaqueData,
+          )
+          resolve({
+            opaqueData: mockOpaqueData,
+            cardType: 'Visa',
+            cardName: values.cardName,
+            saveCard: values.saveCard,
+          })
+        }, 1500)
+        return
       }
-    });
-  });
-};
+
+      // Real payment processing for production
+      if (!window.Accept || !acceptJsLoaded) {
+        reject(new Error('Payment system not loaded. Please try again.'))
+        return
+      }
+
+      const cardData = {
+        cardNumber: values.cardNumber.replace(/\s/g, ''),
+        month: values.expiry.split('/')[0],
+        year: `20${values.expiry.split('/')[1]}`,
+        cardCode: values.cvc,
+      }
+
+      const authData = {
+        clientKey:
+          '49nRa4vyWsU7K6ED6hs7KA7J3U7A5Cuu6AT5Xn2fEgK72eQXp6cMhPzdngZDCsd8',
+        apiLoginID: '6Lbqj6w7G8EB',
+      }
+      console.log(
+        'authdata.clientkey',
+        authData.clientKey,
+        'authdata.apiLoginID',
+        authData.apiLoginID,
+      )
+
+      const secureData = { authData, cardData }
+
+      console.log('Calling Accept.dispatchData...')
+
+      window.Accept.dispatchData(secureData, (response: AcceptJsResponse) => {
+        console.log('Accept.js response received:', response)
+
+        if (response.messages.resultCode === 'Error') {
+          const errorMessage =
+            response.messages.message[0]?.text || 'Payment processing failed'
+          console.error('Payment failed:', errorMessage)
+          reject(new Error(errorMessage))
+        } else {
+          console.log('Payment successful! Opaque data:', response.opaqueData)
+          resolve({
+            opaqueData: response.opaqueData,
+            cardType: response.cardType,
+            cardName: values.cardName,
+            saveCard: values.saveCard,
+          })
+        }
+      })
+    })
+  }
   const handleFormSubmit = async (values: PaymentFormValues) => {
     console.log('Form submitted with values:', values)
-    
+
     try {
       // Process payment with Authorize.net
       const paymentResult = await processPaymentWithAuthorizeNet(values)
-      
+
       const paymentData = {
         ...values,
         ...paymentResult,
         save_payment_details: values.saveCard,
         selectedCardId: selectedMethod === 'saved' ? selectedCardId : undefined,
-        payment_gateway: 'authorize_net'
+        payment_gateway: 'authorize_net',
       }
 
       console.log('Payment data being sent:', paymentData)
@@ -477,7 +485,9 @@ const processPaymentWithAuthorizeNet = async (values: PaymentFormValues): Promis
     } catch (error: any) {
       console.error('Payment processing error:', error)
       setPaymentStatus('error')
-      setErrorMessage(error.message || 'Payment processing failed. Please try again.')
+      setErrorMessage(
+        error.message || 'Payment processing failed. Please try again.',
+      )
     }
   }
 
@@ -658,7 +668,9 @@ const processPaymentWithAuthorizeNet = async (values: PaymentFormValues): Promis
             <div className={styles.contentWrapper}>
               {/* Enhanced Processing State with Progress Bar */}
               {paymentStatus === 'processing' && (
-                <div className={`${styles.processingContainer} ${styles.fadeIn}`}>
+                <div
+                  className={`${styles.processingContainer} ${styles.fadeIn}`}
+                >
                   <div className={styles.processingState}>
                     <div className={styles.loaderContainer}>
                       <Image
@@ -712,7 +724,9 @@ const processPaymentWithAuthorizeNet = async (values: PaymentFormValues): Promis
                       />
                     </div>
                     <div className={styles.successText}>
-                      <h3 className={styles.successTitle}>Payment Successful!</h3>
+                      <h3 className={styles.successTitle}>
+                        Payment Successful!
+                      </h3>
                       <p className={styles.successMessage}>
                         Your payment has been processed successfully.
                         <br />
@@ -747,7 +761,9 @@ const processPaymentWithAuthorizeNet = async (values: PaymentFormValues): Promis
                     <div className={styles.errorText}>
                       <h3 className={styles.errorTitle}>
                         Payment Failed{' '}
-                        {retryAttempt > 0 ? `(Attempt ${retryAttempt + 1})` : ''}
+                        {retryAttempt > 0
+                          ? `(Attempt ${retryAttempt + 1})`
+                          : ''}
                       </h3>
                       <p className={styles.errorMessage}>
                         {errorMessage ||
@@ -785,7 +801,8 @@ const processPaymentWithAuthorizeNet = async (values: PaymentFormValues): Promis
                       <p>Loading secure payment system...</p>
                     </div>
                   )}
-                  
+
+
                   <Formik
                     key={retryAttempt}
                     initialValues={initialValues}
@@ -794,7 +811,7 @@ const processPaymentWithAuthorizeNet = async (values: PaymentFormValues): Promis
                     validateOnChange={true}
                     validateOnBlur={true}
                   >
-                    {({ handleSubmit, errors, touched, values, resetForm }) => {
+                    {({ handleSubmit, errors, values, resetForm }) => {
                       // eslint-disable-next-line react-hooks/rules-of-hooks
                       useEffect(() => {
                         if (retryAttempt > 0) {
@@ -858,7 +875,9 @@ const processPaymentWithAuthorizeNet = async (values: PaymentFormValues): Promis
                                               className={styles.cardIcon}
                                             />
                                             <span className={styles.cardType}>
-                                              {card.type.charAt(0).toUpperCase() +
+                                              {card.type
+                                                .charAt(0)
+                                                .toUpperCase() +
                                                 card.type.slice(1)}
                                             </span>
                                             <CardMenu
@@ -871,7 +890,8 @@ const processPaymentWithAuthorizeNet = async (values: PaymentFormValues): Promis
                                               **** {card.lastFour}
                                             </span>
                                             <span className={styles.cardExpiry}>
-                                              Expires {formatExpiry(card.expiry)}
+                                              Expires{' '}
+                                              {formatExpiry(card.expiry)}
                                             </span>
                                           </div>
                                         </div>
@@ -917,22 +937,26 @@ const processPaymentWithAuthorizeNet = async (values: PaymentFormValues): Promis
 
                           {/* Card details form */}
                           {selectedMethod === 'card' && (
-                            <div
-                              className={`${styles.cardForm} mt-3 myaccount_form`}
-                            >
-                              <div className="form-floating mb-3">
+                            <div className="myaccount_form row mt-4">
+                              {/* Name on Card */}
+                              <div className="col-md-12 mb-3 form-floating form-group ">
+                                {/* <label htmlFor="cardName" className="form-label fw-medium">
+                                  Name on card
+                                </label> */}
                                 <Field
                                   type="text"
                                   name="cardName"
                                   id="cardName"
-                                  className={`form-control act-border-gray fs-20 ${
-                                    errors.cardName && touched.cardName
-                                      ? 'is-invalid'
-                                      : ''
-                                  }`}
-                                  placeholder=" "
+                                  className="form-control act-border-gray fs-20"
+                                  placeholder="Jordan Blake"
                                 />
-                                <label htmlFor="cardName">Name on card*</label>
+                                <label
+                                  htmlFor="floatingInput"
+                                  className="form-label fs-16"
+                                >
+                                  Name on card
+                                  <span className="text-danger">* </span>
+                                </label>
                                 <ErrorMessage
                                   name="cardName"
                                   component="div"
@@ -940,14 +964,27 @@ const processPaymentWithAuthorizeNet = async (values: PaymentFormValues): Promis
                                 />
                               </div>
 
-                              <div className="form-floating mb-3">
+                              {/* Card Number */}
+                              <div className="col-md-12 mb-3 form-floating form-group ">
+                                {/* <label
+                                  htmlFor="cardNumber"
+                                  className="form-label fw-medium"
+                                >
+                                  Card Number
+                                </label> */}
                                 <Field
                                   name="cardNumber"
                                   id="cardNumber"
-                                  placeholder=" "
+                                  placeholder="8989 5678 5678 8923"
                                   component={CardNumberField}
                                 />
-                                <label htmlFor="cardNumber">Card Number</label>
+                                <label
+                                  htmlFor="floatingInput"
+                                  className="form-label fs-16"
+                                >
+                                  Card Number
+                                  <span className="text-danger">* </span>
+                                </label>
                                 <ErrorMessage
                                   name="cardNumber"
                                   component="div"
@@ -955,91 +992,112 @@ const processPaymentWithAuthorizeNet = async (values: PaymentFormValues): Promis
                                 />
                               </div>
 
-                              <div className="d-flex gap-3">
-                                <div className="form-floating mb-3 flex-fill">
-                                  <Field
-                                    name="expiry"
-                                    id="expiry"
-                                    placeholder="MM/YY"
-                                    component={ExpiryField}
-                                  />
-                                  <label htmlFor="expiry" className="fs-16">
-                                    Expiry Date (MM/YY)
-                                  </label>
-                                  <ErrorMessage
-                                    name="expiry"
-                                    component="div"
-                                    className="text-danger small mt-1"
-                                  />
-                                </div>
+                              {/* Expiry and CVC */}
+                              <div className="col-md-12">
+                                <div className="row">
+                                  <div className="col-md-6 mb-3 form-floating form-group ">
+                                    {/* <label
+                                      htmlFor="expiry"
+                                      className="form-label fw-medium"
+                                    >
+                                      Expiry Date
+                                    </label> */}
+                                    <Field
+                                      name="expiry"
+                                      id="expiry"
+                                      placeholder="09/26"
+                                      component={ExpiryField}
+                                    />
+                                    <label
+                                      htmlFor="floatingInput"
+                                      className="form-label fs-16"
+                                    >
+                                      Expiry Date(MM/YY)
+                                      <span className="text-danger">* </span>
+                                    </label>
+                                    <ErrorMessage
+                                      name="expiry"
+                                      component="div"
+                                      className="text-danger small mt-1"
+                                    />
+                                  </div>
 
-                                <div className="form-floating mb-3 flex-fill">
-                                  <Field
-                                    type="text"
-                                    name="cvc"
-                                    id="cvc"
-                                    className={`form-control act-border-gray fs-20 ${
-                                      errors.cvc && touched.cvc
-                                        ? 'is-invalid'
-                                        : ''
-                                    }`}
-                                    placeholder=" "
-                                    maxLength={4}
-                                    onKeyPress={(
-                                      e: React.KeyboardEvent<HTMLInputElement>,
-                                    ) => {
-                                      if (
-                                        !/[0-9]/.test(e.key) &&
-                                        e.key !== 'Backspace'
-                                      ) {
-                                        e.preventDefault()
-                                      }
-                                    }}
-                                  />
-                                  <label htmlFor="cvc">CVC</label>
-                                  <ErrorMessage
-                                    name="cvc"
-                                    component="div"
-                                    className="text-danger small mt-1"
-                                  />
+                                  <div className="col-md-6 mb-3 form-floating form-group ">
+                                    {/* <label
+                                      htmlFor="cvc"
+                                      className="form-label fw-medium"
+                                    >
+                                      CVC
+                                    </label> */}
+                                    <Field
+                                      type="text"
+                                      name="cvc"
+                                      id="cvc"
+                                      className="form-control act-border-gray fs-20"
+                                      placeholder="000"
+                                      maxLength={4}
+                                      onKeyPress={(
+                                        e: React.KeyboardEvent<HTMLInputElement>,
+                                      ) => {
+                                        if (
+                                          !/[0-9]/.test(e.key) &&
+                                          e.key !== 'Backspace'
+                                        ) {
+                                          e.preventDefault()
+                                        }
+                                      }}
+                                    />
+                                    <label
+                                      htmlFor="floatingInput"
+                                      className="form-label fs-16"
+                                    >
+                                      CVC
+                                      <span className="text-danger">* </span>
+                                    </label>
+                                    <ErrorMessage
+                                      name="cvc"
+                                      component="div"
+                                      className="text-danger small mt-1"
+                                    />
+                                  </div>
                                 </div>
                               </div>
 
                               {/* Save Card Option */}
                               {userLoggedIn && (
-                                <div className="form-check mt-2">
-                                  <Field
-                                    type="checkbox"
-                                    name="saveCard"
-                                    id="saveCard"
-                                    className="form-check-input"
-                                  />
-                                  <label
-                                    className="form-check-label"
-                                    htmlFor="saveCard"
-                                  >
-                                    Save card details for future payments
-                                  </label>
+                                <div className="col-md-12">
+                                  <div className="form-check mt-2">
+                                    <Field
+                                      type="checkbox"
+                                      name="saveCard"
+                                      id="saveCard"
+                                      className="form-check-input"
+                                    />
+                                    <label
+                                      className="form-check-label"
+                                      htmlFor="saveCard"
+                                    >
+                                      Save card details for future payments
+                                    </label>
+                                  </div>
                                 </div>
                               )}
-
-                              {/* Secure Payment Badge */}
-                              <div className={styles.securePayment}>
-                                <div className={styles.secureBadge}>
-                                  <Image
-                                    src="/images/payment/secure-lock.png"
-                                    alt="Secure"
-                                    width={16}
-                                    height={16}
-                                  />
-                                  <span>Secured by Authorize.net</span>
-                                </div>
-                                <p className={styles.secureText}>
-                                  Your payment information is encrypted and secure
-                                </p>
-                              </div>
                             </div>
                           )}
+                           <div className="row mt-4">
+                            <div className="col-md-12">
+                              <div className={` comparisonHeading p-3 border rounded`}>
+                                <div className={`d-flex justify-content-between align-items-center`}>
+                                  <span className="fs-18 fw-semibold">
+                                    Total Amount to pay
+                                  </span>
+                                  <span className="linearheading_act-textgradient--slide__pJA7Q fs-24 fw-semibold">
+                                    $25
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
                         </Form>
                       )
                     }}
@@ -1085,7 +1143,7 @@ const processPaymentWithAuthorizeNet = async (values: PaymentFormValues): Promis
         </div>
       )}
 
-      {/* Delete Confirmation Modal - Renders independently */}
+
       <CustomModal
         isOpen={showDeleteModal}
         closeModal={closeDeleteModal}
