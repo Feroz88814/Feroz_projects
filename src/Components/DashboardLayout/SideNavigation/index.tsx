@@ -9,7 +9,8 @@ import { authLogout } from '../../../pages/api/auth'
 import ToolTip from '../../Common/ToolTip'
 import { getPortfolio } from '../../../pages/api/companiesLite'
 import defaultCompanyLogo from '../../../../public/images/company_logo.jpg'
-
+import { useDispatch } from 'react-redux';
+import { setSidebarExpanded } from '../../../stores/slices/sidebarSlice';
 interface Page {
   icon: string
   name: string
@@ -27,12 +28,14 @@ const SideNavigation: React.FC<SideNavigationProps> = ({ pages, module }) => {
   const { width } = useWindowSize()
   const [isExpanded, setExpanded] = useState(false)
   const router = useRouter()
-
+  const dispatch = useDispatch();
   const isDesktop = width >= 768
 
   const handleExpandToggle = () => {
-    setExpanded(!isExpanded)
-  }
+    const newExpandedState = !isExpanded;
+    setExpanded(newExpandedState);
+    dispatch(setSidebarExpanded(newExpandedState));
+  };
 
   useEffect(() => {
     if (isExpanded) {

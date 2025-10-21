@@ -4,6 +4,7 @@ import buildprofileReducer from "../slices/buildprofileSlice";
 import comparisonReducer from "../slices/comparisonSlice";
 import videoReducer from "../slices/videoSlice";
 import salaryReducer from "../slices/salarySlice"
+import sidebarReducer from "../slices/sidebarSlice";
 export const store = configureStore({
   reducer: {
     video: videoReducer,
@@ -11,6 +12,7 @@ export const store = configureStore({
     buildprofile: buildprofileReducer,
     comparison: comparisonReducer,
     salary: salaryReducer,
+    sidebar: sidebarReducer,
 
   },
 })
