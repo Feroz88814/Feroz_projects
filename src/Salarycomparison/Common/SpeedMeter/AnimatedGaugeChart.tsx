@@ -19,7 +19,7 @@ function AnimatedGaugeChart({
   title,
 }: any) {
   const [hand, setHand] = useState<any>(null)
-  const [chartSize, setChartSize] = useState({ width: 280, height: 220 })
+  const [chartSize, setChartSize] = useState({ width: 350, height: 270 })
 
   useEffect(() => {
     const handleResize = () => {
@@ -29,10 +29,10 @@ function AnimatedGaugeChart({
         setChartSize({ width: 320, height: 250 })
       } else if (width >= 768) {
         // Tablet
-        setChartSize({ width: 220, height: 220 })
+        setChartSize({ width: 350, height: 270 })
       } else {
         // Mobile
-        setChartSize({ width: 280, height: 240 })
+        setChartSize({ width: 350, height: 270 })
       }
     }
 
@@ -168,7 +168,7 @@ function AnimatedGaugeChart({
     if (window.innerWidth >= 767) {
       label1.y = -150
     } else {
-      label1.y = -135
+      label1.y = -150
     }
     label1.horizontalCenter = 'middle'
     label1.verticalCenter = 'top'
@@ -249,7 +249,7 @@ function AnimatedGaugeChart({
   return (
     <div>
       <div
-        className="act-anim-speedmeter"
+        className="mobile-center-spedometer"
         id={containerId}
         style={{ 
           width: `${chartSize.width}px`, 

@@ -1,6 +1,7 @@
-import React, { useEffect } from 'react'
-import Styles from '../../Salarycomparison/RoleBenchmarked/benchmark.module.scss'
+import React, { useEffect, useState, useContext } from 'react'
+import Insights from '../../Salarycomparison/RoleBenchmarked/benchmark.module.scss'
 import dynamic from 'next/dynamic'
+import { CommonContext } from '../../Components/Common/GlobalContext'
 import { useComparisonData } from '../../Salarycomparison/useComparison'
 
 const AnimatedGaugeChart = dynamic(
@@ -10,14 +11,19 @@ const AnimatedGaugeChart = dynamic(
 
 interface MarketContentProps {
   download?: boolean
-  salaryData: {
+  salaryData?: {
     current_salary?: any
     expected_salary?: any
   }
-  dataLoading: boolean
+  dataLoading?: boolean
 }
 
-const MarketContent = ({ salaryData, dataLoading }: MarketContentProps) => {
+const MarketContent: React.FC<MarketContentProps> = ({
+  download,
+  salaryData,
+  dataLoading,
+}) => {
+  const { userLoggedIn } = useContext(CommonContext)
   const {
     baseSalary,
     cashBonus,
@@ -30,224 +36,146 @@ const MarketContent = ({ salaryData, dataLoading }: MarketContentProps) => {
     fetchComparisonData,
   } = useComparisonData()
 
-  useEffect(() => {
-    if (salaryData?.current_salary) {
-      fetchComparisonData(salaryData.current_salary, salaryData.expected_salary)
-    }
-  }, [salaryData, fetchComparisonData])
+  const [userType, setUserType] = useState<string>('executives')
+  const [containerWidth, setContainerWidth] = useState<number>(0)
 
-  if (dataLoading) {
-    return null 
+  // Measure container width for responsive behavior
+  useEffect(() => {
+    const updateContainerWidth = () => {
+      const container = document.getElementById('currentSalaryData')
+      if (container) {
+        setContainerWidth(container.offsetWidth)
+      }
+    }
+
+    updateContainerWidth()
+    window.addEventListener('resize', updateContainerWidth)
+    
+    // Use ResizeObserver for better performance
+    const container = document.getElementById('currentSalaryData')
+    if (container && 'ResizeObserver' in window) {
+      const resizeObserver = new ResizeObserver(updateContainerWidth)
+      resizeObserver.observe(container)
+      return () => resizeObserver.disconnect()
+    }
+
+    return () => window.removeEventListener('resize', updateContainerWidth)
+  }, [])
+
+  // Fetch data when salaryData is passed from parent
+  useEffect(() => {
+    if (!salaryData || dataLoading) return
+    const { current_salary, expected_salary } = salaryData
+    if (current_salary || expected_salary) {
+      fetchComparisonData(current_salary, expected_salary)
+    }
+  }, [salaryData, dataLoading, fetchComparisonData])
+
+  // Get user type from localStorage
+  useEffect(() => {
+    const type = localStorage.getItem('pathName')
+    setUserType(type || 'executives')
+  }, [])
+
+  // Get responsive grid class based on container width
+  const getGridClass = () => {
+    if (containerWidth < 640) return 'act-grid-1'
+    if (containerWidth < 992) return 'act-grid-2'
+    if (containerWidth < 1200) return 'act-grid-3'
+    return 'act-grid-4'
   }
+
+  // Common render logic for each chart card
+  const renderChart = (dataSet: any, id: string) => {
+    const isReady =
+      dataSet !== undefined &&
+      dataSet !== null &&
+      !isNaN(dataSet) &&
+      (typeof dataSet === 'number' || Object.keys(dataSet).length > 0)
+
+    if (dataLoading || !isReady) {
+      return (
+        <h3
+          style={{ padding: '3rem 0' }}
+          className="act-textgradient--slide text-center"
+        >
+          Loading...
+        </h3>
+      )
+    }
+
+    return (
+      <AnimatedGaugeChart
+        dataSet={dataSet}
+        containerId={id}
+        errorLabel={true}
+      />
+    )
+  }
+
+  const renderCard = (title: string, dataSet: any, id: string) => (
+    <div className={Insights.chartCard} style={{ minWidth: 0 }}>
+      <div className={Insights.roleAllCardHead}>
+        <div className={Insights.roleAllCardHeadContent}>
+          <h5 className="text-center fs-16 fw-semibold">{title}</h5>
+        </div>
+      </div>
+      <div
+        className={`${Insights['act-graph-container']} text-center act-panelcard-highlight ${Insights.roleAllCardBody}`}
+        style={{ minWidth: 0 }}
+      >
+        <div className="act-flexVr" style={{ padding: '0 !important', minWidth: 0 }}>
+          {renderChart(dataSet, id)}
+        </div>
+      </div>
+    </div>
+  )
 
   return (
     <>
-      <div id="currentSalaryData" className={Styles.salarySection}>
-        <h4 className="fs-24 fw-semibold mb-4">Current Salary Data</h4>
-        <div className={Styles.chartsGrid}>
-          <div className={Styles.chartCard}>
-            <div className={Styles.cardHeader}>
-              <h5 className="text-center fs-18 fw-semibold">
-                Annual Base Salary
-              </h5>
-            </div>
-            <div className={Styles.chartContainer}>
-              {baseSalary !== undefined && !isNaN(baseSalary) ? (
-                <AnimatedGaugeChart
-                  dataSet={baseSalary}
-                  containerId="annualchartdiv1"
-                  errorLabel={true}
-                />
-              ) : (
-                <h3
-                  style={{ padding: '3rem 0' }}
-                  className="act-textgradient--slide"
-                >
-                  Loading...
-                </h3>
-              )}
-            </div>
-          </div>
-
-          <div className={Styles.chartCard}>
-            <div className={Styles.cardHeader}>
-              <h5 className="text-center fs-18 fw-semibold">
-                Annual Cash Bonus
-              </h5>
-            </div>
-            <div className={Styles.chartContainer}>
-              {cashBonus !== undefined && !isNaN(cashBonus) ? (
-                <AnimatedGaugeChart
-                  dataSet={cashBonus}
-                  containerId="annualCash"
-                  errorLabel={true}
-                />
-              ) : (
-                <h3
-                  style={{ padding: '3rem 0' }}
-                  className="act-textgradient--slide"
-                >
-                  Loading...
-                </h3>
-              )}
-            </div>
-          </div>
-
-          {/* Stock Grant */}
-          <div className={Styles.chartCard}>
-            <div className={Styles.cardHeader}>
-              <h5 className="text-center fs-18 fw-semibold">
-                Annual Value of Stock Grant
-              </h5>
-            </div>
-            <div className={Styles.chartContainer}>
-              {stockGrant !== undefined && !isNaN(stockGrant) ? (
-                <AnimatedGaugeChart
-                  dataSet={stockGrant}
-                  containerId="annualStock"
-                  errorLabel={true}
-                />
-              ) : (
-                <h3
-                  style={{ padding: '3rem 0' }}
-                  className="act-textgradient--slide"
-                >
-                  Loading...
-                </h3>
-              )}
-            </div>
-          </div>
-
-          {/* Total Salary */}
-          <div className={Styles.chartCard}>
-            <div className={Styles.cardHeader}>
-              <h5 className="text-center fs-18 fw-semibold">
-                Annual Total Salary
-              </h5>
-            </div>
-            <div className={Styles.chartContainer}>
-              {totalSalary !== undefined && !isNaN(totalSalary) ? (
-                <AnimatedGaugeChart
-                  dataSet={totalSalary}
-                  containerId="annualTotal"
-                  errorLabel={true}
-                />
-              ) : (
-                <h3
-                  style={{ padding: '3rem 0' }}
-                  className="act-textgradient--slide"
-                >
-                  Loading...
-                </h3>
-              )}
-            </div>
-          </div>
+      {/* Current Salary Data Section */}
+      <div id="currentSalaryData">
+        <h4 className="fs-24 fw-semibold">Current Salary Data</h4>
+        <div
+          className={`${Insights['act-thumbnail-group']} ${Insights.tabs_css_alignment} ${Insights['act-responsive-grid']} ${Insights[getGridClass()]}`}
+          style={{
+            display: download ? 'grid' : undefined,
+            marginBottom: download ? '2rem' : undefined,
+          }}
+        >
+          {renderCard('Annual Base Salary', baseSalary, 'annualchartdiv1')}
+          {renderCard('Annual Cash Bonus', cashBonus, 'annualCash')}
+          {renderCard('Annual Value of Stock Grant', stockGrant, 'annualStock')}
+          {renderCard('Annual Total Salary', totalSalary, 'annualTotal')}
         </div>
       </div>
 
-      {/* Targeted Salary Section */}
-      <div id="targetedSalaryData" className={Styles.salarySection}>
-        <h4 className="fs-24 fw-semibold mb-4">Targeted Salary</h4>
-        <div className={Styles.chartsGrid}>
-          {/* Expected Base Salary */}
-          <div className={Styles.chartCard}>
-            <div className={Styles.cardHeader}>
-              <h5 className="text-center fs-18 fw-semibold">
-                Annual Base Salary
-              </h5>
-            </div>
-            <div className={Styles.chartContainer}>
-              {expectedBase !== undefined && !isNaN(expectedBase) ? (
-                <AnimatedGaugeChart
-                  dataSet={expectedBase}
-                  containerId="targetanualBase"
-                  errorLabel={true}
-                />
-              ) : (
-                <h3
-                  style={{ padding: '3rem 0' }}
-                  className="act-textgradient--slide"
-                >
-                  Loading...
-                </h3>
-              )}
-            </div>
-          </div>
-
-          {/* Expected Cash Bonus */}
-          <div className={Styles.chartCard}>
-            <div className={Styles.cardHeader}>
-              <h5 className="text-center fs-18 fw-semibold">
-                Annual Cash Bonus
-              </h5>
-            </div>
-            <div className={Styles.chartContainer}>
-              {expectedBonus !== undefined && !isNaN(expectedBonus) ? (
-                <AnimatedGaugeChart
-                  dataSet={expectedBonus}
-                  containerId="TargerannualCash"
-                  errorLabel={true}
-                />
-              ) : (
-                <h3
-                  style={{ padding: '3rem 0' }}
-                  className="act-textgradient--slide"
-                >
-                  Loading...
-                </h3>
-              )}
-            </div>
-          </div>
-
-          {/* Expected Stock Grant */}
-          <div className={Styles.chartCard}>
-            <div className={Styles.cardHeader}>
-              <h5 className="text-center fs-18 fw-semibold">
-                Annual Value of Stock Grant
-              </h5>
-            </div>
-            <div className={Styles.chartContainer}>
-              {expectedStock !== undefined && !isNaN(expectedStock) ? (
-                <AnimatedGaugeChart
-                  dataSet={expectedStock}
-                  containerId="TargetannualStock"
-                  errorLabel={true}
-                />
-              ) : (
-                <h3
-                  style={{ padding: '3rem 0' }}
-                  className="act-textgradient--slide"
-                >
-                  Loading...
-                </h3>
-              )}
-            </div>
-          </div>
-
-          {/* Expected Total Salary */}
-          <div className={Styles.chartCard}>
-            <div className={Styles.cardHeader}>
-              <h5 className="text-center fs-18 fw-semibold">
-                Annual Total Salary
-              </h5>
-            </div>
-            <div className={Styles.chartContainer}>
-              {expectedTotal !== undefined && !isNaN(expectedTotal) ? (
-                <AnimatedGaugeChart
-                  dataSet={expectedTotal}
-                  containerId="TargetannualTotal"
-                  errorLabel={true}
-                />
-              ) : (
-                <h3
-                  style={{ padding: '3rem 0' }}
-                  className="act-textgradient--slide"
-                >
-                  Loading...
-                </h3>
-              )}
-            </div>
-          </div>
+      {/* Expected / Target Salary Section */}
+      <div id="targetedSalaryData">
+        <h4 className="fs-24 fw-semibold">
+          {userLoggedIn || userType === 'executives'
+            ? 'Expected Salary Data'
+            : 'Targeted Salary'}
+        </h4>
+        <div
+          className={`${Insights['act-thumbnail-group']} ${Insights.tabs_css_alignment} ${Insights['act-responsive-grid']} ${Insights[getGridClass()]}`}
+          style={{
+            display: download ? 'grid' : undefined,
+            marginBottom: download ? '2rem' : undefined,
+          }}
+        >
+          {renderCard('Annual Base Salary', expectedBase, 'targetanualBase')}
+          {renderCard('Annual Cash Bonus', expectedBonus, 'targetAnnualCash')}
+          {renderCard(
+            'Annual Value of Stock Grant',
+            expectedStock,
+            'targetAnnualStock',
+          )}
+          {renderCard(
+            'Annual Total Salary',
+            expectedTotal,
+            'targetAnnualTotal',
+          )}
         </div>
       </div>
     </>

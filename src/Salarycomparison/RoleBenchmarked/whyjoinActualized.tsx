@@ -84,10 +84,10 @@ const WhyjoinActualized = () => {
     <div className={styles.comparisonHeading}>
       <div className="row pb-4 px-4 flex-column-reverse flex-md-row">
         <Col xs={12}>
-          <div>
+          <div className='p-3'>
             <h4 className="fs-24 fw-semibold">{content.title}</h4>
 
-            <Row className={`${styles.whyActualized} py-5`}>
+            <Row className={`${styles.whyActualized} py-3`}>
               {content.cards.map((card, index) => (
                 <Col key={index} xs={12} md={4}>
                   <div className="h-100 p-4 rounded-3 comparisonHeading text-start">

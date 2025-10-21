@@ -522,7 +522,6 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
     setErrorMessage('')
     setRetryAttempt((prev) => prev + 1)
     setPaymentStatus('idle')
-    setAcceptJsLoaded(false) // Reload Accept.js on retry
 
     setTimeout(() => {
       setFormValid(selectedMethod === 'saved' && selectedCardId !== '')
@@ -801,7 +800,6 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                       <p>Loading secure payment system...</p>
                     </div>
                   )}
-
 
                   <Formik
                     key={retryAttempt}
@@ -1084,10 +1082,14 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                               )}
                             </div>
                           )}
-                           <div className="row mt-4">
+                          <div className="row mt-4">
                             <div className="col-md-12">
-                              <div className={` comparisonHeading p-3 border rounded`}>
-                                <div className={`d-flex justify-content-between align-items-center`}>
+                              <div
+                                className={` comparisonHeading p-3 border rounded`}
+                              >
+                                <div
+                                  className={`d-flex justify-content-between align-items-center`}
+                                >
                                   <span className="fs-18 fw-semibold">
                                     Total Amount to pay
                                   </span>
@@ -1106,7 +1108,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
               )}
             </div>
 
-            {/* Footer with Pay Button */}
+
             {paymentStatus === 'idle' && !showError && (
               <div className={styles.footer}>
                 <button
@@ -1133,16 +1135,19 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                       }
                     }
                   }}
-                  disabled={!formValid || !acceptJsLoaded}
+                  disabled={
+                    !formValid || (selectedMethod === 'card' && !acceptJsLoaded)
+                  }
                 >
-                  {!acceptJsLoaded ? 'Loading...' : 'Make Payment →'}
+                  {selectedMethod === 'card' && !acceptJsLoaded
+                    ? 'Loading...'
+                    : 'Make Payment →'}
                 </button>
               </div>
             )}
           </div>
         </div>
       )}
-
 
       <CustomModal
         isOpen={showDeleteModal}

@@ -65,7 +65,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
     'idle' | 'processing' | 'success' | 'error'
   >('idle')
   const [curCompany, setCurCompany] = useState<any>(null)
-  const [loading, setLoading] = useState(false)
+
   const [activeTab, setActiveTab] = useState(0)
   const [userTemp, setUserTemp] = useState<string | null>(null)
 
@@ -119,7 +119,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
     }
   }, [userLoggedIn])
 
-  const showOverlay = loading || userDetailsLoading || dataLoading
+  const showOverlay =  userDetailsLoading || dataLoading
   useEffect(() => {
     if (paymentStatus === 'success') {
       dispatch(clearSalary())
@@ -244,7 +244,6 @@ const preparePaymentData = (formData: any, salaryCompId: string | null) => {
   const userType = pathname.split('/')[1]
   const handlePaymentConfirm = async (paymentFormData: any) => {
     setPaymentStatus('processing')
-    setLoading(true)
     try {
       const salaryData = prepareSalaryData()
       const createResponse = await createSalaryComparison(
@@ -266,9 +265,7 @@ const preparePaymentData = (formData: any, salaryCompId: string | null) => {
     } catch (error) {
       console.error('Payment process failed:', error)
       setPaymentStatus('error')
-    } finally {
-      setLoading(false)
-    }
+    } 
   }
 
   const handlePaymentClose = () => {

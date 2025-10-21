@@ -2,159 +2,254 @@
 @import '../../styles/utilities/text';
 
 .act-maincontent-wrap {
-  width: 100%;
-  max-width: 100%;
-  overflow: visible;
-  padding: 0px 2.4rem;
-  
   @include respond(mobile) {
-    padding: 0.5rem;
+    padding-inline: 1rem;
+    padding-block: 1.2rem;
+  }
+  @include respond(small) {
+    padding-inline: var(--space-inline);
+    gap: 25px;
   }
 }
 
-// Salary Section
-.salarySection {
-  margin-bottom: 3rem;
-  
+.act-mob-flexVr {
   @include respond(mobile) {
-    margin-bottom: 2rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
   }
 }
 
-// Charts Grid - Perfect 4 column layout
-.chartsGrid {
+// Main Content with graphs
+.act-graph-container {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
+  gap: 15px;
+  @include respond(small) {
+    gap: 20px;
+  }
+}
+
+.act-thumbnail-group {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
   width: 100%;
-  
-  // Large desktop
-  @media (min-width: 1440px) {
-    gap: 2rem;
-  }
-  
-  // Small desktop
-  @media (max-width: 1200px) and (min-width: 992px) {
-    gap: 1.25rem;
-  }
-  
-  // Tablet
-  @media (max-width: 991px) and (min-width: 768px) {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
-  }
-  
-  // Mobile
-  @include respond(mobile) {
+  padding: 10px 0;
+
+  // For very small screens, ensure single column
+  @media (max-width: 480px) {
     grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: 16px;
+  }
+
+  .act-graph-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
   }
 }
 
-// Chart Card
-.chartCard {
-  background: #ffffff;
-  border: 1px solid #e3e3e4;
+.act-panelcard-highlight {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #e0e0e0;
   border-radius: 12px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  min-height: 320px;
+  background: white;
+  padding: 12px;
   
-  @media (max-width: 1200px) {
-    min-height: 300px;
-  }
-  
-  @include respond(mobile) {
-    min-height: 280px;
-  }
+  // Ensure cards don't shrink below minimum width
+  min-width: 0; // Important for flex/grid children
 }
 
-// Card Header
-.cardHeader {
-  background: var(--bg-linegradient);
-  padding: 1px;
-  
-  h5 {
-    background: var(--white);
-    padding: 15px 10px;
-    margin: 0;
-    text-align: center;
-    font-size: 16px;
-    font-weight: 600;
-    border-radius: 11px 11px 0 0;
-    
-    @media (max-width: 1200px) {
-      font-size: 15px;
-      padding: 12px 8px;
-    }
-    
-    @include respond(mobile) {
-      font-size: 14px;
-      padding: 10px 8px;
-    }
-  }
+.roleAllCardBody {
+  padding: 16px 16px !important;
+  border: 1px solid #e3e3e4;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px;
 }
 
-// Chart Container
-.chartContainer {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  // padding: 1.5rem 1rem;
-  background: #ffffff;
-  
-  @media (max-width: 1200px) {
-    padding: 1rem 0.75rem;
-  }
-  
-  @include respond(mobile) {
-    padding: 1rem 0.5rem;
-  }
-}
-
-// Animated Gauge Chart
 .act-anim-speedmeter {
   width: 100% !important;
-  height: 100% !important;
+  height: auto !important;
+  aspect-ratio: 4 / 3;
+  max-width: 320px;
+  margin: 0 auto;
+
+  @media (max-width: 768px) {
+    max-width: 260px;
+  }
+}
+
+// Fix card styling to prevent border cutting
+.act-border-rec {
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  position: relative;
+
+  .act-graph-container {
+    width: 100%;
+    overflow: hidden;
+  }
+}
+
+.act-market-title {
+  min-height: auto;
   display: flex;
   align-items: center;
   justify-content: center;
-  
-  // Ensure the chart container scales properly
-  > div {
-    width: 100% !important;
-    height: 100% !important;
+  padding: 0;
+  margin-bottom: 1rem;
+
+  h5 {
+    padding: 0;
+    margin: 0;
+    text-align: center;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #333333;
+    width: 100%;
+    line-height: 1.3;
+    box-shadow: none;
+    transition: none;
+
+    &::before,
+    &::after {
+      display: none;
+    }
+
+    @include respond(mobile) {
+      font-size: 14px;
+    }
   }
 }
 
-
-// Responsive text adjustments
-.fs-24 {
+.tabs_css_alignment {
   @include respond(mobile) {
-    font-size: 20px !important;
-  }
-}
-
-.fs-18 {
-  @include respond(mobile) {
-    font-size: 16px !important;
-  }
-}
-
-@media print {
-  .chartsGrid {
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 1rem !important;
+    padding: 0.0rem !important;
   }
   
-  .chartCard {
-    page-break-inside: avoid;
-    break-inside: avoid;
-    min-height: 280px !important;
+  .roleAllCardHead {
+    border-radius: 12px 12px 0px 0px;
+    background: var(--bg-linegradient);
+    border-radius: 12px 12px 0 0;
+    padding: 1px;
+    
+    .roleAllCardHeadContent {
+      background: var(--white);
+      padding: 15px 23px;
+      border-radius: 12px 12px 0 0;
+    }
+  }
+  
+  .roleAllCardBody {
+    border: 1px solid #e3e3e4;
+    padding: 24px 24px 0px 24px;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
   }
 }
-.sub_heading{
-  padding:0 35px;
+
+// Ensure gauge charts are properly contained
+.act-anim-speedmeter {
+  width: 100% !important;
+  max-width: 100%;
+  height: 250px !important;
+
+  @media (max-width: 768px) {
+    height: 220px !important;
+  }
+}
+
+// Additional responsive grid classes for different screen sizes
+.act-responsive-grid {
+  &.act-grid-4 {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+  
+  &.act-grid-2 {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+  
+  &.act-grid-1 {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Container query support for modern browsers
+@container (max-width: 800px) {
+  .act-thumbnail-group {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+}
+
+@container (max-width: 600px) {
+  .act-thumbnail-group {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Responsive adjustments
+@include respond(mobile) {
+  .act-market-title {
+    margin-bottom: 0.75rem;
+
+    h5 {
+      font-size: 14px;
+    }
+  }
+}
+
+@include respond(tablet) {
+  .act-market-title {
+    h5 {
+      font-size: 16px;
+    }
+  }
+}
+
+@include respond(mobile) {
+  .whyActualized {
+    display: flex;
+    gap: 20px;
+  }
+}
+
+.sub_heading {
+  padding: 0 35px;
+}
+
+// Fallback for older browsers - media query based approach
+@media (max-width: 1400px) {
+  .act-thumbnail-group {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+}
+
+@media (max-width: 1200px) {
+  .act-thumbnail-group {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+}
+
+@media (max-width: 992px) {
+  .act-thumbnail-group {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .act-thumbnail-group {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .act-thumbnail-group {
+    grid-template-columns: 1fr;
+  }
 }
