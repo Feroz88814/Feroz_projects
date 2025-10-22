@@ -239,7 +239,6 @@ const handlePaymentConfirm = async (paymentFormData: any) => {
   console.log('Starting payment confirmation...', paymentFormData);
   setPaymentStatus('processing');
 
-  
   try {
     // 1. Create salary comparison first
     const salaryData = prepareSalaryData();
@@ -254,15 +253,31 @@ const handlePaymentConfirm = async (paymentFormData: any) => {
     if (salaryCompId) {
       localStorage.setItem('salaryCompId', salaryCompId);
     }
-
-    // 2. Prepare payment data with secure tokens
-    const paymentData = preparePaymentData(paymentFormData, salaryCompId);
+    let paymentData;
+    
+    if (paymentFormData.method === 'saved') {
+      // Saved card payment
+      paymentData = {
+        save_card: true,
+        customerProfileId: paymentFormData.customerProfileId,
+        paymentProfileId: paymentFormData.paymentProfileId,
+        sal_id: salaryCompId,
+        amount: 25.0,
+        name_on_card: paymentFormData.name_on_card,
+        card_type: paymentFormData.card_type,
+      };
+    } else {
+      // New card payment
+      paymentData = preparePaymentData(paymentFormData, salaryCompId);
+    }
     
     console.log('Sending payment data to backend:', {
       ...paymentData,
       card_number: paymentData.card_number ? '***' + paymentData.card_number.slice(-4) : 'NOT_USED',
       cvv: paymentData.cvv ? '***' : 'NOT_USED',
-      opaque_data_value: paymentData.opaque_data_value ? 'TOKEN_PRESENT' : 'NOT_USED'
+      opaque_data_value: paymentData.opaque_data_value ? 'TOKEN_PRESENT' : 'NOT_USED',
+      customerProfileId: paymentData.customerProfileId || 'NOT_USED',
+      paymentProfileId: paymentData.paymentProfileId || 'NOT_USED'
     });
 
     // 3. Make payment API call
@@ -279,8 +294,15 @@ const handlePaymentConfirm = async (paymentFormData: any) => {
 
 const preparePaymentData = (formData: any, salaryCompId: string | null) => {
 
-  if (formData.opaqueData) {
+  if (formData.method === 'saved') {
+    return {
+      ...formData,
+      sal_id: salaryCompId
+    };
+  }
 
+  // New card payment
+  if (formData.opaqueData) {
     return {
       sal_id: salaryCompId,
       amount: 25.0,

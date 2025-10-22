@@ -42,6 +42,8 @@ interface SavedCard {
   name: string
   savedAt: string
   card_number?: string
+  customer_profile_id?: string
+  customer_payment_profile_id?: string
 }
 
 // Authorize.net Accept.js types
@@ -279,76 +281,99 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   }, [isOpen])
 
   // Load saved cards from API for logged-in users
-const fetchSavedCards = async () => {
-  if (userLoggedIn && isOpen) {
-    setLoadingCards(true)
-    try {
-      const response = await getCardDetails(userType)
-      console.log('API response for saved cards:', response)
+  const fetchSavedCards = async () => {
+    if (userLoggedIn && isOpen) {
+      setLoadingCards(true)
+      try {
+        const response = await getCardDetails(userType)
+        console.log('API response for saved cards:', response)
 
-      if (response?.data && Array.isArray(response.data) && response.data.length > 0) {
-        const formattedCards: SavedCard[] = response.data.map(
-          (card: any, index: number) => {
-            // Only use data that actually exists in the API response
-            const formattedCard: SavedCard = {
-              id: card._id || card.id || `card-${index}-${Date.now()}`,
-              type: (card.card_type?.toLowerCase() || 'visa'),
-              lastFour: '',
-              expiry: card.expiration_date || card.expiry || '',
-              name: card.name_on_card || card.name || '',
-              savedAt: card.createdAt || card.savedAt || new Date().toISOString(),
-              card_number: card.card_number || '',
-            }
+        // Fix: The data is an array with one element that contains the cards array
+        const cardsData =
+          response?.data &&
+          Array.isArray(response.data) &&
+          response.data.length > 0
+            ? response.data[0]
+            : []
 
-            // Extract last four digits from card_number if available
-            if (card.card_number) {
-              const cleanNumber = card.card_number.replace(/\s/g, '').replace(/\*/g, '')
-              formattedCard.lastFour = cleanNumber.slice(-4)
-            } else if (card.last_four_digits) {
-              formattedCard.lastFour = card.last_four_digits.toString()
-            } else if (card.lastFour) {
-              formattedCard.lastFour = card.lastFour.toString()
-            }
+        console.log('Extracted cards data:', cardsData)
 
-            // If we still don't have lastFour, don't create the card
-            if (!formattedCard.lastFour) {
-              console.warn('Skipping card - no last four digits found:', card)
-              return null
-            }
+        if (Array.isArray(cardsData) && cardsData.length > 0) {
+          const formattedCards: SavedCard[] = cardsData
+            .map((card: any, index: number) => {
+              // Only use data that actually exists in the API response
+              const formattedCard: SavedCard = {
+                id: card._id || card.id || `card-${index}-${Date.now()}`,
+                type: card.card_type?.toLowerCase() || 'visa',
+                lastFour: '',
+                expiry: card.expiration_date || card.expiry || '',
+                name: card.name_on_card || card.name || '',
+                savedAt:
+                  card.createdAt || card.savedAt || new Date().toISOString(),
+                card_number: card.card_number || '',
+                customer_profile_id: card.customer_profile_id || '',
+                customer_payment_profile_id:
+                  card.customer_payment_profile_id || '',
+              }
 
-            return formattedCard
+              // Extract last four digits - check for customer_payment_profile_id as fallback
+              if (card.card_number) {
+                const cleanNumber = card.card_number
+                  .replace(/\s/g, '')
+                  .replace(/\*/g, '')
+                formattedCard.lastFour = cleanNumber.slice(-4)
+              } else if (card.last_four_digits) {
+                formattedCard.lastFour = card.last_four_digits.toString()
+              } else if (card.lastFour) {
+                formattedCard.lastFour = card.lastFour.toString()
+              } else if (card.customer_payment_profile_id) {
+                // Use the payment profile ID as fallback for display
+                formattedCard.lastFour =
+                  card.customer_payment_profile_id.slice(-4)
+              } else if (card._id) {
+                // Use the last 4 of the _id as final fallback
+                formattedCard.lastFour = card._id.slice(-4)
+              }
+
+              // If we still don't have lastFour, don't create the card
+              if (!formattedCard.lastFour) {
+                console.warn('Skipping card - no last four digits found:', card)
+                return null
+              }
+
+              return formattedCard
+            })
+            .filter((card: any): card is SavedCard => card !== null) // Remove null cards
+
+          console.log('Formatted cards:', formattedCards)
+
+          if (formattedCards.length > 0) {
+            setSavedCards(formattedCards)
+            setSelectedMethod('saved')
+            setSelectedCardId(formattedCards[0].id)
+            setFormValid(true)
+          } else {
+            console.log('No valid cards found after formatting')
+            setSavedCards([])
+            setSelectedMethod('card')
+            setFormValid(false)
           }
-        ).filter((card: any): card is SavedCard => card !== null) // Remove null cards
-
-        console.log('Formatted cards:', formattedCards)
-
-        if (formattedCards.length > 0) {
-          setSavedCards(formattedCards)
-          setSelectedMethod('saved')
-          setSelectedCardId(formattedCards[0].id)
-          setFormValid(true)
         } else {
-          console.log('No valid cards found after formatting')
+          console.log('No saved cards found in API response')
           setSavedCards([])
           setSelectedMethod('card')
           setFormValid(false)
         }
-      } else {
-        console.log('No saved cards found in API response')
+      } catch (error) {
+        console.error('Error fetching saved cards from API:', error)
         setSavedCards([])
         setSelectedMethod('card')
         setFormValid(false)
+      } finally {
+        setLoadingCards(false)
       }
-    } catch (error) {
-      console.error('Error fetching saved cards from API:', error)
-      setSavedCards([])
-      setSelectedMethod('card')
-      setFormValid(false)
-    } finally {
-      setLoadingCards(false)
     }
   }
-}
 
   useEffect(() => {
     if (isOpen && userLoggedIn) {
@@ -501,7 +526,6 @@ const fetchSavedCards = async () => {
         otsToken: paymentResult.opaqueData.dataValue,
       }
       console.log('OTS Token being sent:', paymentResult.opaqueData?.dataValue)
-
 
       console.log('Payment data being sent:', paymentData)
       onConfirm(paymentData)
@@ -1131,7 +1155,6 @@ const fetchSavedCards = async () => {
               )}
             </div>
 
-
             {paymentStatus === 'idle' && !showError && (
               <div className={styles.footer}>
                 <button
@@ -1139,11 +1162,27 @@ const fetchSavedCards = async () => {
                   className={styles.payBtn}
                   onClick={() => {
                     if (selectedMethod === 'saved' && selectedCardId) {
-                      onConfirm({
-                        method: 'saved',
-                        savedCardId: selectedCardId,
-                        save_payment_details: false,
-                      })
+                      // Find the selected card from savedCards
+                      const selectedCard = savedCards.find(
+                        (card) => card.id === selectedCardId,
+                      )
+
+                      if (selectedCard) {
+                        // Prepare saved card payment data
+                        const savedCardPaymentData = {
+                          method: 'saved',
+                          savedCardId: selectedCardId,
+                          save_card: true, // Always true for saved cards
+                          customerProfileId: selectedCard.customer_profile_id,
+                          paymentProfileId:
+                            selectedCard.customer_payment_profile_id,
+                          name_on_card: selectedCard.name,
+                          card_type: selectedCard.type,
+                          amount: 25.0,
+                          // sal_id will be added in handlePaymentConfirm
+                        }
+                        onConfirm(savedCardPaymentData)
+                      }
                     } else {
                       const form = document.getElementById(
                         'payment-form',

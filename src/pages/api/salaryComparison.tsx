@@ -203,18 +203,21 @@ export const getTotalCompensationPercentile = async (data: any) => {
 }
 
 
-
-// Update the getCardDetails function in salaryComparison.ts
 export const getCardDetails = async (userType: string = 'executives') => {
-  console.log("--userType--",userType)
+  console.log("--userType--", userType)
   try {
     const useComApi = userType === 'companies'
     const apiInstance = useComApi ? Com_api : api
-     console.log("--apiInstance--",apiInstance)
+    console.log("--apiInstance--", apiInstance)
     
     console.log(`Fetching card details for userType: ${userType}, using API: ${useComApi ? 'Com_api' : 'api'}`)
     
-    const response = await apiInstance.post(`${SALARY_BASE_URL}/get-card-details`)
+    // Add save_payment_details to request body
+    const requestBody = {
+      save_payment_details: true
+    }
+    
+    const response = await apiInstance.post(`${SALARY_BASE_URL}/get-card-details`, requestBody)
     console.log('get-card-details API response:', response.data)
     return response.data
   } catch (error: any) {

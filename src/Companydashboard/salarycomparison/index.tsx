@@ -190,33 +190,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
     return salaryPayload
   }
 
-const preparePaymentData = (formData: any, salaryCompId: string | null) => {
 
-  if (formData.opaqueData) {
-    return {
-      sal_id: salaryCompId,
-      amount: 25.0,
-      opaque_data_descriptor: formData.opaqueData.dataDescriptor,
-      opaque_data_value: formData.opaqueData.dataValue,
-      card_type: formData.cardType || 'debit',
-      name_on_card: formData.cardName,
-      save_payment_details: formData.saveCard || false
-    };
-  } else {
-
-    console.warn('Using raw card data - this should only happen in development');
-    return {
-      sal_id: salaryCompId,
-      card_type: 'debit',
-      amount: 25.0,
-      card_number: formData.cardNumber,
-      name_on_card: formData.cardName,
-      expiration_date: formData.expiry ? formData.expiry.replace('/', '-') : '09-27',
-      cvv: formData.cvc || '123',
-      save_payment_details: formData.saveCard || false
-    };
-  }
-}
 
   const handleMakePayment = () => {
     if (!isCurrentSalaryValid) {
@@ -242,31 +216,99 @@ const preparePaymentData = (formData: any, salaryCompId: string | null) => {
     setPaymentStatus('idle')
   }
   const userType = pathname.split('/')[1]
-  const handlePaymentConfirm = async (paymentFormData: any) => {
-    setPaymentStatus('processing')
-    try {
-      const salaryData = prepareSalaryData()
-      const createResponse = await createSalaryComparison(
-        salaryData,
-        userTemp,
-        userLoggedIn,
-        userType,
-      )
 
-      const salaryCompId = createResponse?.data?._id
-      if (salaryCompId) {
-        localStorage.setItem('salaryCompId', salaryCompId)
-      }
 
-      const paymentData = preparePaymentData(paymentFormData, salaryCompId)
-      await makePayment(paymentData, userTemp, userLoggedIn)
+const handlePaymentConfirm = async (paymentFormData: any) => {
+  console.log('Starting payment confirmation...', paymentFormData);
+  setPaymentStatus('processing');
 
-      setPaymentStatus('success')
-    } catch (error) {
-      console.error('Payment process failed:', error)
-      setPaymentStatus('error')
-    } 
+  try {
+    // 1. Create salary comparison first
+    const salaryData = prepareSalaryData();
+    const createResponse = await createSalaryComparison(
+      salaryData,
+      userTemp,
+      userLoggedIn,
+      userType,
+    );
+
+    const salaryCompId = createResponse?.data?._id;
+    if (salaryCompId) {
+      localStorage.setItem('salaryCompId', salaryCompId);
+    }
+    let paymentData;
+    
+    if (paymentFormData.method === 'saved') {
+      // Saved card payment
+      paymentData = {
+        save_card: true,
+        customerProfileId: paymentFormData.customerProfileId,
+        paymentProfileId: paymentFormData.paymentProfileId,
+        sal_id: salaryCompId,
+        amount: 25.0,
+        name_on_card: paymentFormData.name_on_card,
+        card_type: paymentFormData.card_type,
+      };
+    } else {
+      // New card payment
+      paymentData = preparePaymentData(paymentFormData, salaryCompId);
+    }
+    
+    console.log('Sending payment data to backend:', {
+      ...paymentData,
+      card_number: paymentData.card_number ? '***' + paymentData.card_number.slice(-4) : 'NOT_USED',
+      cvv: paymentData.cvv ? '***' : 'NOT_USED',
+      opaque_data_value: paymentData.opaque_data_value ? 'TOKEN_PRESENT' : 'NOT_USED',
+      customerProfileId: paymentData.customerProfileId || 'NOT_USED',
+      paymentProfileId: paymentData.paymentProfileId || 'NOT_USED'
+    });
+
+    // 3. Make payment API call
+    await makePayment(paymentData, userTemp, userLoggedIn);
+
+    setPaymentStatus('success');
+    console.log('Payment completed successfully');
+    
+  } catch (error) {
+    console.error('Payment process failed:', error);
+    setPaymentStatus('error');
+  } 
+}
+
+const preparePaymentData = (formData: any, salaryCompId: string | null) => {
+
+  if (formData.method === 'saved') {
+    return {
+      ...formData,
+      sal_id: salaryCompId
+    };
   }
+
+  // New card payment
+  if (formData.opaqueData) {
+    return {
+      sal_id: salaryCompId,
+      amount: 25.0,
+      opaque_data_descriptor: formData.opaqueData.dataDescriptor,
+      opaque_data_value: formData.opaqueData.dataValue,
+      card_type: formData.cardType || 'debit',
+      name_on_card: formData.cardName,
+      save_payment_details: formData.saveCard || false
+    };
+  } else {
+    console.warn('Using raw card data - this should only happen in development');
+    return {
+      sal_id: salaryCompId,
+      card_type: 'debit',
+      amount: 25.0,
+      card_number: formData.cardNumber,
+      name_on_card: formData.cardName,
+      expiration_date: formData.expiry ? formData.expiry.replace('/', '-') : '09-27',
+      cvv: formData.cvc || '123',
+      save_payment_details: formData.saveCard || false
+    };
+  }
+}
 
   const handlePaymentClose = () => {
     if (paymentStatus !== 'processing') {
