@@ -286,14 +286,26 @@ const RoleBenchmarked = () => {
     setShowDownloadCard(false)
     setLoading(false)
   }
+  const [userType, setUserType] = React.useState<string | null>(null)
 
+  React.useEffect(() => {
+    const type = localStorage.getItem('pathName')
+    setUserType(type || 'executives')
+  }, [])
+
+  const getTitle = () => {
+    if (userType === 'executives' && !userLoggedIn) {
+      return 'Your result is here, see where you stand!'
+    }
+    return 'Your role. Benchmarked!'
+  }
   return (
     <>
       <div className="border-bottom pb-3">
         <div
           className={`${styles.sub_heading} act-flexVr justify-content-between pt-3 position-relative`}
         >
-          <HeadingComponent title="Your role. Benchmarked!" backButton={true} />
+          <HeadingComponent title={getTitle()} backButton={true} />
           <div className="position-relative">
             <OverlayTrigger
               overlay={(props) => (
