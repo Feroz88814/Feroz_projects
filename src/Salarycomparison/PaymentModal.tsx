@@ -478,7 +478,10 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
         save_payment_details: values.saveCard,
         selectedCardId: selectedMethod === 'saved' ? selectedCardId : undefined,
         payment_gateway: 'authorize_net',
+        otsToken: paymentResult.opaqueData.dataValue,
       }
+      console.log('OTS Token being sent:', paymentResult.opaqueData?.dataValue)
+
 
       console.log('Payment data being sent:', paymentData)
       onConfirm(paymentData)
