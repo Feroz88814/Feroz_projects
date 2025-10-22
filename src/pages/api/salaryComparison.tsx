@@ -247,3 +247,31 @@ export const shareSalaryReport = async (
 
   return makeApiRequest(endpoint, shareData, headers);
 };
+
+
+
+export const updatePayStatus = async (
+  paymentId: string,
+  userType: string = 'executives'
+) => {
+  console.log("--userType--", userType)
+  try {
+    const useComApi = userType === 'companies'
+    const apiInstance = useComApi ? Com_api : api
+    console.log("--apiInstance--", apiInstance)
+    
+    console.log(`Updating payment status for userType: ${userType}, using API: ${useComApi ? 'Com_api' : 'api'}`)
+    
+    const requestBody = {
+      payment_id: paymentId,
+      status: "inactive"
+    }
+    
+    const response = await apiInstance.post(`${SALARY_BASE_URL}/update-pay-status`, requestBody)
+    console.log('update-pay-status API response:', response.data)
+    return response.data
+  } catch (error: any) {
+    console.error('Error updating payment status:', error.response?.data || error.message)
+    throw error
+  }
+}

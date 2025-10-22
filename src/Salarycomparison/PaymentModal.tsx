@@ -1,3 +1,4 @@
+/* eslint-disable react/no-unescaped-entities */
 import React, { useState, useEffect } from 'react'
 import styles from '../Salarycomparison/Common/PaymentModal.module.scss'
 import { CommonContext } from '../Components/Common/GlobalContext'
@@ -5,10 +6,11 @@ import { Formik, Form, Field, ErrorMessage } from 'formik'
 import * as Yup from 'yup'
 import Image from 'next/image'
 import Visa from '../../public/images/SalaryComparison/visa.png'
+import Delete from '../../public/images/svg/dashboard/trash3.svg'
 import paymentSuccess from '../../public/images/SalaryComparison/payment.png'
 import Loader from '../../public/images/SalaryComparison/loader.gif'
 import ErrorIcon from '../../public/images/SalaryComparison/Danger_Circle.svg'
-import { getCardDetails } from '../pages/api/salaryComparison'
+import { getCardDetails, updatePayStatus } from '../pages/api/salaryComparison'
 import CustomModal from '../Components/Common/modal'
 
 interface PaymentModalProps {
@@ -145,7 +147,6 @@ const CardNumberField = ({ field, form, ...props }: any) => {
   )
 }
 
-// Three dots menu component
 const CardMenu: React.FC<{
   card: SavedCard
   // eslint-disable-next-line no-unused-vars
@@ -198,7 +199,9 @@ const CardMenu: React.FC<{
           onClick={(e) => e.stopPropagation()}
         >
           <button className={styles.menuItem} onClick={handleDeleteClick}>
-            <span className={styles.deleteIcon}>🗑️</span>
+            <span className={styles.deleteIcon}>
+              <Image src={Delete} alt={'Delete'} width={16} height={20} />
+            </span>
             Delete Card
           </button>
         </div>
@@ -513,6 +516,8 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   const handleFormSubmit = async (values: PaymentFormValues) => {
     console.log('Form submitted with values:', values)
 
+    setPaymentStatus('processing')
+
     try {
       // Process payment with Authorize.net
       const paymentResult = await processPaymentWithAuthorizeNet(values)
@@ -598,13 +603,11 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
 
     setDeletingCard(true)
     try {
-      // Remove card from local state
+      await updatePayStatus(cardToDelete.id, userType)
       const updatedCards = savedCards.filter(
         (card) => card.id !== cardToDelete.id,
       )
       setSavedCards(updatedCards)
-
-      // If deleted card was selected, reset selection
       if (selectedCardId === cardToDelete.id) {
         if (updatedCards.length > 0) {
           setSelectedCardId(updatedCards[0].id)
@@ -617,6 +620,8 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
 
       setShowDeleteModal(false)
       setCardToDelete(null)
+      setErrorMessage('Card deleted successfully')
+      setTimeout(() => setErrorMessage(''), 3000)
     } catch (error) {
       console.error('Error deleting card:', error)
       setErrorMessage('Failed to delete card. Please try again.')
@@ -729,12 +734,15 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                     </div>
                     <div className={styles.processingContent}>
                       <h3 className={styles.processingTitle}>
-                        Processing Your Payment
+                        Securely Processing Your Payment
                       </h3>
+
                       <p className={styles.processingMessage}>
-                        Please wait while we securely process your payment.
+                        We're securely processing your payment through our
+                        PCI-DSS compliant payment gateway.
                         <br />
-                        This may take a few moments...
+                        <strong>Please don't close this window</strong> - This
+                        may take a few moments.
                       </p>
 
                       {/* Progress Bar */}
@@ -1168,18 +1176,16 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                       )
 
                       if (selectedCard) {
-                        // Prepare saved card payment data
                         const savedCardPaymentData = {
                           method: 'saved',
                           savedCardId: selectedCardId,
-                          save_card: true, // Always true for saved cards
+                          save_card: true,
                           customerProfileId: selectedCard.customer_profile_id,
                           paymentProfileId:
                             selectedCard.customer_payment_profile_id,
                           name_on_card: selectedCard.name,
                           card_type: selectedCard.type,
                           amount: 25.0,
-                          // sal_id will be added in handlePaymentConfirm
                         }
                         onConfirm(savedCardPaymentData)
                       }
