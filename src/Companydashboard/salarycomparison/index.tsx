@@ -126,7 +126,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
       setActiveTab(0)
       const timer = setTimeout(() => {
         router.push('/companieslite/rolebenchmarked')
-      }, 2000)
+      }, 2500)
       return () => clearTimeout(timer)
     }
   }, [dispatch, paymentStatus, router])

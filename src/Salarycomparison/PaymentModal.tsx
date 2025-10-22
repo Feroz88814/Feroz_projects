@@ -279,56 +279,76 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   }, [isOpen])
 
   // Load saved cards from API for logged-in users
-  const fetchSavedCards = async () => {
-    if (userLoggedIn && isOpen) {
-      setLoadingCards(true)
-      try {
-        const response = await getCardDetails(userType)
-        console.log('API response for saved cards:', response)
+const fetchSavedCards = async () => {
+  if (userLoggedIn && isOpen) {
+    setLoadingCards(true)
+    try {
+      const response = await getCardDetails(userType)
+      console.log('API response for saved cards:', response)
 
-        if (response?.data && Array.isArray(response.data)) {
-          const formattedCards: SavedCard[] = response.data.map(
-            (card: any) => ({
-              id: card._id || card.id || Date.now().toString(),
-              type: card.card_type?.toLowerCase() || 'visa',
-              lastFour:
-                card.card_number?.replace(/\*/g, '').slice(-4) ||
-                card.last_four_digits ||
-                card.lastFour ||
-                '0000',
+      if (response?.data && Array.isArray(response.data) && response.data.length > 0) {
+        const formattedCards: SavedCard[] = response.data.map(
+          (card: any, index: number) => {
+            // Only use data that actually exists in the API response
+            const formattedCard: SavedCard = {
+              id: card._id || card.id || `card-${index}-${Date.now()}`,
+              type: (card.card_type?.toLowerCase() || 'visa'),
+              lastFour: '',
               expiry: card.expiration_date || card.expiry || '',
               name: card.name_on_card || card.name || '',
-              savedAt:
-                card.createdAt || card.savedAt || new Date().toISOString(),
-              card_number: card.card_number,
-            }),
-          )
-          setSavedCards(formattedCards)
+              savedAt: card.createdAt || card.savedAt || new Date().toISOString(),
+              card_number: card.card_number || '',
+            }
 
-          if (formattedCards.length > 0) {
-            setSelectedMethod('saved')
-            setSelectedCardId(formattedCards[0].id)
-            setFormValid(true)
-          } else {
-            setSelectedMethod('card')
-            setFormValid(false)
+            // Extract last four digits from card_number if available
+            if (card.card_number) {
+              const cleanNumber = card.card_number.replace(/\s/g, '').replace(/\*/g, '')
+              formattedCard.lastFour = cleanNumber.slice(-4)
+            } else if (card.last_four_digits) {
+              formattedCard.lastFour = card.last_four_digits.toString()
+            } else if (card.lastFour) {
+              formattedCard.lastFour = card.lastFour.toString()
+            }
+
+            // If we still don't have lastFour, don't create the card
+            if (!formattedCard.lastFour) {
+              console.warn('Skipping card - no last four digits found:', card)
+              return null
+            }
+
+            return formattedCard
           }
+        ).filter((card: any): card is SavedCard => card !== null) // Remove null cards
+
+        console.log('Formatted cards:', formattedCards)
+
+        if (formattedCards.length > 0) {
+          setSavedCards(formattedCards)
+          setSelectedMethod('saved')
+          setSelectedCardId(formattedCards[0].id)
+          setFormValid(true)
         } else {
-          console.log('No saved cards found in API response')
+          console.log('No valid cards found after formatting')
           setSavedCards([])
           setSelectedMethod('card')
           setFormValid(false)
         }
-      } catch (error) {
-        console.error('Error fetching saved cards from API:', error)
+      } else {
+        console.log('No saved cards found in API response')
         setSavedCards([])
         setSelectedMethod('card')
         setFormValid(false)
-      } finally {
-        setLoadingCards(false)
       }
+    } catch (error) {
+      console.error('Error fetching saved cards from API:', error)
+      setSavedCards([])
+      setSelectedMethod('card')
+      setFormValid(false)
+    } finally {
+      setLoadingCards(false)
     }
   }
+}
 
   useEffect(() => {
     if (isOpen && userLoggedIn) {

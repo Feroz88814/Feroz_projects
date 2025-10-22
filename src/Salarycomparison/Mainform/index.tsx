@@ -118,21 +118,28 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
     fetchUserData()
   }, [userLoggedIn])
   const showOverlay = userDetailsLoading || dataLoading
-  useEffect(() => {
-    if (paymentStatus === 'success') {
-      dispatch(clearSalary())
-      setActiveTab(0)
+
+useEffect(() => {
+  if (paymentStatus === 'success') {
+    console.log('Payment success detected, setting up redirect timer...');
+    
+    const redirectTimer = setTimeout(() => {
+      dispatch(clearSalary());
+      setActiveTab(0);
 
       if (!userLoggedIn) {
-        const timer = setTimeout(() => {
-          router.push('/salarycomparison/rolebenchmarked')
-        }, 2000)
-        return () => clearTimeout(timer)
+        router.push('/salarycomparison/rolebenchmarked');
       } else {
-        router.push('/executive-dashboard/rolebenchmarked')
+        router.push('/executive-dashboard/rolebenchmarked');
       }
-    }
-  }, [paymentStatus, userLoggedIn, router, dispatch])
+    }, 2500); 
+
+    return () => {
+      console.log('Cleaning up redirect timer');
+      clearTimeout(redirectTimer);
+    };
+  }
+}, [paymentStatus, userLoggedIn, router, dispatch]);
 
   const [userType, setUserType] = React.useState<any>(null)
   React.useEffect(() => {
