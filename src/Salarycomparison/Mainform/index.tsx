@@ -262,7 +262,7 @@ const handlePaymentConfirm = async (paymentFormData: any) => {
         customerProfileId: paymentFormData.customerProfileId,
         paymentProfileId: paymentFormData.paymentProfileId,
         sal_id: salaryCompId,
-        amount: 25.0,
+        amount: 1.0,
         name_on_card: paymentFormData.name_on_card,
         card_type: paymentFormData.card_type,
       };
@@ -305,7 +305,7 @@ const preparePaymentData = (formData: any, salaryCompId: string | null) => {
   if (formData.opaqueData) {
     return {
       sal_id: salaryCompId,
-      amount: 25.0,
+      amount: 1.0,
       opaque_data_descriptor: formData.opaqueData.dataDescriptor,
       opaque_data_value: formData.opaqueData.dataValue,
       card_type: formData.cardType || 'debit',
@@ -317,7 +317,7 @@ const preparePaymentData = (formData: any, salaryCompId: string | null) => {
     return {
       sal_id: salaryCompId,
       card_type: 'debit',
-      amount: 25.0,
+      amount: 1.0,
       card_number: formData.cardNumber,
       name_on_card: formData.cardName,
       expiration_date: formData.expiry ? formData.expiry.replace('/', '-') : '09-27',
