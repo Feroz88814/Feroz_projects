@@ -139,6 +139,9 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
       expectedSalaryCompanies.length === 0 &&
       !hasAutoPopulated
     ) {
+      console.log(
+        '🔄 Auto-populating companies from Current Salary to Expected Salary',
+      )
       setExpectedSalaryCompanies([...currentSalaryCompanies])
       setIsCompaniesAutoPopulated(true)
       setHasAutoPopulated(true)
@@ -160,10 +163,31 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
     expectedSalaryData,
     dispatch,
   ])
+  useEffect(() => {
+    if (activeTab === 0) {
+      setHasAutoPopulated(false)
+    }
+  }, [activeTab])
 
-  // -------------------------
-  // Fetch user / temp id
-  // -------------------------
+  // Initialize companies from Redux if available
+  useEffect(() => {
+    if (
+      currentSalaryData?.selectedCompanies &&
+      currentSalaryCompanies.length === 0
+    ) {
+      setCurrentSalaryCompanies(currentSalaryData.selectedCompanies)
+    }
+  }, [currentSalaryData?.selectedCompanies, currentSalaryCompanies.length])
+
+  useEffect(() => {
+    if (
+      expectedSalaryData?.selectedCompanies &&
+      expectedSalaryCompanies.length === 0
+    ) {
+      setExpectedSalaryCompanies(expectedSalaryData.selectedCompanies)
+    }
+  }, [expectedSalaryData?.selectedCompanies, expectedSalaryCompanies.length])
+
   useEffect(() => {
     const loggedInUser: any = getLoggedInUser()
 
@@ -205,6 +229,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
   }, [userLoggedIn])
 
   const showOverlay = userDetailsLoading || dataLoading
+
   useEffect(() => {
     if (paymentStatus === 'success') {
       dispatch(clearSalary())
@@ -241,18 +266,12 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
           sec_data: null,
         },
         total_comp: currentSalaryData?.totalSalary || 0,
-        compare_companies: currentSalaryData?.selectedCompanies || [],
+        compare_companies: currentSalaryCompanies,
       },
       expected_salary: null,
     }
 
-    if (
-      expectedSalaryData?.role &&
-      expectedSalaryData?.base_salary &&
-      expectedSalaryData?.cash_bonus &&
-      expectedSalaryData?.stock_grant &&
-      expectedSalaryData?.selectedCompanies?.length >= 2
-    ) {
+    if (expectedSalaryData && isExpectedSalaryValid) {
       salaryPayload.expected_salary = {
         role: expectedSalaryData.role,
         base_salary: {
@@ -268,7 +287,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
           sec_data: null,
         },
         total_comp: expectedSalaryData?.totalSalary || 0,
-        compare_companies: expectedSalaryData.selectedCompanies || [],
+        compare_companies: expectedSalaryCompanies,
       }
     }
 
@@ -433,27 +452,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
     { title: 'Target Salary', key: 'Expected' },
   ]
 
-  const TabContentComponent =
-    activeTab === 0
-      ? () => (
-          <CurrentSalary
-            data={jobrole}
-            curCompany={curCompany}
-            selectedCompanies={currentSalaryCompanies}
-            onCompaniesChange={handleCurrentSalaryCompaniesChange}
-            isCompaniesAutoPopulated={false}
-          />
-        )
-      : () => (
-          <ExpectedSalary
-            data={jobrole}
-            curCompany={curCompany}
-            currentSalaryData={currentSalaryData}
-            selectedCompanies={expectedSalaryCompanies}
-            onCompaniesChange={handleExpectedSalaryCompaniesChange}
-            isCompaniesAutoPopulated={isCompaniesAutoPopulated}
-          />
-        )
+
   const selectedCount =
     activeTab === 0
       ? currentSalaryCompanies.length
@@ -475,6 +474,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
             <HeadingComponent title="Benchmark C-Suite Salary" backButton />
           )}
 
+      
           <Tab.Container id="myaccount" defaultActiveKey="0">
             <Card
               className={`p-4 pb-0 mt-4 rounded-0 border-0 ${styles.sticky_card}`}
@@ -487,7 +487,24 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
               />
             </Card>
 
-            {TabContentComponent && <TabContentComponent />}
+            {activeTab === 0 ? (
+              <CurrentSalary 
+                data={jobrole} 
+                curCompany={curCompany}
+                selectedCompanies={currentSalaryCompanies}
+                onCompaniesChange={handleCurrentSalaryCompaniesChange}
+                isCompaniesAutoPopulated={false}
+              />
+            ) : (
+              <ExpectedSalary
+                data={jobrole}
+                curCompany={curCompany}
+                currentSalaryData={currentSalaryData}
+                selectedCompanies={expectedSalaryCompanies}
+                onCompaniesChange={handleExpectedSalaryCompaniesChange}
+                isCompaniesAutoPopulated={isCompaniesAutoPopulated}
+              />
+            )}
           </Tab.Container>
         </div>
 

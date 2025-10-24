@@ -357,7 +357,8 @@
   box-shadow: 0px 4px 20px 0px #0000001a;
   @include respond(mobile) {
     padding-bottom: 3rem !important;
-    margin-bottom: 5rem !important;
+    // margin-bottom: 5rem !important;
+    width: 100% !important;
   }
   .searchWrapper {
     position: relative;
