@@ -12,6 +12,7 @@ import Loader from '../../public/images/SalaryComparison/loader.gif'
 import ErrorIcon from '../../public/images/SalaryComparison/Danger_Circle.svg'
 import { getCardDetails, updatePayStatus } from '../pages/api/salaryComparison'
 import CustomModal from '../Components/Common/modal'
+import { useWindowSize } from '../Components/Common/Methods'
 
 interface PaymentModalProps {
   isOpen: boolean
@@ -235,7 +236,9 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   const [showDeleteModal, setShowDeleteModal] = useState(false)
   const [cardToDelete, setCardToDelete] = useState<SavedCard | null>(null)
   const [deletingCard, setDeletingCard] = useState(false)
-
+  const { width } = useWindowSize()
+  const desktopWidthThreshold = 768
+  const isDesktop = width >= desktopWidthThreshold
   // Authorize.net Accept.js state
   const [acceptJsLoaded, setAcceptJsLoaded] = useState(false)
 
@@ -1164,7 +1167,10 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
             </div>
 
             {paymentStatus === 'idle' && !showError && (
-              <div className={styles.footer}>
+              <div
+                className={`${styles.footer} `}
+                style={{ paddingBottom: userLoggedIn && !isDesktop ? '90px' : '' }}
+              >
                 <button
                   type="button"
                   className={styles.payBtn}

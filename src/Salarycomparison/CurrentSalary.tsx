@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'
+import React, { useMemo, useCallback } from 'react'
 import { Card } from 'react-bootstrap'
 import { ErrorMessage, Field, Form, Formik } from 'formik'
 import styles from '../Salarycomparison/Common/Comparison.module.scss'
@@ -19,12 +19,25 @@ interface SalaryFormValues {
   role: string
   totalSalary: number
   selectedCompanies: string[]
-  companySearch: string // Add this field
-
+  companySearch: string
 }
 
-const CurrentSalary = ({ data, curCompany }: any) => {
-  console.log("--data--",data)
+interface CurrentSalaryProps {
+  data: any
+  curCompany: any
+  selectedCompanies: string[]
+  // eslint-disable-next-line no-unused-vars
+  onCompaniesChange: (companies: string[]) => void
+  isCompaniesAutoPopulated: boolean
+}
+
+const CurrentSalary = ({ 
+  data, 
+  curCompany, 
+  selectedCompanies, 
+  onCompaniesChange,
+  isCompaniesAutoPopulated 
+}: CurrentSalaryProps) => {
   const dispatch = useDispatch()
   const options = data?.options?.roles || []
 
@@ -41,11 +54,10 @@ const CurrentSalary = ({ data, curCompany }: any) => {
         role: currentSalary.role || '',
         totalSalary: currentSalary.totalSalary || 0,
         selectedCompanies: currentSalary.selectedCompanies || [],
-        companySearch: currentSalary.companySearch || '', // Add this
+        companySearch: currentSalary.companySearch || '',
       }
     }
 
-    // Use curCompany data for initial load
     return {
       base_salary: curCompany?.base_salary
         ? String(curCompany.base_salary).replace(/[^0-9]/g, '')
@@ -59,21 +71,17 @@ const CurrentSalary = ({ data, curCompany }: any) => {
       role: curCompany?.role || '',
       totalSalary: 0,
       selectedCompanies: [],
-      companySearch: '', // Add this
+      companySearch: '',
     }
   }
 
   const initialValues: SalaryFormValues = getInitialValues()
 
-  const selectedCompanies = currentSalary?.selectedCompanies || []
-
-  // Debounced redux dispatcher
   const debouncedDispatch = useMemo(
     () => debounce((payload) => dispatch(setCurrentSalary(payload)), 700),
     [dispatch],
   )
 
-  // Calculate total salary
   const calculateTotal = (values: SalaryFormValues): number => {
     const base = Number(values.base_salary) || 0
     const bonus = Number(values.cash_bonus) || 0
@@ -81,40 +89,19 @@ const CurrentSalary = ({ data, curCompany }: any) => {
     return base + bonus + stock
   }
 
-  // Format currency display - only for display, not for storage
   const formatCurrencyDisplay = (val: string): string => {
     if (!val) return ''
     const numericValue = val.replace(/[^0-9]/g, '')
     return numericValue ? `$${numericValue}` : ''
   }
 
-  // Extract numeric value from input
-  const extractNumericValue = (value: string): string => {
-    return value.replace(/[^0-9]/g, '')
-  }
-
-  // Check if field has value (for clear button)
   const hasValue = (val: string): boolean => {
     return !!val && val.replace(/[^0-9]/g, '').length > 0
   }
 
-  const handleCompaniesChange = (
-    companies: any,
-    values: SalaryFormValues,
-    // setFieldValue?: any
-  ) => {
-    const total = calculateTotal(values)
-    const payload = {
-      ...values,
-      totalSalary: total,
-      selectedCompanies: companies,
-    }
-    dispatch(setCurrentSalary(payload))
-  }
-
-  const handleRoleClear = (setFieldValue: any, values: SalaryFormValues) => {
+  const handleRoleClear = useCallback((setFieldValue: any, values: SalaryFormValues) => {
     setFieldValue('role', '')
-    setFieldValue('companySearch', '') // Clear search when role is cleared
+    setFieldValue('companySearch', '')
     const total = calculateTotal(values)
     const payload = {
       ...values,
@@ -123,16 +110,17 @@ const CurrentSalary = ({ data, curCompany }: any) => {
       totalSalary: total,
       selectedCompanies: [],
     }
+    onCompaniesChange([]) // Clear companies in parent
     dispatch(setCurrentSalary(payload))
-  }
+  }, [dispatch, onCompaniesChange])
 
-  const handleFieldChange = (
+  const handleFieldChange = useCallback((
     field: SalaryField,
     value: string,
     setFieldValue: any,
     values: SalaryFormValues,
   ) => {
-    const rawValue = extractNumericValue(value)
+    const rawValue = value.replace(/[^0-9]/g, '')
     setFieldValue(field, rawValue)
 
     const updatedValues = { ...values, [field]: rawValue }
@@ -141,11 +129,12 @@ const CurrentSalary = ({ data, curCompany }: any) => {
     const payload = {
       ...updatedValues,
       totalSalary: total,
+      selectedCompanies: selectedCompanies, // Use shared companies
     }
     debouncedDispatch(payload)
-  }
+  }, [selectedCompanies, debouncedDispatch])
 
-  const handleFieldClear = (
+  const handleFieldClear = useCallback((
     field: SalaryField,
     setFieldValue: any,
     values: SalaryFormValues,
@@ -159,39 +148,12 @@ const CurrentSalary = ({ data, curCompany }: any) => {
     const payload = {
       ...updatedValues,
       totalSalary: total,
+      selectedCompanies: selectedCompanies, // Use shared companies
     }
     dispatch(setCurrentSalary(payload))
-  }
+  }, [selectedCompanies, dispatch])
 
-  const handleSearchChange = (
-    value: string,
-    setFieldValue: any,
-    values: SalaryFormValues
-  ) => {
-    setFieldValue('companySearch', value)
-    
-    const payload = {
-      ...values,
-      companySearch: value,
-    }
-    // Use debounced dispatch for search to avoid too many updates
-    debouncedDispatch(payload)
-  }
-
-  const handleSearchClear = (
-    setFieldValue: any,
-    values: SalaryFormValues
-  ) => {
-    setFieldValue('companySearch', '')
-    
-    const payload = {
-      ...values,
-      companySearch: '',
-    }
-    dispatch(setCurrentSalary(payload))
-  }
-
-  const handleDropdownChange = (
+  const handleDropdownChange = useCallback((
     selected: any,
     setFieldValue: any,
     values: SalaryFormValues,
@@ -219,16 +181,17 @@ const CurrentSalary = ({ data, curCompany }: any) => {
       ...values,
       role: roleValue,
       totalSalary: total,
-      selectedCompanies: [],
-      companySearch: '', // Clear search when role changes
+      selectedCompanies: [], // Clear companies when role changes
+      companySearch: '',
     }
+    onCompaniesChange([]) // Clear companies in parent
     dispatch(setCurrentSalary(payload))
-  }
+  }, [dispatch, handleRoleClear, onCompaniesChange])
 
   const salaryFields = [
     { field: 'base_salary' as SalaryField, label: 'base salary' },
     { field: 'cash_bonus' as SalaryField, label: 'cash bonus' },
-    { field: 'stock_grant' as SalaryField, label: 'value of stock grant' },
+    { field: 'stock_grant' as SalaryField, label: 'stock grant' },
   ]
 
   return (
@@ -236,7 +199,7 @@ const CurrentSalary = ({ data, curCompany }: any) => {
       <Formik
         initialValues={initialValues}
         onSubmit={() => {}}
-        enableReinitialize={false}
+        enableReinitialize={true}
       >
         {({ values, setFieldValue }) => {
           const total = calculateTotal(values)
@@ -270,7 +233,6 @@ const CurrentSalary = ({ data, curCompany }: any) => {
                       />
                     </div>
 
-                    {/* Salary Fields */}
                     {salaryFields.map(({ field, label }) => (
                       <div
                         key={field}
@@ -338,6 +300,27 @@ const CurrentSalary = ({ data, curCompany }: any) => {
                         ${total.toLocaleString()}
                       </span>
                     </h5>
+                    
+                    {selectedCompanies.length > 0 && (
+                      <div className="mt-3">
+                        <h6 className="fw-semibold">
+                          Selected Companies ({selectedCompanies.length})
+                          {isCompaniesAutoPopulated && (
+                            <span className="text-success ms-2">
+                              <i className="bi bi-check-circle me-1"></i>
+                              Auto-populated
+                            </span>
+                          )}
+                        </h6>
+                        <div className="d-flex flex-wrap gap-2">
+                          {selectedCompanies.map((company, index) => (
+                            <span key={index} className="badge bg-primary">
+                              {company}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </Card.Body>
               </Card>
@@ -345,17 +328,10 @@ const CurrentSalary = ({ data, curCompany }: any) => {
               <CompanySearch
                 role={values.role}
                 selectedCompanies={selectedCompanies}
-                onCompaniesChange={(companies: any) =>
-                  handleCompaniesChange(companies, values)
-                }
-                searchValue={values.companySearch}
-                onSearchChange={(value: string) => 
-                  handleSearchChange(value, setFieldValue, values)
-                }
-                onSearchClear={() => 
-                  handleSearchClear(setFieldValue, values)
-                }
+                onCompaniesChange={onCompaniesChange}
                 title="2. Select companies you want to compare with"
+                currentSalaryCompanies={[]}
+                showCurrentSalaryHint={false}
               />
             </Form>
           )
