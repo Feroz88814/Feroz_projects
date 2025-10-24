@@ -30,6 +30,7 @@ interface ExpectedSalaryProps {
   // eslint-disable-next-line no-unused-vars
   onCompaniesChange: (companies: string[]) => void
   isCompaniesAutoPopulated: boolean
+  onRoleModified?: () => void
 }
 
 const ExpectedSalary = ({
@@ -39,6 +40,7 @@ const ExpectedSalary = ({
   selectedCompanies,
   onCompaniesChange,
   isCompaniesAutoPopulated,
+  onRoleModified,
 }: ExpectedSalaryProps) => {
   const dispatch = useDispatch()
   const options = data?.options?.roles || []
@@ -193,9 +195,28 @@ const ExpectedSalary = ({
                             ? [{ label: values.role, value: values.role }]
                             : []
                         }
-                        onChange={() => {
+                        onChange={(selected: any) => {
                           if (!isRoleFromCurrentSalary) {
+                            const roleValue = Array.isArray(selected)
+                              ? selected.length > 0
+                                ? selected[0]?.value
+                                : ''
+                              : selected?.value || ''
 
+                            setFieldValue('role', roleValue)
+                            const updatedValues = { ...values, role: roleValue }
+                            const total = calculateTotal(updatedValues)
+                            const payload = {
+                              ...updatedValues,
+                              totalSalary: total,
+                              selectedCompanies: selectedCompanies,
+                            }
+                            dispatch(setExpectedSalary(payload))
+
+                            // Notify parent that user modified the role
+                            if (onRoleModified) {
+                              onRoleModified()
+                            }
                           }
                         }}
                         disabled={isRoleFromCurrentSalary}

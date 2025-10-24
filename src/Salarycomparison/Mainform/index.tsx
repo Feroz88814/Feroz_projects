@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect,ReactNode } from 'react'
+import React, { useState, useCallback, useEffect, ReactNode } from 'react'
 import { Card, Tab } from 'react-bootstrap'
 import { useRemoveBodyBorder } from '../../Components/Common/Methods'
 import styles from '../../Salarycomparison/Common/Comparison.module.scss'
@@ -70,8 +70,9 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
   // SEPARATE STATES for companies in each tab
   const [currentSalaryCompanies, setCurrentSalaryCompanies] = useState<string[]>([])
   const [expectedSalaryCompanies, setExpectedSalaryCompanies] = useState<string[]>([])
-  const [isCompaniesAutoPopulated, setIsCompaniesAutoPopulated] = useState(false)
-  const [hasAutoPopulated, setHasAutoPopulated] = useState(false)
+  const [isCompaniesAutoPopulated, setIsCompaniesAutoPopulated] = useState(true)
+  const [hasUserModifiedExpectedCompanies, setHasUserModifiedExpectedCompanies] = useState(false)
+  const [hasUserModifiedExpectedRole, setHasUserModifiedExpectedRole] = useState(false)
 
   const [hasSeenExpectedSalaryPrompt, setHasSeenExpectedSalaryPrompt] = useState(false)
 
@@ -82,10 +83,28 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
     (state: RootState) => state.salary.expectedSalary,
   )
 
-  // Handle companies change for CURRENT salary
+  // Handle companies change for CURRENT salary - ALWAYS update expected salary if not manually modified
   const handleCurrentSalaryCompaniesChange = useCallback((companies: string[]) => {
+    console.log('Current Salary Companies changed:', companies)
     setCurrentSalaryCompanies(companies)
     
+    // ALWAYS auto-update expected salary companies if they haven't been manually modified
+    if (!hasUserModifiedExpectedCompanies) {
+      console.log('Auto-updating Expected Salary companies from Current Salary changes')
+      setExpectedSalaryCompanies(companies)
+      setIsCompaniesAutoPopulated(true)
+      
+      // Update Redux for expected salary
+      if (expectedSalaryData) {
+        const updatedExpectedSalary = {
+          ...expectedSalaryData,
+          selectedCompanies: companies,
+        }
+        dispatch(setExpectedSalary(updatedExpectedSalary))
+      }
+    }
+    
+    // Update Redux for current salary
     if (currentSalaryData) {
       const updatedCurrentSalary = {
         ...currentSalaryData,
@@ -93,19 +112,21 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
       }
       dispatch(setCurrentSalary(updatedCurrentSalary))
     }
-  }, [currentSalaryData, dispatch])
+  }, [currentSalaryData, expectedSalaryData, dispatch, hasUserModifiedExpectedCompanies])
 
   // Handle companies change for EXPECTED salary
   const handleExpectedSalaryCompaniesChange = useCallback((companies: string[]) => {
-
+    console.log('Expected Salary Companies changed:', companies)
     setExpectedSalaryCompanies(companies)
     
-    // If user modifies companies, mark as no longer auto-populated
-    if (isCompaniesAutoPopulated) {
+    // Mark that user has manually modified expected companies
+    if (!hasUserModifiedExpectedCompanies) {
+      console.log('User manually modified Expected Salary companies - disabling auto-population')
+      setHasUserModifiedExpectedCompanies(true)
       setIsCompaniesAutoPopulated(false)
     }
     
-    // Update Redux without causing re-render loop
+    // Update Redux for expected salary
     if (expectedSalaryData) {
       const updatedExpectedSalary = {
         ...expectedSalaryData,
@@ -113,18 +134,35 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
       }
       dispatch(setExpectedSalary(updatedExpectedSalary))
     }
-  }, [expectedSalaryData, isCompaniesAutoPopulated, dispatch])
+  }, [expectedSalaryData, dispatch, hasUserModifiedExpectedCompanies])
 
-  // Auto-populate expected salary companies from current salary when expected salary tab is active
+  // Sync role from current salary to expected salary when current salary role changes
+  useEffect(() => {
+    if (currentSalaryData?.role && 
+        currentSalaryData.role !== expectedSalaryData?.role &&
+        !hasUserModifiedExpectedRole) {
+      console.log('Auto-updating Expected Salary role from Current Salary:', currentSalaryData.role)
+      
+      // Update Redux for expected salary with new role
+      if (expectedSalaryData) {
+        const updatedExpectedSalary = {
+          ...expectedSalaryData,
+          role: currentSalaryData.role,
+        }
+        dispatch(setExpectedSalary(updatedExpectedSalary))
+      }
+    }
+  }, [currentSalaryData?.role, expectedSalaryData, dispatch, hasUserModifiedExpectedRole])
+
+  // Auto-populate expected salary companies from current salary when switching to expected salary tab
   useEffect(() => {
     if (activeTab === 1 && 
         currentSalaryCompanies.length > 0 && 
         expectedSalaryCompanies.length === 0 &&
-        !hasAutoPopulated) {
-      console.log('🔄 Auto-populating companies from Current Salary to Expected Salary')
+        !hasUserModifiedExpectedCompanies) {
+      console.log('Auto-populating companies from Current Salary to Expected Salary (tab switch)')
       setExpectedSalaryCompanies([...currentSalaryCompanies])
       setIsCompaniesAutoPopulated(true)
-      setHasAutoPopulated(true)
       
       // Also update Redux for expected salary
       if (expectedSalaryData) {
@@ -135,14 +173,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
         dispatch(setExpectedSalary(updatedExpectedSalary))
       }
     }
-  }, [activeTab, currentSalaryCompanies, expectedSalaryCompanies, hasAutoPopulated, expectedSalaryData, dispatch])
-
-  // Reset auto-population flag when switching back to current salary tab
-  useEffect(() => {
-    if (activeTab === 0) {
-      setHasAutoPopulated(false)
-    }
-  }, [activeTab])
+  }, [activeTab, currentSalaryCompanies, expectedSalaryCompanies, hasUserModifiedExpectedCompanies, expectedSalaryData, dispatch])
 
   // Initialize companies from Redux if available
   useEffect(() => {
@@ -210,8 +241,9 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
         setActiveTab(0);
         setCurrentSalaryCompanies([]);
         setExpectedSalaryCompanies([]);
-        setIsCompaniesAutoPopulated(false);
-        setHasAutoPopulated(false);
+        setIsCompaniesAutoPopulated(true);
+        setHasUserModifiedExpectedCompanies(false);
+        setHasUserModifiedExpectedRole(false);
 
         if (!userLoggedIn) {
           router.push('/salarycomparison/rolebenchmarked');
@@ -477,6 +509,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
                 selectedCompanies={expectedSalaryCompanies}
                 onCompaniesChange={handleExpectedSalaryCompaniesChange}
                 isCompaniesAutoPopulated={isCompaniesAutoPopulated}
+                onRoleModified={() => setHasUserModifiedExpectedRole(true)}
               />
             )}
           </Tab.Container>
