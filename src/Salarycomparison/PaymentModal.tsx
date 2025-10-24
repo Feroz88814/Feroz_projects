@@ -249,15 +249,25 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
         script.type = 'text/javascript'
 
         // For local development, you might need to use the test environment with HTTP
+        // if (
+        //   window.location.protocol === 'http:' ||
+        //   window.location.hostname === 'localhost'
+        // ) {
+        //   script.src = 'http://jstest.authorize.net/v1/Accept.js'
+        //   console.log('Using HTTP test environment for local development')
+        // } else {
+        //   script.src = 'https://jstest.authorize.net/v1/Accept.js'
+        //   console.log('Using HTTPS test environment')
+        // }
         if (
           window.location.protocol === 'http:' ||
           window.location.hostname === 'localhost'
         ) {
-          script.src = 'http://jstest.authorize.net/v1/Accept.js'
-          console.log('Using HTTP test environment for local development')
+          script.src = 'https://jstest.authorize.net/v1/Accept.js';
+          console.log('Using test environment');
         } else {
-          script.src = 'https://jstest.authorize.net/v1/Accept.js'
-          console.log('Using HTTPS test environment')
+          script.src = 'https://js.authorize.net/v1/Accept.js';
+          console.log('Using live/production environment');
         }
 
         script.charset = 'utf-8'
