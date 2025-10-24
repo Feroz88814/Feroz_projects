@@ -252,15 +252,25 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
         script.type = 'text/javascript'
 
         // For local development, you might need to use the test environment with HTTP
+        // if (
+        //   window.location.protocol === 'http:' ||
+        //   window.location.hostname === 'localhost'
+        // ) {
+        //   script.src = 'http://jstest.authorize.net/v1/Accept.js'
+        //   console.log('Using HTTP test environment for local development')
+        // } else {
+        //   script.src = 'https://jstest.authorize.net/v1/Accept.js'
+        //   console.log('Using HTTPS test environment')
+        // }
         if (
           window.location.protocol === 'http:' ||
           window.location.hostname === 'localhost'
         ) {
-          script.src = 'http://jstest.authorize.net/v1/Accept.js'
-          console.log('Using HTTP test environment for local development')
+          script.src = 'https://jstest.authorize.net/v1/Accept.js';
+          console.log('Using test environment');
         } else {
-          script.src = 'https://jstest.authorize.net/v1/Accept.js'
-          console.log('Using HTTPS test environment')
+          script.src = 'https://js.authorize.net/v1/Accept.js';
+          console.log('Using live/production environment');
         }
 
         script.charset = 'utf-8'
@@ -480,10 +490,15 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
         cardCode: values.cvc,
       }
 
+      // const authData = {
+      //   clientKey:
+      //     '49nRa4vyWsU7K6ED6hs7KA7J3U7A5Cuu6AT5Xn2fEgK72eQXp6cMhPzdngZDCsd8',
+      //   apiLoginID: '6Lbqj6w7G8EB',
+      // }
       const authData = {
         clientKey:
-          '49nRa4vyWsU7K6ED6hs7KA7J3U7A5Cuu6AT5Xn2fEgK72eQXp6cMhPzdngZDCsd8',
-        apiLoginID: '6Lbqj6w7G8EB',
+          '5Px6Vh4F8D6QGewexEt69F9qV2kJcnj7662yhrS6dDyBRWjRzbxm958rH8V97Z3a',
+        apiLoginID: '9VfzX87Ybv',
       }
       console.log(
         'authdata.clientkey',
