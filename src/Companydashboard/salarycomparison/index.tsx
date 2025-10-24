@@ -1,4 +1,4 @@
-import React, { ReactNode, useEffect, useState } from 'react'
+import React, { ReactNode, useCallback, useEffect, useState } from 'react'
 import { Card, Tab } from 'react-bootstrap'
 import { useRemoveBodyBorder } from '../../Components/Common/Methods'
 import styles from '../../Salarycomparison/Common/Comparison.module.scss'
@@ -24,7 +24,11 @@ import {
 import { getLoggedInUser } from '../../pages/api/companiesLite'
 import { getUserTempToken } from '../../pages/api/onboarding'
 import { usePathname } from 'next/navigation'
-import { clearSalary } from '../../stores/slices/salarySlice'
+import {
+  clearSalary,
+  setCurrentSalary,
+  setExpectedSalary,
+} from '../../stores/slices/salarySlice'
 import ModalOverlay from '../../Onboarding/Common/screenOverlay'
 interface SalaryComponent {
   value: number
@@ -69,12 +73,93 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
   const [activeTab, setActiveTab] = useState(0)
   const [userTemp, setUserTemp] = useState<string | null>(null)
 
+  // SEPARATE STATES for companies in each tab
+  const [currentSalaryCompanies, setCurrentSalaryCompanies] = useState<
+    string[]
+  >([])
+  const [expectedSalaryCompanies, setExpectedSalaryCompanies] = useState<
+    string[]
+  >([])
+  const [isCompaniesAutoPopulated, setIsCompaniesAutoPopulated] =
+    useState(false)
+  const [hasAutoPopulated, setHasAutoPopulated] = useState(false)
+
+  const [hasSeenExpectedSalaryPrompt, setHasSeenExpectedSalaryPrompt] =
+    useState(false)
+
   const currentSalaryData = useSelector(
     (state: RootState) => state.salary.currentSalary,
   )
   const expectedSalaryData = useSelector(
     (state: RootState) => state.salary.expectedSalary,
   )
+
+  // Handle companies change for CURRENT salary
+  const handleCurrentSalaryCompaniesChange = useCallback(
+    (companies: string[]) => {
+      setCurrentSalaryCompanies(companies)
+
+      if (currentSalaryData) {
+        const updatedCurrentSalary = {
+          ...currentSalaryData,
+          selectedCompanies: companies,
+        }
+        dispatch(setCurrentSalary(updatedCurrentSalary))
+      }
+    },
+    [currentSalaryData, dispatch],
+  )
+
+  // Handle companies change for EXPECTED salary
+  const handleExpectedSalaryCompaniesChange = useCallback(
+    (companies: string[]) => {
+      setExpectedSalaryCompanies(companies)
+
+      // If user modifies companies, mark as no longer auto-populated
+      if (isCompaniesAutoPopulated) {
+        setIsCompaniesAutoPopulated(false)
+      }
+
+      // Update Redux without causing re-render loop
+      if (expectedSalaryData) {
+        const updatedExpectedSalary = {
+          ...expectedSalaryData,
+          selectedCompanies: companies,
+        }
+        dispatch(setExpectedSalary(updatedExpectedSalary))
+      }
+    },
+    [expectedSalaryData, isCompaniesAutoPopulated, dispatch],
+  )
+
+  useEffect(() => {
+    if (
+      activeTab === 1 &&
+      currentSalaryCompanies.length > 0 &&
+      expectedSalaryCompanies.length === 0 &&
+      !hasAutoPopulated
+    ) {
+      setExpectedSalaryCompanies([...currentSalaryCompanies])
+      setIsCompaniesAutoPopulated(true)
+      setHasAutoPopulated(true)
+
+      // Also update Redux for expected salary
+      if (expectedSalaryData) {
+        const updatedExpectedSalary = {
+          ...expectedSalaryData,
+          selectedCompanies: [...currentSalaryCompanies],
+        }
+        dispatch(setExpectedSalary(updatedExpectedSalary))
+      }
+    }
+  }, [
+    activeTab,
+    currentSalaryCompanies,
+    expectedSalaryCompanies,
+    hasAutoPopulated,
+    expectedSalaryData,
+    dispatch,
+  ])
 
   // -------------------------
   // Fetch user / temp id
@@ -119,7 +204,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
     }
   }, [userLoggedIn])
 
-  const showOverlay =  userDetailsLoading || dataLoading
+  const showOverlay = userDetailsLoading || dataLoading
   useEffect(() => {
     if (paymentStatus === 'success') {
       dispatch(clearSalary())
@@ -190,8 +275,6 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
     return salaryPayload
   }
 
-
-
   const handleMakePayment = () => {
     if (!isCurrentSalaryValid) {
       setActiveTab(0)
@@ -201,7 +284,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
       setActiveTab(1)
       return
     }
-    if (!expectedSalaryData) {
+    if (!expectedSalaryData && !hasSeenExpectedSalaryPrompt) {
       setConfirmMessage(
         <span>
           You have not filled the <strong>Expected Salary</strong> fields.
@@ -212,103 +295,112 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
       setConfirmModalOpen(true)
       return
     }
+    if (!expectedSalaryData && hasSeenExpectedSalaryPrompt) {
+      setActiveTab(1)
+      return
+    }
     setPaymentModalOpen(true)
     setPaymentStatus('idle')
   }
   const userType = pathname.split('/')[1]
 
+  const handlePaymentConfirm = async (paymentFormData: any) => {
+    console.log('Starting payment confirmation...', paymentFormData)
+    setPaymentStatus('processing')
 
-const handlePaymentConfirm = async (paymentFormData: any) => {
-  console.log('Starting payment confirmation...', paymentFormData);
-  setPaymentStatus('processing');
+    try {
+      // 1. Create salary comparison first
+      const salaryData = prepareSalaryData()
+      const createResponse = await createSalaryComparison(
+        salaryData,
+        userTemp,
+        userLoggedIn,
+        userType,
+      )
 
-  try {
-    // 1. Create salary comparison first
-    const salaryData = prepareSalaryData();
-    const createResponse = await createSalaryComparison(
-      salaryData,
-      userTemp,
-      userLoggedIn,
-      userType,
-    );
+      const salaryCompId = createResponse?.data?._id
+      if (salaryCompId) {
+        localStorage.setItem('salaryCompId', salaryCompId)
+      }
+      let paymentData
 
-    const salaryCompId = createResponse?.data?._id;
-    if (salaryCompId) {
-      localStorage.setItem('salaryCompId', salaryCompId);
+      if (paymentFormData.method === 'saved') {
+        // Saved card payment
+        paymentData = {
+          save_card: true,
+          customerProfileId: paymentFormData.customerProfileId,
+          paymentProfileId: paymentFormData.paymentProfileId,
+          sal_id: salaryCompId,
+          amount: 1.0,
+          name_on_card: paymentFormData.name_on_card,
+          card_type: paymentFormData.card_type,
+        }
+      } else {
+        // New card payment
+        paymentData = preparePaymentData(paymentFormData, salaryCompId)
+      }
+
+      console.log('Sending payment data to backend:', {
+        ...paymentData,
+        card_number: paymentData.card_number
+          ? '***' + paymentData.card_number.slice(-4)
+          : 'NOT_USED',
+        cvv: paymentData.cvv ? '***' : 'NOT_USED',
+        opaque_data_value: paymentData.opaque_data_value
+          ? 'TOKEN_PRESENT'
+          : 'NOT_USED',
+        customerProfileId: paymentData.customerProfileId || 'NOT_USED',
+        paymentProfileId: paymentData.paymentProfileId || 'NOT_USED',
+      })
+
+      // 3. Make payment API call
+      await makePayment(paymentData, userTemp, userLoggedIn)
+
+      setPaymentStatus('success')
+      console.log('Payment completed successfully')
+    } catch (error) {
+      console.error('Payment process failed:', error)
+      setPaymentStatus('error')
     }
-    let paymentData;
-    
-    if (paymentFormData.method === 'saved') {
-      // Saved card payment
-      paymentData = {
-        save_card: true,
-        customerProfileId: paymentFormData.customerProfileId,
-        paymentProfileId: paymentFormData.paymentProfileId,
+  }
+
+  const preparePaymentData = (formData: any, salaryCompId: string | null) => {
+    if (formData.method === 'saved') {
+      return {
+        ...formData,
+        sal_id: salaryCompId,
+      }
+    }
+
+    // New card payment
+    if (formData.opaqueData) {
+      return {
         sal_id: salaryCompId,
         amount: 1.0,
-        name_on_card: paymentFormData.name_on_card,
-        card_type: paymentFormData.card_type,
-      };
+        opaque_data_descriptor: formData.opaqueData.dataDescriptor,
+        opaque_data_value: formData.opaqueData.dataValue,
+        card_type: formData.cardType || 'debit',
+        name_on_card: formData.cardName,
+        save_payment_details: formData.saveCard || false,
+      }
     } else {
-      // New card payment
-      paymentData = preparePaymentData(paymentFormData, salaryCompId);
+      console.warn(
+        'Using raw card data - this should only happen in development',
+      )
+      return {
+        sal_id: salaryCompId,
+        card_type: 'debit',
+        amount: 1.0,
+        card_number: formData.cardNumber,
+        name_on_card: formData.cardName,
+        expiration_date: formData.expiry
+          ? formData.expiry.replace('/', '-')
+          : '09-27',
+        cvv: formData.cvc || '123',
+        save_payment_details: formData.saveCard || false,
+      }
     }
-    
-    console.log('Sending payment data to backend:', {
-      ...paymentData,
-      card_number: paymentData.card_number ? '***' + paymentData.card_number.slice(-4) : 'NOT_USED',
-      cvv: paymentData.cvv ? '***' : 'NOT_USED',
-      opaque_data_value: paymentData.opaque_data_value ? 'TOKEN_PRESENT' : 'NOT_USED',
-      customerProfileId: paymentData.customerProfileId || 'NOT_USED',
-      paymentProfileId: paymentData.paymentProfileId || 'NOT_USED'
-    });
-
-    // 3. Make payment API call
-    await makePayment(paymentData, userTemp, userLoggedIn);
-
-    setPaymentStatus('success');
-    console.log('Payment completed successfully');
-    
-  } catch (error) {
-    console.error('Payment process failed:', error);
-    setPaymentStatus('error');
-  } 
-}
-
-const preparePaymentData = (formData: any, salaryCompId: string | null) => {
-
-  if (formData.method === 'saved') {
-    return {
-      ...formData,
-      sal_id: salaryCompId
-    };
   }
-
-  // New card payment
-  if (formData.opaqueData) {
-    return {
-      sal_id: salaryCompId,
-      amount: 1.0,
-      opaque_data_descriptor: formData.opaqueData.dataDescriptor,
-      opaque_data_value: formData.opaqueData.dataValue,
-      card_type: formData.cardType || 'debit',
-      name_on_card: formData.cardName,
-      save_payment_details: formData.saveCard || false
-    };
-  } else {
-    console.warn('Using raw card data - this should only happen in development');
-    return {
-      sal_id: salaryCompId,
-      card_type: 'debit',
-      amount: 1.0,
-      card_number: formData.cardNumber,
-      name_on_card: formData.cardName,
-      expiration_date: formData.expiry ? formData.expiry.replace('/', '-') : '09-27',
-      cvv: formData.cvc || '123',
-      save_payment_details: formData.saveCard || false
-    };
-  }
-}
 
   const handlePaymentClose = () => {
     if (paymentStatus !== 'processing') {
@@ -321,18 +413,20 @@ const preparePaymentData = (formData: any, salaryCompId: string | null) => {
     currentSalaryData?.cash_bonus &&
     currentSalaryData?.stock_grant &&
     currentSalaryData?.role &&
-    currentSalaryData?.selectedCompanies?.length >= 6
+    currentSalaryCompanies.length >= 6
 
   const isExpectedSalaryValid =
     expectedSalaryData?.base_salary &&
     expectedSalaryData?.cash_bonus &&
     expectedSalaryData?.stock_grant &&
     expectedSalaryData?.role &&
-    expectedSalaryData?.selectedCompanies?.length >= 6
+    expectedSalaryCompanies.length >= 6
 
   const disablePayment = userLoggedIn
     ? !isCurrentSalaryValid || !isExpectedSalaryValid
-    : !isCurrentSalaryValid || (!!expectedSalaryData && !isExpectedSalaryValid)
+    : !isCurrentSalaryValid ||
+      (!!expectedSalaryData && !isExpectedSalaryValid) ||
+      (!expectedSalaryData && hasSeenExpectedSalaryPrompt)
 
   const tabsData = [
     { title: 'Current Salary', key: 'Current' },
@@ -341,15 +435,29 @@ const preparePaymentData = (formData: any, salaryCompId: string | null) => {
 
   const TabContentComponent =
     activeTab === 0
-      ? () => <CurrentSalary data={jobrole} curCompany={curCompany} />
+      ? () => (
+          <CurrentSalary
+            data={jobrole}
+            curCompany={curCompany}
+            selectedCompanies={currentSalaryCompanies}
+            onCompaniesChange={handleCurrentSalaryCompaniesChange}
+            isCompaniesAutoPopulated={false}
+          />
+        )
       : () => (
           <ExpectedSalary
             data={jobrole}
             curCompany={curCompany}
             currentSalaryData={currentSalaryData}
+            selectedCompanies={expectedSalaryCompanies}
+            onCompaniesChange={handleExpectedSalaryCompaniesChange}
+            isCompaniesAutoPopulated={isCompaniesAutoPopulated}
           />
         )
-
+  const selectedCount =
+    activeTab === 0
+      ? currentSalaryCompanies.length
+      : expectedSalaryCompanies.length
   return (
     <>
       <div className={`${styles.main_layout}`}>
@@ -387,11 +495,7 @@ const preparePaymentData = (formData: any, salaryCompId: string | null) => {
       </div>
 
       <Footer
-        selectedCount={
-          activeTab === 0
-            ? currentSalaryData?.selectedCompanies?.length || 0
-            : expectedSalaryData?.selectedCompanies?.length || 0
-        }
+        selectedCount={selectedCount}
         totalCount={10}
         onMakePayment={handleMakePayment}
         disabled={disablePayment || dataLoading}
@@ -407,6 +511,7 @@ const preparePaymentData = (formData: any, salaryCompId: string | null) => {
         }}
         onRedirect={() => {
           setActiveTab(1)
+          setHasSeenExpectedSalaryPrompt(true)
           setConfirmModalOpen(false)
         }}
       />

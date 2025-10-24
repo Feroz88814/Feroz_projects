@@ -36,7 +36,6 @@ const CurrentSalary = ({
   curCompany, 
   selectedCompanies, 
   onCompaniesChange,
-  isCompaniesAutoPopulated 
 }: CurrentSalaryProps) => {
   const dispatch = useDispatch()
   const options = data?.options?.roles || []
@@ -300,27 +299,7 @@ const CurrentSalary = ({
                         ${total.toLocaleString()}
                       </span>
                     </h5>
-                    
-                    {selectedCompanies.length > 0 && (
-                      <div className="mt-3">
-                        <h6 className="fw-semibold">
-                          Selected Companies ({selectedCompanies.length})
-                          {isCompaniesAutoPopulated && (
-                            <span className="text-success ms-2">
-                              <i className="bi bi-check-circle me-1"></i>
-                              Auto-populated
-                            </span>
-                          )}
-                        </h6>
-                        <div className="d-flex flex-wrap gap-2">
-                          {selectedCompanies.map((company, index) => (
-                            <span key={index} className="badge bg-primary">
-                              {company}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
+
                   </div>
                 </Card.Body>
               </Card>

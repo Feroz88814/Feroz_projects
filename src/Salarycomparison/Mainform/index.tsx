@@ -84,10 +84,8 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
 
   // Handle companies change for CURRENT salary
   const handleCurrentSalaryCompaniesChange = useCallback((companies: string[]) => {
-    console.log('🏢 Current Salary Companies changed:', companies)
     setCurrentSalaryCompanies(companies)
     
-    // Update Redux without causing re-render loop
     if (currentSalaryData) {
       const updatedCurrentSalary = {
         ...currentSalaryData,
@@ -99,7 +97,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
 
   // Handle companies change for EXPECTED salary
   const handleExpectedSalaryCompaniesChange = useCallback((companies: string[]) => {
-    console.log('🏢 Expected Salary Companies changed:', companies)
+
     setExpectedSalaryCompanies(companies)
     
     // If user modifies companies, mark as no longer auto-populated
