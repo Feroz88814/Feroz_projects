@@ -477,10 +477,15 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
         cardCode: values.cvc,
       }
 
+      // const authData = {
+      //   clientKey:
+      //     '49nRa4vyWsU7K6ED6hs7KA7J3U7A5Cuu6AT5Xn2fEgK72eQXp6cMhPzdngZDCsd8',
+      //   apiLoginID: '6Lbqj6w7G8EB',
+      // }
       const authData = {
         clientKey:
-          '49nRa4vyWsU7K6ED6hs7KA7J3U7A5Cuu6AT5Xn2fEgK72eQXp6cMhPzdngZDCsd8',
-        apiLoginID: '6Lbqj6w7G8EB',
+          '5Px6Vh4F8D6QGewexEt69F9qV2kJcnj7662yhrS6dDyBRWjRzbxm958rH8V97Z3a',
+        apiLoginID: '9VfzX87Ybv',
       }
       console.log(
         'authdata.clientkey',
