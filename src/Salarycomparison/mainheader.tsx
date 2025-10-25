@@ -14,6 +14,20 @@ const MainHeader = ({}) => {
   const isSalaryPage = router.pathname === '/salarycomparison'
   const rolebenchmark = router.pathname === '/salarycomparison/rolebenchmarked'
 
+  const [userType, setUserType] = React.useState<any>(null)
+  React.useEffect(() => {
+    const type = localStorage.getItem('pathName')
+    setUserType(type || 'executives')
+  }, [])
+
+  const getTooltipContent = () => {
+    if (userType === 'executives') {
+      return 'Join Actualized for free to access C-Suite opportunities effortlessly, while staying current with the latest salary and performance data.'
+    } else {
+      return 'Acquire C-suite talent. Maintain a live succession bench. Benchmark pay and performance of your leadership team'
+    }
+  }
+
   return (
     <header
       className={`${
@@ -44,9 +58,7 @@ const MainHeader = ({}) => {
                 id="why-actualized-tooltip"
                 className="comparisonTooltip"
               >
-                Join Actualized for free to access C-Suite opportunities
-                effortlessly, while staying current with the latest salary and
-                performance data.
+                {getTooltipContent()}
               </Tooltip>
             }
           >
@@ -58,7 +70,10 @@ const MainHeader = ({}) => {
             </span>
           </OverlayTrigger>
 
-          <button className="act-btn act-btn-primary fs-14">
+          <button
+            className="act-btn act-btn-primary fs-14"
+            onClick={() => (window.location.href = 'https://actualized.ai')}
+          >
             Join Actualized today!
           </button>
         </div>

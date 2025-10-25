@@ -45,7 +45,7 @@ const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
           </div>
 
           <div className="text-center mt-3">
-            <button className="act-btn" onClick={onClose}>
+            <button className="act-btn text-primary-emphasis" onClick={onClose}>
               Cancel
             </button>
           </div>

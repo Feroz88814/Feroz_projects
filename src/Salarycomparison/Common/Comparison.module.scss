@@ -365,7 +365,10 @@
     width: 100%;
 
     .searchInput {
-      padding-left: 25px !important; // creates space for the icon
+      padding-left: 35px !important; // creates space for the icon
+    }
+    .search_label{
+      margin-left: 2rem;
     }
   }
 }

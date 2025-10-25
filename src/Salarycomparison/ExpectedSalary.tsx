@@ -224,6 +224,7 @@ const ExpectedSalary = ({
                         options={options}
                         isClearable={!isRoleFromCurrentSalary}
                       />
+                      <div className="text-muted fs-14 mt-1">Role is auto-filled from your Current Salary selection</div>
                     </div>
 
                     {salaryFields.map(({ field, label }) => (

@@ -330,7 +330,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
     if (!expectedSalaryData && !hasSeenExpectedSalaryPrompt) {
       setConfirmMessage(
         <span>
-          You have not filled the <strong>Expected Salary</strong> fields.
+          You have not filled the <strong>‘Expected Salary’</strong> fields.
           <br />
           Please fill them before continuing.
         </span>,
@@ -453,7 +453,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
   const tabsData = [
     { title: 'Current Salary', key: 'Current' },
     {
-      title: userType === 'executives' ? 'Expected Salary' : 'Targeted Salary',
+      title: userType === 'executives' ? 'Expected Salary' : 'Target Salary',
       key: 'Expected',
     },
   ]

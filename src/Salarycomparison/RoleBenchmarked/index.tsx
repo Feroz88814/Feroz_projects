@@ -28,7 +28,6 @@ const RoleBenchmarked = () => {
   useRemoveBodyBorder()
 
   const [loading, setLoading] = useState(false)
-  const [download, setDownload] = useState(false)
   const [name, setName] = useState<any>()
   const [showDownloadCard, setShowDownloadCard] = useState(false)
   const [salaryData, setSalaryData] = useState<any>(null)
@@ -249,37 +248,9 @@ const RoleBenchmarked = () => {
     })
   }
 
-  // Direct download function
-  const downloadPdf = async () => {
-    try {
-      const fullPdfBlob = await generateFullPdf()
-      downloadPdfLocally(fullPdfBlob)
-    } catch (error) {
-      console.error('Error generating PDF:', error)
-      showToast('Failed to download PDF. Please try again.', 'error')
-    }
-  }
-
   const downloadInsight = () => {
-    if (userLoggedIn) {
-      setShowDownloadCard(!showDownloadCard)
-    } else {
-      setDownload(true)
-      setLoading(true)
-
-      setTimeout(() => {
-        downloadPdf()
-          .then(() => {
-            setLoading(false)
-            setDownload(false)
-          })
-          .catch((error) => {
-            console.error('Download failed:', error)
-            setLoading(false)
-            setDownload(false)
-          })
-      }, 1000)
-    }
+    // Show download card for all users when clicking download report
+    setShowDownloadCard(!showDownloadCard)
   }
 
   const closeDownloadCard = () => {
@@ -314,7 +285,6 @@ const RoleBenchmarked = () => {
                 </Tooltip>
               )}
               delay={{ show: 250, hide: 250 }}
-              show={download ? true : false}
               defaultShow={false}
               placement={isDesktop ? 'left' : 'bottom'}
             >
@@ -353,7 +323,6 @@ const RoleBenchmarked = () => {
         }}
       >
         <MarketContent
-          download={download}
           salaryData={salaryData}
           dataLoading={dataLoading}
         />

@@ -60,7 +60,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
   const dispatch = useDispatch()
   const jobrole = data || { options: { roles: [] } }
   const pathname = usePathname()
-  const [userDetailsLoading, setUserDetailsLoading] = useState(false) 
+  const [userDetailsLoading, setUserDetailsLoading] = useState(false)
   const { userLoggedIn } = React.useContext(CommonContext)
   const [isPaymentModalOpen, setPaymentModalOpen] = useState(false)
   const [isConfirmModalOpen, setConfirmModalOpen] = useState(false)
@@ -73,13 +73,22 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
   const [userTemp, setUserTemp] = useState<string | null>(null)
 
   // SEPARATE STATES for companies in each tab
-  const [currentSalaryCompanies, setCurrentSalaryCompanies] = useState<string[]>([])
-  const [expectedSalaryCompanies, setExpectedSalaryCompanies] = useState<string[]>([])
+  const [currentSalaryCompanies, setCurrentSalaryCompanies] = useState<
+    string[]
+  >([])
+  const [expectedSalaryCompanies, setExpectedSalaryCompanies] = useState<
+    string[]
+  >([])
   const [isCompaniesAutoPopulated, setIsCompaniesAutoPopulated] = useState(true)
-  const [hasUserModifiedExpectedCompanies, setHasUserModifiedExpectedCompanies] = useState(false)
-  const [hasUserModifiedExpectedRole, setHasUserModifiedExpectedRole] = useState(false)
+  const [
+    hasUserModifiedExpectedCompanies,
+    setHasUserModifiedExpectedCompanies,
+  ] = useState(false)
+  const [hasUserModifiedExpectedRole, setHasUserModifiedExpectedRole] =
+    useState(false)
 
-  const [hasSeenExpectedSalaryPrompt, setHasSeenExpectedSalaryPrompt] = useState(false)
+  const [hasSeenExpectedSalaryPrompt, setHasSeenExpectedSalaryPrompt] =
+    useState(false)
 
   const currentSalaryData = useSelector(
     (state: RootState) => state.salary.currentSalary,
@@ -89,16 +98,61 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
   )
 
   // Handle companies change for CURRENT salary - ALWAYS update expected salary if not manually modified
-  const handleCurrentSalaryCompaniesChange = useCallback((companies: string[]) => {
-    console.log('Current Salary Companies changed:', companies)
-    setCurrentSalaryCompanies(companies)
-    
-    // ALWAYS auto-update expected salary companies if they haven't been manually modified
-    if (!hasUserModifiedExpectedCompanies) {
-      console.log('Auto-updating Expected Salary companies from Current Salary changes')
+  const handleCurrentSalaryCompaniesChange = useCallback(
+    (companies: string[]) => {
+      console.log('Current Salary Companies changed:', companies)
+      setCurrentSalaryCompanies(companies)
+
+      // ALWAYS auto-update expected salary companies if they haven't been manually modified
+      if (!hasUserModifiedExpectedCompanies) {
+        console.log(
+          'Auto-updating Expected Salary companies from Current Salary changes',
+        )
+        setExpectedSalaryCompanies(companies)
+        setIsCompaniesAutoPopulated(true)
+
+        // Update Redux for expected salary
+        if (expectedSalaryData) {
+          const updatedExpectedSalary = {
+            ...expectedSalaryData,
+            selectedCompanies: companies,
+          }
+          dispatch(setExpectedSalary(updatedExpectedSalary))
+        }
+      }
+
+      // Update Redux for current salary
+      if (currentSalaryData) {
+        const updatedCurrentSalary = {
+          ...currentSalaryData,
+          selectedCompanies: companies,
+        }
+        dispatch(setCurrentSalary(updatedCurrentSalary))
+      }
+    },
+    [
+      currentSalaryData,
+      expectedSalaryData,
+      dispatch,
+      hasUserModifiedExpectedCompanies,
+    ],
+  )
+
+  // Handle companies change for EXPECTED salary
+  const handleExpectedSalaryCompaniesChange = useCallback(
+    (companies: string[]) => {
+      console.log('Expected Salary Companies changed:', companies)
       setExpectedSalaryCompanies(companies)
-      setIsCompaniesAutoPopulated(true)
-      
+
+      // Mark that user has manually modified expected companies
+      if (!hasUserModifiedExpectedCompanies) {
+        console.log(
+          'User manually modified Expected Salary companies - disabling auto-population',
+        )
+        setHasUserModifiedExpectedCompanies(true)
+        setIsCompaniesAutoPopulated(false)
+      }
+
       // Update Redux for expected salary
       if (expectedSalaryData) {
         const updatedExpectedSalary = {
@@ -107,47 +161,22 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
         }
         dispatch(setExpectedSalary(updatedExpectedSalary))
       }
-    }
-    
-    // Update Redux for current salary
-    if (currentSalaryData) {
-      const updatedCurrentSalary = {
-        ...currentSalaryData,
-        selectedCompanies: companies,
-      }
-      dispatch(setCurrentSalary(updatedCurrentSalary))
-    }
-  }, [currentSalaryData, expectedSalaryData, dispatch, hasUserModifiedExpectedCompanies])
-
-  // Handle companies change for EXPECTED salary
-  const handleExpectedSalaryCompaniesChange = useCallback((companies: string[]) => {
-    console.log('Expected Salary Companies changed:', companies)
-    setExpectedSalaryCompanies(companies)
-    
-    // Mark that user has manually modified expected companies
-    if (!hasUserModifiedExpectedCompanies) {
-      console.log('User manually modified Expected Salary companies - disabling auto-population')
-      setHasUserModifiedExpectedCompanies(true)
-      setIsCompaniesAutoPopulated(false)
-    }
-    
-    // Update Redux for expected salary
-    if (expectedSalaryData) {
-      const updatedExpectedSalary = {
-        ...expectedSalaryData,
-        selectedCompanies: companies,
-      }
-      dispatch(setExpectedSalary(updatedExpectedSalary))
-    }
-  }, [expectedSalaryData, dispatch, hasUserModifiedExpectedCompanies])
+    },
+    [expectedSalaryData, dispatch, hasUserModifiedExpectedCompanies],
+  )
 
   // Sync role from current salary to expected salary when current salary role changes
   useEffect(() => {
-    if (currentSalaryData?.role && 
-        currentSalaryData.role !== expectedSalaryData?.role &&
-        !hasUserModifiedExpectedRole) {
-      console.log('Auto-updating Expected Salary role from Current Salary:', currentSalaryData.role)
-      
+    if (
+      currentSalaryData?.role &&
+      currentSalaryData.role !== expectedSalaryData?.role &&
+      !hasUserModifiedExpectedRole
+    ) {
+      console.log(
+        'Auto-updating Expected Salary role from Current Salary:',
+        currentSalaryData.role,
+      )
+
       // Update Redux for expected salary with new role
       if (expectedSalaryData) {
         const updatedExpectedSalary = {
@@ -157,18 +186,24 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
         dispatch(setExpectedSalary(updatedExpectedSalary))
       }
     }
-  }, [currentSalaryData?.role, expectedSalaryData, dispatch, hasUserModifiedExpectedRole])
+  }, [
+    currentSalaryData?.role,
+    expectedSalaryData,
+    dispatch,
+    hasUserModifiedExpectedRole,
+  ])
 
   // Auto-populate expected salary companies from current salary when switching to expected salary tab
   useEffect(() => {
-    if (activeTab === 1 && 
-        currentSalaryCompanies.length > 0 && 
-        expectedSalaryCompanies.length === 0 &&
-        !hasUserModifiedExpectedCompanies) {
-    
+    if (
+      activeTab === 1 &&
+      currentSalaryCompanies.length > 0 &&
+      expectedSalaryCompanies.length === 0 &&
+      !hasUserModifiedExpectedCompanies
+    ) {
       setExpectedSalaryCompanies([...currentSalaryCompanies])
       setIsCompaniesAutoPopulated(true)
-      
+
       // Also update Redux for expected salary
       if (expectedSalaryData) {
         const updatedExpectedSalary = {
@@ -178,49 +213,62 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
         dispatch(setExpectedSalary(updatedExpectedSalary))
       }
     }
-  }, [activeTab, currentSalaryCompanies, expectedSalaryCompanies, hasUserModifiedExpectedCompanies, expectedSalaryData, dispatch])
+  }, [
+    activeTab,
+    currentSalaryCompanies,
+    expectedSalaryCompanies,
+    hasUserModifiedExpectedCompanies,
+    expectedSalaryData,
+    dispatch,
+  ])
 
   // Initialize companies from Redux if available
   useEffect(() => {
-    if (currentSalaryData?.selectedCompanies && currentSalaryCompanies.length === 0) {
+    if (
+      currentSalaryData?.selectedCompanies &&
+      currentSalaryCompanies.length === 0
+    ) {
       setCurrentSalaryCompanies(currentSalaryData.selectedCompanies)
     }
   }, [currentSalaryData?.selectedCompanies, currentSalaryCompanies.length])
 
   useEffect(() => {
-    if (expectedSalaryData?.selectedCompanies && expectedSalaryCompanies.length === 0) {
+    if (
+      expectedSalaryData?.selectedCompanies &&
+      expectedSalaryCompanies.length === 0
+    ) {
       setExpectedSalaryCompanies(expectedSalaryData.selectedCompanies)
     }
   }, [expectedSalaryData?.selectedCompanies, expectedSalaryCompanies.length])
 
   // Fetch user / temp id
   useEffect(() => {
-    const fetchUserData = async () => {
-      const loggedInUser: any = getLoggedInUser()
-      
-      if (loggedInUser) {
-        setUserDetailsLoading(true)
-        try {
-          const userDetails: any = localStorage.getItem('userDetails')
-          console.log(userDetails)
+    const loggedInUser: any = getLoggedInUser()
 
-          const res: any = await getUserdetails()
+    if (loggedInUser) {
+      setUserDetailsLoading(true)
+
+      getUserdetails()
+        .then((res: any) => {
           const userData = res?.data?.data?.[0]
           if (userData) {
             setCurCompany({
-              role: userData.user_role,
-              base_salary: userData.annual_base_salary,
-              cash_bonus: userData.cash_bonus,
-              stock_grant: userData.stock_grant,
+              role: userData.designation,
+              //   base_salary: userData.annual_base_salary,
+              //   cash_bonus: userData.cash_bonus,
+              //   stock_grant: userData.stock_grant,
             })
           }
-        } catch (err) {
+        })
+        .catch((err) => {
           console.error('Error fetching user details:', err)
-        } finally {
+        })
+        .finally(() => {
           setUserDetailsLoading(false)
-        }
-      } else {
-        setUserDetailsLoading(true)
+        })
+    } else {
+      setUserDetailsLoading(true)
+      const fetchTempUser = async () => {
         try {
           const tempToken = await getUserTempToken()
           setUserTemp(tempToken?.data?.data?.[0].user_temp_id)
@@ -230,14 +278,12 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
           setUserDetailsLoading(false)
         }
       }
+      fetchTempUser()
     }
-
-    fetchUserData()
   }, [userLoggedIn])
-
   const showOverlay = userDetailsLoading || dataLoading
 
- useEffect(() => {
+  useEffect(() => {
     if (paymentStatus === 'success') {
       const timer = setTimeout(() => {
         dispatch(clearSalary())
@@ -251,7 +297,6 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
       return () => clearTimeout(timer)
     }
   }, [dispatch, paymentStatus, router])
-
 
   const prepareSalaryData = (): SalaryPayload => {
     const safeParseInt = (value: any): number =>
@@ -318,7 +363,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
     if (!expectedSalaryData && !hasSeenExpectedSalaryPrompt) {
       setConfirmMessage(
         <span>
-          You have not filled the <strong>Expected Salary</strong> fields.
+          You have not filled the <strong>‘Expected Salary’</strong> fields.
           <br />
           Please fill them before continuing.
         </span>,
@@ -333,26 +378,26 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
     setPaymentModalOpen(true)
     setPaymentStatus('idle')
   }
-const userType = pathname.split('/')[1]
+  const userType = pathname.split('/')[1]
   const handlePaymentConfirm = async (paymentFormData: any) => {
-    console.log('Starting payment confirmation...', paymentFormData);
-    setPaymentStatus('processing');
+    console.log('Starting payment confirmation...', paymentFormData)
+    setPaymentStatus('processing')
 
     try {
-      const salaryData = prepareSalaryData();
+      const salaryData = prepareSalaryData()
       const createResponse = await createSalaryComparison(
         salaryData,
         userTemp,
         userLoggedIn,
         userType,
-      );
+      )
 
-      const salaryCompId = createResponse?.data?._id;
+      const salaryCompId = createResponse?.data?._id
       if (salaryCompId) {
-        localStorage.setItem('salaryCompId', salaryCompId);
+        localStorage.setItem('salaryCompId', salaryCompId)
       }
-      
-      let paymentData;
+
+      let paymentData
       if (paymentFormData.method === 'saved') {
         paymentData = {
           save_card: true,
@@ -362,27 +407,26 @@ const userType = pathname.split('/')[1]
           amount: 1.0,
           name_on_card: paymentFormData.name_on_card,
           card_type: paymentFormData.card_type,
-        };
+        }
       } else {
-        paymentData = preparePaymentData(paymentFormData, salaryCompId);
+        paymentData = preparePaymentData(paymentFormData, salaryCompId)
       }
 
-      await makePayment(paymentData, userTemp, userLoggedIn);
-      setPaymentStatus('success');
-      console.log('Payment completed successfully');
-      
+      await makePayment(paymentData, userTemp, userLoggedIn)
+      setPaymentStatus('success')
+      console.log('Payment completed successfully')
     } catch (error) {
-      console.error('Payment process failed:', error);
-      setPaymentStatus('error');
-    } 
+      console.error('Payment process failed:', error)
+      setPaymentStatus('error')
+    }
   }
 
   const preparePaymentData = (formData: any, salaryCompId: string | null) => {
     if (formData.method === 'saved') {
       return {
         ...formData,
-        sal_id: salaryCompId
-      };
+        sal_id: salaryCompId,
+      }
     }
 
     if (formData.opaqueData) {
@@ -393,20 +437,24 @@ const userType = pathname.split('/')[1]
         opaque_data_value: formData.opaqueData.dataValue,
         card_type: formData.cardType || 'debit',
         name_on_card: formData.cardName,
-        save_payment_details: formData.saveCard || false
-      };
+        save_payment_details: formData.saveCard || false,
+      }
     } else {
-      console.warn('Using raw card data - this should only happen in development');
+      console.warn(
+        'Using raw card data - this should only happen in development',
+      )
       return {
         sal_id: salaryCompId,
         card_type: 'debit',
         amount: 1.0,
         card_number: formData.cardNumber,
         name_on_card: formData.cardName,
-        expiration_date: formData.expiry ? formData.expiry.replace('/', '-') : '09-27',
+        expiration_date: formData.expiry
+          ? formData.expiry.replace('/', '-')
+          : '09-27',
         cvv: formData.cvc || '123',
-        save_payment_details: formData.saveCard || false
-      };
+        save_payment_details: formData.saveCard || false,
+      }
     }
   }
 
@@ -440,14 +488,14 @@ const userType = pathname.split('/')[1]
 
   const tabsData = [
     { title: 'Current Salary', key: 'Current' },
-    {
-      title: userType === 'executives' ? 'Expected Salary' : 'Targeted Salary',
-      key: 'Expected',
-    },
+    { title: 'Target Salary', key: 'Expected' },
   ]
 
   // Get selected count based on active tab for Footer
-  const selectedCount = activeTab === 0 ? currentSalaryCompanies.length : expectedSalaryCompanies.length
+  const selectedCount =
+    activeTab === 0
+      ? currentSalaryCompanies.length
+      : expectedSalaryCompanies.length
 
   return (
     <>
@@ -464,7 +512,7 @@ const userType = pathname.split('/')[1]
             />
           ) : (
             <HeadingComponent
-              title="Personalized Salary Comparison"
+              title="Benchmark C-Suite Salary"
               backButton
             />
           )}
@@ -482,8 +530,8 @@ const userType = pathname.split('/')[1]
             </Card>
 
             {activeTab === 0 ? (
-              <CurrentSalary 
-                data={jobrole} 
+              <CurrentSalary
+                data={jobrole}
                 curCompany={curCompany}
                 selectedCompanies={currentSalaryCompanies}
                 onCompaniesChange={handleCurrentSalaryCompaniesChange}
@@ -502,7 +550,6 @@ const userType = pathname.split('/')[1]
             )}
           </Tab.Container>
         </div>
-
       </div>
 
       <Footer
@@ -535,7 +582,7 @@ const userType = pathname.split('/')[1]
         setPaymentStatus={setPaymentStatus}
         userType={'companies'}
       />
-      
+
       {showOverlay && <ModalOverlay />}
     </>
   )
