@@ -496,9 +496,8 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
       //   apiLoginID: '6Lbqj6w7G8EB',
       // }
       const authData = {
-        clientKey:
-          '5Px6Vh4F8D6QGewexEt69F9qV2kJcnj7662yhrS6dDyBRWjRzbxm958rH8V97Z3a',
-        apiLoginID: '9VfzX87Ybv',
+        clientKey:process.env.NEXT_PUBLIC_AUTHORIZE_NET_CLIENT_KEY,
+        apiLoginID: process.env.NEXT_PUBLIC_AUTHORIZE_NET_API_LOGIN_ID
       }
       console.log(
         'authdata.clientkey',
