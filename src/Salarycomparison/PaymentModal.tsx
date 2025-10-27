@@ -37,7 +37,7 @@ interface PaymentFormValues {
   cvc: string
   saveCard: boolean
   selectedCardId?: string
-    email?: string
+  email?: string
 }
 
 interface SavedCard {
@@ -102,6 +102,8 @@ const ExpiryField = ({ field, form, ...props }: any) => {
       e.preventDefault()
     }
   }
+
+
 
   return (
     <input
@@ -222,11 +224,12 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   setPaymentStatus,
   userType,
 }) => {
+  console.log("--userType--",userType)
   const { userLoggedIn } = React.useContext(CommonContext)
   const [selectedMethod, setSelectedMethod] = useState<'saved' | 'card'>(
     userLoggedIn ? 'saved' : 'card',
   )
-    const dispatch = useDispatch()
+  const dispatch = useDispatch()
   const [selectedCardId, setSelectedCardId] = useState<string>('')
   const [showSuccess, setShowSuccess] = useState(false)
   const [showError, setShowError] = useState(false)
@@ -236,7 +239,12 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   const [retryAttempt, setRetryAttempt] = useState(0)
   const [loadingCards, setLoadingCards] = useState(false)
 
-  // Delete card states
+  const [userRole, setUserRole] = React.useState<string | null>(null)
+
+  React.useEffect(() => {
+    const type = localStorage.getItem('pathName')
+    setUserRole(type || 'executives')
+  }, [])
   const [showDeleteModal, setShowDeleteModal] = useState(false)
   const [cardToDelete, setCardToDelete] = useState<SavedCard | null>(null)
   const [deletingCard, setDeletingCard] = useState(false)
@@ -254,7 +262,6 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
       if (typeof window !== 'undefined' && !window.Accept) {
         const script = document.createElement('script')
         script.type = 'text/javascript'
-
 
         //sandbox
         // For local development, you might need to use the test environment with HTTP
@@ -287,12 +294,12 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
           process.env.NEXT_PUBLIC_AUTHNET_ENV === 'SANDBOX'
         ) {
           // Sandbox / Test environment
-          script.src = 'https://jstest.authorize.net/v1/Accept.js';
-          console.log('Using sandbox/test environment');
+          script.src = 'https://jstest.authorize.net/v1/Accept.js'
+          console.log('Using sandbox/test environment')
         } else {
           // Production / Live environment
-          script.src = 'https://js.authorize.net/v1/Accept.js';
-          console.log('Using live/production environment');
+          script.src = 'https://js.authorize.net/v1/Accept.js'
+          console.log('Using live/production environment')
         }
 
         script.charset = 'utf-8'
@@ -463,7 +470,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
     cvc: '',
     saveCard: false,
     selectedCardId: '',
-    email:"",
+    email: '',
   }
 
   const processPaymentWithAuthorizeNet = async (
@@ -519,8 +526,8 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
       //   apiLoginID: '6Lbqj6w7G8EB',
       // }
       const authData = {
-        clientKey:process.env.NEXT_PUBLIC_AUTHORIZE_NET_CLIENT_KEY,
-        apiLoginID: process.env.NEXT_PUBLIC_AUTHORIZE_NET_API_LOGIN_ID
+        clientKey: process.env.NEXT_PUBLIC_AUTHORIZE_NET_CLIENT_KEY,
+        apiLoginID: process.env.NEXT_PUBLIC_AUTHORIZE_NET_API_LOGIN_ID,
       }
       console.log(
         'authdata.clientkey',
@@ -554,9 +561,9 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
     })
   }
   const handleFormSubmit = async (values: PaymentFormValues) => {
-        if (!userLoggedIn && values.email) {
-          dispatch(setUserEmail(values.email))
-        }
+    if (!userLoggedIn && values.email) {
+      dispatch(setUserEmail(values.email))
+    }
     console.log('Form submitted with values:', values)
 
     setPaymentStatus('processing')
@@ -680,11 +687,11 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   }
 
   const PaymentSchema = Yup.object().shape({
-        email: !userLoggedIn
-          ? Yup.string()
-              .email('Invalid email address')
-              .required('Email is required for new users')
-          : Yup.string(),
+    email: !userLoggedIn
+      ? Yup.string()
+          .email('Invalid email address')
+          .required('Email is required for new users')
+      : Yup.string(),
     cardName:
       selectedMethod === 'card'
         ? Yup.string().required('Name on card is required')
@@ -726,7 +733,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
     if (selectedMethod === 'saved') {
       setFormValid(selectedCardId !== '')
     } else {
-    const hasErrors = Object.keys(errors).length > 0
+      const hasErrors = Object.keys(errors).length > 0
       const allFieldsFilled = !userLoggedIn
         ? values.cardName &&
           values.cardNumber &&
@@ -1169,7 +1176,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                                   </div>
                                 </div>
                               </div>
-     {!userLoggedIn && (
+                              {!userLoggedIn && (
                                 <div className="col-md-12 mb-3 form-floating form-group">
                                   <Field
                                     type="email"
@@ -1218,14 +1225,12 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                               <div
                                 className={` comparisonHeading p-3 border rounded`}
                               >
-                                <div
-                                  className={`d-flex justify-content-between align-items-center`}
-                                >
+                                <div className="d-flex justify-content-between align-items-center">
                                   <span className="fs-18 fw-semibold">
                                     Total Amount to pay
                                   </span>
                                   <span className="linearheading_act-textgradient--slide__pJA7Q fs-24 fw-semibold">
-                                    $25
+                                    {userRole === 'companies' || userType === "companies" ? '$100' : '$25'}
                                   </span>
                                 </div>
                               </div>
@@ -1242,7 +1247,9 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
             {paymentStatus === 'idle' && !showError && (
               <div
                 className={`${styles.footer} `}
-                style={{ paddingBottom: userLoggedIn && !isDesktop ? '90px' : '' }}
+                style={{
+                  paddingBottom: userLoggedIn && !isDesktop ? '90px' : '',
+                }}
               >
                 <button
                   type="button"
