@@ -10,6 +10,8 @@ import { showToast, useWindowSize } from '../../Common/Methods'
 import { CommonContext } from '../../Common/GlobalContext'
 import router from 'next/router'
 import { authLogout } from '../../../pages/api/auth'
+import { useDispatch } from 'react-redux'
+import { clearSalary } from '../../../stores/slices/salarySlice'
 
 const NavbarCustom: React.FC<NavbarCustomProps> = ({
   authorName,
@@ -19,7 +21,7 @@ const NavbarCustom: React.FC<NavbarCustomProps> = ({
   profileimg,
 }) => {
   const { width } = useWindowSize()
-
+  const dispatch = useDispatch()
   const isDesktop = width >= 768
   const [isOpen, setIsOpen] = React.useState(false)
   const { setUserLoggedIn } = React.useContext(CommonContext)
@@ -29,6 +31,7 @@ const NavbarCustom: React.FC<NavbarCustomProps> = ({
     const logout = await authLogout()
     if (logout) {
       showToast('Logged out successfully', 'success')
+       dispatch(clearSalary());
       router.push('/')
     } else {
       showToast('Some things went wrong')

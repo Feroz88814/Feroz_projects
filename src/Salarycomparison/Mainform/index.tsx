@@ -1,6 +1,6 @@
 import React, { useState, useCallback, useEffect, ReactNode } from 'react'
 import { Card, Tab } from 'react-bootstrap'
-import { useRemoveBodyBorder } from '../../Components/Common/Methods'
+import { showToast, useRemoveBodyBorder } from '../../Components/Common/Methods'
 import styles from '../../Salarycomparison/Common/Comparison.module.scss'
 import CustomTabs from '../../Components/DashboardLayout/Common/customTabs'
 import Head from 'next/head'
@@ -20,6 +20,7 @@ import { getLoggedInUser } from '../../pages/api/dashboard'
 import {
   makePayment,
   createSalaryComparison,
+  shareSalaryReport,
 } from '../../pages/api/salaryComparison'
 import { clearSalary, setCurrentSalary, setExpectedSalary } from '../../stores/slices/salarySlice'
 import ModalOverlay from '../../Onboarding/Common/screenOverlay'
@@ -82,7 +83,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
   const expectedSalaryData = useSelector(
     (state: RootState) => state.salary.expectedSalary,
   )
-
+  const userEmail = useSelector((state: RootState) => state.salary.userEmail)
   // Handle companies change for CURRENT salary - ALWAYS update expected salary if not manually modified
   const handleCurrentSalaryCompaniesChange = useCallback((companies: string[]) => {
     console.log('Current Salary Companies changed:', companies)
@@ -232,32 +233,85 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
 
   const showOverlay = userDetailsLoading || dataLoading
 
-  useEffect(() => {
-    if (paymentStatus === 'success') {
-      console.log('Payment success detected, setting up redirect timer...');
-      
-      const redirectTimer = setTimeout(() => {
-        dispatch(clearSalary());
-        setActiveTab(0);
-        setCurrentSalaryCompanies([]);
-        setExpectedSalaryCompanies([]);
-        setIsCompaniesAutoPopulated(true);
-        setHasUserModifiedExpectedCompanies(false);
-        setHasUserModifiedExpectedRole(false);
+ const autoSendReport = async (email: string) => {
+    try {
+      const salaryCompId = localStorage.getItem('salaryCompId')
+      if (!salaryCompId) {
+        console.error('Salary comparison ID not found')
+        showToast('Failed to send report: Salary comparison ID not found', 'error')
+        return false
+      }
 
-        if (!userLoggedIn) {
-          router.push('/salarycomparison/rolebenchmarked');
-        } else {
-          router.push('/executive-dashboard/rolebenchmarked');
-        }
-      }, 2500); 
+      // Generate a unique report ID
+      const reportId = `auto_report_${Date.now()}_${Math.random()
+        .toString(36)
+        .substr(2, 9)}`
+      const reportUrl = `${window.location.origin}/salary-report/${reportId}`
 
-      return () => {
-        console.log('Cleaning up redirect timer');
-        clearTimeout(redirectTimer);
-      };
+      const shareData = {
+        entity_type: userType && !userLoggedIn ? userType : 'executives',
+        sal_id: salaryCompId,
+        email: email,
+        report_link: reportUrl,
+        report_type: 'auto_send', 
+        auto_generated: true,
+      }
+
+      const userTempId = userTemp || null
+
+      await shareSalaryReport(shareData, userTempId, userLoggedIn)
+      console.log('Report automatically sent to:', email)
+      showToast(`Report has been sent to ${email}`, 'success')
+      return true
+
+    } catch (error) {
+      console.error('Failed to auto-send report:', error)
+      showToast('Failed to send report. Please try again later.', 'error')
+      return false
     }
-  }, [paymentStatus, userLoggedIn, router, dispatch]);
+  }
+
+// Update the useEffect that handles payment success
+useEffect(() => {
+  if (paymentStatus === 'success') {
+
+    if (!userLoggedIn && userEmail) {
+      autoSendReport(userEmail).then(success => {
+        if (success) {
+          console.log('Email sent successfully');
+
+        } else {
+          console.log('Email sending failed');
+
+        }
+      });
+    }
+
+    const handleRedirect = () => {
+
+      dispatch(clearSalary());
+      setActiveTab(0);
+      setCurrentSalaryCompanies([]);
+      setExpectedSalaryCompanies([]);
+      setIsCompaniesAutoPopulated(true);
+      setHasUserModifiedExpectedCompanies(false);
+      setHasUserModifiedExpectedRole(false);
+
+      // Redirect
+      if (!userLoggedIn) {
+        router.push('/salarycomparison/rolebenchmarked');
+      } else {
+        router.push('/executive-dashboard/rolebenchmarked');
+      }
+    };
+
+    const redirectTimer = setTimeout(handleRedirect, 500);
+    
+    return () => {
+      clearTimeout(redirectTimer);
+    };
+  }
+}, [paymentStatus, userLoggedIn, userEmail, router, dispatch]);
 
   const [userType, setUserType] = React.useState<any>(null)
   React.useEffect(() => {

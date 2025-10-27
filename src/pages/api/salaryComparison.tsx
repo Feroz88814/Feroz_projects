@@ -1,17 +1,22 @@
 import axios from 'axios'
 import { base_url_sec, base_url_app } from './base'
 import Com_api from './companiesAuthactions'
-import api from './authActions' 
+import api from './authActions'
 import { extractDesignation } from '../../utils/salaryHelpers'
 
 const SALARY_BASE_URL = `${base_url_app}/salary-comp`
 
-
-export const getCompaniesWithDesignation = async (designation: string, search: string) => {
+export const getCompaniesWithDesignation = async (
+  designation: string,
+  search: string,
+) => {
   try {
-    const response = await axios.get(`${base_url_sec}/getCompaniesWithDesignation`, {
-      params: { designation, search },
-    })
+    const response = await axios.get(
+      `${base_url_sec}/getCompaniesWithDesignation`,
+      {
+        params: { designation, search },
+      },
+    )
     return response.data
   } catch (error: any) {
     console.error('Error fetching companies:', error)
@@ -19,22 +24,25 @@ export const getCompaniesWithDesignation = async (designation: string, search: s
   }
 }
 
-
 const makeApiRequest = async (
   endpoint: string,
   data: any,
   headers: any = {},
-  useComApi: boolean = false
+  useComApi: boolean = false,
 ) => {
   try {
     const apiInstance = useComApi ? Com_api : api
 
-    const response = await apiInstance.post(`${SALARY_BASE_URL}/${endpoint}`, data, {
-      headers: {
-        'Content-Type': 'application/json',
-        ...headers,
+    const response = await apiInstance.post(
+      `${SALARY_BASE_URL}/${endpoint}`,
+      data,
+      {
+        headers: {
+          'Content-Type': 'application/json',
+          ...headers,
+        },
       },
-    })
+    )
 
     console.log(` API Success (${endpoint}):`, response.data)
     return response.data
@@ -44,12 +52,10 @@ const makeApiRequest = async (
   }
 }
 
-
-
 export const makePayment = async (
   paymentData: any,
   userTempId?: string | null,
-  isLoggedIn?: boolean
+  isLoggedIn?: boolean,
 ) => {
   let endpoint = 'make-payment'
   const headers: any = {}
@@ -66,7 +72,6 @@ export const makePayment = async (
   return makeApiRequest(endpoint, paymentData, headers)
 }
 
-
 // -------------------------
 // Create Salary Comparison
 // -------------------------
@@ -74,7 +79,7 @@ export const createSalaryComparison = async (
   salaryData: any,
   userTempId?: string | null,
   isLoggedIn?: boolean,
-  userType?: string
+  userType?: string,
 ) => {
   let endpoint = 'create'
   const headers: any = {}
@@ -93,35 +98,46 @@ export const createSalaryComparison = async (
 export const getSalaryComparisonById = async (
   comparisonId: string,
   userTempId?: string | null,
-  isLoggedIn?: boolean
+  isLoggedIn?: boolean,
 ) => {
   try {
     const headers: any = {}
-    let endpoint = ""
+    let endpoint = ''
 
     if (isLoggedIn) {
       endpoint = `exist-user-getSal/${comparisonId}`
       console.log(`Fetching salary comparison for logged-in user: ${endpoint}`)
-      const response = await api.get(`${SALARY_BASE_URL}/${endpoint}`, { headers })
+      const response = await api.get(`${SALARY_BASE_URL}/${endpoint}`, {
+        headers,
+      })
       console.log('Logged-in user response:', response.data)
       return response.data
     } else if (userTempId) {
       endpoint = `new-user-getSal/${comparisonId}`
-      headers["x-clientfingerprint"] = userTempId
-      console.log(`Fetching salary comparison for guest user: ${endpoint}`, { userTempId })
-      const response = await Com_api.get(`${SALARY_BASE_URL}/${endpoint}`, { headers })
+      headers['x-clientfingerprint'] = userTempId
+      console.log(`Fetching salary comparison for guest user: ${endpoint}`, {
+        userTempId,
+      })
+      const response = await Com_api.get(`${SALARY_BASE_URL}/${endpoint}`, {
+        headers,
+      })
       console.log('Guest user response:', response.data)
       return response.data
     } else {
-      throw new Error("Unable to determine user type for fetching salary comparison")
+      throw new Error(
+        'Unable to determine user type for fetching salary comparison',
+      )
     }
   } catch (error: any) {
-    console.error(`Error in getSalaryComparisonById:`, error.response?.data || error.message)
+    console.error(
+      `Error in getSalaryComparisonById:`,
+      error.response?.data || error.message,
+    )
     throw error
   }
 }
 export const getExecutiveSalaryComparisonWithSelectedCompanies = async (
-  salaryData: any
+  salaryData: any,
 ) => {
   try {
     const designation = extractDesignation(salaryData.role)
@@ -142,7 +158,9 @@ export const getExecutiveSalaryComparisonWithSelectedCompanies = async (
   }
 }
 
-export const getExecutiveBonusComparisonWithSelectedCompanies = async (data: any) => {
+export const getExecutiveBonusComparisonWithSelectedCompanies = async (
+  data: any,
+) => {
   try {
     const designation = extractDesignation(data.role)
     const response = await axios.get(
@@ -153,7 +171,7 @@ export const getExecutiveBonusComparisonWithSelectedCompanies = async (data: any
           CashBonusVal: data.cashBonus,
           selected_companies: data.selectedCompanies.join('; '),
         },
-      }
+      },
     )
     return response.data
   } catch (error: any) {
@@ -162,7 +180,9 @@ export const getExecutiveBonusComparisonWithSelectedCompanies = async (data: any
   }
 }
 
-export const getExecutiveStockGrantComparisonWithSelectedCompanies = async (data: any) => {
+export const getExecutiveStockGrantComparisonWithSelectedCompanies = async (
+  data: any,
+) => {
   try {
     const designation = extractDesignation(data.role)
     const response = await axios.get(
@@ -173,7 +193,7 @@ export const getExecutiveStockGrantComparisonWithSelectedCompanies = async (data
           AnnualStockGrandVal: data.stockGrant,
           selected_companies: data.selectedCompanies.join('; '),
         },
-      }
+      },
     )
     return response.data
   } catch (error: any) {
@@ -193,7 +213,7 @@ export const getTotalCompensationPercentile = async (data: any) => {
           total_comp: data.total_comp,
           selected_companies: data.selectedCompanies.join('; '),
         },
-      }
+      },
     )
     return response.data
   } catch (error: any) {
@@ -202,76 +222,95 @@ export const getTotalCompensationPercentile = async (data: any) => {
   }
 }
 
-
 export const getCardDetails = async (userType: string = 'executives') => {
-  console.log("--userType--", userType)
+  console.log('--userType--', userType)
   try {
     const useComApi = userType === 'companies'
     const apiInstance = useComApi ? Com_api : api
-    console.log("--apiInstance--", apiInstance)
-    
-    console.log(`Fetching card details for userType: ${userType}, using API: ${useComApi ? 'Com_api' : 'api'}`)
-    
+    console.log('--apiInstance--', apiInstance)
+
+    console.log(
+      `Fetching card details for userType: ${userType}, using API: ${
+        useComApi ? 'Com_api' : 'api'
+      }`,
+    )
+
     // Add save_payment_details to request body
     const requestBody = {
-      save_payment_details: true
+      save_payment_details: true,
     }
-    
-    const response = await apiInstance.post(`${SALARY_BASE_URL}/get-card-details`, requestBody)
+
+    const response = await apiInstance.post(
+      `${SALARY_BASE_URL}/get-card-details`,
+      requestBody,
+    )
     console.log('get-card-details API response:', response.data)
     return response.data
   } catch (error: any) {
-    console.error('Error fetching card details:', error.response?.data || error.message)
+    console.error(
+      'Error fetching card details:',
+      error.response?.data || error.message,
+    )
     throw error
   }
 }
 
 export const shareSalaryReport = async (
   shareData: {
-    entity_type: string;
-    sal_id: string;
-    email: string;
-    report_link: string;
+    entity_type: string
+    sal_id: string
+    email: string
+    report_link: string
+    report_type?: string
+    auto_generated?: boolean
   },
   userTempId?: string | null,
-  isLoggedIn?: boolean
+  isLoggedIn?: boolean,
 ) => {
-  let endpoint = 'share-report';
-  const headers: any = {};
+  let endpoint = 'new-user-share'
+  const headers: any = {}
 
   if (isLoggedIn) {
-    endpoint = 'exist-user-share';
+    endpoint = 'exist-user-share'
   } else if (userTempId) {
-    headers['x-clientfingerprint'] = userTempId;
+    headers['x-clientfingerprint'] = userTempId
   }
 
-  return makeApiRequest(endpoint, shareData, headers);
-};
-
-
+  return makeApiRequest(endpoint, shareData, headers)
+}
 
 export const updatePayStatus = async (
   paymentId: string,
-  userType: string = 'executives'
+  userType: string = 'executives',
 ) => {
-  console.log("--userType--", userType)
+  console.log('--userType--', userType)
   try {
     const useComApi = userType === 'companies'
     const apiInstance = useComApi ? Com_api : api
-    console.log("--apiInstance--", apiInstance)
-    
-    console.log(`Updating payment status for userType: ${userType}, using API: ${useComApi ? 'Com_api' : 'api'}`)
-    
+    console.log('--apiInstance--', apiInstance)
+
+    console.log(
+      `Updating payment status for userType: ${userType}, using API: ${
+        useComApi ? 'Com_api' : 'api'
+      }`,
+    )
+
     const requestBody = {
       payment_id: paymentId,
-      status: "inactive"
+      status: 'inactive',
     }
-    
-    const response = await apiInstance.post(`${SALARY_BASE_URL}/update-pay-status`, requestBody)
+
+    const response = await apiInstance.post(
+      `${SALARY_BASE_URL}/update-pay-status`,
+      requestBody,
+    )
     console.log('update-pay-status API response:', response.data)
     return response.data
   } catch (error: any) {
-    console.error('Error updating payment status:', error.response?.data || error.message)
+    console.error(
+      'Error updating payment status:',
+      error.response?.data || error.message,
+    )
     throw error
   }
 }

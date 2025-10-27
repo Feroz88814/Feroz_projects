@@ -13,6 +13,8 @@ import ErrorIcon from '../../public/images/SalaryComparison/Danger_Circle.svg'
 import { getCardDetails, updatePayStatus } from '../pages/api/salaryComparison'
 import CustomModal from '../Components/Common/modal'
 import { useWindowSize } from '../Components/Common/Methods'
+import { setUserEmail } from '../stores/slices/salarySlice'
+import { useDispatch } from 'react-redux'
 
 interface PaymentModalProps {
   isOpen: boolean
@@ -35,6 +37,7 @@ interface PaymentFormValues {
   cvc: string
   saveCard: boolean
   selectedCardId?: string
+    email?: string
 }
 
 interface SavedCard {
@@ -223,6 +226,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   const [selectedMethod, setSelectedMethod] = useState<'saved' | 'card'>(
     userLoggedIn ? 'saved' : 'card',
   )
+    const dispatch = useDispatch()
   const [selectedCardId, setSelectedCardId] = useState<string>('')
   const [showSuccess, setShowSuccess] = useState(false)
   const [showError, setShowError] = useState(false)
@@ -459,6 +463,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
     cvc: '',
     saveCard: false,
     selectedCardId: '',
+    email:"",
   }
 
   const processPaymentWithAuthorizeNet = async (
@@ -549,6 +554,9 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
     })
   }
   const handleFormSubmit = async (values: PaymentFormValues) => {
+        if (!userLoggedIn && values.email) {
+          dispatch(setUserEmail(values.email))
+        }
     console.log('Form submitted with values:', values)
 
     setPaymentStatus('processing')
@@ -564,6 +572,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
         selectedCardId: selectedMethod === 'saved' ? selectedCardId : undefined,
         payment_gateway: 'authorize_net',
         otsToken: paymentResult.opaqueData.dataValue,
+        userEmail: !userLoggedIn ? values.email : undefined,
       }
       console.log('OTS Token being sent:', paymentResult.opaqueData?.dataValue)
 
@@ -671,6 +680,11 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   }
 
   const PaymentSchema = Yup.object().shape({
+        email: !userLoggedIn
+          ? Yup.string()
+              .email('Invalid email address')
+              .required('Email is required for new users')
+          : Yup.string(),
     cardName:
       selectedMethod === 'card'
         ? Yup.string().required('Name on card is required')
@@ -712,9 +726,14 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
     if (selectedMethod === 'saved') {
       setFormValid(selectedCardId !== '')
     } else {
-      const hasErrors = Object.keys(errors).length > 0
-      const allFieldsFilled =
-        values.cardName && values.cardNumber && values.expiry && values.cvc
+    const hasErrors = Object.keys(errors).length > 0
+      const allFieldsFilled = !userLoggedIn
+        ? values.cardName &&
+          values.cardNumber &&
+          values.expiry &&
+          values.cvc &&
+          values.email
+        : values.cardName && values.cardNumber && values.expiry && values.cvc
       setFormValid(!hasErrors && !!allFieldsFilled)
     }
   }
@@ -1150,7 +1169,29 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                                   </div>
                                 </div>
                               </div>
-
+     {!userLoggedIn && (
+                                <div className="col-md-12 mb-3 form-floating form-group">
+                                  <Field
+                                    type="email"
+                                    name="email"
+                                    id="email"
+                                    className="form-control act-border-gray fs-20"
+                                    placeholder="your@email.com"
+                                  />
+                                  <label
+                                    htmlFor="email"
+                                    className="form-label fs-16"
+                                  >
+                                    Email Address
+                                    <span className="text-danger">* </span>
+                                  </label>
+                                  <ErrorMessage
+                                    name="email"
+                                    component="div"
+                                    className="text-danger small mt-1"
+                                  />
+                                </div>
+                              )}
                               {/* Save Card Option */}
                               {userLoggedIn && (
                                 <div className="col-md-12">

@@ -50,7 +50,7 @@ const MarketContent: React.FC<MarketContentProps> = ({
 
     updateContainerWidth()
     window.addEventListener('resize', updateContainerWidth)
-    
+
     // Use ResizeObserver for better performance
     const container = document.getElementById('currentSalaryData')
     if (container && 'ResizeObserver' in window) {
@@ -124,7 +124,10 @@ const MarketContent: React.FC<MarketContentProps> = ({
         className={`${Insights['act-graph-container']} text-center act-panelcard-highlight ${Insights.roleAllCardBody}`}
         style={{ minWidth: 0 }}
       >
-        <div className="act-flexVr" style={{ padding: '0 !important', minWidth: 0 }}>
+        <div
+          className="act-flexVr"
+          style={{ padding: '0 !important', minWidth: 0 }}
+        >
           {renderChart(dataSet, id)}
         </div>
       </div>
@@ -137,7 +140,9 @@ const MarketContent: React.FC<MarketContentProps> = ({
       <div id="currentSalaryData">
         <h4 className="fs-24 fw-semibold">Current Salary Data</h4>
         <div
-          className={`${Insights['act-thumbnail-group']} ${Insights.tabs_css_alignment} ${Insights['act-responsive-grid']} ${Insights[getGridClass()]}`}
+          className={`${Insights['act-thumbnail-group']} ${
+            Insights.tabs_css_alignment
+          } ${Insights['act-responsive-grid']} ${Insights[getGridClass()]}`}
           style={{
             display: download ? 'grid' : undefined,
             marginBottom: download ? '2rem' : undefined,
@@ -158,7 +163,9 @@ const MarketContent: React.FC<MarketContentProps> = ({
             : 'Targeted Salary'}
         </h4>
         <div
-          className={`${Insights['act-thumbnail-group']} ${Insights.tabs_css_alignment} ${Insights['act-responsive-grid']} ${Insights[getGridClass()]}`}
+          className={`${Insights['act-thumbnail-group']} ${
+            Insights.tabs_css_alignment
+          } ${Insights['act-responsive-grid']} ${Insights[getGridClass()]}`}
           style={{
             display: download ? 'grid' : undefined,
             marginBottom: download ? '2rem' : undefined,

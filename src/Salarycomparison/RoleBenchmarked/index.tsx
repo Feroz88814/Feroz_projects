@@ -23,13 +23,16 @@ import {
 } from '../../pages/api/salaryComparison'
 import { getUserTempToken } from '../../pages/api/onboarding'
 import ModalOverlay from '../../Onboarding/Common/screenOverlay'
-
+import { RootState } from '../../stores/slices/configureStore'
+import { clearUserEmail } from '../../stores/slices/salarySlice'
+import { useDispatch, useSelector } from 'react-redux'
 const RoleBenchmarked = () => {
   useRemoveBodyBorder()
 
   const [loading, setLoading] = useState(false)
   const [name, setName] = useState<any>()
   const [showDownloadCard, setShowDownloadCard] = useState(false)
+  const [download, setDownload] = useState(false)
   const [salaryData, setSalaryData] = useState<any>(null)
   const [dataLoading, setDataLoading] = useState(true) // Separate loading state for data fetching
   const marketContentRef = useRef<HTMLDivElement>(null)
@@ -39,6 +42,13 @@ const RoleBenchmarked = () => {
   const { width } = useWindowSize()
   const desktopWidthThreshold = 768
   const isDesktop = width >= desktopWidthThreshold
+  const [userType, setUserType] = React.useState<string | null>(null)
+  const dispatch = useDispatch()
+  const userEmail = useSelector((state: RootState) => state.salary.userEmail)
+  React.useEffect(() => {
+    const type = localStorage.getItem('pathName')
+    setUserType(type || 'executives')
+  }, [])
 
   useEffect(() => {
     const loggedInuser: any = getLoggedInUser()
@@ -52,6 +62,16 @@ const RoleBenchmarked = () => {
     }
   }, [])
 
+
+    useEffect(() => {
+    // Check if this is a new user who just completed payment
+    if (userEmail) {
+      showToast(`Report has been sent to ${userEmail}`, 'success')
+      // Clear the email from salary slice after showing notification
+      dispatch(clearUserEmail())
+    }
+  }, [userEmail, dispatch])
+  
   // Fetch salary data in parent component
   useEffect(() => {
     const fetchSalaryData = async () => {
@@ -142,7 +162,7 @@ const RoleBenchmarked = () => {
       localStorage.setItem(`report_exp_${reportId}`, expiration.toString())
 
       const shareData = {
-        entity_type: 'executives',
+        entity_type: userType && !userLoggedIn ? userType : 'executives',
         sal_id: salaryCompId,
         email: email,
         report_link: reportUrl,
@@ -248,21 +268,41 @@ const RoleBenchmarked = () => {
     })
   }
 
-  const downloadInsight = () => {
-    // Show download card for all users when clicking download report
-    setShowDownloadCard(!showDownloadCard)
+  const downloadPdf = async () => {
+    try {
+      const fullPdfBlob = await generateFullPdf()
+      downloadPdfLocally(fullPdfBlob)
+    } catch (error) {
+      console.error('Error generating PDF:', error)
+      showToast('Failed to download PDF. Please try again.', 'error')
+    }
   }
 
+const downloadInsight = () => {
+    if (userLoggedIn) {
+      setShowDownloadCard(!showDownloadCard)
+    } else {
+      setDownload(true)
+      setLoading(true)
+
+      setTimeout(() => {
+        downloadPdf()
+          .then(() => {
+            setLoading(false)
+            setDownload(false)
+          })
+          .catch((error) => {
+            console.error('Download failed:', error)
+            setLoading(false)
+            setDownload(false)
+          })
+      }, 1000)
+    }
+  }
   const closeDownloadCard = () => {
     setShowDownloadCard(false)
     setLoading(false)
   }
-  const [userType, setUserType] = React.useState<string | null>(null)
-
-  React.useEffect(() => {
-    const type = localStorage.getItem('pathName')
-    setUserType(type || 'executives')
-  }, [])
 
   const getTitle = () => {
     if (userType === 'executives' && !userLoggedIn) {
@@ -285,6 +325,7 @@ const RoleBenchmarked = () => {
                 </Tooltip>
               )}
               delay={{ show: 250, hide: 250 }}
+              show={download ? true : false}
               defaultShow={false}
               placement={isDesktop ? 'left' : 'bottom'}
             >
@@ -323,6 +364,7 @@ const RoleBenchmarked = () => {
         }}
       >
         <MarketContent
+          download={download}
           salaryData={salaryData}
           dataLoading={dataLoading}
         />
