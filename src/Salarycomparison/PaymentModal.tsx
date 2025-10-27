@@ -251,6 +251,8 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
         const script = document.createElement('script')
         script.type = 'text/javascript'
 
+
+        //sandbox
         // For local development, you might need to use the test environment with HTTP
         // if (
         //   window.location.protocol === 'http:' ||
@@ -262,13 +264,29 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
         //   script.src = 'https://jstest.authorize.net/v1/Accept.js'
         //   console.log('Using HTTPS test environment')
         // }
+
+        //live
+        // if (
+        //   window.location.protocol === 'http:' ||
+        //   window.location.hostname === 'localhost'
+        // ) {
+        //   script.src = 'https://jstest.authorize.net/v1/Accept.js';
+        //   console.log('Using test environment');
+        // } else {
+        //   script.src = 'https://js.authorize.net/v1/Accept.js';
+        //   console.log('Using live/production environment');
+        // }
+
+        // Dynamically load the correct Accept.js script based on environment
         if (
-          window.location.protocol === 'http:' ||
-          window.location.hostname === 'localhost'
+          window.location.hostname === 'localhost' ||
+          process.env.NEXT_PUBLIC_AUTHNET_ENV === 'SANDBOX'
         ) {
+          // Sandbox / Test environment
           script.src = 'https://jstest.authorize.net/v1/Accept.js';
-          console.log('Using test environment');
+          console.log('Using sandbox/test environment');
         } else {
+          // Production / Live environment
           script.src = 'https://js.authorize.net/v1/Accept.js';
           console.log('Using live/production environment');
         }
