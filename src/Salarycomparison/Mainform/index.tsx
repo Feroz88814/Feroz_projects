@@ -226,7 +226,6 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
     dispatch,
   ])
 
-  // Initialize companies from Redux if available
   useEffect(() => {
     if (
       currentSalaryData?.selectedCompanies &&
@@ -278,7 +277,6 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
           const tempId = tempToken?.data?.data?.[0].user_temp_id
           setUserTemp(tempId)
 
-          // STORE THE TEMP ID IN LOCALSTORAGE FOR REUSE IN RoleBenchmarked
           if (tempId) {
             localStorage.setItem('userTempId', tempId)
             console.log('MainForm - Stored userTempId in localStorage:', tempId)
@@ -296,14 +294,10 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
 
   const showOverlay = userDetailsLoading || dataLoading
 
-  // In MainForm - Update the payment success handler
   useEffect(() => {
     if (paymentStatus === 'success') {
       const handlePostPaymentProcess = async () => {
-        // Add a small delay to show success state
         await new Promise((resolve) => setTimeout(resolve, 1000))
-
-        // Clear states
         dispatch(clearSalary())
         setActiveTab(0)
         setCurrentSalaryCompanies([])
@@ -311,17 +305,11 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
         setIsCompaniesAutoPopulated(true)
         setHasUserModifiedExpectedCompanies(false)
         setHasUserModifiedExpectedRole(false)
-
-        // Set flag for RoleBenchmarked component to auto-send/generate report
-        // This works for BOTH logged-in and non-logged-in users
         sessionStorage.setItem('redirectedFromPayment', 'true')
-
-        // For non-logged-in users, also store the email
-        if ( userEmail) {
+        if (userEmail) {
           sessionStorage.setItem('userEmailForNotification', userEmail)
         }
 
-        // Redirect to results page
         if (!userLoggedIn) {
           router.push('/salarycomparison/rolebenchmarked')
         } else {
@@ -421,7 +409,6 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
   }
 
   const handlePaymentConfirm = async (paymentFormData: any) => {
-    console.log('Starting payment confirmation...', paymentFormData)
     setPaymentStatus('processing')
 
     try {
@@ -455,9 +442,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
 
       await makePayment(paymentData, userTemp, userLoggedIn)
       setPaymentStatus('success')
-      console.log('Payment completed successfully')
     } catch (error) {
-      console.error('Payment process failed:', error)
       setPaymentStatus('error')
     }
   }
@@ -481,23 +466,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
         name_on_card: formData.cardName,
         save_payment_details: formData.saveCard || false,
       }
-    } else {
-      console.warn(
-        'Using raw card data - this should only happen in development',
-      )
-      return {
-        sal_id: salaryCompId,
-        card_type: 'debit',
-        amount: 1.0,
-        card_number: formData.cardNumber,
-        name_on_card: formData.cardName,
-        expiration_date: formData.expiry
-          ? formData.expiry.replace('/', '-')
-          : '09-27',
-        cvv: formData.cvc || '123',
-        save_payment_details: formData.saveCard || false,
-      }
-    }
+    } 
   }
 
   const handlePaymentClose = () => {

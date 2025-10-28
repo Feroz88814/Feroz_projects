@@ -12,7 +12,7 @@ export const getCompaniesWithDesignation = async (
 ) => {
   try {
     const response = await axios.get(
-      `${base_url_sec}/getCompaniesWithDesignation`,
+      `${base_url_sec}/getCompaniesWithDesignationSalaryStock`,
       {
         params: { designation, search },
       },

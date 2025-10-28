@@ -455,23 +455,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
         name_on_card: formData.cardName,
         save_payment_details: formData.saveCard || false,
       }
-    } else {
-      console.warn(
-        'Using raw card data - this should only happen in development',
-      )
-      return {
-        sal_id: salaryCompId,
-        card_type: 'debit',
-        amount: 1.0,
-        card_number: formData.cardNumber,
-        name_on_card: formData.cardName,
-        expiration_date: formData.expiry
-          ? formData.expiry.replace('/', '-')
-          : '09-27',
-        cvv: formData.cvc || '123',
-        save_payment_details: formData.saveCard || false,
-      }
-    }
+    } 
   }
 
   const handlePaymentClose = () => {

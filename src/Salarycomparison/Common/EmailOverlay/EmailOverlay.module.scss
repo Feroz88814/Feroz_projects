@@ -1,0 +1,327 @@
+.emailOverlayModal {
+  .modalDialog {
+    max-width: 410px;
+    margin: 1rem auto;
+    
+    @media (max-width: 576px) {
+      max-width: 90vw;
+      margin: 0.5rem auto;
+    }
+  }
+}
+
+.modalBody {
+  padding:1.75rem 1.75rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  
+  @media (max-width: 576px) {
+      padding: 1.5rem 1.25rem; 
+  }
+}
+
+.contentWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.25rem;
+}
+
+// Icon Section
+.iconContainer {
+  position: relative;
+  margin-bottom: 0.25rem;
+}
+
+.spinnerWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+}
+
+.customSpinner {
+  width: 70px;
+  height: 70px;
+  border-width: 2.5px;
+  border-color: #336cdc transparent transparent transparent;
+  
+  .spinner-border {
+    animation: spinner-rotate 1s linear infinite;
+  }
+}
+
+@keyframes spinner-rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.stepIcon {
+  position: absolute;
+  font-size: 1.5rem;
+  animation: bounce 2s infinite;
+}
+
+.statusIcon {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  animation: scaleIn 0.5s ease-out;
+  
+  &.success {
+    background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+    animation: successPulse 2s infinite;
+  }
+  
+  &.error {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+  }
+}
+
+@keyframes scaleIn {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-5px) scale(1.1);
+  }
+  60% {
+    transform: translateY(-3px) scale(1.05);
+  }
+}
+
+@keyframes successPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 15px rgba(76, 175, 80, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(76, 175, 80, 0);
+  }
+}
+
+// Text Content
+.textContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 100%;
+}
+
+.title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+  line-height: 1.3;
+  
+  @media (max-width: 576px) {
+    font-size: 1.25rem;
+  }
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: #666;
+  font-weight: 500;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.message {
+  font-size: 0.9rem;
+  color: #555;
+  line-height: 1.5;
+  margin: 0;
+  
+  @media (max-width: 576px) {
+    font-size: 0.85rem;
+  }
+}
+
+// Progress Section
+.progressSection {
+  width: 100%;
+  max-width: 300px;
+  margin-top: 0.5rem;
+}
+
+.progressContainer {
+  margin-bottom: 1rem;
+}
+
+.progressBar {
+  width: 100%;
+  height: 8px;
+  background: #f0f0f0;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #336cdc, #4dabf7);
+  border-radius: 10px;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: shimmer 2s infinite;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.progressText {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.stepInfo {
+  color: #666;
+  font-weight: 500;
+}
+
+.percentage {
+  color: #336cdc;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+// Step Indicators
+.stepIndicators {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.stepDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e0e0e0;
+  transition: all 0.3s ease;
+  
+  &.active {
+    background: #336cdc;
+    transform: scale(1.2);
+    box-shadow: 0 0 0 2px rgba(51, 108, 220, 0.2);
+  }
+}
+
+// Success Animation
+.successAnimation {
+  position: relative;
+  margin-top: 0.5rem;
+}
+
+.pulseDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4CAF50;
+  animation: pulse 1.5s infinite;
+  
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #4CAF50;
+    animation: pulse 1.5s infinite;
+  }
+  
+  &::before {
+    animation-delay: 0.5s;
+  }
+  
+  &::after {
+    animation-delay: 1s;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(3);
+    opacity: 0;
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 576px) {
+  .modalBody {
+    border-radius: 16px;
+  }
+  
+  .spinnerWrapper,
+  .statusIcon {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .customSpinner {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .stepIcon,
+  .statusIcon {
+    font-size: 2rem;
+  }
+  
+  .progressSection {
+    max-width: 100%;
+  }
+}

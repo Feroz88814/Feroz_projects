@@ -1,5 +1,6 @@
-import { Modal, Spinner } from "react-bootstrap"
+import { Modal, Spinner } from 'react-bootstrap'
 import { useState, useEffect } from 'react'
+import styles from '../EmailOverlay/EmailOverlay.module.scss' // Create this SCSS file
 
 // Enhanced SendingReportModal component
 interface SendingReportModalProps {
@@ -10,12 +11,12 @@ interface SendingReportModalProps {
   totalSteps?: number
 }
 
-const EmailOverlay: React.FC<SendingReportModalProps> = ({ 
-  isOpen, 
-  status, 
+const EmailOverlay: React.FC<SendingReportModalProps> = ({
+  isOpen,
+  status,
   userEmail,
   currentStep = 1,
-  totalSteps = 3
+  totalSteps = 3,
 }) => {
   const [progressStep, setProgressStep] = useState(1)
 
@@ -29,16 +30,16 @@ const EmailOverlay: React.FC<SendingReportModalProps> = ({
   // Simulate progress steps when in sending state
   useEffect(() => {
     let interval: NodeJS.Timeout
-    
+
     if (isOpen && status === 'sending') {
       interval = setInterval(() => {
-        setProgressStep(prev => {
+        setProgressStep((prev) => {
           if (prev < totalSteps) {
             return prev + 1
           }
           return prev
         })
-      }, 2000) // Change step every 2 seconds
+      }, 1500) 
     }
 
     return () => {
@@ -47,46 +48,64 @@ const EmailOverlay: React.FC<SendingReportModalProps> = ({
   }, [isOpen, status, totalSteps])
 
   const getModalContent = () => {
-    const currentProgressStep = status === 'sending' ? progressStep : currentStep
-    
+    const currentProgressStep =
+      status === 'sending' ? progressStep : currentStep
+
     switch (status) {
       case 'sending':
         const stepMessages = [
-          'Step 1 of 3: Creating your salary analysis...',
-          'Step 2 of 3: Preparing PDF report...',
-          'Step 3 of 3: Sending to your email...'
+          'Creating your personalized salary analysis...',
+          'Preparing comprehensive PDF report...',
+          'Securely sending to your email...',
         ]
-        
+
+        const stepIcons = ['📊', '📄', '✉️']
+
         return {
           title: 'Generating Your Report',
-          message: stepMessages[currentProgressStep - 1] || 'Processing your report...',
-          icon: <Spinner animation="border" variant="primary" />,
+          subtitle: 'Your salary insights are being prepared',
+          message:
+            stepMessages[currentProgressStep - 1] ||
+            'Processing your report...',
+          icon: stepIcons[currentProgressStep - 1] || '⏳',
+          spinner: true,
           showProgress: true,
-          progressPercentage: (currentProgressStep / totalSteps) * 100
+          progressPercentage: (currentProgressStep / totalSteps) * 100,
+          stepNumber: currentProgressStep,
+          totalSteps: totalSteps,
         }
       case 'success':
         return {
-          title: 'Report Sent Successfully!',
-          message: `Your salary comparison report has been generated and sent to ${userEmail || 'your email'}. Redirecting to your results...`,
-          icon: <div style={{color: '#28a745', fontSize: '2.5rem', fontWeight: 'bold'}}>✓</div>,
+          title: 'Report Sent Successfully! 🎉',
+          subtitle: 'Your comprehensive salary analysis is ready',
+          message: `Your detailed salary comparison report has been generated and sent to ${
+            userEmail || 'your email'
+          }. You'll be redirected to your results shortly...`,
+          icon: '✅',
+          spinner: false,
           showProgress: false,
-          progressPercentage: 100
+          progressPercentage: 100,
         }
       case 'error':
         return {
-          title: 'Report Generation Failed',
-          message: 'We encountered an issue generating your report, but your results are ready. You can generate the report again from the results page.',
-          icon: <div style={{color: '#dc3545', fontSize: '2.5rem'}}>⚠</div>,
+          title: 'Almost There!',
+          subtitle: 'Your results are ready to view',
+          message:
+            'We encountered an issue sending the email, but your salary analysis is complete. You can download the report directly from the results page.',
+          icon: '📋',
+          spinner: false,
           showProgress: false,
-          progressPercentage: 0
+          progressPercentage: 0,
         }
       default:
         return {
-          title: 'Processing...',
-          message: 'Please wait while we process your request.',
-          icon: <Spinner animation="border" variant="primary" />,
+          title: 'Processing Your Request',
+          subtitle: 'Please wait a moment',
+          message: "We're getting everything ready for you...",
+          icon: '⏳',
+          spinner: true,
           showProgress: false,
-          progressPercentage: 0
+          progressPercentage: 0,
         }
     }
   }
@@ -94,39 +113,85 @@ const EmailOverlay: React.FC<SendingReportModalProps> = ({
   const content = getModalContent()
 
   return (
-    <Modal 
-      show={isOpen} 
-      centered 
-      backdrop="static" 
+    <Modal
+      show={isOpen}
+      centered
+      backdrop="static"
       keyboard={false}
       size="sm"
+      className={styles.emailOverlayModal}
+      dialogClassName={styles.modalDialog}
     >
-      <Modal.Body className="text-center p-4">
-        <div style={{fontSize: '2rem', marginBottom: '1rem'}}>
-          {content.icon}
-        </div>
-        <h5 className="mt-3 mb-2" style={{fontSize: '1.1rem'}}>{content.title}</h5>
-        <p className="text-muted mb-3" style={{fontSize: '0.9rem', lineHeight: '1.4'}}>
-          {content.message}
-        </p>
-        
-        {content.showProgress && (
-          <div>
-            <div className="progress" style={{height: '8px', backgroundColor: '#f0f0f0'}}>
-              <div 
-                className="progress-bar" 
-                style={{ 
-                  width: `${content.progressPercentage}%`,
-                  transition: 'width 0.5s ease-in-out',
-                  backgroundColor: '#007bff'
-                }} 
-              />
-            </div>
-            <small className="text-muted mt-2 d-block">
-              Step {progressStep} of {totalSteps}
-            </small>
+      <Modal.Body className={styles.modalBody}>
+        <div className={styles.contentWrapper}>
+          {/* Main Icon/Spinner */}
+          <div className={styles.iconContainer}>
+            {content.spinner ? (
+              <div className={styles.spinnerWrapper}>
+                <Spinner
+                  animation="border"
+                  variant="primary"
+                  className={styles.customSpinner}
+                />
+                <div className={styles.stepIcon}>{content.icon}</div>
+              </div>
+            ) : (
+              <div className={`${styles.statusIcon} ${styles[status]}`}>
+                {content.icon}
+              </div>
+            )}
           </div>
-        )}
+
+          {/* Content */}
+          <div className={styles.textContent}>
+            <h4 className={styles.title}>{content.title}</h4>
+            {content.subtitle && (
+              <p className={styles.subtitle}>{content.subtitle}</p>
+            )}
+            <p className={styles.message}>{content.message}</p>
+          </div>
+
+          {/* Progress Section */}
+          {content.showProgress && (
+            <div className={styles.progressSection}>
+              <div className={styles.progressContainer}>
+                <div className={styles.progressBar}>
+                  <div
+                    className={styles.progressFill}
+                    style={{ width: `${content.progressPercentage}%` }}
+                  />
+                </div>
+                <div className={styles.progressText}>
+                  <span className={styles.stepInfo}>
+                    Step {content.stepNumber} of {content.totalSteps}
+                  </span>
+                  <span className={styles.percentage}>
+                    {Math.round(content.progressPercentage)}%
+                  </span>
+                </div>
+              </div>
+
+              {/* Step Indicators */}
+              <div className={styles.stepIndicators}>
+                {[...Array(totalSteps)].map((_, index) => (
+                  <div
+                    key={index}
+                    className={`${styles.stepDot} ${
+                      index + 1 <= progressStep ? styles.active : ''
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Success/Error specific elements */}
+          {status === 'success' && (
+            <div className={styles.successAnimation}>
+              <div className={styles.pulseDot}></div>
+            </div>
+          )}
+        </div>
       </Modal.Body>
     </Modal>
   )

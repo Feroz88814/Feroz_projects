@@ -240,10 +240,12 @@ const RoleBenchmarked = () => {
       } finally {
         setAutoSendingReport(false)
         sessionStorage.removeItem('redirectedFromPayment')
+        sessionStorage.removeItem('userEmailForNotification')
       }
     }
 
     if (dataLoaded && !dataLoading && salaryData) autoSendReportAfterPayment()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dataLoaded, dataLoading, salaryData, userLoggedIn, name])
 
   // Download PDF locally
