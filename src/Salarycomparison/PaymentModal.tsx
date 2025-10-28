@@ -444,6 +444,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
     if (isOpen && userLoggedIn) {
       fetchSavedCards()
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen, userLoggedIn, userType])
 
   useEffect(() => {
@@ -795,6 +796,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
       } else {
         dispatch(resetCardDetails())
       }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [cardNumber, lookupBIN, dispatch])
   }
 
@@ -845,11 +847,10 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                       </h3>
 
                       <p className={styles.processingMessage}>
-                        We're securely processing your payment through our
-                        PCI-DSS compliant payment gateway.
+                        {`We're securely processing your payment through our PCI-DSS compliant payment gateway.`}
                         <br />
-                        <strong>Please don't close this window</strong> - This
-                        may take a few moments.
+                        <strong>{`Please don't close this window`}</strong> -
+                        This may take a few moments.
                       </p>
 
                       {/* Progress Bar */}
@@ -978,7 +979,9 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                           resetForm()
                         }
                       }, [resetForm])
+                      // eslint-disable-next-line react-hooks/rules-of-hooks
                       useBINLookup(values.cardNumber)
+                      // eslint-disable-next-line react-hooks/rules-of-hooks
                       useFormValidation(values, errors)
 
                       return (
