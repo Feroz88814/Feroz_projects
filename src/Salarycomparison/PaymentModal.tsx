@@ -1,11 +1,13 @@
-/* eslint-disable react/no-unescaped-entities */
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useCallback } from 'react'
 import styles from '../Salarycomparison/Common/PaymentModal.module.scss'
 import { CommonContext } from '../Components/Common/GlobalContext'
 import { Formik, Form, Field, ErrorMessage } from 'formik'
 import * as Yup from 'yup'
 import Image from 'next/image'
 import Visa from '../../public/images/SalaryComparison/visa.png'
+import Mastercard from '../../public/images/SalaryComparison/master_card.png' // Assuming you have this image
+import Amex from '../../public/images/SalaryComparison/Amex.png' // Assuming you have this image
+import Discover from '../../public/images/SalaryComparison/discover.png' // Assuming you have this image
 import Delete from '../../public/images/svg/dashboard/trash3.svg'
 import paymentSuccess from '../../public/images/SalaryComparison/payment.png'
 import Loader from '../../public/images/SalaryComparison/loader.gif'
@@ -13,8 +15,16 @@ import ErrorIcon from '../../public/images/SalaryComparison/Danger_Circle.svg'
 import { getCardDetails, updatePayStatus } from '../pages/api/salaryComparison'
 import CustomModal from '../Components/Common/modal'
 import { useWindowSize } from '../Components/Common/Methods'
-import { setUserEmail } from '../stores/slices/salarySlice'
-import { useDispatch } from 'react-redux'
+import {
+  resetCardDetails,
+  setCardDetails,
+  setCardDetailsLoading,
+  setUserEmail,
+} from '../stores/slices/salarySlice'
+import { useDispatch, useSelector } from 'react-redux'
+import { RootState } from '../stores/slices/configureStore'
+// import WarningSign from '../Components/Common/WarningSign'
+import { BINLookup } from '../utils/binLookup'
 
 interface PaymentModalProps {
   isOpen: boolean
@@ -102,8 +112,6 @@ const ExpiryField = ({ field, form, ...props }: any) => {
       e.preventDefault()
     }
   }
-
-
 
   return (
     <input
@@ -224,12 +232,14 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   setPaymentStatus,
   userType,
 }) => {
-  console.log("--userType--",userType)
+  console.log('--userType--', userType)
   const { userLoggedIn } = React.useContext(CommonContext)
   const [selectedMethod, setSelectedMethod] = useState<'saved' | 'card'>(
     userLoggedIn ? 'saved' : 'card',
   )
   const dispatch = useDispatch()
+  const cardType = useSelector((state: RootState) => state.salary.cardType)
+  const { cardDetails } = useSelector((state: RootState) => state.salary)
   const [selectedCardId, setSelectedCardId] = useState<string>('')
   const [showSuccess, setShowSuccess] = useState(false)
   const [showError, setShowError] = useState(false)
@@ -254,6 +264,41 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   // Authorize.net Accept.js state
   const [acceptJsLoaded, setAcceptJsLoaded] = useState(false)
 
+  // BIN Lookup function
+  const lookupBIN = useCallback(
+    async (cardNumber: string) => {
+      if (!cardNumber || cardNumber.length < 6) {
+        dispatch(resetCardDetails())
+        return
+      }
+
+      dispatch(setCardDetailsLoading(true))
+
+      try {
+        const binData = await BINLookup.getCardDetails(cardNumber)
+
+        if (binData && binData.Status === 'SUCCESS') {
+          dispatch(
+            setCardDetails({
+              scheme: binData.Scheme || '',
+              type: binData.Type || '',
+              issuer: binData.Issuer || '',
+              cardTier: binData.CardTier || '',
+              country: binData.Country?.Name || '',
+              loading: false,
+            }),
+          )
+        } else {
+          dispatch(resetCardDetails())
+        }
+      } catch (error) {
+        console.warn('BIN lookup failed:', error)
+        dispatch(resetCardDetails())
+      }
+    },
+    [dispatch],
+  )
+
   // Load Authorize.net Accept.js
   useEffect(() => {
     const loadAcceptJs = () => {
@@ -262,31 +307,6 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
       if (typeof window !== 'undefined' && !window.Accept) {
         const script = document.createElement('script')
         script.type = 'text/javascript'
-
-        //sandbox
-        // For local development, you might need to use the test environment with HTTP
-        // if (
-        //   window.location.protocol === 'http:' ||
-        //   window.location.hostname === 'localhost'
-        // ) {
-        //   script.src = 'http://jstest.authorize.net/v1/Accept.js'
-        //   console.log('Using HTTP test environment for local development')
-        // } else {
-        //   script.src = 'https://jstest.authorize.net/v1/Accept.js'
-        //   console.log('Using HTTPS test environment')
-        // }
-
-        //live
-        // if (
-        //   window.location.protocol === 'http:' ||
-        //   window.location.hostname === 'localhost'
-        // ) {
-        //   script.src = 'https://jstest.authorize.net/v1/Accept.js';
-        //   console.log('Using test environment');
-        // } else {
-        //   script.src = 'https://js.authorize.net/v1/Accept.js';
-        //   console.log('Using live/production environment');
-        // }
 
         // Dynamically load the correct Accept.js script based on environment
         if (
@@ -457,11 +477,12 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
       setFormValid(false)
       setRetryAttempt(0)
       setSelectedCardId('')
+
       if (paymentStatus !== 'success') {
         setPaymentStatus('idle')
       }
     }
-  }, [isOpen, paymentStatus, setPaymentStatus])
+  }, [isOpen, paymentStatus, setPaymentStatus, dispatch])
 
   const initialValues: PaymentFormValues = {
     cardName: '',
@@ -499,7 +520,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
           )
           resolve({
             opaqueData: mockOpaqueData,
-            cardType: 'Visa',
+            cardType: cardType || 'Visa',
             cardName: values.cardName,
             saveCard: values.saveCard,
           })
@@ -552,7 +573,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
           console.log('Payment successful! Opaque data:', response.opaqueData)
           resolve({
             opaqueData: response.opaqueData,
-            cardType: response.cardType,
+            cardType: cardType || response.cardType,
             cardName: values.cardName,
             saveCard: values.saveCard,
           })
@@ -580,6 +601,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
         payment_gateway: 'authorize_net',
         otsToken: paymentResult.opaqueData.dataValue,
         userEmail: !userLoggedIn ? values.email : undefined,
+        card_type: cardType || 'unknown',
       }
       console.log('OTS Token being sent:', paymentResult.opaqueData?.dataValue)
 
@@ -599,9 +621,12 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
       case 'visa':
         return Visa
       case 'mastercard':
-        return Visa
+        return Mastercard
+      case 'american express':
       case 'amex':
-        return Visa
+        return Amex
+      case 'discover':
+        return Discover
       case 'debit':
         return Visa
       case 'credit':
@@ -758,6 +783,27 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
 
   // Don't render anything if not open and no delete modal
   if (!isOpen && !showDeleteModal) return null
+
+  const useBINLookup = (cardNumber: string) => {
+    useEffect(() => {
+      const cleanNumber = cardNumber.replace(/\D/g, '')
+      if (cleanNumber.length >= 6) {
+        const debouncedLookup = setTimeout(() => {
+          lookupBIN(cardNumber)
+        }, 500)
+        return () => clearTimeout(debouncedLookup)
+      } else {
+        dispatch(resetCardDetails())
+      }
+    }, [cardNumber, lookupBIN, dispatch])
+  }
+
+  // Form validation effect
+  const useFormValidation = (values: PaymentFormValues, errors: any) => {
+    useEffect(() => {
+      validateForm(values, errors)
+    }, [values, errors])
+  }
 
   return (
     <>
@@ -932,11 +978,8 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                           resetForm()
                         }
                       }, [resetForm])
-
-                      // eslint-disable-next-line react-hooks/rules-of-hooks
-                      useEffect(() => {
-                        validateForm(values, errors)
-                      }, [values, errors])
+                      useBINLookup(values.cardNumber)
+                      useFormValidation(values, errors)
 
                       return (
                         <Form onSubmit={handleSubmit} id="payment-form">
@@ -1079,7 +1122,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                               </div>
 
                               {/* Card Number */}
-                              <div className="col-md-12 mb-3 form-floating form-group ">
+                              <div className="col-md-12 mb-3 form-floating form-group position-relative">
                                 {/* <label
                                   htmlFor="cardNumber"
                                   className="form-label fw-medium"
@@ -1099,6 +1142,17 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                                   Card Number
                                   <span className="text-danger">* </span>
                                 </label>
+                                {cardDetails.scheme && !cardDetails.loading && (
+                                  <div className="position-absolute top-0 end-0 mt-3 me-3">
+                                    <Image
+                                      src={getCardIcon(cardDetails.scheme)}
+                                      alt={cardDetails.scheme}
+                                      width={40}
+                                      height={25}
+                                      className={styles.cardSchemeIcon}
+                                    />
+                                  </div>
+                                )}
                                 <ErrorMessage
                                   name="cardNumber"
                                   component="div"
@@ -1177,12 +1231,12 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                                 </div>
                               </div>
                               {!userLoggedIn && (
-                                <div className="col-md-12 mb-3 form-floating form-group">
+                                <div className="col-md-12 mb-3 form-floating form-group position-relative">
                                   <Field
                                     type="email"
                                     name="email"
                                     id="email"
-                                    className="form-control act-border-gray fs-20"
+                                    className="form-control act-border-gray fs-20 pe-5" // Add right padding for the icon
                                     placeholder="your@email.com"
                                   />
                                   <label
@@ -1192,6 +1246,15 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                                     Email Address
                                     <span className="text-danger">* </span>
                                   </label>
+
+                                  {/* Warning sign positioned in top-right corner inside the input */}
+                                  {/* <div className="position-absolute top-50 end-0 translate-middle-y me-3">
+                                    <WarningSign
+                                      message="The report you see after payment will also be sent to this email address"
+                                      placement="top"
+                                    />
+                                  </div> */}
+
                                   <ErrorMessage
                                     name="email"
                                     component="div"
@@ -1230,7 +1293,10 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                                     Total Amount to pay
                                   </span>
                                   <span className="linearheading_act-textgradient--slide__pJA7Q fs-24 fw-semibold">
-                                    {userRole === 'companies' || userType === "companies" ? '$100' : '$25'}
+                                    {userRole === 'companies' ||
+                                    userType === 'companies'
+                                      ? '$100'
+                                      : '$25'}
                                   </span>
                                 </div>
                               </div>

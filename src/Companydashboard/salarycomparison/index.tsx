@@ -96,7 +96,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
   const expectedSalaryData = useSelector(
     (state: RootState) => state.salary.expectedSalary,
   )
-
+ const { cardDetails } = useSelector((state: RootState) => state.salary)
   // Handle companies change for CURRENT salary - ALWAYS update expected salary if not manually modified
   const handleCurrentSalaryCompaniesChange = useCallback(
     (companies: string[]) => {
@@ -435,7 +435,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
         amount: 1.0,
         opaque_data_descriptor: formData.opaqueData.dataDescriptor,
         opaque_data_value: formData.opaqueData.dataValue,
-        card_type: formData.cardType || 'debit',
+        card_type: cardDetails.type || 'Credit',
         name_on_card: formData.cardName,
         save_payment_details: formData.saveCard || false,
       }
