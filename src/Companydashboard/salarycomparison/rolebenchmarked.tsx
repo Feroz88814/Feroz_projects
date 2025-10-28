@@ -120,15 +120,19 @@ const RoleBenchmarked = () => {
     const autoSendReportAfterPayment = async () => {
       if (typeof window === 'undefined') return
 
-      const wasRedirectedFromPayment = sessionStorage.getItem('redirectedFromPayment')
-
+      const wasRedirectedFromPayment = sessionStorage.getItem(
+        'redirectedFromPayment',
+      )
+      const userEmailForAutoSend = sessionStorage.getItem(
+        'userEmailForNotification',
+      )
       // Only for existing users who completed payment
       const canAutoSend =
         wasRedirectedFromPayment &&
         !dataLoading &&
         dataLoaded &&
         salaryData &&
-        userLoggedIn
+        (userLoggedIn || (!userLoggedIn && userEmailForAutoSend))
 
       if (!canAutoSend) return
 
@@ -151,13 +155,15 @@ const RoleBenchmarked = () => {
         const salaryCompId = localStorage.getItem('salaryCompId')
         if (!salaryCompId) throw new Error('Salary comparison ID not found')
 
-        const reportId = `auto_report_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`
+        const reportId = `auto_report_${Date.now()}_${Math.random()
+          .toString(36)
+          .slice(2, 9)}`
         const reportUrl = `${window.location.origin}/salary-report/${reportId}`
         const pdfBase64 = await blobToBase64(pdfBlob)
 
         // Get user details for existing users
         let userName = name
-        let userEmail = ''
+        let userEmail = userEmailForAutoSend
 
         // Get user email from userDetails
         try {
@@ -165,7 +171,9 @@ const RoleBenchmarked = () => {
           if (userDetailsStr) {
             const userDetails = JSON.parse(userDetailsStr)
             userName = userDetails.first_name
-              ? `${CapitalizeFirstLetter(userDetails.first_name)} ${CapitalizeFirstLetter(userDetails.last_name || '')}`.trim()
+              ? `${CapitalizeFirstLetter(
+                  userDetails.first_name,
+                )} ${CapitalizeFirstLetter(userDetails.last_name || '')}`.trim()
               : userName
             userEmail = userDetails.user_email || userDetails.email || ''
           }
@@ -189,15 +197,15 @@ const RoleBenchmarked = () => {
         const shareData = {
           entity_type: 'companies',
           sal_id: salaryCompId,
-          email: userEmail ,
+          email: userEmailForAutoSend || '',
           report_link: reportUrl,
           report_type: 'auto_send',
           auto_generated: true,
         }
 
-        console.log('Sending report via API for existing user:', { 
+        console.log('Sending report via API for existing user:', {
           salaryCompId,
-          userEmail 
+          userEmail,
         })
 
         // For existing users, get user_id from userDetails
@@ -411,7 +419,9 @@ const RoleBenchmarked = () => {
                 ref={downloadButtonRef}
                 className="act-btn act-border act-border-gray act-btndownload"
                 onClick={downloadInsight}
-                disabled={loading || dataLoading || !dataLoaded || !userLoggedIn}
+                disabled={
+                  loading || dataLoading || !dataLoaded || !userLoggedIn
+                }
               >
                 <span>
                   {dataLoading ? 'Loading Data...' : 'Download Report'}

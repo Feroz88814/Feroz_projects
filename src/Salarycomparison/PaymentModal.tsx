@@ -444,7 +444,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
     if (isOpen && userLoggedIn) {
       fetchSavedCards()
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen, userLoggedIn, userType])
 
   useEffect(() => {
@@ -586,8 +586,6 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
     if (values.email) {
       dispatch(setUserEmail(values.email))
     }
-    console.log('Form submitted with values:', values)
-
     setPaymentStatus('processing')
 
     try {
@@ -714,8 +712,8 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
 
   const PaymentSchema = Yup.object().shape({
     email: Yup.string()
-          .email('Invalid email address')
-          .required('Email is required for new users'),
+      .email('Invalid email address')
+      .required('Email is required for new users'),
 
     cardName:
       selectedMethod === 'card'
@@ -795,7 +793,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
       } else {
         dispatch(resetCardDetails())
       }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+      // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [cardNumber, lookupBIN, dispatch])
   }
 
@@ -1027,33 +1025,34 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                                         <div className={styles.cardContent}>
                                           <div className={styles.cardHeader}>
                                             <Image
-                                              height={20}
-                                              width={40}
+                                              height={24}
+                                              width={36}
                                               src={getCardIcon(card.type)}
                                               alt={card.type}
                                               className={styles.cardIcon}
                                             />
-                                            <span className={styles.cardType}>
-                                              {card.type
-                                                .charAt(0)
-                                                .toUpperCase() +
-                                                card.type.slice(1)}
-                                            </span>
-                                            <CardMenu
-                                              card={card}
-                                              onDelete={handleDeleteCard}
-                                            />
-                                          </div>
-                                          <div className={styles.cardDetails}>
-                                            <span className={styles.cardNumber}>
-                                              **** {card.lastFour}
-                                            </span>
+                                            <div className={styles.cardInfo}>
+                                              <span className={styles.cardType}>
+                                                {card.type
+                                                  .charAt(0)
+                                                  .toUpperCase() +
+                                                  card.type.slice(1)}
+                                              </span>
+                                              <span
+                                                className={styles.cardNumber}
+                                              >
+                                                •••• {card.lastFour}
+                                              </span>
+                                            </div>
                                             <span className={styles.cardExpiry}>
-                                              Expires{' '}
                                               {formatExpiry(card.expiry)}
                                             </span>
                                           </div>
                                         </div>
+                                        <CardMenu
+                                          card={card}
+                                          onDelete={handleDeleteCard}
+                                        />
                                       </div>
                                     ))}
                                   </div>
@@ -1144,15 +1143,40 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                                   Card Number
                                   <span className="text-danger">* </span>
                                 </label>
-                                {cardDetails.scheme && !cardDetails.loading && (
+                                {cardDetails.scheme && (
                                   <div className="position-absolute top-0 end-0 mt-3 me-3">
-                                    <Image
-                                      src={getCardIcon(cardDetails.scheme)}
-                                      alt={cardDetails.scheme}
-                                      width={40}
-                                      height={25}
-                                      className={styles.cardSchemeIcon}
-                                    />
+                                    {cardDetails.loading ? (
+                                      // Show spinner while loading
+                                      <div
+                                        className={styles.cardLoadingSpinner}
+                                      >
+                                        <div
+                                          className="spinner-border spinner-border-sm"
+                                          role="status"
+                                        >
+                                          <span className="visually-hidden">
+                                            Loading...
+                                          </span>
+                                        </div>
+                                      </div>
+                                    ) : (
+                                      // Show card icon when loaded
+                                      <Image
+                                        src={getCardIcon(cardDetails.scheme)}
+                                        alt={cardDetails.scheme}
+                                        width={40}
+                                        height={25}
+                                        className={styles.cardSchemeIcon}
+                                        onLoad={() =>
+                                          console.log('Card icon loaded')
+                                        }
+                                        onError={() =>
+                                          console.error(
+                                            'Card icon failed to load',
+                                          )
+                                        }
+                                      />
+                                    )}
                                   </div>
                                 )}
                                 <ErrorMessage
@@ -1232,38 +1256,38 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                                   </div>
                                 </div>
                               </div>
-                        
-                                <div className="col-md-12 mb-3 form-floating form-group position-relative">
-                                  <Field
-                                    type="email"
-                                    name="email"
-                                    id="email"
-                                    className="form-control act-border-gray fs-20 pe-5" // Add right padding for the icon
-                                    placeholder="your@email.com"
-                                  />
-                                  <label
-                                    htmlFor="email"
-                                    className="form-label fs-16"
-                                  >
-                                    Email Address
-                                    <span className="text-danger">* </span>
-                                  </label>
 
-                                  {/* Warning sign positioned in top-right corner inside the input */}
-                                  {/* <div className="position-absolute top-50 end-0 translate-middle-y me-3">
+                              <div className="col-md-12 mb-3 form-floating form-group position-relative">
+                                <Field
+                                  type="email"
+                                  name="email"
+                                  id="email"
+                                  className="form-control act-border-gray fs-20 pe-5" // Add right padding for the icon
+                                  placeholder="your@email.com"
+                                />
+                                <label
+                                  htmlFor="email"
+                                  className="form-label fs-16"
+                                >
+                                  Email Address
+                                  <span className="text-danger">* </span>
+                                </label>
+
+                                {/* Warning sign positioned in top-right corner inside the input */}
+                                {/* <div className="position-absolute top-50 end-0 translate-middle-y me-3">
                                     <WarningSign
                                       message="The report you see after payment will also be sent to this email address"
                                       placement="top"
                                     />
                                   </div> */}
 
-                                  <ErrorMessage
-                                    name="email"
-                                    component="div"
-                                    className="text-danger small mt-1"
-                                  />
-                                </div>
-                        
+                                <ErrorMessage
+                                  name="email"
+                                  component="div"
+                                  className="text-danger small mt-1"
+                                />
+                              </div>
+
                               {/* Save Card Option */}
                               {userLoggedIn && (
                                 <div className="col-md-12">

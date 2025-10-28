@@ -80,6 +80,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
     string[]
   >([])
   const [isCompaniesAutoPopulated, setIsCompaniesAutoPopulated] = useState(true)
+    const userEmail = useSelector((state: RootState) => state.salary.userEmail)
   const [
     hasUserModifiedExpectedCompanies,
     setHasUserModifiedExpectedCompanies,
@@ -301,7 +302,9 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
         // Set flag for RoleBenchmarked component to auto-send/generate report
         // This works for BOTH logged-in and non-logged-in users
         sessionStorage.setItem('redirectedFromPayment', 'true')
-
+     if (userEmail) {
+          sessionStorage.setItem('userEmailForNotification', userEmail)
+        }
         // Redirect to results page
         router.push('/companieslite/rolebenchmarked')
       }
@@ -445,6 +448,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
       return {
         sal_id: salaryCompId,
         amount: 1.0,
+        email:formData.email,
         opaque_data_descriptor: formData.opaqueData.dataDescriptor,
         opaque_data_value: formData.opaqueData.dataValue,
         card_type: cardDetails.type || 'Credit',

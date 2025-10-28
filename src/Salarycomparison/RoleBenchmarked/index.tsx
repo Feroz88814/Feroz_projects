@@ -26,6 +26,7 @@ import { clearUserEmail } from '../../stores/slices/salarySlice'
 import EmailOverlay from '../../Salarycomparison/Common/EmailOverlay'
 import { useDispatch } from 'react-redux'
 
+
 const RoleBenchmarked = () => {
   useRemoveBodyBorder()
 
@@ -49,7 +50,6 @@ const RoleBenchmarked = () => {
   const [userType, setUserType] = React.useState<string | null>(null)
   const dispatch = useDispatch()
   const [userTempId, setUserTempId] = useState<string | null>(null)
-
   React.useEffect(() => {
     const type = localStorage.getItem('pathName')
     setUserType(type || 'executives')
@@ -187,7 +187,6 @@ const RoleBenchmarked = () => {
       const userEmailForAutoSend = sessionStorage.getItem(
         'userEmailForNotification',
       )
-
       const canAutoSend =
         wasRedirectedFromPayment &&
         !dataLoading &&
@@ -255,7 +254,7 @@ const RoleBenchmarked = () => {
         const shareData = {
           entity_type: userType && !userLoggedIn ? userType : 'executives',
           sal_id: salaryCompId,
-          email: userEmail,
+          email: userEmailForAutoSend || userEmail,
           report_link: reportUrl,
           report_type: 'auto_send',
           auto_generated: true,

@@ -317,7 +317,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
         sessionStorage.setItem('redirectedFromPayment', 'true')
 
         // For non-logged-in users, also store the email
-        if (!userLoggedIn && userEmail) {
+        if ( userEmail) {
           sessionStorage.setItem('userEmailForNotification', userEmail)
         }
 
