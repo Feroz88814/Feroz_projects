@@ -96,7 +96,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
   const expectedSalaryData = useSelector(
     (state: RootState) => state.salary.expectedSalary,
   )
- const { cardDetails } = useSelector((state: RootState) => state.salary)
+  const { cardDetails } = useSelector((state: RootState) => state.salary)
   // Handle companies change for CURRENT salary - ALWAYS update expected salary if not manually modified
   const handleCurrentSalaryCompaniesChange = useCallback(
     (companies: string[]) => {
@@ -285,18 +285,30 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
 
   useEffect(() => {
     if (paymentStatus === 'success') {
-      const timer = setTimeout(() => {
+      const handlePostPaymentProcess = async () => {
+        // Add a small delay to show success state
+        await new Promise((resolve) => setTimeout(resolve, 1000))
+
+        // Clear states
         dispatch(clearSalary())
         setActiveTab(0)
         setCurrentSalaryCompanies([])
         setExpectedSalaryCompanies([])
-        setIsCompaniesAutoPopulated(true) // Reset to enable auto-population
+        setIsCompaniesAutoPopulated(true)
         setHasUserModifiedExpectedCompanies(false)
+        setHasUserModifiedExpectedRole(false)
+
+        // Set flag for RoleBenchmarked component to auto-send/generate report
+        // This works for BOTH logged-in and non-logged-in users
+        sessionStorage.setItem('redirectedFromPayment', 'true')
+
+        // Redirect to results page
         router.push('/companieslite/rolebenchmarked')
-      }, 2500)
-      return () => clearTimeout(timer)
+      }
+
+      handlePostPaymentProcess()
     }
-  }, [dispatch, paymentStatus, router])
+  }, [paymentStatus, userLoggedIn, router, dispatch])
 
   const prepareSalaryData = (): SalaryPayload => {
     const safeParseInt = (value: any): number =>
@@ -511,10 +523,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
               subText="Enter Salary Details → Select Companies → Make Payment → Get Results"
             />
           ) : (
-            <HeadingComponent
-              title="Benchmark C-Suite Salary"
-              backButton
-            />
+            <HeadingComponent title="Benchmark C-Suite Salary" backButton />
           )}
 
           <Tab.Container id="myaccount" defaultActiveKey="0">

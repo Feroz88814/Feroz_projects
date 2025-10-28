@@ -1,6 +1,6 @@
 import React, { useState, useCallback, useEffect, ReactNode } from 'react'
 import { Card, Tab } from 'react-bootstrap'
-import { showToast, useRemoveBodyBorder } from '../../Components/Common/Methods'
+import { useRemoveBodyBorder } from '../../Components/Common/Methods'
 import styles from '../../Salarycomparison/Common/Comparison.module.scss'
 import CustomTabs from '../../Components/DashboardLayout/Common/customTabs'
 import Head from 'next/head'
@@ -20,9 +20,12 @@ import { getLoggedInUser } from '../../pages/api/dashboard'
 import {
   makePayment,
   createSalaryComparison,
-  shareSalaryReport,
 } from '../../pages/api/salaryComparison'
-import { clearSalary, setCurrentSalary, setExpectedSalary } from '../../stores/slices/salarySlice'
+import {
+  clearSalary,
+  setCurrentSalary,
+  setExpectedSalary,
+} from '../../stores/slices/salarySlice'
 import ModalOverlay from '../../Onboarding/Common/screenOverlay'
 
 interface SalaryComponent {
@@ -46,8 +49,8 @@ interface SalaryPayload {
 }
 
 interface MainFormProps {
-  data?: any 
-  dataLoading?: boolean 
+  data?: any
+  dataLoading?: boolean
 }
 
 const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
@@ -55,8 +58,8 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
   const router = useRouter()
   const dispatch = useDispatch()
   const jobrole = data || { options: { roles: [] } }
-  
-  const [userDetailsLoading, setUserDetailsLoading] = useState(false) 
+
+  const [userDetailsLoading, setUserDetailsLoading] = useState(false)
   const { userLoggedIn } = React.useContext(CommonContext)
   const [isPaymentModalOpen, setPaymentModalOpen] = useState(false)
   const [isConfirmModalOpen, setConfirmModalOpen] = useState(false)
@@ -69,13 +72,22 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
   const [userTemp, setUserTemp] = useState<string | null>(null)
 
   // SEPARATE STATES for companies in each tab
-  const [currentSalaryCompanies, setCurrentSalaryCompanies] = useState<string[]>([])
-  const [expectedSalaryCompanies, setExpectedSalaryCompanies] = useState<string[]>([])
+  const [currentSalaryCompanies, setCurrentSalaryCompanies] = useState<
+    string[]
+  >([])
+  const [expectedSalaryCompanies, setExpectedSalaryCompanies] = useState<
+    string[]
+  >([])
   const [isCompaniesAutoPopulated, setIsCompaniesAutoPopulated] = useState(true)
-  const [hasUserModifiedExpectedCompanies, setHasUserModifiedExpectedCompanies] = useState(false)
-  const [hasUserModifiedExpectedRole, setHasUserModifiedExpectedRole] = useState(false)
+  const [
+    hasUserModifiedExpectedCompanies,
+    setHasUserModifiedExpectedCompanies,
+  ] = useState(false)
+  const [hasUserModifiedExpectedRole, setHasUserModifiedExpectedRole] =
+    useState(false)
 
-  const [hasSeenExpectedSalaryPrompt, setHasSeenExpectedSalaryPrompt] = useState(false)
+  const [hasSeenExpectedSalaryPrompt, setHasSeenExpectedSalaryPrompt] =
+    useState(false)
 
   const currentSalaryData = useSelector(
     (state: RootState) => state.salary.currentSalary,
@@ -87,16 +99,61 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
   const { cardDetails } = useSelector((state: RootState) => state.salary)
 
   // Handle companies change for CURRENT salary - ALWAYS update expected salary if not manually modified
-  const handleCurrentSalaryCompaniesChange = useCallback((companies: string[]) => {
-    console.log('Current Salary Companies changed:', companies)
-    setCurrentSalaryCompanies(companies)
-    
-    // ALWAYS auto-update expected salary companies if they haven't been manually modified
-    if (!hasUserModifiedExpectedCompanies) {
-      console.log('Auto-updating Expected Salary companies from Current Salary changes')
+  const handleCurrentSalaryCompaniesChange = useCallback(
+    (companies: string[]) => {
+      console.log('Current Salary Companies changed:', companies)
+      setCurrentSalaryCompanies(companies)
+
+      // ALWAYS auto-update expected salary companies if they haven't been manually modified
+      if (!hasUserModifiedExpectedCompanies) {
+        console.log(
+          'Auto-updating Expected Salary companies from Current Salary changes',
+        )
+        setExpectedSalaryCompanies(companies)
+        setIsCompaniesAutoPopulated(true)
+
+        // Update Redux for expected salary
+        if (expectedSalaryData) {
+          const updatedExpectedSalary = {
+            ...expectedSalaryData,
+            selectedCompanies: companies,
+          }
+          dispatch(setExpectedSalary(updatedExpectedSalary))
+        }
+      }
+
+      // Update Redux for current salary
+      if (currentSalaryData) {
+        const updatedCurrentSalary = {
+          ...currentSalaryData,
+          selectedCompanies: companies,
+        }
+        dispatch(setCurrentSalary(updatedCurrentSalary))
+      }
+    },
+    [
+      currentSalaryData,
+      expectedSalaryData,
+      dispatch,
+      hasUserModifiedExpectedCompanies,
+    ],
+  )
+
+  // Handle companies change for EXPECTED salary
+  const handleExpectedSalaryCompaniesChange = useCallback(
+    (companies: string[]) => {
+      console.log('Expected Salary Companies changed:', companies)
       setExpectedSalaryCompanies(companies)
-      setIsCompaniesAutoPopulated(true)
-      
+
+      // Mark that user has manually modified expected companies
+      if (!hasUserModifiedExpectedCompanies) {
+        console.log(
+          'User manually modified Expected Salary companies - disabling auto-population',
+        )
+        setHasUserModifiedExpectedCompanies(true)
+        setIsCompaniesAutoPopulated(false)
+      }
+
       // Update Redux for expected salary
       if (expectedSalaryData) {
         const updatedExpectedSalary = {
@@ -105,47 +162,22 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
         }
         dispatch(setExpectedSalary(updatedExpectedSalary))
       }
-    }
-    
-    // Update Redux for current salary
-    if (currentSalaryData) {
-      const updatedCurrentSalary = {
-        ...currentSalaryData,
-        selectedCompanies: companies,
-      }
-      dispatch(setCurrentSalary(updatedCurrentSalary))
-    }
-  }, [currentSalaryData, expectedSalaryData, dispatch, hasUserModifiedExpectedCompanies])
-
-  // Handle companies change for EXPECTED salary
-  const handleExpectedSalaryCompaniesChange = useCallback((companies: string[]) => {
-    console.log('Expected Salary Companies changed:', companies)
-    setExpectedSalaryCompanies(companies)
-    
-    // Mark that user has manually modified expected companies
-    if (!hasUserModifiedExpectedCompanies) {
-      console.log('User manually modified Expected Salary companies - disabling auto-population')
-      setHasUserModifiedExpectedCompanies(true)
-      setIsCompaniesAutoPopulated(false)
-    }
-    
-    // Update Redux for expected salary
-    if (expectedSalaryData) {
-      const updatedExpectedSalary = {
-        ...expectedSalaryData,
-        selectedCompanies: companies,
-      }
-      dispatch(setExpectedSalary(updatedExpectedSalary))
-    }
-  }, [expectedSalaryData, dispatch, hasUserModifiedExpectedCompanies])
+    },
+    [expectedSalaryData, dispatch, hasUserModifiedExpectedCompanies],
+  )
 
   // Sync role from current salary to expected salary when current salary role changes
   useEffect(() => {
-    if (currentSalaryData?.role && 
-        currentSalaryData.role !== expectedSalaryData?.role &&
-        !hasUserModifiedExpectedRole) {
-      console.log('Auto-updating Expected Salary role from Current Salary:', currentSalaryData.role)
-      
+    if (
+      currentSalaryData?.role &&
+      currentSalaryData.role !== expectedSalaryData?.role &&
+      !hasUserModifiedExpectedRole
+    ) {
+      console.log(
+        'Auto-updating Expected Salary role from Current Salary:',
+        currentSalaryData.role,
+      )
+
       // Update Redux for expected salary with new role
       if (expectedSalaryData) {
         const updatedExpectedSalary = {
@@ -155,18 +187,27 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
         dispatch(setExpectedSalary(updatedExpectedSalary))
       }
     }
-  }, [currentSalaryData?.role, expectedSalaryData, dispatch, hasUserModifiedExpectedRole])
+  }, [
+    currentSalaryData?.role,
+    expectedSalaryData,
+    dispatch,
+    hasUserModifiedExpectedRole,
+  ])
 
   // Auto-populate expected salary companies from current salary when switching to expected salary tab
   useEffect(() => {
-    if (activeTab === 1 && 
-        currentSalaryCompanies.length > 0 && 
-        expectedSalaryCompanies.length === 0 &&
-        !hasUserModifiedExpectedCompanies) {
-      console.log('Auto-populating companies from Current Salary to Expected Salary (tab switch)')
+    if (
+      activeTab === 1 &&
+      currentSalaryCompanies.length > 0 &&
+      expectedSalaryCompanies.length === 0 &&
+      !hasUserModifiedExpectedCompanies
+    ) {
+      console.log(
+        'Auto-populating companies from Current Salary to Expected Salary (tab switch)',
+      )
       setExpectedSalaryCompanies([...currentSalaryCompanies])
       setIsCompaniesAutoPopulated(true)
-      
+
       // Also update Redux for expected salary
       if (expectedSalaryData) {
         const updatedExpectedSalary = {
@@ -176,17 +217,30 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
         dispatch(setExpectedSalary(updatedExpectedSalary))
       }
     }
-  }, [activeTab, currentSalaryCompanies, expectedSalaryCompanies, hasUserModifiedExpectedCompanies, expectedSalaryData, dispatch])
+  }, [
+    activeTab,
+    currentSalaryCompanies,
+    expectedSalaryCompanies,
+    hasUserModifiedExpectedCompanies,
+    expectedSalaryData,
+    dispatch,
+  ])
 
   // Initialize companies from Redux if available
   useEffect(() => {
-    if (currentSalaryData?.selectedCompanies && currentSalaryCompanies.length === 0) {
+    if (
+      currentSalaryData?.selectedCompanies &&
+      currentSalaryCompanies.length === 0
+    ) {
       setCurrentSalaryCompanies(currentSalaryData.selectedCompanies)
     }
   }, [currentSalaryData?.selectedCompanies, currentSalaryCompanies.length])
 
   useEffect(() => {
-    if (expectedSalaryData?.selectedCompanies && expectedSalaryCompanies.length === 0) {
+    if (
+      expectedSalaryData?.selectedCompanies &&
+      expectedSalaryCompanies.length === 0
+    ) {
       setExpectedSalaryCompanies(expectedSalaryData.selectedCompanies)
     }
   }, [expectedSalaryData?.selectedCompanies, expectedSalaryCompanies.length])
@@ -195,7 +249,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
   useEffect(() => {
     const fetchUserData = async () => {
       const loggedInUser: any = getLoggedInUser()
-      
+
       if (loggedInUser) {
         setUserDetailsLoading(true)
         try {
@@ -221,7 +275,14 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
         setUserDetailsLoading(true)
         try {
           const tempToken = await getUserTempToken()
-          setUserTemp(tempToken?.data?.data?.[0].user_temp_id)
+          const tempId = tempToken?.data?.data?.[0].user_temp_id
+          setUserTemp(tempId)
+
+          // STORE THE TEMP ID IN LOCALSTORAGE FOR REUSE IN RoleBenchmarked
+          if (tempId) {
+            localStorage.setItem('userTempId', tempId)
+            console.log('MainForm - Stored userTempId in localStorage:', tempId)
+          }
         } catch (err) {
           console.error('Error fetching temp token:', err)
         } finally {
@@ -235,85 +296,42 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
 
   const showOverlay = userDetailsLoading || dataLoading
 
- const autoSendReport = async (email: string) => {
-    try {
-      const salaryCompId = localStorage.getItem('salaryCompId')
-      if (!salaryCompId) {
-        console.error('Salary comparison ID not found')
-        showToast('Failed to send report: Salary comparison ID not found', 'error')
-        return false
-      }
+  // In MainForm - Update the payment success handler
+  useEffect(() => {
+    if (paymentStatus === 'success') {
+      const handlePostPaymentProcess = async () => {
+        // Add a small delay to show success state
+        await new Promise((resolve) => setTimeout(resolve, 1000))
 
-      // Generate a unique report ID
-      const reportId = `auto_report_${Date.now()}_${Math.random()
-        .toString(36)
-        .substr(2, 9)}`
-      const reportUrl = `${window.location.origin}/salary-report/${reportId}`
+        // Clear states
+        dispatch(clearSalary())
+        setActiveTab(0)
+        setCurrentSalaryCompanies([])
+        setExpectedSalaryCompanies([])
+        setIsCompaniesAutoPopulated(true)
+        setHasUserModifiedExpectedCompanies(false)
+        setHasUserModifiedExpectedRole(false)
 
-      const shareData = {
-        entity_type: userType && !userLoggedIn ? userType : 'executives',
-        sal_id: salaryCompId,
-        email: email,
-        report_link: reportUrl,
-        report_type: 'auto_send', 
-        auto_generated: true,
-      }
+        // Set flag for RoleBenchmarked component to auto-send/generate report
+        // This works for BOTH logged-in and non-logged-in users
+        sessionStorage.setItem('redirectedFromPayment', 'true')
 
-      const userTempId = userTemp || null
-
-      await shareSalaryReport(shareData, userTempId, userLoggedIn)
-      console.log('Report automatically sent to:', email)
-      showToast(`Report has been sent to ${email}`, 'success')
-      return true
-
-    } catch (error) {
-      console.error('Failed to auto-send report:', error)
-      showToast('Failed to send report. Please try again later.', 'error')
-      return false
-    }
-  }
-
-// Update the useEffect that handles payment success
-useEffect(() => {
-  if (paymentStatus === 'success') {
-
-    if (!userLoggedIn && userEmail) {
-      autoSendReport(userEmail).then(success => {
-        if (success) {
-          console.log('Email sent successfully');
-
-        } else {
-          console.log('Email sending failed');
-
+        // For non-logged-in users, also store the email
+        if (!userLoggedIn && userEmail) {
+          sessionStorage.setItem('userEmailForNotification', userEmail)
         }
-      });
-    }
 
-    const handleRedirect = () => {
-
-      dispatch(clearSalary());
-      setActiveTab(0);
-      setCurrentSalaryCompanies([]);
-      setExpectedSalaryCompanies([]);
-      setIsCompaniesAutoPopulated(true);
-      setHasUserModifiedExpectedCompanies(false);
-      setHasUserModifiedExpectedRole(false);
-
-      // Redirect
-      if (!userLoggedIn) {
-        router.push('/salarycomparison/rolebenchmarked');
-      } else {
-        router.push('/executive-dashboard/rolebenchmarked');
+        // Redirect to results page
+        if (!userLoggedIn) {
+          router.push('/salarycomparison/rolebenchmarked')
+        } else {
+          router.push('/executive-dashboard/rolebenchmarked')
+        }
       }
-    };
 
-    const redirectTimer = setTimeout(handleRedirect, 500);
-    
-    return () => {
-      clearTimeout(redirectTimer);
-    };
-  }
-}, [paymentStatus, userLoggedIn, userEmail, router, dispatch]);
+      handlePostPaymentProcess()
+    }
+  }, [paymentStatus, userLoggedIn, userEmail, router, dispatch])
 
   const [userType, setUserType] = React.useState<any>(null)
   React.useEffect(() => {
@@ -403,24 +421,24 @@ useEffect(() => {
   }
 
   const handlePaymentConfirm = async (paymentFormData: any) => {
-    console.log('Starting payment confirmation...', paymentFormData);
-    setPaymentStatus('processing');
+    console.log('Starting payment confirmation...', paymentFormData)
+    setPaymentStatus('processing')
 
     try {
-      const salaryData = prepareSalaryData();
+      const salaryData = prepareSalaryData()
       const createResponse = await createSalaryComparison(
         salaryData,
         userTemp,
         userLoggedIn,
         userType,
-      );
+      )
 
-      const salaryCompId = createResponse?.data?._id;
+      const salaryCompId = createResponse?.data?._id
       if (salaryCompId) {
-        localStorage.setItem('salaryCompId', salaryCompId);
+        localStorage.setItem('salaryCompId', salaryCompId)
       }
-      
-      let paymentData;
+
+      let paymentData
       if (paymentFormData.method === 'saved') {
         paymentData = {
           save_card: true,
@@ -430,51 +448,55 @@ useEffect(() => {
           amount: 1.0,
           name_on_card: paymentFormData.name_on_card,
           card_type: paymentFormData.card_type,
-        };
+        }
       } else {
-        paymentData = preparePaymentData(paymentFormData, salaryCompId);
+        paymentData = preparePaymentData(paymentFormData, salaryCompId)
       }
 
-      await makePayment(paymentData, userTemp, userLoggedIn);
-      setPaymentStatus('success');
-      console.log('Payment completed successfully');
-      
+      await makePayment(paymentData, userTemp, userLoggedIn)
+      setPaymentStatus('success')
+      console.log('Payment completed successfully')
     } catch (error) {
-      console.error('Payment process failed:', error);
-      setPaymentStatus('error');
-    } 
+      console.error('Payment process failed:', error)
+      setPaymentStatus('error')
+    }
   }
 
   const preparePaymentData = (formData: any, salaryCompId: string | null) => {
     if (formData.method === 'saved') {
       return {
         ...formData,
-        sal_id: salaryCompId
-      };
+        sal_id: salaryCompId,
+      }
     }
 
     if (formData.opaqueData) {
       return {
         sal_id: salaryCompId,
         amount: 1.0,
+        email: formData.email,
         opaque_data_descriptor: formData.opaqueData.dataDescriptor,
         opaque_data_value: formData.opaqueData.dataValue,
-        card_type:cardDetails.type || "Credit",
+        card_type: cardDetails.type || 'Credit',
         name_on_card: formData.cardName,
-        save_payment_details: formData.saveCard || false
-      };
+        save_payment_details: formData.saveCard || false,
+      }
     } else {
-      console.warn('Using raw card data - this should only happen in development');
+      console.warn(
+        'Using raw card data - this should only happen in development',
+      )
       return {
         sal_id: salaryCompId,
         card_type: 'debit',
         amount: 1.0,
         card_number: formData.cardNumber,
         name_on_card: formData.cardName,
-        expiration_date: formData.expiry ? formData.expiry.replace('/', '-') : '09-27',
+        expiration_date: formData.expiry
+          ? formData.expiry.replace('/', '-')
+          : '09-27',
         cvv: formData.cvc || '123',
-        save_payment_details: formData.saveCard || false
-      };
+        save_payment_details: formData.saveCard || false,
+      }
     }
   }
 
@@ -515,7 +537,10 @@ useEffect(() => {
   ]
 
   // Get selected count based on active tab for Footer
-  const selectedCount = activeTab === 0 ? currentSalaryCompanies.length : expectedSalaryCompanies.length
+  const selectedCount =
+    activeTab === 0
+      ? currentSalaryCompanies.length
+      : expectedSalaryCompanies.length
 
   return (
     <>
@@ -550,8 +575,8 @@ useEffect(() => {
             </Card>
 
             {activeTab === 0 ? (
-              <CurrentSalary 
-                data={jobrole} 
+              <CurrentSalary
+                data={jobrole}
                 curCompany={curCompany}
                 selectedCompanies={currentSalaryCompanies}
                 onCompaniesChange={handleCurrentSalaryCompaniesChange}
@@ -570,7 +595,6 @@ useEffect(() => {
             )}
           </Tab.Container>
         </div>
-
       </div>
 
       <Footer
@@ -603,7 +627,7 @@ useEffect(() => {
         setPaymentStatus={setPaymentStatus}
         userType={'executives'}
       />
-      
+
       {showOverlay && <ModalOverlay />}
     </>
   )

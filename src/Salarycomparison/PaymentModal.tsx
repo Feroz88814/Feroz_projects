@@ -583,7 +583,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
     })
   }
   const handleFormSubmit = async (values: PaymentFormValues) => {
-    if (!userLoggedIn && values.email) {
+    if (values.email) {
       dispatch(setUserEmail(values.email))
     }
     console.log('Form submitted with values:', values)
@@ -601,7 +601,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
         selectedCardId: selectedMethod === 'saved' ? selectedCardId : undefined,
         payment_gateway: 'authorize_net',
         otsToken: paymentResult.opaqueData.dataValue,
-        userEmail: !userLoggedIn ? values.email : undefined,
+        userEmail: values.email,
         card_type: cardType || 'unknown',
       }
       console.log('OTS Token being sent:', paymentResult.opaqueData?.dataValue)
@@ -713,11 +713,10 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   }
 
   const PaymentSchema = Yup.object().shape({
-    email: !userLoggedIn
-      ? Yup.string()
+    email: Yup.string()
           .email('Invalid email address')
-          .required('Email is required for new users')
-      : Yup.string(),
+          .required('Email is required for new users'),
+
     cardName:
       selectedMethod === 'card'
         ? Yup.string().required('Name on card is required')
@@ -1233,7 +1232,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                                   </div>
                                 </div>
                               </div>
-                              {!userLoggedIn && (
+                        
                                 <div className="col-md-12 mb-3 form-floating form-group position-relative">
                                   <Field
                                     type="email"
@@ -1264,7 +1263,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                                     className="text-danger small mt-1"
                                   />
                                 </div>
-                              )}
+                        
                               {/* Save Card Option */}
                               {userLoggedIn && (
                                 <div className="col-md-12">
