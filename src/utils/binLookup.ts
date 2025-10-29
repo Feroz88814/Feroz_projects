@@ -25,13 +25,20 @@ export class BINLookup {
     }
 
     const bin = cleanNumber.slice(0, 6);
-    
+
     try {
-      const response = await fetch(`https://data.handyapi.com/bin/${bin}`);
+      const response = await fetch(`https://data.handyapi.com/bin/${bin}`, {
+        headers: {
+          'handy-api-key':process.env.NEXT_PUBLIC_HANDY_API_KEY??"", // from your .env
+        },
+      });
+
       if (response.ok) {
         const data: BinLookupResponse = await response.json();
         return data;
       }
+
+      console.error('BIN lookup failed with status:', response.status);
       return null;
     } catch (error) {
       console.error('BIN lookup error:', error);
