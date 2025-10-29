@@ -132,7 +132,21 @@ const ExpiryField = ({ field, form, ...props }: any) => {
 const CardNumberField = ({ field, form, ...props }: any) => {
   const formatCardNumber = (value: string): string => {
     const numbers = value.replace(/\D/g, '')
-    return numbers.replace(/(\d{4})/g, '$1 ').trim()
+    
+    // Handle American Express (15 digits: 4-6-5 format)
+    if (numbers.length <= 15) {
+      if (numbers.length <= 4) {
+        return numbers
+      } else if (numbers.length <= 10) {
+        return `${numbers.slice(0, 4)} ${numbers.slice(4, 10)}`
+      } else {
+        return `${numbers.slice(0, 4)} ${numbers.slice(4, 10)} ${numbers.slice(10, 15)}`
+      }
+    } 
+    // Handle other cards (16 digits: 4-4-4-4 format)
+    else {
+      return numbers.replace(/(\d{4})/g, '$1 ').trim()
+    }
   }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
