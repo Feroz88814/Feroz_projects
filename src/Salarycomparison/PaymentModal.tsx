@@ -60,6 +60,7 @@ interface SavedCard {
   card_number?: string
   customer_profile_id?: string
   customer_payment_profile_id?: string
+  email?:string
 }
 
 // Authorize.net Accept.js types
@@ -373,6 +374,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                 lastFour: '',
                 expiry: card.expiration_date || card.expiry || '',
                 name: card.name_on_card || card.name || '',
+                email: card.email || '',
                 savedAt:
                   card.createdAt || card.savedAt || new Date().toISOString(),
                 card_number: card.card_number || '',
@@ -1364,6 +1366,8 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                           name_on_card: selectedCard.name,
                           card_type: selectedCard.type,
                           amount: 25.0,
+                          email:selectedCard.email
+                          
                         }
                         onConfirm(savedCardPaymentData)
                       }

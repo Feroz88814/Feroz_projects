@@ -418,6 +418,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
           save_card: true,
           customerProfileId: paymentFormData.customerProfileId,
           paymentProfileId: paymentFormData.paymentProfileId,
+          email:paymentFormData.email,
           sal_id: salaryCompId,
           amount: 1.0,
           name_on_card: paymentFormData.name_on_card,
