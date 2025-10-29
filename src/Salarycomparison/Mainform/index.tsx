@@ -465,7 +465,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
     if (formData.opaqueData) {
       return {
         sal_id: salaryCompId,
-        amount: userType === 'executives' ? 25.0 : 100.0,
+        amount: userType === 'companies' && !userLoggedIn ? 1.0 : 1.0,
         email: formData.email,
         opaque_data_descriptor: formData.opaqueData.dataDescriptor,
         opaque_data_value: formData.opaqueData.dataValue,

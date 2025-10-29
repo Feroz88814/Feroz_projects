@@ -1,31 +1,43 @@
 import { Modal, Spinner } from 'react-bootstrap'
 import { useState, useEffect } from 'react'
-import styles from '../EmailOverlay/EmailOverlay.module.scss' // Create this SCSS file
+import styles from '../EmailOverlay/EmailOverlay.module.scss'
 
-// Enhanced SendingReportModal component
-interface SendingReportModalProps {
+interface EmailOverlayProps {
   isOpen: boolean
   status: 'idle' | 'sending' | 'success' | 'error'
   userEmail?: string | null
   currentStep?: number
   totalSteps?: number
+  onClose?: () => void // Add this for manual closing
 }
 
-const EmailOverlay: React.FC<SendingReportModalProps> = ({
+const EmailOverlay: React.FC<EmailOverlayProps> = ({
   isOpen,
   status,
   userEmail,
   currentStep = 1,
   totalSteps = 3,
+  onClose,
 }) => {
   const [progressStep, setProgressStep] = useState(1)
+  const [showSuccessAnimation, setShowSuccessAnimation] = useState(false)
 
-  // Reset progress when modal opens
+  // Reset progress when modal opens or status changes
   useEffect(() => {
     if (isOpen && status === 'sending') {
       setProgressStep(1)
+      setShowSuccessAnimation(false)
+    } else if (status === 'success') {
+      setShowSuccessAnimation(true)
+      // Auto-close on success after delay
+      const timer = setTimeout(() => {
+        if (onClose) {
+          onClose()
+        }
+      }, 3000) // Close after 3 seconds on success
+      return () => clearTimeout(timer)
     }
-  }, [isOpen, status])
+  }, [isOpen, status, onClose])
 
   // Simulate progress steps when in sending state
   useEffect(() => {
@@ -37,9 +49,10 @@ const EmailOverlay: React.FC<SendingReportModalProps> = ({
           if (prev < totalSteps) {
             return prev + 1
           }
+          clearInterval(interval)
           return prev
         })
-      }, 1500) 
+      }, 2000) // Increased to 2 seconds per step for more realistic timing
     }
 
     return () => {
@@ -48,14 +61,13 @@ const EmailOverlay: React.FC<SendingReportModalProps> = ({
   }, [isOpen, status, totalSteps])
 
   const getModalContent = () => {
-    const currentProgressStep =
-      status === 'sending' ? progressStep : currentStep
+    const currentProgressStep = status === 'sending' ? progressStep : currentStep
 
     switch (status) {
       case 'sending':
         const stepMessages = [
           'Creating your personalized salary analysis...',
-          'Preparing comprehensive PDF report...',
+          'Generating comprehensive PDF report...',
           'Securely sending to your email...',
         ]
 
@@ -64,9 +76,7 @@ const EmailOverlay: React.FC<SendingReportModalProps> = ({
         return {
           title: 'Generating Your Report',
           subtitle: 'Your salary insights are being prepared',
-          message:
-            stepMessages[currentProgressStep - 1] ||
-            'Processing your report...',
+          message: stepMessages[currentProgressStep - 1] || 'Finalizing your report...',
           icon: stepIcons[currentProgressStep - 1] || '⏳',
           spinner: true,
           showProgress: true,
@@ -88,10 +98,11 @@ const EmailOverlay: React.FC<SendingReportModalProps> = ({
         }
       case 'error':
         return {
-          title: 'Almost There!',
+          title: 'Report Generation Complete',
           subtitle: 'Your results are ready to view',
-          message:
-            'We encountered an issue sending the email, but your salary analysis is complete. You can download the report directly from the results page.',
+          message: userEmail 
+            ? `We've prepared your salary analysis! The report couldn't be sent to ${userEmail}, but you can download it directly below.`
+            : 'Your salary analysis is complete! You can download the report directly from the results page.',
           icon: '📋',
           spinner: false,
           showProgress: false,
@@ -112,6 +123,9 @@ const EmailOverlay: React.FC<SendingReportModalProps> = ({
 
   const content = getModalContent()
 
+  // Don't render if not open and not in sending/success state
+  if (!isOpen && status === 'idle') return null
+
   return (
     <Modal
       show={isOpen}
@@ -121,6 +135,7 @@ const EmailOverlay: React.FC<SendingReportModalProps> = ({
       size="sm"
       className={styles.emailOverlayModal}
       dialogClassName={styles.modalDialog}
+      onHide={onClose} // Allow closing via backdrop click if provided
     >
       <Modal.Body className={styles.modalBody}>
         <div className={styles.contentWrapper}>
@@ -185,10 +200,22 @@ const EmailOverlay: React.FC<SendingReportModalProps> = ({
             </div>
           )}
 
-          {/* Success/Error specific elements */}
-          {status === 'success' && (
+          {/* Success Animation */}
+          {showSuccessAnimation && status === 'success' && (
             <div className={styles.successAnimation}>
               <div className={styles.pulseDot}></div>
+            </div>
+          )}
+
+          {/* Action buttons for error state */}
+          {status === 'error' && onClose && (
+            <div className={styles.actionButtons}>
+              <button 
+                className={styles.closeButton}
+                onClick={onClose}
+              >
+                Continue to Results
+              </button>
             </div>
           )}
         </div>

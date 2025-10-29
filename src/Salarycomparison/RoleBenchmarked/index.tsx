@@ -177,171 +177,152 @@ const RoleBenchmarked = () => {
   }
 
   // Auto-send report after payment - USE SAME userTempId
-useEffect(() => {
-  const autoSendReportAfterPayment = async () => {
-    if (typeof window === 'undefined') return
+  useEffect(() => {
+    const autoSendReportAfterPayment = async () => {
+      if (typeof window === 'undefined') return
 
-    const wasRedirectedFromPayment = sessionStorage.getItem(
-      'redirectedFromPayment',
-    )
-    const userEmailForAutoSend = sessionStorage.getItem(
-      'userEmailForNotification',
-    )
-        // Check if we have saved card email from payment
-    const savedCardEmailFromPayment = sessionStorage.getItem(
-      'savedCardEmailFromPayment'
-    )
+      const wasRedirectedFromPayment = sessionStorage.getItem(
+        'redirectedFromPayment',
+      )
+      const userEmailForAutoSend = sessionStorage.getItem(
+        'userEmailForNotification',
+      )
 
-    const canAutoSend =
-      wasRedirectedFromPayment &&
-      !dataLoading &&
-      dataLoaded &&
-      salaryData &&
-      (userLoggedIn || (!userLoggedIn && userEmailForAutoSend && userTempId))
+      const canAutoSend =
+        wasRedirectedFromPayment &&
+        !dataLoading &&
+        dataLoaded &&
+        salaryData &&
+        userEmailForAutoSend // Only auto-send if user entered email during payment
 
-    if (!canAutoSend) return
+      if (!canAutoSend) return
 
-    try {
-      setAutoSendingReport(true)
-      setAutoSendStatus('sending')
+      try {
+        setAutoSendingReport(true)
+        setAutoSendStatus('sending')
 
-     let finalEmail = ''
+          const finalEmail = userEmailForAutoSend
 
-      if (userLoggedIn) {
-        if (userEmailForAutoSend) {
-          finalEmail = userEmailForAutoSend
-          console.log('Logged-in user - Using manually entered email:', finalEmail)
+        if (!finalEmail) {
+          throw new Error('No email address found for sending report')
         }
-        // SCENARIO 2: Logged-in user with saved card payment
-        else if (savedCardEmailFromPayment) {
-          finalEmail = savedCardEmailFromPayment
-          console.log('Logged-in user - Using saved card email:', finalEmail)
-        }
-        // SCENARIO 3: Logged-in user fallback - get from user details
-        else {
+
+
+   console.log('Starting auto-send process:', {
+          email: finalEmail,
+          userTempId,
+          emailSource: 'manual_entry',
+        })
+
+        console.log('Starting auto-send process with SAME userTempId:', {
+          userType: userLoggedIn ? 'logged-in' : 'non-logged-in',
+          email: userEmailForAutoSend || 'logged-in user',
+          userTempId,
+        })
+
+        await new Promise((res) => setTimeout(res, 3000))
+
+        // Generate PDF
+        console.log('Generating PDF...')
+        const pdfBlob = await generateFullPdf()
+        console.log('PDF generated successfully')
+
+        const salaryCompId = localStorage.getItem('salaryCompId')
+        if (!salaryCompId) throw new Error('Salary comparison ID not found')
+
+        const reportId = `auto_report_${Date.now()}_${Math.random()
+          .toString(36)
+          .slice(2, 9)}`
+
+        // Convert blob to File object for form data
+        const pdfFile = new File(
+          [pdfBlob],
+          `Salary-Benchmark-Report-${reportId}.pdf`,
+          {
+            type: 'application/pdf',
+          },
+        )
+
+        // Resolve user info
+        let userName = name
+
+        if (userLoggedIn) {
           const userDetails = getUserDetails()
-          finalEmail = userDetails?.user_email || ''
+          if (userDetails) {
+            userName = userDetails.first_name
+              ? `${CapitalizeFirstLetter(
+                  userDetails.first_name,
+                )} ${CapitalizeFirstLetter(userDetails.last_name || '')}`.trim()
+              : userName
+          }
         }
-      } else {
 
-        finalEmail = userEmailForAutoSend || ''
-        console.log('New user - Using manually entered email:', finalEmail)
+        // Create FormData object
+        const formData = new FormData()
+
+        // Add the PDF file
+        formData.append('report_link', pdfFile)
+
+        // Add other data as fields
+        formData.append(
+          'entity_type',
+          userType && !userLoggedIn ? userType : 'executives',
+        )
+        formData.append('sal_id', salaryCompId)
+        formData.append('email', finalEmail)
+        formData.append('report_type', 'auto_send')
+        formData.append('auto_generated', 'true')
+        formData.append('user_name', userName)
+        formData.append('report_id', reportId)
+
+        console.log('Sending report with file via API:', {
+          userTempId,
+          salaryCompId,
+          userLoggedIn,
+          email: finalEmail,
+          fileSize: pdfFile.size,
+          fileName: pdfFile.name,
+        })
+
+        await shareSalaryReportWithFile(formData, userTempId, userLoggedIn)
+
+        // Download locally as backup
+        downloadPdfLocally(pdfBlob, 'Salary-Benchmark-Report.pdf')
+        console.log('Report auto-sent successfully with file attachment')
+        setAutoSendStatus('success')
+        showToast(
+          `Report has been generated and sent to ${finalEmail}`,
+          'success',
+        )
+      } catch (error) {
+        console.error('Auto-send failed:', error)
+        setAutoSendStatus('error')
+        showToast(
+          userLoggedIn
+            ? 'Failed to generate report. You can download it manually.'
+            : 'Failed to auto-send report. You can download it manually.',
+          'warning',
+        )
+      } finally {
+        setAutoSendingReport(false)
+        sessionStorage.removeItem('redirectedFromPayment')
+        sessionStorage.removeItem('userEmailForNotification')
+        dispatch(clearUserEmail())
       }
-
-      if (!finalEmail) {
-        throw new Error('No email address found for sending report')
-      }
-
-      console.log('Starting auto-send process with SAME userTempId:', {
-        userType: userLoggedIn ? 'logged-in' : 'non-logged-in',
-        email: userEmailForAutoSend || 'logged-in user',
-        userTempId,
-      })
-
-      await new Promise((res) => setTimeout(res, 3000))
-
-      // Generate PDF
-      console.log('Generating PDF...')
-      const pdfBlob = await generateFullPdf()
-      console.log('PDF generated successfully')
-
-      const salaryCompId = localStorage.getItem('salaryCompId')
-      if (!salaryCompId) throw new Error('Salary comparison ID not found')
-
-      const reportId = `auto_report_${Date.now()}_${Math.random()
-        .toString(36)
-        .slice(2, 9)}`
-
-      // Convert blob to File object for form data
-      const pdfFile = new File(
-        [pdfBlob],
-        `Salary-Benchmark-Report-${reportId}.pdf`,
-        {
-          type: 'application/pdf',
-        },
-      )
-
-      // Resolve user info
-      let userName = name
-
-      if (userLoggedIn) {
-        const userDetails = getUserDetails()
-        if (userDetails) {
-          userName = userDetails.first_name
-            ? `${CapitalizeFirstLetter(
-                userDetails.first_name,
-              )} ${CapitalizeFirstLetter(userDetails.last_name || '')}`.trim()
-            : userName
-
-        }
-      }
-
-      // Create FormData object
-      const formData = new FormData()
-
-      // Add the PDF file
-      formData.append('report_link', pdfFile)
-
-      // Add other data as fields
-      formData.append(
-        'entity_type',
-        userType && !userLoggedIn ? userType : 'executives',
-      )
-      formData.append('sal_id', salaryCompId)
-      formData.append('email', finalEmail)
-      formData.append('report_type', 'auto_send')
-      formData.append('auto_generated', 'true')
-      formData.append('user_name', userName)
-      formData.append('report_id', reportId)
-
-      console.log('Sending report with file via API:', {
-        userTempId,
-        salaryCompId,
-        userLoggedIn,
-        email: finalEmail,
-        fileSize: pdfFile.size,
-        fileName: pdfFile.name,
-      })
-
-      await shareSalaryReportWithFile(formData, userTempId, userLoggedIn)
-
-      // Download locally as backup
-      downloadPdfLocally(pdfBlob, 'Salary-Benchmark-Report.pdf')
-      console.log('Report auto-sent successfully with file attachment')
-      setAutoSendStatus('success')
-      showToast(
-        `Report has been generated and sent to ${finalEmail}`,
-        'success',
-      )
-    } catch (error) {
-      console.error('Auto-send failed:', error)
-      setAutoSendStatus('error')
-      showToast(
-        userLoggedIn
-          ? 'Failed to generate report. You can download it manually.'
-          : 'Failed to auto-send report. You can download it manually.',
-        'warning',
-      )
-    } finally {
-      setAutoSendingReport(false)
-      sessionStorage.removeItem('redirectedFromPayment')
-      sessionStorage.removeItem('userEmailForNotification')
-      dispatch(clearUserEmail())
     }
-  }
 
-  if (dataLoaded && !dataLoading && salaryData) autoSendReportAfterPayment()
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-}, [
-  dataLoaded,
-  dataLoading,
-  salaryData,
-  userLoggedIn,
-  dispatch,
-  name,
-  userType,
-  userTempId,
-])
+    if (dataLoaded && !dataLoading && salaryData) autoSendReportAfterPayment()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    dataLoaded,
+    dataLoading,
+    salaryData,
+    userLoggedIn,
+    dispatch,
+    name,
+    userType,
+    userTempId,
+  ])
   // Download PDF locally
   const downloadPdfLocally = (
     pdfBlob: Blob,
@@ -357,8 +338,6 @@ useEffect(() => {
     URL.revokeObjectURL(url)
   }
 
-
-
   // Generate PDF function with better timing
   const generateFullPdf = async (): Promise<Blob> => {
     return new Promise(async (resolve, reject) => {
@@ -373,7 +352,7 @@ useEffect(() => {
         // Additional check to ensure content is rendered
         if (input.scrollHeight === 0) {
           console.warn('Market content appears empty, waiting a bit more...')
-          await new Promise((resolve) => setTimeout(resolve, 1000))
+          await new Promise((resolve) => setTimeout(resolve, 2000))
         }
 
         // Check again after waiting
@@ -387,15 +366,54 @@ useEffect(() => {
           height: input.scrollHeight,
         })
 
+        const charts = input.querySelectorAll(
+          '.chart, canvas, [class*="chart"], [class*="graph"]',
+        )
+        console.log(`Found ${charts.length} chart elements`)
+        await new Promise((resolve) => setTimeout(resolve, 1000))
         const canvas = await html2canvas(input, {
           width: input.scrollWidth,
           height: input.scrollHeight,
-          scale: 1.5,
+          scale: 2, // Increased scale for better quality
           useCORS: true,
-          allowTaint: false,
+          allowTaint: true, // Changed to true for better chart rendering
           backgroundColor: '#ffffff',
-          logging: false,
+          logging: true, // Enable logging to see what's happening
           removeContainer: true,
+          onclone: (clonedDoc) => {
+            // This runs on the cloned document before capture
+            console.log('Onclone called - preparing charts for capture')
+
+            // Ensure all images and charts are loaded
+            const images = clonedDoc.querySelectorAll('img')
+            images.forEach((img) => {
+              if (!img.complete) {
+                img.addEventListener('load', () => {
+                  console.log('Image loaded in clone')
+                })
+              }
+            })
+
+            // Add CSS to ensure charts are visible
+            const style = clonedDoc.createElement('style')
+            style.textContent = `
+            .chart, canvas, [class*="chart"], [class*="graph"] {
+              opacity: 1 !important;
+              visibility: visible !important;
+              display: block !important;
+            }
+            * {
+              -webkit-print-color-adjust: exact !important;
+              color-adjust: exact !important;
+            }
+          `
+            clonedDoc.head.appendChild(style)
+          },
+          // Add proxy if needed for CORS issues
+          proxy:
+            process.env.NODE_ENV === 'production'
+              ? undefined
+              : 'http://localhost:3000/api/proxy',
         })
 
         const imgWidth = 180
@@ -441,76 +459,6 @@ useEffect(() => {
       }
     })
   }
-
-  // Main share function - ALSO USE SAME userTempId
-  // const handleShareReport = async (email: string) => {
-  //   setLoading(true)
-
-  //   try {
-  //     const salaryCompId = localStorage.getItem('salaryCompId')
-  //     if (!salaryCompId) {
-  //       throw new Error('Salary comparison ID not found')
-  //     }
-
-  //     const pdfBlob = await generateFullPdf()
-
-  //     const reportId = `report_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
-  //     const reportUrl = `${window.location.origin}/salary-report/${reportId}`
-
-  //     const pdfBase64 = await blobToBase64(pdfBlob)
-
-  //     const reportData = {
-  //       id: reportId,
-  //       salaryCompId: salaryCompId,
-  //       userName: name,
-  //       userEmail: email,
-  //       generatedAt: new Date().toISOString(),
-  //       pdfData: pdfBase64,
-  //       fileName: `Salary-Benchmark-Report-${reportId}.pdf`,
-  //     }
-
-  //     localStorage.setItem(`report_${reportId}`, JSON.stringify(reportData))
-
-  //     const expiration = Date.now() + 24 * 60 * 60 * 1000
-  //     localStorage.setItem(`report_exp_${reportId}`, expiration.toString())
-
-  //     const shareData = {
-  //       entity_type: userType && !userLoggedIn ? userType : 'executives',
-  //       sal_id: salaryCompId,
-  //       email: email,
-  //       report_link: reportUrl,
-  //       report_type: 'download_link',
-  //     }
-
-  //     // FIX: Use the SAME userTempId logic for manual sharing
-  //     let finalUserTempId = null
-
-  //     if (userLoggedIn) {
-  //       const loggedInuser: any = getLoggedInUser()
-  //       finalUserTempId = loggedInuser?.temp_id || null
-  //     } else {
-  //       // For non-logged-in users, use the stored userTempId (SAME as makePayment)
-  //       finalUserTempId = localStorage.getItem('userTempId') || userTempId
-  //     }
-
-  //     console.log('Manual share - Using SAME userTempId:', finalUserTempId)
-
-  //     await shareSalaryReport(shareData, finalUserTempId, userLoggedIn)
-
-  //     downloadPdfLocally(pdfBlob, 'Salary-Benchmark-Report.pdf')
-
-  //     // setShowDownloadCard(false)
-  //     showToast(
-  //       'Report downloaded and download link sent to your email!',
-  //       'success',
-  //     )
-  //   } catch (error) {
-  //     console.error('Share failed:', error)
-  //     showToast('Failed to share report. Please try again.', 'error')
-  //   } finally {
-  //     setLoading(false)
-  //   }
-  // }
 
   const downloadPdf = async () => {
     try {

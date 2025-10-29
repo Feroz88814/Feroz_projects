@@ -12,6 +12,8 @@ import { useRouter } from 'next/router'
 import Poster from '../../../../public/images/Banners/homebanner.webp'
 import { CommonContext } from '../../Common/GlobalContext'
 import NewBadge from '../../../Salarycomparison/Common/NewBadge'
+import { clearSalary } from '../../../stores/slices/salarySlice'
+import { useDispatch } from 'react-redux'
 
 interface BannerProps {
   videoUrl?: string
@@ -44,7 +46,11 @@ const Banner: React.FC<BannerProps> = ({
 }) => {
   const textRef = useRef<HTMLDivElement>(null)
   const { userLoggedIn } = React.useContext(CommonContext)
+  const dispatch = useDispatch()
+    const handleComparisonClick = () => {
+    dispatch(clearSalary()) // Clear salary data
 
+  }
   useEffect(() => {
     if (textRef.current) {
       gsap.registerPlugin(ScrollTrigger)
@@ -175,6 +181,7 @@ const Banner: React.FC<BannerProps> = ({
                           <Link
                             href={comparisonURL || '/'}
                             className={`${gradientStyle.act_persBtn} act-btn text-white align-content-center mt-4 mt-md-5 gsp-link`}
+                            onClick={handleComparisonClick}
                           >
                             <NewBadge />
                             {comparisonButton}
@@ -257,6 +264,7 @@ const Banner: React.FC<BannerProps> = ({
                           <Link
                             href={comparisonURL || '/'}
                             className={`${gradientStyle.act_persBtn} act-btn text-white align-content-center mt-4 mt-md-5 gsp-link`}
+                            onClick={handleComparisonClick}
                           >
                             <NewBadge />
                             {comparisonButton}
