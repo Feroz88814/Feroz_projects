@@ -724,7 +724,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
     cardNumber:
       selectedMethod === 'card'
         ? Yup.string()
-            .matches(/^[0-9]{16}$/, 'Card number must be 16 digits')
+            .matches(/^[0-9]{15,16}$/, 'Card number must be 15 or 16 digits')
             .required('Card number is required')
         : Yup.string(),
     expiry:
