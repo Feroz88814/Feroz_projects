@@ -420,7 +420,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
           paymentProfileId: paymentFormData.paymentProfileId,
           email:paymentFormData.email,
           sal_id: salaryCompId,
-          amount: 1.0,
+          amount: 100.0,
           name_on_card: paymentFormData.name_on_card,
           card_type: paymentFormData.card_type,
         }
@@ -448,7 +448,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
     if (formData.opaqueData) {
       return {
         sal_id: salaryCompId,
-        amount: 1.0,
+        amount: 100.0,
         email:formData.email,
         opaque_data_descriptor: formData.opaqueData.dataDescriptor,
         opaque_data_value: formData.opaqueData.dataValue,
