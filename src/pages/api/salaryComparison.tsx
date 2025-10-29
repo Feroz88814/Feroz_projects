@@ -51,6 +51,33 @@ const makeApiRequest = async (
     throw error
   }
 }
+const makeFileUploadRequest = async (
+  endpoint: string,
+  formData: FormData,
+  headers: any = {},
+  useComApi: boolean = false,
+) => {
+  try {
+    const apiInstance = useComApi ? Com_api : api
+
+    const response = await apiInstance.post(
+      `${SALARY_BASE_URL}/${endpoint}`,
+      formData,
+      {
+        headers: {
+          // Don't set Content-Type - browser will set it automatically for FormData
+          ...headers,
+        },
+      },
+    )
+
+    console.log(` File Upload API Success (${endpoint}):`, response.data)
+    return response.data
+  } catch (error: any) {
+    console.error(` File Upload API Error (${endpoint}):`, error.response || error.message)
+    throw error
+  }
+}
 
 export const makePayment = async (
   paymentData: any,
@@ -313,4 +340,24 @@ export const updatePayStatus = async (
     )
     throw error
   }
+}
+
+export const shareSalaryReportWithFile = async (
+  formData: FormData,
+  userTempId?: string | null,
+  isLoggedIn?: boolean,
+  userType?: string,
+) => {
+  let endpoint = 'new-user-share'
+  const headers: any = {}
+
+  if (isLoggedIn) {
+    endpoint = 'exist-user-share'
+  } else if (userTempId) {
+    headers['x-clientfingerprint'] = userTempId
+  }
+
+  const useComApi = userType === 'companieslite'
+
+  return makeFileUploadRequest(endpoint, formData, headers, useComApi)
 }

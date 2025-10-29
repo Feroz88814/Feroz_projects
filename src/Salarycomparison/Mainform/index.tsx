@@ -310,8 +310,14 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
           sessionStorage.setItem('userEmailForNotification', userEmail)
         }
 
+        const userType = localStorage.getItem('pathName') || 'executives'
+
         if (!userLoggedIn) {
-          router.push('/salarycomparison/rolebenchmarked')
+          if (userType === 'companies') {
+            router.push('/salarycomparison/rolebenchmarked')
+          } else {
+            router.push('/salarycomparison/rolebenchmarked')
+          }
         } else {
           router.push('/executive-dashboard/rolebenchmarked')
         }
@@ -466,7 +472,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
         name_on_card: formData.cardName,
         save_payment_details: formData.saveCard || false,
       }
-    } 
+    }
   }
 
   const handlePaymentClose = () => {

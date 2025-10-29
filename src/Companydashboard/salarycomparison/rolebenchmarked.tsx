@@ -17,22 +17,26 @@ import jsPDF from 'jspdf'
 import { CommonContext } from '../../Components/Common/GlobalContext'
 import {
   getSalaryComparisonById,
-  shareSalaryReport,
+  // shareSalaryReport,
+  shareSalaryReportWithFile,
 } from '../../pages/api/salaryComparison'
 import ModalOverlay from '../../Onboarding/Common/screenOverlay'
 import EmailOverlay from '../../Salarycomparison/Common/EmailOverlay'
-
+import { useDispatch } from 'react-redux'
+import { clearUserEmail } from '../../stores/slices/salarySlice'
+import { getUserTempToken } from '../../pages/api/onboarding'
 const RoleBenchmarked = () => {
   useRemoveBodyBorder()
 
   const [loading, setLoading] = useState(false)
-  const [download, setDownload] = useState(false)
   const [name, setName] = useState<any>()
-  const marketContentRef = useRef<HTMLDivElement>(null)
-  const downloadButtonRef = useRef<HTMLButtonElement>(null)
+  // const [showDownloadCard, setShowDownloadCard] = useState(false)
+  const [download, setDownload] = useState(false)
   const [salaryData, setSalaryData] = useState<any>(null)
   const [dataLoading, setDataLoading] = useState(true)
   const [dataLoaded, setDataLoaded] = useState(false)
+  const marketContentRef = useRef<HTMLDivElement>(null)
+  const downloadButtonRef = useRef<HTMLButtonElement>(null)
   const [autoSendingReport, setAutoSendingReport] = useState(false)
   const [autoSendStatus, setAutoSendStatus] = useState<
     'idle' | 'sending' | 'success' | 'error'
@@ -41,6 +45,13 @@ const RoleBenchmarked = () => {
   const { width } = useWindowSize()
   const desktopWidthThreshold = 768
   const isDesktop = width >= desktopWidthThreshold
+  const [userType, setUserType] = React.useState<string | null>(null)
+  const dispatch = useDispatch()
+  const [userTempId, setUserTempId] = useState<string | null>(null)
+  React.useEffect(() => {
+    const type = localStorage.getItem('pathName')
+    setUserType(type || 'executives')
+  }, [])
 
   useEffect(() => {
     const init = async () => {
@@ -69,7 +80,35 @@ const RoleBenchmarked = () => {
     init()
   }, [])
 
-  // Fetch salary data in parent component - ONLY FOR EXISTING USERS
+  useEffect(() => {
+    const getUserTempId = async () => {
+      if (!userLoggedIn) {
+        try {
+          const storedUserTempId = localStorage.getItem('userTempId')
+
+          if (storedUserTempId) {
+            console.log(
+              'RoleBenchmarked - Using stored userTempId from localStorage (from MainForm):',
+              storedUserTempId,
+            )
+            setUserTempId(storedUserTempId)
+            return
+          }
+
+          const tempToken = await getUserTempToken()
+          const tempId = tempToken?.data?.data?.[0].user_temp_id
+
+          setUserTempId(tempId)
+        } catch (tokenError) {
+          console.error('Error getting temp token:', tokenError)
+          setUserTempId(null)
+        }
+      }
+    }
+
+    getUserTempId()
+  }, [userLoggedIn])
+
   useEffect(() => {
     const fetchSalaryData = async () => {
       try {
@@ -78,176 +117,212 @@ const RoleBenchmarked = () => {
         const comparisonId = localStorage.getItem('salaryCompId')
 
         if (!comparisonId) {
+          console.error('No salary comparison ID found in localStorage')
           setDataLoading(false)
           setDataLoaded(true)
           return
         }
 
-        // Only fetch data for logged-in users (existing users)
-        if (!userLoggedIn) {
-          console.log('User not logged in, skipping data fetch')
-          setDataLoading(false)
-          setDataLoaded(true)
-          return
-        }
+        console.log('Fetching salary data with:', {
+          comparisonId,
+          userLoggedIn,
+          userTempId,
+        })
 
         const response = await getSalaryComparisonById(
           comparisonId,
-          null, // No temp ID needed for existing users
+          userTempId,
           userLoggedIn,
         )
-        const { current_salary, expected_salary } = response?.data || {}
 
-        setSalaryData({
-          current_salary,
-          expected_salary,
-        })
+        console.log('Salary API response:', response)
+
+        if (!response?.data) {
+          throw new Error('Invalid response from server - no data received')
+        }
+
+        const { current_salary, expected_salary } = response.data
+
+        // Validate that we have actual salary data
+        const hasValidData = current_salary || expected_salary
+
+        if (!hasValidData) {
+          console.warn('No salary data found in API response')
+        }
+
+        const salaryDataToSet = {
+          current_salary: current_salary || {},
+          expected_salary: expected_salary || {},
+        }
+
+        console.log('Setting salary data:', salaryDataToSet)
+        setSalaryData(salaryDataToSet)
         setDataLoaded(true)
       } catch (err) {
         console.error('Error fetching salary comparison:', err)
-        showToast('Failed to load salary data', 'error')
+        showToast('Failed to load salary data. Please try again.', 'error')
+        // Set empty data structure to prevent crashes
+        setSalaryData({
+          current_salary: {},
+          expected_salary: {},
+        })
         setDataLoaded(true)
       } finally {
         setDataLoading(false)
       }
     }
 
-    fetchSalaryData()
-  }, [userLoggedIn])
-
-  // Auto-send report after payment - FOR EXISTING USERS ONLY
-  useEffect(() => {
-    const autoSendReportAfterPayment = async () => {
-      if (typeof window === 'undefined') return
-
-      const wasRedirectedFromPayment = sessionStorage.getItem(
-        'redirectedFromPayment',
-      )
-      const userEmailForAutoSend = sessionStorage.getItem(
-        'userEmailForNotification',
-      )
-      // Only for existing users who completed payment
-      const canAutoSend =
-        wasRedirectedFromPayment &&
-        !dataLoading &&
-        dataLoaded &&
-        salaryData &&
-        (userLoggedIn || (!userLoggedIn && userEmailForAutoSend))
-
-      if (!canAutoSend) return
-
-      try {
-        setAutoSendingReport(true)
-        setAutoSendStatus('sending')
-
-        console.log('Starting auto-send process for existing user:', {
-          userType: 'companies',
-          userLoggedIn,
-        })
-
-        await new Promise((res) => setTimeout(res, 3000))
-
-        // Generate PDF
-        console.log('Generating PDF...')
-        const pdfBlob = await generateFullPdf()
-        console.log('PDF generated successfully')
-
-        const salaryCompId = localStorage.getItem('salaryCompId')
-        if (!salaryCompId) throw new Error('Salary comparison ID not found')
-
-        const reportId = `auto_report_${Date.now()}_${Math.random()
-          .toString(36)
-          .slice(2, 9)}`
-        const reportUrl = `${window.location.origin}/salary-report/${reportId}`
-        const pdfBase64 = await blobToBase64(pdfBlob)
-
-        // Get user details for existing users
-        let userName = name
-        let userEmail = userEmailForAutoSend
-
-        // Get user email from userDetails
-        try {
-          const userDetailsStr = localStorage.getItem('userDetails')
-          if (userDetailsStr) {
-            const userDetails = JSON.parse(userDetailsStr)
-            userName = userDetails.first_name
-              ? `${CapitalizeFirstLetter(
-                  userDetails.first_name,
-                )} ${CapitalizeFirstLetter(userDetails.last_name || '')}`.trim()
-              : userName
-            userEmail = userDetails.user_email || userDetails.email || ''
-          }
-        } catch (error) {
-          console.error('Error parsing userDetails:', error)
-        }
-
-        // Store report locally
-        const reportData = {
-          id: reportId,
-          salaryCompId,
-          userName,
-          userEmail,
-          generatedAt: new Date().toISOString(),
-          pdfData: pdfBase64,
-          fileName: `Salary-Benchmark-Report-${reportId}.pdf`,
-        }
-        localStorage.setItem(`report_${reportId}`, JSON.stringify(reportData))
-
-        // Prepare data to send
-        const shareData = {
-          entity_type: 'companies',
-          sal_id: salaryCompId,
-          email: userEmailForAutoSend || '',
-          report_link: reportUrl,
-          report_type: 'auto_send',
-          auto_generated: true,
-        }
-
-        console.log('Sending report via API for existing user:', {
-          salaryCompId,
-          userEmail,
-        })
-
-        // For existing users, get user_id from userDetails
-        let userTempId = null
-        try {
-          const userDetailsStr = localStorage.getItem('userDetails')
-          if (userDetailsStr) {
-            const userDetails = JSON.parse(userDetailsStr)
-            userTempId = userDetails.user_id || userDetails.temp_id || null
-          }
-        } catch (error) {
-          console.error('Error getting user temp ID:', error)
-        }
-
-        await shareSalaryReport(shareData, userTempId, userLoggedIn)
-
-        // Download and notify
-        downloadPdfLocally(pdfBlob, 'Salary-Benchmark-Report.pdf')
-        console.log('Report auto-sent successfully for existing user')
-        setAutoSendStatus('success')
-        showToast(
-          'Report has been generated and is ready for download!',
-          'success',
-        )
-      } catch (error) {
-        console.error('Auto-send failed:', error)
-        setAutoSendStatus('error')
-        showToast(
-          'Failed to generate report. You can download it manually.',
-          'warning',
-        )
-      } finally {
-        setAutoSendingReport(false)
-        sessionStorage.removeItem('redirectedFromPayment')
-        sessionStorage.removeItem('userEmailForNotification')
-      }
+    // Only fetch salary data if we have userTempId for non-logged-in users
+    if (userLoggedIn || (!userLoggedIn && userTempId)) {
+      fetchSalaryData()
     }
+  }, [userLoggedIn, userTempId])
 
-    if (dataLoaded && !dataLoading && salaryData) autoSendReportAfterPayment()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dataLoaded, dataLoading, salaryData, userLoggedIn, name])
+  const getUserDetails = () => {
+    try {
+      const userDetailsStr = localStorage.getItem('userDetails')
+      if (!userDetailsStr) return null
+      return JSON.parse(userDetailsStr)
+    } catch (err) {
+      console.error('Error parsing userDetails:', err)
+      return null
+    }
+  }
 
+  // Auto-send report after payment - USE SAME userTempId
+useEffect(() => {
+  const autoSendReportAfterPayment = async () => {
+    if (typeof window === 'undefined') return
+
+    const wasRedirectedFromPayment = sessionStorage.getItem(
+      'redirectedFromPayment',
+    )
+    const userEmailForAutoSend = sessionStorage.getItem(
+      'userEmailForNotification',
+    )
+    const canAutoSend =
+      wasRedirectedFromPayment &&
+      !dataLoading &&
+      dataLoaded &&
+      salaryData &&
+      (userLoggedIn || (!userLoggedIn && userEmailForAutoSend && userTempId))
+
+    if (!canAutoSend) return
+
+    try {
+      setAutoSendingReport(true)
+      setAutoSendStatus('sending')
+
+      console.log('Starting auto-send process with SAME userTempId:', {
+        userType: userLoggedIn ? 'logged-in' : 'non-logged-in',
+        email: userEmailForAutoSend || 'logged-in user',
+        userTempId,
+      })
+
+      await new Promise((res) => setTimeout(res, 3000))
+
+      // Generate PDF
+      console.log('Generating PDF...')
+      const pdfBlob = await generateFullPdf()
+      console.log('PDF generated successfully')
+
+      const salaryCompId = localStorage.getItem('salaryCompId')
+      if (!salaryCompId) throw new Error('Salary comparison ID not found')
+
+      const reportId = `auto_report_${Date.now()}_${Math.random()
+        .toString(36)
+        .slice(2, 9)}`
+
+      // Convert blob to File object for form data
+      const pdfFile = new File(
+        [pdfBlob],
+        `Salary-Benchmark-Report-${reportId}.pdf`,
+        {
+          type: 'application/pdf',
+        },
+      )
+
+      // Resolve user info
+      let userName = name
+      let userEmail = userEmailForAutoSend || ''
+
+      if (userLoggedIn) {
+        const userDetails = getUserDetails()
+        if (userDetails) {
+          userName = userDetails.first_name
+            ? `${CapitalizeFirstLetter(
+                userDetails.first_name,
+              )} ${CapitalizeFirstLetter(userDetails.last_name || '')}`.trim()
+            : userName
+          userEmail = userDetails.user_email || userEmail
+        }
+      }
+
+      // Create FormData object
+      const formData = new FormData()
+
+      // Add the PDF file
+      formData.append('report_link', pdfFile)
+
+      // Add other data as fields
+      formData.append(
+        'entity_type',
+       'companies',
+      )
+      formData.append('sal_id', salaryCompId)
+      formData.append('email', userEmailForAutoSend || userEmail)
+      formData.append('report_type', 'auto_send')
+      formData.append('auto_generated', 'true')
+      formData.append('user_name', userName)
+      formData.append('report_id', reportId)
+
+      console.log('Sending report with file via API:', {
+        userTempId,
+        salaryCompId,
+        userLoggedIn,
+        fileSize: pdfFile.size,
+        fileName: pdfFile.name,
+      })
+
+      await shareSalaryReportWithFile(formData, userTempId, userLoggedIn)
+
+      // Download locally as backup
+      downloadPdfLocally(pdfBlob, 'Salary-Benchmark-Report.pdf')
+      console.log('Report auto-sent successfully with file attachment')
+      setAutoSendStatus('success')
+      showToast(
+        `Report has been generated and sent to ${userEmailForAutoSend}`,
+        'success',
+      )
+    } catch (error) {
+      console.error('Auto-send failed:', error)
+      setAutoSendStatus('error')
+      showToast(
+        userLoggedIn
+          ? 'Failed to generate report. You can download it manually.'
+          : 'Failed to auto-send report. You can download it manually.',
+        'warning',
+      )
+    } finally {
+      setAutoSendingReport(false)
+      sessionStorage.removeItem('redirectedFromPayment')
+      sessionStorage.removeItem('userEmailForNotification')
+      dispatch(clearUserEmail())
+    }
+  }
+
+  if (dataLoaded && !dataLoading && salaryData) autoSendReportAfterPayment()
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+}, [
+  dataLoaded,
+  dataLoading,
+  salaryData,
+  userLoggedIn,
+  dispatch,
+  name,
+  userType,
+  userTempId,
+])
   // Download PDF locally
   const downloadPdfLocally = (
     pdfBlob: Blob,
@@ -263,20 +338,9 @@ const RoleBenchmarked = () => {
     URL.revokeObjectURL(url)
   }
 
-  // Helper function to convert blob to base64
-  const blobToBase64 = (blob: Blob): Promise<string> => {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader()
-      reader.onloadend = () => {
-        const base64 = (reader.result as string).split(',')[1]
-        resolve(base64)
-      }
-      reader.onerror = reject
-      reader.readAsDataURL(blob)
-    })
-  }
 
-  // Generate PDF function
+
+  // Generate PDF function with better timing
   const generateFullPdf = async (): Promise<Blob> => {
     return new Promise(async (resolve, reject) => {
       if (!marketContentRef.current) {
@@ -298,6 +362,11 @@ const RoleBenchmarked = () => {
           reject(new Error('Market content is still empty after waiting'))
           return
         }
+
+        console.log('Generating PDF from content with dimensions:', {
+          width: input.scrollWidth,
+          height: input.scrollHeight,
+        })
 
         const canvas = await html2canvas(input, {
           width: input.scrollWidth,
@@ -354,9 +423,84 @@ const RoleBenchmarked = () => {
     })
   }
 
-  // Direct download function
+  // Main share function - ALSO USE SAME userTempId
+  // const handleShareReport = async (email: string) => {
+  //   setLoading(true)
+
+  //   try {
+  //     const salaryCompId = localStorage.getItem('salaryCompId')
+  //     if (!salaryCompId) {
+  //       throw new Error('Salary comparison ID not found')
+  //     }
+
+  //     const pdfBlob = await generateFullPdf()
+
+  //     const reportId = `report_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
+  //     const reportUrl = `${window.location.origin}/salary-report/${reportId}`
+
+  //     const pdfBase64 = await blobToBase64(pdfBlob)
+
+  //     const reportData = {
+  //       id: reportId,
+  //       salaryCompId: salaryCompId,
+  //       userName: name,
+  //       userEmail: email,
+  //       generatedAt: new Date().toISOString(),
+  //       pdfData: pdfBase64,
+  //       fileName: `Salary-Benchmark-Report-${reportId}.pdf`,
+  //     }
+
+  //     localStorage.setItem(`report_${reportId}`, JSON.stringify(reportData))
+
+  //     const expiration = Date.now() + 24 * 60 * 60 * 1000
+  //     localStorage.setItem(`report_exp_${reportId}`, expiration.toString())
+
+  //     const shareData = {
+  //       entity_type: userType && !userLoggedIn ? userType : 'executives',
+  //       sal_id: salaryCompId,
+  //       email: email,
+  //       report_link: reportUrl,
+  //       report_type: 'download_link',
+  //     }
+
+  //     // FIX: Use the SAME userTempId logic for manual sharing
+  //     let finalUserTempId = null
+
+  //     if (userLoggedIn) {
+  //       const loggedInuser: any = getLoggedInUser()
+  //       finalUserTempId = loggedInuser?.temp_id || null
+  //     } else {
+  //       // For non-logged-in users, use the stored userTempId (SAME as makePayment)
+  //       finalUserTempId = localStorage.getItem('userTempId') || userTempId
+  //     }
+
+  //     console.log('Manual share - Using SAME userTempId:', finalUserTempId)
+
+  //     await shareSalaryReport(shareData, finalUserTempId, userLoggedIn)
+
+  //     downloadPdfLocally(pdfBlob, 'Salary-Benchmark-Report.pdf')
+
+  //     // setShowDownloadCard(false)
+  //     showToast(
+  //       'Report downloaded and download link sent to your email!',
+  //       'success',
+  //     )
+  //   } catch (error) {
+  //     console.error('Share failed:', error)
+  //     showToast('Failed to share report. Please try again.', 'error')
+  //   } finally {
+  //     setLoading(false)
+  //   }
+  // }
+
   const downloadPdf = async () => {
     try {
+      // Ensure data is loaded before attempting download
+      if (!dataLoaded || dataLoading) {
+        showToast('Please wait for data to load before downloading', 'warning')
+        return
+      }
+
       const fullPdfBlob = await generateFullPdf()
       downloadPdfLocally(fullPdfBlob)
     } catch (error) {
@@ -365,7 +509,6 @@ const RoleBenchmarked = () => {
     }
   }
 
-  // DIRECT DOWNLOAD FOR EXISTING USERS
   const downloadInsight = () => {
     // Prevent download if data isn't loaded
     if (!dataLoaded || dataLoading) {
@@ -373,12 +516,7 @@ const RoleBenchmarked = () => {
       return
     }
 
-    // Only allow download for logged-in users
-    if (!userLoggedIn) {
-      showToast('Please log in to download the report', 'warning')
-      return
-    }
-
+    // DIRECT DOWNLOAD FOR ALL USERS - No email popup needed
     setDownload(true)
     setLoading(true)
 
@@ -396,13 +534,25 @@ const RoleBenchmarked = () => {
     }, 1000)
   }
 
+  // const closeDownloadCard = () => {
+  //   setShowDownloadCard(false)
+  //   setLoading(false)
+  // }
+
+  const getTitle = () => {
+    if (userType === 'executives' && !userLoggedIn) {
+      return 'Your result is here, see where you stand!'
+    }
+    return 'Your role. Benchmarked!'
+  }
+
   return (
     <>
       <div className="border-bottom pb-3">
         <div
           className={`${styles.sub_heading} act-flexVr justify-content-between pt-3 position-relative`}
         >
-          <HeadingComponent title="Your role. Benchmarked!" backButton={true} />
+          <HeadingComponent title={getTitle()} backButton={true} />
           <div className="position-relative">
             <OverlayTrigger
               overlay={(props) => (
@@ -421,9 +571,7 @@ const RoleBenchmarked = () => {
                 ref={downloadButtonRef}
                 className="act-btn act-border act-border-gray act-btndownload"
                 onClick={downloadInsight}
-                disabled={
-                  loading || dataLoading || !dataLoaded || !userLoggedIn
-                }
+                disabled={loading || dataLoading || !dataLoaded}
               >
                 <span>
                   {dataLoading ? 'Loading Data...' : 'Download Report'}
@@ -435,9 +583,19 @@ const RoleBenchmarked = () => {
                 )}
               </button>
             </OverlayTrigger>
+
+            {/* COMMENTED OUT - No email popup needed since we auto-send email */}
+            {/* <DownloadReportCard
+              isOpen={showDownloadCard}
+              onClose={closeDownloadCard}
+              onShare={handleShareReport}
+              loading={loading}
+              triggerRef={downloadButtonRef}
+            /> */}
           </div>
         </div>
       </div>
+
       <div
         ref={marketContentRef}
         className={`${styles['act-maincontent-wrap']} pt-md-3`}
