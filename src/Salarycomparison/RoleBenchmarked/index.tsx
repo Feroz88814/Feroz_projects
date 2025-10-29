@@ -187,6 +187,11 @@ useEffect(() => {
     const userEmailForAutoSend = sessionStorage.getItem(
       'userEmailForNotification',
     )
+        // Check if we have saved card email from payment
+    const savedCardEmailFromPayment = sessionStorage.getItem(
+      'savedCardEmailFromPayment'
+    )
+
     const canAutoSend =
       wasRedirectedFromPayment &&
       !dataLoading &&
@@ -199,6 +204,33 @@ useEffect(() => {
     try {
       setAutoSendingReport(true)
       setAutoSendStatus('sending')
+
+     let finalEmail = ''
+
+      if (userLoggedIn) {
+        if (userEmailForAutoSend) {
+          finalEmail = userEmailForAutoSend
+          console.log('Logged-in user - Using manually entered email:', finalEmail)
+        }
+        // SCENARIO 2: Logged-in user with saved card payment
+        else if (savedCardEmailFromPayment) {
+          finalEmail = savedCardEmailFromPayment
+          console.log('Logged-in user - Using saved card email:', finalEmail)
+        }
+        // SCENARIO 3: Logged-in user fallback - get from user details
+        else {
+          const userDetails = getUserDetails()
+          finalEmail = userDetails?.user_email || ''
+        }
+      } else {
+
+        finalEmail = userEmailForAutoSend || ''
+        console.log('New user - Using manually entered email:', finalEmail)
+      }
+
+      if (!finalEmail) {
+        throw new Error('No email address found for sending report')
+      }
 
       console.log('Starting auto-send process with SAME userTempId:', {
         userType: userLoggedIn ? 'logged-in' : 'non-logged-in',
@@ -231,7 +263,6 @@ useEffect(() => {
 
       // Resolve user info
       let userName = name
-      let userEmail = userEmailForAutoSend || ''
 
       if (userLoggedIn) {
         const userDetails = getUserDetails()
@@ -241,7 +272,7 @@ useEffect(() => {
                 userDetails.first_name,
               )} ${CapitalizeFirstLetter(userDetails.last_name || '')}`.trim()
             : userName
-          userEmail = userDetails.user_email || userEmail
+
         }
       }
 
@@ -257,7 +288,7 @@ useEffect(() => {
         userType && !userLoggedIn ? userType : 'executives',
       )
       formData.append('sal_id', salaryCompId)
-      formData.append('email', userEmailForAutoSend || userEmail)
+      formData.append('email', finalEmail)
       formData.append('report_type', 'auto_send')
       formData.append('auto_generated', 'true')
       formData.append('user_name', userName)
@@ -267,6 +298,7 @@ useEffect(() => {
         userTempId,
         salaryCompId,
         userLoggedIn,
+        email: finalEmail,
         fileSize: pdfFile.size,
         fileName: pdfFile.name,
       })
@@ -278,7 +310,7 @@ useEffect(() => {
       console.log('Report auto-sent successfully with file attachment')
       setAutoSendStatus('success')
       showToast(
-        `Report has been generated and sent to ${userEmailForAutoSend}`,
+        `Report has been generated and sent to ${finalEmail}`,
         'success',
       )
     } catch (error) {

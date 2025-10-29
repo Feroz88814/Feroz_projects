@@ -60,7 +60,7 @@ interface SavedCard {
   card_number?: string
   customer_profile_id?: string
   customer_payment_profile_id?: string
-  email?:string
+  email?: string
 }
 
 // Authorize.net Accept.js types
@@ -587,6 +587,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   const handleFormSubmit = async (values: PaymentFormValues) => {
     if (values.email) {
       dispatch(setUserEmail(values.email))
+      sessionStorage.setItem('userEmailForNotification', values.email)
     }
     setPaymentStatus('processing')
 
@@ -1366,8 +1367,17 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                           name_on_card: selectedCard.name,
                           card_type: selectedCard.type,
                           amount: 25.0,
-                          email:selectedCard.email
-                          
+                          email: selectedCard.email,
+                        }
+                        if (selectedCard.email) {
+                          sessionStorage.setItem(
+                            'savedCardEmailFromPayment',
+                            selectedCard.email,
+                          )
+                          console.log(
+                            'Stored saved card email for report:',
+                            selectedCard.email,
+                          )
                         }
                         onConfirm(savedCardPaymentData)
                       }

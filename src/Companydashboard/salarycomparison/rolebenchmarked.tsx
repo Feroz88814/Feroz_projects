@@ -190,6 +190,7 @@ const RoleBenchmarked = () => {
   }
 
   // Auto-send report after payment - USE SAME userTempId
+// Auto-send report after payment - USE SAME userTempId
 useEffect(() => {
   const autoSendReportAfterPayment = async () => {
     if (typeof window === 'undefined') return
@@ -200,6 +201,12 @@ useEffect(() => {
     const userEmailForAutoSend = sessionStorage.getItem(
       'userEmailForNotification',
     )
+    
+    // Check if we have saved card email from payment
+    const savedCardEmailFromPayment = sessionStorage.getItem(
+      'savedCardEmailFromPayment'
+    )
+
     const canAutoSend =
       wasRedirectedFromPayment &&
       !dataLoading &&
@@ -213,10 +220,42 @@ useEffect(() => {
       setAutoSendingReport(true)
       setAutoSendStatus('sending')
 
-      console.log('Starting auto-send process with SAME userTempId:', {
-        userType: userLoggedIn ? 'logged-in' : 'non-logged-in',
-        email: userEmailForAutoSend || 'logged-in user',
+      // DETERMINE EMAIL BASED ON USER TYPE AND PAYMENT METHOD
+      let finalEmail = ''
+
+      if (userLoggedIn) {
+        if (userEmailForAutoSend) {
+          finalEmail = userEmailForAutoSend
+          console.log('Logged-in user - Using manually entered email:', finalEmail)
+        }
+        // SCENARIO 2: Logged-in user with saved card payment
+        else if (savedCardEmailFromPayment) {
+          finalEmail = savedCardEmailFromPayment
+          console.log('Logged-in user - Using saved card email:', finalEmail)
+        }
+        // SCENARIO 3: Logged-in user fallback - get from user details
+        else {
+          const userDetails = getUserDetails()
+          finalEmail = userDetails?.user_email || ''
+        }
+      } else {
+
+        finalEmail = userEmailForAutoSend || ''
+        console.log('New user - Using manually entered email:', finalEmail)
+      }
+
+      if (!finalEmail) {
+        throw new Error('No email address found for sending report')
+      }
+
+      console.log('Starting auto-send process:', {
+        userType: userLoggedIn ? 'logged-in' : 'new-user',
+        email: finalEmail,
         userTempId,
+        emailSource: userLoggedIn 
+          ? (userEmailForAutoSend ? 'manual_entry' : 
+             savedCardEmailFromPayment ? 'saved_card' : 'user_details')
+          : 'manual_entry'
       })
 
       await new Promise((res) => setTimeout(res, 3000))
@@ -244,8 +283,7 @@ useEffect(() => {
 
       // Resolve user info
       let userName = name
-      let userEmail = userEmailForAutoSend || ''
-
+      
       if (userLoggedIn) {
         const userDetails = getUserDetails()
         if (userDetails) {
@@ -254,7 +292,6 @@ useEffect(() => {
                 userDetails.first_name,
               )} ${CapitalizeFirstLetter(userDetails.last_name || '')}`.trim()
             : userName
-          userEmail = userDetails.user_email || userEmail
         }
       }
 
@@ -270,7 +307,7 @@ useEffect(() => {
        'companies',
       )
       formData.append('sal_id', salaryCompId)
-      formData.append('email', userEmailForAutoSend || userEmail)
+      formData.append('email', finalEmail)
       formData.append('report_type', 'auto_send')
       formData.append('auto_generated', 'true')
       formData.append('user_name', userName)
@@ -280,6 +317,7 @@ useEffect(() => {
         userTempId,
         salaryCompId,
         userLoggedIn,
+        email: finalEmail,
         fileSize: pdfFile.size,
         fileName: pdfFile.name,
       })
@@ -291,7 +329,7 @@ useEffect(() => {
       console.log('Report auto-sent successfully with file attachment')
       setAutoSendStatus('success')
       showToast(
-        `Report has been generated and sent to ${userEmailForAutoSend}`,
+        `Report has been generated and sent to ${finalEmail}`,
         'success',
       )
     } catch (error) {
@@ -307,6 +345,7 @@ useEffect(() => {
       setAutoSendingReport(false)
       sessionStorage.removeItem('redirectedFromPayment')
       sessionStorage.removeItem('userEmailForNotification')
+      sessionStorage.removeItem('savedCardEmailFromPayment')
       dispatch(clearUserEmail())
     }
   }
