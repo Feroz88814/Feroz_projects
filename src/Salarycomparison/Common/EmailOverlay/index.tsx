@@ -77,6 +77,7 @@ const EmailOverlay: React.FC<EmailOverlayProps> = ({
           title: 'Generating Your Report',
           subtitle: 'Your salary insights are being prepared',
           message: stepMessages[currentProgressStep - 1] || 'Finalizing your report...',
+          additionalMessage: "Don't switch the window until report is generated", // Added message
           icon: stepIcons[currentProgressStep - 1] || '⏳',
           spinner: true,
           showProgress: true,
@@ -164,6 +165,10 @@ const EmailOverlay: React.FC<EmailOverlayProps> = ({
               <p className={styles.subtitle}>{content.subtitle}</p>
             )}
             <p className={styles.message}>{content.message}</p>
+            {/* Display the additional message only in sending state */}
+            {status === 'sending' && content.additionalMessage && (
+              <p className={styles.additionalMessage}>{content.additionalMessage}</p>
+            )}
           </div>
 
           {/* Progress Section */}

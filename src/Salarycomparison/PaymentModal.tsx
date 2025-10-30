@@ -29,7 +29,10 @@ interface PaymentModalProps {
   onConfirm: (values: any) => void
   paymentStatus: 'idle' | 'processing' | 'success' | 'error'
   // eslint-disable-next-line no-unused-vars
-  setPaymentStatus: (status: 'idle' | 'processing' | 'success' | 'error') => void
+  setPaymentStatus: (
+    // eslint-disable-next-line no-unused-vars
+    status: 'idle' | 'processing' | 'success' | 'error',
+  ) => void
   userType?: string
 }
 
@@ -165,7 +168,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   const { width } = useWindowSize()
   const desktopWidthThreshold = 768
   const isDesktop = width >= desktopWidthThreshold
-  
+
   // Authorize.net Accept.js state
   const [acceptJsLoaded, setAcceptJsLoaded] = useState(false)
 
@@ -461,7 +464,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
 
   const validateForm = (values: PaymentFormValues, errors: any) => {
     const hasErrors = Object.keys(errors).length > 0
-    const allFieldsFilled = 
+    const allFieldsFilled =
       values.cardName &&
       values.cardNumber &&
       values.expiry &&
@@ -494,7 +497,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
       } else {
         dispatch(resetCardDetails())
       }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+      // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [cardNumber, lookupBIN, dispatch])
   }
 
@@ -544,11 +547,13 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                         Securely Processing Your Payment
                       </h3>
 
+                      <div className={styles.securityMessage}>
+                        <span className={styles.lockIcon}>🔒</span>
+                        <span>Your payment is secured with Authorize.net</span>
+                      </div>
+
                       <p className={styles.processingMessage}>
-                        {`We're securely processing your payment through our PCI-DSS compliant payment gateway.`}
-                        <br />
-                        <strong>{`Please don't close this window`}</strong> -
-                        This may take a few moments.
+                        {`Don't close the payment window and go back`}
                       </p>
 
                       {/* Progress Bar */}
@@ -672,7 +677,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                           resetForm()
                         }
                       }, [resetForm])
-                      
+
                       // eslint-disable-next-line react-hooks/rules-of-hooks
                       useBINLookup(values.cardNumber)
                       // eslint-disable-next-line react-hooks/rules-of-hooks
