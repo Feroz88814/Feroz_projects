@@ -385,7 +385,12 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
 
     return salaryPayload
   }
-
+  const scrollTop = useCallback(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth',
+    })
+  }, [])
   const handleMakePayment = () => {
     if (!isCurrentSalaryValid) {
       setActiveTab(0)
@@ -393,6 +398,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
     }
     if (expectedSalaryData && !isExpectedSalaryValid) {
       setActiveTab(1)
+      scrollTop()
       return
     }
     if (!expectedSalaryData && !hasSeenExpectedSalaryPrompt) {
@@ -408,6 +414,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
     }
     if (!expectedSalaryData && hasSeenExpectedSalaryPrompt) {
       setActiveTab(1)
+      scrollTop()
       return
     }
     setPaymentModalOpen(true)
@@ -592,6 +599,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
           setActiveTab(1)
           setHasSeenExpectedSalaryPrompt(true)
           setConfirmModalOpen(false)
+          scrollTop()
         }}
       />
 

@@ -9,6 +9,7 @@ import { RootState } from '../stores/slices/configureStore'
 import { setCurrentSalary } from '../stores/slices/salarySlice'
 import ScrollToFieldError from '../Components/Common/ScrollToFieldError'
 import CompanySearch from './Common/CompanySearch'
+import { useWindowSize } from '../Components/Common/Methods'
 
 type SalaryField = 'base_salary' | 'cash_bonus' | 'stock_grant'
 
@@ -31,10 +32,10 @@ interface CurrentSalaryProps {
   isCompaniesAutoPopulated: boolean
 }
 
-const CurrentSalary = ({ 
-  data, 
-  curCompany, 
-  selectedCompanies, 
+const CurrentSalary = ({
+  data,
+  curCompany,
+  selectedCompanies,
   onCompaniesChange,
 }: CurrentSalaryProps) => {
   const dispatch = useDispatch()
@@ -43,7 +44,9 @@ const CurrentSalary = ({
   const currentSalary = useSelector(
     (state: RootState) => state.salary.currentSalary,
   )
-
+  const { width } = useWindowSize()
+  const desktopWidthThreshold = 768
+  const isDesktop = width >= desktopWidthThreshold
   const getInitialValues = (): SalaryFormValues => {
     if (currentSalary) {
       return {
@@ -98,101 +101,110 @@ const CurrentSalary = ({
     return !!val && val.replace(/[^0-9]/g, '').length > 0
   }
 
-  const handleRoleClear = useCallback((setFieldValue: any, values: SalaryFormValues) => {
-    setFieldValue('role', '')
-    setFieldValue('companySearch', '')
-    const total = calculateTotal(values)
-    const payload = {
-      ...values,
-      role: '',
-      companySearch: '',
-      totalSalary: total,
-      selectedCompanies: [],
-    }
-    onCompaniesChange([]) // Clear companies in parent
-    dispatch(setCurrentSalary(payload))
-  }, [dispatch, onCompaniesChange])
-
-  const handleFieldChange = useCallback((
-    field: SalaryField,
-    value: string,
-    setFieldValue: any,
-    values: SalaryFormValues,
-  ) => {
-    const rawValue = value.replace(/[^0-9]/g, '')
-    setFieldValue(field, rawValue)
-
-    const updatedValues = { ...values, [field]: rawValue }
-    const total = calculateTotal(updatedValues)
-
-    const payload = {
-      ...updatedValues,
-      totalSalary: total,
-      selectedCompanies: selectedCompanies, // Use shared companies
-    }
-    debouncedDispatch(payload)
-  }, [selectedCompanies, debouncedDispatch])
-
-  const handleFieldClear = useCallback((
-    field: SalaryField,
-    setFieldValue: any,
-    values: SalaryFormValues,
-  ) => {
-    setFieldValue(field, '')
-    const updatedValues = {
-      ...values,
-      [field]: '',
-    }
-    const total = calculateTotal(updatedValues)
-    const payload = {
-      ...updatedValues,
-      totalSalary: total,
-      selectedCompanies: selectedCompanies, // Use shared companies
-    }
-    dispatch(setCurrentSalary(payload))
-  }, [selectedCompanies, dispatch])
-
-  const handleDropdownChange = useCallback((
-    selected: any,
-    setFieldValue: any,
-    values: SalaryFormValues,
-  ) => {
-    let roleValue = ''
-
-    if (Array.isArray(selected)) {
-      if (selected.length === 0) {
-        handleRoleClear(setFieldValue, values)
-        return
+  const handleRoleClear = useCallback(
+    (setFieldValue: any, values: SalaryFormValues) => {
+      setFieldValue('role', '')
+      setFieldValue('companySearch', '')
+      const total = calculateTotal(values)
+      const payload = {
+        ...values,
+        role: '',
+        companySearch: '',
+        totalSalary: total,
+        selectedCompanies: [],
       }
-      roleValue = selected[0]?.value || ''
-    } else {
-      if (!selected) {
-        handleRoleClear(setFieldValue, values)
-        return
+      onCompaniesChange([]) // Clear companies in parent
+      dispatch(setCurrentSalary(payload))
+    },
+    [dispatch, onCompaniesChange],
+  )
+
+  const handleFieldChange = useCallback(
+    (
+      field: SalaryField,
+      value: string,
+      setFieldValue: any,
+      values: SalaryFormValues,
+    ) => {
+      const rawValue = value.replace(/[^0-9]/g, '')
+      setFieldValue(field, rawValue)
+
+      const updatedValues = { ...values, [field]: rawValue }
+      const total = calculateTotal(updatedValues)
+
+      const payload = {
+        ...updatedValues,
+        totalSalary: total,
+        selectedCompanies: selectedCompanies, // Use shared companies
       }
-      roleValue = selected?.value || ''
-    }
+      debouncedDispatch(payload)
+    },
+    [selectedCompanies, debouncedDispatch],
+  )
 
-    setFieldValue('role', roleValue)
+  const handleFieldClear = useCallback(
+    (field: SalaryField, setFieldValue: any, values: SalaryFormValues) => {
+      setFieldValue(field, '')
+      const updatedValues = {
+        ...values,
+        [field]: '',
+      }
+      const total = calculateTotal(updatedValues)
+      const payload = {
+        ...updatedValues,
+        totalSalary: total,
+        selectedCompanies: selectedCompanies, // Use shared companies
+      }
+      dispatch(setCurrentSalary(payload))
+    },
+    [selectedCompanies, dispatch],
+  )
 
-    const total = calculateTotal(values)
-    const payload = {
-      ...values,
-      role: roleValue,
-      totalSalary: total,
-      selectedCompanies: [], // Clear companies when role changes
-      companySearch: '',
-    }
-    onCompaniesChange([]) // Clear companies in parent
-    dispatch(setCurrentSalary(payload))
-  }, [dispatch, handleRoleClear, onCompaniesChange])
+  const handleDropdownChange = useCallback(
+    (selected: any, setFieldValue: any, values: SalaryFormValues) => {
+      let roleValue = ''
+
+      if (Array.isArray(selected)) {
+        if (selected.length === 0) {
+          handleRoleClear(setFieldValue, values)
+          return
+        }
+        roleValue = selected[0]?.value || ''
+      } else {
+        if (!selected) {
+          handleRoleClear(setFieldValue, values)
+          return
+        }
+        roleValue = selected?.value || ''
+      }
+
+      setFieldValue('role', roleValue)
+
+      const total = calculateTotal(values)
+      const payload = {
+        ...values,
+        role: roleValue,
+        totalSalary: total,
+        selectedCompanies: [], // Clear companies when role changes
+        companySearch: '',
+      }
+      onCompaniesChange([]) // Clear companies in parent
+      dispatch(setCurrentSalary(payload))
+    },
+    [dispatch, handleRoleClear, onCompaniesChange],
+  )
 
   const salaryFields = [
     { field: 'base_salary' as SalaryField, label: 'base salary' },
     { field: 'cash_bonus' as SalaryField, label: 'cash bonus' },
     { field: 'stock_grant' as SalaryField, label: 'stock grant' },
   ]
-
+  const getFieldLabel = (field: SalaryField, label: string) => {
+    if (field === 'stock_grant') {
+      return isDesktop ? 'value of stock grant' : 'stock value'
+    }
+    return label
+  }
   return (
     <div>
       <Formik
@@ -277,7 +289,7 @@ const CurrentSalary = ({
                           </button>
                         )}
                         <label className="form-label fs-20">
-                          Enter your annual {label}{' '}
+                          Enter your annual {getFieldLabel(field, label)}
                           <span className="text-danger">*</span>
                         </label>
                         <ErrorMessage
@@ -299,7 +311,6 @@ const CurrentSalary = ({
                         ${total.toLocaleString()}
                       </span>
                     </h5>
-
                   </div>
                 </Card.Body>
               </Card>

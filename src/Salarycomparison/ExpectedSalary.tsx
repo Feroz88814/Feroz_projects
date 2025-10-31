@@ -9,6 +9,7 @@ import { RootState } from '../stores/slices/configureStore'
 import { setExpectedSalary } from '../stores/slices/salarySlice'
 import ScrollToFieldError from '../Components/Common/ScrollToFieldError'
 import CompanySearch from './Common/CompanySearch'
+import { useWindowSize } from '../Components/Common/Methods'
 
 type SalaryField = 'base_salary' | 'cash_bonus' | 'stock_grant'
 
@@ -48,7 +49,9 @@ const ExpectedSalary = ({
   const expectedSalary = useSelector(
     (state: RootState) => state.salary.expectedSalary,
   )
-
+  const { width } = useWindowSize()
+  const desktopWidthThreshold = 768
+  const isDesktop = width >= desktopWidthThreshold
   const getInitialValues = (): ExpectedSalaryFormValues => {
     if (expectedSalary) {
       return {
@@ -165,7 +168,12 @@ const ExpectedSalary = ({
     { field: 'cash_bonus' as SalaryField, label: 'cash bonus' },
     { field: 'stock_grant' as SalaryField, label: 'stock grant' },
   ]
-
+  const getFieldLabel = (field: SalaryField, label: string) => {
+    if (field === 'stock_grant') {
+      return isDesktop ? 'value of stock grant' : 'stock value'
+    }
+    return label
+  }
   const isRoleFromCurrentSalary =
     currentSalaryData?.role && initialValues.role === currentSalaryData.role
 
@@ -224,7 +232,9 @@ const ExpectedSalary = ({
                         options={options}
                         isClearable={!isRoleFromCurrentSalary}
                       />
-                      <div className="text-muted fs-14 mt-1">Role is auto-filled from your Current Salary selection</div>
+                      <div className="text-muted fs-14 mt-1">
+                        Role is auto-filled from your Current Salary selection
+                      </div>
                     </div>
 
                     {salaryFields.map(({ field, label }) => (
@@ -272,7 +282,7 @@ const ExpectedSalary = ({
                           </button>
                         )}
                         <label className="form-label fs-20">
-                          Enter your expected annual {label}{' '}
+                          Enter your annual {getFieldLabel(field, label)}
                           <span className="text-danger">*</span>
                         </label>
                         <ErrorMessage

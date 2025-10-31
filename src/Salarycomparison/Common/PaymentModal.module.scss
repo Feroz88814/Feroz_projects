@@ -109,14 +109,23 @@
   flex-direction: column;
   overflow-y: auto;
   min-height: 0;
+    @include respond(mobile) {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
 }
 
 .body {
   flex: 1;
   padding: 0 1.5rem 1rem;
   overflow-y: auto;
+  
+  @include respond(mobile) {
+    padding: 0 1rem 1rem;
+    
+    // Add extra padding at bottom when keyboard might be open
+    padding-bottom: calc(1rem + 80px);
+  }
 }
-
 // Section Styles
 .section {
   margin-bottom: 1.5rem;
@@ -474,6 +483,23 @@
   border-top: 1px solid #e9ecef;
   width: 100%;
   box-sizing: border-box;
+    position: relative;
+  z-index: 10;
+    @include respond(mobile) {
+    padding: 1rem;
+    background: #fff;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+    
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+.footerWithKeyboard {
+  @include respond(mobile) {
+    position: sticky;
+    bottom: 0;
+    background: #fff;
+    border-top: 2px solid #f0f0f0;
+  }
 }
 
 .payBtn {

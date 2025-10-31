@@ -115,24 +115,6 @@ const BenchmarkSalary = ({
               <Link
                 href={buttonURL || '/'}
                 className={`${styles.act_persBtn} act-btn act-border-pri-info bg-transparent`}
-                onClick={(e) => {
-                  if (
-                    typeof window !== 'undefined' &&
-                    window.location.hostname === 'actualized.ai'
-                  ) {
-                    e.preventDefault() // block navigation
-                  }
-                }}
-                style={
-                  typeof window !== 'undefined' &&
-                  window.location.hostname === 'actualized.ai'
-                    ? {
-                        pointerEvents: 'none',
-                        opacity: 0.5,
-                        cursor: 'not-allowed',
-                      }
-                    : {}
-                }
               >
                 {buttonText}
               </Link>

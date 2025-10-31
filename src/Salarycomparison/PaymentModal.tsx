@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react'
+import React, { useState, useEffect, useCallback, useRef } from 'react'
 import styles from '../Salarycomparison/Common/PaymentModal.module.scss'
 import { CommonContext } from '../Components/Common/GlobalContext'
 import { Formik, Form, Field, ErrorMessage } from 'formik'
@@ -157,9 +157,10 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   const [errorMessage, setErrorMessage] = useState('')
   const [formValid, setFormValid] = useState(false)
   const [retryAttempt, setRetryAttempt] = useState(0)
-
+  const [canCloseSuccess, setCanCloseSuccess] = useState(false)
   const [userRole, setUserRole] = React.useState<string | null>(null)
-
+  const [isKeyboardVisible, setIsKeyboardVisible] = useState(false)
+  const contentWrapperRef = useRef<HTMLDivElement>(null)
   React.useEffect(() => {
     const type = localStorage.getItem('pathName')
     setUserRole(type || 'executives')
@@ -172,6 +173,44 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   // Authorize.net Accept.js state
   const [acceptJsLoaded, setAcceptJsLoaded] = useState(false)
 
+  useEffect(() => {
+    if (isKeyboardVisible && contentWrapperRef.current) {
+      setTimeout(() => {
+        contentWrapperRef.current?.scrollTo({
+          top: contentWrapperRef.current.scrollHeight,
+          behavior: 'smooth',
+        })
+      }, 100)
+    }
+  }, [isKeyboardVisible])
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (!isDesktop) {
+        // On mobile, if the visual viewport height is significantly smaller than window height, keyboard is likely open
+        const visualViewport = (window as any).visualViewport
+        if (visualViewport) {
+          const keyboardThreshold = 300 // pixels
+          const viewportHeightDiff = window.innerHeight - visualViewport.height
+          setIsKeyboardVisible(viewportHeightDiff > keyboardThreshold)
+        }
+      }
+    }
+
+    const visualViewport = (window as any).visualViewport
+    if (visualViewport) {
+      visualViewport.addEventListener('resize', handleResize)
+    }
+
+    window.addEventListener('resize', handleResize)
+
+    return () => {
+      if (visualViewport) {
+        visualViewport.removeEventListener('resize', handleResize)
+      }
+      window.removeEventListener('resize', handleResize)
+    }
+  }, [isDesktop])
   // BIN Lookup function
   const lookupBIN = useCallback(
     async (cardNumber: string) => {
@@ -258,6 +297,12 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
       setShowSuccess(true)
       setShowError(false)
       setErrorMessage('')
+      setCanCloseSuccess(false)
+      const timer = setTimeout(() => {
+        setCanCloseSuccess(true)
+      }, 3000)
+
+      return () => clearTimeout(timer)
     } else if (paymentStatus === 'error') {
       setShowError(true)
       setShowSuccess(false)
@@ -281,7 +326,8 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
       setErrorMessage('')
       setFormValid(false)
       setRetryAttempt(0)
-
+      setCanCloseSuccess(false)
+      setIsKeyboardVisible(false)
       if (paymentStatus !== 'success') {
         setPaymentStatus('idle')
       }
@@ -474,10 +520,14 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   }
 
   const handleCloseModal = () => {
+    if (paymentStatus === 'success' && !canCloseSuccess) {
+      return
+    }
     if (paymentStatus !== 'processing') {
       setShowError(false)
       setErrorMessage('')
       setRetryAttempt(0)
+      setCanCloseSuccess(false)
       setPaymentStatus('idle')
       closeModal()
     }
@@ -520,13 +570,16 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
               <button
                 onClick={handleCloseModal}
                 className={styles.closeBtn}
-                disabled={paymentStatus === 'processing'}
+                disabled={
+                  paymentStatus === 'processing' ||
+                  (paymentStatus === 'success' && !canCloseSuccess)
+                }
               >
                 ✕
               </button>
             </div>
 
-            <div className={styles.contentWrapper}>
+            <div className={styles.contentWrapper} ref={contentWrapperRef}>
               {/* Enhanced Processing State with Progress Bar */}
               {paymentStatus === 'processing' && (
                 <div
@@ -595,7 +648,9 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                       <p className={styles.successMessage}>
                         Your payment has been processed successfully.
                         <br />
-                        Redirecting to dashboard...
+                        {!canCloseSuccess
+                          ? 'Please wait...'
+                          : 'Redirecting to dashboard...'}
                       </p>
                     </div>
                     <div className={styles.progressBar}>
@@ -898,7 +953,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
 
             {paymentStatus === 'idle' && !showError && (
               <div
-                className={`${styles.footer} `}
+                 className={`${styles.footer} ${isKeyboardVisible ? styles.footerWithKeyboard : ''}`}
                 style={{
                   paddingBottom: userLoggedIn && !isDesktop ? '90px' : '',
                 }}
