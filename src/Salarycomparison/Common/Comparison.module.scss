@@ -334,6 +334,11 @@
       background: linear-gradient(90deg, #ff4d4d, #a64dff);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      word-break: break-word;
+      max-width: 200px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     // X button stays normal (not gradient)
@@ -344,6 +349,7 @@
       font-size: 14px;
       color: #444;
       font-weight: 800;
+      flex-shrink: 0;
     }
   }
 }
@@ -355,11 +361,24 @@
 .form_card_box {
   border-radius: 8px !important;
   box-shadow: 0px 4px 20px 0px #0000001a;
+  
   @include respond(mobile) {
     padding-bottom: 3rem !important;
-    // margin-bottom: 5rem !important;
     width: 100% !important;
+    
+    .searchWrapper {
+      .searchInput {
+        font-size: 16px !important; // Better for mobile
+        height: 50px; // Better touch target
+      }
+      
+      .search_label {
+        margin-left: 2rem;
+        font-size: 16px !important; // Better for mobile
+      }
+    }
   }
+
   .searchWrapper {
     position: relative;
     width: 100%;

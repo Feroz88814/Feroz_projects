@@ -471,7 +471,7 @@ const CompanySearch: React.FC<CompanySearchProps> = ({
                           !isMaxReached && handleCheckboxChange(company)
                         }
                       >
-                        <div className="form-check" style={{ margin: '0' }}>
+                        <div className="form-check" style={{ margin: '0', flex: '0 0 auto' }}>
                           <input
                             type="checkbox"
                             id={`company-checkbox-${company}-${index}`}
@@ -492,6 +492,7 @@ const CompanySearch: React.FC<CompanySearchProps> = ({
                               cursor: isMaxReached ? 'not-allowed' : 'pointer',
                               userSelect: 'none',
                               opacity: isMaxReached ? 0.6 : 1,
+                              wordBreak: 'break-word',
                             }}
                           >
                             {searchValue

@@ -955,7 +955,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
               <div
                  className={`${styles.footer} ${isKeyboardVisible ? styles.footerWithKeyboard : ''}`}
                 style={{
-                  paddingBottom: userLoggedIn && !isDesktop ? '90px' : '',
+                  paddingBottom: userLoggedIn && !isDesktop ? '130px' : '',
                 }}
               >
                 <button
