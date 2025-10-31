@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react'
 import styles from '../Salarycomparison/Common/PaymentModal.module.scss'
-import { CommonContext } from '../Components/Common/GlobalContext'
+// import { CommonContext } from '../Components/Common/GlobalContext'
 import { Formik, Form, Field, ErrorMessage } from 'formik'
 import * as Yup from 'yup'
 import Image from 'next/image'
@@ -148,7 +148,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   userType,
 }) => {
   console.log('--userType--', userType)
-  const { userLoggedIn } = React.useContext(CommonContext)
+  // const { userLoggedIn } = React.useContext(CommonContext)
   const dispatch = useDispatch()
   const cardType = useSelector((state: RootState) => state.salary.cardType)
   const { cardDetails } = useSelector((state: RootState) => state.salary)
@@ -955,7 +955,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
               <div
                  className={`${styles.footer} ${isKeyboardVisible ? styles.footerWithKeyboard : ''}`}
                 style={{
-                  paddingBottom: userLoggedIn && !isDesktop ? '130px' : '',
+                  paddingBottom: !isDesktop ? '130px' : '',
                 }}
               >
                 <button
