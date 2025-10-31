@@ -949,13 +949,11 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                   </Formik>
                 </div>
               )}
-            </div>
-
-            {paymentStatus === 'idle' && !showError && (
+                      {paymentStatus === 'idle' && !showError && (
               <div
                  className={`${styles.footer} ${isKeyboardVisible ? styles.footerWithKeyboard : ''}`}
                 style={{
-                  paddingBottom: !isDesktop ? '130px' : '',
+                  paddingBottom: !isDesktop ? '150px' : '',
                 }}
               >
                 <button
@@ -980,6 +978,9 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                 </button>
               </div>
             )}
+            </div>
+
+    
           </div>
         </div>
       )}
