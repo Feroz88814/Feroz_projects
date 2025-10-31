@@ -332,8 +332,17 @@ const RoleBenchmarked = () => {
     URL.revokeObjectURL(url)
   }
 
-  // Generate PDF function
+  // Generate PDF function with mobile responsive support
   const generateFullPdf = async (): Promise<Blob> => {
+    if (isDesktop) {
+      return generateDesktopPdf()
+    } else {
+      return generateMobilePdf()
+    }
+  }
+
+  // Desktop PDF generation
+  const generateDesktopPdf = async (): Promise<Blob> => {
     return new Promise(async (resolve, reject) => {
       if (!marketContentRef.current) {
         reject(new Error('Market content reference not found'))
@@ -365,6 +374,7 @@ const RoleBenchmarked = () => {
         )
         console.log(`Found ${charts.length} chart elements`)
         await new Promise((resolve) => setTimeout(resolve, 1000))
+        
         const canvas = await html2canvas(input, {
           width: input.scrollWidth,
           height: input.scrollHeight,
@@ -372,12 +382,11 @@ const RoleBenchmarked = () => {
           useCORS: true,
           allowTaint: true,
           backgroundColor: '#ffffff',
-          logging: true,
+          logging: false,
           removeContainer: true,
           onclone: (clonedDoc) => {
             console.log('Onclone called - preparing charts for capture')
 
-            // Ensure all images and charts are loaded
             const images = clonedDoc.querySelectorAll('img')
             images.forEach((img) => {
               if (!img.complete) {
@@ -387,25 +396,20 @@ const RoleBenchmarked = () => {
               }
             })
 
-            // Add CSS to ensure charts are visible
             const style = clonedDoc.createElement('style')
             style.textContent = `
-            .chart, canvas, [class*="chart"], [class*="graph"] {
-              opacity: 1 !important;
-              visibility: visible !important;
-              display: block !important;
-            }
-            * {
-              -webkit-print-color-adjust: exact !important;
-              color-adjust: exact !important;
-            }
-          `
+              .chart, canvas, [class*="chart"], [class*="graph"] {
+                opacity: 1 !important;
+                visibility: visible !important;
+                display: block !important;
+              }
+              * {
+                -webkit-print-color-adjust: exact !important;
+                color-adjust: exact !important;
+              }
+            `
             clonedDoc.head.appendChild(style)
           },
-          proxy:
-            process.env.NODE_ENV === 'production'
-              ? undefined
-              : 'http://localhost:3000/api/proxy',
         })
 
         const imgWidth = 180
@@ -450,6 +454,191 @@ const RoleBenchmarked = () => {
         reject(error)
       }
     })
+  }
+
+  // Mobile PDF generation - Capture sections individually
+  const generateMobilePdf = async (): Promise<Blob> => {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const sections = ['currentSalaryData', 'targetedSalaryData']
+        const pdf = new jsPDF('p', 'mm', 'a4')
+        
+        // Add header
+        pdf.text(`${name ? name + "'s " : ''}Salary Benchmark Report`, 12, 12)
+
+        let hasContent = false
+
+        for (let i = 0; i < sections.length; i++) {
+          const element = document.getElementById(sections[i])
+          if (!element) {
+            console.warn(`Section ${sections[i]} not found, trying fallback...`)
+            continue
+          }
+
+          try {
+            const canvas = await html2canvas(element, {
+              scale: 2,
+              useCORS: true,
+              allowTaint: true,
+              backgroundColor: '#ffffff',
+              logging: false,
+            })
+
+            const imgData = canvas.toDataURL('image/jpeg', 0.8)
+            
+            // Add new page for each section except the first one
+            if (i > 0 && hasContent) {
+              pdf.addPage()
+            }
+            
+            // Calculate dimensions for mobile layout
+            const imgWidth = 180
+            const imgHeight = (canvas.height * imgWidth) / canvas.width
+            const pageHeight = 297
+            const margin = 12
+            
+            // Adjust positioning based on section
+            let yPosition = i === 0 ? 20 : 12
+            
+            if (imgHeight > pageHeight - yPosition - margin) {
+              // If image is too tall, scale it down
+              const scaleFactor = (pageHeight - yPosition - margin) / imgHeight
+              const scaledWidth = imgWidth * scaleFactor
+              const scaledHeight = imgHeight * scaleFactor
+              
+              pdf.addImage(
+                imgData,
+                'JPEG',
+                (210 - scaledWidth) / 2,
+                yPosition,
+                scaledWidth,
+                scaledHeight
+              )
+            } else {
+              // Center the image on the page
+              pdf.addImage(
+                imgData,
+                'JPEG',
+                (210 - imgWidth) / 2,
+                yPosition,
+                imgWidth,
+                imgHeight
+              )
+            }
+
+            hasContent = true
+
+          } catch (error) {
+            console.error(`Error capturing section ${sections[i]}:`, error)
+          }
+        }
+
+        // Fallback if no sections were captured
+        if (!hasContent) {
+          console.log('No sections captured, using fallback method')
+          await captureMainContentAsSections(pdf)
+        }
+
+        const pdfBlob = pdf.output('blob')
+        resolve(pdfBlob)
+      } catch (error) {
+        reject(error)
+      }
+    })
+  }
+
+  // Fallback method for mobile PDF generation
+  const captureMainContentAsSections = async (pdf: jsPDF): Promise<void> => {
+    if (!marketContentRef.current) {
+      throw new Error('Market content reference not found')
+    }
+
+    const mainContent = marketContentRef.current
+    
+    // Try to find sections with common class names
+    const sections = mainContent.querySelectorAll('[class*="section"], [class*="card"], [class*="container"], .act-thumbnail-group')
+    
+    console.log(`Found ${sections.length} sections to capture`)
+
+    if (sections.length === 0) {
+      // If no sections found, capture the entire content
+      console.log('No sections found, capturing entire content')
+      const canvas = await html2canvas(mainContent, {
+        scale: 2,
+        useCORS: true,
+        allowTaint: true,
+        backgroundColor: '#ffffff',
+      })
+
+      const imgData = canvas.toDataURL('image/jpeg', 0.8)
+      const imgWidth = 180
+      const imgHeight = (canvas.height * imgWidth) / canvas.width
+      const pageHeight = 297
+      const margin = 12
+
+      let heightLeft = imgHeight
+      let position = 20
+
+      pdf.addImage(
+        imgData,
+        'JPEG',
+        margin,
+        position,
+        imgWidth,
+        Math.min(heightLeft, pageHeight - position - margin),
+      )
+      heightLeft -= pageHeight - position - margin
+
+      while (heightLeft > 0) {
+        pdf.addPage()
+        position = margin
+        pdf.addImage(
+          imgData,
+          'JPEG',
+          margin,
+          position,
+          imgWidth,
+          Math.min(heightLeft, pageHeight - margin * 2),
+        )
+        heightLeft -= pageHeight - margin * 2
+      }
+    } else {
+      // Capture each section individually
+      for (let i = 0; i < sections.length; i++) {
+        const section = sections[i] as HTMLElement
+        try {
+          const canvas = await html2canvas(section, {
+            scale: 2,
+            useCORS: true,
+            allowTaint: true,
+            backgroundColor: '#ffffff',
+          })
+
+          const imgData = canvas.toDataURL('image/jpeg', 0.8)
+          
+          if (i > 0) {
+            pdf.addPage()
+          }
+
+          const imgWidth = 160 // Slightly smaller for mobile
+          const imgHeight = (canvas.height * imgWidth) / canvas.width
+          
+          // Center on page
+          pdf.addImage(
+            imgData,
+            'JPEG',
+            (210 - imgWidth) / 2,
+            15,
+            imgWidth,
+            imgHeight
+          )
+
+        } catch (sectionError) {
+          console.error(`Error capturing section ${i}:`, sectionError)
+          continue
+        }
+      }
+    }
   }
 
   const downloadPdf = async () => {

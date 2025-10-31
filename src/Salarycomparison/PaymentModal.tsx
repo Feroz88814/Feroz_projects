@@ -21,6 +21,7 @@ import {
 import { useDispatch, useSelector } from 'react-redux'
 import { RootState } from '../stores/slices/configureStore'
 import { BINLookup } from '../utils/binLookup'
+import { CommonContext } from '../Components/Common/GlobalContext'
 
 interface PaymentModalProps {
   isOpen: boolean
@@ -148,7 +149,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   userType,
 }) => {
   console.log('--userType--', userType)
-  // const { userLoggedIn } = React.useContext(CommonContext)
+  const { userLoggedIn } = React.useContext(CommonContext)
   const dispatch = useDispatch()
   const cardType = useSelector((state: RootState) => state.salary.cardType)
   const { cardDetails } = useSelector((state: RootState) => state.salary)
@@ -739,7 +740,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                       useFormValidation(values, errors)
 
                       return (
-                        <Form onSubmit={handleSubmit} id="payment-form">
+                        <Form onSubmit={handleSubmit} id="payment-form" className={styles.paymentForm}>
                           {/* Payment methods section - Credit/Debit Card always selected by default */}
                           <div className={styles.section}>
                             <h4 className={styles.sectionTitle}>
@@ -943,19 +944,32 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                               </div>
                             </div>
                           </div>
+
+                          {/* Mobile Payment Button - Only shown on mobile */}
+                          {!isDesktop && (
+                            <div className={`${styles.mobilePaymentButton}`}>
+                              <button
+                                type="submit"
+                                className={styles.payBtn}
+                                disabled={!formValid || !acceptJsLoaded}
+                              >
+                                {!acceptJsLoaded ? 'Loading...' : 'Make Payment →'}
+                              </button>
+                            </div>
+                          )}
                         </Form>
                       )
                     }}
                   </Formik>
                 </div>
               )}
-                      {paymentStatus === 'idle' && !showError && (
-              <div
-                 className={`${styles.footer} ${isKeyboardVisible ? styles.footerWithKeyboard : ''}`}
-                style={{
-                  paddingBottom: !isDesktop ? '150px' : '',
-                }}
-              >
+            </div>
+
+            {/* Desktop Footer - Only shown on desktop */}
+            {isDesktop && paymentStatus === 'idle' && !showError && (
+              <div className={`${styles.footer}`}   style={{
+                  paddingBottom: userLoggedIn && !isDesktop ? '90px' : '',
+                }}>
                 <button
                   type="button"
                   className={styles.payBtn}
@@ -978,9 +992,6 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                 </button>
               </div>
             )}
-            </div>
-
-    
           </div>
         </div>
       )}

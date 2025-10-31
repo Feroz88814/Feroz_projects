@@ -39,7 +39,6 @@ const MarketContent: React.FC<MarketContentProps> = ({
   const [userType, setUserType] = useState<string>('executives')
   const [containerWidth, setContainerWidth] = useState<number>(0)
 
-  // Measure container width for responsive behavior
   useEffect(() => {
     const updateContainerWidth = () => {
       const container = document.getElementById('currentSalaryData')
@@ -51,7 +50,6 @@ const MarketContent: React.FC<MarketContentProps> = ({
     updateContainerWidth()
     window.addEventListener('resize', updateContainerWidth)
 
-    // Use ResizeObserver for better performance
     const container = document.getElementById('currentSalaryData')
     if (container && 'ResizeObserver' in window) {
       const resizeObserver = new ResizeObserver(updateContainerWidth)
@@ -62,7 +60,6 @@ const MarketContent: React.FC<MarketContentProps> = ({
     return () => window.removeEventListener('resize', updateContainerWidth)
   }, [])
 
-  // Fetch data when salaryData is passed from parent
   useEffect(() => {
     if (!salaryData || dataLoading) return
     const { current_salary, expected_salary } = salaryData
@@ -71,13 +68,11 @@ const MarketContent: React.FC<MarketContentProps> = ({
     }
   }, [salaryData, dataLoading, fetchComparisonData])
 
-  // Get user type from localStorage
   useEffect(() => {
     const type = localStorage.getItem('pathName')
     setUserType(type || 'executives')
   }, [])
 
-  // Get responsive grid class based on container width
   const getGridClass = () => {
     if (containerWidth < 640) return 'act-grid-1'
     if (containerWidth < 992) return 'act-grid-2'
@@ -85,7 +80,6 @@ const MarketContent: React.FC<MarketContentProps> = ({
     return 'act-grid-4'
   }
 
-  // Common render logic for each chart card
   const renderChart = (dataSet: any, id: string) => {
     const isReady =
       dataSet !== undefined &&
@@ -136,7 +130,7 @@ const MarketContent: React.FC<MarketContentProps> = ({
 
   return (
     <>
-      {/* Current Salary Data Section */}
+      {/* Current Salary Data Section with ID for mobile PDF */}
       <div id="currentSalaryData">
         <h4 className="fs-24 fw-semibold">Current Salary Data</h4>
         <div
@@ -155,7 +149,7 @@ const MarketContent: React.FC<MarketContentProps> = ({
         </div>
       </div>
 
-      {/* Expected / Target Salary Section */}
+      {/* Expected / Target Salary Section with ID for mobile PDF */}
       <div id="targetedSalaryData">
         <h4 className="fs-24 fw-semibold">
           {userLoggedIn || userType === 'executives'

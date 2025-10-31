@@ -15,9 +15,7 @@ import downloadIcon from '../../../public/images/svg/dashboard/download.svg'
 import { CommonContext } from '../../Components/Common/GlobalContext'
 import html2canvas from 'html2canvas'
 import jsPDF from 'jspdf'
-// import DownloadReportCard from '../../Salarycomparison/RoleBenchmarked/DownloadReportModal'
 import {
-  // shareSalaryReport,
   getSalaryComparisonById,
   shareSalaryReportWithFile,
 } from '../../pages/api/salaryComparison'
@@ -32,7 +30,6 @@ const RoleBenchmarked = () => {
 
   const [loading, setLoading] = useState(false)
   const [name, setName] = useState<any>()
-  // const [showDownloadCard, setShowDownloadCard] = useState(false)
   const [download, setDownload] = useState(false)
   const [salaryData, setSalaryData] = useState<any>(null)
   const [dataLoading, setDataLoading] = useState(true)
@@ -50,6 +47,7 @@ const RoleBenchmarked = () => {
   const [userType, setUserType] = React.useState<string | null>(null)
   const dispatch = useDispatch()
   const [userTempId, setUserTempId] = useState<string | null>(null)
+  
   React.useEffect(() => {
     const type = localStorage.getItem('pathName')
     setUserType(type || 'executives')
@@ -72,19 +70,12 @@ const RoleBenchmarked = () => {
       if (!userLoggedIn) {
         try {
           const storedUserTempId = localStorage.getItem('userTempId')
-
           if (storedUserTempId) {
-            console.log(
-              'RoleBenchmarked - Using stored userTempId from localStorage (from MainForm):',
-              storedUserTempId,
-            )
             setUserTempId(storedUserTempId)
             return
           }
-
           const tempToken = await getUserTempToken()
           const tempId = tempToken?.data?.data?.[0].user_temp_id
-
           setUserTempId(tempId)
         } catch (tokenError) {
           console.error('Error getting temp token:', tokenError)
@@ -92,7 +83,6 @@ const RoleBenchmarked = () => {
         }
       }
     }
-
     getUserTempId()
   }, [userLoggedIn])
 
@@ -110,27 +100,17 @@ const RoleBenchmarked = () => {
           return
         }
 
-        console.log('Fetching salary data with:', {
-          comparisonId,
-          userLoggedIn,
-          userTempId,
-        })
-
         const response = await getSalaryComparisonById(
           comparisonId,
           userTempId,
           userLoggedIn,
         )
 
-        console.log('Salary API response:', response)
-
         if (!response?.data) {
           throw new Error('Invalid response from server - no data received')
         }
 
         const { current_salary, expected_salary } = response.data
-
-        // Validate that we have actual salary data
         const hasValidData = current_salary || expected_salary
 
         if (!hasValidData) {
@@ -142,13 +122,11 @@ const RoleBenchmarked = () => {
           expected_salary: expected_salary || {},
         }
 
-        console.log('Setting salary data:', salaryDataToSet)
         setSalaryData(salaryDataToSet)
         setDataLoaded(true)
       } catch (err) {
         console.error('Error fetching salary comparison:', err)
         showToast('Failed to load salary data. Please try again.', 'error')
-        // Set empty data structure to prevent crashes
         setSalaryData({
           current_salary: {},
           expected_salary: {},
@@ -159,7 +137,6 @@ const RoleBenchmarked = () => {
       }
     }
 
-    // Only fetch salary data if we have userTempId for non-logged-in users
     if (userLoggedIn || (!userLoggedIn && userTempId)) {
       fetchSalaryData()
     }
@@ -176,24 +153,20 @@ const RoleBenchmarked = () => {
     }
   }
 
-  // Auto-send report after payment - USE SAME userTempId
+  // Auto-send report after payment
   useEffect(() => {
     const autoSendReportAfterPayment = async () => {
       if (typeof window === 'undefined') return
 
-      const wasRedirectedFromPayment = sessionStorage.getItem(
-        'redirectedFromPayment',
-      )
-      const userEmailForAutoSend = sessionStorage.getItem(
-        'userEmailForNotification',
-      )
+      const wasRedirectedFromPayment = sessionStorage.getItem('redirectedFromPayment')
+      const userEmailForAutoSend = sessionStorage.getItem('userEmailForNotification')
 
       const canAutoSend =
         wasRedirectedFromPayment &&
         !dataLoading &&
         dataLoaded &&
         salaryData &&
-        userEmailForAutoSend // Only auto-send if user entered email during payment
+        userEmailForAutoSend
 
       if (!canAutoSend) return
 
@@ -201,73 +174,42 @@ const RoleBenchmarked = () => {
         setAutoSendingReport(true)
         setAutoSendStatus('sending')
 
-          const finalEmail = userEmailForAutoSend
-
+        const finalEmail = userEmailForAutoSend
         if (!finalEmail) {
           throw new Error('No email address found for sending report')
         }
 
-
-   console.log('Starting auto-send process:', {
-          email: finalEmail,
-          userTempId,
-          emailSource: 'manual_entry',
-        })
-
-        console.log('Starting auto-send process with SAME userTempId:', {
-          userType: userLoggedIn ? 'logged-in' : 'non-logged-in',
-          email: userEmailForAutoSend || 'logged-in user',
-          userTempId,
-        })
-
         await new Promise((res) => setTimeout(res, 3000))
 
         // Generate PDF
-        console.log('Generating PDF...')
         const pdfBlob = await generateFullPdf()
-        console.log('PDF generated successfully')
-
         const salaryCompId = localStorage.getItem('salaryCompId')
         if (!salaryCompId) throw new Error('Salary comparison ID not found')
 
-        const reportId = `auto_report_${Date.now()}_${Math.random()
-          .toString(36)
-          .slice(2, 9)}`
+        const reportId = `auto_report_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`
 
         // Convert blob to File object for form data
         const pdfFile = new File(
           [pdfBlob],
           `Salary-Benchmark-Report-${reportId}.pdf`,
-          {
-            type: 'application/pdf',
-          },
+          { type: 'application/pdf' }
         )
 
         // Resolve user info
         let userName = name
-
         if (userLoggedIn) {
           const userDetails = getUserDetails()
           if (userDetails) {
             userName = userDetails.first_name
-              ? `${CapitalizeFirstLetter(
-                  userDetails.first_name,
-                )} ${CapitalizeFirstLetter(userDetails.last_name || '')}`.trim()
+              ? `${CapitalizeFirstLetter(userDetails.first_name)} ${CapitalizeFirstLetter(userDetails.last_name || '')}`.trim()
               : userName
           }
         }
 
         // Create FormData object
         const formData = new FormData()
-
-        // Add the PDF file
         formData.append('report_link', pdfFile)
-
-        // Add other data as fields
-        formData.append(
-          'entity_type',
-          userType && !userLoggedIn ? userType : 'executives',
-        )
+        formData.append('entity_type', userType && !userLoggedIn ? userType : 'executives')
         formData.append('sal_id', salaryCompId)
         formData.append('email', finalEmail)
         formData.append('report_type', 'auto_send')
@@ -275,25 +217,12 @@ const RoleBenchmarked = () => {
         formData.append('user_name', userName)
         formData.append('report_id', reportId)
 
-        console.log('Sending report with file via API:', {
-          userTempId,
-          salaryCompId,
-          userLoggedIn,
-          email: finalEmail,
-          fileSize: pdfFile.size,
-          fileName: pdfFile.name,
-        })
-
         await shareSalaryReportWithFile(formData, userTempId, userLoggedIn)
 
         // Download locally as backup
         downloadPdfLocally(pdfBlob, 'Salary-Benchmark-Report.pdf')
-        console.log('Report auto-sent successfully with file attachment')
         setAutoSendStatus('success')
-        showToast(
-          `Report has been generated and sent to ${finalEmail}`,
-          'success',
-        )
+        showToast(`Report has been generated and sent to ${finalEmail}`, 'success')
       } catch (error) {
         console.error('Auto-send failed:', error)
         setAutoSendStatus('error')
@@ -312,17 +241,8 @@ const RoleBenchmarked = () => {
     }
 
     if (dataLoaded && !dataLoading && salaryData) autoSendReportAfterPayment()
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    dataLoaded,
-    dataLoading,
-    salaryData,
-    userLoggedIn,
-    dispatch,
-    name,
-    userType,
-    userTempId,
-  ])
+  }, [dataLoaded, dataLoading, salaryData, userLoggedIn, dispatch, name, userType, userTempId])
+
   // Download PDF locally
   const downloadPdfLocally = (
     pdfBlob: Blob,
@@ -338,8 +258,17 @@ const RoleBenchmarked = () => {
     URL.revokeObjectURL(url)
   }
 
-  // Generate PDF function with better timing
+  // Generate PDF function with mobile responsive support - FIXED
   const generateFullPdf = async (): Promise<Blob> => {
+    if (isDesktop) {
+      return generateDesktopPdf()
+    } else {
+      return generateMobilePdf()
+    }
+  }
+
+  // Desktop PDF generation - FIXED signature
+  const generateDesktopPdf = async (): Promise<Blob> => {
     return new Promise(async (resolve, reject) => {
       if (!marketContentRef.current) {
         reject(new Error('Market content reference not found'))
@@ -349,71 +278,39 @@ const RoleBenchmarked = () => {
       try {
         const input = marketContentRef.current
 
-        // Additional check to ensure content is rendered
         if (input.scrollHeight === 0) {
-          console.warn('Market content appears empty, waiting a bit more...')
-          await new Promise((resolve) => setTimeout(resolve, 2000))
+          await new Promise((res) => setTimeout(res, 2000))
         }
 
-        // Check again after waiting
         if (input.scrollHeight === 0) {
           reject(new Error('Market content is still empty after waiting'))
           return
         }
 
-        console.log('Generating PDF from content with dimensions:', {
-          width: input.scrollWidth,
-          height: input.scrollHeight,
-        })
-
-        const charts = input.querySelectorAll(
-          '.chart, canvas, [class*="chart"], [class*="graph"]',
-        )
-        console.log(`Found ${charts.length} chart elements`)
-        await new Promise((resolve) => setTimeout(resolve, 1000))
         const canvas = await html2canvas(input, {
           width: input.scrollWidth,
           height: input.scrollHeight,
-          scale: 2, // Increased scale for better quality
+          scale: 2,
           useCORS: true,
-          allowTaint: true, // Changed to true for better chart rendering
+          allowTaint: true,
           backgroundColor: '#ffffff',
-          logging: true, // Enable logging to see what's happening
+          logging: false,
           removeContainer: true,
           onclone: (clonedDoc) => {
-            // This runs on the cloned document before capture
-            console.log('Onclone called - preparing charts for capture')
-
-            // Ensure all images and charts are loaded
-            const images = clonedDoc.querySelectorAll('img')
-            images.forEach((img) => {
-              if (!img.complete) {
-                img.addEventListener('load', () => {
-                  console.log('Image loaded in clone')
-                })
-              }
-            })
-
-            // Add CSS to ensure charts are visible
             const style = clonedDoc.createElement('style')
             style.textContent = `
-            .chart, canvas, [class*="chart"], [class*="graph"] {
-              opacity: 1 !important;
-              visibility: visible !important;
-              display: block !important;
-            }
-            * {
-              -webkit-print-color-adjust: exact !important;
-              color-adjust: exact !important;
-            }
-          `
+              .chart, canvas, [class*="chart"], [class*="graph"] {
+                opacity: 1 !important;
+                visibility: visible !important;
+                display: block !important;
+              }
+              * {
+                -webkit-print-color-adjust: exact !important;
+                color-adjust: exact !important;
+              }
+            `
             clonedDoc.head.appendChild(style)
           },
-          // Add proxy if needed for CORS issues
-          proxy:
-            process.env.NODE_ENV === 'production'
-              ? undefined
-              : 'http://localhost:3000/api/proxy',
         })
 
         const imgWidth = 180
@@ -460,9 +357,193 @@ const RoleBenchmarked = () => {
     })
   }
 
+  // Mobile PDF generation - FIXED signature and parameters
+  const generateMobilePdf = async (): Promise<Blob> => {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const sections = ['currentSalaryData', 'targetedSalaryData']
+        const pdf = new jsPDF('p', 'mm', 'a4')
+        
+        // Add header
+        pdf.text(`${name ? name + "'s " : ''}Salary Benchmark Report`, 12, 12)
+
+        let hasContent = false
+
+        for (let i = 0; i < sections.length; i++) {
+          const element = document.getElementById(sections[i])
+          if (!element) {
+            console.warn(`Section ${sections[i]} not found, trying fallback...`)
+            continue
+          }
+
+          try {
+            const canvas = await html2canvas(element, {
+              scale: 2,
+              useCORS: true,
+              allowTaint: true,
+              backgroundColor: '#ffffff',
+              logging: false,
+            })
+
+            const imgData = canvas.toDataURL('image/jpeg', 0.8)
+            
+            // Add new page for each section except the first one
+            if (i > 0 && hasContent) {
+              pdf.addPage()
+            }
+            
+            // Calculate dimensions for mobile layout
+            const imgWidth = 180
+            const imgHeight = (canvas.height * imgWidth) / canvas.width
+            const pageHeight = 297
+            const margin = 12
+            
+            // Adjust positioning based on section
+            let yPosition = i === 0 ? 20 : 12
+            
+            if (imgHeight > pageHeight - yPosition - margin) {
+              // If image is too tall, scale it down
+              const scaleFactor = (pageHeight - yPosition - margin) / imgHeight
+              const scaledWidth = imgWidth * scaleFactor
+              const scaledHeight = imgHeight * scaleFactor
+              
+              pdf.addImage(
+                imgData,
+                'JPEG',
+                (210 - scaledWidth) / 2,
+                yPosition,
+                scaledWidth,
+                scaledHeight
+              )
+            } else {
+              // Center the image on the page
+              pdf.addImage(
+                imgData,
+                'JPEG',
+                (210 - imgWidth) / 2,
+                yPosition,
+                imgWidth,
+                imgHeight
+              )
+            }
+
+            hasContent = true
+
+          } catch (error) {
+            console.error(`Error capturing section ${sections[i]}:`, error)
+          }
+        }
+
+        // Fallback if no sections were captured
+        if (!hasContent) {
+          console.log('No sections captured, using fallback method')
+          await captureMainContentAsSections(pdf)
+        }
+
+        const pdfBlob = pdf.output('blob')
+        resolve(pdfBlob)
+      } catch (error) {
+        reject(error)
+      }
+    })
+  }
+
+  // Fallback method - FIXED integration
+  const captureMainContentAsSections = async (pdf: jsPDF): Promise<void> => {
+    if (!marketContentRef.current) {
+      throw new Error('Market content reference not found')
+    }
+
+    const mainContent = marketContentRef.current
+    
+    // Try to find sections with common class names
+    const sections = mainContent.querySelectorAll('[class*="section"], [class*="card"], [class*="container"], .act-thumbnail-group')
+    
+    console.log(`Found ${sections.length} sections to capture`)
+
+    if (sections.length === 0) {
+      // If no sections found, capture the entire content
+      console.log('No sections found, capturing entire content')
+      const canvas = await html2canvas(mainContent, {
+        scale: 2,
+        useCORS: true,
+        allowTaint: true,
+        backgroundColor: '#ffffff',
+      })
+
+      const imgData = canvas.toDataURL('image/jpeg', 0.8)
+      const imgWidth = 180
+      const imgHeight = (canvas.height * imgWidth) / canvas.width
+      const pageHeight = 297
+      const margin = 12
+
+      let heightLeft = imgHeight
+      let position = 20
+
+      pdf.addImage(
+        imgData,
+        'JPEG',
+        margin,
+        position,
+        imgWidth,
+        Math.min(heightLeft, pageHeight - position - margin),
+      )
+      heightLeft -= pageHeight - position - margin
+
+      while (heightLeft > 0) {
+        pdf.addPage()
+        position = margin
+        pdf.addImage(
+          imgData,
+          'JPEG',
+          margin,
+          position,
+          imgWidth,
+          Math.min(heightLeft, pageHeight - margin * 2),
+        )
+        heightLeft -= pageHeight - margin * 2
+      }
+    } else {
+      // Capture each section individually
+      for (let i = 0; i < sections.length; i++) {
+        const section = sections[i] as HTMLElement
+        try {
+          const canvas = await html2canvas(section, {
+            scale: 2,
+            useCORS: true,
+            allowTaint: true,
+            backgroundColor: '#ffffff',
+          })
+
+          const imgData = canvas.toDataURL('image/jpeg', 0.8)
+          
+          if (i > 0) {
+            pdf.addPage()
+          }
+
+          const imgWidth = 160 // Slightly smaller for mobile
+          const imgHeight = (canvas.height * imgWidth) / canvas.width
+          
+          // Center on page
+          pdf.addImage(
+            imgData,
+            'JPEG',
+            (210 - imgWidth) / 2,
+            15,
+            imgWidth,
+            imgHeight
+          )
+
+        } catch (sectionError) {
+          console.error(`Error capturing section ${i}:`, sectionError)
+          continue
+        }
+      }
+    }
+  }
+
   const downloadPdf = async () => {
     try {
-      // Ensure data is loaded before attempting download
       if (!dataLoaded || dataLoading) {
         showToast('Please wait for data to load before downloading', 'warning')
         return
@@ -477,13 +558,11 @@ const RoleBenchmarked = () => {
   }
 
   const downloadInsight = () => {
-    // Prevent download if data isn't loaded
     if (!dataLoaded || dataLoading) {
       showToast('Please wait for data to finish loading', 'warning')
       return
     }
 
-    // DIRECT DOWNLOAD FOR ALL USERS - No email popup needed
     setDownload(true)
     setLoading(true)
 
@@ -500,11 +579,6 @@ const RoleBenchmarked = () => {
         })
     }, 1000)
   }
-
-  // const closeDownloadCard = () => {
-  //   setShowDownloadCard(false)
-  //   setLoading(false)
-  // }
 
   const getTitle = () => {
     if (userType === 'executives' && !userLoggedIn) {
@@ -550,15 +624,6 @@ const RoleBenchmarked = () => {
                 )}
               </button>
             </OverlayTrigger>
-
-            {/* COMMENTED OUT - No email popup needed since we auto-send email */}
-            {/* <DownloadReportCard
-              isOpen={showDownloadCard}
-              onClose={closeDownloadCard}
-              onShare={handleShareReport}
-              loading={loading}
-              triggerRef={downloadButtonRef}
-            /> */}
           </div>
         </div>
       </div>
