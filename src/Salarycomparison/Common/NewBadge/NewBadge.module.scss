@@ -5,7 +5,7 @@
   background: #e7e9ff;
   padding: 4px 15px;
   border-radius: 8px;
-//   margin-bottom: 8px;
+  //   margin-bottom: 8px;
   span {
     font-size: 12px;
     font-weight: 600;
@@ -38,6 +38,13 @@
     display: flex;
     align-items: center;
     gap: 0.9rem;
+    @include respond(mobile) {
+      width: 100%; // Full width buttons on mobile
+      font-size: 14px;
+      justify-content: center;
+      padding: 12px 16px; // Better touch targets
+      gap: 0.7rem; // Slightly smaller gap on mobile
+    }
   }
 
   .act_persBtn::before {

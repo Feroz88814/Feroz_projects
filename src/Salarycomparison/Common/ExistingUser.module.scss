@@ -1,4 +1,6 @@
+// ExistingUser.module.scss
 @import '../../styles/0-base/functions';
+
 .newFeatureBox {
   background: #F8FAFF;
   border-radius: 8px;
@@ -7,27 +9,38 @@
   align-items: center;
   justify-content: space-between;
   margin-top: 20px;
-box-shadow: 0px 4px 20px 0px #0000001A;
+  box-shadow: 0px 4px 20px 0px #0000001A;
 
   @include respond(mobile) {
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
+    gap: 16px;
+    padding: 16px;
   }
 }
 
 .newFeatureLeft {
+  flex: 1;
+  
   p {
     font-size: 16px;
     color: var(--grey-500, #4E4E54);
     font-weight: 500;
-
+    line-height: 1.5;
+    
+    @include respond(mobile) {
+      font-size: 14px;
+      
+      br {
+        display: none; // Remove line break on mobile
+      }
+    }
   }
 }
 
 .badge {
   display: inline-block;
-  background: #E7E9FF;       // solid pill background
+  background: #E7E9FF;
   padding: 4px 8px;
   border-radius: 4px;
   margin-bottom: 8px;
@@ -43,21 +56,72 @@ box-shadow: 0px 4px 20px 0px #0000001A;
   }
 }
 
-
 .note {
   font-size: 12px;
   color: #666;
+  display: block;
+  margin-top: 4px;
+  
+  @include respond(mobile) {
+    font-size: 11px;
+  }
+}
+
+.ctaLink {
+  text-decoration: none;
+  flex-shrink: 0;
+  
+  @include respond(mobile) {
+    width: 100%;
+  }
 }
 
 .ctaBtn {
-
   border: 1px solid var(--primary-blue-700, #04102B);
   background: transparent;
-  padding: 8px 14px;
+  padding: 10px 16px;
   font-size: 14px;
   border-radius: 12px;
   cursor: pointer;
   font-weight: 600;
   transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  
+  
+  @include respond(mobile) {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 16px;
+    font-size: 12px;
+  }
+  
+  @include respond(small-mobile) {
+    padding: 10px 12px;
+    font-size: 13px;
+    
+    .btnText {
+      flex: 1;
+      text-align: center;
+    }
+  }
+}
 
+.btnText {
+  @include respond(mobile) {
+    flex: 1;
+    text-align: center;
+  }
+}
+
+.editIcon {
+  flex-shrink: 0;
+  transition: filter 0.2s ease;
+  
+  @include respond(mobile) {
+    width: 14px;
+    height: 14px;
+  }
 }

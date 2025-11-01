@@ -24,7 +24,7 @@ const ExistinguserTitle = () => {
           Note: The list is as per Actualized’s database of companies only.
         </small>
       </div>
-      <Link href="/executive-dashboard/salarycomparison">
+      <Link href="/executive-dashboard/salarycomparison" className='text-decoration-none'>
         <button className={styles.ctaBtn}>
           Personalized Salary Comparison <Image src={EditIcon} alt="edit" width={16} height={16}/>
         </button>

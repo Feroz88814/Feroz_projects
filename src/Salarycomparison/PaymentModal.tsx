@@ -352,8 +352,9 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
       // For mock payments in development
       if (
         typeof window !== 'undefined' &&
-        (window.location.hostname === 'localhost' ||
-          window.location.hostname === '127.0.0.1')
+      (window.location.hostname === 'localhost' ||
+        window.location.hostname === '127.0.0.1' ||
+        window.location.hostname === '192.168.29.80')
       ) {
         console.log('Local development - using mock payment')
 
@@ -740,7 +741,11 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                       useFormValidation(values, errors)
 
                       return (
-                        <Form onSubmit={handleSubmit} id="payment-form" className={styles.paymentForm}>
+                        <Form
+                          onSubmit={handleSubmit}
+                          id="payment-form"
+                          className={styles.paymentForm}
+                        >
                           {/* Payment methods section - Credit/Debit Card always selected by default */}
                           <div className={styles.section}>
                             <h4 className={styles.sectionTitle}>
@@ -947,13 +952,25 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
 
                           {/* Mobile Payment Button - Only shown on mobile */}
                           {!isDesktop && (
-                            <div className={`${styles.mobilePaymentButton}`}>
+                            <div
+                              className={`${styles.mobilePaymentButton}`}
+                              style={{
+                                paddingBottom:
+                                  userLoggedIn && !isDesktop
+                                    ? '140px'
+                                    : !userLoggedIn && !isDesktop
+                                      ? '60px'
+                                      : '',
+                              }}
+                            >
                               <button
                                 type="submit"
                                 className={styles.payBtn}
                                 disabled={!formValid || !acceptJsLoaded}
                               >
-                                {!acceptJsLoaded ? 'Loading...' : 'Make Payment →'}
+                                {!acceptJsLoaded
+                                  ? 'Loading...'
+                                  : 'Make Payment →'}
                               </button>
                             </div>
                           )}
@@ -967,9 +984,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
 
             {/* Desktop Footer - Only shown on desktop */}
             {isDesktop && paymentStatus === 'idle' && !showError && (
-              <div className={`${styles.footer}`}   style={{
-                  paddingBottom: userLoggedIn && !isDesktop ? '90px' : '',
-                }}>
+              <div className={`${styles.footer}`}>
                 <button
                   type="button"
                   className={styles.payBtn}
