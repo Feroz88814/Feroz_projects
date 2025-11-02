@@ -81,6 +81,14 @@ const salarySlice = createSlice({
       state.cardDetails = initialCardDetails
       state.cardType = null
     },
+
+    clearUserEnteredData: (state) => {
+      state.expectedSalary = null;
+      state.userEmail = null;
+      state.cardDetails = initialCardDetails;
+      state.cardType = null;
+      state.currentSalary = null;
+    },
   },
 })
 
@@ -88,6 +96,7 @@ export const {
   setCurrentSalary,
   setExpectedSalary,
   clearSalary,
+  clearUserEnteredData,
   setUserEmail,
   clearUserEmail,
   setCardType,

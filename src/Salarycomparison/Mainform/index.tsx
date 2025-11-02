@@ -79,6 +79,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
     string[]
   >([])
   const [isCompaniesAutoPopulated, setIsCompaniesAutoPopulated] = useState(true)
+  const [hasUserEnteredData, setHasUserEnteredData] = useState(false)
   const [
     hasUserModifiedExpectedCompanies,
     setHasUserModifiedExpectedCompanies,
@@ -98,12 +99,89 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
   const userEmail = useSelector((state: RootState) => state.salary.userEmail)
   const { cardDetails } = useSelector((state: RootState) => state.salary)
 
+  const clearUserEnteredData = useCallback(() => {
+    console.log('Clearing user-entered data...')
+
+    // Store pre-filled data from current company (if exists)
+    const preFilledData = curCompany
+      ? {
+          role: curCompany.role,
+          base_salary: curCompany.base_salary,
+          cash_bonus: curCompany.cash_bonus,
+          stock_grant: curCompany.stock_grant,
+        }
+      : null
+
+    // Clear all salary data from Redux
+    dispatch(clearSalary())
+
+    // Reset local states
+    setCurrentSalaryCompanies([])
+    setExpectedSalaryCompanies([])
+    setHasUserModifiedExpectedCompanies(false)
+    setHasUserModifiedExpectedRole(false)
+    setHasSeenExpectedSalaryPrompt(false)
+    setHasUserEnteredData(false)
+    setIsCompaniesAutoPopulated(true)
+
+    if (preFilledData && userLoggedIn) {
+      console.log('Restoring pre-filled data for existing user:', preFilledData)
+      setTimeout(() => {
+        dispatch(
+          setCurrentSalary({
+            companySearch: '',
+            base_salary:
+              preFilledData.base_salary && preFilledData.base_salary !== 0
+                ? preFilledData.base_salary.toString()
+                : '',
+            cash_bonus:
+              preFilledData.cash_bonus && preFilledData.cash_bonus !== 0
+                ? preFilledData.cash_bonus.toString()
+                : '',
+            stock_grant:
+              preFilledData.stock_grant && preFilledData.stock_grant !== 0
+                ? preFilledData.stock_grant.toString()
+                : '',
+            role: preFilledData.role || '',
+            totalSalary: 0,
+            selectedCompanies: [],
+          }),
+        )
+      }, 100)
+    }
+  }, [dispatch, curCompany, userLoggedIn])
+
+  useEffect(() => {
+    const handleRouteChange = () => {
+      if (hasUserEnteredData) {
+        console.log('Route changing - clearing user-entered data')
+        clearUserEnteredData()
+      }
+    }
+
+    router.events.on('routeChangeStart', handleRouteChange)
+
+    return () => {
+      router.events.off('routeChangeStart', handleRouteChange)
+    }
+  }, [router, hasUserEnteredData, clearUserEnteredData])
+
+  // Clear data when component unmounts (user navigates away)
+  useEffect(() => {
+    return () => {
+      if (hasUserEnteredData) {
+        console.log('Component unmounting - clearing user-entered data')
+        clearUserEnteredData()
+      }
+    }
+  }, [hasUserEnteredData, clearUserEnteredData])
+
   // Handle companies change for CURRENT salary - ALWAYS update expected salary if not manually modified
   const handleCurrentSalaryCompaniesChange = useCallback(
     (companies: string[]) => {
       console.log('Current Salary Companies changed:', companies)
       setCurrentSalaryCompanies(companies)
-
+      setHasUserEnteredData(true)
       // ALWAYS auto-update expected salary companies if they haven't been manually modified
       if (!hasUserModifiedExpectedCompanies) {
         console.log(
@@ -139,12 +217,37 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
     ],
   )
 
+    useEffect(() => {
+      const hasCurrentData = currentSalaryData && (
+        currentSalaryData.base_salary ||
+        currentSalaryData.cash_bonus ||
+        currentSalaryData.stock_grant ||
+        currentSalaryData.role ||
+        currentSalaryCompanies.length > 0
+      )
+  
+      const hasExpectedData = expectedSalaryData && (
+        expectedSalaryData.base_salary ||
+        expectedSalaryData.cash_bonus ||
+        expectedSalaryData.stock_grant ||
+        expectedSalaryData.role ||
+        (expectedSalaryCompanies.length > 0 && hasUserModifiedExpectedCompanies)
+      )
+  
+      setHasUserEnteredData(!!(hasCurrentData || hasExpectedData))
+    }, [
+      currentSalaryData,
+      expectedSalaryData,
+      currentSalaryCompanies,
+      expectedSalaryCompanies,
+      hasUserModifiedExpectedCompanies,
+    ])
   // Handle companies change for EXPECTED salary
   const handleExpectedSalaryCompaniesChange = useCallback(
     (companies: string[]) => {
       console.log('Expected Salary Companies changed:', companies)
       setExpectedSalaryCompanies(companies)
-
+      setHasUserEnteredData(true)
       // Mark that user has manually modified expected companies
       if (!hasUserModifiedExpectedCompanies) {
         console.log(
@@ -305,6 +408,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
         setIsCompaniesAutoPopulated(true)
         setHasUserModifiedExpectedCompanies(false)
         setHasUserModifiedExpectedRole(false)
+        setHasUserEnteredData(false)
         sessionStorage.setItem('redirectedFromPayment', 'true')
         if (userEmail) {
           sessionStorage.setItem('userEmailForNotification', userEmail)
@@ -394,11 +498,13 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
   const handleMakePayment = () => {
     if (!isCurrentSalaryValid) {
       setActiveTab(0)
+      setHasUserEnteredData(true)
       return
     }
     if (expectedSalaryData && !isExpectedSalaryValid) {
       setActiveTab(1)
       scrollTop()
+      setHasUserEnteredData(true)
       return
     }
     if (!expectedSalaryData && !hasSeenExpectedSalaryPrompt) {
