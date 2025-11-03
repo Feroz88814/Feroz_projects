@@ -69,9 +69,10 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
     'idle' | 'processing' | 'success' | 'error'
   >('idle')
   const [curCompany, setCurCompany] = useState<any>(null)
+  console.log(curCompany)
   const [activeTab, setActiveTab] = useState(0)
   const [userTemp, setUserTemp] = useState<string | null>(null)
-
+  const [hasUserEnteredData, setHasUserEnteredData] = useState(false)
   // SEPARATE STATES for companies in each tab
   const [currentSalaryCompanies, setCurrentSalaryCompanies] = useState<
     string[]
@@ -80,7 +81,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
     string[]
   >([])
   const [isCompaniesAutoPopulated, setIsCompaniesAutoPopulated] = useState(true)
-    const userEmail = useSelector((state: RootState) => state.salary.userEmail)
+  const userEmail = useSelector((state: RootState) => state.salary.userEmail)
   const [
     hasUserModifiedExpectedCompanies,
     setHasUserModifiedExpectedCompanies,
@@ -98,12 +99,55 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
     (state: RootState) => state.salary.expectedSalary,
   )
   const { cardDetails } = useSelector((state: RootState) => state.salary)
+
+  const clearUserEnteredData = useCallback(() => {
+    console.log('Clearing user-entered data...')
+
+    // Clear all salary data from Redux
+    dispatch(clearSalary())
+
+    // Reset local states
+    setCurrentSalaryCompanies([])
+    setExpectedSalaryCompanies([])
+    setHasUserModifiedExpectedCompanies(false)
+    setHasUserModifiedExpectedRole(false)
+    setHasSeenExpectedSalaryPrompt(false)
+    setHasUserEnteredData(false)
+    setIsCompaniesAutoPopulated(true)
+
+    // REMOVED the pre-filled data restoration - only clear user-entered data
+  }, [dispatch])
+
+  useEffect(() => {
+    const handleRouteChange = () => {
+      if (hasUserEnteredData) {
+        console.log('Route changing - clearing user-entered data')
+        clearUserEnteredData()
+      }
+    }
+
+    router.events.on('routeChangeStart', handleRouteChange)
+
+    return () => {
+      router.events.off('routeChangeStart', handleRouteChange)
+    }
+  }, [router, hasUserEnteredData, clearUserEnteredData])
+
+  useEffect(() => {
+    return () => {
+      if (hasUserEnteredData) {
+        console.log('Component unmounting - clearing user-entered data')
+        clearUserEnteredData()
+      }
+    }
+  }, [hasUserEnteredData, clearUserEnteredData])
+
   // Handle companies change for CURRENT salary - ALWAYS update expected salary if not manually modified
   const handleCurrentSalaryCompaniesChange = useCallback(
     (companies: string[]) => {
       console.log('Current Salary Companies changed:', companies)
       setCurrentSalaryCompanies(companies)
-
+      setHasUserEnteredData(true)
       // ALWAYS auto-update expected salary companies if they haven't been manually modified
       if (!hasUserModifiedExpectedCompanies) {
         console.log(
@@ -139,12 +183,39 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
     ],
   )
 
+  useEffect(() => {
+    const hasCurrentData =
+      currentSalaryData &&
+      (currentSalaryData.base_salary ||
+        currentSalaryData.cash_bonus ||
+        currentSalaryData.stock_grant ||
+        currentSalaryData.role ||
+        currentSalaryCompanies.length > 0)
+
+    const hasExpectedData =
+      expectedSalaryData &&
+      (expectedSalaryData.base_salary ||
+        expectedSalaryData.cash_bonus ||
+        expectedSalaryData.stock_grant ||
+        expectedSalaryData.role ||
+        (expectedSalaryCompanies.length > 0 &&
+          hasUserModifiedExpectedCompanies))
+
+    setHasUserEnteredData(!!(hasCurrentData || hasExpectedData))
+  }, [
+    currentSalaryData,
+    expectedSalaryData,
+    currentSalaryCompanies,
+    expectedSalaryCompanies,
+    hasUserModifiedExpectedCompanies,
+  ])
+
   // Handle companies change for EXPECTED salary
   const handleExpectedSalaryCompaniesChange = useCallback(
     (companies: string[]) => {
       console.log('Expected Salary Companies changed:', companies)
       setExpectedSalaryCompanies(companies)
-
+      setHasUserEnteredData(true)
       // Mark that user has manually modified expected companies
       if (!hasUserModifiedExpectedCompanies) {
         console.log(
@@ -254,10 +325,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
           const userData = res?.data?.data?.[0]
           if (userData) {
             setCurCompany({
-              role: userData.designation,
-              //   base_salary: userData.annual_base_salary,
-              //   cash_bonus: userData.cash_bonus,
-              //   stock_grant: userData.stock_grant,
+              role: userData.role,
             })
           }
         })
@@ -288,7 +356,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
     if (paymentStatus === 'success') {
       const handlePostPaymentProcess = async () => {
         // Add a small delay to show success state
-        await new Promise((resolve) => setTimeout(resolve, 1000))
+        await new Promise((resolve) => setTimeout(resolve, 3000))
 
         // Clear states
         dispatch(clearSalary())
@@ -298,11 +366,11 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
         setIsCompaniesAutoPopulated(true)
         setHasUserModifiedExpectedCompanies(false)
         setHasUserModifiedExpectedRole(false)
-
+        setHasUserEnteredData(false)
         // Set flag for RoleBenchmarked component to auto-send/generate report
         // This works for BOTH logged-in and non-logged-in users
         sessionStorage.setItem('redirectedFromPayment', 'true')
-     if (userEmail) {
+        if (userEmail) {
           sessionStorage.setItem('userEmailForNotification', userEmail)
         }
         // Redirect to results page
@@ -311,7 +379,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
 
       handlePostPaymentProcess()
     }
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [paymentStatus, userLoggedIn, router, dispatch])
 
   const prepareSalaryData = (): SalaryPayload => {
@@ -370,10 +438,12 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
   const handleMakePayment = () => {
     if (!isCurrentSalaryValid) {
       setActiveTab(0)
+      setHasUserEnteredData(true)
       return
     }
     if (expectedSalaryData && !isExpectedSalaryValid) {
       setActiveTab(1)
+      setHasUserEnteredData(true)
       return
     }
     if (!expectedSalaryData && !hasSeenExpectedSalaryPrompt) {
@@ -419,7 +489,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
           save_card: true,
           customerProfileId: paymentFormData.customerProfileId,
           paymentProfileId: paymentFormData.paymentProfileId,
-          email:paymentFormData.email,
+          email: paymentFormData.email,
           sal_id: salaryCompId,
           amount: 100.0,
           name_on_card: paymentFormData.name_on_card,
@@ -450,14 +520,14 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
       return {
         sal_id: salaryCompId,
         amount: 100.0,
-        email:formData.email,
+        email: formData.email,
         opaque_data_descriptor: formData.opaqueData.dataDescriptor,
         opaque_data_value: formData.opaqueData.dataValue,
         card_type: cardDetails.type || 'Credit',
         name_on_card: formData.cardName,
         save_payment_details: formData.saveCard || false,
       }
-    } 
+    }
   }
 
   const handlePaymentClose = () => {
@@ -467,7 +537,6 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
     }
   }
 
-  // Validation using the separate company lists
   const isCurrentSalaryValid =
     currentSalaryData?.base_salary &&
     currentSalaryData?.cash_bonus &&
@@ -531,7 +600,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
             {activeTab === 0 ? (
               <CurrentSalary
                 data={jobrole}
-                curCompany={curCompany}
+                // curCompany={curCompany}
                 selectedCompanies={currentSalaryCompanies}
                 onCompaniesChange={handleCurrentSalaryCompaniesChange}
                 isCompaniesAutoPopulated={false}
@@ -539,7 +608,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
             ) : (
               <ExpectedSalary
                 data={jobrole}
-                curCompany={curCompany}
+                // curCompany={curCompany}
                 currentSalaryData={currentSalaryData}
                 selectedCompanies={expectedSalaryCompanies}
                 onCompaniesChange={handleExpectedSalaryCompaniesChange}

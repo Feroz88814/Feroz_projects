@@ -108,7 +108,7 @@
   flex-direction: column;
   overflow-y: auto;
   min-height: 0;
-  
+
   @include respond(mobile) {
     padding-bottom: env(safe-area-inset-bottom);
   }
@@ -120,7 +120,7 @@
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  
+
   @include respond(mobile) {
     padding: 0 1rem 1rem;
   }
@@ -136,19 +136,19 @@
 .mobilePaymentButton {
   margin-top: 2rem;
   padding: 1rem 0 2rem;
-  
+
   @include respond(mobile) {
     margin-bottom: auto;
     padding: 1.5rem 0 1rem;
-    
+
     // Add safe area for notched phones
     padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
-    
+
     .payBtn {
       width: 100%;
       margin: 0;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-      
+
       // Make it more prominent on mobile
       padding: 1rem 1.5rem;
       font-size: 1.1rem;
@@ -180,41 +180,40 @@
 .paymentMethodOption {
   display: flex;
   align-items: center;
-  padding: 0.75rem;
-  border: 2px solid #e9ecef;
+  padding: 1rem;
+  gap: 10px;
   border-radius: 8px;
-  cursor: pointer;
   transition: all 0.2s ease;
   background: #fff;
-  min-height: 54px;
-
-  &:hover {
-    border-color: #336cdc;
-    background: #f8f9ff;
-  }
-
   &.paymentMethodSelected {
-    border-color: #336cdc;
+    // border-color: #336cdc;
     background: #f0f4ff;
   }
 }
 
 .methodRadio {
-  margin-right: 0.75rem;
-
+  margin-top: 10px;
   input {
-    width: 16px;
-    height: 16px;
-    cursor: pointer;
+    width: 24px;
+    height: 24px;
   }
 }
 
 .methodLabel {
   font-size: 0.875rem;
   font-weight: 600;
-  color: #333;
+  color: var(--primary-blue-400, #336cdc);
+  font-family: Epilogue;
+  font-size: 20px;
+
+  line-height: 140%;
+  letter-spacing: -1px;
+  vertical-align: middle;
 }
 
+.form_label{
+  margin-left: -12px;
+}
 // Footer (Desktop only)
 .footer {
   flex-shrink: 0;
@@ -228,22 +227,22 @@
 }
 
 .payBtn {
-  width: 100%;
-  background: #112c61;
-  color: #fff;
-  font-weight: 600;
-  border: none;
-  border-radius: 12px;
-  padding: 1rem 1.5rem;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: all 0.2s ease;
+  // width: 100%;
+  // background: #112c61;
+  // color: #fff;
+  // font-weight: 600;
+  // border: none;
+  // border-radius: 12px;
+  // padding: 1rem 1.5rem;
+  // font-size: 1rem;
+  // cursor: pointer;
+  // transition: all 0.2s ease;
 
-  &:hover:not(:disabled) {
-    background: #0a1f4d;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(17, 44, 97, 0.3);
-  }
+  // &:hover:not(:disabled) {
+  //   background: #0a1f4d;
+  //   transform: translateY(-2px);
+  //   box-shadow: 0 4px 12px rgba(17, 44, 97, 0.3);
+  // }
 
   &:active:not(:disabled) {
     transform: translateY(0);
@@ -628,5 +627,285 @@
 @include respond(tablet) {
   .drawer {
     width: 400px;
+  }
+}
+
+// Add these styles to your existing PaymentModal.module.scss
+
+// Enhanced Success State Styles
+.successContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+}
+
+.successContent {
+  max-width: 500px;
+  width: 100%;
+}
+
+.successIconWrapper {
+  margin-bottom: 1.5rem;
+  animation: bounceIn 0.6s ease-out;
+}
+
+.successText {
+  margin-bottom: 2rem;
+}
+
+.successTitle {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #28a745;
+}
+
+.successMessage {
+  font-size: 1.1rem;
+  color: #666;
+  line-height: 1.5;
+}
+
+.redirectMessage {
+  display: block;
+  margin-top: 0.5rem;
+  font-weight: 500;
+  color: #495057;
+  animation: pulse 2s infinite;
+}
+
+// Enhanced Redirect Progress
+.redirectProgressContainer {
+  width: 100%;
+  margin: 2rem 0;
+}
+
+.redirectProgressBar {
+  width: 100%;
+  height: 8px;
+  background-color: #e9ecef;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.redirectProgressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #28a745, #20c997);
+  border-radius: 4px;
+  transition: width 0.1s ease-out;
+  animation: progressGlow 2s ease-in-out infinite;
+}
+
+.redirectProgressText {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #6c757d;
+  font-weight: 500;
+}
+
+// Success Details
+.successDetails {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.successDetailItem {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.75rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.detailIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: #28a745;
+  color: white;
+  border-radius: 50%;
+  margin-right: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+// Animations
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes progressGlow {
+  0% {
+    box-shadow: 0 0 5px rgba(40, 167, 69, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(40, 167, 69, 0.8);
+  }
+  100% {
+    box-shadow: 0 0 5px rgba(40, 167, 69, 0.4);
+  }
+}
+
+// Enhanced processing state
+.processingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+}
+
+.processingState {
+  max-width: 500px;
+  width: 100%;
+}
+
+.loaderContainer {
+  margin-bottom: 1.5rem;
+}
+
+.processingContent {
+  margin-bottom: 1rem;
+}
+
+.processingTitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #495057;
+}
+
+.securityMessage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+.lockIcon {
+  font-size: 1.2rem;
+}
+
+.processingMessage {
+  color: #6c757d;
+  margin-bottom: 1.5rem;
+}
+
+// Progress bar styles
+.progressContainer {
+  width: 100%;
+}
+
+.progressBar {
+  width: 100%;
+  height: 6px;
+  background-color: #e9ecef;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #007bff, #0056b3);
+  border-radius: 3px;
+  animation: loadingProgress 2s ease-in-out infinite;
+}
+
+.progressText {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: #6c757d;
+}
+
+.loadingText {
+  font-weight: 500;
+}
+
+.progressDots {
+  display: flex;
+  gap: 2px;
+}
+
+.dot {
+  width: 4px;
+  height: 4px;
+  background-color: #6c757d;
+  border-radius: 50%;
+  animation: dotPulse 1.4s ease-in-out infinite both;
+
+  &:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  &:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+}
+
+@keyframes loadingProgress {
+  0% {
+    width: 0%;
+  }
+  50% {
+    width: 70%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+@keyframes dotPulse {
+  0%,
+  80%,
+  100% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
   }
 }

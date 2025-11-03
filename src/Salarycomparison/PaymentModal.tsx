@@ -35,6 +35,7 @@ interface PaymentModalProps {
     status: 'idle' | 'processing' | 'success' | 'error',
   ) => void
   userType?: string
+
 }
 
 interface PaymentFormValues {
@@ -161,7 +162,10 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   const [canCloseSuccess, setCanCloseSuccess] = useState(false)
   const [userRole, setUserRole] = React.useState<string | null>(null)
   const [isKeyboardVisible, setIsKeyboardVisible] = useState(false)
+  const [redirectProgress, setRedirectProgress] = useState(0)
+  const [showRedirectMessage, setShowRedirectMessage] = useState(false)
   const contentWrapperRef = useRef<HTMLDivElement>(null)
+  
   React.useEffect(() => {
     const type = localStorage.getItem('pathName')
     setUserRole(type || 'executives')
@@ -173,6 +177,9 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
 
   // Authorize.net Accept.js state
   const [acceptJsLoaded, setAcceptJsLoaded] = useState(false)
+
+  // Redirect timer ref
+  const redirectTimerRef = useRef<NodeJS.Timeout | null>(null)
 
   useEffect(() => {
     if (isKeyboardVisible && contentWrapperRef.current) {
@@ -212,6 +219,71 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
       window.removeEventListener('resize', handleResize)
     }
   }, [isDesktop])
+
+  // Enhanced success state with smooth redirect
+  useEffect(() => {
+    console.log('Payment status changed:', paymentStatus)
+
+    if (paymentStatus === 'success') {
+      setShowSuccess(true)
+      setShowError(false)
+      setErrorMessage('')
+      setCanCloseSuccess(false)
+      setShowRedirectMessage(true)
+      
+      // Start the redirect progress animation
+      let progress = 0
+      const progressInterval = setInterval(() => {
+        progress += 100 / 30 // Complete in 3 seconds (30 * 100ms)
+        setRedirectProgress(Math.min(progress, 100))
+        
+        if (progress >= 100) {
+          clearInterval(progressInterval)
+          setCanCloseSuccess(true)
+          
+      
+            handleAutoRedirect()
+          
+        }
+      }, 100)
+
+      return () => {
+        clearInterval(progressInterval)
+        if (redirectTimerRef.current) {
+          clearTimeout(redirectTimerRef.current)
+        }
+      }
+    } else if (paymentStatus === 'error') {
+      setShowError(true)
+      setShowSuccess(false)
+      setShowRedirectMessage(false)
+      setRedirectProgress(0)
+      setErrorMessage(
+        (prev) =>
+          prev ||
+          'There was an issue processing your payment. Please try again.',
+      )
+    } else {
+      setShowSuccess(false)
+      setShowError(false)
+      setShowRedirectMessage(false)
+      setRedirectProgress(0)
+      setErrorMessage('')
+    }
+  }, [paymentStatus])
+
+  // Handle auto redirect
+  const handleAutoRedirect = useCallback(() => {
+    console.log('Starting auto-redirect process...')
+    
+    // Add a small delay before actual redirect for smooth transition
+    redirectTimerRef.current = setTimeout(() => {
+      console.log('Executing auto-redirect...')
+      // This will be handled by the parent component (MainForm)
+      // The actual redirect logic remains in MainForm's useEffect
+    }, 500)
+  }, [])
+
   // BIN Lookup function
   const lookupBIN = useCallback(
     async (cardNumber: string) => {
@@ -291,34 +363,6 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
     }
   }, [isOpen])
 
-  useEffect(() => {
-    console.log('Payment status changed:', paymentStatus)
-
-    if (paymentStatus === 'success') {
-      setShowSuccess(true)
-      setShowError(false)
-      setErrorMessage('')
-      setCanCloseSuccess(false)
-      const timer = setTimeout(() => {
-        setCanCloseSuccess(true)
-      }, 3000)
-
-      return () => clearTimeout(timer)
-    } else if (paymentStatus === 'error') {
-      setShowError(true)
-      setShowSuccess(false)
-      setErrorMessage(
-        (prev) =>
-          prev ||
-          'There was an issue processing your payment. Please try again.',
-      )
-    } else {
-      setShowSuccess(false)
-      setShowError(false)
-      setErrorMessage('')
-    }
-  }, [paymentStatus])
-
   // Reset states when modal closes
   useEffect(() => {
     if (!isOpen) {
@@ -329,6 +373,8 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
       setRetryAttempt(0)
       setCanCloseSuccess(false)
       setIsKeyboardVisible(false)
+      setShowRedirectMessage(false)
+      setRedirectProgress(0)
       if (paymentStatus !== 'success') {
         setPaymentStatus('idle')
       }
@@ -530,6 +576,8 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
       setErrorMessage('')
       setRetryAttempt(0)
       setCanCloseSuccess(false)
+      setShowRedirectMessage(false)
+      setRedirectProgress(0)
       setPaymentStatus('idle')
       closeModal()
     }
@@ -582,7 +630,6 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
             </div>
 
             <div className={styles.contentWrapper} ref={contentWrapperRef}>
-              {/* Enhanced Processing State with Progress Bar */}
               {paymentStatus === 'processing' && (
                 <div
                   className={`${styles.processingContainer} ${styles.fadeIn}`}
@@ -630,7 +677,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                 </div>
               )}
 
-              {/* Success State */}
+              {/* Enhanced Success State with Smooth Redirect */}
               {paymentStatus === 'success' && showSuccess && (
                 <div className={`${styles.successContainer} ${styles.slideIn}`}>
                   <div className={styles.successContent}>
@@ -650,13 +697,43 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                       <p className={styles.successMessage}>
                         Your payment has been processed successfully.
                         <br />
-                        {!canCloseSuccess
-                          ? 'Please wait...'
-                          : 'Redirecting to dashboard...'}
+                        {showRedirectMessage && (
+                          <span className={styles.redirectMessage}>
+                            Preparing your results...
+                          </span>
+                        )}
                       </p>
                     </div>
-                    <div className={styles.progressBar}>
-                      <div className={styles.progressFill}></div>
+                    
+                    {/* Enhanced Progress Bar for Redirect */}
+                    <div className={styles.redirectProgressContainer}>
+                      <div className={styles.redirectProgressBar}>
+                        <div 
+                          className={styles.redirectProgressFill}
+                          style={{ width: `${redirectProgress}%` }}
+                        ></div>
+                      </div>
+                      <div className={styles.redirectProgressText}>
+                        <span>Redirecting in {Math.ceil((100 - redirectProgress) / 33.3)}s</span>
+                      </div>
+                    </div>
+
+                    {/* Additional Success Details */}
+                    <div className={styles.successDetails}>
+                      <div className={styles.successDetailItem}>
+                        <span className={styles.detailIcon}>✓</span>
+                        <span>Payment confirmed</span>
+                      </div>
+                      <div className={styles.successDetailItem}>
+                        <span className={styles.detailIcon}>✓</span>
+                        <span>Generating your salary comparison</span>
+                      </div>
+                      <div className={styles.successDetailItem}>
+                        <span className={styles.detailIcon}>
+                          {redirectProgress >= 100 ? '✓' : '⏳'}
+                        </span>
+                        <span>Redirecting to dashboard</span>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -768,8 +845,10 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                             </div>
                           </div>
 
-                          {/* Card details form - Always shown since card is the only option */}
-                          <div className="myaccount_form row mt-4">
+                       <div className={`${styles.form_boder} border-top mt-4`}></div>
+                     
+                          <div className="myaccount_form mt-5 w-100">
+                              <h2 className='fs-18 fw-bolder'>Card Deatils</h2>
                             {/* Name on Card */}
                             <div className="col-md-12 mb-3 form-floating form-group ">
                               <Field
@@ -781,7 +860,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                               />
                               <label
                                 htmlFor="floatingInput"
-                                className="form-label fs-16"
+                                className={`${styles.form_label} form-label fs-16`}
                               >
                                 Name on card
                                 <span className="text-danger">* </span>
@@ -803,7 +882,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                               />
                               <label
                                 htmlFor="floatingInput"
-                                className="form-label fs-16"
+                                className={`${styles.form_label} form-label fs-16`}
                               >
                                 Card Number
                                 <span className="text-danger">* </span>
@@ -859,7 +938,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                                   />
                                   <label
                                     htmlFor="floatingInput"
-                                    className="form-label fs-16"
+                                    className={`form-label fs-16`}
                                   >
                                     Expiry Date(MM/YY)
                                     <span className="text-danger">* </span>
@@ -892,7 +971,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                                   />
                                   <label
                                     htmlFor="floatingInput"
-                                    className="form-label fs-16"
+                                    className={`form-label fs-16`}
                                   >
                                     CVC
                                     <span className="text-danger">* </span>
@@ -916,7 +995,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                               />
                               <label
                                 htmlFor="email"
-                                className="form-label fs-16"
+                                className={`${styles.form_label} form-label fs-16`}
                               >
                                 Email Address
                                 <span className="text-danger">* </span>
@@ -965,7 +1044,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                             >
                               <button
                                 type="submit"
-                                className={styles.payBtn}
+                                className={`${styles.payBtn} act-btn act-border-pri-info w-100`}
                                 disabled={!formValid || !acceptJsLoaded}
                               >
                                 {!acceptJsLoaded
@@ -987,7 +1066,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
               <div className={`${styles.footer}`}>
                 <button
                   type="button"
-                  className={styles.payBtn}
+                  className={`${styles.payBtn} act-btn act-border-pri-info w-100`}
                   onClick={() => {
                     const form = document.getElementById(
                       'payment-form',

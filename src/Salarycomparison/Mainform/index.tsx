@@ -400,7 +400,7 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
   useEffect(() => {
     if (paymentStatus === 'success') {
       const handlePostPaymentProcess = async () => {
-        await new Promise((resolve) => setTimeout(resolve, 1000))
+        await new Promise((resolve) => setTimeout(resolve, 3000))
         dispatch(clearSalary())
         setActiveTab(0)
         setCurrentSalaryCompanies([])
@@ -595,7 +595,6 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
       setPaymentStatus('idle')
     }
   }
-
   // Validation using the separate company lists
   const isCurrentSalaryValid =
     currentSalaryData?.base_salary &&

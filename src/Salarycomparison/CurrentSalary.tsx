@@ -25,7 +25,7 @@ interface SalaryFormValues {
 
 interface CurrentSalaryProps {
   data: any
-  curCompany: any
+  curCompany?: any
   selectedCompanies: string[]
   // eslint-disable-next-line no-unused-vars
   onCompaniesChange: (companies: string[]) => void
