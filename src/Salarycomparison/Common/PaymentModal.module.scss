@@ -180,7 +180,7 @@
 .paymentMethodOption {
   display: flex;
   align-items: center;
-  padding: 1rem;
+  padding: 7px;
   gap: 10px;
   border-radius: 8px;
   transition: all 0.2s ease;
@@ -907,5 +907,34 @@
   40% {
     transform: scale(1);
     opacity: 1;
+  }
+}
+.cardIcons {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.cardIcon {
+  border-radius: 3px;
+  object-fit: contain;
+}
+
+.methodWithIcons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+// If you want responsive behavior
+@media (max-width: 768px) {
+  .methodWithIcons {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .cardIcons {
+    gap: 4px;
   }
 }

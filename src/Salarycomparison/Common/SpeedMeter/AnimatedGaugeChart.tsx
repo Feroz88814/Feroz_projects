@@ -216,7 +216,7 @@ function AnimatedGaugeChart({
       messageLabel.text =
         title === 'Annual cash bonus'
           ? 'It maybe that many of your peers did not get any bonus this year'
-          : 'Not enough results to compare'
+          : 'The value you entered is below the 5th percentile.'
       messageLabel.textAlign = 'middle'
       messageLabel.maxWidth = 250
       messageLabel.wrap = true

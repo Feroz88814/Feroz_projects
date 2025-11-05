@@ -4,10 +4,6 @@ import styles from '../Salarycomparison/Common/PaymentModal.module.scss'
 import { Formik, Form, Field, ErrorMessage } from 'formik'
 import * as Yup from 'yup'
 import Image from 'next/image'
-import Visa from '../../public/images/SalaryComparison/visa.png'
-import Mastercard from '../../public/images/SalaryComparison/master_card.png'
-import Amex from '../../public/images/SalaryComparison/Amex.png'
-import Discover from '../../public/images/SalaryComparison/discover.png'
 import paymentSuccess from '../../public/images/SalaryComparison/payment.png'
 import Loader from '../../public/images/SalaryComparison/loader.gif'
 import ErrorIcon from '../../public/images/SalaryComparison/Danger_Circle.svg'
@@ -22,6 +18,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { RootState } from '../stores/slices/configureStore'
 import { BINLookup } from '../utils/binLookup'
 import { CommonContext } from '../Components/Common/GlobalContext'
+import CardIcons from './Common/Cardicons'
 
 interface PaymentModalProps {
   isOpen: boolean
@@ -35,7 +32,6 @@ interface PaymentModalProps {
     status: 'idle' | 'processing' | 'success' | 'error',
   ) => void
   userType?: string
-
 }
 
 interface PaymentFormValues {
@@ -165,7 +161,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   const [redirectProgress, setRedirectProgress] = useState(0)
   const [showRedirectMessage, setShowRedirectMessage] = useState(false)
   const contentWrapperRef = useRef<HTMLDivElement>(null)
-  
+
   React.useEffect(() => {
     const type = localStorage.getItem('pathName')
     setUserRole(type || 'executives')
@@ -230,20 +226,18 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
       setErrorMessage('')
       setCanCloseSuccess(false)
       setShowRedirectMessage(true)
-      
+
       // Start the redirect progress animation
       let progress = 0
       const progressInterval = setInterval(() => {
         progress += 100 / 30 // Complete in 3 seconds (30 * 100ms)
         setRedirectProgress(Math.min(progress, 100))
-        
+
         if (progress >= 100) {
           clearInterval(progressInterval)
           setCanCloseSuccess(true)
-          
-      
-            handleAutoRedirect()
-          
+
+          handleAutoRedirect()
         }
       }, 100)
 
@@ -275,7 +269,7 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   // Handle auto redirect
   const handleAutoRedirect = useCallback(() => {
     console.log('Starting auto-redirect process...')
-    
+
     // Add a small delay before actual redirect for smooth transition
     redirectTimerRef.current = setTimeout(() => {
       console.log('Executing auto-redirect...')
@@ -398,9 +392,9 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
       // For mock payments in development
       if (
         typeof window !== 'undefined' &&
-      (window.location.hostname === 'localhost' ||
-        window.location.hostname === '127.0.0.1' ||
-        window.location.hostname === '192.168.29.80')
+        (window.location.hostname === 'localhost' ||
+          window.location.hostname === '127.0.0.1' ||
+          window.location.hostname === '192.168.29.80')
       ) {
         console.log('Local development - using mock payment')
 
@@ -503,25 +497,25 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
     }
   }
 
-  const getCardIcon = (cardType: string) => {
-    switch (cardType.toLowerCase()) {
-      case 'visa':
-        return Visa
-      case 'mastercard':
-        return Mastercard
-      case 'american express':
-      case 'amex':
-        return Amex
-      case 'discover':
-        return Discover
-      case 'debit':
-        return Visa
-      case 'credit':
-        return Visa
-      default:
-        return Visa
-    }
-  }
+  // const getCardIcon = (cardType: string) => {
+  //   switch (cardType.toLowerCase()) {
+  //     case 'visa':
+  //       return Visa
+  //     case 'mastercard':
+  //       return Mastercard
+  //     case 'american express':
+  //     case 'amex':
+  //       return Amex
+  //     case 'discover':
+  //       return Discover
+  //     case 'debit':
+  //       return Visa
+  //     case 'credit':
+  //       return Visa
+  //     default:
+  //       return Visa
+  //   }
+  // }
 
   const handleRetryPayment = () => {
     setShowError(false)
@@ -704,17 +698,20 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                         )}
                       </p>
                     </div>
-                    
+
                     {/* Enhanced Progress Bar for Redirect */}
                     <div className={styles.redirectProgressContainer}>
                       <div className={styles.redirectProgressBar}>
-                        <div 
+                        <div
                           className={styles.redirectProgressFill}
                           style={{ width: `${redirectProgress}%` }}
                         ></div>
                       </div>
                       <div className={styles.redirectProgressText}>
-                        <span>Redirecting in {Math.ceil((100 - redirectProgress) / 33.3)}s</span>
+                        <span>
+                          Redirecting in{' '}
+                          {Math.ceil((100 - redirectProgress) / 33.3)}s
+                        </span>
                       </div>
                     </div>
 
@@ -828,27 +825,34 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                             <h4 className={styles.sectionTitle}>
                               Payment methods
                             </h4>
-                            <div
-                              className={`${styles.paymentMethodOption} ${styles.paymentMethodSelected}`}
-                            >
-                              <div className={styles.methodRadio}>
-                                <input
-                                  type="radio"
-                                  name="paymentMethod"
-                                  checked={true}
-                                  readOnly
-                                />
+                            <div className="">
+                              <div
+                                className={`${styles.paymentMethodOption} ${styles.paymentMethodSelected}`}
+                              >
+                                <div className={styles.methodRadio}>
+                                  <input
+                                    type="radio"
+                                    name="paymentMethod"
+                                    checked={true}
+                                    readOnly
+                                  />
+                                </div>
+                                <span className={styles.methodLabel}>
+                                  Credit/Debit Card
+                                </span>
+                                 
                               </div>
-                              <span className={styles.methodLabel}>
-                                Credit/Debit Card
-                              </span>
+                             <CardIcons size={38} height={25} />
+                             <span className='fs-14 text-muted'>Actualize accepts most major credit and debit cards.</span>
                             </div>
                           </div>
 
-                       <div className={`${styles.form_boder} border-top mt-4`}></div>
-                     
+                          <div
+                            className={`${styles.form_boder} border-top mt-4`}
+                          ></div>
+
                           <div className="myaccount_form mt-5 w-100">
-                              <h2 className='fs-18 fw-bolder'>Card Deatils</h2>
+                            <h2 className="fs-18 fw-bolder">Card Deatils</h2>
                             {/* Name on Card */}
                             <div className="col-md-12 mb-3 form-floating form-group ">
                               <Field
@@ -901,20 +905,10 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                                       </div>
                                     </div>
                                   ) : (
-                                    <Image
-                                      src={getCardIcon(cardDetails.scheme)}
-                                      alt={cardDetails.scheme}
-                                      width={40}
+                                    <CardIcons
+                                      size={40}
                                       height={25}
-                                      className={styles.cardSchemeIcon}
-                                      onLoad={() =>
-                                        console.log('Card icon loaded')
-                                      }
-                                      onError={() =>
-                                        console.error(
-                                          'Card icon failed to load',
-                                        )
-                                      }
+                                      showOnly={cardDetails.scheme.toLowerCase()}
                                     />
                                   )}
                                 </div>
