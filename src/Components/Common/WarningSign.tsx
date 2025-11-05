@@ -1,6 +1,6 @@
 import React from "react"
 import Image, { StaticImageData } from "next/image"
-import warningIcon from "../../../public/images/svg/warning.svg"
+import warningIcon from "../../../public/images/SalaryComparison/Danger_Circle.png"
 import { OverlayTrigger, Tooltip } from "react-bootstrap"
 
 interface WarningSignProps {

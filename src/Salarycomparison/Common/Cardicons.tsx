@@ -1,8 +1,8 @@
 import React from 'react';
 import Image from 'next/image';
 import Visa from '../../../public/images/SalaryComparison/Cards/Visa.png';
-import Mastercard from '../../../public/images/SalaryComparison/Cards/master.png';
-import Amex from '../../../public/images/SalaryComparison/Cards/amex.png';
+import Mastercard from '../../../public/images/SalaryComparison/Cards/Master.png';
+import Amex from '../../../public/images/SalaryComparison/Cards/Amex.png';
 import Discover from '../../../public/images/SalaryComparison/discover.png';
 import styles from '../../Salarycomparison/Common/PaymentModal.module.scss';
 
