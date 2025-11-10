@@ -19,6 +19,7 @@ import { RootState } from '../stores/slices/configureStore'
 import { BINLookup } from '../utils/binLookup'
 import { CommonContext } from '../Components/Common/GlobalContext'
 import CardIcons from './Common/Cardicons'
+import CvcTooltip from './Common/CvcTooltip'
 
 interface PaymentModalProps {
   isOpen: boolean
@@ -191,7 +192,6 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   useEffect(() => {
     const handleResize = () => {
       if (!isDesktop) {
-        // On mobile, if the visual viewport height is significantly smaller than window height, keyboard is likely open
         const visualViewport = (window as any).visualViewport
         if (visualViewport) {
           const keyboardThreshold = 300 // pixels
@@ -266,15 +266,10 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
     }
   }, [paymentStatus])
 
-  // Handle auto redirect
   const handleAutoRedirect = useCallback(() => {
     console.log('Starting auto-redirect process...')
-
-    // Add a small delay before actual redirect for smooth transition
     redirectTimerRef.current = setTimeout(() => {
       console.log('Executing auto-redirect...')
-      // This will be handled by the parent component (MainForm)
-      // The actual redirect logic remains in MainForm's useEffect
     }, 500)
   }, [])
 
@@ -388,8 +383,6 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
   ): Promise<any> => {
     return new Promise((resolve, reject) => {
       console.log('=== PAYMENT DEBUG START ===')
-
-      // For mock payments in development
       if (
         typeof window !== 'undefined' &&
         (window.location.hostname === 'localhost' ||
@@ -497,26 +490,6 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
     }
   }
 
-  // const getCardIcon = (cardType: string) => {
-  //   switch (cardType.toLowerCase()) {
-  //     case 'visa':
-  //       return Visa
-  //     case 'mastercard':
-  //       return Mastercard
-  //     case 'american express':
-  //     case 'amex':
-  //       return Amex
-  //     case 'discover':
-  //       return Discover
-  //     case 'debit':
-  //       return Visa
-  //     case 'credit':
-  //       return Visa
-  //     default:
-  //       return Visa
-  //   }
-  // }
-
   const handleRetryPayment = () => {
     setShowError(false)
     setErrorMessage('')
@@ -546,8 +519,8 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
       })
       .required('Expiry is required'),
     cvc: Yup.string()
-      .matches(/^[0-9]{3,4}$/, 'CVC must be 3 or 4 digits')
-      .required('CVC is required'),
+      .matches(/^[0-9]{3,4}$/, 'CVV/CVC must be 3 or 4 digits')
+      .required('CVV/CVC is required'),
   })
 
   const validateForm = (values: PaymentFormValues, errors: any) => {
@@ -840,10 +813,12 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                                 <span className={styles.methodLabel}>
                                   Credit/Debit Card
                                 </span>
-                                 
                               </div>
-                             <CardIcons size={38} height={25} />
-                             <span className='fs-14 text-muted'>Actualize accepts most major credit and debit cards.</span>
+                              <CardIcons size={38} height={25} />
+                              <span className="fs-14 text-muted mx-2">
+                                Actualize accepts most major credit and debit
+                                cards.
+                              </span>
                             </div>
                           </div>
 
@@ -967,9 +942,12 @@ const PaymentModal: React.FC<PaymentModalProps> = ({
                                     htmlFor="floatingInput"
                                     className={`form-label fs-16`}
                                   >
-                                    CVC
+                                    CVV/CVC
                                     <span className="text-danger">* </span>
                                   </label>
+                                  <div className={styles.cvcTooltipWrapper}>
+                                    <CvcTooltip />
+                                  </div>
                                   <ErrorMessage
                                     name="cvc"
                                     component="div"
