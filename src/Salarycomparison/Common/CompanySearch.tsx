@@ -2,7 +2,7 @@ import React, { useState, useCallback, useEffect, useMemo, useRef } from 'react'
 import { Card } from 'react-bootstrap'
 import { Form } from 'formik'
 import styles from '../../Salarycomparison/Common/Comparison.module.scss'
-import searchImg from '../../../public/images/SalaryComparison/Search.png'
+import searchImg from '../../../public/images/SalaryComparison/Svg/Search.svg'
 import Image from 'next/image'
 import { debounce } from 'lodash'
 import { getCompaniesWithDesignation } from '../../pages/api/salaryComparison'
@@ -168,6 +168,7 @@ const CompanySearch: React.FC<CompanySearchProps> = ({
         : [...selectedCompanies, company]
 
       onCompaniesChange(updatedCompanies)
+      setSearchValue('')
     },
     [selectedCompanies, onCompaniesChange],
   )
@@ -180,6 +181,8 @@ const CompanySearch: React.FC<CompanySearchProps> = ({
     // Only show list if there's a search value and role is selected
     if (value && role) {
       setShowCompanyList(true)
+    } else {
+      setShowCompanyList(false)
     }
   }
 
@@ -208,7 +211,7 @@ const CompanySearch: React.FC<CompanySearchProps> = ({
 
       if (!isClickingCompanyList) {
         setShowCompanyList(false)
-        setSearchValue('') // Clear search value on blur
+        // setSearchValue('') // Clear search value on blur
       }
     }, 200)
   }
@@ -285,13 +288,26 @@ const CompanySearch: React.FC<CompanySearchProps> = ({
             >
               {/* Search Icon */}
               <div className="position-absolute start-0 ms-2">
-                <Image
-                  src={searchImg}
-                  alt="Search Icon"
-                  className="mt-3"
-                  width={30}
-                  height={30}
-                />
+                {loading ? (
+                  <div className="mt-4 mx-2">
+                    <div
+                      className="spinner-border spinner-border-sm text-muted"
+                      role="status"
+                      style={{ width: '20px', height: '20px' }}
+                    >
+                      <span className="visually-hidden">Loading...</span>
+                    </div>
+                  </div>
+                ) : (
+                  <Image
+                    src={searchImg}
+                    alt="Search Icon"
+                    className="mt-3"
+                    width={25}
+                    height={25}
+                    style={{ filter: 'grayscale(1) opacity(0.6)' }}
+                  />
+                )}
               </div>
 
               {/* Clear Search Button */}
@@ -328,7 +344,9 @@ const CompanySearch: React.FC<CompanySearchProps> = ({
                 }}
               />
 
-              <label className={`form-label fs-18 mt-1  ${styles.search_label}`}>
+              <label
+                className={`form-label fs-18 mt-1  ${styles.search_label}`}
+              >
                 Search companies <span className="text-danger">*</span>
               </label>
 
@@ -471,7 +489,10 @@ const CompanySearch: React.FC<CompanySearchProps> = ({
                           !isMaxReached && handleCheckboxChange(company)
                         }
                       >
-                        <div className="form-check" style={{ margin: '0', flex: '0 0 auto' }}>
+                        <div
+                          className="form-check"
+                          style={{ margin: '0', flex: '0 0 auto' }}
+                        >
                           <input
                             type="checkbox"
                             id={`company-checkbox-${company}-${index}`}
