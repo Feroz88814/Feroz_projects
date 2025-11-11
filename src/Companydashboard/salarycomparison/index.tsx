@@ -367,14 +367,15 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
         setHasUserModifiedExpectedCompanies(false)
         setHasUserModifiedExpectedRole(false)
         setHasUserEnteredData(false)
-        // Set flag for RoleBenchmarked component to auto-send/generate report
-        // This works for BOTH logged-in and non-logged-in users
         sessionStorage.setItem('redirectedFromPayment', 'true')
+        document.cookie = 'paymentSuccess=true; path=/; max-age=300' // 5 minutes
         if (userEmail) {
           sessionStorage.setItem('userEmailForNotification', userEmail)
         }
-        // Redirect to results page
-        router.push('/companieslite/rolebenchmarked')
+        const isExistingUser = !!userLoggedIn
+        if (isExistingUser) {
+          router.push('/companieslite/rolebenchmarked')
+        }
       }
 
       handlePostPaymentProcess()

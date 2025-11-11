@@ -24,6 +24,7 @@ import EmailOverlay from '../../Salarycomparison/Common/EmailOverlay'
 import { useDispatch } from 'react-redux'
 import { clearUserEmail } from '../../stores/slices/salarySlice'
 import { getUserTempToken } from '../../pages/api/onboarding'
+import RouteGuard from '../../Salarycomparison/Common/RouteGuard'
 
 const RoleBenchmarked = () => {
   useRemoveBodyBorder()
@@ -223,7 +224,7 @@ const RoleBenchmarked = () => {
           emailSource: 'manual_entry',
         })
 
-        await new Promise((res) => setTimeout(res, 3000))
+        await new Promise((res) => setTimeout(res, 4000))
 
         // Generate PDF
         console.log('Generating PDF...')
@@ -374,7 +375,7 @@ const RoleBenchmarked = () => {
         )
         console.log(`Found ${charts.length} chart elements`)
         await new Promise((resolve) => setTimeout(resolve, 1000))
-        
+
         const canvas = await html2canvas(input, {
           width: input.scrollWidth,
           height: input.scrollHeight,
@@ -462,7 +463,7 @@ const RoleBenchmarked = () => {
       try {
         const sections = ['currentSalaryData', 'targetedSalaryData']
         const pdf = new jsPDF('p', 'mm', 'a4')
-        
+
         // Add header
         pdf.text(`${name ? name + "'s " : ''}Salary Benchmark Report`, 12, 12)
 
@@ -485,34 +486,34 @@ const RoleBenchmarked = () => {
             })
 
             const imgData = canvas.toDataURL('image/jpeg', 0.8)
-            
+
             // Add new page for each section except the first one
             if (i > 0 && hasContent) {
               pdf.addPage()
             }
-            
+
             // Calculate dimensions for mobile layout
             const imgWidth = 180
             const imgHeight = (canvas.height * imgWidth) / canvas.width
             const pageHeight = 297
             const margin = 12
-            
+
             // Adjust positioning based on section
             let yPosition = i === 0 ? 20 : 12
-            
+
             if (imgHeight > pageHeight - yPosition - margin) {
               // If image is too tall, scale it down
               const scaleFactor = (pageHeight - yPosition - margin) / imgHeight
               const scaledWidth = imgWidth * scaleFactor
               const scaledHeight = imgHeight * scaleFactor
-              
+
               pdf.addImage(
                 imgData,
                 'JPEG',
                 (210 - scaledWidth) / 2,
                 yPosition,
                 scaledWidth,
-                scaledHeight
+                scaledHeight,
               )
             } else {
               // Center the image on the page
@@ -522,12 +523,11 @@ const RoleBenchmarked = () => {
                 (210 - imgWidth) / 2,
                 yPosition,
                 imgWidth,
-                imgHeight
+                imgHeight,
               )
             }
 
             hasContent = true
-
           } catch (error) {
             console.error(`Error capturing section ${sections[i]}:`, error)
           }
@@ -554,10 +554,12 @@ const RoleBenchmarked = () => {
     }
 
     const mainContent = marketContentRef.current
-    
+
     // Try to find sections with common class names
-    const sections = mainContent.querySelectorAll('[class*="section"], [class*="card"], [class*="container"], .act-thumbnail-group')
-    
+    const sections = mainContent.querySelectorAll(
+      '[class*="section"], [class*="card"], [class*="container"], .act-thumbnail-group',
+    )
+
     console.log(`Found ${sections.length} sections to capture`)
 
     if (sections.length === 0) {
@@ -615,14 +617,14 @@ const RoleBenchmarked = () => {
           })
 
           const imgData = canvas.toDataURL('image/jpeg', 0.8)
-          
+
           if (i > 0) {
             pdf.addPage()
           }
 
           const imgWidth = 160 // Slightly smaller for mobile
           const imgHeight = (canvas.height * imgWidth) / canvas.width
-          
+
           // Center on page
           pdf.addImage(
             imgData,
@@ -630,9 +632,8 @@ const RoleBenchmarked = () => {
             (210 - imgWidth) / 2,
             15,
             imgWidth,
-            imgHeight
+            imgHeight,
           )
-
         } catch (sectionError) {
           console.error(`Error capturing section ${i}:`, sectionError)
           continue
@@ -688,70 +689,72 @@ const RoleBenchmarked = () => {
 
   return (
     <>
-      <div className="border-bottom pb-3">
-        <div
-          className={`${styles.sub_heading} act-flexVr justify-content-between pt-3 position-relative`}
-        >
-          <HeadingComponent title={getTitle()} backButton={true} />
-          <div className="position-relative">
-            <OverlayTrigger
-              overlay={(props) => (
-                <Tooltip {...props} className="onboardingTooltip">
-                  {dataLoading
-                    ? 'Loading data...'
-                    : 'Your download will take a few minutes'}
-                </Tooltip>
-              )}
-              delay={{ show: 250, hide: 250 }}
-              show={download ? true : false}
-              defaultShow={false}
-              placement={isDesktop ? 'left' : 'bottom'}
-            >
-              <button
-                ref={downloadButtonRef}
-                className="act-btn act-border act-border-gray act-btndownload"
-                onClick={downloadInsight}
-                disabled={loading || dataLoading || !dataLoaded}
-              >
-                <span>
-                  {dataLoading ? 'Loading Data...' : 'Download Report'}
-                </span>
-                {loading ? (
-                  <span className="spinner-border spinner-border-sm" />
-                ) : (
-                  <Image src={downloadIcon} alt="download icon" />
+      <RouteGuard>
+        <div className="border-bottom pb-3">
+          <div
+            className={`${styles.sub_heading} act-flexVr justify-content-between pt-3 position-relative`}
+          >
+            <HeadingComponent title={getTitle()} backButton={true} />
+            <div className="position-relative">
+              <OverlayTrigger
+                overlay={(props) => (
+                  <Tooltip {...props} className="onboardingTooltip">
+                    {dataLoading
+                      ? 'Loading data...'
+                      : 'Your download will take a few minutes'}
+                  </Tooltip>
                 )}
-              </button>
-            </OverlayTrigger>
+                delay={{ show: 250, hide: 250 }}
+                show={download ? true : false}
+                defaultShow={false}
+                placement={isDesktop ? 'left' : 'bottom'}
+              >
+                <button
+                  ref={downloadButtonRef}
+                  className="act-btn act-border act-border-gray act-btndownload"
+                  onClick={downloadInsight}
+                  disabled={loading || dataLoading || !dataLoaded}
+                >
+                  <span>
+                    {dataLoading ? 'Loading Data...' : 'Download Report'}
+                  </span>
+                  {loading ? (
+                    <span className="spinner-border spinner-border-sm" />
+                  ) : (
+                    <Image src={downloadIcon} alt="download icon" />
+                  )}
+                </button>
+              </OverlayTrigger>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div
-        ref={marketContentRef}
-        className={`${styles['act-maincontent-wrap']} pt-md-3`}
-        style={{
-          opacity: dataLoading ? 0.5 : 1,
-          transition: 'opacity 0.3s ease',
-          minHeight: dataLoading ? '400px' : 'auto',
-        }}
-      >
-        <MarketContent
-          download={download}
-          salaryData={salaryData}
-          dataLoading={dataLoading}
+        <div
+          ref={marketContentRef}
+          className={`${styles['act-maincontent-wrap']} pt-md-3`}
+          style={{
+            opacity: dataLoading ? 0.5 : 1,
+            transition: 'opacity 0.3s ease',
+            minHeight: dataLoading ? '400px' : 'auto',
+          }}
+        >
+          <MarketContent
+            download={download}
+            salaryData={salaryData}
+            dataLoading={dataLoading}
+          />
+        </div>
+        <EmailOverlay
+          isOpen={autoSendingReport}
+          status={autoSendStatus}
+          userEmail={
+            typeof window !== 'undefined'
+              ? sessionStorage.getItem('userEmailForNotification') || undefined
+              : undefined
+          }
         />
-      </div>
-      <EmailOverlay
-        isOpen={autoSendingReport}
-        status={autoSendStatus}
-        userEmail={
-          typeof window !== 'undefined'
-            ? sessionStorage.getItem('userEmailForNotification') || undefined
-            : undefined
-        }
-      />
-      {dataLoading && <ModalOverlay />}
+        {dataLoading && <ModalOverlay />}
+      </RouteGuard>
     </>
   )
 }

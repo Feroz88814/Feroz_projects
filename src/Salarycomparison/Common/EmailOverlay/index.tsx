@@ -8,7 +8,7 @@ interface EmailOverlayProps {
   userEmail?: string | null
   currentStep?: number
   totalSteps?: number
-  onClose?: () => void // Add this for manual closing
+  onClose?: () => void 
 }
 
 const EmailOverlay: React.FC<EmailOverlayProps> = ({
@@ -21,38 +21,43 @@ const EmailOverlay: React.FC<EmailOverlayProps> = ({
 }) => {
   const [progressStep, setProgressStep] = useState(1)
   const [showSuccessAnimation, setShowSuccessAnimation] = useState(false)
-
-  // Reset progress when modal opens or status changes
   useEffect(() => {
     if (isOpen && status === 'sending') {
       setProgressStep(1)
       setShowSuccessAnimation(false)
     } else if (status === 'success') {
       setShowSuccessAnimation(true)
-      // Auto-close on success after delay
       const timer = setTimeout(() => {
         if (onClose) {
           onClose()
         }
-      }, 3000) // Close after 3 seconds on success
+      }, 4000)
       return () => clearTimeout(timer)
     }
   }, [isOpen, status, onClose])
 
-  // Simulate progress steps when in sending state
   useEffect(() => {
     let interval: NodeJS.Timeout
 
     if (isOpen && status === 'sending') {
-      interval = setInterval(() => {
-        setProgressStep((prev) => {
-          if (prev < totalSteps) {
-            return prev + 1
+
+      const stepDurations = [1500, 1500, 1000] 
+      
+      let currentStepIndex = 0
+      
+      const advanceStep = () => {
+        if (currentStepIndex < totalSteps) {
+          setProgressStep(currentStepIndex + 1)
+          currentStepIndex++
+          
+          if (currentStepIndex < totalSteps) {
+            const nextDuration = stepDurations[currentStepIndex] || 1500
+            interval = setTimeout(advanceStep, nextDuration)
           }
-          clearInterval(interval)
-          return prev
-        })
-      }, 2000) // Increased to 2 seconds per step for more realistic timing
+        }
+      }
+      
+      interval = setTimeout(advanceStep, stepDurations[0])
     }
 
     return () => {
@@ -77,7 +82,7 @@ const EmailOverlay: React.FC<EmailOverlayProps> = ({
           title: 'Generating Your Report',
           subtitle: 'Your salary insights are being prepared',
           message: stepMessages[currentProgressStep - 1] || 'Finalizing your report...',
-          additionalMessage: "Don't switch the window until report is generated", // Added message
+          additionalMessage: "Don't switch the window until report is generated",
           icon: stepIcons[currentProgressStep - 1] || '⏳',
           spinner: true,
           showProgress: true,
@@ -124,7 +129,6 @@ const EmailOverlay: React.FC<EmailOverlayProps> = ({
 
   const content = getModalContent()
 
-  // Don't render if not open and not in sending/success state
   if (!isOpen && status === 'idle') return null
 
   return (
@@ -136,11 +140,10 @@ const EmailOverlay: React.FC<EmailOverlayProps> = ({
       size="sm"
       className={styles.emailOverlayModal}
       dialogClassName={styles.modalDialog}
-      onHide={onClose} // Allow closing via backdrop click if provided
+      onHide={onClose}
     >
       <Modal.Body className={styles.modalBody}>
         <div className={styles.contentWrapper}>
-          {/* Main Icon/Spinner */}
           <div className={styles.iconContainer}>
             {content.spinner ? (
               <div className={styles.spinnerWrapper}>
@@ -165,7 +168,6 @@ const EmailOverlay: React.FC<EmailOverlayProps> = ({
               <p className={styles.subtitle}>{content.subtitle}</p>
             )}
             <p className={styles.message}>{content.message}</p>
-            {/* Display the additional message only in sending state */}
             {status === 'sending' && content.additionalMessage && (
               <p className={styles.additionalMessage}>{content.additionalMessage}</p>
             )}

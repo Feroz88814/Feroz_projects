@@ -19,7 +19,7 @@ const CardIcons: React.FC<CardIconsProps> = ({
   height = 35, 
   className = '', 
   showOnly,
-  includeDiscover = true 
+  includeDiscover = false 
 }) => {
   const cardTypes = [
     { id: 'visa', name: 'Visa', icon: Visa },
@@ -33,7 +33,7 @@ const CardIcons: React.FC<CardIconsProps> = ({
     : cardTypes;
 
   return (
-    <div className={`${styles.cardIcons} ${className} m-2`}>
+    <div className={`${styles.cardIcons} ${className} my-2`}>
       {cardsToShow.map((card) => (
         <Image 
           key={card.id}

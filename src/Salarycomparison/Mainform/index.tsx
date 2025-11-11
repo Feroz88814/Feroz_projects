@@ -217,31 +217,32 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
     ],
   )
 
-    useEffect(() => {
-      const hasCurrentData = currentSalaryData && (
-        currentSalaryData.base_salary ||
+  useEffect(() => {
+    const hasCurrentData =
+      currentSalaryData &&
+      (currentSalaryData.base_salary ||
         currentSalaryData.cash_bonus ||
         currentSalaryData.stock_grant ||
         currentSalaryData.role ||
-        currentSalaryCompanies.length > 0
-      )
-  
-      const hasExpectedData = expectedSalaryData && (
-        expectedSalaryData.base_salary ||
+        currentSalaryCompanies.length > 0)
+
+    const hasExpectedData =
+      expectedSalaryData &&
+      (expectedSalaryData.base_salary ||
         expectedSalaryData.cash_bonus ||
         expectedSalaryData.stock_grant ||
         expectedSalaryData.role ||
-        (expectedSalaryCompanies.length > 0 && hasUserModifiedExpectedCompanies)
-      )
-  
-      setHasUserEnteredData(!!(hasCurrentData || hasExpectedData))
-    }, [
-      currentSalaryData,
-      expectedSalaryData,
-      currentSalaryCompanies,
-      expectedSalaryCompanies,
-      hasUserModifiedExpectedCompanies,
-    ])
+        (expectedSalaryCompanies.length > 0 &&
+          hasUserModifiedExpectedCompanies))
+
+    setHasUserEnteredData(!!(hasCurrentData || hasExpectedData))
+  }, [
+    currentSalaryData,
+    expectedSalaryData,
+    currentSalaryCompanies,
+    expectedSalaryCompanies,
+    hasUserModifiedExpectedCompanies,
+  ])
   // Handle companies change for EXPECTED salary
   const handleExpectedSalaryCompaniesChange = useCallback(
     (companies: string[]) => {
@@ -410,20 +411,22 @@ const MainForm: React.FC<MainFormProps> = ({ data, dataLoading }) => {
         setHasUserModifiedExpectedRole(false)
         setHasUserEnteredData(false)
         sessionStorage.setItem('redirectedFromPayment', 'true')
+        document.cookie = 'paymentSuccess=true; path=/; max-age=300' // 5 minutes
         if (userEmail) {
           sessionStorage.setItem('userEmailForNotification', userEmail)
         }
 
         const userType = localStorage.getItem('pathName') || 'executives'
+        const isExistingUser = !!userLoggedIn
 
-        if (!userLoggedIn) {
+        if (isExistingUser) {
+          router.push('/executive-dashboard/rolebenchmarked')
+        } else {
           if (userType === 'companies') {
             router.push('/salarycomparison/rolebenchmarked')
           } else {
             router.push('/salarycomparison/rolebenchmarked')
           }
-        } else {
-          router.push('/executive-dashboard/rolebenchmarked')
         }
       }
 
